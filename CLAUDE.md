@@ -61,6 +61,7 @@ Task complexity grows in this order:
 | `data/` | **Results. Never modify or delete.** One folder per experiment set. |
 | `experiments/` | Older results (Feb 2026, colors/foods/cars/stocks). Read-only, and gitignored. |
 | `Notebooks/` | Analysis notebooks. Messy on purpose. |
+| `Notebooks/archive/` | Old notebooks and their outputs (colors era, first GRUM try). Kept for the record. **They do not run — do not fix or update them.** |
 | `docs/` | The four files above. AI-written; safe to rewrite. |
 | `obsidian_symlink/` | Lotan's own notes, in Obsidian, mostly Hebrew. Not tracked by git. **Do not rewrite these** — they are his, and under-processed on purpose. Read them, and only edit when asked. |
 
@@ -71,7 +72,7 @@ Inside the vault: `Meeting Notes/` (with Nir — this is where tasks come from),
 
 Notebooks run from the repo root, not from `Notebooks/`. Every notebook starts with a cell that walks up to the root, so `data/...` paths and `import src...` both work. Copy that cell into any new notebook.
 
-Which notebooks are live changes often — `docs/status.md` says. Older ones belong to the colors experiments and use the removed `src/experiment.py` path: do not assume they run, and do not update them.
+Which notebooks are live changes often — `docs/status.md` says. Older ones belong to the colors experiments and use the removed `src/experiment.py` path: do not assume they run, and do not update them. The ones that surely do not run are in `Notebooks/archive/`.
 
 ## Workflow
 

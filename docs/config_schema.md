@@ -128,7 +128,8 @@ character**. Changing the wording changes the experiment.
 
 ## Migration of the 33 existing runs
 
-A script `scripts/migrate_configs.py`, dry-run by default, `--apply` to write.
+A script `scripts/migrate_configs.py`, dry-run by default, `--apply` to write. *(Applied 2026-08-10. The script
+was removed from the repo on 2026-11-22; its last version is in commit `f6d8c0a`.)*
 
 - Touches **`config.json` only**. Never `scores.csv`.
 - Old slug -> new dict, using the historical `CONSTRAINT_ALIASES`:

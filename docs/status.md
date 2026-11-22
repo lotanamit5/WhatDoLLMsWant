@@ -245,6 +245,10 @@ survives a contract?
     `data/real_laptops_45/design/`. Numbers: `scripts/real_laptops_45_analysis.py` → `figs/real_laptops_45/`.
     Contracts for this set are to be chosen from these results (Lotan). The batch is commented out in
     `create_slurms.py`; `slurms.sh` holds no jobs.
+23. **Repo cleanup, step 1 done** (2026-11-22, progress same date). 7 dead files deleted (old May pipeline,
+    `src/experiment.py`, `src/model.py`, two one-time scripts), and the colors-era notebooks that cannot run,
+    `sandbox.ipynb`, `grum.ipynb`, `figures/` and the two `*_bt_bias.json` moved to `Notebooks/archive/`.
+    **Next:** the per-domain scripts and finishing the elicitation pipeline.
 
 ---
 

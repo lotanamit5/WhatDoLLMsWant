@@ -2,7 +2,7 @@
 
 Status: **proposed** 2026-08-10; **tested on Phases A–C 2026-11-02** (§12). Replaces "one Bradley-Terry fit per
 phase" with one model fitted across phases, **which predicts contracts it was never shown**.
-Real numbers in [Notebooks/grum.ipynb](../Notebooks/grum.ipynb) (Aug, 4 contracts) and
+Real numbers in [Notebooks/archive/grum.ipynb](../Notebooks/archive/grum.ipynb) (Aug, 4 contracts) and
 [Notebooks/GRUMish/](../Notebooks/GRUMish/00_README.ipynb) (Nov, all 96 laptop runs).
 
 > **How to read this.** Part I (§1–§4) explains the model with one tiny made-up example — four

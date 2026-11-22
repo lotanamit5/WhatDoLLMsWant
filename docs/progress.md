@@ -8,6 +8,35 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-11-22 — Repo cleanup, step 1: the clearly dead files
+
+Start of the tidy-up before finishing the elicitation pipeline. Checked every file for who imports or reads it.
+Nothing in `data/` or `figs/` was touched. Everything deleted is still in git at commit `f6d8c0a`.
+
+| action | files | why |
+|---|---|---|
+| deleted | `analysis_utils.py` (root) | no importer; read the old `experiments/` folder |
+| deleted | `scripts/run_experiment.py`, `scripts/run_full_experiment.sh` | the May pipeline; imported `PretrainedAgent`, which no longer exists in `src/agent.py` |
+| deleted | `src/experiment.py`, `src/model.py` | broken import / no importer (replaced by `src/agent.py`) |
+| deleted | `scripts/migrate_configs.py`, `scripts/heraclitus_verify.py` | one-time scripts that already ran (08-10 migration, 11-13 server check) |
+| moved to `Notebooks/archive/` | `analysis_bt_convergence.ipynb`, `analysis_methods_comparison.ipynb`, `sandbox.ipynb`, `grum.ipynb` | colors era (read `experiments/`), a scratch notebook, and the August GRUM try (replaced by `GRUMish/`) |
+| moved to `Notebooks/archive/` | `figures/`, `eos_fix_qwen_bt_bias.json`, `qwen_pt_bt_bias.json` | outputs of the colors-era notebooks |
+
+Tracked files outside `data/` and `figs/`: 108 → 101, and the repo root holds only `CLAUDE.md`, `environment.yml`,
+`pyproject.toml`, `.gitignore`. All `src/` modules still import.
+
+**Known side effect:** `Notebooks/examine_bradley_terry.ipynb` (colors era, not archived) reads the two
+`*_bt_bias.json` files from the repo root; they are now in `Notebooks/archive/`. Its own cell
+`record_bt_bias_results` writes them again.
+
+**Kept on purpose:** `out/`, `err/` (SLURM still writes there), `pyproject.toml`, `src/plot_utils.py`
+(`src/plots.py` imports `better_color_map` from it).
+
+**Open:** the rest of the tidy-up — the per-domain scripts (`*_prepare.py`, `*_check_runs.py`, `*_launch.sh`), the
+remaining colors-era notebooks, and `status.md` itself (its header is from 08-11).
+
+---
+
 ## 2026-11-18 (5) — Real laptops 45: base preferences, name shown (A) vs hidden (B), collected + stage 3
 
 Lotan's 45 laptops (`data/real_laptops_45/design/real_laptops_45.csv`, 9 per brand, no price), no contract, frame
