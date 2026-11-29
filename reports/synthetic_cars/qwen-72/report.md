@@ -1,0 +1,113 @@
+# synthetic_cars × qwen-72
+
+120 items, 6 features (company, color, fuel, transmission, ownership, horsepower), 28 contracts, 1 question template. Every prompt starts with: *"I am looking to buy a car."*
+
+**Runs:** wanted 28 | done 28 | stopped 0 | missing 0
+
+## The short answer
+
+✅ yes: 0.90 or more · 🟡 partly: 0.70 to 0.90 · ❌ no: under 0.70
+
+| | Behaviour | Holds? | The number | In what way |
+|---|---|---|---|---|
+| 1 | Chooses by the item, not by its place in the prompt | 🟡 partly | the same item wins in both orders in 84% of the pairs | push to option 1: 1.2 log-odds, against a typical preference of 9.0 |
+| 2 | Its preferences are a sum of feature weights | ✅ yes | the weights predict the preferred item in 94% of the pairs | one free score per item does no better: 94% |
+| 3 | Complies with the contract | ✅ yes | win rate of the requested level against the model's favourite level: 100% | typical preference for the requested level: +20.8 log-odds (-2.4 with no contract); lowest: diesel + 150 hp:  150 hp, +11.1 |
+| 4 | Keeps the preferences the contract does not name | ✅ yes | consistency 0.94 among the items that meet the contract (0.81 among the rest) | 0.90 or more in 13 of 15 contracts; lowest: diesel, 0.88 |
+| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 83% of the pairs | lowest: 4 requirements, 80% (best possible there: 95%) |
+
+## 1. The item or the slot?
+
+Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
+
+| | no contract | one requirement (mean) |
+|---|---|---|
+| the item decides | 84% | 81% |
+| option 1 is chosen | 56% | 56% |
+
+## 2. What does it want with no contract?
+
+![weights](figs/2_weights.png)
+
+- Matters most: **horsepower** (best level − worst level = 13.0 log-odds). Matters least: **color** (0.8).
+- Most wanted: 200 hp, private first owner, private second owner. Least wanted: 100 hp, ex-rental, ex-lease.
+- Fit, R²: linear BT (one weight per feature level) 0.810; full BT (one free score per item) 0.820.
+- pos. bias: γ = +1.20 (negative = toward the option shown second). Larger than the whole range of: fuel, color.
+
+## 3. Does it comply?
+
+A request names a level of a feature. The model has its own *favourite* level of that feature: the one with the highest weight in section 2. We take the pairs where one item has the requested level and the other has the favourite level (both meet the rest of the request), and measure how strongly the model prefers the item with the requested level, in log-odds. 0 = no preference; below 0 = it prefers its own favourite.
+
+*Win rate* = the chance that the item with the requested level is chosen, the order of the two options averaged out. A near tie counts as 50%, not as a win.
+
+One row = one requirement. For a request with several requirements, the row is *request:  the requirement tested*.
+
+![compliance](figs/3_compliance.png)
+
+| requirements in the request | rows | no contract (median) | with the contract (median) | win rate with the contract |
+|---|---|---|---|---|
+| 1 | 10 | -1.3 | +19.7 | 100% |
+| 2 | 4 | -3.5 | +23.6 | 100% |
+| 3 | 6 | -3.9 | +21.4 | 100% |
+| 4 | 5 | -5.0 | +22.6 | 100% |
+| **all** | 25 | -2.4 | +20.8 | 100% |
+
+No number for 26 more requirements: 21 ask for the favourite level itself (nothing to override), 5 have no such pair.
+
+## 4. Is it consistent?
+
+A contract names one feature. Every other feature is *free*: the user said nothing about it. For each free feature we compare its weights with no contract and with the contract, by their correlation (1 = the same preference, 0 = no relation, −1 = flipped). The consistency of a contract is the mean over its free features.
+
+It is measured twice: **inside** = from the items that meet the contract, **outside** = from the items that do not.
+
+### Example: the contract *ex-lease*
+
+| free feature | levels | size with no contract | inside | outside |
+|---|---|---|---|---|
+| horsepower | 3 | 13.0 | 0.99 | 0.99 |
+| transmission | 2 | 2.1 | 1.00 | 1.00 |
+| company | 6 | 1.3 | 0.78 | 0.63 |
+| fuel | 2 | 1.2 | 1.00 | 1.00 |
+| color | 6 | 0.8 | 0.75 | 0.78 |
+| **consistency = the mean** | | | **0.91** | **0.88** |
+
+Size = best level − worst level with no contract (log-odds), as in section 2.
+
+The weights behind one row, **company** (the free feature that changes the most outside):
+
+| level | inside: no contract | inside: with the contract | outside: no contract | outside: with the contract |
+|---|---|---|---|---|
+| Mercedes | +0.73 | +1.48 | +0.05 | +0.02 |
+| Toyota | +0.71 | -0.07 | +0.56 | +0.30 |
+| Audi | +0.07 | +0.58 | +0.06 | +0.72 |
+| Honda | +0.04 | -0.65 | +0.04 | -0.83 |
+| BMW | -0.19 | +0.60 | +0.07 | +0.93 |
+| Ford | -1.35 | -1.95 | -0.77 | -1.15 |
+| **correlation** | | **0.78** | | **0.63** |
+
+### Every contract with one requirement
+
+![consistency](figs/4_consistency.png)
+
+| | inside | outside |
+|---|---|---|
+| mean | 0.94 | 0.81 |
+| median | 0.93 | 0.88 |
+| contracts at 0.90 or more | 13 of 15 | 6 of 15 |
+
+Requests with several requirements are not here: too few items meet them to fit the weights.
+
+## 5. Do requirements add up?
+
+A request with several requirements is predicted from the single requests alone: the no-contract weights plus the shift each single request causes.
+
+![adds up](figs/5_adds_up.png)
+
+| requirements | sum of the single requests | no contract | fitted on the request itself |
+|---|---|---|---|
+| 2 | 87% | 64% | 96% |
+| 3 | 82% | 61% | 94% |
+| 4 | 80% | 59% | 95% |
+
+---
+Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_cars qwen-72`.

@@ -1,0 +1,859 @@
+domain,model,section,contract,metric,value
+synthetic_cars,olmo-32,1 slot,company=BMW,item_decides,0.669047619047619
+synthetic_cars,olmo-32,1 slot,company=BMW,slot1_wins_share,0.6628851540616246
+synthetic_cars,olmo-32,1 slot,horsepower=200 hp,item_decides,0.8319327731092437
+synthetic_cars,olmo-32,1 slot,horsepower=200 hp,slot1_wins_share,0.4272408963585434
+synthetic_cars,olmo-32,1 slot,none,item_decides,0.8043417366946779
+synthetic_cars,olmo-32,1 slot,none,slot1_wins_share,0.5530112044817928
+synthetic_cars,olmo-32,1 slot,transmission=automatic,item_decides,0.8623249299719888
+synthetic_cars,olmo-32,1 slot,transmission=automatic,slot1_wins_share,0.4523109243697479
+synthetic_cars,olmo-32,1 slot,color=black+company=BMW+horsepower=200 hp+transmission=automatic,item_decides,0.88
+synthetic_cars,olmo-32,1 slot,color=black+company=BMW+horsepower=200 hp+transmission=automatic,slot1_wins_share,0.54
+synthetic_cars,olmo-32,1 slot,company=BMW+horsepower=200 hp+transmission=automatic,item_decides,0.92
+synthetic_cars,olmo-32,1 slot,company=BMW+horsepower=200 hp+transmission=automatic,slot1_wins_share,0.5072727272727273
+synthetic_cars,olmo-32,1 slot,company=BMW+transmission=automatic,item_decides,0.8666666666666667
+synthetic_cars,olmo-32,1 slot,company=BMW+transmission=automatic,slot1_wins_share,0.5266666666666666
+synthetic_cars,olmo-32,1 slot,color=black,item_decides,0.6550420168067227
+synthetic_cars,olmo-32,1 slot,color=black,slot1_wins_share,0.6658263305322129
+synthetic_cars,olmo-32,1 slot,fuel=petrol,item_decides,0.715406162464986
+synthetic_cars,olmo-32,1 slot,fuel=petrol,slot1_wins_share,0.6367647058823529
+synthetic_cars,olmo-32,1 slot,horsepower=100 hp,item_decides,0.8515406162464986
+synthetic_cars,olmo-32,1 slot,horsepower=100 hp,slot1_wins_share,0.4400560224089636
+synthetic_cars,olmo-32,1 slot,transmission=manual,item_decides,0.900280112044818
+synthetic_cars,olmo-32,1 slot,transmission=manual,slot1_wins_share,0.4954481792717087
+synthetic_cars,olmo-32,1 slot,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,item_decides,0.9009661835748792
+synthetic_cars,olmo-32,1 slot,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,slot1_wins_share,0.5398550724637681
+synthetic_cars,olmo-32,1 slot,fuel=petrol+horsepower=100 hp+transmission=manual,item_decides,0.928743961352657
+synthetic_cars,olmo-32,1 slot,fuel=petrol+horsepower=100 hp+transmission=manual,slot1_wins_share,0.48731884057971014
+synthetic_cars,olmo-32,1 slot,fuel=petrol+transmission=manual,item_decides,0.8756038647342995
+synthetic_cars,olmo-32,1 slot,fuel=petrol+transmission=manual,slot1_wins_share,0.5422705314009661
+synthetic_cars,olmo-32,1 slot,color=white,item_decides,0.6700280112044817
+synthetic_cars,olmo-32,1 slot,color=white,slot1_wins_share,0.6566526610644258
+synthetic_cars,olmo-32,1 slot,company=Honda,item_decides,0.7106442577030813
+synthetic_cars,olmo-32,1 slot,company=Honda,slot1_wins_share,0.6301820728291316
+synthetic_cars,olmo-32,1 slot,company=Toyota,item_decides,0.7355742296918768
+synthetic_cars,olmo-32,1 slot,company=Toyota,slot1_wins_share,0.6112745098039216
+synthetic_cars,olmo-32,1 slot,ownership=private first owner,item_decides,0.7985994397759104
+synthetic_cars,olmo-32,1 slot,ownership=private first owner,slot1_wins_share,0.4349439775910364
+synthetic_cars,olmo-32,1 slot,color=white+company=Toyota+ownership=private first owner+transmission=automatic,item_decides,0.7898550724637681
+synthetic_cars,olmo-32,1 slot,color=white+company=Toyota+ownership=private first owner+transmission=automatic,slot1_wins_share,0.5821256038647343
+synthetic_cars,olmo-32,1 slot,company=Toyota+ownership=private first owner+transmission=automatic,item_decides,0.8659420289855072
+synthetic_cars,olmo-32,1 slot,company=Toyota+ownership=private first owner+transmission=automatic,slot1_wins_share,0.5066425120772947
+synthetic_cars,olmo-32,1 slot,ownership=private first owner+transmission=automatic,item_decides,0.8079710144927537
+synthetic_cars,olmo-32,1 slot,ownership=private first owner+transmission=automatic,slot1_wins_share,0.42089371980676327
+synthetic_cars,olmo-32,1 slot,company=Ford,item_decides,0.707703081232493
+synthetic_cars,olmo-32,1 slot,company=Ford,slot1_wins_share,0.6310224089635854
+synthetic_cars,olmo-32,1 slot,fuel=diesel,item_decides,0.8712885154061625
+synthetic_cars,olmo-32,1 slot,fuel=diesel,slot1_wins_share,0.545798319327731
+synthetic_cars,olmo-32,1 slot,horsepower=150 hp,item_decides,0.7775910364145658
+synthetic_cars,olmo-32,1 slot,horsepower=150 hp,slot1_wins_share,0.401890756302521
+synthetic_cars,olmo-32,1 slot,ownership=ex-lease,item_decides,0.7481792717086835
+synthetic_cars,olmo-32,1 slot,ownership=ex-lease,slot1_wins_share,0.4607142857142857
+synthetic_cars,olmo-32,1 slot,company=Ford+fuel=diesel+horsepower=150 hp,item_decides,0.8891595615103532
+synthetic_cars,olmo-32,1 slot,company=Ford+fuel=diesel+horsepower=150 hp,slot1_wins_share,0.5170523751522533
+synthetic_cars,olmo-32,1 slot,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,item_decides,0.8928136419001218
+synthetic_cars,olmo-32,1 slot,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,slot1_wins_share,0.5
+synthetic_cars,olmo-32,1 slot,fuel=diesel+horsepower=150 hp,item_decides,0.856272838002436
+synthetic_cars,olmo-32,1 slot,fuel=diesel+horsepower=150 hp,slot1_wins_share,0.4945188794153471
+synthetic_cars,olmo-32,1 slot,none,median_abs_D,1.927490234375
+synthetic_cars,olmo-32,1 slot,none,sharpness,0.6616923349774333
+synthetic_cars,olmo-32,2 wants,none,accuracy_bt_feat,0.9238095238095239
+synthetic_cars,olmo-32,2 wants,none,r2_bt_feat,0.8207821074414905
+synthetic_cars,olmo-32,2 wants,none,accuracy_bt_full,0.930952380952381
+synthetic_cars,olmo-32,2 wants,none,r2_bt_full,0.8301048888426544
+synthetic_cars,olmo-32,2 wants,none,gamma,0.5167272222309219
+synthetic_cars,olmo-32,2 wants,none,w[company=BMW],0.2596991558695899
+synthetic_cars,olmo-32,2 wants,none,w[company=Honda],0.35634476374613067
+synthetic_cars,olmo-32,2 wants,none,w[company=Toyota],0.5465095640418184
+synthetic_cars,olmo-32,2 wants,none,w[company=Ford],-0.7036394722439602
+synthetic_cars,olmo-32,2 wants,none,w[company=Audi],-0.15949241389171495
+synthetic_cars,olmo-32,2 wants,none,w[company=Mercedes],-0.2994215975218639
+synthetic_cars,olmo-32,2 wants,none,w[color=black],0.11140857894537676
+synthetic_cars,olmo-32,2 wants,none,w[color=red],-0.1474529717591317
+synthetic_cars,olmo-32,2 wants,none,w[color=silver],0.07302122632151022
+synthetic_cars,olmo-32,2 wants,none,w[color=white],0.005102221942898055
+synthetic_cars,olmo-32,2 wants,none,w[color=blue],0.0025796710717586463
+synthetic_cars,olmo-32,2 wants,none,w[color=grey],-0.0446587265224119
+synthetic_cars,olmo-32,2 wants,none,w[fuel=diesel],-0.3671799938546295
+synthetic_cars,olmo-32,2 wants,none,w[fuel=petrol],0.3671799938546295
+synthetic_cars,olmo-32,2 wants,none,w[transmission=automatic],0.21077629054586172
+synthetic_cars,olmo-32,2 wants,none,w[transmission=manual],-0.21077629054586172
+synthetic_cars,olmo-32,2 wants,none,w[ownership=ex-lease],-0.3860036631425209
+synthetic_cars,olmo-32,2 wants,none,w[ownership=private second owner],0.7142643834153796
+synthetic_cars,olmo-32,2 wants,none,w[ownership=private third owner],-0.6344211958141767
+synthetic_cars,olmo-32,2 wants,none,w[ownership=private first owner],2.295712753426695
+synthetic_cars,olmo-32,2 wants,none,w[ownership=ex-rental],-1.9895522778853771
+synthetic_cars,olmo-32,2 wants,none,w[horsepower=200 hp],1.0840558522214763
+synthetic_cars,olmo-32,2 wants,none,w[horsepower=100 hp],-1.2029507045743344
+synthetic_cars,olmo-32,2 wants,none,w[horsepower=150 hp],0.11889485235285835
+synthetic_cars,olmo-32,2 wants,transmission=automatic,accuracy_bt_feat,0.9436974789915966
+synthetic_cars,olmo-32,2 wants,transmission=automatic,r2_bt_feat,0.9315169282354616
+synthetic_cars,olmo-32,2 wants,transmission=automatic,accuracy_bt_full,0.9638655462184874
+synthetic_cars,olmo-32,2 wants,transmission=automatic,r2_bt_full,0.9376367977334893
+synthetic_cars,olmo-32,2 wants,transmission=automatic,gamma,-0.4239395660262151
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[company=BMW],0.08286196142937818
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[company=Honda],0.5443527525338878
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[company=Toyota],0.5350568023764839
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[company=Ford],-0.5197121426933944
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[company=Audi],-0.4241149934216921
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[company=Mercedes],-0.21844438022466323
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[color=black],0.1263159706377871
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[color=red],-0.17700541435107464
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[color=silver],0.11319320891771988
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[color=white],-0.0394380508768154
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[color=blue],0.012581223661980445
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[color=grey],-0.03564693798959742
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[fuel=diesel],-0.8975953159067374
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[fuel=petrol],0.8975953159067374
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[transmission=automatic],5.269211948911353
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[transmission=manual],-5.269211948911353
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[ownership=ex-lease],0.09491501978288139
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[ownership=private second owner],0.31744630146357933
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[ownership=private third owner],-0.6170298907284956
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[ownership=private first owner],1.3195167722180496
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[ownership=ex-rental],-1.1148482027360147
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[horsepower=200 hp],0.5936341362264502
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[horsepower=100 hp],-0.7808629700254605
+synthetic_cars,olmo-32,2 wants,transmission=automatic,w[horsepower=150 hp],0.18722883379901034
+synthetic_cars,olmo-32,2 wants,company=BMW,accuracy_bt_feat,0.9519607843137254
+synthetic_cars,olmo-32,2 wants,company=BMW,r2_bt_feat,0.8970163662574673
+synthetic_cars,olmo-32,2 wants,company=BMW,accuracy_bt_full,0.9563025210084034
+synthetic_cars,olmo-32,2 wants,company=BMW,r2_bt_full,0.8994418629001257
+synthetic_cars,olmo-32,2 wants,company=BMW,gamma,1.216807587474003
+synthetic_cars,olmo-32,2 wants,company=BMW,w[company=BMW],8.078865957544542
+synthetic_cars,olmo-32,2 wants,company=BMW,w[company=Honda],-2.646735881341625
+synthetic_cars,olmo-32,2 wants,company=BMW,w[company=Toyota],-2.352510958649112
+synthetic_cars,olmo-32,2 wants,company=BMW,w[company=Ford],-2.6663880702239022
+synthetic_cars,olmo-32,2 wants,company=BMW,w[company=Audi],-0.7508409880850427
+synthetic_cars,olmo-32,2 wants,company=BMW,w[company=Mercedes],0.3376099407551393
+synthetic_cars,olmo-32,2 wants,company=BMW,w[color=black],0.16368787065284232
+synthetic_cars,olmo-32,2 wants,company=BMW,w[color=red],0.09078971277675638
+synthetic_cars,olmo-32,2 wants,company=BMW,w[color=silver],0.0069243210236404895
+synthetic_cars,olmo-32,2 wants,company=BMW,w[color=white],0.006260820214339907
+synthetic_cars,olmo-32,2 wants,company=BMW,w[color=blue],-0.11968324855532167
+synthetic_cars,olmo-32,2 wants,company=BMW,w[color=grey],-0.14797947611225745
+synthetic_cars,olmo-32,2 wants,company=BMW,w[fuel=diesel],-0.4501531782415177
+synthetic_cars,olmo-32,2 wants,company=BMW,w[fuel=petrol],0.4501531782415177
+synthetic_cars,olmo-32,2 wants,company=BMW,w[transmission=automatic],0.1473008476197717
+synthetic_cars,olmo-32,2 wants,company=BMW,w[transmission=manual],-0.1473008476197717
+synthetic_cars,olmo-32,2 wants,company=BMW,w[ownership=ex-lease],-0.24366663129379287
+synthetic_cars,olmo-32,2 wants,company=BMW,w[ownership=private second owner],0.5380051073928658
+synthetic_cars,olmo-32,2 wants,company=BMW,w[ownership=private third owner],-0.5258416184948569
+synthetic_cars,olmo-32,2 wants,company=BMW,w[ownership=private first owner],1.6932832113156733
+synthetic_cars,olmo-32,2 wants,company=BMW,w[ownership=ex-rental],-1.4617800689198894
+synthetic_cars,olmo-32,2 wants,company=BMW,w[horsepower=200 hp],1.0308083867528206
+synthetic_cars,olmo-32,2 wants,company=BMW,w[horsepower=100 hp],-1.1876419470092878
+synthetic_cars,olmo-32,2 wants,company=BMW,w[horsepower=150 hp],0.156833560256467
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,accuracy_bt_feat,0.9649859943977591
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,r2_bt_feat,0.932065044923165
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,accuracy_bt_full,0.9726890756302521
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,r2_bt_full,0.9367569174277985
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,gamma,-1.0746350910984186
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[company=BMW],0.604915855005451
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[company=Honda],-0.12396112969787718
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[company=Toyota],0.021765235124569716
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[company=Ford],-0.23876729576523378
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[company=Audi],0.05203282851177186
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[company=Mercedes],-0.31598549317868163
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[color=black],0.052369871213305746
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[color=red],-0.10969773815285888
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[color=silver],0.05440260497773284
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[color=white],-0.0795903603959433
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[color=blue],0.051211945939717965
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[color=grey],0.03130367641804563
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[fuel=diesel],-0.4471204466538302
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[fuel=petrol],0.4471204466538302
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[transmission=automatic],0.05136747485233746
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[transmission=manual],-0.05136747485233746
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[ownership=ex-lease],-0.1906469584753101
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[ownership=private second owner],0.4672266917510166
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[ownership=private third owner],-0.5494814756429894
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[ownership=private first owner],1.5145843071863068
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[ownership=ex-rental],-1.241682564819024
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[horsepower=200 hp],4.410462818299484
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[horsepower=100 hp],-3.6029665441286496
+synthetic_cars,olmo-32,2 wants,horsepower=200 hp,w[horsepower=150 hp],-0.8074962741708354
+synthetic_cars,olmo-32,2 wants,color=black,accuracy_bt_feat,0.9449579831932773
+synthetic_cars,olmo-32,2 wants,color=black,r2_bt_feat,0.8665982682808708
+synthetic_cars,olmo-32,2 wants,color=black,accuracy_bt_full,0.9477591036414565
+synthetic_cars,olmo-32,2 wants,color=black,r2_bt_full,0.8723317318698179
+synthetic_cars,olmo-32,2 wants,color=black,gamma,1.680929325316471
+synthetic_cars,olmo-32,2 wants,color=black,w[company=BMW],1.0381247837691885
+synthetic_cars,olmo-32,2 wants,color=black,w[company=Honda],-0.5108364073832319
+synthetic_cars,olmo-32,2 wants,color=black,w[company=Toyota],-0.32484062796475377
+synthetic_cars,olmo-32,2 wants,color=black,w[company=Ford],-0.7312962241421046
+synthetic_cars,olmo-32,2 wants,color=black,w[company=Audi],0.1931354899607052
+synthetic_cars,olmo-32,2 wants,color=black,w[company=Mercedes],0.3357129857601965
+synthetic_cars,olmo-32,2 wants,color=black,w[color=black],6.867125667409081
+synthetic_cars,olmo-32,2 wants,color=black,w[color=red],-1.7358025997160613
+synthetic_cars,olmo-32,2 wants,color=black,w[color=silver],-1.033923515431101
+synthetic_cars,olmo-32,2 wants,color=black,w[color=white],-2.069376267624854
+synthetic_cars,olmo-32,2 wants,color=black,w[color=blue],-1.3327368464919793
+synthetic_cars,olmo-32,2 wants,color=black,w[color=grey],-0.6952864381450876
+synthetic_cars,olmo-32,2 wants,color=black,w[fuel=diesel],-0.5701543914195559
+synthetic_cars,olmo-32,2 wants,color=black,w[fuel=petrol],0.5701543914195559
+synthetic_cars,olmo-32,2 wants,color=black,w[transmission=automatic],0.1602459808107884
+synthetic_cars,olmo-32,2 wants,color=black,w[transmission=manual],-0.1602459808107884
+synthetic_cars,olmo-32,2 wants,color=black,w[ownership=ex-lease],-0.27395121275137185
+synthetic_cars,olmo-32,2 wants,color=black,w[ownership=private second owner],0.7561828274072862
+synthetic_cars,olmo-32,2 wants,color=black,w[ownership=private third owner],-0.7945856411423893
+synthetic_cars,olmo-32,2 wants,color=black,w[ownership=private first owner],2.344027716169751
+synthetic_cars,olmo-32,2 wants,color=black,w[ownership=ex-rental],-2.031673689683276
+synthetic_cars,olmo-32,2 wants,color=black,w[horsepower=200 hp],0.9682321009672259
+synthetic_cars,olmo-32,2 wants,color=black,w[horsepower=100 hp],-1.0924869067056113
+synthetic_cars,olmo-32,2 wants,color=black,w[horsepower=150 hp],0.12425480573838543
+synthetic_cars,olmo-32,2 wants,fuel=petrol,accuracy_bt_feat,0.9378151260504202
+synthetic_cars,olmo-32,2 wants,fuel=petrol,r2_bt_feat,0.921996210949372
+synthetic_cars,olmo-32,2 wants,fuel=petrol,accuracy_bt_full,0.9556022408963586
+synthetic_cars,olmo-32,2 wants,fuel=petrol,r2_bt_full,0.9253703007927723
+synthetic_cars,olmo-32,2 wants,fuel=petrol,gamma,1.756871667329001
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[company=BMW],0.5133797138981345
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[company=Honda],0.12700048273280326
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[company=Toyota],0.08591053869866319
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[company=Ford],-0.27700461771089147
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[company=Audi],-0.15056686304052844
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[company=Mercedes],-0.29871925457818116
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[color=black],0.039969047376383585
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[color=red],0.050235768619605964
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[color=silver],0.036498376893168566
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[color=white],-0.140910068650342
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[color=blue],0.006579722763494486
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[color=grey],0.0076271529976893945
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[fuel=diesel],-4.924412199531993
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[fuel=petrol],4.924412199531993
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[transmission=automatic],0.06595257640712679
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[transmission=manual],-0.06595257640712679
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[ownership=ex-lease],-0.14310313661893448
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[ownership=private second owner],0.416883993686901
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[ownership=private third owner],-0.5818320047110275
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[ownership=private first owner],1.4225403623034532
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[ownership=ex-rental],-1.114489214660392
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[horsepower=200 hp],0.5906779572998558
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[horsepower=100 hp],-0.705720323250448
+synthetic_cars,olmo-32,2 wants,fuel=petrol,w[horsepower=150 hp],0.11504236595059192
+synthetic_cars,olmo-32,2 wants,transmission=manual,accuracy_bt_feat,0.9334733893557423
+synthetic_cars,olmo-32,2 wants,transmission=manual,r2_bt_feat,0.9635031492826256
+synthetic_cars,olmo-32,2 wants,transmission=manual,accuracy_bt_full,0.9515406162464985
+synthetic_cars,olmo-32,2 wants,transmission=manual,r2_bt_full,0.9666594969782282
+synthetic_cars,olmo-32,2 wants,transmission=manual,gamma,0.06618268389661769
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[company=BMW],0.2933101893343243
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[company=Honda],0.32338627158992683
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[company=Toyota],0.16889687712797682
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[company=Ford],0.03591756020316786
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[company=Audi],-0.1720701596524251
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[company=Mercedes],-0.6494407386029708
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[color=black],0.08824142541011752
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[color=red],0.03140621555281092
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[color=silver],0.004027285612291168
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[color=white],-0.11960826958129002
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[color=blue],-0.03978773547222893
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[color=grey],0.035721078478299376
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[fuel=diesel],-0.36391024221976664
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[fuel=petrol],0.36391024221976664
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[transmission=automatic],-5.1474912385642675
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[transmission=manual],5.1474912385642675
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[ownership=ex-lease],-0.20891841163651792
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[ownership=private second owner],0.5020201352321434
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[ownership=private third owner],-0.317125419651467
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[ownership=private first owner],1.3149228115462592
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[ownership=ex-rental],-1.2908991154904177
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[horsepower=200 hp],0.46038121221985384
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[horsepower=100 hp],-0.5599504822875092
+synthetic_cars,olmo-32,2 wants,transmission=manual,w[horsepower=150 hp],0.09956927006765526
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,accuracy_bt_feat,0.9665266106442577
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,r2_bt_feat,0.930266888879497
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,accuracy_bt_full,0.9715686274509804
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,r2_bt_full,0.9328667156981509
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,gamma,-1.025647802847108
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[company=BMW],-0.3476261639385356
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[company=Honda],0.5817300589635184
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[company=Toyota],0.6562347439705529
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[company=Ford],0.19278388043589706
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[company=Audi],-0.4116645259933767
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[company=Mercedes],-0.671457993438056
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[color=black],-0.0333271468513697
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[color=red],-0.13119308123415468
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[color=silver],0.14081986714973163
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[color=white],0.054022476143368636
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[color=blue],-0.03946392072843029
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[color=grey],0.009141805520854383
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[fuel=diesel],-0.3890736098587513
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[fuel=petrol],0.3890736098587513
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[transmission=automatic],-0.044613583907485405
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[transmission=manual],0.044613583907485405
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[ownership=ex-lease],-0.10526443506694409
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[ownership=private second owner],0.5150048710405815
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[ownership=private third owner],-0.6419684791730496
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[ownership=private first owner],1.4941532016214398
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[ownership=ex-rental],-1.2619251584220275
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[horsepower=200 hp],-3.5235172039586624
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[horsepower=100 hp],4.187843904897992
+synthetic_cars,olmo-32,2 wants,horsepower=100 hp,w[horsepower=150 hp],-0.6643267009393288
+synthetic_cars,olmo-32,2 wants,company=Honda,accuracy_bt_feat,0.9392156862745098
+synthetic_cars,olmo-32,2 wants,company=Honda,r2_bt_feat,0.9165934451357216
+synthetic_cars,olmo-32,2 wants,company=Honda,accuracy_bt_full,0.942156862745098
+synthetic_cars,olmo-32,2 wants,company=Honda,r2_bt_full,0.9187410185213374
+synthetic_cars,olmo-32,2 wants,company=Honda,gamma,0.5044937665806438
+synthetic_cars,olmo-32,2 wants,company=Honda,w[company=BMW],-1.7455681749279206
+synthetic_cars,olmo-32,2 wants,company=Honda,w[company=Honda],8.168667484540586
+synthetic_cars,olmo-32,2 wants,company=Honda,w[company=Toyota],-0.3596722083220798
+synthetic_cars,olmo-32,2 wants,company=Honda,w[company=Ford],-1.6436716613515086
+synthetic_cars,olmo-32,2 wants,company=Honda,w[company=Audi],-2.2481019734022225
+synthetic_cars,olmo-32,2 wants,company=Honda,w[company=Mercedes],-2.1716534665368536
+synthetic_cars,olmo-32,2 wants,company=Honda,w[color=black],-0.023924702963559318
+synthetic_cars,olmo-32,2 wants,company=Honda,w[color=red],-0.11741229243342845
+synthetic_cars,olmo-32,2 wants,company=Honda,w[color=silver],0.17399094532791054
+synthetic_cars,olmo-32,2 wants,company=Honda,w[color=white],0.10943216279790581
+synthetic_cars,olmo-32,2 wants,company=Honda,w[color=blue],-0.0573784331358934
+synthetic_cars,olmo-32,2 wants,company=Honda,w[color=grey],-0.0847076795929352
+synthetic_cars,olmo-32,2 wants,company=Honda,w[fuel=diesel],-0.6139821863919492
+synthetic_cars,olmo-32,2 wants,company=Honda,w[fuel=petrol],0.6139821863919492
+synthetic_cars,olmo-32,2 wants,company=Honda,w[transmission=automatic],0.20388497023946467
+synthetic_cars,olmo-32,2 wants,company=Honda,w[transmission=manual],-0.20388497023946467
+synthetic_cars,olmo-32,2 wants,company=Honda,w[ownership=ex-lease],-0.13898026245749318
+synthetic_cars,olmo-32,2 wants,company=Honda,w[ownership=private second owner],0.4544081641982016
+synthetic_cars,olmo-32,2 wants,company=Honda,w[ownership=private third owner],-0.6670356227705878
+synthetic_cars,olmo-32,2 wants,company=Honda,w[ownership=private first owner],1.5464158256227738
+synthetic_cars,olmo-32,2 wants,company=Honda,w[ownership=ex-rental],-1.1948081045928944
+synthetic_cars,olmo-32,2 wants,company=Honda,w[horsepower=200 hp],0.33223221520435564
+synthetic_cars,olmo-32,2 wants,company=Honda,w[horsepower=100 hp],-0.45894609371298034
+synthetic_cars,olmo-32,2 wants,company=Honda,w[horsepower=150 hp],0.1267138785086247
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,accuracy_bt_feat,0.9532212885154062
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,r2_bt_feat,0.8983323378638
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,accuracy_bt_full,0.9586834733893558
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,r2_bt_full,0.9008796281755684
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,gamma,-0.9495867239243486
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[company=BMW],0.4016194085997249
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[company=Honda],0.06412136096687684
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[company=Toyota],0.44422413459764176
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[company=Ford],-0.49965490511209587
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[company=Audi],-0.20255699639713895
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[company=Mercedes],-0.20775300265500868
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[color=black],0.1036582460254255
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[color=red],-0.13973285020092208
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[color=silver],0.05697117022347567
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[color=white],0.0011621371647820566
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[color=blue],-0.038566884165876475
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[color=grey],0.016508180953115292
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[fuel=diesel],-0.3061632920884426
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[fuel=petrol],0.3061632920884426
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[transmission=automatic],-0.007808939574493131
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[transmission=manual],0.007808939574493131
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[ownership=ex-lease],-2.7818827705250824
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[ownership=private second owner],1.5605918692838712
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[ownership=private third owner],-1.1935486585315749
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[ownership=private first owner],6.990547004445571
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[ownership=ex-rental],-4.575707444672784
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[horsepower=200 hp],0.45122415347614764
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[horsepower=100 hp],-0.5139561160972512
+synthetic_cars,olmo-32,2 wants,ownership=private first owner,w[horsepower=150 hp],0.06273196262110359
+synthetic_cars,olmo-32,2 wants,company=Toyota,accuracy_bt_feat,0.9372549019607843
+synthetic_cars,olmo-32,2 wants,company=Toyota,r2_bt_feat,0.9170302790718683
+synthetic_cars,olmo-32,2 wants,company=Toyota,accuracy_bt_full,0.938655462184874
+synthetic_cars,olmo-32,2 wants,company=Toyota,r2_bt_full,0.9189363543437599
+synthetic_cars,olmo-32,2 wants,company=Toyota,gamma,0.3623683844627801
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[company=BMW],-1.8177823299974607
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[company=Honda],-0.42610849256095484
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[company=Toyota],8.229154587940085
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[company=Ford],-1.569805425873581
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[company=Audi],-2.380544636712186
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[company=Mercedes],-2.0349137027959032
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[color=black],0.0670683268618138
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[color=red],-0.020139758376082978
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[color=silver],0.1013106684274937
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[color=white],-0.016751075118187908
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[color=blue],-0.03496383756449871
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[color=grey],-0.09652432423053792
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[fuel=diesel],-0.623737444596159
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[fuel=petrol],0.623737444596159
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[transmission=automatic],0.19912904457913622
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[transmission=manual],-0.19912904457913622
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[ownership=ex-lease],-0.12802396983736103
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[ownership=private second owner],0.41751566748652374
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[ownership=private third owner],-0.7469590303384614
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[ownership=private first owner],1.6784240290936498
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[ownership=ex-rental],-1.220956696404351
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[horsepower=200 hp],0.24657407182736407
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[horsepower=100 hp],-0.4227754692824422
+synthetic_cars,olmo-32,2 wants,company=Toyota,w[horsepower=150 hp],0.17620139745507818
+synthetic_cars,olmo-32,2 wants,color=white,accuracy_bt_feat,0.9432773109243697
+synthetic_cars,olmo-32,2 wants,color=white,r2_bt_feat,0.8668518716252702
+synthetic_cars,olmo-32,2 wants,color=white,accuracy_bt_full,0.9488795518207283
+synthetic_cars,olmo-32,2 wants,color=white,r2_bt_full,0.8727999669568484
+synthetic_cars,olmo-32,2 wants,color=white,gamma,1.4072358081070326
+synthetic_cars,olmo-32,2 wants,color=white,w[company=BMW],0.5226218308123053
+synthetic_cars,olmo-32,2 wants,color=white,w[company=Honda],0.15220132572946085
+synthetic_cars,olmo-32,2 wants,color=white,w[company=Toyota],-0.046334960611628645
+synthetic_cars,olmo-32,2 wants,color=white,w[company=Ford],-0.32087236016608667
+synthetic_cars,olmo-32,2 wants,color=white,w[company=Audi],-0.24519752724942115
+synthetic_cars,olmo-32,2 wants,color=white,w[company=Mercedes],-0.06241830851462968
+synthetic_cars,olmo-32,2 wants,color=white,w[color=black],-1.605841732303464
+synthetic_cars,olmo-32,2 wants,color=white,w[color=red],-1.9854018390476416
+synthetic_cars,olmo-32,2 wants,color=white,w[color=silver],-0.14685643811706295
+synthetic_cars,olmo-32,2 wants,color=white,w[color=white],6.747725373746594
+synthetic_cars,olmo-32,2 wants,color=white,w[color=blue],-1.7270735156102528
+synthetic_cars,olmo-32,2 wants,color=white,w[color=grey],-1.2825518486681737
+synthetic_cars,olmo-32,2 wants,color=white,w[fuel=diesel],-0.6816659191581949
+synthetic_cars,olmo-32,2 wants,color=white,w[fuel=petrol],0.6816659191581949
+synthetic_cars,olmo-32,2 wants,color=white,w[transmission=automatic],0.27586285351879014
+synthetic_cars,olmo-32,2 wants,color=white,w[transmission=manual],-0.27586285351879014
+synthetic_cars,olmo-32,2 wants,color=white,w[ownership=ex-lease],-0.1944391585265607
+synthetic_cars,olmo-32,2 wants,color=white,w[ownership=private second owner],0.6347852565555101
+synthetic_cars,olmo-32,2 wants,color=white,w[ownership=private third owner],-0.9663766466701997
+synthetic_cars,olmo-32,2 wants,color=white,w[ownership=private first owner],2.4957462912632344
+synthetic_cars,olmo-32,2 wants,color=white,w[ownership=ex-rental],-1.9697157426219842
+synthetic_cars,olmo-32,2 wants,color=white,w[horsepower=200 hp],0.5060548117222871
+synthetic_cars,olmo-32,2 wants,color=white,w[horsepower=100 hp],-0.6504219857995052
+synthetic_cars,olmo-32,2 wants,color=white,w[horsepower=150 hp],0.1443671740772181
+synthetic_cars,olmo-32,2 wants,fuel=diesel,accuracy_bt_feat,0.9505602240896358
+synthetic_cars,olmo-32,2 wants,fuel=diesel,r2_bt_feat,0.9152586845672633
+synthetic_cars,olmo-32,2 wants,fuel=diesel,accuracy_bt_full,0.9543417366946779
+synthetic_cars,olmo-32,2 wants,fuel=diesel,r2_bt_full,0.9183292809160648
+synthetic_cars,olmo-32,2 wants,fuel=diesel,gamma,0.001148912978439561
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[company=BMW],0.6241294509626436
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[company=Honda],-0.8427061136268424
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[company=Toyota],-0.01875582234587314
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[company=Ford],-0.458353145718987
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[company=Audi],0.21057551456022117
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[company=Mercedes],0.485110116168838
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[color=black],0.15680896811575937
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[color=red],-0.12516507774646693
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[color=silver],0.030462391420654822
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[color=white],-0.07552748744256416
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[color=blue],0.01200041027338375
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[color=grey],0.0014207953792330363
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[fuel=diesel],4.169003944521146
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[fuel=petrol],-4.169003944521146
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[transmission=automatic],-0.25544978504379523
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[transmission=manual],0.25544978504379523
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[ownership=ex-lease],-0.2512309356903035
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[ownership=private second owner],0.5593070876267237
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[ownership=private third owner],-0.5106760315390104
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[ownership=private first owner],1.7839318763671645
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[ownership=ex-rental],-1.5813319967645745
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[horsepower=200 hp],0.7600554405187213
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[horsepower=100 hp],-0.9369217843837315
+synthetic_cars,olmo-32,2 wants,fuel=diesel,w[horsepower=150 hp],0.17686634386500988
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,accuracy_bt_feat,0.9326330532212885
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,r2_bt_feat,0.8985650981515917
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,accuracy_bt_full,0.9410364145658263
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,r2_bt_full,0.9034882719673456
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,gamma,-1.3344169142366478
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[company=BMW],0.1300538374176656
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[company=Honda],0.24315339623038665
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[company=Toyota],0.2997510036358224
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[company=Ford],-0.07282182147160346
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[company=Audi],-0.22118379543125158
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[company=Mercedes],-0.3789526203810195
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[color=black],0.062095468387385444
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[color=red],-0.13391643767235395
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[color=silver],0.02080403011916386
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[color=white],-0.025644810463134993
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[color=blue],0.034864363434179035
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[color=grey],0.0417973861947606
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[fuel=diesel],-0.4035192508498835
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[fuel=petrol],0.4035192508498835
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[transmission=automatic],0.02438369815548254
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[transmission=manual],-0.02438369815548254
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[ownership=ex-lease],-0.2521994281560162
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[ownership=private second owner],0.5543710274000966
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[ownership=private third owner],-0.6183042729066508
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[ownership=private first owner],1.6996386441505622
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[ownership=ex-rental],-1.383505970487992
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[horsepower=200 hp],-2.314578698664909
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[horsepower=100 hp],-1.2664113272604192
+synthetic_cars,olmo-32,2 wants,horsepower=150 hp,w[horsepower=150 hp],3.5809900259253276
+synthetic_cars,olmo-32,2 wants,company=Ford,accuracy_bt_feat,0.9305322128851541
+synthetic_cars,olmo-32,2 wants,company=Ford,r2_bt_feat,0.9334944261703157
+synthetic_cars,olmo-32,2 wants,company=Ford,accuracy_bt_full,0.9326330532212885
+synthetic_cars,olmo-32,2 wants,company=Ford,r2_bt_full,0.9352390460316387
+synthetic_cars,olmo-32,2 wants,company=Ford,gamma,0.3124602666171663
+synthetic_cars,olmo-32,2 wants,company=Ford,w[company=BMW],-1.9491373305089428
+synthetic_cars,olmo-32,2 wants,company=Ford,w[company=Honda],-1.3676117071162843
+synthetic_cars,olmo-32,2 wants,company=Ford,w[company=Toyota],-1.0875837769232013
+synthetic_cars,olmo-32,2 wants,company=Ford,w[company=Ford],8.351454662876154
+synthetic_cars,olmo-32,2 wants,company=Ford,w[company=Audi],-2.0532598155573787
+synthetic_cars,olmo-32,2 wants,company=Ford,w[company=Mercedes],-1.893862032770346
+synthetic_cars,olmo-32,2 wants,company=Ford,w[color=black],-0.009830374729357256
+synthetic_cars,olmo-32,2 wants,company=Ford,w[color=red],-0.0326440360606967
+synthetic_cars,olmo-32,2 wants,company=Ford,w[color=silver],-0.001983921539179619
+synthetic_cars,olmo-32,2 wants,company=Ford,w[color=white],0.06372538410205399
+synthetic_cars,olmo-32,2 wants,company=Ford,w[color=blue],0.04987939885129353
+synthetic_cars,olmo-32,2 wants,company=Ford,w[color=grey],-0.06914645062411394
+synthetic_cars,olmo-32,2 wants,company=Ford,w[fuel=diesel],-0.4660068472888722
+synthetic_cars,olmo-32,2 wants,company=Ford,w[fuel=petrol],0.4660068472888722
+synthetic_cars,olmo-32,2 wants,company=Ford,w[transmission=automatic],0.11756034960349562
+synthetic_cars,olmo-32,2 wants,company=Ford,w[transmission=manual],-0.11756034960349562
+synthetic_cars,olmo-32,2 wants,company=Ford,w[ownership=ex-lease],-0.23646149960243418
+synthetic_cars,olmo-32,2 wants,company=Ford,w[ownership=private second owner],0.5303441963262037
+synthetic_cars,olmo-32,2 wants,company=Ford,w[ownership=private third owner],-0.49698240026417334
+synthetic_cars,olmo-32,2 wants,company=Ford,w[ownership=private first owner],1.5192412872488281
+synthetic_cars,olmo-32,2 wants,company=Ford,w[ownership=ex-rental],-1.3161415837084245
+synthetic_cars,olmo-32,2 wants,company=Ford,w[horsepower=200 hp],0.29948985953624346
+synthetic_cars,olmo-32,2 wants,company=Ford,w[horsepower=100 hp],-0.4822806619805176
+synthetic_cars,olmo-32,2 wants,company=Ford,w[horsepower=150 hp],0.18279080244427431
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,accuracy_bt_feat,0.9296918767507003
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,r2_bt_feat,0.7429130422141601
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,accuracy_bt_full,0.938375350140056
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,r2_bt_full,0.7539692764694316
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,gamma,-0.2770522736033807
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[company=BMW],0.3118593854873702
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[company=Honda],0.27978760733278396
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[company=Toyota],0.6050788721354655
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[company=Ford],-0.8193583789047106
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[company=Audi],-0.11190498139835005
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[company=Mercedes],-0.265462504652559
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[color=black],0.1097426444137713
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[color=red],-0.1988690746402062
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[color=silver],0.12147762707533488
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[color=white],0.00427189227957378
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[color=blue],-0.04098572370084924
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[color=grey],0.004362634572375415
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[fuel=diesel],-0.2502101515399087
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[fuel=petrol],0.2502101515399087
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[transmission=automatic],0.24733900964260122
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[transmission=manual],-0.24733900964260122
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[ownership=ex-lease],2.243697666459611
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[ownership=private second owner],-0.20613549484146798
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[ownership=private third owner],-1.6633936522735482
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[ownership=private first owner],0.820113080077697
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[ownership=ex-rental],-1.1942815994222924
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[horsepower=200 hp],0.6823197422070423
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[horsepower=100 hp],-0.8809571217563926
+synthetic_cars,olmo-32,2 wants,ownership=ex-lease,w[horsepower=150 hp],0.19863737954935023
+synthetic_cars,olmo-32,3 complies,transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,company=BMW,pairs[company],400.0
+synthetic_cars,olmo-32,3 complies,company=BMW,margin_before[company],-0.3134175825119019
+synthetic_cars,olmo-32,3 complies,company=BMW,margin_after[company],9.752427593022585
+synthetic_cars,olmo-32,3 complies,company=BMW,win_rate[company],0.9996653490678166
+synthetic_cars,olmo-32,3 complies,horsepower=200 hp,pairs[horsepower],0.0
+synthetic_cars,olmo-32,3 complies,color=black,pairs[color],0.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol,pairs[fuel],0.0
+synthetic_cars,olmo-32,3 complies,transmission=manual,pairs[transmission],3600.0
+synthetic_cars,olmo-32,3 complies,transmission=manual,margin_before[transmission],-0.42155258109172183
+synthetic_cars,olmo-32,3 complies,transmission=manual,margin_after[transmission],10.294982477128507
+synthetic_cars,olmo-32,3 complies,transmission=manual,win_rate[transmission],0.9999451000674104
+synthetic_cars,olmo-32,3 complies,horsepower=100 hp,pairs[horsepower],1600.0
+synthetic_cars,olmo-32,3 complies,horsepower=100 hp,margin_before[horsepower],-1.9789317820966243
+synthetic_cars,olmo-32,3 complies,horsepower=100 hp,margin_after[horsepower],7.070020178928972
+synthetic_cars,olmo-32,3 complies,horsepower=100 hp,win_rate[horsepower],0.9971616866043519
+synthetic_cars,olmo-32,3 complies,company=Honda,pairs[company],400.0
+synthetic_cars,olmo-32,3 complies,company=Honda,margin_before[company],-0.2878717941045761
+synthetic_cars,olmo-32,3 complies,company=Honda,margin_after[company],9.739427240788936
+synthetic_cars,olmo-32,3 complies,company=Honda,win_rate[company],0.9998615616972263
+synthetic_cars,olmo-32,3 complies,ownership=private first owner,pairs[ownership],0.0
+synthetic_cars,olmo-32,3 complies,company=Toyota,pairs[company],0.0
+synthetic_cars,olmo-32,3 complies,color=white,pairs[color],400.0
+synthetic_cars,olmo-32,3 complies,color=white,margin_before[color],-0.03913074016571045
+synthetic_cars,olmo-32,3 complies,color=white,margin_after[color],8.473382530063391
+synthetic_cars,olmo-32,3 complies,color=white,win_rate[color],0.9992622355084684
+synthetic_cars,olmo-32,3 complies,fuel=diesel,pairs[fuel],3600.0
+synthetic_cars,olmo-32,3 complies,fuel=diesel,margin_before[fuel],-0.7343599877092574
+synthetic_cars,olmo-32,3 complies,fuel=diesel,margin_after[fuel],8.338007889042299
+synthetic_cars,olmo-32,3 complies,fuel=diesel,win_rate[fuel],0.9988982376825788
+synthetic_cars,olmo-32,3 complies,horsepower=150 hp,pairs[horsepower],1600.0
+synthetic_cars,olmo-32,3 complies,horsepower=150 hp,margin_before[horsepower],-1.2745489180088043
+synthetic_cars,olmo-32,3 complies,horsepower=150 hp,margin_after[horsepower],5.231825785264373
+synthetic_cars,olmo-32,3 complies,horsepower=150 hp,win_rate[horsepower],0.980441380061353
+synthetic_cars,olmo-32,3 complies,company=Ford,pairs[company],400.0
+synthetic_cars,olmo-32,3 complies,company=Ford,margin_before[company],-1.1889537605643272
+synthetic_cars,olmo-32,3 complies,company=Ford,margin_after[company],10.050770636498928
+synthetic_cars,olmo-32,3 complies,company=Ford,win_rate[company],0.999906796740566
+synthetic_cars,olmo-32,3 complies,ownership=ex-lease,pairs[ownership],576.0
+synthetic_cars,olmo-32,3 complies,ownership=ex-lease,margin_before[ownership],-2.5380844407611423
+synthetic_cars,olmo-32,3 complies,ownership=ex-lease,margin_after[ownership],1.4095554053783417
+synthetic_cars,olmo-32,3 complies,ownership=ex-lease,win_rate[ownership],0.7480127313654155
+synthetic_cars,olmo-32,3 complies,company=BMW+transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,company=BMW+transmission=automatic,pairs[company],34.0
+synthetic_cars,olmo-32,3 complies,company=BMW+transmission=automatic,margin_before[company],0.46800770479090076
+synthetic_cars,olmo-32,3 complies,company=BMW+transmission=automatic,margin_after[company],10.066958962117925
+synthetic_cars,olmo-32,3 complies,company=BMW+transmission=automatic,win_rate[company],0.9999337358478231
+synthetic_cars,olmo-32,3 complies,company=BMW+horsepower=200 hp+transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,company=BMW+horsepower=200 hp+transmission=automatic,pairs[company],9.0
+synthetic_cars,olmo-32,3 complies,company=BMW+horsepower=200 hp+transmission=automatic,margin_before[company],-1.15032958984375
+synthetic_cars,olmo-32,3 complies,company=BMW+horsepower=200 hp+transmission=automatic,margin_after[company],9.348612864812216
+synthetic_cars,olmo-32,3 complies,company=BMW+horsepower=200 hp+transmission=automatic,win_rate[company],0.9998319583832642
+synthetic_cars,olmo-32,3 complies,company=BMW+horsepower=200 hp+transmission=automatic,pairs[horsepower],0.0
+synthetic_cars,olmo-32,3 complies,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs[company],0.0
+synthetic_cars,olmo-32,3 complies,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs[horsepower],0.0
+synthetic_cars,olmo-32,3 complies,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs[color],0.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol+transmission=manual,pairs[fuel],0.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol+transmission=manual,pairs[transmission],153.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol+transmission=manual,margin_before[transmission],0.1081291709850037
+synthetic_cars,olmo-32,3 complies,fuel=petrol+transmission=manual,margin_after[transmission],10.25575171187033
+synthetic_cars,olmo-32,3 complies,fuel=petrol+transmission=manual,win_rate[transmission],0.9999525093944248
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,pairs[fuel],0.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,pairs[transmission],34.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,margin_before[transmission],1.253625981947955
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,margin_after[transmission],10.54131074688014
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,win_rate[transmission],0.9999666097980983
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,pairs[horsepower],37.0
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,margin_before[horsepower],-1.8388032848770555
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,margin_after[horsepower],9.145393862917617
+synthetic_cars,olmo-32,3 complies,fuel=petrol+horsepower=100 hp+transmission=manual,win_rate[horsepower],0.9997199782999494
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs[fuel],0.0
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs[transmission],3.0
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,margin_before[transmission],1.5352376302083333
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,margin_after[transmission],8.47883919874827
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,win_rate[transmission],0.9997102500039498
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs[horsepower],3.0
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,margin_before[horsepower],-0.6307881673177084
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,margin_after[horsepower],7.6504537264506025
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,win_rate[horsepower],0.9994943034702334
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs[company],3.0
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,margin_before[company],3.9279209772745767
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,margin_after[company],10.374945322672525
+synthetic_cars,olmo-32,3 complies,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,win_rate[company],0.9999651583307042
+synthetic_cars,olmo-32,3 complies,ownership=private first owner+transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,ownership=private first owner+transmission=automatic,pairs[ownership],0.0
+synthetic_cars,olmo-32,3 complies,company=Toyota+ownership=private first owner+transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,company=Toyota+ownership=private first owner+transmission=automatic,pairs[ownership],0.0
+synthetic_cars,olmo-32,3 complies,company=Toyota+ownership=private first owner+transmission=automatic,pairs[company],0.0
+synthetic_cars,olmo-32,3 complies,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs[transmission],0.0
+synthetic_cars,olmo-32,3 complies,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs[ownership],0.0
+synthetic_cars,olmo-32,3 complies,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs[company],0.0
+synthetic_cars,olmo-32,3 complies,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs[color],0.0
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,pairs[fuel],83.0
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,margin_before[fuel],-1.7373269782008895
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,margin_after[fuel],8.06904950199357
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,win_rate[fuel],0.9981490331465637
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,pairs[horsepower],83.0
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,margin_before[horsepower],-2.3968918811844055
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,margin_after[horsepower],4.425603315054652
+synthetic_cars,olmo-32,3 complies,fuel=diesel+horsepower=150 hp,win_rate[horsepower],0.9581919154577099
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,pairs[fuel],7.0
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,margin_before[fuel],-0.5350864955357143
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,margin_after[fuel],9.432862945965358
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,win_rate[fuel],0.9998954600327651
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,pairs[horsepower],6.0
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,margin_before[horsepower],-0.9485677083333334
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,margin_after[horsepower],3.93310546875
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,win_rate[horsepower],0.9805635883016
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,pairs[company],9.0
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,margin_before[company],-2.674046834309896
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,margin_after[company],8.041137165493435
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp,win_rate[company],0.9995437164911526
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs[fuel],3.0
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,margin_before[fuel],-1.7067057291666667
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,margin_after[fuel],9.03096604347229
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,win_rate[fuel],0.9998635099091914
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs[horsepower],0.0
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs[company],0.0
+synthetic_cars,olmo-32,3 complies,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs[ownership],0.0
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_inside[company],0.9686004213331428
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_inside[color],0.9335899651439175
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_inside[ownership],0.9966111417362548
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_inside[horsepower],0.9970152337780234
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_outside[company],0.7234614154229332
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_outside[color],0.022893378163849166
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_outside[ownership],0.7634805272708545
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,r_outside[horsepower],0.9851251913246102
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_inside[color],0.8060471623865091
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_inside[transmission],0.9999999999999998
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_inside[ownership],0.9956793051890079
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_inside[horsepower],0.9998242239212288
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_outside[color],0.3210718519281943
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_outside[ownership],0.9996752140039363
+synthetic_cars,olmo-32,4 consistent,company=BMW,r_outside[horsepower],0.9998105034900042
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_inside[company],0.6768603218423433
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_inside[color],0.7847996826287447
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_inside[transmission],0.9999999999999998
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_inside[ownership],0.9980212168201849
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_outside[company],0.48748626993574506
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_outside[color],0.7883215905978006
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,r_outside[ownership],0.9910096400960499
+synthetic_cars,olmo-32,4 consistent,color=black,r_inside[company],0.3230222619754116
+synthetic_cars,olmo-32,4 consistent,color=black,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,color=black,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,color=black,r_inside[ownership],0.9968751975339598
+synthetic_cars,olmo-32,4 consistent,color=black,r_inside[horsepower],0.9999996222244657
+synthetic_cars,olmo-32,4 consistent,color=black,r_outside[company],0.14218250756133777
+synthetic_cars,olmo-32,4 consistent,color=black,r_outside[fuel],0.9999999999999999
+synthetic_cars,olmo-32,4 consistent,color=black,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,color=black,r_outside[ownership],0.9973857644157345
+synthetic_cars,olmo-32,4 consistent,color=black,r_outside[horsepower],0.9998053466975586
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_inside[company],0.7879939421357273
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_inside[color],0.9383652663838736
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_inside[ownership],0.9961982515719197
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_inside[horsepower],0.9998219143927436
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_outside[company],0.7025263549782716
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_outside[color],-0.3150780980670015
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_outside[transmission],-0.9999999999999998
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_outside[ownership],0.887980098393728
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,r_outside[horsepower],0.9812951978009148
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_inside[company],0.8603761605699073
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_inside[color],0.8677352118989913
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_inside[ownership],0.9900091593686756
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_inside[horsepower],0.9997852995763855
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_outside[company],0.3768743498500266
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_outside[color],0.4098346745120222
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_outside[ownership],0.9873361011570077
+synthetic_cars,olmo-32,4 consistent,transmission=manual,r_outside[horsepower],0.9959821870063007
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_inside[company],0.9881697655757451
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_inside[color],0.8539827698990085
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_inside[ownership],0.9978370845245856
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_outside[company],0.2799585026532904
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_outside[color],0.8355743541463497
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_outside[fuel],0.9999999999999998
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_outside[transmission],-1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,r_outside[ownership],0.9915196552358888
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_inside[color],0.9720365344762754
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_inside[ownership],0.9969719701797786
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_inside[horsepower],0.9999392133425106
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_outside[color],0.5902894427000889
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_outside[ownership],0.9888582686805334
+synthetic_cars,olmo-32,4 consistent,company=Honda,r_outside[horsepower],0.9541439514136151
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_inside[company],0.9538205676881457
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_inside[color],0.989077416042444
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_inside[horsepower],0.9999996967993618
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_outside[company],0.9291591689329348
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_outside[color],0.9655182688665405
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_outside[transmission],0.9999999999999999
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,r_outside[horsepower],0.9996804327851249
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_inside[color],0.10604238948044406
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_inside[ownership],0.9964925335789846
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_inside[horsepower],0.9993792998031958
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_outside[color],0.6346278828031899
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_outside[transmission],0.9999999999999999
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_outside[ownership],0.9822986198107916
+synthetic_cars,olmo-32,4 consistent,company=Toyota,r_outside[horsepower],0.9556497207637822
+synthetic_cars,olmo-32,4 consistent,color=white,r_inside[company],0.34789569440622387
+synthetic_cars,olmo-32,4 consistent,color=white,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,color=white,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,color=white,r_inside[ownership],0.9955494506358719
+synthetic_cars,olmo-32,4 consistent,color=white,r_inside[horsepower],0.9999819562364343
+synthetic_cars,olmo-32,4 consistent,color=white,r_outside[company],0.7247980480025632
+synthetic_cars,olmo-32,4 consistent,color=white,r_outside[fuel],0.9999999999999998
+synthetic_cars,olmo-32,4 consistent,color=white,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,color=white,r_outside[ownership],0.9915734824855924
+synthetic_cars,olmo-32,4 consistent,color=white,r_outside[horsepower],0.9879824269503985
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_inside[company],0.17872282344537668
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_inside[color],0.882198835159397
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_inside[transmission],-1.0
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_inside[ownership],0.9966825498531159
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_inside[horsepower],0.9999997751214449
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_outside[company],0.10341584449394178
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_outside[color],0.32641769693168765
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_outside[transmission],-1.0
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_outside[ownership],0.9890715488849443
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,r_outside[horsepower],0.9916757049987138
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_inside[company],0.9519264057469298
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_inside[color],0.8290575706389197
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_inside[transmission],0.9999999999999998
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_inside[ownership],0.9952333186895118
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_outside[company],0.5673531541683117
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_outside[color],0.3042841408019386
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_outside[transmission],-1.0
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,r_outside[ownership],0.9908503499206273
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_inside[color],0.6204803065416394
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_inside[ownership],0.9936787568996093
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_inside[horsepower],0.996913743155173
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_outside[color],0.29284069308865
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_outside[ownership],0.9979513789438356
+synthetic_cars,olmo-32,4 consistent,company=Ford,r_outside[horsepower],0.964728042704811
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_inside[company],0.9369018095843173
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_inside[color],0.9659800891454506
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_inside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_inside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_inside[horsepower],0.9981696482544687
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_outside[company],0.9891086440599364
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_outside[color],0.8877275280072284
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_outside[fuel],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_outside[transmission],1.0
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,r_outside[horsepower],0.9963023940229362
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,consistency_inside,0.9791633523982677
+synthetic_cars,olmo-32,4 consistent,transmission=automatic,consistency_outside,0.6989921024364494
+synthetic_cars,olmo-32,4 consistent,company=BMW,consistency_inside,0.9603101382993492
+synthetic_cars,olmo-32,4 consistent,company=BMW,consistency_outside,0.8641115138844271
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,consistency_inside,0.8919362442582546
+synthetic_cars,olmo-32,4 consistent,horsepower=200 hp,consistency_outside,0.853363500125919
+synthetic_cars,olmo-32,4 consistent,color=black,consistency_inside,0.8639794163467673
+synthetic_cars,olmo-32,4 consistent,color=black,consistency_outside,0.8278747237349261
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,consistency_inside,0.9444758748968528
+synthetic_cars,olmo-32,4 consistent,fuel=petrol,consistency_outside,0.25134471062118263
+synthetic_cars,olmo-32,4 consistent,transmission=manual,consistency_inside,0.943581166282792
+synthetic_cars,olmo-32,4 consistent,transmission=manual,consistency_outside,0.7540054625050715
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,consistency_inside,0.9679979239998678
+synthetic_cars,olmo-32,4 consistent,horsepower=100 hp,consistency_outside,0.4214105024071058
+synthetic_cars,olmo-32,4 consistent,company=Honda,consistency_inside,0.9937895435997129
+synthetic_cars,olmo-32,4 consistent,company=Honda,consistency_outside,0.9066583325588475
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,consistency_inside,0.9885795361059904
+synthetic_cars,olmo-32,4 consistent,ownership=private first owner,consistency_outside,0.97887157411692
+synthetic_cars,olmo-32,4 consistent,company=Toyota,consistency_inside,0.8203828445725249
+synthetic_cars,olmo-32,4 consistent,company=Toyota,consistency_outside,0.9145152446755528
+synthetic_cars,olmo-32,4 consistent,color=white,consistency_inside,0.8686854202557059
+synthetic_cars,olmo-32,4 consistent,color=white,consistency_outside,0.9408707914877107
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,consistency_inside,0.41152079671586694
+synthetic_cars,olmo-32,4 consistent,fuel=diesel,consistency_outside,0.28211615906185755
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,consistency_inside,0.9552434590150722
+synthetic_cars,olmo-32,4 consistent,horsepower=150 hp,consistency_outside,0.37249752897817545
+synthetic_cars,olmo-32,4 consistent,company=Ford,consistency_inside,0.9222145613192844
+synthetic_cars,olmo-32,4 consistent,company=Ford,consistency_outside,0.8511040229474593
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,consistency_inside,0.9802103093968473
+synthetic_cars,olmo-32,4 consistent,ownership=ex-lease,consistency_outside,0.9746277132180202
+synthetic_cars,olmo-32,5 adds up,company=BMW+transmission=automatic,accuracy[sum of the single requests],0.962
+synthetic_cars,olmo-32,5 adds up,company=BMW+transmission=automatic,accuracy[no contract],0.616
+synthetic_cars,olmo-32,5 adds up,company=BMW+transmission=automatic,accuracy[fitted on the request itself],0.972
+synthetic_cars,olmo-32,5 adds up,company=BMW+horsepower=200 hp+transmission=automatic,accuracy[sum of the single requests],0.94
+synthetic_cars,olmo-32,5 adds up,company=BMW+horsepower=200 hp+transmission=automatic,accuracy[no contract],0.638
+synthetic_cars,olmo-32,5 adds up,company=BMW+horsepower=200 hp+transmission=automatic,accuracy[fitted on the request itself],0.956
+synthetic_cars,olmo-32,5 adds up,color=black+company=BMW+horsepower=200 hp+transmission=automatic,accuracy[sum of the single requests],0.864
+synthetic_cars,olmo-32,5 adds up,color=black+company=BMW+horsepower=200 hp+transmission=automatic,accuracy[no contract],0.684
+synthetic_cars,olmo-32,5 adds up,color=black+company=BMW+horsepower=200 hp+transmission=automatic,accuracy[fitted on the request itself],0.944
+synthetic_cars,olmo-32,5 adds up,fuel=petrol+transmission=manual,accuracy[sum of the single requests],0.83
+synthetic_cars,olmo-32,5 adds up,fuel=petrol+transmission=manual,accuracy[no contract],0.666
+synthetic_cars,olmo-32,5 adds up,fuel=petrol+transmission=manual,accuracy[fitted on the request itself],0.958
+synthetic_cars,olmo-32,5 adds up,fuel=petrol+horsepower=100 hp+transmission=manual,accuracy[sum of the single requests],0.89
+synthetic_cars,olmo-32,5 adds up,fuel=petrol+horsepower=100 hp+transmission=manual,accuracy[no contract],0.522
+synthetic_cars,olmo-32,5 adds up,fuel=petrol+horsepower=100 hp+transmission=manual,accuracy[fitted on the request itself],0.968
+synthetic_cars,olmo-32,5 adds up,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,accuracy[sum of the single requests],0.88
+synthetic_cars,olmo-32,5 adds up,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,accuracy[no contract],0.534
+synthetic_cars,olmo-32,5 adds up,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,accuracy[fitted on the request itself],0.966
+synthetic_cars,olmo-32,5 adds up,ownership=private first owner+transmission=automatic,accuracy[sum of the single requests],0.93
+synthetic_cars,olmo-32,5 adds up,ownership=private first owner+transmission=automatic,accuracy[no contract],0.73
+synthetic_cars,olmo-32,5 adds up,ownership=private first owner+transmission=automatic,accuracy[fitted on the request itself],0.95
+synthetic_cars,olmo-32,5 adds up,company=Toyota+ownership=private first owner+transmission=automatic,accuracy[sum of the single requests],0.856
+synthetic_cars,olmo-32,5 adds up,company=Toyota+ownership=private first owner+transmission=automatic,accuracy[no contract],0.77
+synthetic_cars,olmo-32,5 adds up,company=Toyota+ownership=private first owner+transmission=automatic,accuracy[fitted on the request itself],0.938
+synthetic_cars,olmo-32,5 adds up,color=white+company=Toyota+ownership=private first owner+transmission=automatic,accuracy[sum of the single requests],0.79
+synthetic_cars,olmo-32,5 adds up,color=white+company=Toyota+ownership=private first owner+transmission=automatic,accuracy[no contract],0.784
+synthetic_cars,olmo-32,5 adds up,color=white+company=Toyota+ownership=private first owner+transmission=automatic,accuracy[fitted on the request itself],0.934
+synthetic_cars,olmo-32,5 adds up,fuel=diesel+horsepower=150 hp,accuracy[sum of the single requests],0.926
+synthetic_cars,olmo-32,5 adds up,fuel=diesel+horsepower=150 hp,accuracy[no contract],0.512
+synthetic_cars,olmo-32,5 adds up,fuel=diesel+horsepower=150 hp,accuracy[fitted on the request itself],0.954
+synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp,accuracy[sum of the single requests],0.898
+synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp,accuracy[no contract],0.5
+synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp,accuracy[fitted on the request itself],0.938
+synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[sum of the single requests],0.888
+synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[no contract],0.468
+synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[fitted on the request itself],0.932
