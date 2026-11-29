@@ -1,0 +1,15 @@
+model,domain,requests,spearman
+gemma-27,books,2.0,
+gemma-27,real_laptops,5.0,0.0
+gemma-27,synthetic_cars,10.0,-0.309090909090909
+gemma-27,synthetic_laptops,5.0,-0.8999999999999998
+olmo-32,books,2.0,
+olmo-32,real_laptops,5.0,0.39999999999999997
+olmo-32,synthetic_cars,9.0,-0.5
+olmo-32,synthetic_laptops,5.0,-0.7
+qwen-32,books,3.0,
+qwen-32,synthetic_laptops,5.0,-0.6
+qwen-72,books,2.0,
+qwen-72,real_laptops,5.0,0.0
+qwen-72,synthetic_cars,10.0,-0.32121212121212117
+qwen-72,synthetic_laptops,5.0,-0.8999999999999998

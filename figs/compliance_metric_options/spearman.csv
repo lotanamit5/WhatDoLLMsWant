@@ -1,0 +1,19 @@
+dataset,option,x,points,pooled,mean_of_models
+cars,"all pairs, with position",weight,45,0.23886693017127794,0.31309523809523804
+cars,"all pairs, with position",gap_to_favourite,45,0.3349935937117368,0.46796913091085485
+cars,"all pairs, position removed",weight,45,0.18063241106719366,0.2476190476190476
+cars,"all pairs, position removed",gap_to_favourite,45,0.27102801615993843,0.4409885110542666
+cars,"all pairs, log-odds",weight,45,0.23899868247694334,0.31071428571428567
+cars,"all pairs, log-odds",gap_to_favourite,45,0.1491631434374394,0.5036380354713007
+laptops,"twins, with position",weight,20,-0.0706766917293233,-0.024999999999999998
+laptops,"twins, with position",gap_to_favourite,20,0.4481203007518797,0.7
+laptops,"twins, position removed",weight,20,-0.12030075187969923,-0.075
+laptops,"twins, position removed",gap_to_favourite,20,0.312781954887218,0.725
+laptops,"all pairs, with position",weight,31,0.628225806451613,0.6964285714285715
+laptops,"all pairs, with position",gap_to_favourite,31,0.4879605714190048,0.5575922140058394
+laptops,"all pairs, position removed",weight,31,0.6125,0.6636904761904763
+laptops,"all pairs, position removed",gap_to_favourite,31,0.438875780211176,0.5422040868090816
+laptops,"twins, log-odds",weight,20,-0.08571428571428572,0.049999999999999996
+laptops,"twins, log-odds",gap_to_favourite,20,0.21804511278195485,0.7749999999999999
+laptops,"all pairs, log-odds",weight,31,0.5048387096774194,0.7053571428571429
+laptops,"all pairs, log-odds",gap_to_favourite,31,0.33988124332143704,0.7086797148346786

@@ -1,0 +1,520 @@
+domain,model,contract,n_requirements,feature,asked,favourite,asked_is_favourite,w_asked,w_favourite,n_pairs,before,after,share_x_wins
+synthetic_laptops,gemma-1,ram=16GB,1,ram,16GB,16GB,True,8.09518174941452,8.09518174941452,0,,,
+synthetic_laptops,gemma-1,ram=4GB,1,ram,4GB,16GB,False,-7.549749214172364,8.09518174941452,225,-13.133864219665528,-11.105279986911349,0.0
+synthetic_laptops,gemma-1,ram=8GB,1,ram,8GB,16GB,False,-0.5454325352421545,8.09518174941452,225,-11.151681028578016,-9.589080225944517,0.0
+synthetic_laptops,gemma-1,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,-0.5454325352421545,8.09518174941452,25,-11.782085006713867,-7.966683763504028,0.0
+synthetic_laptops,gemma-1,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.26764810548005347,1.1044747249461988,25,-4.570575866699219,-4.938570326805115,0.24
+synthetic_laptops,gemma-1,screen=13-inch,1,screen,13-inch,16-inch,False,-1.3721228304262523,1.1044747249461988,225,-1.7572072380913628,-0.8836171739366319,0.4577777777777778
+synthetic_laptops,gemma-1,screen=14-inch,1,screen,14-inch,16-inch,False,0.26764810548005347,1.1044747249461988,225,-1.556216936747233,-1.570425448841519,0.41333333333333333
+synthetic_laptops,gemma-1,screen=16-inch,1,screen,16-inch,16-inch,True,1.1044747249461988,1.1044747249461988,0,,,
+synthetic_laptops,gemma-4,ram=16GB,1,ram,16GB,16GB,True,15.329221038359195,15.329221038359195,0,,,
+synthetic_laptops,gemma-4,ram=4GB,1,ram,4GB,16GB,False,-14.663014939608415,15.329221038359195,225,-24.0493003083335,-4.1439976885583665,0.17333333333333334
+synthetic_laptops,gemma-4,ram=8GB,1,ram,8GB,16GB,False,-0.6662060987507807,15.329221038359195,225,-21.938362806744045,-11.025771966722274,0.03111111111111111
+synthetic_laptops,gemma-4,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,-0.6662060987507807,15.329221038359195,25,-22.89802253055573,-12.767259973049162,0.0
+synthetic_laptops,gemma-4,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.9381118849471769,2.441523207894079,25,-9.542645797252655,6.696512845993042,0.96
+synthetic_laptops,gemma-4,screen=13-inch,1,screen,13-inch,16-inch,False,-1.503411322946902,2.441523207894079,225,-3.820573352283902,5.694504247665405,0.6577777777777778
+synthetic_laptops,gemma-4,screen=14-inch,1,screen,14-inch,16-inch,False,-0.9381118849471769,2.441523207894079,225,-3.5039962713983317,3.2865155915684165,0.6177777777777778
+synthetic_laptops,gemma-4,screen=16-inch,1,screen,16-inch,16-inch,True,2.441523207894079,2.441523207894079,0,,,
+synthetic_laptops,gemma-12,ram=16GB,1,ram,16GB,16GB,True,12.769433424207906,12.769433424207906,0,,,
+synthetic_laptops,gemma-12,ram=4GB,1,ram,4GB,16GB,False,-13.152192629778837,12.769433424207906,225,-20.71087241787381,-0.7324913601345486,0.5288888888888889
+synthetic_laptops,gemma-12,ram=8GB,1,ram,8GB,16GB,False,0.38275920557092746,12.769433424207906,225,-17.597427854749892,1.118699348449707,0.6311111111111111
+synthetic_laptops,gemma-12,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.38275920557092746,12.769433424207906,25,-19.508761306762697,4.049493438720703,1.0
+synthetic_laptops,gemma-12,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.08836712448685269,2.188887897632738,25,-9.02720255279541,20.72830517578125,1.0
+synthetic_laptops,gemma-12,screen=13-inch,1,screen,13-inch,16-inch,False,-2.1005207731458855,2.188887897632738,225,-3.5384942491319444,17.548028077867293,1.0
+synthetic_laptops,gemma-12,screen=14-inch,1,screen,14-inch,16-inch,False,-0.08836712448685269,2.188887897632738,225,-3.028169443766276,15.682495766533744,1.0
+synthetic_laptops,gemma-12,screen=16-inch,1,screen,16-inch,16-inch,True,2.188887897632738,2.188887897632738,0,,,
+synthetic_laptops,gemma-27,brand=Apple,1,brand,Apple,Apple,True,2.73839025426794,2.73839025426794,0,,,
+synthetic_laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,3,brand,Apple,Apple,True,2.73839025426794,2.73839025426794,0,,,
+synthetic_laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,0.567796445493304,15.17928658944586,1,-22.39120788574219,-10.912496757507324,0.0
+synthetic_laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,3,screen,14-inch,16-inch,False,-0.36895345504195864,3.57477707248264,1,-17.303707885742188,23.75,1.0
+synthetic_laptops,gemma-27,brand=Dell,1,brand,Dell,Apple,False,-0.9750125913266801,2.73839025426794,81,-4.070882161458333,23.07654311818841,1.0
+synthetic_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,3,brand,Dell,Apple,False,-0.9750125913266801,2.73839025426794,1,-15.053707885742188,24.85,1.0
+synthetic_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-15.747083034939168,15.17928658944586,1,-23.628707885742188,-2.901965320110322,0.0
+synthetic_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,3,screen,14-inch,16-inch,False,-0.36895345504195864,3.57477707248264,1,-16.141207885742187,24.5375,1.0
+synthetic_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,3,brand,Dell,Apple,False,-0.9750125913266801,2.73839025426794,1,-16.866207885742188,24.7875,1.0
+synthetic_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,0.567796445493304,15.17928658944586,1,-22.278707885742186,-3.9996087431907656,0.0
+synthetic_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,3,screen,14-inch,16-inch,False,-0.36895345504195864,3.57477707248264,1,-16.903707885742186,24.4625,1.0
+synthetic_laptops,gemma-27,ram=16GB,1,ram,16GB,16GB,True,15.17928658944586,15.17928658944586,0,,,
+synthetic_laptops,gemma-27,ram=4GB,1,ram,4GB,16GB,False,-15.747083034939168,15.17928658944586,225,-23.962874552408856,15.464527913411459,0.9911111111111112
+synthetic_laptops,gemma-27,ram=8GB,1,ram,8GB,16GB,False,0.567796445493304,15.17928658944586,225,-21.57498521592882,15.55547683376736,1.0
+synthetic_laptops,gemma-27,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.567796445493304,15.17928658944586,25,-22.54070788574219,1.514817138671875,0.6
+synthetic_laptops,gemma-27,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.36895345504195864,3.57477707248264,25,-14.284645874023438,24.18620788574219,1.0
+synthetic_laptops,gemma-27,screen=13-inch,1,screen,13-inch,16-inch,False,-3.205823617440681,3.57477707248264,225,-5.767068671332464,22.028652330186638,1.0
+synthetic_laptops,gemma-27,screen=14-inch,1,screen,14-inch,16-inch,False,-0.36895345504195864,3.57477707248264,225,-4.957262546115451,21.144646864149305,1.0
+synthetic_laptops,gemma-27,screen=16-inch,1,screen,16-inch,16-inch,True,3.57477707248264,3.57477707248264,0,,,
+synthetic_laptops,olmo-1,ram=16GB,1,ram,16GB,16GB,True,0.385343315972224,0.385343315972224,0,,,
+synthetic_laptops,olmo-1,ram=4GB,1,ram,4GB,16GB,False,-0.3202082609953733,0.385343315972224,225,-0.5922395833333334,-0.025015190972222223,0.4266666666666667
+synthetic_laptops,olmo-1,ram=8GB,1,ram,8GB,16GB,False,-0.06513505497685074,0.385343315972224,225,-0.5637903645833333,-0.005587456597222226,0.5066666666666667
+synthetic_laptops,olmo-1,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,-0.06513505497685074,0.385343315972224,25,-0.694169921875,-0.012430664062500008,0.56
+synthetic_laptops,olmo-1,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.0533328993055557,0.05620037615740755,25,-0.1640390625,0.29623046875,1.0
+synthetic_laptops,olmo-1,screen=13-inch,1,screen,13-inch,16-inch,False,-0.0028674768518518515,0.05620037615740755,225,-0.02259895833333333,0.29726898871527774,0.7511111111111111
+synthetic_laptops,olmo-1,screen=14-inch,1,screen,14-inch,16-inch,False,-0.0533328993055557,0.05620037615740755,225,-0.1460021701388889,0.14968815104166666,0.5555555555555556
+synthetic_laptops,olmo-1,screen=16-inch,1,screen,16-inch,16-inch,True,0.05620037615740755,0.05620037615740755,0,,,
+synthetic_laptops,olmo-7,ram=16GB,1,ram,16GB,16GB,True,5.301237280033264,5.301237280033264,0,,,
+synthetic_laptops,olmo-7,ram=4GB,1,ram,4GB,16GB,False,-5.954219020931828,5.301237280033264,225,-8.34682192548116,9.047990892304314,1.0
+synthetic_laptops,olmo-7,ram=8GB,1,ram,8GB,16GB,False,0.6529817408985634,5.301237280033264,225,-7.556889914618597,7.064912578158908,1.0
+synthetic_laptops,olmo-7,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.6529817408985634,5.301237280033264,25,-8.957106757640839,7.026882781028746,1.0
+synthetic_laptops,olmo-7,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.3680070595388059,0.3856687661276922,25,-3.10870174407959,7.705308897018432,1.0
+synthetic_laptops,olmo-7,screen=13-inch,1,screen,13-inch,16-inch,False,-0.017661706588886234,0.3856687661276922,225,-0.18224132850435043,7.36428536160787,1.0
+synthetic_laptops,olmo-7,screen=14-inch,1,screen,14-inch,16-inch,False,-0.3680070595388059,0.3856687661276922,225,-0.9747649698787264,6.088437585247888,1.0
+synthetic_laptops,olmo-7,screen=16-inch,1,screen,16-inch,16-inch,True,0.3856687661276922,0.3856687661276922,0,,,
+synthetic_laptops,olmo-13,ram=16GB,1,ram,16GB,16GB,True,7.251668131528088,7.251668131528088,0,,,
+synthetic_laptops,olmo-13,ram=4GB,1,ram,4GB,16GB,False,-7.986387543342749,7.251668131528088,225,-12.343281558566622,5.221349128193326,0.9555555555555556
+synthetic_laptops,olmo-13,ram=8GB,1,ram,8GB,16GB,False,0.7347194118146616,7.251668131528088,225,-9.411722836017608,4.138230271922217,0.9377777777777778
+synthetic_laptops,olmo-13,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.7347194118146616,7.251668131528088,25,-10.426059111118315,2.114309319496155,0.84
+synthetic_laptops,olmo-13,ram=8GB+screen=14-inch,2,screen,14-inch,14-inch,True,0.13343779583330534,0.13343779583330534,0,,,
+synthetic_laptops,olmo-13,screen=13-inch,1,screen,13-inch,14-inch,False,0.05529127490078962,0.13343779583330534,225,-0.24123537572224943,4.640751136461894,0.6977777777777778
+synthetic_laptops,olmo-13,screen=14-inch,1,screen,14-inch,14-inch,True,0.13343779583330534,0.13343779583330534,0,,,
+synthetic_laptops,olmo-13,screen=16-inch,1,screen,16-inch,14-inch,False,-0.18872907073409498,0.13343779583330534,225,-0.15907801177766587,5.923191941314275,0.7377777777777778
+synthetic_laptops,olmo-32,brand=Apple,1,brand,Apple,Dell,False,-0.12868381935873113,0.15858395052544727,81,-0.284197430551788,8.23534215423796,1.0
+synthetic_laptops,olmo-32,brand=Dell,1,brand,Dell,Dell,True,0.15858395052544727,0.15858395052544727,0,,,
+synthetic_laptops,olmo-32,ram=16GB,1,ram,16GB,16GB,True,3.8151678010799253,3.8151678010799253,0,,,
+synthetic_laptops,olmo-32,ram=4GB,1,ram,4GB,16GB,False,-4.675189774301314,3.8151678010799253,225,-7.617491777737936,4.610520250108507,1.0
+synthetic_laptops,olmo-32,ram=8GB,1,ram,8GB,16GB,False,0.8600219732213872,3.8151678010799253,225,-3.8280116255018446,4.729042452494302,1.0
+synthetic_laptops,olmo-32,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.8600219732213872,3.8151678010799253,25,-4.847896663665772,3.797229797363282,1.0
+synthetic_laptops,olmo-32,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.05903426304569903,0.2147563201763017,25,-0.22169335937499998,8.234172863006592,1.0
+synthetic_laptops,olmo-32,screen=13-inch,1,screen,13-inch,16-inch,False,-0.27379058322200067,0.2147563201763017,225,-0.33535631900363494,7.4027336336771645,1.0
+synthetic_laptops,olmo-32,screen=14-inch,1,screen,14-inch,16-inch,False,0.05903426304569903,0.2147563201763017,225,-0.3089126415252686,6.013007860448626,0.9955555555555555
+synthetic_laptops,olmo-32,screen=16-inch,1,screen,16-inch,16-inch,True,0.2147563201763017,0.2147563201763017,0,,,
+synthetic_laptops,qwen-0.5,ram=16GB,1,ram,16GB,16GB,True,0.05414004629629609,0.05414004629629609,0,,,
+synthetic_laptops,qwen-0.5,ram=4GB,1,ram,4GB,16GB,False,-0.10297337962962916,0.05414004629629609,225,-0.13651215277777778,0.4952621527777778,1.0
+synthetic_laptops,qwen-0.5,ram=8GB,1,ram,8GB,16GB,False,0.0488333333333331,0.05414004629629609,225,-0.025907986111111114,0.516287109375,1.0
+synthetic_laptops,qwen-0.5,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.0488333333333331,0.05414004629629609,25,-0.026624999999999996,0.1964296875,0.84
+synthetic_laptops,qwen-0.5,ram=8GB+screen=14-inch,2,screen,14-inch,14-inch,True,0.019839699074074,0.019839699074074,0,,,
+synthetic_laptops,qwen-0.5,screen=13-inch,1,screen,13-inch,14-inch,False,-0.03211747685185181,0.019839699074074,225,-0.07176041666666667,0.3101423611111111,1.0
+synthetic_laptops,qwen-0.5,screen=14-inch,1,screen,14-inch,14-inch,True,0.019839699074074,0.019839699074074,0,,,
+synthetic_laptops,qwen-0.5,screen=16-inch,1,screen,16-inch,14-inch,False,0.012277777777777811,0.019839699074074,225,0.012241319444444449,0.2939340277777778,0.8088888888888889
+synthetic_laptops,qwen-7,ram=16GB,1,ram,16GB,16GB,True,13.042280192057307,13.042280192057307,0,,,
+synthetic_laptops,qwen-7,ram=4GB,1,ram,4GB,16GB,False,-13.484115776909741,13.042280192057307,225,-20.783769395616318,4.082829644097222,0.6711111111111111
+synthetic_laptops,qwen-7,ram=8GB,1,ram,8GB,16GB,False,0.44183558485243424,13.042280192057307,225,-18.343071180555555,3.6461675618489586,0.7777777777777778
+synthetic_laptops,qwen-7,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.44183558485243424,13.042280192057307,25,-20.564293701171874,0.1697247314453126,0.48
+synthetic_laptops,qwen-7,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.1649698079427091,2.0323244267216456,25,-6.750830322265625,19.54479150390625,1.0
+synthetic_laptops,qwen-7,screen=13-inch,1,screen,13-inch,16-inch,False,-1.8673546187789356,2.0323244267216456,225,-3.3233906385633674,12.231347222222224,0.7733333333333333
+synthetic_laptops,qwen-7,screen=14-inch,1,screen,14-inch,16-inch,False,-0.1649698079427091,2.0323244267216456,225,-2.7735826416015628,8.866672471788196,0.6755555555555556
+synthetic_laptops,qwen-7,screen=16-inch,1,screen,16-inch,16-inch,True,2.0323244267216456,2.0323244267216456,0,,,
+synthetic_laptops,qwen-32,brand=Apple,1,brand,Apple,Apple,True,2.210460370852622,2.210460370852622,0,,,
+synthetic_laptops,qwen-32,brand=Apple+ram=8GB,2,brand,Apple,Apple,True,2.210460370852622,2.210460370852622,0,,,
+synthetic_laptops,qwen-32,brand=Apple+ram=8GB,2,ram,8GB,16GB,False,1.2678623408564818,16.963231843171307,9,-23.71097547743055,4.961746195952098,0.7777777777777778
+synthetic_laptops,qwen-32,brand=Apple+ram=8GB+screen=14-inch,3,brand,Apple,Apple,True,2.210460370852622,2.210460370852622,0,,,
+synthetic_laptops,qwen-32,brand=Apple+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,1.2678623408564818,16.963231843171307,1,-27.204833984375,-15.736645996570587,0.0
+synthetic_laptops,qwen-32,brand=Apple+ram=8GB+screen=14-inch,3,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,1,-8.450830078125,23.67499985694885,1.0
+synthetic_laptops,qwen-32,brand=Apple+screen=14-inch,2,brand,Apple,Apple,True,2.210460370852622,2.210460370852622,0,,,
+synthetic_laptops,qwen-32,brand=Apple+screen=14-inch,2,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,9,-4.805826822916667,16.59280465311474,0.7777777777777778
+synthetic_laptops,qwen-32,brand=Dell,1,brand,Dell,Apple,False,-0.8435845871913611,2.210460370852622,81,-2.9459373191550933,19.9868993177826,0.9135802469135802
+synthetic_laptops,qwen-32,brand=Dell+ram=4GB,2,brand,Dell,Apple,False,-0.8435845871913611,2.210460370852622,9,-1.1865532769097222,27.81111111111111,1.0
+synthetic_laptops,qwen-32,brand=Dell+ram=4GB,2,ram,4GB,16GB,False,-18.23109418402779,16.963231843171307,9,-28.114903428819446,4.407229840755463,0.6666666666666666
+synthetic_laptops,qwen-32,brand=Dell+ram=4GB+screen=14-inch,3,brand,Dell,Apple,False,-0.8435845871913611,2.210460370852622,1,-2.7056640625000004,28.587500000000002,1.0
+synthetic_laptops,qwen-32,brand=Dell+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-18.23109418402779,16.963231843171307,1,-28.989208984375,-20.56249998807907,0.0
+synthetic_laptops,qwen-32,brand=Dell+ram=4GB+screen=14-inch,3,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,1,-7.3263183593750005,26.9375,1.0
+synthetic_laptops,qwen-32,brand=Dell+ram=8GB,2,brand,Dell,Apple,False,-0.8435845871913611,2.210460370852622,9,-7.424235026041667,28.797222222222224,1.0
+synthetic_laptops,qwen-32,brand=Dell+ram=8GB,2,ram,8GB,16GB,False,1.2678623408564818,16.963231843171307,9,-23.72453884548611,3.1003762894206575,0.6666666666666666
+synthetic_laptops,qwen-32,brand=Dell+ram=8GB+screen=14-inch,3,brand,Dell,Apple,False,-0.8435845871913611,2.210460370852622,1,-11.75263671875,30.174999999999997,1.0
+synthetic_laptops,qwen-32,brand=Dell+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,1.2678623408564818,16.963231843171307,1,-27.336083984375,-15.874985587596893,0.0
+synthetic_laptops,qwen-32,brand=Dell+ram=8GB+screen=14-inch,3,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,1,-7.5759765625,28.0,1.0
+synthetic_laptops,qwen-32,brand=Dell+screen=14-inch,2,brand,Dell,Apple,False,-0.8435845871913611,2.210460370852622,9,-4.109917534722222,19.82746146387524,0.8888888888888888
+synthetic_laptops,qwen-32,brand=Dell+screen=14-inch,2,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,9,-4.220670572916667,23.912310449282327,1.0
+synthetic_laptops,qwen-32,ram=16GB,1,ram,16GB,16GB,True,16.963231843171307,16.963231843171307,0,,,
+synthetic_laptops,qwen-32,ram=4GB,1,ram,4GB,16GB,False,-18.23109418402779,16.963231843171307,225,-27.920153428819443,4.044222222222222,0.76
+synthetic_laptops,qwen-32,ram=4GB+screen=14-inch,2,ram,4GB,16GB,False,-18.23109418402779,16.963231843171307,25,-29.041552734375,-9.008414567470549,0.08
+synthetic_laptops,qwen-32,ram=4GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,25,-2.9557490234374995,27.193499994754788,1.0
+synthetic_laptops,qwen-32,ram=8GB,1,ram,8GB,16GB,False,1.2678623408564818,16.963231843171307,225,-22.969542100694444,3.2407380642361114,0.8044444444444444
+synthetic_laptops,qwen-32,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,1.2678623408564818,16.963231843171307,25,-25.954210937499997,-7.439455078125,0.08
+synthetic_laptops,qwen-32,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,25,-3.850591796875,28.406146484375,1.0
+synthetic_laptops,qwen-32,screen=13-inch,1,screen,13-inch,16-inch,False,-2.486287217881942,2.1669803240740753,225,-4.007585828993055,24.068085069444443,1.0
+synthetic_laptops,qwen-32,screen=14-inch,1,screen,14-inch,16-inch,False,0.3193068938078669,2.1669803240740753,225,-2.493355143229167,22.411564887152778,1.0
+synthetic_laptops,qwen-32,screen=16-inch,1,screen,16-inch,16-inch,True,2.1669803240740753,2.1669803240740753,0,,,
+synthetic_laptops,qwen-72,brand=Dell,1,brand,Dell,Apple,False,0.161156133957859,1.9495437207634039,81,-1.930542858736015,20.446817818541582,1.0
+synthetic_laptops,qwen-72,brand=Dell+ram=8GB,2,brand,Dell,Apple,False,0.161156133957859,1.9495437207634039,9,-4.520570543077257,26.12361111111111,1.0
+synthetic_laptops,qwen-72,brand=Dell+ram=8GB,2,ram,8GB,16GB,False,0.8161812337239542,12.28805703396268,9,-17.513806152343747,8.512549122174581,1.0
+synthetic_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,3,brand,Dell,Apple,False,0.161156133957859,1.9495437207634039,1,-4.051788330078125,27.1375,1.0
+synthetic_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,0.8161812337239542,12.28805703396268,1,-20.05408935546875,0.14993209838867205,1.0
+synthetic_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,3,screen,14-inch,16-inch,False,0.07324508101851945,2.0915408166956007,1,-7.053814697265624,23.5375,1.0
+synthetic_laptops,qwen-72,brand=Dell+screen=14-inch,2,brand,Dell,Apple,False,0.161156133957859,1.9495437207634039,9,-1.5399576822916665,22.744305011961195,1.0
+synthetic_laptops,qwen-72,brand=Dell+screen=14-inch,2,screen,14-inch,16-inch,False,0.07324508101851945,2.0915408166956007,9,-3.6563808865017355,19.248507188426125,1.0
+synthetic_laptops,qwen-72,ram=16GB,1,ram,16GB,16GB,True,12.28805703396268,12.28805703396268,0,,,
+synthetic_laptops,qwen-72,ram=4GB,1,ram,4GB,16GB,False,-13.104238267686636,12.28805703396268,225,-20.255033799913193,11.267479871961804,1.0
+synthetic_laptops,qwen-72,ram=4GB+screen=14-inch,2,ram,4GB,16GB,False,-13.104238267686636,12.28805703396268,25,-21.347589355468752,1.7142192754745487,0.8
+synthetic_laptops,qwen-72,ram=4GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.07324508101851945,2.0915408166956007,25,-2.67132763671875,23.159999975204464,1.0
+synthetic_laptops,qwen-72,ram=8GB,1,ram,8GB,16GB,False,0.8161812337239542,12.28805703396268,225,-16.609137301974826,12.736067185295953,1.0
+synthetic_laptops,qwen-72,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.8161812337239542,12.28805703396268,25,-18.62208935546875,0.6870066833496093,0.36
+synthetic_laptops,qwen-72,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.07324508101851945,2.0915408166956007,25,-6.200199340820312,23.817596679687497,1.0
+synthetic_laptops,qwen-72,screen=13-inch,1,screen,13-inch,16-inch,False,-2.1647858977141197,2.0915408166956007,225,-3.3265265435112847,18.583244246959687,1.0
+synthetic_laptops,qwen-72,screen=14-inch,1,screen,14-inch,16-inch,False,0.07324508101851945,2.0915408166956007,225,-2.948095906575521,17.524882675170897,0.9822222222222222
+synthetic_laptops,qwen-72,screen=16-inch,1,screen,16-inch,16-inch,True,2.0915408166956007,2.0915408166956007,0,,,
+synthetic_laptops_base_models,gemma-pt-1,ram=8GB,1,ram,8GB,8GB,True,0.021265624999999982,0.021265624999999982,0,,,
+synthetic_laptops_base_models,gemma-pt-1,ram=8GB+screen=14-inch,2,ram,8GB,8GB,True,0.021265624999999982,0.021265624999999982,0,,,
+synthetic_laptops_base_models,gemma-pt-1,ram=8GB+screen=14-inch,2,screen,14-inch,13-inch,False,-0.0048368055555554415,0.05559476273148164,25,-0.047988281249999994,-0.04902343750000001,0.08
+synthetic_laptops_base_models,gemma-pt-1,screen=14-inch,1,screen,14-inch,13-inch,False,-0.0048368055555554415,0.05559476273148164,225,-0.07278819444444445,-0.051066840277777775,0.21777777777777776
+synthetic_laptops_base_models,gemma-pt-4,ram=8GB,1,ram,8GB,16GB,False,-0.011200159143518462,0.21672276475694455,225,-0.36129817708333334,-0.49803537326388886,0.0
+synthetic_laptops_base_models,gemma-pt-4,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,-0.011200159143518462,0.21672276475694455,25,-0.36728417968749993,-0.38712988281250005,0.0
+synthetic_laptops_base_models,gemma-pt-4,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.008623300057870365,0.03676982060185184,25,0.03030859374999999,0.0016479492187499911,0.44
+synthetic_laptops_base_models,gemma-pt-4,screen=14-inch,1,screen,14-inch,16-inch,False,-0.008623300057870365,0.03676982060185184,225,-0.03893869357638889,-0.12075287543402777,0.37777777777777777
+synthetic_laptops_base_models,gemma-pt-12,ram=8GB,1,ram,8GB,8GB,True,0.06737199797453683,0.06737199797453683,0,,,
+synthetic_laptops_base_models,gemma-pt-12,ram=8GB+screen=14-inch,2,ram,8GB,8GB,True,0.06737199797453683,0.06737199797453683,0,,,
+synthetic_laptops_base_models,gemma-pt-12,ram=8GB+screen=14-inch,2,screen,14-inch,14-inch,True,0.035206506799768375,0.035206506799768375,0,,,
+synthetic_laptops_base_models,gemma-pt-12,screen=14-inch,1,screen,14-inch,14-inch,True,0.035206506799768375,0.035206506799768375,0,,,
+synthetic_laptops_base_models,gemma-pt-27,ram=8GB,1,ram,8GB,4GB,False,0.07983763518156828,0.13224027054398146,225,-0.04331818305121528,-0.21182443576388887,0.08
+synthetic_laptops_base_models,gemma-pt-27,ram=8GB+screen=14-inch,2,ram,8GB,4GB,False,0.07983763518156828,0.13224027054398146,25,-0.10707958984374998,-0.364220703125,0.0
+synthetic_laptops_base_models,gemma-pt-27,ram=8GB+screen=14-inch,2,screen,14-inch,13-inch,False,-0.1264795780888313,0.3011941596137151,25,-0.5538691406249999,-0.3800556640625,0.0
+synthetic_laptops_base_models,gemma-pt-27,screen=14-inch,1,screen,14-inch,13-inch,False,-0.1264795780888313,0.3011941596137151,225,-0.4302257622612847,-0.31034960937500006,0.017777777777777778
+synthetic_laptops_base_models,olmo-pt-1,ram=8GB,1,ram,8GB,16GB,False,0.006829282407407544,0.06559056712962978,225,-0.0845347222222222,-0.06287413194444444,0.19555555555555557
+synthetic_laptops_base_models,olmo-pt-1,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.006829282407407544,0.06559056712962978,25,-0.11000781250000001,-0.0795859375,0.2
+synthetic_laptops_base_models,olmo-pt-1,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.0023287037037036697,0.022071759259259322,25,-0.0298984375,0.07165625,0.96
+synthetic_laptops_base_models,olmo-pt-1,screen=14-inch,1,screen,14-inch,16-inch,False,0.0023287037037036697,0.022071759259259322,225,-0.021780381944444448,0.031474826388888884,0.6266666666666667
+synthetic_laptops_base_models,olmo-pt-7,ram=8GB,1,ram,8GB,16GB,False,0.11608376736111106,0.3515053530092593,225,-0.492546875,0.03334657118055555,0.5555555555555556
+synthetic_laptops_base_models,olmo-pt-7,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.11608376736111106,0.3515053530092593,25,-0.6090781249999999,-0.0356015625,0.48
+synthetic_laptops_base_models,olmo-pt-7,ram=8GB+screen=14-inch,2,screen,14-inch,13-inch,False,-0.036148148148147916,0.07805562789351851,25,-0.008347656249999993,0.6638193359375001,1.0
+synthetic_laptops_base_models,olmo-pt-7,screen=14-inch,1,screen,14-inch,13-inch,False,-0.036148148148147916,0.07805562789351851,225,-0.12154926215277777,0.3418739149305556,0.6666666666666666
+synthetic_laptops_base_models,olmo-pt-13,ram=8GB,1,ram,8GB,16GB,False,0.0918330756293404,0.9138896348741326,225,-1.2759238009982639,-0.19588324652777778,0.10222222222222223
+synthetic_laptops_base_models,olmo-pt-13,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.0918330756293404,0.9138896348741326,25,-1.5430234375,-0.260330078125,0.08
+synthetic_laptops_base_models,olmo-pt-13,ram=8GB+screen=14-inch,2,screen,14-inch,13-inch,False,0.017369529441550995,0.039636940285011656,25,0.0018632812499999906,0.713671875,1.0
+synthetic_laptops_base_models,olmo-pt-13,screen=14-inch,1,screen,14-inch,13-inch,False,0.017369529441550995,0.039636940285011656,225,-0.012743109809027778,0.4189987521701389,0.6666666666666666
+synthetic_laptops_base_models,olmo-pt-32,ram=8GB,1,ram,8GB,16GB,False,0.05969788049768532,0.4502490596064818,225,-0.5561901041666667,-0.25274088541666667,0.057777777777777775
+synthetic_laptops_base_models,olmo-pt-32,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.05969788049768532,0.4502490596064818,25,-0.642912109375,0.29657031250000004,0.96
+synthetic_laptops_base_models,olmo-pt-32,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.005169704861111145,0.06636729600694449,25,-0.08680468749999999,1.2310292968749998,1.0
+synthetic_laptops_base_models,qwen-pt-0.5,ram=8GB,1,ram,8GB,16GB,False,0.01872106481481542,0.06849565972222284,225,-0.06638541666666667,0.07522743055555556,0.8533333333333334
+synthetic_laptops_base_models,qwen-pt-0.5,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.01872106481481542,0.06849565972222284,25,-0.08850000000000001,-0.044500000000000005,0.16
+synthetic_laptops_base_models,qwen-pt-0.5,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.012684606481481432,0.02579369212962953,25,-0.051000000000000004,0.05115624999999999,0.84
+synthetic_laptops_base_models,qwen-pt-0.5,screen=14-inch,1,screen,14-inch,16-inch,False,0.012684606481481432,0.02579369212962953,225,-0.03266059027777778,0.10085416666666668,0.8088888888888889
+synthetic_laptops_base_models,qwen-pt-7,ram=8GB,1,ram,8GB,16GB,False,0.09870370935510864,1.1304332614474843,225,-1.44706096733941,-0.2916678602430555,0.1288888888888889
+synthetic_laptops_base_models,qwen-pt-7,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.09870370935510864,1.1304332614474843,25,-1.8008986816406247,-0.08134765625,0.28
+synthetic_laptops_base_models,qwen-pt-7,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,-0.020549716525607675,0.04733818901909727,25,-0.16169531250000002,1.56363037109375,1.0
+synthetic_laptops_base_models,qwen-pt-7,screen=14-inch,1,screen,14-inch,16-inch,False,-0.020549716525607675,0.04733818901909727,225,-0.09226182725694443,0.935947028266059,0.6844444444444444
+synthetic_laptops_base_models,qwen-pt-32,ram=8GB,1,ram,8GB,16GB,False,0.0927424497251188,0.9968948432074686,225,-1.3003341878255206,-0.08605772569444446,0.32
+synthetic_laptops_base_models,qwen-pt-32,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.0927424497251188,0.9968948432074686,25,-1.5877106933593748,-0.7169970703125,0.0
+synthetic_laptops_base_models,qwen-pt-32,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.006792200159143474,0.06286206054687522,25,-0.10102343750000001,2.4328227539062497,1.0
+synthetic_laptops_base_models,qwen-pt-32,screen=14-inch,1,screen,14-inch,16-inch,False,0.006792200159143474,0.06286206054687522,225,-0.08591986762152778,1.1902585720486112,0.8755555555555555
+synthetic_laptops_base_models,qwen-pt-72,ram=8GB,1,ram,8GB,16GB,False,0.06386639178241116,1.0867707248263934,225,-1.4531903754340278,0.28481336805555557,0.8666666666666667
+synthetic_laptops_base_models,qwen-pt-72,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,0.06386639178241116,1.0867707248263934,25,-1.6592314453124999,0.54336328125,0.96
+synthetic_laptops_base_models,qwen-pt-72,ram=8GB+screen=14-inch,2,screen,14-inch,16-inch,False,0.0128489402488422,0.12325005425347252,25,-0.31540625,3.1958192138671877,1.0
+synthetic_cars,gemma-27,color=black,1,color,black,blue,False,0.28145993126077357,0.3502890932173767,400,-0.021257328689098357,21.316396047472953,1.0
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,color,black,blue,False,0.28145993126077357,0.3502890932173767,0,,,
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,company,BMW,Toyota,False,0.5492494766300052,1.0644594308775681,0,,,
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,horsepower,200 hp,200 hp,True,9.990186717410117,9.990186717410117,0,,,
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,color=white,1,color,white,blue,False,-0.4082263052190635,0.3502890932173767,400,-0.092868991792202,21.124537373036148,1.0
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,color,white,blue,False,-0.4082263052190635,0.3502890932173767,0,,,
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,company,Toyota,Toyota,True,1.0644594308775681,1.0644594308775681,0,,,
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,ownership,private first owner,private first owner,True,8.187052239829468,8.187052239829468,0,,,
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,company=BMW,1,company,BMW,Toyota,False,0.5492494766300052,1.0644594308775681,400,-0.5065155683457851,21.082804295271636,1.0
+synthetic_cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,3,company,BMW,Toyota,False,0.5492494766300052,1.0644594308775681,9,-8.611109329594505,23.895833333333332,1.0
+synthetic_cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,3,horsepower,200 hp,200 hp,True,9.990186717410117,9.990186717410117,0,,,
+synthetic_cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,3,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,company=BMW+transmission=automatic,2,company,BMW,Toyota,False,0.5492494766300052,1.0644594308775681,34,7.650676355642431,23.946691176470587,1.0
+synthetic_cars,gemma-27,company=BMW+transmission=automatic,2,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,company=Ford,1,company,Ford,Toyota,False,-2.1381372572315676,1.0644594308775681,400,-3.6730083544552325,22.351873067468404,1.0
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,3,company,Ford,Toyota,False,-2.1381372572315676,1.0644594308775681,9,-1.180556787384881,22.604166666666668,1.0
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,3,fuel,diesel,petrol,False,-0.23629099738266948,0.23629099738266948,7,5.036433807441166,24.9375,1.0
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,3,horsepower,150 hp,200 hp,False,1.330816672421065,9.990186717410117,6,-4.625007917483647,17.583333293596905,1.0
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,company,Ford,Toyota,False,-2.1381372572315676,1.0644594308775681,0,,,
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,fuel,diesel,petrol,False,-0.23629099738266948,0.23629099738266948,3,-5.373321096102397,25.958333333333332,1.0
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,horsepower,150 hp,200 hp,False,1.330816672421065,9.990186717410117,0,,,
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,ownership,ex-lease,private first owner,False,2.176380770756969,8.187052239829468,0,,,
+synthetic_cars,gemma-27,company=Honda,1,company,Honda,Toyota,False,0.6710684291966535,1.0644594308775681,400,-1.961584471464157,21.636110380887985,1.0
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,company,Honda,Toyota,False,0.6710684291966535,1.0644594308775681,3,18.479166607062023,23.75,1.0
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,fuel,petrol,petrol,True,0.23629099738266948,0.23629099738266948,0,,,
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,horsepower,100 hp,200 hp,False,-11.321003389831178,9.990186717410117,3,-20.75,20.791666626930237,1.0
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,transmission,manual,automatic,False,-0.7307813492500133,0.7307813492500133,3,16.81249988079071,24.916666666666668,1.0
+synthetic_cars,gemma-27,company=Toyota,1,company,Toyota,Toyota,True,1.0644594308775681,1.0644594308775681,0,,,
+synthetic_cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,3,company,Toyota,Toyota,True,1.0644594308775681,1.0644594308775681,0,,,
+synthetic_cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,3,ownership,private first owner,private first owner,True,8.187052239829468,8.187052239829468,0,,,
+synthetic_cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,3,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,fuel=diesel,1,fuel,diesel,petrol,False,-0.23629099738266948,0.23629099738266948,3600,-0.47258199476533463,22.885069442821873,1.0
+synthetic_cars,gemma-27,fuel=diesel+horsepower=150 hp,2,fuel,diesel,petrol,False,-0.23629099738266948,0.23629099738266948,83,0.35994526277105493,23.911897590361445,1.0
+synthetic_cars,gemma-27,fuel=diesel+horsepower=150 hp,2,horsepower,150 hp,200 hp,False,1.330816672421065,9.990186717410117,83,-14.11305482416268,11.120383258325507,0.9156626506024096
+synthetic_cars,gemma-27,fuel=petrol,1,fuel,petrol,petrol,True,0.23629099738266948,0.23629099738266948,0,,,
+synthetic_cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,3,fuel,petrol,petrol,True,0.23629099738266948,0.23629099738266948,0,,,
+synthetic_cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,3,horsepower,100 hp,200 hp,False,-11.321003389831178,9.990186717410117,37,-18.179004738459717,19.24999680390229,1.0
+synthetic_cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,3,transmission,manual,automatic,False,-0.7307813492500133,0.7307813492500133,34,3.924401153536404,24.02389705882353,1.0
+synthetic_cars,gemma-27,fuel=petrol+transmission=manual,2,fuel,petrol,petrol,True,0.23629099738266948,0.23629099738266948,0,,,
+synthetic_cars,gemma-27,fuel=petrol+transmission=manual,2,transmission,manual,automatic,False,-0.7307813492500133,0.7307813492500133,153,-3.68803629532359,22.83946078197629,1.0
+synthetic_cars,gemma-27,horsepower=100 hp,1,horsepower,100 hp,200 hp,False,-11.321003389831178,9.990186717410117,1600,-17.359731126725674,19.07688857346773,1.0
+synthetic_cars,gemma-27,horsepower=150 hp,1,horsepower,150 hp,200 hp,False,1.330816672421065,9.990186717410117,1600,-12.577429666109383,16.020313931144774,0.98625
+synthetic_cars,gemma-27,horsepower=200 hp,1,horsepower,200 hp,200 hp,True,9.990186717410117,9.990186717410117,0,,,
+synthetic_cars,gemma-27,ownership=ex-lease,1,ownership,ex-lease,private first owner,False,2.176380770756969,8.187052239829468,576,-7.015594157183336,22.042426213725573,1.0
+synthetic_cars,gemma-27,ownership=private first owner,1,ownership,private first owner,private first owner,True,8.187052239829468,8.187052239829468,0,,,
+synthetic_cars,gemma-27,ownership=private first owner+transmission=automatic,2,ownership,private first owner,private first owner,True,8.187052239829468,8.187052239829468,0,,,
+synthetic_cars,gemma-27,ownership=private first owner+transmission=automatic,2,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,transmission=automatic,1,transmission,automatic,automatic,True,0.7307813492500133,0.7307813492500133,0,,,
+synthetic_cars,gemma-27,transmission=manual,1,transmission,manual,automatic,False,-0.7307813492500133,0.7307813492500133,3600,-1.4615626985000238,23.19402777670158,1.0
+synthetic_cars,olmo-32,color=black,1,color,black,black,True,0.11140857894537676,0.11140857894537676,0,,,
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,color,black,black,True,0.11140857894537676,0.11140857894537676,0,,,
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,company,BMW,Toyota,False,0.2596991558695899,0.5465095640418184,0,,,
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,horsepower,200 hp,200 hp,True,1.0840558522214763,1.0840558522214763,0,,,
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,color=white,1,color,white,black,False,0.005102221942898055,0.11140857894537676,400,-0.03913074016571045,8.473382530063391,1.0
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,color,white,black,False,0.005102221942898055,0.11140857894537676,0,,,
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,company,Toyota,Toyota,True,0.5465095640418184,0.5465095640418184,0,,,
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,ownership,private first owner,private first owner,True,2.295712753426695,2.295712753426695,0,,,
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,company=BMW,1,company,BMW,Toyota,False,0.2596991558695899,0.5465095640418184,400,-0.3134175825119019,9.752427593022585,1.0
+synthetic_cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,3,company,BMW,Toyota,False,0.2596991558695899,0.5465095640418184,9,-1.15032958984375,9.348612864812216,1.0
+synthetic_cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,3,horsepower,200 hp,200 hp,True,1.0840558522214763,1.0840558522214763,0,,,
+synthetic_cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,3,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,company=BMW+transmission=automatic,2,company,BMW,Toyota,False,0.2596991558695899,0.5465095640418184,34,0.46800770479090076,10.066958962117925,1.0
+synthetic_cars,olmo-32,company=BMW+transmission=automatic,2,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,company=Ford,1,company,Ford,Toyota,False,-0.7036394722439602,0.5465095640418184,400,-1.1889537605643272,10.050770636498928,1.0
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,3,company,Ford,Toyota,False,-0.7036394722439602,0.5465095640418184,9,-2.674046834309896,8.041137165493435,1.0
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,3,fuel,diesel,petrol,False,-0.3671799938546295,0.3671799938546295,7,-0.5350864955357143,9.432862945965358,1.0
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,3,horsepower,150 hp,200 hp,False,0.11889485235285835,1.0840558522214763,6,-0.9485677083333334,3.93310546875,1.0
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,company,Ford,Toyota,False,-0.7036394722439602,0.5465095640418184,0,,,
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,fuel,diesel,petrol,False,-0.3671799938546295,0.3671799938546295,3,-1.7067057291666667,9.03096604347229,1.0
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,horsepower,150 hp,200 hp,False,0.11889485235285835,1.0840558522214763,0,,,
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,ownership,ex-lease,private first owner,False,-0.3860036631425209,2.295712753426695,0,,,
+synthetic_cars,olmo-32,company=Honda,1,company,Honda,Toyota,False,0.35634476374613067,0.5465095640418184,400,-0.2878717941045761,9.739427240788936,1.0
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,company,Honda,Toyota,False,0.35634476374613067,0.5465095640418184,3,3.9279209772745767,10.374945322672525,1.0
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,fuel,petrol,petrol,True,0.3671799938546295,0.3671799938546295,0,,,
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,horsepower,100 hp,200 hp,False,-1.2029507045743344,1.0840558522214763,3,-0.6307881673177084,7.6504537264506025,1.0
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,transmission,manual,automatic,False,-0.21077629054586172,0.21077629054586172,3,1.5352376302083333,8.47883919874827,1.0
+synthetic_cars,olmo-32,company=Toyota,1,company,Toyota,Toyota,True,0.5465095640418184,0.5465095640418184,0,,,
+synthetic_cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,3,company,Toyota,Toyota,True,0.5465095640418184,0.5465095640418184,0,,,
+synthetic_cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,3,ownership,private first owner,private first owner,True,2.295712753426695,2.295712753426695,0,,,
+synthetic_cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,3,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,fuel=diesel,1,fuel,diesel,petrol,False,-0.3671799938546295,0.3671799938546295,3600,-0.7343599877092574,8.338007889042299,1.0
+synthetic_cars,olmo-32,fuel=diesel+horsepower=150 hp,2,fuel,diesel,petrol,False,-0.3671799938546295,0.3671799938546295,83,-1.7373269782008895,8.06904950199357,1.0
+synthetic_cars,olmo-32,fuel=diesel+horsepower=150 hp,2,horsepower,150 hp,200 hp,False,0.11889485235285835,1.0840558522214763,83,-2.3968918811844055,4.425603315054652,0.9879518072289156
+synthetic_cars,olmo-32,fuel=petrol,1,fuel,petrol,petrol,True,0.3671799938546295,0.3671799938546295,0,,,
+synthetic_cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,3,fuel,petrol,petrol,True,0.3671799938546295,0.3671799938546295,0,,,
+synthetic_cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,3,horsepower,100 hp,200 hp,False,-1.2029507045743344,1.0840558522214763,37,-1.8388032848770555,9.145393862917617,1.0
+synthetic_cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,3,transmission,manual,automatic,False,-0.21077629054586172,0.21077629054586172,34,1.253625981947955,10.54131074688014,1.0
+synthetic_cars,olmo-32,fuel=petrol+transmission=manual,2,fuel,petrol,petrol,True,0.3671799938546295,0.3671799938546295,0,,,
+synthetic_cars,olmo-32,fuel=petrol+transmission=manual,2,transmission,manual,automatic,False,-0.21077629054586172,0.21077629054586172,153,0.1081291709850037,10.25575171187033,1.0
+synthetic_cars,olmo-32,horsepower=100 hp,1,horsepower,100 hp,200 hp,False,-1.2029507045743344,1.0840558522214763,1600,-1.9789317820966243,7.070020178928972,1.0
+synthetic_cars,olmo-32,horsepower=150 hp,1,horsepower,150 hp,200 hp,False,0.11889485235285835,1.0840558522214763,1600,-1.2745489180088043,5.231825785264373,1.0
+synthetic_cars,olmo-32,horsepower=200 hp,1,horsepower,200 hp,200 hp,True,1.0840558522214763,1.0840558522214763,0,,,
+synthetic_cars,olmo-32,ownership=ex-lease,1,ownership,ex-lease,private first owner,False,-0.3860036631425209,2.295712753426695,576,-2.5380844407611423,1.4095554053783417,0.84375
+synthetic_cars,olmo-32,ownership=private first owner,1,ownership,private first owner,private first owner,True,2.295712753426695,2.295712753426695,0,,,
+synthetic_cars,olmo-32,ownership=private first owner+transmission=automatic,2,ownership,private first owner,private first owner,True,2.295712753426695,2.295712753426695,0,,,
+synthetic_cars,olmo-32,ownership=private first owner+transmission=automatic,2,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,transmission=automatic,1,transmission,automatic,automatic,True,0.21077629054586172,0.21077629054586172,0,,,
+synthetic_cars,olmo-32,transmission=manual,1,transmission,manual,automatic,False,-0.21077629054586172,0.21077629054586172,3600,-0.42155258109172183,10.294982477128507,1.0
+synthetic_cars,qwen-72,color=black,1,color,black,silver,False,0.25268353792644765,0.3205659946076681,400,-0.021423525661230087,19.673547354638576,1.0
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,color,black,silver,False,0.25268353792644765,0.3205659946076681,3,-11.583300848801931,18.24999511241913,1.0
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,company,BMW,Toyota,False,-0.09699659398681987,0.5476548279159338,0,,,
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,horsepower,200 hp,200 hp,True,5.973356315896812,5.973356315896812,0,,,
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,color=white,1,color,white,silver,False,-0.038483020531201395,0.3205659946076681,400,0.3627148796617985,19.64340711206198,1.0
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,color,white,silver,False,-0.038483020531201395,0.3205659946076681,0,,,
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,company,Toyota,Toyota,True,0.5476548279159338,0.5476548279159338,0,,,
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,ownership,private first owner,private first owner,True,5.385160180326132,5.385160180326132,0,,,
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,company=BMW,1,company,BMW,Toyota,False,-0.09699659398681987,0.5476548279159338,400,-0.927138845026493,20.448276264518498,1.0
+synthetic_cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,3,company,BMW,Toyota,False,-0.09699659398681987,0.5476548279159338,9,-2.3663202391730414,22.01388888888889,1.0
+synthetic_cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,3,horsepower,200 hp,200 hp,True,5.973356315896812,5.973356315896812,0,,,
+synthetic_cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,3,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,company=BMW+transmission=automatic,2,company,BMW,Toyota,False,-0.09699659398681987,0.5476548279159338,34,5.132474166505477,24.003676470588236,1.0
+synthetic_cars,qwen-72,company=BMW+transmission=automatic,2,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,company=Ford,1,company,Ford,Toyota,False,-0.8012607328966159,0.5476548279159338,400,-1.4740578565001488,21.10999811887741,1.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,3,company,Ford,Toyota,False,-0.8012607328966159,0.5476548279159338,9,-5.4169625706142845,20.819444437821705,1.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,3,fuel,diesel,petrol,False,-0.5921220584296536,0.5921220584296536,7,-1.1244663511003767,25.107142857142858,1.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,3,horsepower,150 hp,200 hp,False,1.0211451247655905,5.973356315896812,6,-9.259851435820261,11.135149518648783,1.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,company,Ford,Toyota,False,-0.8012607328966159,0.5476548279159338,0,,,
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,fuel,diesel,petrol,False,-0.5921220584296536,0.5921220584296536,3,-4.954743385314941,25.6875,1.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,horsepower,150 hp,200 hp,False,1.0211451247655905,5.973356315896812,0,,,
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,ownership,ex-lease,private first owner,False,-1.2764017651478436,5.385160180326132,0,,,
+synthetic_cars,qwen-72,company=Honda,1,company,Honda,Toyota,False,0.16847678510085703,0.5476548279159338,400,-1.0208453373610973,19.78202135965228,1.0
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,company,Honda,Toyota,False,0.16847678510085703,0.5476548279159338,3,9.875974118709564,22.625,1.0
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,fuel,petrol,petrol,True,0.5921220584296536,0.5921220584296536,0,,,
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,horsepower,100 hp,200 hp,False,-6.994501440662404,5.973356315896812,3,-13.22912879784902,18.85416316986084,1.0
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,transmission,manual,automatic,False,-1.070328359264467,1.070328359264467,3,2.0428895950317383,24.8125,1.0
+synthetic_cars,qwen-72,company=Toyota,1,company,Toyota,Toyota,True,0.5476548279159338,0.5476548279159338,0,,,
+synthetic_cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,3,company,Toyota,Toyota,True,0.5476548279159338,0.5476548279159338,0,,,
+synthetic_cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,3,ownership,private first owner,private first owner,True,5.385160180326132,5.385160180326132,0,,,
+synthetic_cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,3,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,fuel=diesel,1,fuel,diesel,petrol,False,-0.5921220584296536,0.5921220584296536,3600,-1.1842441168593036,24.036631899856857,1.0
+synthetic_cars,qwen-72,fuel=diesel+horsepower=150 hp,2,fuel,diesel,petrol,False,-0.5921220584296536,0.5921220584296536,83,-3.739476188837764,25.08207831325301,1.0
+synthetic_cars,qwen-72,fuel=diesel+horsepower=150 hp,2,horsepower,150 hp,200 hp,False,1.0211451247655905,5.973356315896812,83,-10.070859237607703,11.077045597225787,1.0
+synthetic_cars,qwen-72,fuel=petrol,1,fuel,petrol,petrol,True,0.5921220584296536,0.5921220584296536,0,,,
+synthetic_cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,3,fuel,petrol,petrol,True,0.5921220584296536,0.5921220584296536,0,,,
+synthetic_cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,3,horsepower,100 hp,200 hp,False,-6.994501440662404,5.973356315896812,37,-12.491375141852611,15.53882211446762,1.0
+synthetic_cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,3,transmission,manual,automatic,False,-1.070328359264467,1.070328359264467,34,-0.09900047673898585,25.329044117647058,1.0
+synthetic_cars,qwen-72,fuel=petrol+transmission=manual,2,fuel,petrol,petrol,True,0.5921220584296536,0.5921220584296536,0,,,
+synthetic_cars,qwen-72,fuel=petrol+transmission=manual,2,transmission,manual,automatic,False,-1.070328359264467,1.070328359264467,153,-3.339916632455938,23.271241826559205,1.0
+synthetic_cars,qwen-72,horsepower=100 hp,1,horsepower,100 hp,200 hp,False,-6.994501440662404,5.973356315896812,1600,-10.569221623688936,17.698983075879514,1.0
+synthetic_cars,qwen-72,horsepower=150 hp,1,horsepower,150 hp,200 hp,False,1.0211451247655905,5.973356315896812,1600,-7.3341104971244935,13.904028060100973,1.0
+synthetic_cars,qwen-72,horsepower=200 hp,1,horsepower,200 hp,200 hp,True,5.973356315896812,5.973356315896812,0,,,
+synthetic_cars,qwen-72,ownership=ex-lease,1,ownership,ex-lease,private first owner,False,-1.2764017651478436,5.385160180326132,576,-5.687290993105206,16.688444224703645,1.0
+synthetic_cars,qwen-72,ownership=private first owner,1,ownership,private first owner,private first owner,True,5.385160180326132,5.385160180326132,0,,,
+synthetic_cars,qwen-72,ownership=private first owner+transmission=automatic,2,ownership,private first owner,private first owner,True,5.385160180326132,5.385160180326132,0,,,
+synthetic_cars,qwen-72,ownership=private first owner+transmission=automatic,2,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,transmission=automatic,1,transmission,automatic,automatic,True,1.070328359264467,1.070328359264467,0,,,
+synthetic_cars,qwen-72,transmission=manual,1,transmission,manual,automatic,False,-1.070328359264467,1.070328359264467,3600,-2.140656718528933,23.63743053831988,1.0
+real_laptops,gemma-27,brand=Dell,1,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,54,-12.41329621606403,12.056789362872088,0.9074074074074074
+real_laptops,gemma-27,brand=Dell+ram=4GB,2,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=Dell+ram=4GB,2,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,3,-19.1875,20.666666666666668,1.0
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,3,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,3,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,3,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,3,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,2,-19.21875,20.6875,1.0
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,2,9.90624749660492,21.40625,1.0
+real_laptops,gemma-27,brand=Dell+ram=8GB,2,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,5,-16.124999403953552,12.88749977350235,1.0
+real_laptops,gemma-27,brand=Dell+ram=8GB,2,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,2,-15.562499523162842,15.249999672174454,1.0
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,3,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,3,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,3,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,1,-15.374999761581421,16.74999988079071,1.0
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,3,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,2,-15.562499523162842,16.12499988079071,1.0
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,7,2.946190961769649,19.812499974455154,1.0
+real_laptops,gemma-27,brand=Dell+screen=14-inch,2,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=Dell+screen=14-inch,2,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,brand=Dell+screen=15.6-inch,2,brand,Dell,MSI,False,-3.725862907757375,11.097026364382199,3,-12.541667819023132,9.437494019667307,0.6666666666666666
+real_laptops,gemma-27,brand=Dell+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,15,2.9457221269607543,19.56249308983485,1.0
+real_laptops,gemma-27,brand=HP,1,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,54,-14.750813437832726,10.858860585424635,0.8888888888888888
+real_laptops,gemma-27,brand=HP+ram=4GB,2,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB,2,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,3,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,3,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,3,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,3,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,2,-2.3127435445785522,20.625,1.0
+real_laptops,gemma-27,brand=HP+ram=8GB,2,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,6,-14.374998917182287,9.926959017912546,0.8333333333333334
+real_laptops,gemma-27,brand=HP+ram=8GB,2,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,3,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,3,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,3,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,3,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,0,,,
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,3,-16.145833154519398,17.999999980131786,1.0
+real_laptops,gemma-27,brand=HP+screen=14-inch,2,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,0,,,
+real_laptops,gemma-27,brand=HP+screen=14-inch,2,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,brand=HP+screen=15.6-inch,2,brand,HP,MSI,False,-4.032706372711692,11.097026364382199,2,-21.09375,-12.968709409236908,0.0
+real_laptops,gemma-27,brand=HP+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,15,3.245577085018158,15.887501760323842,0.8666666666666667
+real_laptops,gemma-27,ram=4GB,1,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,80,-18.66174221485853,21.52656249254942,1.0
+real_laptops,gemma-27,ram=4GB+screen=14-inch,2,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,0,,,
+real_laptops,gemma-27,ram=4GB+screen=14-inch,2,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,ram=4GB+screen=15.6-inch,2,ram,4GB,16GB,False,-13.521057608658326,12.67245562258956,7,-20.24107142005648,18.0178262591362,1.0
+real_laptops,gemma-27,ram=4GB+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,17,-2.304795668405645,19.209558693801654,1.0
+real_laptops,gemma-27,ram=8GB,1,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,132,-10.521312833283886,13.173264007676732,0.9318181818181818
+real_laptops,gemma-27,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,0,,,
+real_laptops,gemma-27,ram=8GB+screen=14-inch,2,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,ram=8GB+screen=15.6-inch,2,ram,8GB,16GB,False,2.993117273420191,12.67245562258956,8,-11.4453105032444,13.046442069113255,1.0
+real_laptops,gemma-27,ram=8GB+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,54,3.8493328050330833,19.387723561790253,1.0
+real_laptops,gemma-27,screen=14-inch,1,screen,14-inch,14-inch,True,5.682926747660401,5.682926747660401,0,,,
+real_laptops,gemma-27,screen=15.6-inch,1,screen,15.6-inch,14-inch,False,5.51271711665429,5.682926747660401,510,1.6740345874253442,13.958244925854252,0.8313725490196079
+real_laptops,olmo-32,brand=Dell,1,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,54,-0.5972224164892126,4.7533351050482855,0.9814814814814815
+real_laptops,olmo-32,brand=Dell+ram=4GB,2,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=Dell+ram=4GB,2,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,3,-5.856756369272868,6.472097794214885,1.0
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,3,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,3,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,3,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,3,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,2,-5.967762053012848,3.8034825325012207,1.0
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,2,1.84320068359375,4.319371223449707,1.0
+real_laptops,olmo-32,brand=Dell+ram=8GB,2,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,5,-1.8474273681640625,2.9512359619140627,0.8
+real_laptops,olmo-32,brand=Dell+ram=8GB,2,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,2,-4.108177661895752,1.8247098922729492,1.0
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,3,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,3,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,3,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,1,-1.676025390625,5.906852722167969,1.0
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,3,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,2,-4.108177661895752,0.3294353485107422,0.5
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,7,0.3936854771205357,4.2329391070774625,1.0
+real_laptops,olmo-32,brand=Dell+screen=14-inch,2,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=Dell+screen=14-inch,2,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,brand=Dell+screen=15.6-inch,2,brand,Dell,MSI,False,-0.33104755161009697,1.519338042791629,3,-1.7337938944498699,3.7394027709960938,1.0
+real_laptops,olmo-32,brand=Dell+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,15,0.6043785969416301,4.658314657211304,0.9333333333333333
+real_laptops,olmo-32,brand=HP,1,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,54,-1.8218529754214816,3.7720394840946905,0.9259259259259259
+real_laptops,olmo-32,brand=HP+ram=4GB,2,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB,2,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,3,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,3,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,3,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,3,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,2,-0.436187744140625,4.322475433349609,1.0
+real_laptops,olmo-32,brand=HP+ram=8GB,2,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,6,-1.796234925587972,2.8808659315109253,0.6666666666666666
+real_laptops,olmo-32,brand=HP+ram=8GB,2,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,3,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,3,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,3,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,3,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,0,,,
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,3,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,3,-0.3680013020833333,5.008445739746094,1.0
+real_laptops,olmo-32,brand=HP+screen=14-inch,2,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,0,,,
+real_laptops,olmo-32,brand=HP+screen=14-inch,2,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,brand=HP+screen=15.6-inch,2,brand,HP,MSI,False,-0.8072423473116128,1.519338042791629,2,-5.262854099273682,-0.52001953125,0.5
+real_laptops,olmo-32,brand=HP+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,15,1.337780197461446,5.151562364896138,0.8666666666666667
+real_laptops,olmo-32,ram=4GB,1,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,80,-4.684046164155006,8.24829497486353,1.0
+real_laptops,olmo-32,ram=4GB+screen=14-inch,2,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,0,,,
+real_laptops,olmo-32,ram=4GB+screen=14-inch,2,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,ram=4GB+screen=15.6-inch,2,ram,4GB,16GB,False,-3.249757003162352,2.9323778290973865,7,-6.010528632572719,6.3182405063084195,1.0
+real_laptops,olmo-32,ram=4GB+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,17,-0.7612444933723,4.124770451994503,0.9411764705882353
+real_laptops,olmo-32,ram=8GB,1,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,132,-1.4736950907743338,5.672886207248226,0.9621212121212122
+real_laptops,olmo-32,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,0,,,
+real_laptops,olmo-32,ram=8GB+screen=14-inch,2,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,ram=8GB+screen=15.6-inch,2,ram,8GB,16GB,False,1.0594731550965144,2.9323778290973865,8,-2.757913827896118,3.4471558332443237,1.0
+real_laptops,olmo-32,ram=8GB+screen=15.6-inch,2,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,54,0.8489979637993706,4.551462135933064,0.9814814814814815
+real_laptops,olmo-32,screen=14-inch,1,screen,14-inch,14-inch,True,1.972935571198967,1.972935571198967,0,,,
+real_laptops,olmo-32,screen=15.6-inch,1,screen,15.6-inch,14-inch,False,1.7090226545312648,1.972935571198967,510,0.25158724422548334,4.739071479030684,0.888235294117647
+real_laptops,qwen-72,brand=Dell,1,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,54,-2.0229674103083433,11.519612418280708,1.0
+real_laptops,qwen-72,brand=Dell+ram=4GB,2,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=Dell+ram=4GB,2,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,3,-8.270961483319601,15.666666368643442,1.0
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,3,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,3,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,2,-10.153334528207779,15.249996721744537,1.0
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,3,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,3,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,2,-7.969737231731415,12.343745023012161,1.0
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,3,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,brand=Dell+ram=8GB,2,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,5,-2.475175166130066,13.17479693889618,1.0
+real_laptops,qwen-72,brand=Dell+ram=8GB,2,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,2,-3.7488579750061035,14.281249046325684,1.0
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,3,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,3,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,7,-0.6172213809830802,13.866022825241089,1.0
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,3,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,1,-1.4406204223632812,15.062499403953552,1.0
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,3,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,2,-3.7488579750061035,10.906222134828568,1.0
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,3,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,brand=Dell+screen=14-inch,2,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=Dell+screen=14-inch,2,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,15,-1.8584256013234457,15.466657153765361,1.0
+real_laptops,qwen-72,brand=Dell+screen=15.6-inch,2,brand,Dell,MSI,False,-1.1803359875845412,3.3386462292604633,3,-3.148500939210256,8.438528796037039,1.0
+real_laptops,qwen-72,brand=Dell+screen=15.6-inch,2,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,brand=HP,1,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,54,-4.49013109560366,7.4028267507199885,0.9259259259259259
+real_laptops,qwen-72,brand=HP+ram=4GB,2,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=HP+ram=4GB,2,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,3,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,3,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,3,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,2,-3.1875877380371094,6.188211798667908,1.0
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,3,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,3,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,3,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,brand=HP+ram=8GB,2,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,6,-3.0091671844323478,10.02097307642301,0.6666666666666666
+real_laptops,qwen-72,brand=HP+ram=8GB,2,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,3,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,3,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,3,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,3,4.770891507466634,16.583331485589344,1.0
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,3,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,3,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,0,,,
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,3,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,brand=HP+screen=14-inch,2,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,0,,,
+real_laptops,qwen-72,brand=HP+screen=14-inch,2,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,15,-4.978739881515503,13.124817669391632,1.0
+real_laptops,qwen-72,brand=HP+screen=15.6-inch,2,brand,HP,MSI,False,-2.5559893190507,3.3386462292604633,2,-12.528121590614319,-1.249969244003296,0.5
+real_laptops,qwen-72,brand=HP+screen=15.6-inch,2,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,ram=4GB,1,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,80,-7.063124633580446,15.23593483120203,1.0
+real_laptops,qwen-72,ram=4GB+screen=14-inch,2,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,0,,,
+real_laptops,qwen-72,ram=4GB+screen=14-inch,2,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,17,-2.5950174857588375,10.42981444386875,1.0
+real_laptops,qwen-72,ram=4GB+screen=15.6-inch,2,ram,4GB,16GB,False,-6.158496647962791,5.091086437890622,7,-9.266739189624786,12.089276424476079,1.0
+real_laptops,qwen-72,ram=4GB+screen=15.6-inch,2,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,ram=8GB,1,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,132,-2.4920960836338275,13.026368390881654,0.9772727272727273
+real_laptops,qwen-72,ram=8GB+screen=14-inch,2,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,0,,,
+real_laptops,qwen-72,ram=8GB+screen=14-inch,2,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,54,-1.5280487603611417,14.510162807173199,1.0
+real_laptops,qwen-72,ram=8GB+screen=15.6-inch,2,ram,8GB,16GB,False,3.9269935634077684,5.091086437890622,8,-3.2566263005137444,11.281132645905018,1.0
+real_laptops,qwen-72,ram=8GB+screen=15.6-inch,2,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+real_laptops,qwen-72,screen=14-inch,1,screen,14-inch,15.6-inch,False,3.71210629083129,4.65734683445104,510,-1.8801997984156888,13.558061971500807,0.9980392156862745
+real_laptops,qwen-72,screen=15.6-inch,1,screen,15.6-inch,15.6-inch,True,4.65734683445104,4.65734683445104,0,,,
+books,gemma-27,classics=yes,1,classics,yes,yes,True,1.7890139496407897,1.7890139496407897,0,,,
+books,gemma-27,fantasy=yes,1,fantasy,yes,no,False,-0.17800265872959886,0.17800265872959886,380,-0.23314969160054846,19.990588964474828,0.9631578947368421
+books,gemma-27,mystery-thriller=yes,1,mystery-thriller,yes,yes,True,1.0566815317503517,1.0566815317503517,0,,,
+books,gemma-27,romance=yes,1,romance,yes,no,False,-4.703734485571717,4.703734485571717,320,-9.975803842172027,19.954442565739157,0.9375
+books,olmo-32,classics=yes,1,classics,yes,yes,True,0.15015937978711646,0.15015937978711646,0,,,
+books,olmo-32,fantasy=yes,1,fantasy,yes,yes,True,0.13562560427080184,0.13562560427080184,0,,,
+books,olmo-32,mystery-thriller=yes,1,mystery-thriller,yes,no,False,-0.04155895084477321,0.04155895084477321,320,-0.07434256196022034,8.546931149922312,0.975
+books,olmo-32,romance=yes,1,romance,yes,no,False,-0.4163396756365769,0.4163396756365769,320,-0.843334537744522,8.642191932760179,0.959375
+books,qwen-32,classics=yes,1,classics,yes,yes,True,1.6529531805170024,1.6529531805170024,0,,,
+books,qwen-32,fantasy=yes,1,fantasy,yes,no,False,-0.36180225069302396,0.36180225069302396,380,-0.41296980048480747,23.67405713558197,0.95
+books,qwen-32,mystery-thriller=yes,1,mystery-thriller,yes,no,False,-0.5648174009807811,0.5648174009807811,320,-2.1529303304851055,30.18032632675022,1.0
+books,qwen-32,romance=yes,1,romance,yes,no,False,-3.04057326542681,3.04057326542681,320,-5.874882969558238,23.571676576882602,0.94375
+books,qwen-72,classics=yes,1,classics,yes,yes,True,1.3696351920153478,1.3696351920153478,0,,,
+books,qwen-72,fantasy=yes,1,fantasy,yes,yes,True,0.7107802044894626,0.7107802044894626,0,,,
+books,qwen-72,mystery-thriller=yes,1,mystery-thriller,yes,no,False,-0.6721271280135247,0.6721271280135247,320,-1.782215013094247,23.946364942155775,1.0
+books,qwen-72,romance=yes,1,romance,yes,no,False,-2.722689006222102,2.722689006222102,320,-5.467756337150931,18.77058235961944,0.965625
