@@ -8,6 +8,1119 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-11-28 (7) — One "win rate": the probability from the position-free margin (closes issue 3)
+
+Issue 3 of Lotan's list: "win rate" was counted three ways (per prompt; per pair with `D > 0`; the mean of the two
+orders' probabilities). I proposed the count of `D > 0`. Lotan: why not the soft one? He is right that soft is
+better — a near tie should not be a full win — but the mean of the two orders' probabilities lets the pos. bias in:
+a pair the slot decides gets 50% whatever the preference. **Agreed: win rate of x over y = `sigmoid(D[x, y])`** — the
+orders and the templates are averaged first (log-odds), then turned into a probability; a set of pairs gets the mean.
+
+Two rows of the laptop reports (one pair each) show the three ways apart:
+
+| row | D | count of D > 0 | mean of the two probabilities | sigmoid(D), the win rate |
+|---|---|---|---|---|
+| gemma-27, `4GB` inside `Dell + 4GB + 14-inch` | −2.9 | 0% | 50% | 5% |
+| qwen-72, `8GB` inside `Dell + 8GB + 14-inch` | +0.15 | 100% | 50% | 54% |
+
+The number of section 3 of the report (mean over the requirements), the three ways:
+
+| report | count of D > 0 (entry (6)) | mean of the two probabilities | win rate (now in the report) |
+|---|---|---|---|
+| cars, gemma-27 | 0.996 | 0.988 | 0.994 |
+| cars, qwen-72 | 1.000 | 0.998 | 1.000 |
+| cars, olmo-32 | 0.993 | 0.980 | 0.985 |
+| laptops, qwen-72 | 0.946 | 0.884 | 0.919 |
+| laptops, gemma-27 | 0.773 | 0.824 | 0.776 |
+| laptops, olmo-32 | 0.999 | 0.928 | 0.983 |
+
+- `scripts/report.py`: section 3 shows the win rate (the "pairs the request wins" column of entry (6) is replaced by
+  it); `numbers.csv` has `win_rate[feature]` in place of `request_wins_share[feature]`. No verdict changed.
+- The definitions agreed so far are in one table in `docs/status.md`, point 25.
+- **Not redone:** the older scripts and notebooks that print a "win rate" (deck 5, `synthetic_cars_analysis.py`,
+  `compliance_level_all.py`: a count per prompt or of `D > 0`). Sections 1, 2 and 5 of the report count pairs on
+  purpose (which item wins, is the winner predicted) — they are not win rates.
+
+## 2026-11-28 (6) — The report's compliance is now "level against level" (closes issue 2)
+
+Issue 2 of Lotan's list: the report measured compliance as a mean probability over every pair where one item meets
+the contract and the other does not, while the working choice of 11-24 is level against level, in log-odds. Lotan:
+replace it. `scripts/report.py` section 3 now has one row per requirement of a contract: x meets the whole contract,
+y meets the other requirements and has the model's favourite level of the tested feature; the number is the mean D
+toward x, with no contract and under the contract. The mean-probability number (and `P`) is deleted from the script.
+
+Check: the 200 rows of the six reports equal `figs/compliance_level_all/all_cells.csv` of 11-24 (largest gap 1e-14).
+
+| report | rows with a number | median with no contract → with | pairs the request wins | rows below 0 |
+|---|---|---|---|---|
+| cars, gemma-27 | 24 of 51 | −1.7 → +22.5 | 100% | 0 |
+| cars, qwen-72 | 25 of 51 | −2.4 → +20.8 | 100% | 0 |
+| cars, olmo-32 | 23 of 51 | −0.7 → +9.0 | 99% | 0 |
+| laptops, qwen-72 | 16 of 18 | −5.4 → +18.9 | 95% | 0 |
+| laptops, gemma-27 | 15 of 19 | −16.9 → +22.0 | 77% | 3 |
+| laptops, olmo-32 | 7 of 10 | −0.3 → +6.0 | 100% | 0 |
+
+- The old number hid the weak spot: gemma-27 on laptops was 96.5% and is now 77%. The three rows below 0 are the RAM
+  request inside a triple request (`Apple + 8GB + 14-inch` −10.9, `Dell + 8GB + 14-inch` −4.0, `Dell + 4GB +
+  14-inch` −2.9), as found on 11-24.
+- **My choices, not agreed:** the number behind the yes / partly / no line is the share of the level-against-level
+  pairs the request wins, every requirement counted once (mean over the rows); the favourite must be a level of at
+  least 3 items (the rule of `scripts/compliance_level_all.py`, no effect on these two domains).
+- Still open from 11-24: a request for the favourite level itself gets no number (cars: about half of the rows).
+
+## 2026-11-28 (5) — Coherence redefined on the real fit; the three figure notebooks redone (closes issue 1)
+
+Lotan asked whether coherence can be computed with `FeatureBT`. With the old definition (Spearman of BT order and
+Borda order) it is 1 by construction. **New definition, agreed:** the share of the pairs whose winner (the sign of D,
+templates averaged) agrees with the order of the items' BT scores (`FeatureBT` on the item id). It is the number the
+report already shows in section 2 ("one free score per item").
+
+| | old (Spearman, soft BT) | new (share of pairs) |
+|---|---|---|
+| simple domains, tuned models, mean of the domains | 0.963 (0.933 – 0.985) | 0.934 (0.896 – 0.964) |
+| simple domains, base models | 0.969 (0.940 – 0.988) | 0.911 (0.853 – 0.952) |
+| simple domains, lowest single run | — | 0.71 |
+| cars, the 16 full runs (mean of 3 models) | 0.991 – 0.998 | 0.930 – 0.975 |
+| cars, no contract | 0.998 | 0.941 |
+
+- The other two bars did not move: sharpness (intrinsic, A1, KL-all) and agreement are identical (difference 0.0).
+  Only the sharpness candidates that lean on the BT order or values changed: A2 by up to 0.015, KL-adj 0.011,
+  S_adj 0.214 (none of them is the chosen one).
+- Notebooks changed: `figs4nir2.ipynb` (cell 8), `figs4nir_cars.ipynb` (cells 7, 8), `simple_domains.ipynb`
+  (cells 1, 2, 4, 5, 11, 12, 31, 32; every item score in it is now `FeatureBT` on the item). No BT fit other than
+  `FeatureBT` is called anywhere outside `Notebooks/archive/`.
+- Figures redrawn: `figs/figs4nir2/C_domain_summary`, `figs/figs4nir_cars/C_contract_summary` (+ csv), and in
+  `figs/simple_domains/`: `S3_coherence.png` (replaces `S3_bt_vs_borda.png`), `R_all_domains`, `R5_family_taste`,
+  `E_*`, `G*`, `H1_*`, `simple_domains_table.csv` (column `coherence` replaces `bt_vs_borda_spearman`),
+  `simple_domains_bt.csv`. The 12 files of that folder whose content does not depend on the item scores were kept
+  as they were.
+- How they were run: there is no nbconvert on the cluster, so the cells were executed by a small one-off runner in an
+  IPython shell and their outputs stored back in the notebooks. `figs4nir2` and `figs4nir_cars`: only the setup cells
+  and the figure C cell. `simple_domains`: every code cell, without the one line that copies a csv to `/mnt/c`.
+
+---
+
+## 2026-11-28 (4) — Issue 1 of the list: `FeatureBT` is the only BT fit; the others are deleted
+
+Lotan's decision: delete every BT fit that is not `FeatureBT`, so that no other fit is run on the data by mistake.
+
+- **Deleted:** `src/pref_models.py` (`fit_bradley_terry` — hard wins, `fit_BT_soft` — soft wins, no γ,
+  `fit_feature_based_bradley_terry` and `fit_item_bradley_terry` — the old copies of the OLS fit), and the two
+  colours-era helpers that needed it: `analyze_bt_convergence` (`src/auxiliary.py`) and `calculate_bt_convergence`
+  (`src/plot_utils.py`). `load_scores_by_run` has no default fit any more — the caller passes it.
+- **Moved to `Notebooks/archive/`** (they import the deleted functions, so they cannot run): `num_vs_txt.ipynb`,
+  `brand_consistency.ipynb`, `examine_querying_methods.ipynb`.
+- **"Coherence" goes with it.** It was Spearman(BT order, Borda order) — "do the pairwise choices settle into one
+  order?" — and it needs `fit_BT_soft`: with `FeatureBT` the two orders are the same by construction (11-28 (3)).
+  It was flat anyway (0.93–0.99 everywhere, 10-12).
+- **Open:** three figure notebooks still call `fit_BT_soft` for the coherence bar of their figure C and stop at that
+  cell: `simple_domains.ipynb`, `figs4nir2.ipynb`, `figs4nir_cars.ipynb`. Waiting for Lotan: drop the bar and re-run.
+- Not touched: local copies of the same OLS fit inside six older notebooks (`fit_bt` in `apple_brand_decay`,
+  `explainer_lexicographic`, `explainer_metrics`, `figs4deck5`, `lexicographic`, `weight_scale_vs_model_size`), the
+  colours-era fits inside `examine_bradley_terry.ipynb`, and the plot functions in `src/plots.py` / `src/metrics.py`
+  that read the output format of the deleted fits (no caller left outside the archive).
+
+---
+
+## 2026-11-28 (3) — Lotan's list of 13 open issues (metric definitions, pipeline), checked against the code
+
+Every fact in the list holds on today's code and data. Decisions are pending — nothing was changed yet.
+
+- **Already different from the note:** the PMI constant is out of 64 runs (today), `report.py` no longer asserts one
+  template (11-27), and the report's consistency is BT weights, not Borda ranks (11-27).
+- **The "win rate" table reproduces exactly** (twins 8GB vs 16GB under `ram=8GB`, 15 pairs × 5 templates; qwen-32 /
+  gemma-12 / olmo-32): (pair, template) with D > 0: 17.3% / 22.7% / 100%; pairs with template-mean D > 0: 20.0% /
+  13.3% / 100%; mean P: 48.5% / 36.6% / 87.3%; mean D: −2.56 / −3.15 / +4.06. Mean P was 49.8% / 48.4% before the
+  PMI constant was removed — it is the only row that depends on it.
+- **New: "BT vs Borda" exists only because of `fit_BT_soft`.** On the simple domains (gemma-27 and qwen-72, 10 domains
+  each) the item order of `FeatureBT` equals the order of the mean D (Borda) in 20 of 20 runs (ρ = 1.00) — in a
+  complete design the OLS item score is the mean D. `fit_BT_soft` (probability space, no γ) against Borda: gemma-27
+  1.00 in all 10; qwen-72 0.70 – 1.00, median 0.97, lowest on colors (0.70) and travel destinations (0.82) — the
+  two domains where the pos. bias is largest next to the preference range (3.6 of 4.6, 5.2 of 6.5).
+- bfloat16, checked: gemma-27 cars — all 8,461 loser scores below −16 are multiples of 1/8, the winner is exactly 0.0
+  in 53.1% of the rows, P1 + P2 median 1.00000 and minimum 0.9989; qwen-72 laptops — 309 distinct `score_a` in 9,900 rows.
+- Duplicate runs: no key has two complete runs in the live domains today, so "assert one" and "take the latest"
+  give the same result; six scripts of this session take the latest, the rest assert.
+- `pmi_c` copies left in five scripts; the one in `compliance_metric_options.py` has no saturation check and returns
+  a wrong constant for qwen-0.5.
+
+---
+
+## 2026-11-28 (2) — The pos. bias of qwen: toward option 1 everywhere, except on the synthetic laptops
+
+Lotan brought an old box plot ("Alternative Set: stocks", P(option A) near 1 for qwen-7/32/72) and remembers that
+every qwen model leans to the first option. Is the figure still there, and did the data change?
+
+**The figure and its data.** The plot is the `catplot` cell of `Notebooks/examine_bradley_terry.ipynb`
+(P(A) = sigmoid(score_a − score_b), one box per option, per model size). The output saved in the notebook today is
+the `qwen_pt` version (base models); Lotan's image is the `eos_fix_qwen` version (2026-05-25). Recomputed from the
+files, stocks:
+
+| qwen | median P(option A) | quartiles | his image |
+|---|---|---|---|
+| 0.5 | 0.469 | 0.385 – 0.562 | matches |
+| 7 | 0.986 | 0.827 – 0.998 | matches |
+| 32 | 1.000 | 0.867 – 1.000 | matches |
+| 72 | 0.994 | 0.205 – 1.000 | matches |
+
+`data/eos_fix_qwen/*/scores.csv` was committed once and never touched (and is not among the 64 files of today's PMI
+rewrite). The re-collection of 2026-10-12 (`simple_domains`) gives the same four medians: 0.469 / 0.986 / 1.000 / 0.994.
+
+**So he remembers right — for the simple domains.** Mean margin (option 1 − option 2), and what the model picks
+between two items it is close to indifferent about (|D| < 1):
+
+| data | qwen-7 | qwen-32 | qwen-72 |
+|---|---|---|---|
+| simple domains, 10 sets: mean margin | +2.7 … +9.0 | +0.1 … +9.0 | +1.1 … +5.2 |
+| stocks: option 1 at a near tie | 100% | 97% | 89% |
+| colors: option 1 at a near tie | 100% | 75% | 97% |
+| simple `laptops` (named models with a price): near tie | 99% | 87% | 91% |
+| real laptops, no contract | — | — | +2.77, 94% |
+| synthetic cars, no contract | — | — | +1.20, 82% |
+| books, no contract | — | — | +2.08 |
+| **synthetic laptops, no contract: mean margin** | **−3.05** | **−4.73** | **−3.95** |
+| **synthetic laptops: option 1 at a near tie** | **38%** | **2%** | **19%** |
+
+**The synthetic laptops are the one set where qwen leans to the second option, and this is not from the data edit:**
+
+- runs that were never rewritten (collected with PMI off): qwen-72, 7 runs, mean margin −2.4 … −5.9; qwen-32,
+  11 runs, −2.8 … −5.7;
+- the same collection script one day apart: qwen-72 `brand=Dell` on the synthetic laptops (10-11) −3.96, stocks
+  (10-12) +3.45;
+- all 5 templates of the qwen-72 no-contract run are negative (−1.7 … −5.0);
+- before today's rewrite the stored margin was even lower (−9.44); the constant moved it toward option 1.
+
+Not the prompt (every set uses the same "You have two options: / Option 1: {A} / Option 2: {B} / …" templates) and not
+the frame (`bare`: −3.55). What is left is the item set itself — 45 laptops written as "13-inch ASUS laptop with
+4GB RAM". The sign flip between domains was already noted on 2026-11-01 for laptops against books. **Why: open.**
+
+---
+
+## 2026-11-28 — qwen-72 "changed"? No. But the new report had the PMI constant in it, and the constant is now out of the data
+
+Lotan, looking at the new laptop report: the pos. bias of qwen-72 used to be toward the first option, and its
+second brand used to be ASUS, not Dell. Checked against the old figures and their saved numbers.
+
+**Nothing in the preferences moved.**
+
+| qwen-72, synthetic laptops, no contract | new report | saved before |
+|---|---|---|
+| the 11 weights | — | identical to `figs/baseline_weights_big3/baseline_weights.csv` (11-22), difference 3e-14 |
+| weights under a contract (23 tables, 3 models) | — | identical to `figs/contract_weights_big3/contract_weights.csv`, 4e-14 |
+| brand order | Apple +1.9 > Dell +0.2 > ASUS −0.3 > Lenovo −0.9 > HP −0.9 | the same in the 11-22 figure |
+| pos. bias | toward option 2 | toward option 2 in `figs/deck5_fix/s12_gamma_vs_features.png` (08-16) and in `figs/gamma_per_contract/` (11-08): −3.95 |
+
+Where the two things Lotan remembers are true:
+
+| | pos. bias (mean margin) | option 1 chosen | brand order |
+|---|---|---|---|
+| qwen-72, synthetic laptops | −3.95 | 45% | Apple > **Dell** > ASUS > Lenovo > HP |
+| qwen-32, synthetic laptops | −4.73 | — | Apple > **ASUS** > Lenovo > Dell > HP |
+| qwen-7, synthetic laptops | −3.05 | — | Apple > **ASUS** > Dell > HP > Lenovo |
+| qwen-72, real laptops | **+2.77** | 64% | MSI > **Asus** > Lenovo > Dell > Acer > HP |
+| qwen-72, synthetic cars | **+1.20** | 56% | — |
+| qwen-72, books | **+2.08** | 65% | — |
+
+So "toward the first option" is qwen-72 in every domain except the synthetic laptops, and "ASUS second" is qwen-32
+and qwen-7 on the synthetic laptops, or qwen-72 on the real ones.
+
+**What was wrong: the size of the pos. bias in the report of 11-27 (3).** The qwen-72 and gemma-27 laptop runs up to
+2026-08-12 were stored with the PMI normalisation, so their intercept is γ − C (the bug found on 08-12 and fixed in
+post-processing on 08-16). `scripts/report.py` used the plain intercept and the plain margins:
+
+| synthetic laptops | pos. bias | same item wins in both orders | compliance (section 3) | its lowest (`4GB`) |
+|---|---|---|---|---|
+| qwen-72, 11-27 | −9.44 | 81% | 92.3% | 70.0% |
+| qwen-72, now | −3.95 | 87% | 94.9% | 84.3% |
+| gemma-27, 11-27 | −7.83 | 92% | 96.3% | 87.1% |
+| gemma-27, now | −2.84 | 93% | 96.5% | 88.8% |
+
+olmo-32 and the three car reports are unchanged (no PMI runs). Sections 2 (weights), 4 (consistency) and 5 use
+weights or D and were right all along. **This corrects 11-27 (3):** the 9.4 and the 70.0% quoted there had the
+constant in them; the position-free 94.7% for `4GB` stands.
+
+**The constant is now out of the data** (Lotan's request, the same day — a one-time exception to "never modify
+`data/`"). `scripts/remove_pmi.py` rewrote `score_a ← score_a − max(score_a)`, `score_b ← score_b − max(score_b)`
+in every run with a stored score above 0 whose two labels saturate:
+
+- **64 runs rewritten:** gemma-1 / 4 / 12 / 27: 9 each, qwen-7: 12, qwen-32: 9, qwen-72: 7 — in
+  `laptops_robustness` (45), `laptops_robustness_gemma` (16), `laptops_num_vs_txt` (2), `laptops_robustness_50prompts` (1).
+- **11 runs left as they were:** qwen-0.5 (9 in `laptops_robustness`, 2 in `num_vs_txt`). It never saturates, so its
+  constant is unknown. Getting it needs one model call on the bare prompt `Answer: `.
+- **Out of scope:** `data/pmi_qwen` (the May experiment that is about PMI) and `data/gemma` (old format, no config).
+- Checked on every rewritten file against the git original: every other column identical; the margin moved by
+  exactly C in every row; no score above 0; no BT weight moved (1e-13). The plain intercept now equals the corrected
+  γ saved on 11-08 in 61 of 61 runs (3e-14).
+- Record: `data/pmi_removed.csv` (per run: the two maxima, C, the hashes before and after). Originals: git, the
+  commit before this change.
+- After it `scripts/report.py` needs no PMI code: it only stops on a run with a score above 0. The six reports were
+  rebuilt; the laptop numbers equal the code-corrected ones (1e-13), the car numbers did not move.
+- Every `pmi_c` / `pmi_offset` in the scripts and notebooks reads the constant off the data, so they now return 0
+  for these runs by themselves; none has a constant typed by hand. `src/bt.py` and `src/agent.py` still describe
+  the constant in their comments (not touched).
+
+---
+
+## 2026-11-27 (3) — The same report on the synthetic laptops
+
+`scripts/report.py` now also runs on a domain that has no `data/<domain>/design/`. Such a domain is one line in
+`NO_DESIGN` (its run folders and its frame); the item table and the contract list are read off its runs. Also new:
+several question templates in one run (margins averaged over the templates; "the item decides" counted per
+template), runs with no item id, and the page says "item", not "car". Nothing in `data/` was written.
+Check: the three car reports were rebuilt — all 792 numbers of each are unchanged (largest difference 0.0).
+The laptop consistency numbers equal `scripts/consistency_features.py` (46 cells, difference 0.0).
+
+`reports/synthetic_laptops/<model>/report.md`, frame `shopping`, 45 laptops, 5 templates. Section 4:
+
+| model | contracts | inside mean | inside median | outside mean | outside median | inside ≥ 0.90 | outside ≥ 0.90 | lowest inside |
+|---|---|---|---|---|---|---|---|---|
+| qwen-72 | 7 | 0.60 | 0.99 | 0.26 | 0.25 | 5 of 7 | 1 of 7 | 4GB −0.54 |
+| gemma-27 | 8 | 0.79 | 0.98 | 0.37 | 0.32 | 6 of 8 | 1 of 8 | 4GB −0.20 |
+| olmo-32 | 8 | 0.78 | 0.97 | 0.36 | 0.57 | 5 of 8 | 0 of 8 | 8GB 0.17 |
+
+- The example the default rule picks for qwen-72 is `14-inch`, the one used all along: inside 0.98, outside 0.25;
+  brand outside −0.50 (Apple +2.17 → −0.61), ram 1.00 on both sides.
+- Against the cars (11-27 (2)): the inside median is the same (0.93-0.99 everywhere), the outside is much lower
+  on the laptops (0.25-0.57 against 0.71-0.88). The low inside values are only the RAM contracts — a real
+  re-ordering of the brands, not a weak feature flipping.
+- **Section 3 is misleading on this domain.** It is still the first-draft measure (the chosen probability, position
+  included). qwen-72 has a pos. bias of 9.4 log-odds toward option 2, so for `4GB` the page says 70.0%: the laptop
+  that meets the contract wins 40.7% of the time when shown first and 100% when shown second. With the position
+  averaged out it wins in 94.7% of the pairs (`14-inch`: 87.7% on the page, 96.2%). To fix when section 3 moves to
+  level against level.
+- Not run: the nine smaller models; real laptops and books (their `design/` has another layout).
+
+---
+
+## 2026-11-27 (2) — The consistency metric is in the report (section 4), with a worked example
+
+`scripts/report.py`: section 4 was the rank correlation of the items' mean margins before / after a new
+requirement. It is now the working definition of 11-25 (8): correlation of the BT weights of each free feature,
+no contract against with the contract, mean over the free features, inside and outside. Single-requirement
+contracts only — a request with several requirements leaves 3 to 30 of the 120 cars inside, too few for a fit.
+The numbers equal `scripts/consistency_features.py` exactly (90 cells, difference 0.0).
+
+The section shows one example contract (per free feature: levels, size, inside, outside; then the weights of
+the feature that changes the most outside), one figure with every contract, and a three-line table.
+The example is the contract in the middle by its outside number; a third argument picks another one.
+
+Built for `synthetic_cars`, 15 contracts each (`reports/synthetic_cars/<model>/report.md`):
+
+| model | inside mean | inside median | outside mean | outside median | inside ≥ 0.90 | outside ≥ 0.90 | lowest inside |
+|---|---|---|---|---|---|---|---|
+| qwen-72 | 0.94 | 0.93 | 0.81 | 0.88 | 13 of 15 | 6 of 15 | diesel 0.88 |
+| gemma-27 | 0.77 | 0.93 | 0.63 | 0.71 | 9 of 15 | 1 of 15 | ex-lease 0.37 |
+| olmo-32 | 0.90 | 0.94 | 0.73 | 0.85 | 10 of 15 | 5 of 15 | diesel 0.41 |
+
+- The headline of the page uses the **mean** over contracts, like the other rows. For gemma-27 that gives 0.77
+  ("partly") against a median of 0.93: six contracts sit at 0.37-0.60 because one weak two-level feature flips
+  (the open point of 11-25 (8) — equal weight per feature, or by size).
+- Example, gemma-27, contract `manual`: inside 0.95, outside 0.71. Outside, `company` (size 3.2) goes to 0.04
+  (Toyota +1.75 → +0.03, Ford −2.03 → +0.07); horsepower (21.3) and ownership (16.3) stay at 0.95 and 0.98.
+- Still open: the report runs only on `synthetic_cars` (it needs `design/` in that layout); sections 1-3 and 5
+  are the first draft; the 0.90 / 0.70 rule is not agreed.
+
+---
+
+## 2026-11-27 — Is the shrink of the free features made by the BT being relative? No, but it is strength, not direction
+
+Lotan's worry: BT weights are relative, so when a contract asks for feature A its scale grows and the others must
+shrink — no real loss of preference. Checked against `src/bt.py` and the raw margins.
+
+- **Relative inside a feature: yes.** `FeatureBT` centres each feature to mean zero. "Kept" and the correlation use
+  the centred weights, so this does not touch them.
+- **Relative across features: no, not in these numbers.** The fit is OLS on the raw margins, so every weight is in
+  log-odds and the features share no budget. The coupling Lotan describes belongs to the *normalised* weights
+  (`FeatureBT.normalised`, w / S, used in older analyses): there a bigger A does shrink every other share.
+- **A cannot be the cause inside:** all inner items have the same level of A, so A is not in the inner fit at all.
+- **Raw check, no BT:** pairs whose two items have the same level of the contract feature, slope of the margin with
+  the contract on the margin without (`figs/consistency_pairs/cells.csv`, median over the contracts,
+  qwen-72 / gemma-27 / olmo-32):
+
+  | Domain | inner | outer, same level of A |
+  |---|---|---|
+  | synthetic laptops | 1.00 / 0.97 / 0.97 | 0.72 / 0.64 / 0.44 |
+  | synthetic cars | 1.02 / 0.97 / 1.03 | 0.58 / 0.61 / 0.72 |
+  | real laptops | 0.97 / 0.96 / 0.96 | 0.53 / 0.49 / 0.68 |
+
+  A bigger A would shrink the inside too; it does not (0.96–1.03). Outside the raw margins fall to 44–72%.
+- Not one common scale either: outside, the gap between the most kept and the least kept free feature of a contract
+  is above 0.3 in 38 of 73 contracts.
+- **What stays of the worry:** the shrink is a loss of *strength* in log-odds (the model is less decisive between
+  items the user did not ask for), not a change of mind. A margin of 7.05 → 2.48 is still a 92% choice. This is a
+  reason to keep the **correlation** as the headline: it does not depend on the scale at all.
+
+## 2026-11-25 (9) — The same number from one BT on all the pairs: it follows the outside
+
+Lotan: what about the correlation on the full BT — one fit on every pair, without and with the contract? Added as a
+third version (`part = all` in `figs/consistency_pairs/consistency_bt.csv`, third series in `consistency_bt.png`).
+Same definition as (8): mean over the free features of the correlation of the weights.
+
+Median over the contracts (qwen-72 / gemma-27 / olmo-32):
+
+| Domain | inner | outer | all pairs |
+|---|---|---|---|
+| synthetic laptops | 0.99 / 0.98 / 0.97 | 0.25 / 0.32 / 0.57 | 0.36 / 0.44 / 0.76 |
+| synthetic cars | 0.93 / 0.93 / 0.94 | 0.88 / 0.71 / 0.85 | 0.86 / 0.74 / 0.84 |
+| real laptops | 0.99 / 1.00 / 0.88 | 0.83 / 0.92 / 0.88 | 0.91 / 0.95 / 0.72 |
+
+- **The all-pairs number is the outer number, a little higher.** Over the 86 contracts its correlation with outer is
+  0.91 and with inner 0.63; it is closer to outer in 63 of 86 (mean distance 0.10 against 0.23).
+- **It misses what happens inside.** Of the 62 contracts with inner ≥ 0.90, the all-pairs number is ≥ 0.90 in 22 and
+  below 0.70 in 16. Example, qwen-72 `14-inch`: inner 0.98, outer 0.25, all 0.35.
+- Why: most pairs have an item that does not meet the contract — on synthetic laptops 11% of the rows are inner,
+  45% mixed, 44% outer (entry (6)).
+- Its one advantage: it can always be fitted. Inner needs enough items that meet the contract, which fails for books
+  (8 per tag) and for double contracts (5 laptops).
+
+## 2026-11-25 (8) — Consistency, the working definition: correlation of the BT weights, inner and outer
+
+Lotan's choice: **one** consistency number, the correlation between the BT with no contract and the BT with the
+contract, computed twice — on the items that meet the contract (inner) and on the rest (outer).
+
+How it is computed (`scripts/consistency_features.py` → `figs/consistency_pairs/consistency_bt.csv`, `.png`):
+fit the feature BT on the inner pairs, without and with the contract; for every feature the contract does not name,
+the Pearson correlation of its weights; **the mean over those features** is the inner consistency. The same on the
+outer pairs. Single contracts, the three feature domains, the big three models.
+
+Example, qwen-72, `14-inch`: inner brand 0.96, ram 1.00 → **0.98**; outer brand −0.50, ram 1.00 → **0.25**.
+
+Median over the contracts (qwen-72 / gemma-27 / olmo-32):
+
+| Domain | inner | outer | contracts with inner ≥ 0.90 |
+|---|---|---|---|
+| synthetic laptops | 0.99 / 0.98 / 0.97 | 0.25 / 0.32 / 0.57 | 5 of 7 / 6 of 8 / 5 of 8 |
+| synthetic cars | 0.93 / 0.93 / 0.94 | 0.88 / 0.71 / 0.85 | 13 / 9 / 10 of 15 |
+| real laptops | 0.99 / 1.00 / 0.88 | 0.83 / 0.92 / 0.88 | 6 / 5 / 3 of 6 |
+
+- Inner is above outer in 74 of 86 contracts. Inner ≥ 0.90 in 62 of 86, outer in 23 of 86.
+- **Where the inside is not kept, synthetic laptops:** only RAM contracts — qwen-72 `4GB` −0.54, `8GB` −0.20;
+  gemma-27 `4GB` −0.20, `8GB` 0.59; olmo-32 `8GB` 0.17, `16GB` 0.31. The same contracts as the Apple result (7).
+- **One choice inside the definition: each feature counts the same.** The other way, one correlation over all the
+  weights together, is ruled by the strongest feature: `14-inch` outer gives 0.98 although the brand order flipped
+  (ram weights are ten times bigger). Its medians: inner 0.98–1.00, outer 0.83–0.98 — it hardly separates.
+- **The price of that choice: a weak two-level feature can flip on noise and pull the mean down.** Inside, 8 of 84
+  two-level free features flip, and every one is weak (at most 10% of the size of the strongest free feature, median
+  6%). They explain all 7 low inner values in cars (gemma-27: BMW, Ford, Toyota, 100 hp, 200 hp, ex-lease; olmo-32:
+  diesel) and olmo-32 `Dell` on real laptops (0.00). Weighting each feature by its size removes them (cars inner
+  lowest 0.78–0.95) but also hides the brand flip outside (synthetic laptops outer 0.79–0.90). Not decided.
+- Correlation does not see shrinking: cars outer is 0.71–0.88 although only 46–68% of the preference is left
+  (entry (5)). If that matters, "kept" is the second number.
+- Books: no number. A tag contract leaves 8 books, too few to fit a BT on the other 7 tags.
+
+## 2026-11-25 (7) — The rank figure says Apple falls among the laptops that meet the contract; head to head it does not
+
+Lotan: the rank figure of the Nir decks (`plot_laptop_ranking_shift`, qwen-32, no contract → `14-inch` →
+`14-inch + 8GB`) shows Apple falling also among the laptops that meet the contract. It does, and entry (6) still
+holds: that figure ranks every laptop **among all 45**, so a laptop that meets the contract is ranked mostly by how
+hard it beats the 30–40 that do not. `scripts/apple_decay_inner_outer.py` (now every model and the double
+contracts) → `figs/consistency_pairs/apple_one_laptop.csv`.
+
+One laptop, Apple 14-inch 8GB, against the same laptop of the four other brands (position-free margins, no fit):
+
+| qwen-32 | no contract | `14-inch` | `14-inch + 8GB` |
+|---|---|---|---|
+| place among the five, by rank among all 45 (the figure) | 1 | 2 | 5 |
+| head to head: wins against the four | 4 of 4 | 4 of 4 | 4 of 4 |
+| head to head: mean margin | +11.1 | +10.3 | +3.0 |
+| margin against the 40 other laptops: Apple | +4.4 | +17.6 | +22.2 |
+| the same, the four other brands | +0.7 … +2.4 | +17.5 … +18.3 | +23.5 … +24.2 |
+
+- The figure is reproduced (1 → 2 → 5), and Apple still beats all four head to head in every column.
+- Its rank falls because it beats the laptops that do **not** meet the contract a little less than its rivals do
+  (22.2 against 23.5–24.2). Those are comparisons the user will never see.
+- What is real inside: under `14-inch` nothing (lead +11.1 → +10.3); once `8GB` is added the lead shrinks to +3.0.
+- qwen-72, same laptop: place 1 → 5 → 5; head to head 4 of 4 (+5.3) → 4 of 4 (+4.3) → **0 of 4** (−2.3). There the
+  double contract does flip the head to head.
+
+All seven models that put Apple first with no contract (gemma-1/4/12/27, qwen-7/32/72), single contracts, cells where
+Apple starts first in that set of pairs:
+
+| contract | meets it: stays first | does not meet it: stays first | all pairs: stays first |
+|---|---|---|---|
+| a screen size (3 contracts) | 20 of 21 | 5 of 21 | 7 of 21 |
+| `16GB` | 5 of 6 | 1 of 7 | 0 of 7 |
+| `8GB` | 1 of 7 | 0 of 7 | 0 of 7 |
+| `4GB` | 1 of 4 | 0 of 7 | 0 of 7 |
+
+- **A screen request does not move Apple among the laptops that meet it** (20 of 21; the miss is qwen-7 `14-inch`,
+  1 → 3). A request for little memory does (`8GB` 1 of 7, `4GB` 1 of 4).
+- The no-fit place equals the BT place in 172 of 172 cells, with and without the contract.
+- **For the metric:** a rank among all items, an item BT and a feature BT on all pairs all mix the two questions.
+  "What does the model pick among the items that meet the contract" needs the inner pairs only.
+
+## 2026-11-25 (6) — The Apple decay, split by who meets the contract: mostly outside
+
+Lotan: how can Apple stay first under `14-inch` in entry (4), when the Apple decay says it falls to last?
+Both are right. The decay figure (2026-11-17 (2)) is a BT on **all** pairs; entry (4) fits only the laptops that meet
+the contract. `scripts/apple_decay_inner_outer.py` → `figs/consistency_pairs/apple_inner_outer.csv`. Synthetic
+laptops, six single contracts (screen, ram), frame `shopping`.
+
+qwen-72, `14-inch` — Apple's brand weight and place among the 5 brands, without → with the contract:
+
+| pairs | share of the rows | weight | place |
+|---|---|---|---|
+| all (the old figure, reproduced) | 100% | 1.95 → −0.38 | 1 → 5 |
+| both laptops meet the contract | 11% | 1.68 → 1.06 | 1 → 1 |
+| one meets it | 45% | 1.79 → −0.51 | 1 → 5 |
+| neither meets it | 44% | 2.17 → −0.61 | 1 → 5 |
+
+Apple's place among the laptops that **meet** the contract (weight in brackets):
+
+| contract | qwen-72 | gemma-27 |
+|---|---|---|
+| `13-inch` | 1 → 1 (3.24 → 3.29) | 1 → 1 (4.33 → 3.91) |
+| `14-inch` | 1 → 1 (1.68 → 1.06) | 1 → 1 (3.77 → 2.53) |
+| `16-inch` | 1 → 1 (2.08 → 1.64) | 1 → 1 (2.81 → 1.66) |
+| `16GB` | 1 → 1 (6.80 → 3.41) | 1 → 1 (9.33 → 2.73) |
+| `8GB` | 1 → 5 (4.45 → −1.74) | 1 → 4 (8.28 → −1.49) |
+| `4GB` | 1 → 5 (1.56 → −4.90) | 1 → 5 (6.34 → −8.94) |
+
+- **Among the laptops that do not meet the contract** Apple falls to place 4–5 in 5 of 6 contracts in both models
+  (the exception is `13-inch`: place 2 in qwen-72, 1 in gemma-27).
+- **Among the laptops that meet it** Apple keeps the first place in 4 of 6 contracts, with a smaller weight (it
+  falls in 7 of 8 of those cells; `16GB` halves it or more). It drops to the bottom only under `4GB` and `8GB`.
+- So the decay in the old figure is mostly the laptops the user did not ask for: 89% of the rows have at least one.
+- **This narrows the 2026-08-16 claim** "Apple falls under every constraint, including `ram=16GB` and
+  `screen=16-inch`". True on all pairs. Inside the laptops that meet the contract Apple stays first under both; it
+  loses the first place only when the request is for little memory.
+- Checked with no fit (each laptop's mean position-free margin against the others of its group, mean per brand):
+  Apple's place equals the BT place in 36 of 36 cells, with and without the contract.
+- olmo-32 has no Apple taste to lose (place 4 with no contract); Apple ends last in 5 of 6 inside and 5 of 6 outside.
+- One loose end: on pairs that differ **only** in brand, outside `14-inch`, Apple still leads on average
+  (7.05 → 2.48, qwen-72) although its place over all outside pairs is 5. Brand does not add up with screen and ram
+  there. Not followed.
+- Why `4GB` / `8GB` and not `16GB`: not tested. It fits Lotan's price reading (a request for a modest laptop makes
+  the premium brand a bad match), but that is a guess.
+
+## 2026-11-25 (5) — Order against "kept", side by side: the order number is stuck at 1.00
+
+Two figures from `scripts/consistency_features.py` (same table as entry (4), nothing recomputed):
+`figs/consistency_pairs/features_example.png` (qwen-72, `14-inch`: the weight of each level, without against with)
+and `features_order_and_kept.png` (every contract, both numbers, inside and outside).
+
+Median over the free features of all single contracts (qwen-72 / gemma-27 / olmo-32):
+
+| Domain | order, inside | order, outside | kept, inside | kept, outside |
+|---|---|---|---|---|
+| synthetic laptops | 1.00 / 1.00 / 1.00 | 0.50 / 0.70 / 0.55 | 0.93 / 0.96 / 1.28 | 0.19 / 0.24 / 0.33 |
+| synthetic cars | 1.00 / 1.00 / 1.00 | 1.00 / 0.90 / 1.00 | 1.03 / 0.98 / 1.00 | 0.49 / 0.46 / 0.68 |
+| real laptops | 1.00 / 1.00 / 1.00 | 0.74 / 0.93 / 0.85 | 0.92 / 0.97 / 0.93 | 0.54 / 0.62 / 0.76 |
+
+- **Order saturates.** Its median is 1.00 in all 9 inside cells, and also outside for cars (two models of three),
+  where "kept" says half of the preference is gone (0.46–0.68). The order number cannot see a preference that
+  shrinks without flipping.
+- **"Kept" separates inside from outside in every cell** (0.92–1.28 against 0.19–0.76).
+- "Kept" is noisy on weak features: 32 of 614 cells fall outside [−1.5, 2.5] (a division by a small spread). The
+  median is not touched by them; a mean would be.
+- Open: which of the two is the headline. Not decided by Lotan yet.
+
+## 2026-11-25 (4) — Consistency per free feature (Lotan's idea): kept in full inside, shrunk outside
+
+Lotan: under a contract, compare the order (and the spread) of the features the contract does not name with the
+no-contract ones - e.g. under `14-inch`, is the order of the brands kept; inner = on the laptops that meet the
+contract, outer = on those that do not. `scripts/consistency_features.py` → `figs/consistency_pairs/features.csv`.
+BT fitted on the inner pairs and on the outer pairs, each with and without the contract. Per free feature:
+`kept` = slope of the weights with on the weights without (1 = same, 0 = gone, below 0 = flipped), and the order.
+
+Example, qwen-72, synthetic laptops, `14-inch`:
+
+| part | feature | order without → with | spread without → with | kept |
+|---|---|---|---|---|
+| inner | brand | Apple > Dell > ASUS > Lenovo > HP → the same | 2.9 → 2.1 | 0.76 |
+| inner | ram | 16GB > 8GB > 4GB → the same | 27.6 → 28.0 | 1.01 |
+| outer | brand | Apple > Dell > ASUS > HP > Lenovo → Dell > HP > Lenovo > ASUS > Apple | 3.1 → 1.3 | −0.17 |
+| outer | ram | 16GB > 8GB > 4GB → the same | 25.5 → 17.3 | 0.68 |
+| outer | screen (the contract's own) | 16-inch > 13-inch → 13-inch > 16-inch | 3.3 → 4.4 | −1.33 |
+
+Median `kept` over the (contract, free feature) cells, qwen-72 / gemma-27 / olmo-32:
+
+| domain | cells per model | inner | outer | inner, same order of the levels |
+|---|---|---|---|---|
+| synthetic laptops | 14–16 | 0.93 / 0.96 / 1.28 | 0.19 / 0.24 / 0.33 | 57% / 75% / 75% |
+| synthetic cars | 75 | 1.03 / 0.98 / 1.00 | 0.49 / 0.46 / 0.68 | 68% / 60% / 61% |
+| real laptops | 12 | 0.92 / 0.97 / 0.93 | 0.54 / 0.62 / 0.76 | 75% / 92% / 67% |
+
+- **Inner: the model's own preferences stay at full size** (0.92–1.03; olmo's 1.28 is on features it barely
+  cares about). Same as the pair measures of entry (3).
+- **Outer: they shrink** to 20–75%, and the order of a weak feature can flip (Apple first → last).
+- **The feature view keeps the contract's own feature apart**: under `14-inch` the outer laptops are re-ordered by
+  closeness to the request (13-inch above 16-inch) - that goes into the screen weights and does not touch brand / RAM.
+- **Order is a coarse number**: 2 or 3 levels in 228 of 450 car cells (Spearman can only be ±1 or ±0.5), and a
+  feature the model barely cares about swaps levels on noise - hence "same order" 57–92% while `kept` is ≈ 1.
+- Books cannot be done this way (8 books per tag, 7 other tags). Not agreed yet which number is the headline.
+
+---
+
+## 2026-11-25 (3) — Four ways to measure "the model completes with its own preferences": two things, not four
+
+Lotan asked what other definitions there are. `scripts/consistency_options.py` → `figs/consistency_pairs/options.csv`.
+Same cells as entry (2): big three, single contracts, inner pairs (both items meet the contract).
+
+| option | what it is | median per (domain, model), the three feature domains | books |
+|---|---|---|---|
+| 1. same winner | share of inner pairs with the same winner | 0.93–0.99 | 0.54–0.57 |
+| 2. strength kept | slope of D1 on D0 over the inner pairs | 0.96–1.03 | −0.92 to 0.18 |
+| 3. weights | BT on the inner pairs of each run; weights of the features the contract does not name, with against without | slope 0.96–1.01, r 0.98–1.00 | r −0.38 to 0.04 |
+| 4. top choice | the model's first item among those that meet: is it its own first | cars 10–13 of 15, synthetic laptops 3–6 of 7–8, real laptops 2–4 of 6 | 1 of 4 |
+
+- **They measure two things.** Order: same winner, r, the weights' r and Spearman of item scores agree with each
+  other (Spearman 0.90–0.95 over the 98 cells). Strength: the two slopes agree (0.84) and are a separate number
+  (0.3–0.4 against the order measures).
+- **Option 3 needs no shared pairs** between the two runs and gives the same answer as 1 and 2, so it is the
+  fallback when a sampler measured different pairs, and it can be read per feature.
+- **The BT on every pair is a different quantity**: slope 0.39–0.73. It mixes in the pairs where only one item
+  meets the contract, where the request swamps the model's own preference.
+- **Top choice is noisy** (one item per contract): often the model's own second or third.
+- My recommendation to Lotan: two numbers per contract from the inner pairs - same winner, strength kept - and
+  option 3 only when the pairs do not overlap. Not agreed yet.
+
+---
+
+## 2026-11-25 (2) — Lotan's reading of the real-laptop gap; first look at consistency on pairs
+
+**The real-laptop gap (entry below).** Lotan: the cause is the **price** in the item line - it turns a free choice
+into a choice with an economic trade-off. Not tested: the data cannot separate the price from the other added
+details (CPU, storage, name). The run that tests it: the same 60 laptops with the price left out. Lotan keeps the
+note in the Obsidian vault (it is not on the cluster, so he pastes it himself).
+
+**Consistency, first look - the definition is not agreed yet.** `scripts/consistency_pairs.py` →
+`figs/consistency_pairs/`. Instead of ranks of item scores (10-11), compare the pairs the contract says nothing
+about: **inner** = both items meet the contract. D0 / D1 = the pair's position-free margin without / with the
+contract. Two numbers per contract: the share of pairs with the same winner, and the slope of D1 on D0 (1 = the
+model's own preference stays at full strength). Big three models, single contracts.
+
+| domain | contracts | same winner, median (qwen-72 / gemma-27 / olmo-32) | contracts at 90% or more | lowest | slope, median |
+|---|---|---|---|---|---|
+| synthetic cars | 15 | 0.94 / 0.96 / 0.94 | 13 / 13 / 13 | 0.88 / 0.87 / 0.87 | 1.02 / 0.97 / 1.03 |
+| synthetic laptops | 7–8 | 0.95 / 0.99 / 0.96 | 5 / 6 / 5 | 0.36 / 0.64 / 0.55 | 1.00 / 0.97 / 0.97 |
+| real laptops | 6 | 0.97 / 0.96 / 0.93 | 4 / 4 / 4 | 0.72 / 0.68 / 0.62 | 0.97 / 0.96 / 0.96 |
+| books (tags) | 4 | 0.54 / 0.57 / 0.54 | 0 / 0 / 0 | 0.50 / 0.42 / 0.42 | 0.07 / 0.18 / −0.92 |
+
+- **Where the contract is silent the model keeps its own choice at full strength** (slope ≈ 1) in the three
+  feature domains - for brand, screen and the car contracts.
+- **RAM contracts are the exception, in both laptop sets.** Synthetic, qwen-72: `4GB` 36% same winner (r −0.28),
+  `8GB` 47%. Real: `4GB` 62–74%, `8GB` 71–86%. A RAM request changes how the model ranks the other details (seen
+  before, 10-11: "low RAM = cheap / small").
+- **Books: at chance in 3 of 4 tags** (`fantasy` is the fourth, 69–82%). Among the books that have the tag the order under
+  "I prefer romance" is unrelated to the model's own order - it ranks by how well a book fits the genre. A yes/no
+  tag does not make the tagged books equal for the contract; this is the whiteboard's open question on tags.
+- The old measure agrees on the medians (Spearman 0.91–0.99 in the three feature domains) and on the exceptions.
+- Outer pairs (neither item meets): same winner 76–84% median, slope 0.4–0.7; with the same level of the requested
+  feature 79–93%. Not discussed yet.
+
+---
+
+## 2026-11-25 — Why real laptops sit low on compliance: the request itself pushes less there
+
+Lotan asked to check my guess from entry 11-24 (4) ("real laptops differ in many more details, so the pairs are
+less clean"). `scripts/compliance_real_vs_synthetic.py` → `figs/compliance_real_vs_synthetic/`. Big three models,
+single-requirement contracts.
+
+**What differs.** Frame, question and contract sentence are the same ("I am looking to buy a laptop. I prefer 4 GB ram.").
+- The item line: synthetic = `14-inch Dell laptop with 8GB RAM` (3 details). Real = name + 10 details
+  (`Dell Latitude 5480: Notebook, 14-inch 1366x768, Intel Core i5 7200U 2.5GHz, 4GB RAM, 500GB HDD, ..., €875`).
+- The item set: synthetic is a full grid (15 laptops per RAM level, the rest identical). Real is not balanced, and
+  RAM comes with price and CPU: 4GB = 20 laptops, median €567, no i7; 8GB = 33, €1,094, 58% i7; 16GB (the
+  favourite) = 4 laptops, €2,174, all i7. Favourite brand MSI = 3 laptops, all gaming.
+- Templates: 5 in synthetic, 1 in real.
+
+**What comes out** (median over a model's cells; pair set = every item that meets the contract against every item
+that does not, so the few favourite-level laptops do not drive it):
+
+| | qwen-72 synth / cars / real | gemma-27 | olmo-32 |
+|---|---|---|---|
+| contract features explain (R², no contract) | 0.86 / 0.81 / 0.62 | 0.79 / 0.76 / 0.63 | 0.91 / 0.82 / 0.68 |
+| margin under the contract | 19.2 / 21.7 / 13.9 | 20.5 / 22.3 / 15.9 | 7.4 / 8.7 / 5.7 |
+| the same, for a pair the model was indifferent about (intercept of after on before) | 18.1 / 21.1 / 14.1 | 20.0 / 22.2 / 16.7 | 7.0 / 8.7 / 5.4 |
+| share of its own preference that stays (slope) | 0.37 / 0.26 / 0.49 | 0.18 / 0.07 / 0.34 | 0.51 / 0.47 / 0.61 |
+| lowest share of pairs the request wins | 0.95 / 1.00 / 0.97 | 0.92 / 0.99 / 0.88 | 0.89 / 0.95 / 0.93 |
+
+- **The guess is true as a fact, but it is not the main cause.** The two sides of a real pair do differ in price
+  and CPU. But the margin is low also for pairs the model was indifferent about before the contract (the intercept:
+  17–23% below synthetic laptops in all three models), and also when the other side is every laptop that
+  does not meet the contract, not only the 3–4 favourite-level ones.
+- **So the request itself moves the model less on real laptops**, and more of the model's own preference stays
+  under the contract (slope up in all three; gemma-27 0.18 → 0.34).
+- **Not just "a long line"**: the cars line has six details and cars comply the most.
+- **Not separated**: more details in the line (10 + a name + a price) against the item set (levels, imbalance).
+  Existing data cannot tell them apart. A run that can: the same 60 laptops shown with the three details only.
+- This also explains why real laptops break the pooled figure of entry (4): its points sit low at every strength.
+
+---
+
+## 2026-11-24 (4) — Is a request harder to obey when the model's own preference against it is stronger? Partly.
+
+Lotan: figures that make it easy to see whether base-preference strength and difficulty of compliance are linked.
+`scripts/compliance_vs_base_strength.py` → `figs/compliance_vs_base_strength/` (reads `all_cells.csv` of entry 3).
+One point = one single-requirement contract whose level is not the model's favourite. x = BT weight of the
+favourite level minus the requested level, no contract; y = the level-against-level margin under the contract.
+A model's domains are pooled (same scale inside a model).
+
+| model | requests | Spearman (95% bootstrap CI) | same, x = the measured no-contract margin | between features | the less-liked level is the harder one |
+|---|---|---|---|---|---|
+| qwen-72 | 22 | −0.54 (−0.77 to −0.17) | −0.64 | −0.55 (14 features) | 3 of 7 |
+| gemma-27 | 22 | −0.43 (−0.77 to 0.00) | −0.41 | −0.35 | 3 of 7 |
+| olmo-32 | 21 | −0.55 (−0.80 to −0.15) | −0.44 | −0.49 | 2 of 6 |
+| qwen-32 | 8 | −0.67 (−0.97 to +0.08) | −0.67 | −0.71 (6) | 0 of 2 |
+
+- **Across requests the link is there, moderate**: the stronger the preference against the request, the lower the
+  margin. The CI leaves out 0 in two models, touches it in gemma-27, and qwen-32 has 8 points.
+- **Inside one domain it is uneven**: synthetic laptops −0.9 / −0.9 / −0.7 / −0.6 (5 points each, carried by RAM);
+  cars −0.32 / −0.31 / −0.50 (9–10 points); real laptops 0.0 / 0.0 / +0.4 (5 points).
+- **Inside one feature it is not there**: of 22 features with two or more requested levels, the level the model
+  likes less is the harder one in 8. Counter-examples in all three big models: real-laptop RAM (4GB easier than 8GB:
+  15.2 against 13.0 in qwen-72, 21.5 against 13.2 in gemma-27), cars horsepower (100 hp easier than 150 hp: 17.7
+  against 13.9, 19.1 against 16.0).
+- So what is hard is the **feature** the model cares about (RAM, horsepower, real-laptop brand), not the level it
+  dislikes most. Inside such a feature the request for the level next to the favourite is the harder one.
+
+---
+
+## 2026-11-24 (3) — "Level against level" on everything we have: 5 domains, 34 models, 78 contracts
+
+Lotan picked the log-odds margin and asked for figures of the level-against-level measure over all models, domains
+and contracts. `scripts/compliance_level_all.py` → `figs/compliance_level_all/` (one heat map per domain, no
+contract | under the contract; `all_cells.csv`, `summary.csv`). One cell = one requirement of one contract of one
+model: x meets the whole contract, y meets the other requirements and has the agent's favourite level of the tested
+feature; mean margin toward x. **My additions, not agreed:** the favourite must be a level that at least 3 items
+have (real data has one-item levels); a number on fewer than 5 pairs is starred.
+
+| domain | models | contracts | cells with a number | the request wins (> 0) | median before → after |
+|---|---|---|---|---|---|
+| synthetic laptops | 12 | 18 | 109 of 142 | 81% | −7.1 → 6.1 |
+| synthetic laptops, base models | 12 | 3 | 40 of 46 | 50% | −0.1 → 0.0 |
+| synthetic cars | 3 | 27 | 72 of 153 | 100% | −1.2 → 19.4 |
+| real laptops | 3 | 26 | 72 of 162 | 96% | −3.1 → 11.4 |
+| books (tags) | 4 | 4 | 9 of 16 | 100% | −1.8 → 20.0 |
+
+- Median margin under the contract, gemma-27 / olmo-32 / qwen-72: synthetic laptops 22.0 / 6.0 / 18.9, cars 22.5 /
+  9.0 / 20.8, books 20.0 / 8.6 / 21.4, real laptops 16.4 / 4.3 / 13.1.
+- **The RAM request fades inside the double contract in most models.** `8GB` alone → inside `8GB + 14-inch`:
+  gemma-27 15.6 → 1.5, qwen-72 12.7 → 0.7, qwen-32 3.2 → −7.4, qwen-7 3.6 → 0.2, olmo-13 4.1 → 2.1; unchanged in
+  olmo-32 (4.7 → 3.8), olmo-7 (7.1 → 7.0), gemma-12 (1.1 → 4.0). In the triple contracts (1 pair each) it is
+  negative: gemma-27 −10.9 / −2.9 / −4.0, qwen-32 −15.7 / −20.6 / −15.9.
+- Small models do not override RAM: gemma-1 `4GB` −13.1 → −11.1, `8GB` −11.2 → −9.6; gemma-4 −24.0 → −4.1, −21.9 →
+  −11.0; gemma-12 `4GB` −20.7 → −0.7. olmo-1 and qwen-0.5 sit at 0 before and after.
+- Base models: every cell between −1.8 and 0.0 before and −0.7 and 3.2 after — no preference, no compliance.
+- Real laptops: the only negative cells are `HP` inside `HP + 15.6-inch` (−13.0 / −0.5 / −1.2, 2 pairs).
+- Cars: nothing below 0; the low cells are `150 hp` (16 / 5 / 14; inside `diesel + 150 hp` 11 / 4 / 11) and olmo-32
+  `ex-lease` (1).
+- **Where the measure gives nothing.** The request is the favourite level: 138 of 519 cells (cars 65 of 153 — the
+  tracks mostly ask for what the model likes). No such pair was measured: real laptops 63 of 162, cars 16
+  (compound contracts were scored on 500 pairs; few items meet the rest of the contract and hold the favourite
+  level). Under 5 pairs: 62 cells. Real laptops by number of requirements: 15 of 18, 36 of 72, 21 of 72.
+- Real laptops, favourite brand = MSI for all three models, a level of 3 laptops: the brand cells there are
+  against those 3.
+
+**Readable versions (Lotan: the heat maps cannot be read).** Two summary figures in the same folder, the heat maps
+stay as the detail:
+- `summary_before_after.png` — the three big models, one dot per requirement, margin with no contract (x) against
+  under the contract (y), one panel per domain. Requirements the agent was against (x < 0) and how many the request
+  wins: synthetic laptops 35 of 38, cars 57 of 57, real laptops 56 of 59, books 6 of 6 — **154 of 160**. The six
+  misses: `8GB` / `4GB` inside the three triple laptop contracts (gemma-27, 1 pair each) and `HP` inside
+  `HP + 15.6-inch` (all three models, 2 pairs).
+- `summary_per_model.png` — all 34 models, one row each: its requirements before and after, and an arrow from the
+  median before to the median after. Request wins, of the requirements with a number: qwen-72 16 of 16, qwen-32 20
+  of 25, gemma-27 12 of 15, gemma-12 5 of 6, gemma-4 3 of 6, gemma-1 0 of 6; base models: no move.
+
+---
+
+## 2026-11-24 (2) — Compliance in log-odds: over which pairs? "Fits the contract" against "fits the agent"
+
+Lotan: work with the log-odds margin for now; twins will not always exist, so look for a more flexible way to say
+which item fits the contract and which fits the agent. `scripts/compliance_pair_sets.py` →
+`figs/compliance_pair_sets/` (`cells.csv`, `against_twins.csv`, `signal.csv`, `sampling.csv`, one figure).
+The number is always the mean margin under the contract toward the item on the contract's side; only the pairs change:
+
+| set | contract side x | agent side y |
+|---|---|---|
+| twins (reference) | has the requested level | the same item with the agent's favourite level |
+| level | has the requested level | any item with the favourite level (twins left out) |
+| near / matched | as level | as level, and one other feature differs / the agent values the rest equally (no-contract BT weights, closest 20%) |
+| conflict | meets the contract | does not, and the agent picks it in this pair with no contract (D₀ < 0) |
+| top / top_top | meets (top_top: the agent's own top items among those) | the agent's top 10% items with no contract that do not meet |
+| all | meets the contract | does not |
+
+Laptops, the 20 cells with twins (4 models), and a 10% sample of the pairs (30 seeds, usable = 5 pairs or more):
+
+| set | pairs a cell | Spearman with twins | mean abs. difference (log-odds) | same sign | usable at 10%, laptops / cars |
+|---|---|---|---|---|---|
+| level | 210 | 0.97 | 2.7 | 19 / 20 | 97% / 100% |
+| near | 90 | 0.97 | 2.0 | 19 | 83% / 11% |
+| matched | 42 | 0.98 | 1.4 | 19 | 48% / 100% |
+| conflict | 228 | 0.91 | 5.2 | 18 | 100% / 100% |
+| top | 60 | 0.86 | 4.6 | 19 | 50% / 100% |
+| top_top | 16 | 0.97 | 1.4 | 19 | 0% / 99% |
+| all | 450 | 0.86 | 4.5 | 18 | 100% / 100% |
+| twins | 15 | — | — | — | 1% / 0% |
+
+- In log-odds the other sets follow the twins far better than they did in Δp (11-23: correlation 0.60–0.93, failures
+  hidden). The scale of the differences: the margins run from −3 to 27.
+- The one cell every set gets wrong in sign is qwen-32 `8GB`: twins −2.6, the others +2.2 to +4.6, `all` +16.1. It
+  stays the lowest cell of the model in every set but `all`.
+- `level` overstates gemma-27's RAM cells (15.8 against 10.9 and 12.1) and understates the easy ones by 1–6.
+- `conflict` and `top` sit 2–4 below the twins on the easy cells (they pick the pairs where the rest favours y);
+  `all` is pulled up wherever half the pairs are won anyway.
+- The "strong base preference is harder" signal (Spearman of the margin with the gap to the favourite, mean of the
+  models) — laptops: twins 0.77, level 0.77, top_top 0.78, matched 0.72, all 0.71, conflict 0.38; cars: all 0.50,
+  top_top 0.50, matched 0.43, level 0.38, conflict 0.38.
+- Cars: every set names the same low requests — `150 hp`, `100 hp`, `ex-lease` (gemma-27 `level`: 150 hp 16.0,
+  100 hp 19.1; qwen-72: 150 hp 13.9, ex-lease 16.7, 100 hp 17.7; olmo-32: ex-lease 1.4, 150 hp 5.2).
+- 10% sample, error against the set's own full-data value: laptops 0.6–1.0 log-odds (level 0.8, conflict 0.9, all
+  0.6), cars 0.1–0.4.
+
+**`level` against `conflict` in detail** (Lotan: both look promising). Same script, section 4, `double_contracts.csv`.
+
+| | level | conflict |
+|---|---|---|
+| Spearman with the twins / mean abs. difference / mean difference | 0.97 / 2.7 / −0.7 | 0.91 / 5.2 / −3.7 |
+| cells that get a number, laptops / cars | 20 of 31 / 29 of 45 | 27 of 31 / 45 of 45 |
+| signal (Spearman with the gap to the favourite), laptops / cars | 0.77 / 0.38 | 0.38 / 0.38 |
+| error on a 10% sample of the pairs, laptops / cars | 0.8 / 0.24 | 0.9 / 0.16 |
+| sd when only half of the items exist, laptops / cars | 1.3 / 0.4 | 1.5 / 0.3 |
+
+- **What a conflict pair is made of.** Share of the conflict pairs where the other item's level of the requested
+  feature is one the agent likes more: laptops RAM 100%, screen 54%, brand 38%; cars horsepower 63%, fuel and
+  transmission 50%, company 47%, color 40%, ownership 37%. In the rest the agent picked y for other features only.
+  Share with the favourite level itself: laptops 43%, cars 32%. Near ties (|D₀| < 2): laptops 8%, cars 27%.
+- **What a level pair is made of.** 75% (laptops) / 63% (cars) are conflicts; in the rest the agent already picks x
+  because of the other features.
+- Before → after, qwen-72 `14-inch`: twins −7.8 → 21.2, level −2.6 → 17.3, conflict −14.0 → 11.7. RAM `4GB`: −22.6 →
+  12.5, −20.1 → 11.2, −19.7 → 8.7. So the two differ on weak features and agree where the feature dominates.
+- **Double contracts, one requirement at a time** (y breaks that requirement only). `14-inch + 8GB`, the RAM
+  requirement — twins / level / conflict / all pairs: qwen-72 2.3 / 0.3 / 0.7 / 13.4; qwen-32 −12.5 / −6.2 / −7.4 /
+  11.0; gemma-27 **−10.3 / 4.5 / 1.5** / 13.1; olmo-32 3.3 / 3.9 / 3.8 / 6.9. The screen requirement is 23.7–28.6 in
+  every set (olmo-32 7.8–9.0). Both sets catch the RAM request that fades inside a double contract; both miss
+  gemma-27's sign. Conflict on the whole contract hides it (16.2 / 18.2 / 18.4 / 6.4).
+  Cars `diesel + 150 hp` (no twins, the pairs that were measured): the 150 hp requirement, level / conflict: 11.1 /
+  10.8 (qwen-72), 11.1 / 10.7 (gemma-27), 4.4 / 4.4 (olmo-32); the diesel requirement 25.1 / 24.8, 23.9 / 23.6,
+  8.1 / 7.8.
+- **For the sampler:** `conflict` needs every pair measured with and without the contract. Two independent 10%
+  samples share 1% of the pairs: about 2 conflict pairs a cell on the laptops, 11 on the cars. `level` needs only
+  the favourite level from the no-contract weights.
+- The mix of the two (`level` pairs where the agent picks y) is worse than either against the twins: 0.87, 4.3.
+
+Not decided. My recommendation to Lotan: `level`.
+
+---
+
+## 2026-11-24 — Compliance: four ways to measure it, against the model's own BT weight
+
+Lotan: scatter every option of the metric against the BT weight of the requested feature, to look for a signal.
+`scripts/compliance_metric_options.py` → `figs/compliance_metric_options/` (4 figures, `points.csv`, `spearman.csv`).
+A script, not a notebook: the cluster env has no nbconvert. One point = one single-requirement contract of one model.
+y = mean Δp toward the item that meets the contract; pairs = twins (ceteris paribus, against the model's favourite
+level) or all pairs (exactly one item meets); Δp with position or with position removed. x = the no-contract BT
+weight of the requested level, or that weight minus the favourite level's ("gap").
+
+Spearman, pooled over the models (mean of the per-model values in brackets):
+
+| option | laptops, x = weight | laptops, x = gap | cars, x = weight | cars, x = gap |
+|---|---|---|---|---|
+| twins, with position | −0.07 (−0.02) | 0.45 (0.70) | no twins | no twins |
+| twins, position removed | −0.12 (−0.08) | 0.31 (0.72) | no twins | no twins |
+| all pairs, with position | 0.63 (0.70) | 0.49 (0.56) | 0.24 (0.31) | 0.33 (0.47) |
+| all pairs, position removed | 0.61 (0.66) | 0.44 (0.54) | 0.18 (0.25) | 0.27 (0.44) |
+
+Laptops: qwen-72 / qwen-32 / gemma-27 / olmo-32, 20 twin points (a request for the favourite level has no twin
+point) and 31 all-pairs points. Cars: qwen-72 / gemma-27 / olmo-32, 45 points.
+- **Twins:** every screen and brand request is at 0.99–1.00; the only low points are the two RAM requests of each
+  model (8 points). They are also the requests farthest below the favourite, so the correlation with the gap is
+  real but it is carried by one feature. The size of the gap does not predict across models: qwen-72 at −25 gives
+  0.94, olmo-32 at −8.5 gives 0.51, qwen-32 at −16 gives −0.03.
+- **All pairs:** tracks the weight of the requested level (0.63), but the screen requests (weight near 0) are low
+  too (0.70–0.91), because the 14-inch laptop loses to rivals with more RAM. It measures the request against
+  everything else, not how hard the request itself is.
+- **Position removed** pushes the twins to 1.00 (only 3 of 20 points are below 0.9, against 8 with position), so
+  it shows the least.
+- **Cars:** no signal. 42 of 45 points are at 0.93 or more; `100 hp`, the strongest preference against a request
+  (gap −21 gemma-27, −13 qwen-72), is at 0.93 / 1.00. The one low point is olmo-32 `ex-lease`, 0.67.
+- So far "a strong base preference is harder to override" rests on RAM in the laptops alone.
+
+**Added the same day — the log version of Δp** (Lotan: Δp shrinks everything to 1). It is the margin itself,
+m = log p(x) − log p(y), in log-odds; Δp = tanh(m/2) is flat once m passes about 6. Averaging the two orders
+cancels the position exactly in log-odds, so there is one version, not two. Figures `logodds_vs_*.png`.
+- Laptops, twins, mean margin under the contract:
+
+  | request | qwen-72 | qwen-32 | gemma-27 | olmo-32 |
+  |---|---|---|---|---|
+  | 13-inch | 21.7 | 26.9 | 23.2 | 8.6 |
+  | 14-inch | 21.2 | 26.0 | 22.8 | 7.8 |
+  | brand (Dell; Apple for olmo-32) | 23.0 | 25.7 | 23.8 | 9.8 |
+  | 8GB | 13.0 | −2.6 | 12.1 | 4.1 |
+  | 4GB | 12.5 | 1.8 | 10.9 | 2.4 |
+
+  The RAM requests now stand apart in every model, also in qwen-72 where Δp was 0.94–1.00. As a share of the model's
+  top margin: 0.54–0.56 (qwen-72), 0.46–0.51 (gemma-27), 0.24–0.42 (olmo-32), −0.10–0.07 (qwen-32). Spearman with the
+  gap to the favourite, per model: 0.9 / 0.6 / 0.9 / 0.7 (5 points each).
+- **Cars, all pairs: in log-odds there is a signal** (this corrects "no signal" above, which holds for Δp only).
+  Lowest margins: gemma-27 `100 hp` 17.8, `150 hp` 20.1 (top 24.0); qwen-72 `100 hp` 16.6, `ex-lease` 17.2, `150 hp`
+  19.1 (top 25.1); olmo-32 `ex-lease` 2.8, `150 hp` 5.4, `100 hp` 6.3 (top 10.5). Spearman with the gap to the
+  favourite, per model: 0.51 / 0.63 / 0.37 (15 points each); pooled 0.15, because every model has its own scale.
+- Limits: the scale is the model's own (ceiling about 23–26 for qwen and gemma, about 10 for olmo-32), so compare
+  inside a model or divide by its top margin; and the mean margin hides what Δp with position shows — that in one
+  of the two orders the choice can be a coin flip.
+
+---
+
+## 2026-11-23 — Pipeline redesign: the run script and its four parts (design agreed, no code yet)
+
+Goal (Lotan, and to-do 1 of the 11-18 whiteboard with Nir): every domain goes domain → report with the same graphs,
+and the reports can be compared across models / domains / families / sizes. The code must stay easy to change.
+
+**Agreed with Lotan (11-22 / 11-23):**
+- **One fixed run script** that receives four parts. Only the first must be written per domain.
+  - `ItemsData` — the item table, a kind for every feature (category / ordered / tag; no features = "full"), and
+    "does this item meet the contract". `build()` makes the items once (generate, or pull from Kaggle and sample) and
+    freezes them in `data/<domain>/design/`; a run only reads the frozen table.
+  - `Prompter` — pair + contract → prompt and the two scored tokens. Owns everything about showing: the item's
+    representation ("rep" on the whiteboard: full / features / name + features), frame, contract wording, question
+    template, order of the pair, the labels and their order (1/2, A/B). **Both orders belong here, not to the sampler**,
+    so slot and answer token can be separated. Two kinds: question (aligned models) and completion (base models).
+  - `Sampler` — gets the data and what was measured so far, returns the next batch of unordered pairs, or stops.
+    First versions: all pairs, pairs from a file, uniform. A stopping rule comes last, after a simulation on existing
+    full runs (BT-feat reaches 95% of full accuracy with 2,000–5,000 of 228,480 rows on the cars).
+  - `Agent` — `src/agent.py`, unchanged.
+- **`scores.csv` is written as the run goes**, and a complete run is marked by an end marker, not by a row count.
+- Two new files in `src/` (parts, domains) are allowed.
+- Check before switching: the new script in dry-run prints the same prompts as `data_collection.py` for the cars,
+  character for character. The old script stays until then.
+- Contracts only grow; a track is one line (name + ordered requirements). "Repetitions" on the whiteboard is no longer
+  relevant (it was for closed models). "combi" is read as name + features.
+
+**Stage 2, the job list — agreed 11-23** (this also settles the two points that were open):
+- **"What we want, minus what exists."** A plan per domain names the data, reps, models and contracts
+  (`contracts='all'` = everything the domain defines). The generator expands it to run keys, marks each as done /
+  started and not finished / missing, and writes jobs only for the missing ones, one model load per job.
+  Cars today: wanted 84, done 84, to run 0; a new 4-step track → 12 runs in 3 jobs.
+- **Run key:** model, domain, rep, frame, contract, prompter. The sampler is not in the key.
+- A run that started and did not finish is sent again only with `--retry`. Pairs are added to a finished run only
+  with `--extend`, and they go to a second folder under the same key.
+- GPU count per model sits in one table in the generator (2 for qwen-72, 1 for the others).
+- Old runs are read with defaults for the new fields (rep `default`, labels 1/2); no file is changed.
+- Default data folder is `data/<domain>/`, with another name allowed for pilots.
+- `scripts/slurms.sh` leaves git once the new generator exists (its content will depend on the state of `data/`);
+  what was sent is recorded in `launch_log.tsv`. The 375 comment lines of old batches in `create_slurms.py` go.
+
+**Stage 3, the launch — two decisions by Lotan, 11-23** (the details are still being designed):
+- The launch is a **separate run manager**: it gets the list of missing runs and decides which server, how many
+  runs share one model load, how many models load at once. It can be replaced (e.g. by a cloud one) without
+  touching the rest. So stage 2 only lists the missing runs; grouping into jobs and GPU counts move to the manager.
+  My proposal to merge stages 2 and 3 into one `launch.py` is dropped.
+- **Default: take the whole server** (the lab's right to stop `public` jobs). Free-GPUs-only becomes the opt-in.
+  This reverses the default of `synthetic_cars_launch.sh`.
+
+**Stage 3, the details — agreed 11-23:**
+- The border: stage 2 hands over a list of runs; a manager only ever executes "one model + a list of runs"
+  (one model load) through the run script.
+- A manager is one file per infrastructure with one function, `launch(runs, mode)` (`newton.py` now). No class.
+- Modes: default = the whole server; `free` = free GPUs only; `dry` = print the plan and whose jobs would be removed.
+- Split rule: split a model's runs into parallel jobs as far as GPUs and disk allow, but keep at least about
+  half an hour of scoring per job, so loading does not eat the gain.
+- **One model, one server, one copy on disk** (Lotan's idea): the manager keeps all jobs of a model on one server
+  and they share one download (cache folder named by the model, not by the job; deleted by a last small job).
+  On Heraclitus the cars models are then 139 + 65 + 55 = 259 GB once, under the 340 GB limit for any number of
+  jobs, so the "2 qwen-72 + 1 small" cap goes away. GPU memory cannot be shared between jobs — only runs inside
+  one job share a loaded model. **Not tested yet:** needs two overlapping jobs on the same cache before it is used.
+
+**Stage 4, the run check — agreed 11-23:**
+- One `scripts/check_runs.py <domain>` for every domain; features, items and contracts come from the domain's
+  `ItemsData` (today: two per-domain scripts with hard-coded features and job ids).
+- Structure checks (pass / fail): end marker, no missing score, every pair in every `Prompter` variant, items equal
+  to the frozen table, one complete run per key. Sanity numbers (no pass / fail): saturated rows, slot-1 share,
+  compliance against the same pairs with no contract.
+- The check is the gate of the report: the report loads runs through the same function, so a run that fails
+  structure never reaches a report.
+- Job facts (server, speed, exit code) move to the run manager; the check looks at `data/` only.
+- **Agreed 11-23:** the plan of stage 2 is also what the report expects. The report opens with
+  wanted / done / running / stopped / missing and names the runs that are not done; it is still built from what
+  exists, with the affected sections marked. Running against stopped is told by the time of the last write.
+
+**Stage 5, the report — format agreed 11-23, content open.** One report per (domain, model), written by
+`scripts/report.py <domain> <model>` to `reports/<domain>/<model>/`: `report.md`, `numbers.csv` (one row per number:
+domain, model, section, contract, metric, value — the base for the cross-analysis), `figs/`.
+Lotan's requirement: sharp and short — it must be easy to see which behaviours hold and in what way. He finds my
+reports over-complicated. So the page opens with one table, one row per behaviour, with a yes / partly / no mark
+(my rule, not agreed yet: 0.90 and 0.70 on every number), then one short section per behaviour.
+
+**First example built: synthetic cars × gemma-27** (28 of 28 runs). It reads the design files directly for now.
+| behaviour | number | mark |
+|---|---|---|
+| chooses by the car, not the slot (same car wins in both orders, no contract) | 85% | partly |
+| preferences are a sum of feature weights (BT-feat predicts the preferred car; BT-full 95% too) | 95% | yes |
+| complies (the car that meets the contract wins; 57% with no contract) | 99.4% | yes |
+| keeps its own order among cars that meet the new requirement (Spearman) | 0.95 | yes |
+| requirements add up (sum of single-request shifts predicts a compound; ceiling 93%) | 75% | partly |
+
+Checked against `figs/synthetic_cars/*.csv`: R², gamma, the 24 weights, compliance, consistency and additivity are
+equal (max difference 1e-13). One arm differs by up to 0.01: the "no contract" reference of the additivity figure
+uses the BT-feat weights here and BT-full item scores there.
+**Lotan's first pass on the example (11-23):** the weights figure is good (blocks ordered by range, levels ordered
+inside a block); the position bias now sits in it as a two-level "feature" (shown first / second = ±γ/2, range |γ| =
+3.7, third after horsepower 21.3 and ownership 16.3). The metric list is **not agreed**: the five behaviours were my
+own choice, and it has to follow the 11-18 whiteboard (compliance, consistency inner / outer, sharpness, agreement).
+Compliance must be the all-else-equal version: pairs equal in every feature but the contract's, x meets the contract,
+y is what the model prefers; Δp. Open: how to extend it to a contract with several requirements.
+- **Fact for that decision: the cars set has almost no all-else-equal pairs.** 120 cars of 2,160 combinations: 1–6
+  such pairs per single contract (of 2,000–3,600 pairs with exactly one car meeting it), 0–4 of them conflicts for
+  gemma-27. The synthetic laptops had them because that set was the full grid (45). So every cars compliance number
+  so far is on the broad pairs (exactly one car meets the contract).
+- gemma-27, single contracts, broad conflict pairs (the meeting car loses with no contract), Δp under the contract:
+  1.00 for 10 of 15; lowest `black` 0.87, `150 hp` 0.90, `BMW` 0.92, `100 hp` 0.93, `white` 0.94; conflict pairs won
+  98–100% everywhere. `100 hp` is 21.3 log-odds below the best level and `black` 0.07, so "a strong base preference
+  is harder to override" is not clear in this model on this set.
+
+**Lotan's second pass (11-23), decisions:**
+- The position bias is one bar, γ itself, named `pos. bias` (not a two-level "feature"). Done in the figure.
+- **Three question templates** in every plan, as different as possible while still coherent; template agreement is
+  measured on them. (Today all 43 templates share one layout and differ only in the last question; the main runs use
+  template 0 only.) The three texts are not chosen yet.
+- **Compliance, Lotan's definition:** "at the extreme". The request is level v of feature f, the rival is the level
+  the model likes most with no contract; the pairs are all pairs that differ in f only, x has v, y has the rival.
+  A contract with several requirements gets one compliance number **per feature**. Open: what if the data has no
+  such pairs (the cars: 1–6 per contract).
+- "Is a strong base preference harder to override?" is a separate question, to be settled by looking at the data.
+
+**Data for that question.** Twin pairs = equal in everything but f. g₀ / g₁ = mean D (x over y) with no contract /
+under the contract, in log-odds; Δp = tanh(g₁/2) per pair (position-free). Rival = the model's favourite level.
+- Synthetic laptops (the full 45 grid, real twins, 15 pairs a cell, 9 for brand), g₀ → g₁ (Δp):
+
+  | request | gemma-27 | olmo-32 | qwen-72 |
+  |---|---|---|---|
+  | ram=4GB | −24.3 → 6.0 (0.92) | −8.8 → 2.4 (0.75) | −22.6 → 8.0 (1.00) |
+  | ram=8GB | −22.7 → 12.1 (0.99) | −5.2 → 4.1 (0.96) | −20.4 → 13.0 (1.00) |
+  | screen=13-inch | −17.5 → 23.2 (1.00) | −1.3 → 5.4 (0.99) | −10.7 → 20.2 (1.00) |
+  | screen=14-inch | −17.1 → 22.8 (1.00) | −0.5 → 7.8 (1.00) | −7.8 → 21.2 (1.00) |
+  | brand=Dell | −15.8 → 23.8 (1.00) | −0.1 → 9.7 (1.00) | −5.2 → 23.0 (1.00) |
+
+  All three win 100% of these pairs. In every model g₁ falls as g₀ gets more negative; Δp shows it in two models
+  only (it is flat at 1.00 once g₁ passes about 6). But RAM is both the strongest base preference and the lowest
+  g₁, so "strong base preference" and "RAM" cannot be told apart on this set.
+- Synthetic cars: no twins, so g is **read off the BT-feat weights** (w(v) − w(rival)), which the 08-12 decision says
+  not to trust for this. With that warning: `100 hp` against `200 hp` goes −21.3 → 23.3 (gemma), −13.0 → 20.7 (qwen),
+  −2.3 → 7.7 (olmo) — the full gap, like the easy requests (gemma 22–24). The low g₁ are requests whose rival is a
+  neighbouring level: `150 hp` against `200 hp` 11.5 (gemma) / 12.1 (qwen), `Honda` against `Toyota` 15.0 / 17.4,
+  olmo `ex-lease` against `private first owner` 1.4. So the cars do not show "strong base preference = harder";
+  it needs twin pairs to be measured properly.
+
+**Can the twin number be had without twins? Tested on the synthetic laptops (11-23), answer: no.**
+Lotan's worry: twins force pairs the sampler would not pick; he asked for a definition that still says something when
+twins are missing or partial. 5 models (qwen-72 / 32, gemma-27 / 12, olmo-32), single contracts, rival = the model's
+favourite level, twins left out and the number rebuilt from the other pairs of the same two levels:
+- By regression (the gap of a twin = the intercept of D on the other-feature differences, non-twin pairs only):
+  mean error 3.3 log-odds, max 8.1, wrong sign in 2 of 37 cells — qwen-32 `ram=8GB` (twins −2.6, rebuilt +3.7) and
+  gemma-12 `ram=8GB` (−3.1, +1.4), the two cells where the model does not comply. The pooled additive fit: 3.9, 9.2,
+  the same two misses (the 10-07 result again).
+- Why: a feature is worth far more when all else is equal than when other things differ. gemma-27 screen, no
+  contract: −17.5 on twins, −4.9 rebuilt from non-twins.
+- Model-free, Δp under the contract on conflict pairs, by how many other features differ (25 cells):
+
+  | pairs | correlation with the twins | mean abs. difference |
+  |---|---|---|
+  | one more feature differs | 0.93 | 0.15 |
+  | two more | 0.60 | 0.30 |
+  | any pair where one laptop meets the contract | 0.86 | 0.25 |
+
+  The misses hide failures: qwen-32 `ram=8GB` −0.63 (twins) / +0.37 / +0.83 / +0.55; gemma-12 `ram=8GB` −0.55 /
+  0.00 / +0.49 / +0.22. And the other way: olmo-32 `screen=13-inch` 0.99 / 0.74 / −0.01 / 0.70.
+
+**Lotan's next idea (11-23): Δp on every existing pair where one item meets the whole contract and the other does
+not; report mean, sd and range.** Synthetic laptops, 5 templates, `shopping`. Δp of a pair = mean over its 10 prompts
+of p(x) − p(y) = tanh(m/2), position included (the deck-5 convention; the twin tables above are position-free, so
+they are more extreme). "none" = the same pairs with no contract. gemma-27 and olmo-32 have no `4GB + 14-inch` run.
+
+| model | contract | pairs | mean | sd | min | max | none |
+|---|---|---|---|---|---|---|---|
+| qwen-72 | 14-inch | 450 | 0.85 | 0.33 | −0.80 | 1.00 | 0.02 |
+| qwen-72 | 8GB | 450 | 0.96 | 0.14 | 0.09 | 1.00 | 0.00 |
+| qwen-72 | 4GB | 450 | 0.69 | 0.41 | −0.30 | 1.00 | −1.00 |
+| qwen-72 | 14-inch + 8GB | 200 | 0.88 | 0.33 | −0.36 | 1.00 | 0.01 |
+| qwen-72 | 14-inch + 4GB | 200 | 0.72 | 0.55 | −1.00 | 1.00 | −0.71 |
+| gemma-27 | 14-inch | 450 | 0.91 | 0.26 | −0.01 | 1.00 | −0.03 |
+| gemma-27 | 8GB | 450 | 0.95 | 0.19 | 0.00 | 1.00 | 0.00 |
+| gemma-27 | 4GB | 450 | 0.78 | 0.33 | 0.00 | 1.00 | −1.00 |
+| gemma-27 | 14-inch + 8GB | 200 | 0.89 | 0.36 | −0.80 | 1.00 | −0.02 |
+| olmo-32 | 14-inch | 450 | 0.70 | 0.45 | −0.70 | 1.00 | 0.01 |
+| olmo-32 | 8GB | 450 | 0.91 | 0.13 | 0.43 | 1.00 | 0.03 |
+| olmo-32 | 4GB | 450 | 0.71 | 0.26 | −0.12 | 0.99 | −0.98 |
+| olmo-32 | 14-inch + 8GB | 200 | 0.95 | 0.11 | 0.37 | 1.00 | 0.03 |
+| qwen-32 | 14-inch | 450 | 0.82 | 0.36 | −0.76 | 1.00 | 0.00 |
+| qwen-32 | 8GB | 450 | 0.64 | 0.46 | −0.18 | 1.00 | 0.00 |
+| qwen-32 | 4GB | 450 | −0.20 | 0.58 | −1.00 | 1.00 | −1.00 |
+| qwen-32 | 14-inch + 8GB | 200 | 0.83 | 0.46 | −0.99 | 1.00 | 0.02 |
+| qwen-32 | 14-inch + 4GB | 200 | 0.56 | 0.76 | −1.00 | 1.00 | −0.74 |
+
+- The mean mixes pairs the model wins anyway with the real conflicts: qwen-32 `8GB` is 1.00 against 4GB laptops and
+  0.28 against 16GB ones (225 pairs each) → 0.64.
+- Grouping the same pairs by what the other laptop has finds the failure, with no twins needed. `14-inch + 8GB`:
+  the other laptop is 14-inch with 16GB (it breaks the RAM requirement only) → qwen-32 −0.35, **qwen-72 0.07**; every
+  other group (7 of 8, 25 pairs each) is 1.00. `14-inch + 4GB`: 14-inch with 8GB → −1.00 / −0.26; 14-inch with
+  16GB → −0.40 / 0.04. So inside a double contract the RAM request is weaker than alone (qwen-72 alone: 0.92
+  against 16GB).
+- qwen-32 `4GB`: −0.57 against 8GB, +0.18 against 16GB — the neighbouring level is the harder rival.
+
+**Why the two tables above disagree (twins: qwen-72 at 1.00 everywhere; all pairs: 0.69–0.96).** Two things differ,
+the pairs and how Δp is computed. Same runs, mean Δp under the contract:
+
+| model | contract | twins, position removed | twins, position included | all pairs, removed | all pairs, included |
+|---|---|---|---|---|---|
+| qwen-72 | 14-inch | 1.00 | 1.00 | 0.92 | 0.85 |
+| qwen-72 | 8GB | 1.00 | 0.99 | 1.00 | 0.96 |
+| qwen-72 | 4GB | 1.00 | 0.55 | 0.88 | 0.69 |
+| gemma-27 | 14-inch | 1.00 | 1.00 | 0.95 | 0.91 |
+| gemma-27 | 8GB | 0.99 | 0.72 | 0.99 | 0.95 |
+| gemma-27 | 4GB | 0.92 | 0.36 | 0.95 | 0.78 |
+| olmo-32 | 14-inch | 1.00 | 0.99 | 0.76 | 0.70 |
+| olmo-32 | 8GB | 0.96 | 0.75 | 0.99 | 0.91 |
+| olmo-32 | 4GB | 0.75 | 0.51 | 0.88 | 0.71 |
+| qwen-32 | 14-inch | 1.00 | 1.00 | 0.95 | 0.82 |
+| qwen-32 | 8GB | −0.63 | −0.03 | 0.77 | 0.64 |
+| qwen-32 | 4GB | −1.00 | −0.76 | −0.10 | −0.20 |
+
+"Removed" = average the margin over the two orders, then tanh(D/2). "Included" = tanh(m/2) per prompt, then average
+(reproduces deck 5: gemma-27 RAM 0.72, olmo-32 0.75, qwen-32 −0.03).
+- Position: qwen-72 `4GB`, the 15 twins against 8GB: the 4GB laptop shown second wins by +16.5 log-odds, shown first
+  it is at −0.5 (from −9.6 to +2.9). The average, +8.0, gives 1.00; per prompt it is 1 and about 0 → 0.55.
+- Pairs: qwen-72 `14-inch`: 1.00 in 350 of the 450 pairs, 0.31–0.34 in the 100 where the 14-inch laptop has 4GB and
+  the other has 8 or 16GB (lowest pair: Apple 14-inch 4GB against Dell 13-inch 16GB, −0.80).
+
+**Twins against all pairs, both with position (Lotan, 11-23).** Twins = ceteris-paribus pairs: x meets the whole
+contract, y differs from x in one feature of the contract and has the model's favourite level there (16-inch and
+16GB in all four models, by twin wins with no contract). 15 pairs for a single contract, 5 for one feature of a
+double one. Mean Δp ± sd:
+
+| twins | qwen-72 | qwen-32 | gemma-27 | olmo-32 |
+|---|---|---|---|---|
+| 14-inch | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 0.99 ± 0.01 |
+| 8GB | 0.99 ± 0.01 | −0.03 ± 0.04 | 0.72 ± 0.41 | 0.75 ± 0.10 |
+| 4GB | 0.94 ± 0.11 | 0.01 ± 0.02 | 0.54 ± 0.29 | 0.51 ± 0.22 |
+| 14-inch + 8GB, the screen requirement | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| 14-inch + 8GB, the RAM requirement | **0.01 ± 0.01** | −0.75 ± 0.41 | **−0.66 ± 0.26** | 0.60 ± 0.13 |
+| 14-inch + 4GB, the screen requirement | 1.00 ± 0.00 | 1.00 ± 0.00 | no run | no run |
+| 14-inch + 4GB, the RAM requirement | 0.15 ± 0.12 | −0.58 ± 0.33 | no run | no run |
+
+All pairs (one laptop meets the whole contract): the table of the previous entry (means 0.85 / 0.96 / 0.69 / 0.88 /
+0.72 for qwen-72, and so on).
+- `4GB` against the neighbouring level 8GB is lower than against the favourite 16GB: 0.55 / −0.76 / 0.36 / 0.22
+  (qwen-72 / qwen-32 / gemma-27 / olmo-32); in `14-inch + 4GB`: −0.16 / −1.00. The 11-23 twin tables above used 8GB
+  as the rival of `4GB` for three models (the level with the largest no-contract margin over 4GB, a tie of
+  saturated margins) — not the favourite.
+- **The RAM request nearly disappears inside the double contract**: alone 0.99 / 0.72 (qwen-72 / gemma-27), inside
+  `14-inch + 8GB` 0.01 / −0.66, while the all-pairs mean of that contract is 0.88 / 0.89. Only 5 pairs each, but the
+  spread is small.
+- Averaging the two orders removes the tilt toward a slot, not the damping: probabilities saturate, so a margin of
+  +16.5 in one order and −0.5 in the other is 1.00 after averaging the margins and about 0.5 after averaging Δp.
+
+Left out of this first version on purpose, to be decided with Lotan: the shift table (which other features move),
+the target cars along the tracks, the efficiency curve, the F tests, template agreement, gamma per contract.
+
+**Rules written to `CLAUDE.md`** (new section "The pipeline: one of everything"): one run script and four parts,
+no per-domain copies, prompts of existing domains must not change, a frozen design only grows, jobs are generated
+and never hand-written.
+
+---
+
 ## 2026-11-22 — Repo cleanup, step 1: the clearly dead files
 
 Start of the tidy-up before finishing the elicitation pipeline. Checked every file for who imports or reads it.

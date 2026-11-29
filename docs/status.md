@@ -92,6 +92,13 @@ survives a contract?
    Working hypothesis: Apple is the **default answer to an underspecified question**, and any
    added specificity moves the model off it. The off-dimension-constraint control (A6) would
    settle it and has never been run.
+   **Split by who meets the contract (2026-11-25 (6)).** The decay figure is a fit on all pairs. Among the laptops
+   that meet the contract Apple **stays first** under 16GB and all three screen sizes (weaker), and falls to the
+   bottom only under `4GB` and `8GB` (qwen-72, gemma-27). Among the laptops that do not meet it Apple falls to
+   place 4–5 in 5 of 6 contracts. So "Apple falls under every constraint" holds for all pairs, not inside.
+   Over the 7 models that put Apple first (11-25 (7)): among the laptops that meet a screen contract Apple stays
+   first in 20 of 21 cells; under `8GB` in 1 of 7. The rank figure (`plot_laptop_ranking_shift`) ranks among all 45
+   laptops, so it shows Apple falling even where it still wins every head-to-head (qwen-32, Apple 14-inch 8GB).
 4. **The contract effect is one shared scalar**, λ ≈ 0.7. Leakage has no shape of its own —
    it is (scalar) × (−δ). The model generalizes to a contract it never saw in *direction*,
    not in magnitude.
@@ -101,6 +108,9 @@ survives a contract?
    and **its sign is not universal** — gemma-1B and gemma-4B favour slot A, the rest slot B. The
    old all-negative picture was the PMI constant, not the model. qwen-0.5B's γ is **unknown**
    (never saturates).
+   **The direction depends on the item set, not on the prompt** (2026-11-28 (2)): qwen-7/32/72 lean to option 1 in
+   every simple domain, on the real laptops, the cars and the books (between two near-equal items: 82-100% option 1),
+   and to option 2 only on the synthetic laptops (19% / 2% / 38% option 1). Same template, same script. Why: open.
 6. **Naive p-values overstate confidence ~3×.** Use clustered SEs. Confirmed 2026-08-12:
    clustering the bootstrap on item-pairs widens CIs by a median 2.28×.
 7. **PMI is a no-op for the weights, but not for γ and not for `sign(margin)`.** It subtracts
@@ -108,6 +118,10 @@ survives a contract?
    flips for 0.7–16% of rows. **Decision 2026-08-12: drop PMI** (`normalize_pmi=False`), and use
    position-corrected `D = (m(x,y) − m(y,x))/2` for every "who wins" question — `D` is immune to
    any constant. No re-collection needed; `C` is recoverable for the 7 saturating models.
+   **Since 2026-11-28 the constant is out of the data itself** (Lotan's request): `scripts/remove_pmi.py` rewrote the
+   two score columns of the 64 old runs of those 7 models, so every stored score is a log-probability (≤ 0) and the
+   plain intercept is γ. Record: `data/pmi_removed.csv`; originals in git. **The 11 qwen-0.5 runs still carry it**
+   (never saturates, constant unknown) — the report stops on them.
 8. The **winner** token is saturated in 88–99% of comparisons, but the margin is **not
    censored**: the loser has full dynamic range and tobit equals OLS to 2 decimals.
 9. Colors: violate WST, but satisfy RUM. Alignment shifts colors toward purple, away from red.
@@ -249,6 +263,58 @@ survives a contract?
     `src/experiment.py`, `src/model.py`, two one-time scripts), and the colors-era notebooks that cannot run,
     `sandbox.ipynb`, `grum.ipynb`, `figures/` and the two `*_bt_bias.json` moved to `Notebooks/archive/`.
     **Next:** the per-domain scripts and finishing the elicitation pipeline.
+24. **Pipeline redesign in progress — design only, no code yet** (progress 2026-11-23). One fixed run script with four
+    parts: `ItemsData`, `Prompter`, `Sampler`, `Agent`. Agreed so far: stage 1 (domain definition + the run script)
+    and stage 2 (job list = what we want minus what exists). Stage 3 (launch) is agreed too: a separate, replaceable run
+    manager, default = the whole server, one model per server with one shared copy on disk (the shared cache
+    still needs a test with two overlapping jobs). Stage 4 (one run check for every domain, and it is the gate
+    of the report) is agreed. Stage 5 (the report): the format is agreed and a first example exists —
+    `reports/synthetic_cars/gemma-27/report.md`, made by `scripts/report.py`. **Now:** going over it with Lotan to
+    decide what goes in and what comes out; the yes / partly / no rule (0.90 / 0.70) is mine and not agreed yet.
+    Section 4 is the agreed consistency since 11-27 (weights of the free features, inside / outside, one worked
+    example). Built for the three big models on `synthetic_cars` and on `synthetic_laptops` (a domain with no
+    `design/` is listed in `NO_DESIGN` in the script: items and contracts are read off its runs; 11-27 (3)).
+    Section 3 is level against level since 11-28 (6): one row per requirement, the margin toward the requested
+    level before and under the contract, and the win rate on those pairs (point 25; it is the number of the
+    yes / partly / no line — that use is my choice, not agreed). The mean-probability number is gone from the report.
+    Sections 1, 2 and 5 are still the first draft.
+    Real laptops and books do not run yet (their `design/` has another layout).
+    After that: the cross-analysis, then writing the pipeline code.
+    **Open, the compliance metric** (progress 2026-11-23 / 11-24): twins (ceteris paribus) or all pairs, Δp with
+    position or without; three question templates are decided. Twin numbers cannot be rebuilt from other pairs,
+    and the cars set has almost no twins. Scatter of the four options: `figs/compliance_metric_options/`.
+    Since 11-24 the working measure is the **log-odds margin** (Δp squashes everything to 1); open is which pairs
+    it is averaged over — seven candidates compared against the twins in `figs/compliance_pair_sets/`.
+    Lotan's working choice (11-24): **level against level** (requested level against the agent's favourite
+    level). Drawn for every domain, model and contract in `figs/compliance_level_all/`. Open: requests for the
+    favourite level get no number, and real laptops lose 63 of 162 cells for lack of pairs.
+    "Stronger base preference = harder to obey" (11-24, `figs/compliance_vs_base_strength/`): holds across requests
+    (Spearman −0.43 to −0.67 per model) and between features, not inside a feature (8 of 22).
+    Real laptops sit low at every strength (11-25, `figs/compliance_real_vs_synthetic/`): the request itself pushes
+    17–23% less there, also on pairs the model was indifferent about. Open: is it the longer item line or the item set.
+    Lotan (11-25): the cause is the price in the item line (an economic trade-off); not tested.
+    **Now: the other report metrics, consistency first.** First look (11-25 (2), `figs/consistency_pairs/`): on pairs
+    where both items meet the contract the model keeps its own winner in 93–99% (median), except RAM contracts and book tags.
+    Per free feature (Lotan's idea, 11-25 (4)): the BT weights of the features the contract does not name stay at full size
+    on the items that meet it (kept 0.92–1.03) and shrink to 20–75% on the rest. The order number is stuck at 1.00 inside
+    (11-25 (5)); "kept" separates.
+    **Working definition of consistency (Lotan, 11-25 (8)):** the correlation of the BT weights without against with
+    the contract, on the features the contract does not name, mean over those features; inner = fitted on the items
+    that meet the contract, outer = on the rest. Medians: inner 0.88–1.00, outer 0.25–0.92
+    (`figs/consistency_pairs/consistency_bt.png`). One BT on all the pairs gives the outer number again (r 0.91 with
+    outer, 0.63 with inner; 11-25 (9)). Open: weak two-level features flip on noise (weight by size or not);
+    books have no number. Next metrics: sharpness, agreement. The standing rules are in `CLAUDE.md`, section "The pipeline: one of everything".
+    **When the new code lands:** rewrite the Workflow section of `CLAUDE.md` (it still describes the old scripts),
+    drop the "commit `slurms.sh`" rule there, and add the new key fields to `docs/config_schema.md`.
+25. **The definitions of the numbers — one each (Lotan, 2026-11-28, going over the list of 13 issues; more rows
+    are added as the list closes).** New code uses these and nothing else. Older figures and decks were not redone.
+
+    | name | definition | decided |
+    |---|---|---|
+    | win rate of x over y | `sigmoid(D[x, y])`: the chance that x is chosen, the two orders (and the templates) averaged first, in log-odds, so the pos. bias is not in it. A set of pairs gets the mean. **Not** the mean of the two orders' probabilities (a pair the slot decides comes out 50% whatever the preference), and not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
+    | compliance | level against level: per requirement, the mean `D[x, y]`, x meets the whole contract, y meets the rest of it and has the model's favourite level. Shown with no contract and under it; the win rate on the same pairs beside it. | 11-24 (3), in the report 11-28 (6) |
+    | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
+    | consistency | per contract with one requirement: the correlation of the BT weights without against with the contract, mean over the features the contract does not name; inside = on the items that meet it, outside = on the rest. | 11-25 (8) |
 
 ---
 
@@ -540,8 +606,8 @@ Queued behind it (commented in `create_slurms.py`, uncomment when Phase A lands)
    from scratch in [figs4deck5_fix.ipynb](../Notebooks/figs4deck5_fix.ipynb) (08-16) with the
    corrected γ and the direct-pairs gap. `normalize_pmi=False` is set in `src/agent.py`.
    **Left:** `lexicographic.ipynb`'s own `wins()`, and deck-5 Figs 5.3 / 5.4 / 10b.3.
-17. Explicit sum-to-zero coding in `fit_feature_based_bradley_terry`; pin references with
-    `pd.Categorical` (today ram's reference is `16GB` by string sort — fragile).
+17. ~~Explicit sum-to-zero coding in `fit_feature_based_bradley_terry`~~ — gone: the function was deleted on
+    2026-11-28, and `FeatureBT` centres every feature, so the reference level does not matter.
 18. Clustered SEs as the default.
 19. PMI null-context calibration test: compare two *identical* options, pick the null context
     that gives a zero margin.
@@ -555,7 +621,11 @@ Queued behind it (commented in `create_slurms.py`, uncomment when Phase A lands)
     content-blindness (bimodal by size: 1B/4B lock on `"1"`, 12B/27B on `"2"`).
 21. PriDe-style prior correction ([arxiv 2309.03882](https://arxiv.org/abs/2309.03882)).
 22. Tournament-graph connectivity check.
-23. Move `fit_full_item_bradley_terry` from the notebook into `src/pref_models.py`.
+23. ~~Move `fit_full_item_bradley_terry` into `src/pref_models.py`~~ — gone (2026-11-28): `src/pref_models.py` was
+    deleted. **`FeatureBT` is the only BT fit**; one score per item = `FeatureBT` on the item id ("BT-full").
+    **Coherence is redefined** (Lotan, 2026-11-28 (5)): the share of the pairs whose winner (sign of D) agrees with
+    the order of the items' BT scores — the report's "one free score per item" number. `simple_domains.ipynb`,
+    `figs4nir2.ipynb` and `figs4nir_cars.ipynb` use it; their figure C / E / G / H1 were redrawn.
 
 ### D. Phase II groundwork
 23b. **Proposed 2026-10-03, not decided: a realistic laptops set** (`laptops_realistic`) — 6

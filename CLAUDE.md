@@ -62,6 +62,7 @@ Task complexity grows in this order:
 | `experiments/` | Older results (Feb 2026, colors/foods/cars/stocks). Read-only, and gitignored. |
 | `Notebooks/` | Analysis notebooks. Messy on purpose. |
 | `Notebooks/archive/` | Old notebooks and their outputs (colors era, first GRUM try). Kept for the record. **They do not run — do not fix or update them.** |
+| `reports/` | One folder per (domain, model), written by `scripts/report.py`. Generated — never edit by hand; change the script and re-run. |
 | `docs/` | The four files above. AI-written; safe to rewrite. |
 | `obsidian_symlink/` | Lotan's own notes, in Obsidian, mostly Hebrew. Not tracked by git. **Do not rewrite these** — they are his, and under-processed on purpose. Read them, and only edit when asked. |
 
@@ -117,6 +118,10 @@ data/<exp_name>/<slurm_job_id>/
 one run per contract in `data/<exp_name>/<slurm_job_id>_<constraints_id>/`.
 Feature-less items (colors, foods, ...) have one feature called `item`: columns `a_item`, `b_item`.
 (The old pre-merge runs in `eos_fix_qwen` etc. use `option_a` / `option_b` instead.)
+**Stored scores are log-probabilities, never above 0.** The laptop runs collected up to 2026-08-12 had a PMI
+constant in them; on 2026-11-28, at Lotan's explicit request, it was taken out of their `scores.csv`
+(`scripts/remove_pmi.py`, record in `data/pmi_removed.csv`). That was a one-time exception to "never modify `data/`".
+The 11 qwen-0.5 runs still have the constant — a score above 0 marks them.
 
 Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in [src/auxiliary.py](src/auxiliary.py)). Keep this contract and new runs appear in the notebooks automatically, with no code change.
 
@@ -136,12 +141,65 @@ Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in
 
 | Module | What goes in it |
 |---|---|
-| [src/bt.py](src/bt.py) | **`FeatureBT`** — the feature Bradley-Terry fit used by the current laptop notebooks. One definition, imported everywhere; do not paste a copy into a notebook. |
-| [src/pref_models.py](src/pref_models.py) | Older BT fitting functions (`fit_feature_based_bradley_terry`, `fit_item_bradley_terry`). Still used by the colour-era notebooks. |
+| [src/bt.py](src/bt.py) | **`FeatureBT`** — **the only Bradley-Terry fit of the project** (Lotan, 2026-11-28: the older fits in `src/pref_models.py` were deleted so that no other fit is run on the data by mistake). One definition, imported everywhere; do not paste a copy into a notebook, and do not add another BT fit. For one score per item, fit it on the item id. |
 | [src/plots.py](src/plots.py) | All plotting |
 | [src/auxiliary.py](src/auxiliary.py) | Finding and loading runs from `data/` |
 | [src/metrics.py](src/metrics.py) | Comparing runs (correlations, shift decomposition) |
 | the notebook | Glue that changes per experiment |
+
+## The pipeline: one of everything
+
+One pipeline serves every domain and every model: **define the domain → list the missing runs → launch →
+check → report**. Every domain must come out with the same report, with no code written for it except its
+item table. The pipeline is being rebuilt (from 2026-11-23); [docs/status.md](docs/status.md) says which
+steps are already the new code, and the Workflow section above describes what runs until then.
+These rules hold from now on, for the old code and the new.
+
+**One fixed run script, four parts.** The script is the same for every domain. What differs goes in a part:
+
+| Part | What it decides | Write a new one when |
+|---|---|---|
+| `ItemsData` | the item table, the kind of each feature, "does this item meet the contract" | every new domain — the only code a new domain needs |
+| `Prompter` | how a pair is shown: representation, frame, contract wording, question, order of the pair, answer labels | there is a new way to show items or to ask |
+| `Sampler` | which pairs to measure next, and when to stop | there is a new sampling policy |
+| `Agent` | the model and how an answer is scored | there is a new kind of model |
+
+These four are the only class families in the project. They are the one exception to "no new abstraction
+layers" below — do not add a fifth, and do not put layers inside them.
+
+**The run manager is a separate piece** (Lotan, 2026-11-23). It gets a list of runs to do and decides where
+and how they run: which server, how many runs share one model load, how many jobs at once. It is the only
+code that knows about SLURM, servers, GPUs and disks. The rest of the pipeline never mentions them, and the
+manager knows nothing about domains, prompts or analysis. Moving to other machines (a cloud, say) means
+writing another manager and touching nothing else. Its default is to take the whole server — the lab may
+stop `public` jobs for its own — and the gentle mode (free GPUs only) is the opt-in.
+
+**No copies.**
+
+- Never copy the run script, the job generator, the run check or the report into a `<domain>_*.py` version.
+  If a domain needs something different, add a part or an option, and keep the default as it was.
+- A new analysis that should hold for every domain goes into the shared report as a section. A one-off look
+  goes in a notebook, and stays there.
+- When new code replaces old code, delete the old code in the same commit. Two live ways to do one thing is
+  exactly what this section is here to prevent.
+- Before writing a helper, grep `src/` and `scripts/` for one that already does it.
+
+**Do not break what was already measured.**
+
+- A change to the run script or to an existing `Prompter` must leave the prompts of existing domains the same,
+  character for character. Check it with the dry-run before committing. A prompt that is *meant* to change is
+  a new `Prompter` (a new name in `config.json`, so a new run key) — not an edit of an old one.
+- A frozen design (`data/<domain>/design/`) is written once. Contracts may be added; existing items and
+  contracts are never changed, reordered or renumbered — `scores.csv` points at them.
+- A new `config.json` field needs a default for reading old runs. Old configs are never rewritten.
+- Whatever makes two runs different is part of the run key, and every loader keys on the whole key.
+
+**Use it as built.**
+
+- Jobs are not written by hand. Say what is wanted (domain, models, contracts); the generator lists only
+  the runs that are not already complete in `data/`.
+- A run that started and did not finish is never sent again automatically — it may still be running.
+  Sending it again, or adding pairs to a finished run, is always an explicit request.
 
 ## Rules for changing code
 
@@ -150,7 +208,7 @@ This is research code for a thesis. It will change many times before it is done.
 - **`src/` is read-only.** Only edit it if explicitly told to. If a change there seems needed, ask first and make it as small as possible.
 - **Never modify or delete `data/` or `experiments/`.** They cost GPU hours.
 - **Do not refactor code you were not asked to touch.**
-- No tests. No type hints everywhere. No new abstraction layers, config systems, or class hierarchies.
+- No tests. No type hints everywhere. No new abstraction layers, config systems, or class hierarchies (the four pipeline parts above are the one exception).
 - No error handling for cases that cannot happen. Let it crash — a stack trace is more useful here.
 - Hard-coded values in notebooks are fine.
 - Prefer changing a notebook cell over changing `src/`.
