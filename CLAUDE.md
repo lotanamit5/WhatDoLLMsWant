@@ -26,6 +26,8 @@ project lives in `docs/` — do not add status, findings, or "what's next" here.
 | [docs/progress.md](docs/progress.md) | History of findings, newest on top. | Append-only. Never rewrite an old entry — correct it in a new one. |
 | [docs/grum_formalization.md](docs/grum_formalization.md) | The method (GRUM, contracts as agents). | Rewritten as the method changes. |
 | [docs/config_schema.md](docs/config_schema.md) | The `config.json` schema. | Rewritten when the schema changes. |
+| [docs/pipeline_part1_collection.md](docs/pipeline_part1_collection.md) | The pipeline, part 1 (a domain → data): every decision, what is built, how to use it. | Rewritten as it changes. |
+| [docs/pipeline_part2_reports.md](docs/pipeline_part2_reports.md) | The pipeline, part 2 (data → a report): the metric definitions and what is still open. | Rewritten as it changes. |
 
 **Update these as part of the work, without being asked:**
 
@@ -49,7 +51,7 @@ Three phases:
 
 Task complexity grows in this order:
 1. **Simple** — items with no features (colors, foods, cars, stocks).
-2. **Conditional** — preferences under a stated condition, put in the prompt (the `--constraints` flag of [scripts/data_collection.py](scripts/data_collection.py)).
+2. **Conditional** — preferences under a stated condition, put in the prompt (a contract of the domain: `contracts` in its plan, [src/domains.py](src/domains.py)).
 3. **Conflicting** — items are feature vectors with trade-offs (the laptops sets: brand + screen + ram).
 
 ## Repo layout
@@ -80,18 +82,41 @@ Which notebooks are live changes often — `docs/status.md` says. Older ones bel
 Two machines. Do not mix them up.
 
 **Cluster (SLURM)** — data collection, needs GPUs. Paths there are `/home/lotan.amit/...`.
-Params are edited by hand in [scripts/create_slurms.py](scripts/create_slurms.py) (`exp_name`, model, size, alternatives, constraints), which writes `scripts/slurms.sh`. That calls [scripts/run_data_collection.sh](scripts/run_data_collection.sh) → [scripts/data_collection.py](scripts/data_collection.py) (one script for every run since the 2026-08-10 merge; the `*_robust*` duplicates are gone).
+Since 2026-12-01 collection goes through the pipeline. The decisions, what each file is and the how-to are in
+[docs/pipeline_part1_collection.md](docs/pipeline_part1_collection.md).
 
-**`scripts/slurms.sh` is a GENERATED file.** Never hand-edit it. Change the params in
-`create_slurms.py`, re-run it, and **commit both files in the same commit** — the checked-in
-`slurms.sh` must always be exactly what the generator produces. Its output is deterministic (no
-timestamp), so `git diff` shows a changed batch and nothing else.
+| Step | How |
+|---|---|
+| say what is wanted | the `plan` of the domain in [src/domains.py](src/domains.py) |
+| see what exists and what is missing | `python scripts/check_runs.py <domain>` |
+| see the jobs that would be sent | `python scripts/launch.py <domain> dry` |
+| send what is missing | `python scripts/launch.py <domain>` — on the newton login node |
 
-**Regenerate it whenever a batch finishes.** A stale `slurms.sh` still holds jobs that already
-ran; re-running it creates a second run under the same key, which is the collision the data
-contract warns about.
+`launch.py` → [scripts/managers/newton.py](scripts/managers/newton.py) → `sbatch` [scripts/job.sh](scripts/job.sh) →
+[scripts/run.py](scripts/run.py), the one run script. Nothing is written by hand and nothing done is sent twice.
 
-**The user launches the jobs from the server. Never try to run them from here** — no GPUs, no SLURM, wrong paths.
+The old path (`create_slurms.py` → `slurms.sh` → `run_data_collection.sh` → `data_collection.py`, the cars
+launcher and the two per-domain run checks) was deleted on 2026-12-01, after the pilot of the new one passed.
+Every run it collected is read by the new code as it is.
+
+**Launching** (changed 2026-12-01 — until then only Lotan launched). Jobs are sent from the **newton login node**:
+from a session on the cluster, `ssh` to the `Host` of `~/.ssh/config` and run the command in `~/WhatDoLLMsWant`
+there (the repo and `data/` are the same files). The session's own machine is another SLURM cluster and cannot
+send to the GPU servers. An agent may launch, through `scripts/launch.py` only, and in this order:
+
+1. **`dry` first, always.** Read the plan and what is running on the server.
+2. **A pilot before the first real launch** of a new domain, a new prompter or a changed run script:
+   `--out <name>_pilot --sample 50`, then `python scripts/check_runs.py <domain> --out <name>_pilot`.
+3. **Prefer an idle server (`--server`) or `free`.** The default mode takes GPUs that `public` jobs of other
+   people hold. The lab is allowed to ("VIP access"), so it is permitted when the free GPUs are not enough —
+   say in the report how many jobs were removed.
+4. **A batch of more than a few GPU-hours:** show Lotan the `dry` plan before sending, unless he asked for that batch.
+
+Never launch from the local WSL machine: no GPUs, no SLURM, wrong paths. Do not change the shared conda env
+(`whatdo-llms-want`) while jobs may start — every job activates it.
+
+**Adding a domain:** [docs/pipeline_part1_collection.md](docs/pipeline_part1_collection.md), "Adding a domain,
+step by step" — one class in `src/domains.py`, with an example to copy.
 
 **Local (this WSL machine)** — analysis only, no GPU. Paths are `/home/lotanamit/...`.
 
@@ -111,6 +136,15 @@ data/<exp_name>/<slurm_job_id>/
     scores.csv     # template_idx, score_a, score_b, a_<feature>..., b_<feature>...
 ```
 
+**Runs of the new run script** (`"schema": 2` in `config.json`, from 2026-12-01) differ in three ways:
+the folder is `<job id>_<k>`; `scores.csv` grows while the run goes and has `label_a`, `label_b`, `a_id`, `b_id`;
+and **a run is complete when `done.json` is in its folder**, not by a row count. The config has `domain`, `rep`,
+`prompter`, `sampler` in place of `alternatives`, `template_set`, `pairs`, `n_rows`.
+**Read runs through `src.auxiliary.load_runs` — the gate.** It reads both kinds, keys on the whole run key and
+leaves out runs that are incomplete or fail a structure check.
+
+Everything below this line describes the runs collected before that (schema 1). They stay as they are.
+
 **Multi-domain jobs** (2026-10-12, `simple_domains`): a job given several comma-separated
 `--alternatives` loads the model once and writes one run per domain to
 `data/<exp_name>/<slurm_job_id>_<alias>/`; the bare `<slurm_job_id>/` folder then holds only the log.
@@ -125,7 +159,7 @@ The 11 qwen-0.5 runs still have the constant — a score above 0 marks them.
 
 Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in [src/auxiliary.py](src/auxiliary.py)). Keep this contract and new runs appear in the notebooks automatically, with no code change.
 
-- **A run directory with `config.json` but no `scores.csv` is an INCOMPLETE run — every loader must skip it.** `config.json` is written *before* the scoring loop, so a job that dies (disk full, OOM, timeout) leaves the folder behind. Those dirs are never deleted (`data/` is append-only), so after a rerun there are two folders for the same key: the dead one and the good one. A loader that only checks `config.json` will either crash on the missing `scores.csv` or trip the uniqueness assert. Check both files exist, and ideally that the row count is the expected one.
+- **A run directory with `config.json` but no `scores.csv` (a new run: no `done.json`) is an INCOMPLETE run — every loader must skip it.** `config.json` is written *before* the scoring loop, so a job that dies (disk full, OOM, timeout) leaves the folder behind. Those dirs are never deleted (`data/` is append-only), so after a rerun there are two folders for the same key: the dead one and the good one. A loader that only checks `config.json` will either crash on the missing `scores.csv` or trip the uniqueness assert. Check both files exist, and ideally that the row count is the expected one.
 
 `config.json` follows the schema in [docs/config_schema.md](docs/config_schema.md) (applied 2026-08-10). The part that matters for analysis:
 
@@ -133,7 +167,7 @@ Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in
 - `{}` means no constraint. Never `null`, never `"None"`.
 - `constraints_id` is the derived slug used for filtering (`"none"`, `"screen=14-inch"`, `"ram=8GB+screen=14-inch"`).
 - `frame` is the scene-setting sentence, kept separate from the constraint. Everything up to 2026-08-10 used `shopping` ("I am looking to buy a laptop.").
-- **`frame` is part of a run's identity, not a detail** (2026-08-16). `constraints_id` alone is **not** a unique key: an unconstrained run is `"none"` whether its frame is `shopping` or `bare`. Every loader must key on **`(model_family, model_size, frame, constraints_id)`**, or filter `frame` explicitly and assert the rest is unique.
+- **`frame` is part of a run's identity, not a detail** (2026-08-16). `constraints_id` alone is **not** a unique key: an unconstrained run is `"none"` whether its frame is `shopping` or `bare`. Every loader must key on **`(model_family, model_size, frame, constraints_id)`**, or filter `frame` explicitly and assert the rest is unique. The whole run key of the pipeline is **(model, domain, rep, frame, constraints_id, prompter)**: the item set, how an item is shown and how the question is asked are part of a run's identity too.
 - **Hold the frame fixed inside any comparison.** All constrained runs use `shopping`; `bare` exists only unconstrained. So a contract comparison pins `frame="shopping"`, and a frame comparison pins `constraints={}`. Never vary both — the frame sentence alone moves brand weights by up to 4.6 log-odds.
 - `prompt_prefix` records verbatim what was prepended to the template.
 
@@ -143,7 +177,9 @@ Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in
 |---|---|
 | [src/bt.py](src/bt.py) | **`FeatureBT`** — **the only Bradley-Terry fit of the project** (Lotan, 2026-11-28: the older fits in `src/pref_models.py` were deleted so that no other fit is run on the data by mistake). One definition, imported everywhere; do not paste a copy into a notebook, and do not add another BT fit. For one score per item, fit it on the item id. |
 | [src/plots.py](src/plots.py) | All plotting |
-| [src/auxiliary.py](src/auxiliary.py) | Finding and loading runs from `data/` |
+| [src/auxiliary.py](src/auxiliary.py) | Finding and loading runs from `data/`. `load_runs` is the gate; `run_status` is the plan against `data/` |
+| [src/parts.py](src/parts.py) | The parts of the run script: `ItemsData`, `Prompter` (templates, frames, labels), `Sampler` |
+| [src/domains.py](src/domains.py) | One `ItemsData` per domain, and its `plan` |
 | [src/metrics.py](src/metrics.py) | Comparing runs (correlations, shift decomposition) |
 | the notebook | Glue that changes per experiment |
 
@@ -151,9 +187,10 @@ Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in
 
 One pipeline serves every domain and every model: **define the domain → list the missing runs → launch →
 check → report**. Every domain must come out with the same report, with no code written for it except its
-item table. The pipeline is being rebuilt (from 2026-11-23); [docs/status.md](docs/status.md) says which
-steps are already the new code, and the Workflow section above describes what runs until then.
-These rules hold from now on, for the old code and the new.
+item table. Define → list → launch → check are built (2026-12-01); the report is a first draft and is built
+after the metrics are chosen. The decisions behind each half are in
+[docs/pipeline_part1_collection.md](docs/pipeline_part1_collection.md) and
+[docs/pipeline_part2_reports.md](docs/pipeline_part2_reports.md). These rules hold for all of it.
 
 **One fixed run script, four parts.** The script is the same for every domain. What differs goes in a part:
 
@@ -187,7 +224,8 @@ stop `public` jobs for its own — and the gentle mode (free GPUs only) is the o
 **Do not break what was already measured.**
 
 - A change to the run script or to an existing `Prompter` must leave the prompts of existing domains the same,
-  character for character. Check it with the dry-run before committing. A prompt that is *meant* to change is
+  character for character. Check it before committing: `python scripts/check_runs.py <domain>` rebuilds the
+  prompt of every run in `data/` and compares it with what the run recorded. A prompt that is *meant* to change is
   a new `Prompter` (a new name in `config.json`, so a new run key) — not an edit of an old one.
 - A frozen design (`data/<domain>/design/`) is written once. Contracts may be added; existing items and
   contracts are never changed, reordered or renumbered — `scores.csv` points at them.
@@ -205,7 +243,7 @@ stop `public` jobs for its own — and the gentle mode (free GPUs only) is the o
 
 This is research code for a thesis. It will change many times before it is done. **Flexible beats correct-by-construction.** Production-quality code makes quick changes painful — that is the opposite of what is needed here.
 
-- **`src/` is read-only.** Only edit it if explicitly told to. If a change there seems needed, ask first and make it as small as possible.
+- **`src/` is read-only.** Only edit it if explicitly told to. If a change there seems needed, ask first and make it as small as possible. (One routine exception: the `plan` of a domain in `src/domains.py` — that is where we say what to run.)
 - **Never modify or delete `data/` or `experiments/`.** They cost GPU hours.
 - **Do not refactor code you were not asked to touch.**
 - No tests. No type hints everywhere. No new abstraction layers, config systems, or class hierarchies (the four pipeline parts above are the one exception).

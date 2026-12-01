@@ -8,6 +8,143 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-01 (3) — Made ready for a second agent: add a domain and launch it
+
+Lotan asked whether another agent session can now build a new test domain and run it on the servers, and whether
+`CLAUDE.md` says how to use the pipeline.
+
+- **A new domain touches `src/domains.py` only.** Until now a new opening sentence had to be added to `FRAMES` in
+  `src/parts.py`; a domain can now bring its own (`frames = {...}`).
+- `python scripts/run.py --model <m> --plan <domain> --dry` prints the prompts of a domain's plan (no runs file).
+- `scripts/check_runs.py` no longer crashes on a domain with no runs.
+- **"Adding a domain, step by step"** in `docs/pipeline_part1_collection.md`, with a class to copy. Followed end
+  to end on a scratch copy with that example (24 phones, 5 contracts, 2 models: freeze, prompts, pilot plan, check).
+- **`CLAUDE.md`, the launch rule changed** (it said only Lotan launches): an agent may launch through
+  `scripts/launch.py`, from the newton login — `dry` first, a pilot first, an idle server or `free` when that is
+  enough, and the `dry` plan shown to Lotan before a batch of more than a few GPU-hours. Points 3 and 4 are my
+  wording of what he said on 12-01, not his words.
+- Not there for a new domain: the report (`scripts/report.py` still reads the old design layout — part 2).
+
+## 2026-12-01 (2) — The pilot launch passed; the old collection scripts are deleted
+
+Lotan: "you may run the tests yourself ... we have VIP access to the GPUs, so you can also send to occupied GPUs".
+The newton login is reachable from the session with `ssh` (the `Host` of `~/.ssh/config`). heraclitus had 7 of 8 GPUs in two long
+`public` jobs of other users (14 h and 8.6 h); plotinus2 was idle, so the pilot went there and removed nobody's job.
+
+`python scripts/launch.py books free --out pipeline_pilot --models qwen-32 --sample 100 --min-minutes 0 --server plotinus2`
+→ 4 jobs of 4 GPUs (1538862 / 64 / 66 / 68), 5 runs, 5,000 prompts, and job 1538869 that deletes the weights.
+
+| What | Result |
+|---|---|
+| jobs | 4 of 4 `COMPLETED` (11 min 46 s – 16 min 46 s), the deleting job `COMPLETED` |
+| one shared download of the model | the four jobs started together; the cache grew to 62 GB once; all four were scoring 5–6 min after the start |
+| speed on plotinus2 (4 × L4) | 3.1 prompts/s per job |
+| the run check, `check_runs.py books --out pipeline_pilot` | 5 of 5 runs complete, pass the gate |
+
+**The same prompts, old runs (plato) against the pilot (plotinus2), 100 pairs × 10 prompts per contract:**
+
+| contract | margins exactly equal | within 0.5 | median gap | largest gap | correlation | same winner (pairs) |
+|---|---|---|---|---|---|---|
+| none | 35.3% | 90.7% | 0.25 | 1.00 | 0.9996 | 100% |
+| classics=yes | 26.8% | 89.1% | 0.25 | 1.50 | 0.9999 | 100% |
+| fantasy=yes | 20.9% | 84.2% | 0.25 | 1.24 | 0.9998 | 100% |
+| mystery-thriller=yes | 21.3% | 81.8% | 0.25 | 1.99 | 0.9998 | 100% |
+| romance=yes | 25.2% | 84.7% | 0.25 | 1.25 | 0.9998 | 100% |
+
+- **The gaps are the known server effect, not the new code.** The old runs were scored on 8 GPUs of another
+  type, the pilot on 4 × L4. We measured the same thing with the old pipeline on 2026-11-13: the same prompts on
+  the same GPU type and count gave identical scores (gap 0.000, also across the two torch versions), and on another
+  server a mean gap of 0.05–0.22 and a largest of 0.50–0.77, in steps of 0.125 (bfloat16), with the same winner in
+  20 of 20; a second comparison that day: 28% of 400 margins identical, mean gap 0.17, largest 1.76, same winner
+  400 of 400. Today: 21–35% identical, median 0.25, largest 2.0, D of a pair moved by at most 0.35–0.60, same winner
+  500 of 500. The pipeline itself adds nothing: replaying old runs through it gave every margin back (entry below).
+  It is a floor for "how much a margin can be trusted", next to the spread between templates (2026-11-29).
+- **Deleted**, as agreed in the rules ("when new code replaces old code, delete the old code"): `data_collection.py`,
+  `create_slurms.py`, `slurms.sh`, `run_data_collection.sh`, `synthetic_cars_launch.sh`, `synthetic_cars_check_runs.py`,
+  `real_laptops_check_runs.py`. `Notebooks/apple_brand_decay.ipynb` and `scripts/synthetic_cars_prepare.py` now take
+  the contract sentence from `src/parts.py` (checked equal to the old function on 47 contracts before the deletion).
+- Not tried yet: a launch on heraclitus, the default mode that removes `public` jobs, a plan with two waves, `--retry`.
+- Lotan asked which templates are new: T2 and T3 (T1 is the one used so far). Moving a domain to the three
+  templates measures T1 again as the code stands; measuring only the two new ones and joining them to the old run
+  needs a small addition — offered, not decided.
+
+## 2026-12-01 — Part 1 of the pipeline is built: from a domain to data (not launched yet)
+
+Lotan stopped the list of 13 issues after issue 5 and split the pipeline in two: **part 1** elicits the answers and
+saves the data, **part 2** (the report) is built after the metrics and the preference models are chosen. He asked
+for the decisions of each part in its own document, and for part 1 to be built.
+
+- **The two decision documents:** `docs/pipeline_part1_collection.md` (decisions, what is built, how to use it, my
+  own choices, what was checked) and `docs/pipeline_part2_reports.md` (the format, the one BT fit, the definitions,
+  the state of the 13 issues, what is open).
+- **Built** (stages 1–4 of the design of 11-23): `src/parts.py` (`ItemsData`, `Prompter`, `Sampler`),
+  `src/domains.py` (15 domains with their plans), `scripts/run.py` (the one run script), the run bookkeeping and
+  the gate in `src/auxiliary.py`, `scripts/check_runs.py`, `scripts/launch.py`, `scripts/managers/newton.py`,
+  `scripts/job.sh`. Item tables were frozen for the domains that had none (`data/synthetic_laptops/design/`,
+  `data/books/design/`, `data/simple_domains/design/`).
+
+| Check | Result |
+|---|---|
+| every prompt of the new parts against `scripts/data_collection.py` (all domains, contracts, frames, template sets) | identical: 153 runs, 2,533,420 prompts |
+| the old runs as the new code reads them | 626 found in the 15 domains; in all of them the rebuilt frame / contract line, templates and labels equal the config |
+| the gate | 613 of 626 pass; 9 qwen-0.5 laptop runs have the PMI constant, 4 are not complete |
+| the plans against `data/` | cars 84 of 84, real laptops 81 of 81, real laptops 45 6 of 6, books 20 of 20, each simple list 24 of 24, synthetic laptops 153 of 155 (missing: `screen=14-inch` for olmo-pt-32 and qwen-pt-72) |
+| five old runs replayed through the new run script (cars `none` and a track step, laptops, real laptops 45 hidden, books) | every margin equal to the old run; the new folders are complete and pass the gate |
+| a real model through the run script and `job.sh` (qwen-0.5 on the CPU, 3 domains, the three new templates, 60 prompts) | complete, pass the gate, scores are log-probabilities, the scored tokens are `1` / `2` |
+| the manager's plan, dry: the cars plan into an empty folder | 6 jobs on the 8 GPUs of heraclitus, 259 GB of weights, about 5 h (the launch of 11-13 used 5 GPUs, 6 h 40 min) |
+
+- **Not checked:** the SLURM side of the manager and the shared model cache. The newton login cannot be reached
+  from the Claude session (ssh host key verification), so `dry` did not run there either. First launch = the pilot
+  in section 11 of the part 1 document: five overlapping qwen-32 jobs on 100 book pairs each, free GPUs only; its
+  prompts are a subset of the existing qwen-32 book runs, so the scores can be compared.
+- **Not done on purpose:** the old collection scripts are still in the repo, frozen. They are deleted in one commit
+  after the pilot. Reason: the new launch has not run on the cluster yet.
+- **My choices, not agreed** (section 10 of the part 1 document): the prompter names, `done.json` as the end marker,
+  the run folder name, the plans of the old domains (they keep their old prompter, so nothing became "missing"),
+  no three-template set for base models, PMI runs fail the gate, the manager's defaults.
+
+## 2026-11-29 (2) — D is one number per pair; the split of the templates goes to the agreement metrics (closes issue 4)
+
+After the numbers of the entry below, I proposed to show "in how many templates the winner is the same" beside every
+number of the report. Lotan: keep it for the agreement metrics instead (agreement between templates, between models,
+...). Agreed — it is the same question as agreement between models: do two measurements of one preference say the same.
+
+- **D of a pair = one number, the templates averaged first** (as `FeatureBT` pools them). No code change: the report
+  already works this way. Row added to the definitions table, `docs/status.md` point 25.
+- D per (pair, template) is kept for the agreement between templates only. That metric has to be computed per run,
+  also under a contract: with no contract the laptop templates agree in 95–98% of the pairs, and the split shows on
+  the hard pairs under a contract (gemma-27, the RAM request inside a triple request).
+
+## 2026-11-29 — D per template against D with the templates averaged: how far apart are the templates?
+
+Issue 4 of Lotan's list; he asked to see the two versions before deciding. `scripts/d_per_template.py` →
+`figs/d_per_template/` (`per_run.csv`, `win_rate_laptops.csv`, `laptops_pairs_by_template.png`). Version A = one D per
+(pair, template); version B = one D per pair, the templates averaged. The mean of D is the same in both.
+
+No contract, the three big models (simple domains: the median of the 10 domains):
+
+| | laptops, 5 templates: gemma-27 / olmo-32 / qwen-72 | simple domains, 43 templates: gemma-27 / olmo-32 / qwen-72 |
+|---|---|---|
+| typical preference, median abs D | 22.4 / 4.7 / 17.1 | 10.7 / 0.66 / 5.2 |
+| typical spread between templates (SD) | 0.7 / 0.2 / 1.0 | 3.0 / 0.29 / 1.4 |
+| share of the variance that is the templates | 0.4% / 0.4% / 0.5% | 10% / 12% / 6.5% |
+| all templates pick the same winner, share of pairs | 98.5% / 94.9% / 98.0% | 66% / 66% / 76% |
+| one template picks the winner of the mean | 99.5% / 98.2% / 99.3% | 95% / 94% / 95% |
+| median abs D, A → B | 22.3 → 22.4 / 4.6 → 4.7 / 17.0 → 17.1 | 13.0 → 10.7 / 0.60 → 0.66 / 5.1 → 5.2 |
+| coherence, A → B | 0.992 → 0.996 / 0.914 → 0.915 / 0.978 → 0.980 | 0.968 → 1.000 / 0.938 → 0.952 / 0.959 → 0.952 |
+
+Books (5 templates) sit between: templates 2% of the variance, same winner in 87–92% of the pairs.
+
+- **With no contract the two versions give the same picture on the laptops.** The templates matter with 43 wordings
+  (simple domains) and in the weak models: base models 28–73% of the variance, qwen-0.5 on laptops 16%.
+- **Under a contract the templates split on the hard pairs.** Win rate of the requested level against the favourite
+  level (report section 3), mean over the requirements, A → B: gemma-27 0.82 → 0.78, qwen-72 0.920 → 0.919, olmo-32
+  0.981 → 0.983. The whole gap of gemma-27 is three one-pair rows, the RAM request inside a triple request: `Dell +
+  8GB + 14-inch` — 2 of the 5 templates pick the requested laptop, the spread between templates is 7.2 log-odds, mean
+  D = −4.0; A says 40%, B says 2%. `Dell + 4GB + 14-inch` 21% → 5%, `Apple + 8GB + 14-inch` 16% → 0%.
+- So B reads a split of the templates as a clear loss when the losing templates have the larger margins. Whatever is
+  chosen, the report should show the template split beside the number.
+
 ## 2026-11-28 (7) — One "win rate": the probability from the position-free margin (closes issue 3)
 
 Issue 3 of Lotan's list: "win rate" was counted three ways (per prompt; per pair with `D > 0`; the mean of the two

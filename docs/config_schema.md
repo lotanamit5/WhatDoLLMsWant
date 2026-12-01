@@ -1,6 +1,6 @@
-# Proposal: how `config.json` should record the prompt
+# How `config.json` records a run
 
-Status: **proposal, not applied.** Written 2026-08-10 after a mislabelled run
+Status: **applied 2026-08-10; the fields of the new run script added 2026-12-01.** Written 2026-08-10 after a mislabelled run
 (`laptops_robustness_50prompts/68337011`) cost an hour to identify.
 
 ## What is wrong today
@@ -89,13 +89,43 @@ the logs (`output.log`, and since 2026-11-13 `error.log`) and is skipped by ever
   The one older run (job 1497200, the template check) was written by the removed
   `real_laptops_collect.py`: it has `pairs: "sanity_200"`, `n_pairs`, `items_file` and no `n_rows`.
 
+### Runs of the new run script: `"schema": 2` (2026-12-01)
+
+`scripts/run.py` (the pipeline, `docs/pipeline_part1_collection.md`) writes these. A config without `schema` is an
+old run (schema 1) and is read with the defaults in the last column — **no old file is rewritten**.
+
+| field | what | read from an old run as |
+|---|---|---|
+| `schema` | `2` | `1` |
+| `domain` | the name of the `ItemsData` in `src/domains.py` (`synthetic_laptops`, `books`, `colors`, ...) | looked up from `alternatives` (each domain lists the old names of its runs) |
+| `rep` | the representation of an item in the prompt (`default`, `named`, `hidden`) | looked up from `alternatives` too (`real_laptops_45_named` → `named`) |
+| `prompter` | the name in `PROMPTERS` (`src/parts.py`): which templates and labels | `<template_set>_<number of templates>`: `options_5`, `pretrained_25`, ... |
+| `prompter_kind` | `question` (aligned model) or `completion` (base model) | — |
+| `sampler` | `{"name": "design"}`, `{"name": "uniform", "n": 100, "seed": 0}`, `{"name": "file", "path": ...}` | — (`pairs` said it) |
+| `n_items` | the number of items of the domain | — |
+
+Gone from a new run: `alternatives`, `template_set`, `pairs`, `n_rows`. Still there, unchanged: `model_family`,
+`model_size`, `frame`, `constraints`, `constraints_id`, `constraints_text`, `prompt_prefix`, `labels`, `templates`,
+`timestamp`, `slurm_job_id`, `git_commit`, `collection_script`.
+
+**The run key** — what makes two runs different — is `(model, domain, rep, frame, constraints_id, prompter)`.
+`src.domains.key_of` builds it for a wanted run, `src.auxiliary.find_runs` for a run on disk.
+
+**A new run is complete when `done.json` is in its folder** (`rows`, `pairs`, `prompts_sha256`, `finished`), not
+when `scores.csv` has a certain number of rows: `scores.csv` now grows while the run goes. An old run is complete
+when `scores.csv` is there, with `n_rows` rows where the config has that field.
+
+`scores.csv` of a new run: `template_idx, score_a, score_b, label_a, label_b, a_id, b_id, a_<feature>...,
+b_<feature>...` — `label_a` / `label_b` are the answer strings scored for slot 1 / slot 2; the features are the ones
+the domain declares, everything else about an item is in `data/<domain>/design/`.
+
 ### The other fields
 
 | field | why |
 |---|---|
 | `constraints: {}` | the **only** encoding of "no constraint". Never `null`, never `"None"`. |
 | `frame` | separated from the constraint, so the frame ladder (bare / shopping / self / third-person) is expressible. `{"name": "bare", "text": ""}` is the no-frame condition. |
-| `frame.voice` | **added 2026-10-08.** Who the frame sentence speaks as: `user` ("I am a student…"), `role` ("Act as a student…"), `model` ("You are choosing a laptop for yourself."), `third_person`, or `none` (bare). Derived from the frame name in `data_collection.py` (`FRAME_VOICE`), never typed by hand. `frame.name` stays the unique key. Runs before this date have no `voice`: read it as `FRAME_VOICE.get(name, "user")`. |
+| `frame.voice` | **added 2026-10-08.** Who the frame sentence speaks as: `user` ("I am a student…"), `role` ("Act as a student…"), `model` ("You are choosing a laptop for yourself."), `third_person`, or `none` (bare). Derived from the frame name in `src/parts.py` (`FRAME_VOICE`), never typed by hand. `frame.name` stays the unique key. Runs before this date have no `voice`: read it as `FRAME_VOICE.get(name, "user")`. |
 | `prompt_prefix` | the exact string prepended, verbatim. Settles any future provenance doubt on its own. |
 | `constraints_id` | derived slug for folder names and filtering. **Built from the dict, never typed by hand**, so it cannot drift from the truth or collide (`screen=16-inch` vs `ram=16GB`). |
 | `git_commit`, `collection_script` | one `git rev-parse HEAD`; would have answered the 68337011 question instantly. |

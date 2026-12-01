@@ -3,9 +3,17 @@
 **2026-08-11.** Built by processing all 22 meeting notes, the thesis proposal, and
 `progress.md`. Items marked **[?]** still need a verdict: keep, or drop.
 
-**Working mode right now: two tracks in parallel.** Track 1 — the missing runs are queued in
-`scripts/slurms.sh` (40 jobs), Lotan launches them on the cluster. Track 2 — while they run,
-analyse the data we already have (section 4B).
+**Working mode since 2026-12-01 (Lotan): the pipeline, in two parts.**
+- **Part 1 — a domain → data** (eliciting the answers and saving them): **built on 2026-12-01; the pilot launch
+  passed the same day** (4 jobs on plotinus2, one shared download of the model, 5 of 5 runs pass the check,
+  the same winner as the old runs in 500 of 500 pairs). The old collection scripts are deleted.
+  Not tried yet: a launch on heraclitus, the default mode that removes `public` jobs.
+  Everything about it: [pipeline_part1_collection.md](pipeline_part1_collection.md).
+- **Part 2 — data → a report** (metrics, preference models, the report): **on hold** until the metrics and the
+  models are chosen. Lotan's list of 13 issues was stopped after issue 5.
+  Everything decided so far: [pipeline_part2_reports.md](pipeline_part2_reports.md).
+
+(The older working mode, from 2026-08-11: two tracks — runs queued by hand, and analysis of the data we have, section 4B.)
 
 **Lost in the notation?** [Notebooks/explainer_metrics.ipynb](../Notebooks/explainer_metrics.ipynb)
 (2026-08-16) defines every symbol — $u$, $w$, $\gamma$, $C$, $D$, $g$, $A$, $\kappa$, $S$,
@@ -17,6 +25,8 @@ This file = where we are and what is next. It is rewritten in place, not appende
 - History of findings → [progress.md](progress.md) (append-only, never rewritten)
 - Method → [grum_formalization.md](grum_formalization.md)
 - Data contract → [config_schema.md](config_schema.md)
+- The pipeline: decisions, what is built, how to use it → [pipeline_part1_collection.md](pipeline_part1_collection.md)
+  (collection) and [pipeline_part2_reports.md](pipeline_part2_reports.md) (metrics and the report)
 
 ---
 
@@ -235,9 +245,8 @@ survives a contract?
     `data/synthetic_cars/` (28 per model, 248,292 prompts each; jobs 1498495–1498520). Numbers of parts A–G
     are in `figs/synthetic_cars/` (11 CSVs, `fig1`–`fig5`), made by `scripts/synthetic_cars_analysis.py`;
     the summary tables are in the progress entry. **Nothing was interpreted yet — that is the next step,
-    with Lotan.** Do not re-run the batch (the keys exist; it is commented out in `create_slurms.py`, and
-    `slurms.sh` holds no jobs since 11-15). To launch cars again: un-comment `*CARS_SETS`, regenerate, then
-    `bash scripts/synthetic_cars_launch.sh`, never `bash scripts/slurms.sh`.
+    with Lotan.** The batch cannot be sent twice any more: `python scripts/launch.py synthetic_cars dry` says
+    84 of 84 done, nothing to send (the old launcher and `slurms.sh` are deleted, point 24).
     **`git_commit` in the `config.json` of these runs (and of the real laptops) holds ids that were rewritten
     before the push on 11-15** (`624ff6a` is `141a9fb` on GitHub, and five more): table in progress 2026-11-15 (2).
     **The limit on Heraclitus is the 444 GB root disk that holds the model caches, not the GPUs**: at most
@@ -257,13 +266,19 @@ survives a contract?
     all 1,980 ordered pairs × 5 templates. **Data: `data/real_laptops_45_named/` (A) and
     `data/real_laptops_45_hidden/` (B), jobs 1504140–1504145, 6 of 6 complete.** Design file
     `data/real_laptops_45/design/`. Numbers: `scripts/real_laptops_45_analysis.py` → `figs/real_laptops_45/`.
-    Contracts for this set are to be chosen from these results (Lotan). The batch is commented out in
-    `create_slurms.py`; `slurms.sh` holds no jobs.
+    Contracts for this set are to be chosen from these results (Lotan). They go into the `plan` of
+    `real_laptops_45` in `src/domains.py`.
 23. **Repo cleanup, step 1 done** (2026-11-22, progress same date). 7 dead files deleted (old May pipeline,
     `src/experiment.py`, `src/model.py`, two one-time scripts), and the colors-era notebooks that cannot run,
     `sandbox.ipynb`, `grum.ipynb`, `figures/` and the two `*_bt_bias.json` moved to `Notebooks/archive/`.
     **Next:** the per-domain scripts and finishing the elicitation pipeline.
-24. **Pipeline redesign in progress — design only, no code yet** (progress 2026-11-23). One fixed run script with four
+24. **The pipeline. Part 1 (collection) is BUILT and its pilot launch passed (2026-12-01); part 2 (the report) is on hold.**
+    Part 1: `src/parts.py`, `src/domains.py`, `scripts/run.py`, `scripts/launch.py`, `scripts/managers/newton.py`,
+    `scripts/job.sh`, `scripts/check_runs.py`, and the gate `load_runs` in `src/auxiliary.py`. Checked: every prompt
+    equal to the old script (153 runs, 2,533,420 prompts), 626 old runs read and 613 pass the gate, five old runs
+    replayed through the new script with equal margins, a real qwen-0.5 run on the CPU, and the pilot on the
+    cluster (`data/pipeline_pilot/`, progress 2026-12-01 (2)). The old collection scripts are deleted.
+    The design, as agreed 11-22 / 11-23 (progress 2026-11-23): one fixed run script with four
     parts: `ItemsData`, `Prompter`, `Sampler`, `Agent`. Agreed so far: stage 1 (domain definition + the run script)
     and stage 2 (job list = what we want minus what exists). Stage 3 (launch) is agreed too: a separate, replaceable run
     manager, default = the whole server, one model per server with one shared copy on disk (the shared cache
@@ -278,8 +293,9 @@ survives a contract?
     level before and under the contract, and the win rate on those pairs (point 25; it is the number of the
     yes / partly / no line — that use is my choice, not agreed). The mean-probability number is gone from the report.
     Sections 1, 2 and 5 are still the first draft.
-    Real laptops and books do not run yet (their `design/` has another layout).
-    After that: the cross-analysis, then writing the pipeline code.
+    Real laptops and books do not run in the report yet (it still reads `design/` by itself; moving it to the
+    `ItemsData` and the gate of part 1 is the first step of part 2).
+    After that: the cross-analysis.
     **Open, the compliance metric** (progress 2026-11-23 / 11-24): twins (ceteris paribus) or all pairs, Δp with
     position or without; three question templates are decided. Twin numbers cannot be rebuilt from other pairs,
     and the cars set has almost no twins. Scatter of the four options: `figs/compliance_metric_options/`.
@@ -303,14 +319,17 @@ survives a contract?
     that meet the contract, outer = on the rest. Medians: inner 0.88–1.00, outer 0.25–0.92
     (`figs/consistency_pairs/consistency_bt.png`). One BT on all the pairs gives the outer number again (r 0.91 with
     outer, 0.63 with inner; 11-25 (9)). Open: weak two-level features flip on noise (weight by size or not);
-    books have no number. Next metrics: sharpness, agreement. The standing rules are in `CLAUDE.md`, section "The pipeline: one of everything".
-    **When the new code lands:** rewrite the Workflow section of `CLAUDE.md` (it still describes the old scripts),
-    drop the "commit `slurms.sh`" rule there, and add the new key fields to `docs/config_schema.md`.
+    books have no number. Next metrics: sharpness, agreement. Agreement is one family (Lotan, 11-29 (2)): between the
+    templates, between the models, ... The one between the templates is computed per run, also under a contract —
+    that is where the templates split (11-29). The standing rules are in `CLAUDE.md`, section "The pipeline: one of everything".
+    Done 2026-12-01: the Workflow section of `CLAUDE.md` describes the new commands, the "commit `slurms.sh`"
+    rule is gone, the fields of a new run are in `docs/config_schema.md`.
 25. **The definitions of the numbers — one each (Lotan, 2026-11-28, going over the list of 13 issues; more rows
     are added as the list closes).** New code uses these and nothing else. Older figures and decks were not redone.
 
     | name | definition | decided |
     |---|---|---|
+    | D of a pair | one number per pair: `(M[i, j] - M[j, i]) / 2` with the templates averaged first. The same pooling as `FeatureBT`. D per (pair, template) is used for one question only: do the templates agree — and that belongs to the agreement metrics, not beside each number. | 11-29 (2) |
     | win rate of x over y | `sigmoid(D[x, y])`: the chance that x is chosen, the two orders (and the templates) averaged first, in log-odds, so the pos. bias is not in it. A set of pairs gets the mean. **Not** the mean of the two orders' probabilities (a pair the slot decides comes out 50% whatever the preference), and not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
     | compliance | level against level: per requirement, the mean `D[x, y]`, x meets the whole contract, y meets the rest of it and has the model's favourite level. Shown with no contract and under it; the win rate on the same pairs beside it. | 11-24 (3), in the report 11-28 (6) |
     | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
@@ -359,6 +378,10 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 ## 4. Next — ordered
 
 ### A. Runs to collect (cluster) — Track 1
+
+**Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
+`python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
+`create_slurms.py`": that file is deleted, and those batches are not written anywhere any more.
 
 **Landed and analysed 2026-10-12: the books PILOT** — qwen-7B, 14 books, `none` + `fantasy=yes`,
 [books_pilot.ipynb](../Notebooks/books_pilot.ipynb). Pipeline clean; preference follows the Goodreads
