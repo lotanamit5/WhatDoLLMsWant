@@ -82,7 +82,7 @@ assert len(SH_I) == 500
 
 
 def cid_of(con):
-    """The constraints_id slug, as scripts/data_collection.py builds it."""
+    """The constraints_id slug, as src.parts.contract_id builds it."""
     return "+".join(f"{f}={v}" for f, v in sorted(con.items())) or "none"
 
 

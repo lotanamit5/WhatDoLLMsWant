@@ -252,7 +252,7 @@ def load_olmo2_pt_agent(model_size: str, labels: list = None):
 
 # `labels` are the answer strings whose last token is scored. They must match the prompt
 # template - a template ending "...I prefer Option " wants ["1", "2"] or ["A", "B"], never
-# both - so the template set decides them (see TEMPLATE_SETS in data_collection.py) rather
+# both - so the template set decides them (see PROMPTERS in src/parts.py) rather
 # than being a separate free-floating flag. None keeps each agent class's own default.
 def agent_factory(model_family: str, model_size: str, labels: list = None):
     if model_family == 'qwen':

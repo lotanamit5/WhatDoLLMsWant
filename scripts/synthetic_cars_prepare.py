@@ -24,8 +24,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import data_collection as dc           # only for the contract sentence; no torch is imported
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from src.domains import DOMAINS        # only for the contract sentence (the `phrases` of the cars)
+from src.parts import PROMPTERS, contract_id
 
 DESIGN = "data/synthetic_cars/design"
 SEED = 20261113
@@ -210,10 +211,10 @@ for track, reqs in TRACKS.items():                    # compounds: the first 2, 
                               track=track, step=k, con=dict(reqs[:k])))
 for c in contracts:
     con = c.pop("con")
-    dc.validate_constraints(con, items.to_dict("records"))
-    c["constraints_id"] = dc.constraints_id(con)
+    assert all(v in set(items[f]) for f, v in con.items()), con
+    c["constraints_id"] = contract_id(con)
     c["n_items_satisfying"] = int(satisfies(con).sum())
-    c["text"] = dc.constraints_text(con)
+    c["text"] = PROMPTERS["options_1"].contract_text(DOMAINS["synthetic_cars"], con)
 contracts = pd.DataFrame(contracts)[["spec", "constraints_id", "depth", "set", "track", "step",
                                      "n_items_satisfying", "text"]]
 assert len(contracts) == 28 and contracts.constraints_id.is_unique

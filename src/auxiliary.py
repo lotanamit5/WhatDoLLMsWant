@@ -131,3 +131,168 @@ def get_item_feature_map(scores_csv_path, a_prefix="a_", b_prefix="b_"):
         item_feature_map[item_label] = {feat: row[feat] for feat in base_features}
 
     return item_feature_map, base_features
+
+
+# ============================================================================
+# The runs of a domain (the pipeline of 2026-12): what exists, what is wanted, and the gate
+# docs/pipeline_part1_collection.md.  `data` is an ItemsData of src/domains.py.
+# ============================================================================
+import time
+
+RUNNING_MIN = 10        # a run with no end marker whose files were written in the last 10 minutes is still running
+
+
+def find_runs(data, folder=None):
+    """Every run folder of a domain, old and new: one row per folder, with its run key and its state.
+
+    state: done (complete) / running / stopped. A run of the new script is complete when done.json is there;
+    an old run when scores.csv is there (and has n_rows rows, where the config says how many).
+    Old runs are read with defaults for the fields they do not have: the domain and the rep come from the name
+    in "alternatives" (data.old), the prompter is "<template_set>_<number of templates>". No file is changed.
+    `folder`: look only there (a pilot folder under data/)."""
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    folders = [folder] if folder else list(dict.fromkeys([data.folder] + list(data.old_folders)))
+    rows = []
+    for base in folders:
+        if not os.path.isdir(os.path.join(root, base)):
+            continue
+        for r in sorted(os.listdir(os.path.join(root, base))):
+            path = os.path.join(root, base, r)
+            if not os.path.isfile(f"{path}/config.json"):
+                continue
+            cfg = json.load(open(f"{path}/config.json"))
+            schema = cfg.get("schema", 1)
+            if schema >= 2:
+                domain, rep = cfg["domain"], cfg["rep"]
+            else:
+                domain, rep = data.name, data.old.get(cfg.get("alternatives"))
+            if domain != data.name or rep is None:
+                continue
+            if schema >= 2:
+                done = os.path.isfile(f"{path}/done.json")
+            else:
+                done = os.path.isfile(f"{path}/scores.csv")
+                if done and "n_rows" in cfg:
+                    done = sum(1 for _ in open(f"{path}/scores.csv")) - 1 == cfg["n_rows"]
+            last = max(os.path.getmtime(f"{path}/{f}") for f in os.listdir(path))
+            state = "done" if done else "running" if schema >= 2 and time.time() - last < RUNNING_MIN * 60 else "stopped"
+            key = (f"{cfg['model_family']}-{cfg['model_size']}", domain, rep, cfg["frame"]["name"], cfg["constraints_id"],
+                   cfg.get("prompter") or f"{cfg.get('template_set', 'options')}_{len(cfg['templates'])}")
+            rows.append(dict(folder=f"{base}/{r}", key=key, state=state, schema=schema, last_write=last, cfg=cfg))
+    return pd.DataFrame(rows, columns=["folder", "key", "state", "schema", "last_write", "cfg"])
+
+
+def run_status(data, folder=None):
+    """The plan of a domain against data/. Returns (wanted, extra):
+    wanted  one row per run of the plan: key, state (done / running / stopped / missing), folders, run
+    extra   the runs found in data/ that the plan does not name."""
+    from src.domains import expand, key_of
+    found = find_runs(data, folder)
+    by_key = {k: g for k, g in found.groupby("key")}
+    rows = []
+    for run in expand(data):
+        g = by_key.get(key_of(run))
+        states = set(g.state) if g is not None else set()
+        state = next((s for s in ("done", "running", "stopped") if s in states), "missing")
+        rows.append(dict(key=key_of(run), state=state, folders=list(g.folder) if g is not None else [], run=run))
+    wanted = pd.DataFrame(rows, columns=["key", "state", "folders", "run"])
+    return wanted, found[~found.key.isin(set(wanted.key))]
+
+
+def load_run(data, folder):
+    """One run as margins. Items are named by their position in data.items(), whatever the run called them.
+        d    scores.csv, with ia / ib = the position of the item in slot 1 / slot 2
+        Mt   Mt[t, i, j] = score_a - score_b of template t with item i in slot 1 and item j in slot 2 (nan: not asked)
+        D    D[i, j] = the preference for i over j: the templates and the two orders averaged"""
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    cfg = json.load(open(os.path.join(root, folder, "config.json")))
+    d = pd.read_csv(os.path.join(root, folder, "scores.csv"))
+    items = data.items()
+    if "a_id" in d:
+        pos = {str(i): k for k, i in enumerate(items.id)}
+        d["ia"], d["ib"] = d.a_id.astype(str).map(pos), d.b_id.astype(str).map(pos)
+    else:                                   # old runs name an item by its features (or by its title / its name)
+        cols = data.key or list(data.features)
+        pos = {t: k for k, t in enumerate(zip(*(items[c].astype(str) for c in cols)))}
+        for s in "ab":
+            d[f"i{s}"] = [pos.get(t) for t in zip(*(d[f"{s}_{c}"].astype(str) for c in cols))]
+    n, known = len(items), d.ia.notna() & d.ib.notna()
+    Mt = np.full((d.template_idx.nunique(), n, n), np.nan)
+    k = d[known]
+    Mt[k.template_idx.factorize()[0], k.ia.astype(int), k.ib.astype(int)] = (k.score_a - k.score_b).values
+    M = Mt.mean(0)
+    return dict(folder=folder, cfg=cfg, d=d, Mt=Mt, D=(M - M.T) / 2)
+
+
+def check_run(data, run):
+    """The structure checks of one loaded run. Returns the list of what failed ([] = it may be used)."""
+    from src.parts import FRAMES, PROMPTERS
+    frames = {**FRAMES, **data.frames}
+    cfg, d, Mt = run["cfg"], run["d"], run["Mt"]
+    bad = []
+    if not np.isfinite(d[["score_a", "score_b"]].values).all():
+        bad.append("a missing score")
+    if max(d.score_a.max(), d.score_b.max()) > 1e-9:
+        bad.append("scores above 0: the PMI constant is still in this run")
+    if d.ia.isna().any() or d.ib.isna().any():
+        bad.append("items that are not in the frozen table")
+    else:
+        items = data.items()
+        for f in data.features:
+            for s in "ab":
+                if f"{s}_{f}" in d and (d[f"{s}_{f}"].astype(str).values != items[f].astype(str).values[d[f"i{s}"].astype(int)]).any():
+                    bad.append(f"{s}_{f} differs from the frozen table")
+    asked = np.isfinite(Mt)
+    if len(Mt) != len(cfg["templates"]):
+        bad.append(f"{len(Mt)} templates in scores.csv, {len(cfg['templates'])} in config.json")
+    if int(asked.sum()) != len(d):
+        bad.append("the same prompt twice")
+    if not (asked == asked.transpose(0, 2, 1)).all() or not (asked == asked[0]).all():
+        bad.append("a pair that was not asked in every variant (both orders, every template)")
+    # the prompt, rebuilt with today's code, against what the run recorded
+    name = cfg.get("prompter") or f"{cfg.get('template_set', 'options')}_{len(cfg['templates'])}"
+    if name not in PROMPTERS or cfg["frame"]["name"] not in frames:
+        bad.append(f"unknown prompter or frame: {name}, {cfg['frame']['name']}")
+    else:
+        p = PROMPTERS[name]
+        if p.prefix(data, cfg["frame"]["name"], cfg["constraints"]) != cfg["prompt_prefix"]:
+            bad.append("the frame / contract line is not what the run recorded")
+        if p.templates != [cfg["templates"][k] for k in sorted(cfg["templates"], key=int)]:
+            bad.append("the templates are not what the run recorded")
+        if "labels" in cfg and p.labels != cfg["labels"]:
+            bad.append("the labels are not what the run recorded")
+        if cfg.get("schema", 1) >= 2 and not bad:              # a new run recorded a hash of every prompt it asked
+            from src.parts import prompts_hash
+            root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+            done = json.load(open(os.path.join(root, run["folder"], "done.json")))
+            rows = data.items().to_dict("records")
+            now = [p.build(data, cfg["rep"], cfg["frame"]["name"], cfg["constraints"], rows[i], rows[j], (t, 0))[0]
+                   for t, i, j in zip(d.template_idx, d.ia.astype(int), d.ib.astype(int))]
+            if prompts_hash(now) != done["prompts_sha256"] or done["rows"] != len(d):
+                bad.append("the prompts, rebuilt today, are not the ones the run asked (or rows are missing)")
+    return bad
+
+
+def load_runs(data, model=None, folder=None, quiet=False):
+    """THE GATE. The complete runs of a domain that pass the structure checks, as {run key: run of load_run}.
+    The report reads its runs through here, so a run that fails never reaches a report.
+    Also returns the table of every run found, with `fails` = what failed ("" = fine)."""
+    found = find_runs(data, folder)
+    if model:
+        found = found[[k[0] == model for k in found.key]]
+    found = found.assign(fails="")
+    runs = {}
+    twice = found[found.state == "done"].key.value_counts()
+    for i, r in found.iterrows():
+        if r.state != "done":
+            found.loc[i, "fails"] = "not complete"
+            continue
+        run = load_run(data, r.folder)
+        bad = check_run(data, run) + (["two complete runs with this key"] if twice[r.key] > 1 else [])
+        found.loc[i, "fails"] = "; ".join(bad)
+        if not bad:
+            runs[r.key] = run
+    if not quiet:
+        for _, r in found[found.fails != ""].iterrows():
+            print(f"not loaded: {r.folder}  ({' | '.join(r.key)})  {r.fails}")
+    return runs, found
