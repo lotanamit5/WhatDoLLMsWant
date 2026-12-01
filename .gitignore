@@ -222,3 +222,7 @@ thesis
 grum4llm
 Thesis
 external/
+
+# real stocks: the two source files stay out of git (Yahoo terms; the ESG source is not documented).
+# build() of RealStocks (src/domains.py) downloads them from the pinned URLs and checks the md5.
+data/real_stocks/design/source/

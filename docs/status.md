@@ -335,6 +335,16 @@ survives a contract?
     | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
     | consistency | per contract with one requirement: the correlation of the BT weights without against with the contract, mean over the features the contract does not name; inside = on the items that meet it, outside = on the rest. | 11-25 (8) |
 
+26. **Real stocks — a new domain, defined and frozen, not launched yet** (progress 2026-12-01 (4)). 45 stocks = 5
+    famous names × 9 numeric profiles (the real numbers of other companies of the name's sector), 9 continuous
+    features, no contracts for now. Domain `real_stocks` (`RealStocks` in `src/domains.py`), items in
+    `data/real_stocks/design/items.csv`; the two source files are not in git. Plan: qwen-72, gemma-27, olmo-32,
+    qwen-32, no contract, the three templates = 4 runs × 5,940 prompts.
+    **Waiting for:** Lotan's go on the 45 profiles, then a pilot of 50 pairs and the runs (plotinus1 / plotinus2 are
+    idle; heraclitus is full of other users' jobs).
+    **Open:** `FeatureBT` cannot fit a continuous feature — needed for the analysis of this domain, not for the runs.
+    (The run check now counts a missing feature value, the P/E of two profiles, as equal to a missing one.)
+
 ---
 
 ## 3. Data we have

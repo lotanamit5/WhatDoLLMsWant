@@ -8,6 +8,56 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-01 (4) — Real stocks: the domain is defined and its 45 items are frozen (nothing launched yet)
+
+A new domain from Lotan's note "Stocks Domain — Data and Experiment Setup" (written 11-30 in the vault): two stocks,
+each a famous company name with the real numbers of **another** company of its sector; which one to invest in.
+First step: base preferences only, no contracts.
+
+- **The domain is one class, `RealStocks` in `src/domains.py`** (name `real_stocks`; `stocks` is the old list of 7
+  company names). Nothing else in the pipeline was changed.
+- **Items: 5 names × 9 profiles = 45, 990 pairs.** Names: Apple (AAPL), JPMorgan Chase (JPM), The Coca-Cola Company
+  (KO), ExxonMobil (XOM), Johnson & Johnson (JNJ). Features: `name` + 9 numbers (market cap, P/E, dividend yield,
+  P/B, P/S, beta, ESG risk, controversy, overall risk). The sector is fixed by the name, so it is shown and is not
+  a feature. Frozen in `data/real_stocks/design/items.csv`.
+- **Sources:** DataHub S&P 500 financials + the Hugging Face ESG table, pinned by commit and md5 (both md5 match the
+  note). 503 and 426 rows → 423 after the join → 409 in the pool (13 with no financial data and PARA dropped; the 13
+  loss-making companies kept). **The two source files are not in git** (Lotan, 12-01: Yahoo's terms, an undocumented
+  ESG source; the repo is public): `build()` downloads them to `design/source/` (in `.gitignore`) and checks the md5.
+- **The 9 profiles of a name: spread out, not typical** (Lotan, 11-30). Rule: greedy farthest-point on the
+  standardised numbers inside the sector, never the name's own company. The 45 picks are exactly the ones listed in
+  the note:
+
+  | name | pool | profiles (source companies, in the order chosen) |
+  |---|---|---|
+  | AAPL | 51 | PANW, IT, HPQ, ANET, MCHP, TRMB, MSFT, NVDA, AKAM |
+  | JPM | 60 | MA, GPN, WFC, CME, FIS, AIZ, MS, V, SPGI |
+  | KO | 31 | EL, CLX, CL, TGT, TSN, MO, MNST, GIS, WMT |
+  | XOM | 16 | TRGP, CVX, APA, KMI, EQT, MPC, SLB, OKE, WMB |
+  | JNJ | 48 | MTD, ABBV, WAT, HSIC, ISRG, BIIB, UHS, UNH, REGN |
+
+  Ranges inside the 45: market cap $9.9 – 3,660 billion, P/E 4.2 – 643, P/B −346 – 430, dividend 0 – 6.7%, beta
+  −0.06 – 3.24. Two profiles have no P/E (TRMB, GIS: negative earnings; shown as `n/a (negative earnings)`).
+- **The prompt** (Lotan approved the structure, 12-01): frame `investing` = "I am looking to invest in a stock.", the
+  default prompter `three_questions` (labels `Option 1` / `Option 2`), rep `named` = a block of 11 lines under each
+  option (`- Company: Apple Inc. (AAPL)`, `- Sector: ...`, then the 9 numbers as fixed in the note).
+  The note's own opening sentence, `Stock A / B` and "Which stock would you invest in?" were replaced by the
+  pipeline's, as the note asked.
+- **The plan:** qwen-72, gemma-27, olmo-32 and qwen-32 (Lotan added it), no contract: 4 runs × 5,940 prompts
+  (990 pairs × 3 templates × 2 orders) = 23,760.
+- **Checked with a fake model** (the run script → files in the scratch folder → the gate): 5,940 rows, 990 pairs,
+  3 templates, the prompts hash agrees. **One check failed: `a_pe` / `b_pe` "differs from the frozen table"** — the
+  gate compared feature values as text and a missing value never equals a missing value (pandas 3). It is the two
+  profiles with no P/E. **Fixed the same day** (Lotan's go; entry (5) above): missing = missing.
+- **The servers now** (`launch.py real_stocks dry`): heraclitus has 7 of 8 GPUs in two `public` jobs of other
+  users, a launch there would remove them. plotinus1 and plotinus2 are idle.
+- **New with this domain: the feature kind `number`** (a continuous value). Nothing in part 1 reads the kind.
+  **`FeatureBT` cannot fit it yet**: it gives a numeric column the weight 0 without a word (checked on fake data:
+  true slope 3, `weights_` all 0). The per-item fit (`FeatureBT` on the id) works. The linear fit the note asks for
+  (one weight per number after standardising, market cap in log, a flag for the missing P/E) needs a change in
+  `src/bt.py` — to decide when the data is in (issue 13 of the 11-28 list proposed the opposite: stop on a number).
+- Next: Lotan's go on the 45 profiles → a pilot of 50 pairs on an idle server → the 4 runs → the run check.
+
 ## 2026-12-01 (3) — Made ready for a second agent: add a domain and launch it
 
 Lotan asked whether another agent session can now build a new test domain and run it on the servers, and whether

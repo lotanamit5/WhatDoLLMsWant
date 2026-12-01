@@ -24,7 +24,7 @@ One fixed run script. What differs between runs goes into a part.
 
 | Part | What it decides | Agreed details |
 |---|---|---|
-| `ItemsData` | the item table, the kind of every feature, "does this item meet the contract" | Kinds: category / ordered / tag; a domain with no features is "full". `build()` makes the items once (generate, or pull from Kaggle and sample) and freezes them in `data/<domain>/design/`. A run only reads the frozen table — GPU servers need no internet, and items cannot drift. Old item lists (`src/alternatives.py`) are wrapped, not rewritten. |
+| `ItemsData` | the item table, the kind of every feature, "does this item meet the contract" | Kinds: category / ordered / tag / number (a continuous value, new with `real_stocks`, 12-01); a domain with no features is "full". `build()` makes the items once (generate, or pull from Kaggle and sample) and freezes them in `data/<domain>/design/`. A run only reads the frozen table — GPU servers need no internet, and items cannot drift. Old item lists (`src/alternatives.py`) are wrapped, not rewritten. |
 | `Prompter` | pair + contract → the prompt and the two scored answer labels | Owns everything about showing: the item's representation (**rep**), the frame, the contract wording, the question template, the order of the pair, the labels and their order (1/2, A/B). **Both orders belong here, not to the sampler**, so that slot and answer token can be separated. Two kinds: question (aligned models), completion (base models). |
 | `Sampler` | which unordered pairs to measure next, and when to stop | Returns a batch of pairs, not one pair. First versions: all pairs, pairs from a file, uniform. A stopping rule comes last, after a simulation on existing full runs. Policies named on the whiteboard: unif, weighted, K-limit. |
 | `Agent` | the model and how an answer is scored | `src/agent.py`, unchanged. |
@@ -129,7 +129,8 @@ Server facts the manager has to know (2026-11-13):
 
 - **One** `scripts/check_runs.py <domain>` for every domain. Features, items and contracts come from the `ItemsData`.
 - **Structure, pass / fail:** end marker, no missing score, every pair in every Prompter variant, items equal to
-  the frozen table, one complete run per key.
+  the frozen table (a feature value missing on both sides is equal: `real_stocks` has two profiles with no P/E;
+  12-01), one complete run per key.
 - **Sanity, numbers only:** saturated rows, slot-1 share, compliance against the same pairs with no contract.
 - **The check is the gate of the report:** the report loads runs through the same function.
 - The check looks at `data/` only.
@@ -165,6 +166,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `synthetic_cars` | 120 | 28 | 84 | 84 |
 | `real_laptops` | 60 | 27 | 81 | 81 |
 | `real_laptops_45` (reps `named`, `hidden`) | 45 | 1 | 6 | 6 |
+| `real_stocks` (rep `named`; added 12-01, no run yet) | 45 | 1 | 0 | — |
 | `synthetic_laptops` | 45 | 19 | 195 | 182 (9 have the PMI constant, 4 are not complete) |
 | `books` | 48 | 5 | 20 | 20 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |

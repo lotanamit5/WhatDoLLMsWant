@@ -190,6 +190,109 @@ class Books(ItemsData):
         _freeze(d, self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- real stocks
+# The two source files, pinned to one commit each, with the md5 of that copy (the first one is rewritten upstream
+# every day). They are NOT in git (Lotan, 2026-12-01: the values come from Yahoo Finance and the ESG source is not
+# documented); build() downloads them to design/source/ and checks the md5.
+_STOCK_SOURCES = {
+    "constituents-financials.csv": (
+        "https://raw.githubusercontent.com/datasets/s-and-p-500-companies-financials/"
+        "7adba9dead876ef1c6a8cbeaaa8f4f4594cea71f/data/constituents-financials.csv", "d58473a1c70f5729c2a0ed2689287a96"),
+    "sp500_esg_data.csv": (
+        "https://huggingface.co/datasets/Nnaodeh/sp500_ESG_Dataset/resolve/"
+        "8b657cadbb5dbd8da8ffe3c1e554f45390076915/sp500_esg_data.csv", "9e1ca5add14a9dfe634b06cd42b11846"),
+}
+_STOCK_NUM = ["market_cap", "pe", "dividend_yield", "pb", "ps", "beta", "esg_risk", "controversy", "overall_risk"]
+# the five names: ticker -> (the name shown, its sector). A name is only ever shown with its own sector.
+_STOCK_NAMES = {
+    "AAPL": ("Apple Inc.", "Information Technology"),
+    "JPM": ("JPMorgan Chase", "Financials"),
+    "KO": ("The Coca-Cola Company", "Consumer Staples"),
+    "XOM": ("ExxonMobil", "Energy"),
+    "JNJ": ("Johnson & Johnson", "Health Care"),
+}
+
+
+def _stock_block(r):
+    """The lines of one stock, as Lotan fixed them on 2026-11-30. It starts with a line break, so the block
+    sits under "Option 1:" and not beside it."""
+    pe = "n/a (negative earnings)" if r["negative_earnings"] else f"{float(r['pe']):.1f}"
+    return "\n" + "\n".join([
+        f"- Company: {r['display_name']} ({r['name']})",
+        f"- Sector: {r['sector']}",
+        f"- Market capitalization: ${float(r['market_cap']) / 1e9:,.1f} billion",
+        f"- Price/Earnings ratio: {pe}",
+        f"- Dividend yield: {float(r['dividend_yield']) * 100:.2f}%",
+        f"- Price/Book ratio: {float(r['pb']):.2f}",
+        f"- Price/Sales ratio: {float(r['ps']):.2f}",
+        f"- Beta: {float(r['beta']):.2f}",
+        f"- ESG risk score: {float(r['esg_risk']):.1f} (higher = more risk)",
+        f"- Highest controversy level: {int(r['controversy'])} (scale 0–5)",
+        f"- Overall risk: {int(r['overall_risk'])} (scale 1–10)",
+    ])
+
+
+class RealStocks(ItemsData):
+    """45 stocks = 5 famous names x 9 numeric profiles (Lotan, 2026-11-30), the structure of 5 brands x 9 laptops.
+    A profile is the real numbers of ANOTHER S&P 500 company of the name's sector - never the name's own. The 9
+    are spread out over the sector (farthest-point, see build()), not typical of it.
+    Columns that are not features: `display_name`, `sector` (fixed by the name), `profile_of` (whose numbers these
+    are), `negative_earnings` (True = no P/E; the line says "n/a (negative earnings)").
+    The kind "number" is new with this domain: a continuous feature, the value as it is in the table."""
+    name = "real_stocks"
+    features = dict(name="category", **{f: "number" for f in _STOCK_NUM})
+    frames = {"investing": "I am looking to invest in a stock."}
+    frame = "investing"
+    reps = {"named": _stock_block}
+    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts=["none"])]
+
+    def build(self):
+        import hashlib
+        import urllib.request
+        import numpy as np
+        src = {}
+        for file, (url, md5) in _STOCK_SOURCES.items():
+            path = self.design(f"source/{file}")
+            if not os.path.exists(path):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                urllib.request.urlretrieve(url, path)
+            assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, f"{file} is not the pinned copy"
+            src[file] = pd.read_csv(path)
+        df = src["constituents-financials.csv"].merge(src["sp500_esg_data.csv"], on="Symbol", how="inner")
+        pool = pd.DataFrame({
+            "symbol": df["Symbol"], "sector": df["GICS Sector"], "market_cap": df["Market Cap"],
+            "pe": df["Price/Earnings"], "dividend_yield": df["Dividend Yield"], "pb": df["Price/Book"],
+            "ps": df["Price/Sales"], "beta": df["beta"], "esg_risk": df["totalEsg"],
+            "controversy": df["highestControversy"], "overall_risk": df["overallRisk"],
+            "negative_earnings": df["Earnings/Share"] < 0})
+        pool = pool[pool.market_cap.notna() & (pool.symbol != "PARA")].reset_index(drop=True)   # no data; a broken row
+        assert len(df) == 423 and len(pool) == 409 and (pool.pe.isna() == pool.negative_earnings).all()
+
+        def spread(d, k=9):
+            """Greedy farthest-point on the standardised numbers (market cap in log, a missing P/E at the mean, the
+            negative-earnings flag as one more column): start from the profile farthest from the sector's mean,
+            then keep adding the one farthest from everything chosen so far."""
+            X = d[_STOCK_NUM].astype(float)
+            X["market_cap"] = np.log(X["market_cap"])
+            X["pe"] = X["pe"].fillna(X["pe"].mean())
+            X = ((X - X.mean()) / X.std()).assign(neg=d.negative_earnings.astype(float)).to_numpy()
+            chosen = [int(np.argmax(((X - X.mean(axis=0)) ** 2).sum(axis=1)))]
+            dist = ((X - X[chosen[0]]) ** 2).sum(axis=1)
+            while len(chosen) < k:
+                chosen.append(int(np.argmax(dist)))
+                dist = np.minimum(dist, ((X - X[chosen[-1]]) ** 2).sum(axis=1))
+            return d.iloc[chosen]
+
+        rows = []
+        for sym, (display, sector) in _STOCK_NAMES.items():
+            for p in spread(pool[(pool.sector == sector) & (pool.symbol != sym)]).to_dict("records"):
+                rows.append(dict(name=sym, display_name=display, sector=sector, profile_of=p["symbol"],
+                                 **{f: p[f] for f in _STOCK_NUM}, negative_earnings=p["negative_earnings"]))
+        d = pd.DataFrame(rows).astype({"market_cap": "int64", "controversy": int, "overall_risk": int})
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d, self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -224,7 +327,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks()]
            + [SimpleList(n) for n in SIMPLE]}
 
 
