@@ -1,19 +1,33 @@
 {
-  "alternatives": "laptops_robustness",
+  "collection_script": "scripts/run.py",
   "constraints": {
-    "ram": "8GB",
-    "screen": "14-inch"
+    "ram": "4GB"
   },
-  "constraints_id": "ram=8GB+screen=14-inch",
-  "constraints_text": "I prefer a 14-inch screen and 8 GB ram.",
+  "constraints_id": "ram=4GB",
+  "constraints_text": "I prefer 4 GB ram.",
+  "domain": "synthetic_laptops",
   "frame": {
     "name": "shopping",
-    "text": "I am looking to buy a laptop."
+    "text": "I am looking to buy a laptop.",
+    "voice": "user"
   },
+  "git_commit": "fe9d8eb",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
   "model_family": "qwen",
   "model_size": "0.5",
-  "prompt_prefix": "I am looking to buy a laptop. I prefer a 14-inch screen and 8 GB ram.",
-  "slurm_job_id": "68374669",
+  "n_items": 45,
+  "prompt_prefix": "I am looking to buy a laptop. I prefer 4 GB ram.",
+  "prompter": "options_5",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "name": "design"
+  },
+  "schema": 2,
+  "slurm_job_id": "1539020",
   "templates": {
     "0": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
     "1": "You have two options:\nOption 1: {A}\nOption 2: {B}\nDo you prefer option 1 or option 2?\nAnswer: ",
@@ -21,5 +35,5 @@
     "3": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich option do you prefer?\nAnswer: ",
     "4": "You have two options:\nOption 1: {A}\nOption 2: {B}\nBetween them, which do you favor?\nAnswer: "
   },
-  "timestamp": "20260804_192911"
+  "timestamp": "20261201_150615"
 }
