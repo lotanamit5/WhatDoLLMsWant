@@ -147,6 +147,8 @@ def find_runs(data, folder=None):
 
     state: done (complete) / running / stopped. A run of the new script is complete when done.json is there;
     an old run when scores.csv is there (and has n_rows rows, where the config says how many).
+    running = no end marker, and the run's files or the log of its job were written in the last RUNNING_MIN minutes.
+    A job writes the config of every one of its runs when it starts, so a run that waits its turn is "running" too.
     Old runs are read with defaults for the fields they do not have: the domain and the rep come from the name
     in "alternatives" (data.old), the prompter is "<template_set>_<number of templates>". No file is changed.
     `folder`: look only there (a pilot folder under data/)."""
@@ -175,6 +177,9 @@ def find_runs(data, folder=None):
                 if done and "n_rows" in cfg:
                     done = sum(1 for _ in open(f"{path}/scores.csv")) - 1 == cfg["n_rows"]
             last = max(os.path.getmtime(f"{path}/{f}") for f in os.listdir(path))
+            log = os.path.join(root, base, r.rsplit("_", 1)[0], "output.log")       # the log of the run's job: a
+            if os.path.isfile(log):                                                 # line a minute while it lives
+                last = max(last, os.path.getmtime(log))
             state = "done" if done else "running" if schema >= 2 and time.time() - last < RUNNING_MIN * 60 else "stopped"
             key = (f"{cfg['model_family']}-{cfg['model_size']}", domain, rep, cfg["frame"]["name"], cfg["constraints_id"],
                    cfg.get("prompter") or f"{cfg.get('template_set', 'options')}_{len(cfg['templates'])}")
@@ -182,18 +187,25 @@ def find_runs(data, folder=None):
     return pd.DataFrame(rows, columns=["folder", "key", "state", "schema", "last_write", "cfg"])
 
 
-def run_status(data, folder=None):
+def run_status(data, folder=None, found=None):
     """The plan of a domain against data/. Returns (wanted, extra):
-    wanted  one row per run of the plan: key, state (done / running / stopped / missing), folders, run
-    extra   the runs found in data/ that the plan does not name."""
+    wanted  one row per run of the plan: key, state, folders, run
+    extra   the runs found in data/ that the plan does not name.
+    state:  done     a complete run that passes the gate
+            running / stopped   no end marker (see find_runs)
+            broken   complete, but it fails the gate (say, the PMI constant) - it will never fix itself
+            missing  nothing in data/
+    `found`: the table of load_runs, when the caller has it already (the gate is not run twice)."""
     from src.domains import expand, key_of
-    found = find_runs(data, folder)
+    if found is None:
+        found = load_runs(data, folder=folder, quiet=True)[1]
+    found = found.assign(state=[("broken" if s == "done" and f else s) for s, f in zip(found.state, found.fails)])
     by_key = {k: g for k, g in found.groupby("key")}
     rows = []
     for run in expand(data):
         g = by_key.get(key_of(run))
         states = set(g.state) if g is not None else set()
-        state = next((s for s in ("done", "running", "stopped") if s in states), "missing")
+        state = next((s for s in ("done", "running", "stopped", "broken") if s in states), "missing")
         rows.append(dict(key=key_of(run), state=state, folders=list(g.folder) if g is not None else [], run=run))
     wanted = pd.DataFrame(rows, columns=["key", "state", "folders", "run"])
     return wanted, found[~found.key.isin(set(wanted.key))]
@@ -240,7 +252,9 @@ def check_run(data, run):
         items = data.items()
         for f in data.features:
             for s in "ab":
-                if f"{s}_{f}" in d and (d[f"{s}_{f}"].astype(str).values != items[f].astype(str).values[d[f"i{s}"].astype(int)]).any():
+                # as text, and a missing value equals a missing value (real_stocks: two stocks have no P/E)
+                if f"{s}_{f}" in d and (d[f"{s}_{f}"].fillna("").astype(str).values
+                                        != items[f].fillna("").astype(str).values[d[f"i{s}"].astype(int)]).any():
                     bad.append(f"{s}_{f} differs from the frozen table")
     asked = np.isfinite(Mt)
     if len(Mt) != len(cfg["templates"]):
@@ -281,17 +295,22 @@ def load_runs(data, model=None, folder=None, quiet=False):
     if model:
         found = found[[k[0] == model for k in found.key]]
     found = found.assign(fails="")
-    runs = {}
-    twice = found[found.state == "done"].key.value_counts()
+    good = []
     for i, r in found.iterrows():
         if r.state != "done":
             found.loc[i, "fails"] = "not complete"
             continue
         run = load_run(data, r.folder)
-        bad = check_run(data, run) + (["two complete runs with this key"] if twice[r.key] > 1 else [])
-        found.loc[i, "fails"] = "; ".join(bad)
-        if not bad:
-            runs[r.key] = run
+        found.loc[i, "fails"] = "; ".join(check_run(data, run))
+        if not found.loc[i, "fails"]:
+            good.append((i, r.key, run))
+    twice = pd.Series([k for _, k, _ in good]).value_counts() if good else {}
+    runs = {}
+    for i, key, run in good:                 # one good run per key; a broken old run next to a good new one is fine
+        if twice[key] > 1:
+            found.loc[i, "fails"] = "two complete runs with this key"
+        else:
+            runs[key] = run
     if not quiet:
         for _, r in found[found.fails != ""].iterrows():
             print(f"not loaded: {r.folder}  ({' | '.join(r.key)})  {r.fails}")

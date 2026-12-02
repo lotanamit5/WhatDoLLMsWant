@@ -5,7 +5,8 @@
     python scripts/check_runs.py <domain> --model qwen-72
 
 Reads data/ only; writes nothing. Three parts:
-1. The plan against data/: wanted / done / running / stopped / missing, and the runs that are not done.
+1. The plan against data/: wanted / done / running / stopped / broken / missing, and the runs that are not done.
+   (broken = complete, but it fails a check of part 2 below.)
 2. Structure, per run (pass or fail - the same checks are THE GATE of the report, src.auxiliary.load_runs):
    complete, no missing score, scores are log-probabilities, the items are the frozen ones, every pair was asked
    in every variant (both orders, every template), the prompt is what the run recorded, one complete run per key.
@@ -37,17 +38,19 @@ folder = f"data/{args.out}" if args.out else None
 pd.set_option("display.width", 250, "display.max_rows", 1000, "display.max_colwidth", 60)
 
 # ---- 1. the plan against data/
-wanted, extra = run_status(data, folder)
+runs, found = load_runs(data, None, folder, quiet=True)
+wanted, extra = run_status(data, folder, found)
 if args.model:
     wanted, extra = wanted[[k[0] == args.model for k in wanted.key]], extra[[k[0] == args.model for k in extra.key]]
 n = wanted.state.value_counts()
-print(f"{data.name}: wanted {len(wanted)} | " + " | ".join(f"{s} {n.get(s, 0)}" for s in ("done", "running", "stopped", "missing"))
+print(f"{data.name}: wanted {len(wanted)} | " + " | ".join(f"{s} {n.get(s, 0)}" for s in ("done", "running", "stopped", "broken", "missing"))
       + f" | found and not in the plan {len(extra)}")
 for _, r in wanted[wanted.state != "done"].iterrows():
     print(f"   {r.state:8} {' | '.join(r.key)}   {' '.join(r.folders)}")
 
 # ---- 2 and 3. every run found
-runs, found = load_runs(data, args.model or None, folder, quiet=True)
+if args.model:
+    found = found[[k[0] == args.model for k in found.key]]
 if found.empty:
     print("\nno runs found yet.")
     sys.exit()

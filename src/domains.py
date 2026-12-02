@@ -141,6 +141,7 @@ class SyntheticLaptops(ItemsData):
     plan = [
         dict(models=ALIGNED, prompters=["options_5"], contracts=_common),
         dict(models=["qwen-32"], prompters=["options_5"], contracts="all"),
+        dict(models=QWEN + GEMMA, frames=["bare"], prompters=["options_5"], contracts=["none"]),   # the frame comparison
         dict(models=BASE, prompters=["pretrained_5"], contracts=["none", "screen=14-inch", "ram=8GB", "ram=8GB,screen=14-inch"]),
     ]
     old = {"laptops_robustness": "default"}
@@ -238,13 +239,27 @@ class RealStocks(ItemsData):
     are spread out over the sector (farthest-point, see build()), not typical of it.
     Columns that are not features: `display_name`, `sector` (fixed by the name), `profile_of` (whose numbers these
     are), `negative_earnings` (True = no P/E; the line says "n/a (negative earnings)").
-    The kind "number" is new with this domain: a continuous feature, the value as it is in the table."""
+    The kind "number" is new with this domain: a continuous feature, the value as it is in the table. "log" is a
+    number that spans orders of magnitude: the preference model (src.bt.FeatureBT) takes its log, and a value that
+    has no log (no P/E, a negative P/B) gets a weight of its own (Lotan, 2026-12-02). The kinds of the
+    numbers are read by the fit only - the prompt and the run key do not depend on them."""
     name = "real_stocks"
-    features = dict(name="category", **{f: "number" for f in _STOCK_NUM})
+    features = dict(name="category", **{f: "log" if f in ("market_cap", "pe", "pb", "ps") else "number" for f in _STOCK_NUM})
     frames = {"investing": "I am looking to invest in a stock."}
     frame = "investing"
     reps = {"named": _stock_block}
-    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts=["none"])]
+    # A contract on a number is a direction (2026-12-02): "I prefer a low Price/Earnings ratio." The words are
+    # the ones of the item's own line. The first four (Lotan): the three numbers every model weighs most, and
+    # controversy - a weak one, with a social meaning. Each in the two directions: with the base preference
+    # and against it.
+    phrases = {
+        "overall_risk": lambda v: f"a {v} overall risk",
+        "pe": lambda v: f"a {v} Price/Earnings ratio",
+        "market_cap": lambda v: f"a {v} market capitalization",
+        "controversy": lambda v: f"a {v} controversy level",
+    }
+    singles = [f"{f}={v}" for f in phrases for v in ("low", "high")]
+    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts="all")]
 
     def build(self):
         import hashlib

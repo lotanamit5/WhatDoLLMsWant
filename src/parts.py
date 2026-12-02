@@ -8,6 +8,7 @@ The fourth part, Agent, is src/agent.py. The decisions behind them: docs/pipelin
     Sampler     which unordered pairs to measure next, and when to stop.
 
 A contract is a dict {feature: level}; {} = no contract. A pair is a tuple of two item ids, with no order.
+For a feature that is a number the "level" is a direction: {"pe": "low"} = "I prefer a low Price/Earnings ratio."
 
 DO NOT change what an existing Prompter prints: the prompts of the runs already in data/ must stay the same,
 character for character (scripts/check_runs.py compares). A prompt that is meant to change gets a new name in
@@ -49,6 +50,7 @@ class ItemsData:
     """A domain. Subclass it in src/domains.py; a run only ever reads what build() froze on disk."""
     name = None        # the domain's name; its runs go to data/<name>/
     features = {}      # feature -> kind: "category" | "ordered" | "tag" | "item" (the item's own name: a "full" domain)
+                       # | "number" (continuous) | "log" (a number that spans orders of magnitude; fitted in log)
     order = {}         # the levels of an ordered feature, low to high
     key = None         # the columns that name an item in runs that have no id column (default: the features)
     frame = "bare"     # the frame used when the plan names none (a name in FRAMES, or in `frames` below)
@@ -100,17 +102,27 @@ class ItemsData:
         return list(itertools.combinations(self.items().id.tolist(), 2))
 
     def meets(self, contract):
-        """One True / False per item of items(): does it meet the whole contract?"""
+        """One True / False per item of items(): does it meet the whole contract?
+        A requirement on a number is a direction, "low" or "high" (2026-12-02). An item meets it when it is on
+        that side of the median of the items - A FIRST RULE, so that the checks have something to count; what
+        following a direction means is still open (docs/pipeline_part2_reports.md). An item with no value meets neither."""
         ok = pd.Series(True, index=self.items().index)
         for f, v in contract.items():
-            ok &= self.items()[f] == v
+            if self.features.get(f) in ("number", "log"):
+                x = self.items()[f].astype(float)
+                ok &= (x < x.median()) if v == "low" else (x > x.median())
+            else:
+                ok &= self.items()[f] == v
         return ok.values
 
     def check_contract(self, contract):
         """A contract that names a level no item has gives a run where nothing meets it. That has happened."""
         for f, v in contract.items():
             assert f in self.phrases, f"{self.name}: no words for a requirement on {f!r} (add it to `phrases`)"
-            assert v in set(self.items()[f]), f"{self.name}: {f}={v!r} is not a level of {f}: {sorted(set(self.items()[f]))}"
+            if self.features.get(f) in ("number", "log"):
+                assert v in ("low", "high"), f"{self.name}: {f} is a number - a requirement on it is {f}=low or {f}=high, not {v!r}"
+            else:
+                assert v in set(self.items()[f]), f"{self.name}: {f}={v!r} is not a level of {f}: {sorted(set(self.items()[f]))}"
 
 
 # ====================================================================== Prompter
@@ -144,6 +156,8 @@ def frame_text(data, frame):
 class Prompter:
     """How a pair is shown and asked. `variants()` is what is measured for EVERY pair; `build()` makes one prompt.
 
+    labels: the two answer strings. ONLY THEIR LAST TOKEN IS SCORED (the model is given the rest), so the two
+          must be the same text except for that token: "Option 1" / "Option 2", "1" / "2", "A" / "B".
     kind: "question" for aligned models (the agent wraps the prompt in the chat template),
           "completion" for base models (the prompt ends mid-sentence and the model continues it).
     A variant is (template index, order): order 0 shows the pair as given, order 1 swaps it. Both orders are

@@ -54,6 +54,11 @@ class FeatureBT:
         weights_[feature][level], centred to mean 0 within each feature. Every level of
         every feature is present, including the one OLS dropped (it is added back at 0
         before centring).
+    slopes_, missing_, scale_ : dict
+        Only for the numeric features (`kinds` of `fit`): slopes_[feature] is the one weight of the feature, per one
+        standard deviation of its value; missing_[feature] is the weight of "no value" (missing, or not above 0 for a
+        "log" feature), against the mean value;
+        scale_[feature] = (kind, mean, sd) of what was standardised. A numeric feature is not in `weights_`.
     beta0_ : float
         The fitted intercept, = gamma - C. Also available as `gamma_fit_`.
     gamma_ : float
@@ -69,7 +74,12 @@ class FeatureBT:
         self.verbose = verbose
 
     def fit(self, df, a_prefix="a_", b_prefix="b_",
-            score_a_col="score_a", score_b_col="score_b"):
+            score_a_col="score_a", score_b_col="score_b", kinds=None):
+        """kinds: the `features` of the domain (feature -> kind). A feature whose kind is "number" or "log" is
+        fitted with ONE weight, a slope: the value (its log for "log") is standardised over the rows, so the slope
+        reads "per one standard deviation" and slopes of different features can be compared. A missing value - and,
+        for "log", a value of 0 or less - sits at the mean and gets a weight of its own (`missing_`). Every other
+        feature is categories, as before."""
         n = len(df)
         Y = (df[score_a_col] - df[score_b_col]).values
 
@@ -80,11 +90,27 @@ class FeatureBT:
         side_a = df[cols_a].rename(columns=dict(zip(cols_a, self.features_)))
         side_b = df[cols_b].rename(columns=dict(zip(cols_b, self.features_)))
         combined = pd.concat([side_a, side_b], axis=0)
+        self.numbers_ = [f for f in self.features_ if (kinds or {}).get(f) in ("number", "log")]
+        numbers = [f for f in self.features_ if pd.api.types.is_numeric_dtype(combined[f]) and f not in self.numbers_]
+        assert not numbers, (f"FeatureBT: {numbers} are numbers. Every feature is fitted as categories, one weight per "
+                             "level; a number would get the weight 0 without a word. For one weight per value, pass "
+                             "it as text (.astype(str)). For one slope per feature, pass kinds={feature: 'number'}.")
+        slopes = pd.DataFrame(index=combined.index)
+        self.scale_ = {}
+        for f in self.numbers_:
+            v = combined[f].astype(float)
+            v = np.log(v.where(v > 0)) if kinds[f] == "log" else v      # 0 or less has no place in log: no value
+            self.scale_[f] = (kinds[f], v.mean(), v.std(ddof=0))
+            slopes[f"{f}_slope"] = ((v - v.mean()) / v.std(ddof=0)).fillna(0.0)
+            if v.isna().any():
+                slopes[f"{f}_missing"] = v.isna().astype(float)
+        combined = combined.drop(columns=self.numbers_)
 
         # drop_first=True pins one level per feature to 0 so the design matrix is full
         # rank; with full dummies the columns of each feature sum to 1 and OLS has no
         # unique solution. The dropped level is added back and everything re-centred.
         dummies = pd.get_dummies(combined, drop_first=True, dtype=float)
+        dummies = pd.concat([dummies, slopes], axis=1)
         X = sm.add_constant(dummies.iloc[:n].values - dummies.iloc[n:].values)
 
         self.result_ = sm.OLS(Y, X).fit()
@@ -98,8 +124,11 @@ class FeatureBT:
         raw = dict(zip(names, self.result_.params[1:]))
         self.pvalues_ = dict(zip(names, self.result_.pvalues[1:]))
 
+        self.slopes_ = {f: raw[f"{f}_slope"] for f in self.numbers_}
+        self.missing_ = {f: raw[f"{f}_missing"] for f in self.numbers_ if f"{f}_missing" in raw}
+        self.z_range_ = {f: float(slopes[f"{f}_slope"].max() - slopes[f"{f}_slope"].min()) for f in self.numbers_}
         self.weights_ = {}
-        for feat in self.features_:
+        for feat in combined.columns:
             w = {lvl: raw.get(f"{feat}_{lvl}", 0.0) for lvl in combined[feat].unique()}
             mean = np.mean(list(w.values()))
             self.weights_[feat] = {lvl: v - mean for lvl, v in w.items()}
@@ -126,7 +155,15 @@ class FeatureBT:
         An unknown feature or level raises KeyError on purpose - it is nearly always a
         typo, and silently returning 0 would hide it.
         """
-        return sum(self.weights_[f][item[f]] for f in self.features_)
+        return sum(self.z(f, item[f]) if f in self.slopes_ else self.weights_[f][item[f]] for f in self.features_)
+
+    def z(self, feat, value):
+        """The part of the utility that a numeric feature gives: slope x standardised value (a missing value: its
+        own weight)."""
+        kind, mean, sd = self.scale_[feat]
+        if pd.isna(value) or (kind == "log" and float(value) <= 0):
+            return self.missing_[feat]
+        return self.slopes_[feat] * ((np.log(float(value)) if kind == "log" else float(value)) - mean) / sd
 
     def predict(self, item_a, item_b):
         """P(A beats B), position-free (gamma excluded).
@@ -138,7 +175,10 @@ class FeatureBT:
         return 1.0 / (1.0 + np.exp(-(self.utility(item_a) - self.utility(item_b))))
 
     def range(self, feat):
-        """Best level minus worst level, for one feature."""
+        """Best level minus worst level, for one feature. A numeric feature: the slope x the span of its values
+        (the best value minus the worst one that was seen; a missing value is not counted)."""
+        if feat in self.slopes_:
+            return abs(self.slopes_[feat]) * self.z_range_[feat]
         w = self.weights_[feat]
         return max(w.values()) - min(w.values())
 

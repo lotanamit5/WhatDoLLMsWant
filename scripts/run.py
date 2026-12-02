@@ -32,6 +32,7 @@ from src.domains import DOMAINS, expand, key_of
 from src.parts import FRAME_VOICE, PROMPTERS, contract_id, frame_text, make_sampler, prompts_hash
 
 _DEVNULL = open(os.devnull, "w")
+FLUSH_SEC = 30          # scores.csv is pushed to the disk this often: the file is also the run's sign of life
 
 
 def git_commit():
@@ -85,6 +86,32 @@ def n_prompts(run):
     return (sampler.count(data, run["contract"]) or 0) * len(PROMPTERS[run["prompter"]].variants())
 
 
+def write_config(model, run, out_dir):
+    """Make the folder of a run and its config.json. A job does this for ALL its runs before it scores the first:
+    a run that waits its turn inside a running job is then seen in data/ (as running), and is not sent twice."""
+    data, prompter, sampler = DOMAINS[run["domain"]], PROMPTERS[run["prompter"]], make_sampler(run["sampler"])
+    rep, frame, contract = run["rep"], run["frame"], run["contract"]
+    family, size = model.rsplit("-", 1)
+    config = {
+        "schema": 2,                           # 2 = written by this script: scores.csv grows, done.json ends the run
+        "model_family": family, "model_size": size,
+        "domain": data.name, "rep": rep,
+        "frame": {"name": frame, "text": frame_text(data, frame), "voice": FRAME_VOICE.get(frame, "user")},
+        "constraints": contract, "constraints_id": contract_id(contract),
+        "constraints_text": prompter.contract_text(data, contract),
+        "prompt_prefix": prompter.prefix(data, frame, contract),
+        "prompter": prompter.name, "prompter_kind": prompter.kind, "labels": prompter.labels,
+        "templates": {i: t for i, t in enumerate(prompter.templates)},
+        "sampler": sampler.spec(), "n_items": len(data.items()),
+        "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
+        "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
+        "collection_script": "scripts/run.py",
+    }
+    os.makedirs(out_dir)                       # a run folder is never written twice
+    with open(f"{out_dir}/config.json", "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=2, sort_keys=True)
+
+
 def run_one(agent, model, run, out_dir, progress, dry=False):
     data, prompter, sampler = DOMAINS[run["domain"]], PROMPTERS[run["prompter"]], make_sampler(run["sampler"])
     rep, frame, contract = run["rep"], run["frame"], run["contract"]
@@ -94,31 +121,14 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
     print(f"=== {' | '.join(key_of(dict(run, model=model)))} -> {out_dir}", flush=True)
 
     if not dry:
-        family, size = model.rsplit("-", 1)
-        config = {
-            "schema": 2,                       # 2 = written by this script: scores.csv grows, done.json ends the run
-            "model_family": family, "model_size": size,
-            "domain": data.name, "rep": rep,
-            "frame": {"name": frame, "text": frame_text(data, frame), "voice": FRAME_VOICE.get(frame, "user")},
-            "constraints": contract, "constraints_id": contract_id(contract),
-            "constraints_text": prompter.contract_text(data, contract),
-            "prompt_prefix": prompter.prefix(data, frame, contract),
-            "prompter": prompter.name, "prompter_kind": prompter.kind, "labels": prompter.labels,
-            "templates": {i: t for i, t in enumerate(prompter.templates)},
-            "sampler": sampler.spec(), "n_items": len(items),
-            "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
-            "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
-            "collection_script": "scripts/run.py",
-        }
-        os.makedirs(out_dir)                   # a run folder is never written twice
-        with open(f"{out_dir}/config.json", "w", encoding="utf-8") as f:
-            json.dump(config, f, indent=2, sort_keys=True)
+        if not os.path.isdir(out_dir):         # a caller that did not go through run_job
+            write_config(model, run, out_dir)
         out = open(f"{out_dir}/scores.csv", "w", newline="", encoding="utf-8")
         writer = csv.writer(out)
         writer.writerow(["template_idx", "score_a", "score_b", "label_a", "label_b", "a_id", "b_id"]
                         + [f"a_{f}" for f in feats] + [f"b_{f}" for f in feats])
 
-    measured, asked, n_rows = set(), [], 0
+    measured, asked, n_rows, flushed = set(), [], 0, time.time()
     while (batch := sampler.next(data, contract, measured)):
         for x, y in batch:
             for variant in prompter.variants():
@@ -136,6 +146,9 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
                     writer.writerow([variant[0], repr(float(score_a)), repr(float(score_b)), labels[0], labels[1], a["id"], b["id"]]
                                     + [a[f] for f in feats] + [b[f] for f in feats])
                     progress.tick()
+                    if time.time() - flushed > FLUSH_SEC:      # a job that dies loses a minute, not a batch
+                        out.flush()
+                        flushed = time.time()
                 n_rows += 1
             measured.add((x, y))
         if not dry:
@@ -167,9 +180,13 @@ def run_job(model, runs, out=None, dry=False, agent=None, lock=None):
             agent = agent_factory(family, size)
         print("model_id:", agent.tokenizer.name_or_path, flush=True)
     job = os.environ.get("SLURM_JOB_ID") or datetime.now().strftime("local%Y%m%d%H%M%S")
-    for k, run in enumerate(runs):
-        folder = os.path.join(ROOT, "data", out) if out else os.path.join(ROOT, DOMAINS[run["domain"]].folder)
-        run_one(agent, model, run, f"{folder}/{job}_{k:02d}", progress, dry)
+    dirs = [f"{os.path.join(ROOT, 'data', out) if out else os.path.join(ROOT, DOMAINS[run['domain']].folder)}/{job}_{k:02d}"
+            for k, run in enumerate(runs)]
+    if not dry:
+        for run, out_dir in zip(runs, dirs):   # every run of the job is in data/ from now: nobody sends it again
+            write_config(model, run, out_dir)
+    for run, out_dir in zip(runs, dirs):
+        run_one(agent, model, run, out_dir, progress, dry)
 
 
 if __name__ == "__main__":
