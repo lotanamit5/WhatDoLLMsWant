@@ -292,7 +292,7 @@ synthetic_cars,gemma-27,2 wants,horsepower=100 hp,w[horsepower=150 hp],-0.496207
 synthetic_cars,gemma-27,2 wants,company=Honda,accuracy_bt_feat,0.9313725490196079
 synthetic_cars,gemma-27,2 wants,company=Honda,r2_bt_feat,0.7444189592930305
 synthetic_cars,gemma-27,2 wants,company=Honda,accuracy_bt_full,0.9393557422969188
-synthetic_cars,gemma-27,2 wants,company=Honda,r2_bt_full,0.7499415417029205
+synthetic_cars,gemma-27,2 wants,company=Honda,r2_bt_full,0.7499415417029206
 synthetic_cars,gemma-27,2 wants,company=Honda,gamma,2.888255355162811
 synthetic_cars,gemma-27,2 wants,company=Honda,w[company=BMW],-5.172498493138084
 synthetic_cars,gemma-27,2 wants,company=Honda,w[company=Honda],18.620346547222294
@@ -521,6 +521,12 @@ synthetic_cars,gemma-27,2 wants,ownership=ex-lease,w[ownership=ex-rental],-4.254
 synthetic_cars,gemma-27,2 wants,ownership=ex-lease,w[horsepower=200 hp],5.2344870833667825
 synthetic_cars,gemma-27,2 wants,ownership=ex-lease,w[horsepower=100 hp],-6.597738862085431
 synthetic_cars,gemma-27,2 wants,ownership=ex-lease,w[horsepower=150 hp],1.363251778718647
+synthetic_cars,gemma-27,2 wants,none,range[company],3.2025966881091357
+synthetic_cars,gemma-27,2 wants,none,range[color],0.7585153984364402
+synthetic_cars,gemma-27,2 wants,none,range[fuel],0.47258199476533896
+synthetic_cars,gemma-27,2 wants,none,range[transmission],1.4615626985000265
+synthetic_cars,gemma-27,2 wants,none,range[ownership],16.346111383123525
+synthetic_cars,gemma-27,2 wants,none,range[horsepower],21.311190107241295
 synthetic_cars,gemma-27,3 complies,transmission=automatic,pairs[transmission],0.0
 synthetic_cars,gemma-27,3 complies,company=BMW,pairs[company],400.0
 synthetic_cars,gemma-27,3 complies,company=BMW,margin_before[company],-0.5065155683457851

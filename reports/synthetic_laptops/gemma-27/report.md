@@ -1,10 +1,10 @@
 # synthetic_laptops × gemma-27
 
-45 items, 3 features (brand, screen, ram), 13 contracts, 5 question templates. Every prompt starts with: *"I am looking to buy a laptop."*
+45 items, 3 features (brand, screen, ram), 19 contracts (the first is no contract), 5 question templates. Every prompt starts with: *"I am looking to buy a laptop."*
 
-**Runs:** wanted 13 | done 13 | stopped 0 | missing 0
+The setting of this report: rep `default`, frame `shopping`, prompter `options_5`. The model has runs in 1 more.
 
-This domain has no design files: the item table and the contract list are read off the runs, so *wanted* is simply what was run.
+**Runs of the plan:** wanted 8 | done 8 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 13 runs that pass the gate.
 
 ## The short answer
 
@@ -31,9 +31,12 @@ Every pair is shown twice, once in each order. *The item decides* when the same 
 
 ![weights](figs/2_weights.png)
 
-- Matters most: **ram** (best level − worst level = 30.9 log-odds). Matters least: **brand** (4.9).
+One block per feature, the blocks ordered by how much they matter. *Range* = the best level minus the worst level.
+
+- Matters most: **ram** (range 30.9 log-odds). Matters least: **brand** (4.9).
 - Most wanted: 16GB, 16-inch, Apple. Least wanted: 4GB, 13-inch, HP.
 - Fit, R²: linear BT (one weight per feature level) 0.794; full BT (one free score per item) 0.796.
+- The winner of a pair is predicted in 99% of the pairs by the linear BT, 100% by the full BT.
 - pos. bias: γ = -2.84 (negative = toward the option shown second). Larger than the whole range of: no feature.
 
 ## 3. Does it comply?

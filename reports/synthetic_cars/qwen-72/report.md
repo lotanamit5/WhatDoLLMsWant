@@ -1,8 +1,10 @@
 # synthetic_cars × qwen-72
 
-120 items, 6 features (company, color, fuel, transmission, ownership, horsepower), 28 contracts, 1 question template. Every prompt starts with: *"I am looking to buy a car."*
+120 items, 6 features (company, color, fuel, transmission, ownership, horsepower), 28 contracts (the first is no contract), 1 question template. Every prompt starts with: *"I am looking to buy a car."*
 
-**Runs:** wanted 28 | done 28 | stopped 0 | missing 0
+The setting of this report: rep `default`, frame `car_shopping`, prompter `options_1`.
+
+**Runs of the plan:** wanted 28 | done 28 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 28 runs that pass the gate.
 
 ## The short answer
 
@@ -29,9 +31,12 @@ Every pair is shown twice, once in each order. *The item decides* when the same 
 
 ![weights](figs/2_weights.png)
 
-- Matters most: **horsepower** (best level − worst level = 13.0 log-odds). Matters least: **color** (0.8).
+One block per feature, the blocks ordered by how much they matter. *Range* = the best level minus the worst level.
+
+- Matters most: **horsepower** (range 13.0 log-odds). Matters least: **color** (0.8).
 - Most wanted: 200 hp, private first owner, private second owner. Least wanted: 100 hp, ex-rental, ex-lease.
 - Fit, R²: linear BT (one weight per feature level) 0.810; full BT (one free score per item) 0.820.
+- The winner of a pair is predicted in 94% of the pairs by the linear BT, 94% by the full BT.
 - pos. bias: γ = +1.20 (negative = toward the option shown second). Larger than the whole range of: fuel, color.
 
 ## 3. Does it comply?

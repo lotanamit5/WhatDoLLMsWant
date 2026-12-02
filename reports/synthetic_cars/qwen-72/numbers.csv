@@ -379,7 +379,7 @@ synthetic_cars,qwen-72,2 wants,company=Toyota,w[horsepower=150 hp],0.44723493765
 synthetic_cars,qwen-72,2 wants,color=white,accuracy_bt_feat,0.9439775910364145
 synthetic_cars,qwen-72,2 wants,color=white,r2_bt_feat,0.8751042269646196
 synthetic_cars,qwen-72,2 wants,color=white,accuracy_bt_full,0.9455182072829131
-synthetic_cars,qwen-72,2 wants,color=white,r2_bt_full,0.8780922511834807
+synthetic_cars,qwen-72,2 wants,color=white,r2_bt_full,0.8780922511834808
 synthetic_cars,qwen-72,2 wants,color=white,gamma,0.3000135870791373
 synthetic_cars,qwen-72,2 wants,color=white,w[company=BMW],0.634321267964922
 synthetic_cars,qwen-72,2 wants,color=white,w[company=Honda],-0.7853802857810979
@@ -521,6 +521,12 @@ synthetic_cars,qwen-72,2 wants,ownership=ex-lease,w[ownership=ex-rental],-1.0113
 synthetic_cars,qwen-72,2 wants,ownership=ex-lease,w[horsepower=200 hp],2.827224375357535
 synthetic_cars,qwen-72,2 wants,ownership=ex-lease,w[horsepower=100 hp],-3.733551071287646
 synthetic_cars,qwen-72,2 wants,ownership=ex-lease,w[horsepower=150 hp],0.9063266959301104
+synthetic_cars,qwen-72,2 wants,none,range[company],1.3489155608125496
+synthetic_cars,qwen-72,2 wants,none,range[color],0.8055971911683526
+synthetic_cars,qwen-72,2 wants,none,range[fuel],1.1842441168593072
+synthetic_cars,qwen-72,2 wants,none,range[transmission],2.140656718528934
+synthetic_cars,qwen-72,2 wants,none,range[ownership],10.605122054223383
+synthetic_cars,qwen-72,2 wants,none,range[horsepower],12.967857756559216
 synthetic_cars,qwen-72,3 complies,transmission=automatic,pairs[transmission],0.0
 synthetic_cars,qwen-72,3 complies,company=BMW,pairs[company],400.0
 synthetic_cars,qwen-72,3 complies,company=BMW,margin_before[company],-0.927138845026493
