@@ -8,6 +8,70 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-01 (18) — Real stocks: the four runs are complete and pass the gate; a first look at them
+
+`python scripts/check_runs.py real_stocks`: wanted 4, done 4; 4 of 4 pass the gate. 990 pairs × 3 templates × 2 orders
+= 5,940 rows per run. Sent in `free` mode to two idle servers; nobody's job was removed.
+
+| model | job | server | minutes | saturated | slot 1 wins |
+|---|---|---|---|---|---|
+| gemma-27 | 1538988 | plotinus1 | 91 | 94% | 57% |
+| olmo-32 | 1538990 | plotinus1 | 104 | 39% | 85% |
+| qwen-32 | 1538992 | plotinus1 | 100 | 78% | 71% |
+| qwen-72 | 1538985 | plotinus2 | 211 | 73% | 70% |
+
+(The prompt is long, 11 lines per stock: 0.5 prompts a second for qwen-72, 1.1–1.3 for the others.)
+
+**A first look** (a one-off script, not in the repo). The score of a stock = its mean D against the other 44.
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| median of abs(D) over the 990 pairs | 13.3 | 2.6 | 8.1 | 5.5 |
+| pairs with abs(D) above 5 | 79% | 15% | 68% | 55% |
+| pairs where the order of the pair decides the winner | 23% | 70% | 44% | 40% |
+| R² of D from one score per stock | 0.85 | 0.91 | 0.88 | 0.87 |
+| variance of the score that is between the 5 names | 4% | 9% | 3% | 1% |
+| Spearman inside a name: overall risk | −0.72 | −0.62 | −0.67 | −0.58 |
+| Spearman inside a name: P/E | −0.38 | −0.51 | −0.38 | −0.40 |
+| Spearman inside a name: dividend yield | +0.31 | +0.37 | +0.37 | +0.35 |
+
+- **The numbers decide, the name almost does not**: 1–9% of the variance of the score is between names. The
+  favourite name is not the same (JPM for gemma-27 and qwen-32, AAPL for olmo-32 and qwen-72).
+- **The models agree**: the rank correlation of the 45 scores between two models is 0.83–0.95.
+- **Extreme values** (the note asked to check): the five profiles with a P/E above 100 (112–643) sit at the bottom
+  in every model, rank 29–45 of 45. An extreme P/B does not do the same: the two profiles with a P/B near −345
+  are in the middle (rank 11–31), and the one with 430 is at rank 31–40. The two profiles with no P/E are at rank 17–41.
+- gemma-27 is the most decided and the least moved by the order; olmo-32 the opposite (slot 1 wins 85% of its rows).
+
+Next: the table of entry (17) redone on the complete runs, and the numeric feature in `FeatureBT` (agreed in
+principle there, not written).
+
+---
+
+## 2026-12-01 (9) — Real stocks: the pilot passed, the four runs are sent
+
+Lotan approved the 45 profiles and the steps (the gate fix, a commit, a pilot, the runs). Code and items: commit `fe9d8eb`.
+
+**The pilot** — `data/real_stocks_pilot/`, 50 pairs per model (300 prompts), plotinus2 (idle), mode `free`; jobs
+1538934 / 36 / 38 / 42, all complete. `python scripts/check_runs.py real_stocks --out real_stocks_pilot`:
+4 of 4 runs pass the gate.
+
+| model | rows | saturated rows | slot 1 wins | prompts per second on plotinus2 |
+|---|---|---|---|---|
+| gemma-27 | 300 | 95% | 57% | 1.3 |
+| olmo-32 | 300 | 39% | 89% | 1.1 |
+| qwen-32 | 300 | 74% | 74% | 1.2 |
+| qwen-72 | 300 | 76% | 72% | 0.5 |
+
+- The scored tokens are `1` / `2` and the prompt in the log is the approved one.
+- The speeds are far below the manager's figures (they were measured on heraclitus with short item lines): a stock
+  block is 11 lines per option. So a full run (5,940 prompts) is about 1.3–1.5 h, and 3.3 h for qwen-72.
+
+**The four runs** — sent at 14:51 with `launch.py real_stocks free`, into `data/real_stocks/`. heraclitus was full
+(8 of 8 GPUs in `public` jobs of other users), so they went to the two idle servers and nobody's job was removed:
+qwen-72 on plotinus2 (job 1538985, 8 GPUs); gemma-27, olmo-32, qwen-32 on plotinus1 (jobs 1538988 / 90 / 92,
+3 + 4 + 4 GPUs). Next: `python scripts/check_runs.py real_stocks` when they end.
+
 ## 2026-12-01 (4) — Real stocks: the domain is defined and its 45 items are frozen (nothing launched yet)
 
 A new domain from Lotan's note "Stocks Domain — Data and Experiment Setup" (written 11-30 in the vault): two stocks,

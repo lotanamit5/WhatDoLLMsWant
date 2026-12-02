@@ -166,7 +166,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `synthetic_cars` | 120 | 28 | 84 | 84 |
 | `real_laptops` | 60 | 27 | 81 | 81 |
 | `real_laptops_45` (reps `named`, `hidden`) | 45 | 1 | 6 | 6 |
-| `real_stocks` (rep `named`; added 12-01, no run yet) | 45 | 1 | 0 | — |
+| `real_stocks` (rep `named`; added 12-01, its runs are new ones) | 45 | 1 | 4 | 4 |
 | `synthetic_laptops` | 45 | 19 | 195 | 182 (9 have the PMI constant, 4 are not complete) |
 | `books` | 48 | 5 | 20 | 20 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |
