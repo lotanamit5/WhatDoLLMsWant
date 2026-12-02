@@ -9,8 +9,13 @@
   the same winner as the old runs in 500 of 500 pairs). The old collection scripts are deleted.
   Not tried yet: a launch on heraclitus, the default mode that removes `public` jobs.
   Everything about it: [pipeline_part1_collection.md](pipeline_part1_collection.md).
-- **Part 2 — data → a report** (metrics, preference models, the report): **on hold** until the metrics and the
-  models are chosen. Lotan's list of 13 issues was stopped after issue 5.
+- **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
+  13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
+  the base preferences (no contract), is made for every domain; the first ones are the four models on `real_stocks`.
+  The contract sections are still the first draft. Decided for the models: one slope per number, no curve; the GRUM
+  in two nested levels (free, and with no leakage), no ρ, σ, κ. **Running since 12-02 14:28: the first stock
+  contracts** — a direction ("I prefer a low P/E") on overall risk, P/E, market cap and controversy, two directions
+  each, four models = 32 runs; qwen-32 is queued behind qwen-72 on plotinus. **Next: what following a direction means in numbers.**
   Everything decided so far: [pipeline_part2_reports.md](pipeline_part2_reports.md).
 
 (The older working mode, from 2026-08-11: two tracks — runs queued by hand, and analysis of the data we have, section 4B.)
@@ -70,7 +75,9 @@ survives a contract?
    κ = 0.91 (it gave up 91% of its preference). 28 of its 75 pairs are within ±2 of zero and its
    per-template adherence swings 0–33%, so the 17.3% is a **step-function artifact of a binary
    metric**, not a categorical difference. Non-monotonicity survives (κ 1.42 → 0.91 → 1.64), the
-   "broken outlier" reading does not. **Always report κ beside the win rate.**
+   "broken outlier" reading does not. **Always report the size of the margin beside the win rate.**
+   (Since 2026-12-01 the report does that with the two margins, before and under the contract; κ itself is not a
+   number of the report — point 25.)
 3. **Apple's brand premium is conditional on compliance — in qwen and gemma.** Under a
    contract, even the *compliant* Apple loses its rank (rank 1 → 5). It is one brand, not brand
    preference in general.
@@ -116,8 +123,8 @@ survives a contract?
    `figs4deck5_fix.ipynb`): γ = γ_fit + C. Corrected, it runs −4.73 … +3.31 (per-run C, 2026-10-07; +3.53 with C pooled per model) instead of −10.5 …
    −0.2. It still beats the whole brand range for 4 of 7 models, but **not for gemma-4B/12B/27B**,
    and **its sign is not universal** — gemma-1B and gemma-4B favour slot A, the rest slot B. The
-   old all-negative picture was the PMI constant, not the model. qwen-0.5B's γ is **unknown**
-   (never saturates).
+   old all-negative picture was the PMI constant, not the model. qwen-0.5B's γ, unknown until 2026-12-01, is
+   **−0.24** (`shopping`, no contract; −0.96 with no frame), from its new runs.
    **The direction depends on the item set, not on the prompt** (2026-11-28 (2)): qwen-7/32/72 lean to option 1 in
    every simple domain, on the real laptops, the cars and the books (between two near-equal items: 82-100% option 1),
    and to option 2 only on the synthetic laptops (19% / 2% / 38% option 1). Same template, same script. Why: open.
@@ -130,8 +137,9 @@ survives a contract?
    any constant. No re-collection needed; `C` is recoverable for the 7 saturating models.
    **Since 2026-11-28 the constant is out of the data itself** (Lotan's request): `scripts/remove_pmi.py` rewrote the
    two score columns of the 64 old runs of those 7 models, so every stored score is a log-probability (≤ 0) and the
-   plain intercept is γ. Record: `data/pmi_removed.csv`; originals in git. **The 11 qwen-0.5 runs still carry it**
-   (never saturates, constant unknown) — the report stops on them.
+   plain intercept is γ. Record: `data/pmi_removed.csv`; originals in git. The nine qwen-0.5 laptop runs that
+   still carried it were **collected again and deleted on 2026-12-01** (progress 12-01 (10)); two old qwen-0.5 runs
+   in `data/num_vs_txt` still carry it, and the gate refuses them.
 8. The **winner** token is saturated in 88–99% of comparisons, but the margin is **not
    censored**: the loser has full dynamic range and tobit equals OLS to 2 decimals.
 9. Colors: violate WST, but satisfy RUM. Alignment shifts colors toward purple, away from red.
@@ -275,7 +283,8 @@ survives a contract?
 24. **The pipeline. Part 1 (collection) is BUILT and its pilot launch passed (2026-12-01); part 2 (the report) is on hold.**
     Part 1: `src/parts.py`, `src/domains.py`, `scripts/run.py`, `scripts/launch.py`, `scripts/managers/newton.py`,
     `scripts/job.sh`, `scripts/check_runs.py`, and the gate `load_runs` in `src/auxiliary.py`. Checked: every prompt
-    equal to the old script (153 runs, 2,533,420 prompts), 626 old runs read and 613 pass the gate, five old runs
+    equal to the old script (153 runs, 2,533,420 prompts), 626 old runs read and 613 passed the gate (622 since the
+    qwen-0.5 laptop runs were collected again, progress 12-01 (10)), five old runs
     replayed through the new script with equal margins, a real qwen-0.5 run on the CPU, and the pilot on the
     cluster (`data/pipeline_pilot/`, progress 2026-12-01 (2)). The old collection scripts are deleted.
     The design, as agreed 11-22 / 11-23 (progress 2026-11-23): one fixed run script with four
@@ -287,8 +296,8 @@ survives a contract?
     `reports/synthetic_cars/gemma-27/report.md`, made by `scripts/report.py`. **Now:** going over it with Lotan to
     decide what goes in and what comes out; the yes / partly / no rule (0.90 / 0.70) is mine and not agreed yet.
     Section 4 is the agreed consistency since 11-27 (weights of the free features, inside / outside, one worked
-    example). Built for the three big models on `synthetic_cars` and on `synthetic_laptops` (a domain with no
-    `design/` is listed in `NO_DESIGN` in the script: items and contracts are read off its runs; 11-27 (3)).
+    example). Built for the three big models on `synthetic_cars` and on `synthetic_laptops`. Since 12-02 the script
+    reads the domain's `ItemsData` and the gate (`NO_DESIGN` is gone; the numbers of these six reports did not move).
     Section 3 is level against level since 11-28 (6): one row per requirement, the margin toward the requested
     level before and under the contract, and the win rate on those pairs (point 25; it is the number of the
     yes / partly / no line — that use is my choice, not agreed). The mean-probability number is gone from the report.
@@ -327,26 +336,54 @@ survives a contract?
 25. **The definitions of the numbers — one each (Lotan, 2026-11-28, going over the list of 13 issues; more rows
     are added as the list closes).** New code uses these and nothing else. Older figures and decks were not redone.
 
+    **The preference models (12-01 (14)):** three forms of one regression — BT-full (a free score per item), BT-feat
+    (the score is a sum of feature weights), GRUM (one fit for all the contracts: the weights are the base weights
+    plus one row of B per requirement). **GRUM is where the research goes** (Lotan): all the conditions measured
+    together, not a BT per contract. The table: `pipeline_part2_reports.md`, section 3.
+    **Its structure (12-02):** two nested levels are built — free (`w = a + Bᵀx`) and with no leakage (`B` in blocks
+    by feature); free against no leakage is the test of the conjecture. No ρ, σ, κ. Not built yet.
+
+    **The noise floor (12-01 (11)):** a gap of up to about 0.5 in D between two measurements of the same pair is
+    hardware noise (bfloat16, another server), not a finding.
+
+    **The rule of spaces (12-01 (7)):** every metric is computed on D; "how often is x chosen over y" is always the
+    win rate; any other percent is a count of pairs, with what is counted written beside it. Only the position bias
+    itself is counted per prompt.
+
     | name | definition | decided |
     |---|---|---|
     | D of a pair | one number per pair: `(M[i, j] - M[j, i]) / 2` with the templates averaged first. The same pooling as `FeatureBT`. D per (pair, template) is used for one question only: do the templates agree — and that belongs to the agreement metrics, not beside each number. | 11-29 (2) |
     | win rate of x over y | `sigmoid(D[x, y])`: the chance that x is chosen, the two orders (and the templates) averaged first, in log-odds, so the pos. bias is not in it. A set of pairs gets the mean. **Not** the mean of the two orders' probabilities (a pair the slot decides comes out 50% whatever the preference), and not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
+    | κ | **not used in new code** (Lotan). The decks' κ = `1 − g₁/g₀` is the share of the model's own preference that a contract cancels; the report shows the two margins instead. GRUM's κ is a different thing and stays in its notebooks. | 12-01 (6) |
     | compliance | level against level: per requirement, the mean `D[x, y]`, x meets the whole contract, y meets the rest of it and has the model's favourite level. Shown with no contract and under it; the win rate on the same pairs beside it. | 11-24 (3), in the report 11-28 (6) |
     | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
     | consistency | per contract with one requirement: the correlation of the BT weights without against with the contract, mean over the features the contract does not name; inside = on the items that meet it, outside = on the rest. | 11-25 (8) |
-
-26. **Real stocks — a new domain; the four runs are complete and pass the gate** (progress 2026-12-01 (4), (9), (18)). 45 stocks = 5
+26. **Real stocks — a new domain; the four base runs are complete, the first contracts are running** (progress 2026-12-01 (4), (9), (18), (19), 2026-12-02 (2)–(6)). 45 stocks = 5
     famous names × 9 numeric profiles (the real numbers of other companies of the name's sector), 9 continuous
-    features, no contracts for now. Domain `real_stocks` (`RealStocks` in `src/domains.py`), items in
+    features. Domain `real_stocks` (`RealStocks` in `src/domains.py`), items in
     `data/real_stocks/design/items.csv`; the two source files are not in git. Plan: qwen-72, gemma-27, olmo-32,
-    qwen-32, no contract, the three templates = 4 runs × 5,940 prompts.
+    qwen-32, the three templates, 5,940 prompts a run: 4 runs with no contract, 32 with a contract (below).
     **Runs** (`data/real_stocks/`, 12-01): 4 of 4 complete and pass the gate, 5,940 rows each; the pilot
     (`data/real_stocks_pilot/`, 50 pairs) passed before them. Saturated / slot 1 wins: gemma-27 94% / 57%,
     olmo-32 39% / 85%, qwen-32 78% / 71%, qwen-72 73% / 70%.
     **First look:** the numbers decide and the name almost does not (1–9% of the variance of a stock's score is
     between names); the models agree (rank correlation 0.83–0.95); overall risk is the strongest single feature
     (Spearman −0.58 to −0.72), then P/E and dividend yield; a P/E above 100 puts a stock at the bottom in every model.
-    **Open:** `FeatureBT` cannot fit a continuous feature — needed for the analysis of this domain, not for the runs.
+    **The numeric feature is in `FeatureBT`** (progress 12-01 (19), 12-02 (3)): `fit(df, kinds=data.features)`, one
+    slope per number on its standardised value; market cap, P/E, P/B, P/S in log; a weight of its own for a missing
+    P/E and for a negative P/B. **No curve** (Lotan, 12-02). R² on D 0.74–0.84; BT-full 0.85–0.91.
+    **The base preferences are in the report** (`reports/real_stocks/<model>/report.md`, four models; progress
+    12-02 (3), (4)): every number has one direction in the four models (bigger, cheaper, more dividend, less risk);
+    by the weight for one sd more, overall risk, market cap and P/E are the strongest; the name is weak. Scatters: `figs/stocks_score_vs_numbers/`.
+    **The first contracts are being collected** (progress 12-02 (5), (6)): what the models share at the base —
+    one direction for every number in all four, weights correlated 0.94–0.98 between models, overall risk and P/E
+    in the first three everywhere, market cap in three of four, beta / P/S / controversy weak. Contracts (Lotan):
+    overall risk, P/E, market cap, controversy, each as a direction (`pe=low`: "I prefer a low Price/Earnings
+    ratio.") in the two directions = 8 contracts × 4 models = 32 runs. Sent 12-02 14:28 to idle GPUs only
+    (plato1, plato2, plotinus1, plotinus2; nobody's job removed); qwen-32 is queued on plotinus behind qwen-72.
+    heraclitus cannot hold qwen-72 now (70 GB free on its disk).
+    **Open:** what following a direction means in numbers (`meets` uses a first rule: the side of the median);
+    a threshold contract was not collected; 3.4 TB of our old model caches sit on the servers (not deleted).
 
 ---
 

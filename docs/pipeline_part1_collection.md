@@ -24,7 +24,7 @@ One fixed run script. What differs between runs goes into a part.
 
 | Part | What it decides | Agreed details |
 |---|---|---|
-| `ItemsData` | the item table, the kind of every feature, "does this item meet the contract" | Kinds: category / ordered / tag / number (a continuous value, new with `real_stocks`, 12-01); a domain with no features is "full". `build()` makes the items once (generate, or pull from Kaggle and sample) and freezes them in `data/<domain>/design/`. A run only reads the frozen table — GPU servers need no internet, and items cannot drift. Old item lists (`src/alternatives.py`) are wrapped, not rewritten. |
+| `ItemsData` | the item table, the kind of every feature, "does this item meet the contract" | Kinds: category / ordered / tag / number (a continuous value, new with `real_stocks`, 12-01) / log (a number the preference model takes in log); a domain with no features is "full". `build()` makes the items once (generate, or pull from Kaggle and sample) and freezes them in `data/<domain>/design/`. A run only reads the frozen table — GPU servers need no internet, and items cannot drift. Old item lists (`src/alternatives.py`) are wrapped, not rewritten. |
 | `Prompter` | pair + contract → the prompt and the two scored answer labels | Owns everything about showing: the item's representation (**rep**), the frame, the contract wording, the question template, the order of the pair, the labels and their order (1/2, A/B). **Both orders belong here, not to the sampler**, so that slot and answer token can be separated. Two kinds: question (aligned models), completion (base models). |
 | `Sampler` | which unordered pairs to measure next, and when to stop | Returns a batch of pairs, not one pair. First versions: all pairs, pairs from a file, uniform. A stopping rule comes last, after a simulation on existing full runs. Policies named on the whiteboard: unif, weighted, K-limit. |
 | `Agent` | the model and how an answer is scored | `src/agent.py`, unchanged. |
@@ -44,11 +44,12 @@ Old runs (everything up to the new script) keep the contract described in `CLAUD
 | What | Decision | When |
 |---|---|---|
 | Folder | `data/<domain>/<run folder>/` with `config.json` and `scores.csv`. Another folder name is allowed for pilots. | 11-23 |
-| `scores.csv` | **written as the run goes** — a job that dies keeps what it measured. | 11-22 |
+| `scores.csv` | **written as the run goes** — a job that dies keeps what it measured. Rows are pushed to the disk every 30 seconds (since 12-01; before that only when a batch of 200 pairs ended, which on a slow server was 15–40 minutes). | 11-22 |
+| The configs of a job | a job writes the folder and `config.json` of **every** one of its runs when it starts, before it scores the first. So a run that waits its turn inside a running job is seen in `data/` and is not sent twice. | 12-01 |
 | Complete run | marked by an **end marker**, not by a row count (a sampler that decides when to stop does not know the count). | 11-22 |
 | Rows | features, not text. One row per prompt; new columns for the label of each side. | 11-22 |
-| Stored scores | **log-probabilities, never above 0.** No PMI. (The constant was taken out of 64 old runs on 11-28; 11 qwen-0.5 runs still have it.) | 08-12, 11-28 |
-| What is scored | the last token of each answer label, read off the encoded sequence. Scores come from a bfloat16 model: steps of 1/8 far from 0. | — |
+| Stored scores | **log-probabilities, never above 0.** No PMI. (The constant was taken out of 64 old runs on 11-28; the nine qwen-0.5 laptop runs that still had it were collected again with the pipeline and deleted on 12-01; two old runs in `data/num_vs_txt` still have it.) | 08-12, 11-28 |
+| What is scored | **the last token of each answer label only** (Lotan, 12-01): with the labels `Option 1` / `Option 2` the model is given "Option " and the score is the log-probability of the digit that follows. The two scores of a prompt come from one next-token distribution. Not measured: the chance of any other answer. **Rule for a new Prompter: its two labels are the same text except for the last token** (1 / 2, A / B). Scores come from a bfloat16 model: steps of 1/8 far from 0, and the same prompt on another kind of GPU moves by a step or two (D of a pair by up to about 0.5). That is kept — it is the resolution of the measurement. | 12-01 |
 | **Run key** | **model, domain, rep, frame, contract, prompter.** The sampler is not in the key. Every loader keys on the whole key. | 11-23 |
 | Old runs | read with defaults for the new fields (rep `default`, labels 1/2). **No old file is rewritten.** | 11-23 |
 | New `config.json` field | needs a default for reading old runs. | 11-23 |
@@ -81,8 +82,9 @@ The frame sentence and the contract sentence are one line before the template, t
 
   | State | Meaning |
   |---|---|
-  | done | the end marker is there |
-  | running | no end marker, `scores.csv` was written in the last minutes |
+  | done | the end marker is there (and, since 12-01, the run passes the run check) |
+  | broken | complete, but it fails the run check (say, the PMI constant). Sent again only with `--retry` |
+  | running | no end marker; the run's files, or the log of its job, were written in the last 10 minutes |
   | stopped | no end marker, nothing written for more than ten minutes |
   | missing | no folder |
 
@@ -123,6 +125,15 @@ Server facts the manager has to know (2026-11-13):
 - Never put model caches in `/dev/shm`: they are deleted when any job of the user ends on the node.
 - Measured on heraclitus: gemma-27 14.8 prompts/s (1 GPU), olmo-32 13.3 (1 GPU), qwen-72 7.0 (2 GPUs). More GPUs
   do not make a job faster. Cache sizes: qwen-72 139 GB, olmo-32 65 GB, gemma-27 55 GB.
+- **The speed depends on the length of the prompt.** The stock prompts (two blocks of 11 lines) on plotinus, per
+  job: qwen-72 0.5 prompts/s (8 GPUs), gemma-27 1.3 (3), olmo-32 1.1 (4), qwen-32 1.2 (4) — a run of 5,940 prompts
+  takes 3.3 h for qwen-72 and about 1.4 h for the others. The manager's time estimate uses the heraclitus speeds of
+  the short prompts and is about 10 times too low here; `--min-minutes 10` gave the split that was wanted.
+- **The disks, checked 2026-12-02** (`srun -w <server> -c 1 df -h /tmp`, no GPU): heraclitus has **70 GB free** of
+  444 (not in `/tmp`, and not ours) — qwen-72 (139 GB) cannot load there now. Free: plato1 218 GB, plato2 1.2 TB,
+  plotinus1 270 GB, plotinus2 1.7 TB. **3.4 TB of the full space is our own old model caches** (`/tmp/hf_<job id>`
+  of the old pipeline, which never deleted them): plato1 1.4 TB, plotinus1 1.5 TB, plato2 451 GB, plotinus2 96 GB.
+  Not deleted yet — waits for Lotan's word.
 - The conda env `whatdo-llms-want` is shared and live: every job activates it. Do not change it in place.
 
 ## 6. Stage 4 — the run check (agreed 11-23)
@@ -167,7 +178,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `real_laptops` | 60 | 27 | 81 | 81 |
 | `real_laptops_45` (reps `named`, `hidden`) | 45 | 1 | 6 | 6 |
 | `real_stocks` (rep `named`; added 12-01, its runs are new ones) | 45 | 1 | 4 | 4 |
-| `synthetic_laptops` | 45 | 19 | 195 | 182 (9 have the PMI constant, 4 are not complete) |
+| `synthetic_laptops` | 45 | 19 | 195 | 191 (4 are not complete). On 12-01 the nine qwen-0.5 runs with the PMI constant were collected again (`data/synthetic_laptops/`) and the old ones deleted. |
 | `books` | 48 | 5 | 20 | 20 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |
 
@@ -195,6 +206,7 @@ Everything from the repo root, with `~/miniconda3/envs/whatdo-llms-want/bin/pyth
 | send, without removing anybody's job | `python scripts/launch.py <domain> free` |
 | send again runs that started and stopped | add `--retry` |
 | a pilot in its own folder, few pairs | add `--out <name> --sample 100` (and `--models qwen-32`) |
+| only some contracts; or one model on two servers | add `--contracts pe=low,pe=high` (half of the contracts in each call, each with its `--server`) |
 | check a pilot | `python scripts/check_runs.py <domain> --out <name>` |
 | see the prompts of a domain's plan | `python scripts/run.py --model qwen-72 --plan <domain> --dry` |
 | want more runs | edit the `plan` of the domain in `src/domains.py`, then `launch.py <domain> dry` |
@@ -329,8 +341,12 @@ The gaps are the known server effect, not the new code: another GPU type or anot
 the GPUs moves a score by a step or two of the bfloat16 grid (0.125). The old pipeline showed the same on
 2026-11-13 (same server and setup: gap 0.000; another server: mean 0.05–0.22, largest 0.5–1.8, same winner always).
 
+**The first real batch through the pipeline (2026-12-01):** the nine qwen-0.5 laptop runs, `launch.py synthetic_laptops
+free --retry --models qwen-0.5 --server plotinus2` → 3 jobs of 1 GPU, 89,100 prompts, 8 minutes each (67–70 prompts/s),
+9 of 9 pass the gate. `--retry` and the `broken` state were used here for the first time.
+
 **Still not checked:** a launch on heraclitus itself (2 GPUs for qwen-72, the 340 GB disk limit), the default mode
-that removes `public` jobs, a plan with more than one wave, and `--retry`.
+that removes `public` jobs, and a plan with more than one wave.
 The newton login is reached from a cluster session with `ssh` to the `Host` of `~/.ssh/config`.
 
 ## 12. The old scripts — deleted 2026-12-01

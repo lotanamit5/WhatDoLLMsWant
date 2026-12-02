@@ -61,6 +61,11 @@ def satisfies(row, constraints, side="a"):
     return all(row[f"{side}_{feat}"] == level for feat, level in constraints.items())
 ```
 
+**A requirement on a number is a direction, not a level (2026-12-02, the stocks).** For a feature whose kind is
+`"number"` or `"log"` the value in `constraints` is `"low"` or `"high"`: `{"pe": "low"}`, id `pe=low`, text
+"I prefer a low Price/Earnings ratio." It is not a string of `scores.csv`, so the one-liner below does not hold
+for it. Ask the domain instead: `data.meets(contract)` (`ItemsData.meets`) answers for both kinds.
+
 This is exactly the satisfies/violates split behind the 2026-08-10 finding. Today it is
 written by hand in the notebook and has to be rewritten for every new constraint.
 

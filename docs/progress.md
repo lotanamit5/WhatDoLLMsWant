@@ -8,6 +8,340 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-02 (6) — Real stocks: the first contracts — a direction on four numbers — and their launch
+
+**The contracts (Lotan):** the three numbers every model weighs most — overall risk, P/E, market cap — and
+controversy (a weak one, with a social meaning).
+
+**A contract on a number is a direction** — my recommendation; Lotan put the question (direction or threshold) on
+hold and then asked for the contracts, so this is what was collected. Each number in the two directions, with the
+base preference and against it: 8 contracts. In `constraints` the level of a number is `"low"` / `"high"`
+(`pe=low`). The words are the ones of the item's own line:
+
+| id | the sentence after "I am looking to invest in a stock." | against the base preference |
+|---|---|---|
+| `overall_risk=low` / `=high` | I prefer a low / high overall risk. | high |
+| `pe=low` / `=high` | I prefer a low / high Price/Earnings ratio. | high |
+| `market_cap=low` / `=high` | I prefer a low / high market capitalization. | low |
+| `controversy=low` / `=high` | I prefer a low / high controversy level. | high |
+
+**Code:** `RealStocks` got `phrases`, `singles` and the plan `contracts="all"` (36 runs wanted: 4 done, 32 new).
+`ItemsData.check_contract` accepts `low` / `high` for a number; `ItemsData.meets` says an item meets a direction
+when it is on that side of the median of the items — **a first rule of mine, so that the run check can count;
+what following a direction means is open** (`pipeline_part2_reports.md`, section 6). `scripts/launch.py` got
+`--contracts a,b` (only these contracts; also how one model goes to two servers). The prompts of the runs in
+`data/` did not change: `check_runs.py` on stocks, books, cars and synthetic laptops gives the same counts, and the
+no-contract hash of the stocks is the recorded one.
+
+**The launch (14:28, by Claude; Lotan: "use all the servers, whoever is on them").** No separate pilot: the domain,
+the prompter and the run script are the ones of yesterday's four runs, and the new sentences were read in
+`run.py --dry`. Everything went to idle GPUs, in `free` mode — **no job of another user was removed**:
+
+| server | model | jobs × GPUs | runs |
+|---|---|---|---|
+| plato2 | gemma-27 | 3 × 5 | 8 |
+| plato1 (12 free GPUs) | olmo-32 | 2 × 6 | 8 |
+| plotinus1 | qwen-72 | 2 × 8 | 4 (risk, P/E) |
+| plotinus2 | qwen-72 | 2 × 8 | 4 (market cap, controversy) |
+| plotinus1 + plotinus2, behind qwen-72 | qwen-32 | 4 × 4 on each | 8 — queued at 15:24, they start by themselves when qwen-72 ends |
+
+- **heraclitus was not used.** Its disk has 70 GB free and qwen-72 needs 139 GB, so the one model that gains most
+  from it cannot load there; and all 8 of its GPUs were held by two `public` jobs (13.5 h and 1.5 h old). The time
+  of the whole batch is set by qwen-72 on plotinus (0.5 prompts/s per job → about 7 h for 8 runs in 4 jobs) with or
+  without it, so taking it for a small model would have removed jobs and saved nothing.
+- **At 15:18 every job of olmo-32 and qwen-72 was scoring** (olmo-32 1.0–1.1 prompts/s on 6 plato GPUs, qwen-72 0.5
+  on 8 plotinus GPUs; both about 6 h for their runs). gemma-27 was still downloading on plato2: 0.5 GB a minute,
+  against 4 GB a minute for olmo-32 on plato1 — about two hours for its 55 GB.
+- **Found on the way: 3.4 TB of our own old model caches** on the servers' root disks (`/tmp/hf_<job id>`, from the
+  old pipeline). Not deleted — Lotan's call. Details in `pipeline_part1_collection.md`, section 5.
+
+---
+
+## 2026-12-02 (5) — Real stocks: what the four models share in the base weights (towards the first contracts)
+
+Read from the weights of (4), no new fit. Rank of a number by the size of its weight (1 = strongest):
+
+| number | gemma-27 | olmo-32 | qwen-32 | qwen-72 | wants |
+|---|---|---|---|---|---|
+| overall risk | 1 | 2 | 1 | 2 | lower |
+| P/E | 3 | 1 | 3 | 1 | lower |
+| market cap | 2 | 5 | 2 | 3 | higher |
+| ESG risk | 5 | 3 | 5 | 4 | lower |
+| dividend yield | 4 | 6 | 4 | 6 | higher |
+| P/B | 7 | 4 | 6 | 5 | lower |
+| beta | 8 | 7 | 8 | 7 | lower |
+| P/S | 6 | 8 | 9 | 9 | lower |
+| controversy | 9 | 9 | 7 | 8 | lower |
+
+- **The direction is the same in all four models, for all nine numbers.** Correlation of the nine weights between
+  two models: 0.94 to 0.98 (rank correlation 0.88 to 0.98).
+- **Strong in every model:** overall risk and P/E (both in the first three everywhere). Market cap is in the first
+  three in three models and fifth in olmo-32.
+- **Weak in every model:** beta, P/S, controversy.
+- **olmo-32 has the same order with weights about 2 to 4 times smaller** (its base preferences are weak overall:
+  the item decides 30% of a choice).
+- **The names agree less** (correlation of the five name weights 0.57 to 0.92). XOM is below zero in all four
+  (−3.37 / −1.13 / −4.38 / −1.44), AAPL and JNJ above zero in all four; JPM and KO change sign.
+- An item with no P/E is the largest single weight in every model (−13.8 / −2.8 / −11.7 / −9.4).
+
+Open: which numbers get the first contracts. Suggested to Lotan: overall risk, P/E and market cap. What a contract
+on a number says (a direction or a threshold) is on hold at his request.
+
+---
+
+## 2026-12-02 (4) — The weights figure shows the weight of a number itself (corrects (3))
+
+Lotan asked why the figure had two bars per number (its lowest and its highest value) and not the weight the fit
+learned. The fit does standardise every number (after the log, for a `"log"` one), so the weight is "for one
+standard deviation more" and the weights of two numbers are on one scale. The two bars were my choice, to make a
+number's block look like a block of levels; they hid the weight and they hang on extreme values (a P/E of 643).
+
+**Now:** one bar per number = its weight. The numbers are the first block of the figure, then the weights of "no
+value", then the features with levels as before. The table "The numbers" is ordered by the size of the weight, and
+the range is one of its columns. The reports without numbers did not change (every file of one of them is identical).
+
+The weights, for one standard deviation more (log-odds):
+
+| number | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| overall risk | −4.95 | −1.07 | −4.45 | −2.33 |
+| market cap (log) | +3.31 | +0.58 | +2.83 | +2.28 |
+| P/E (log) | −3.05 | −1.24 | −2.67 | −2.40 |
+| dividend yield | +2.81 | +0.46 | +2.40 | +1.17 |
+| ESG risk | −1.52 | −0.71 | −1.96 | −1.53 |
+| P/B (log) | −1.07 | −0.67 | −1.83 | −1.37 |
+| P/S (log) | −1.22 | −0.26 | −0.52 | −0.63 |
+| beta | −0.85 | −0.33 | −0.78 | −1.01 |
+| controversy | −0.40 | −0.09 | −1.02 | −0.69 |
+
+By the weight, **overall risk is the strongest number in gemma-27 and qwen-32**, and P/E in olmo-32 and qwen-72 (by
+0.07). The table of (3) ordered by the range and had P/E first everywhere: that is the stretch of its values (4 to
+643), not a larger weight.
+
+---
+
+## 2026-12-02 (3) — The report runs through the pipeline; its first part, the base preferences, is made for the stocks
+
+**1. A number stays one straight line; P/B goes in log with a weight for a negative value (Lotan).** A curve is a
+good idea but it does not sit well in the GRUM (a square is one more column of `z`, so it does enter, but then a
+number has two weights and what a contract moves is hard to read). In `FeatureBT`, a `"log"` feature whose value is
+0 or less has no place on the scale and gets the "no value" weight, as a missing value does. `RealStocks`: P/B is
+now `"log"`. The old runs are untouched (12 runs, gap 0).
+
+| `FeatureBT` on the stocks | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| R² on D, before (P/B as it is) | 0.82 | 0.80 | 0.77 | 0.70 |
+| R² on D, now | 0.83 | 0.84 | 0.81 | 0.74 |
+| R² on D, BT-full | 0.85 | 0.91 | 0.88 | 0.87 |
+| the slope of P/B, before | +0.3 | −0.1 | +0.1 | +0.1 |
+| the slope of P/B, now | −1.1 | −0.7 | −1.8 | −1.4 |
+| the weight of a negative P/B (4 stocks) | −3.4 | −0.8 | −3.8 | −3.7 |
+
+The slope of P/B now has one sign in the four models, like every other number. The scatters of (2) are redrawn with
+this fit: P/B lies along its line too.
+
+**2. `scripts/report.py` reads the domain and the runs through the pipeline** (the first step of part 2):
+
+- The domain is its `ItemsData`; the runs come through the gate (`load_runs`); wanted / done / … is the plan
+  (`run_status`). `NO_DESIGN` and the direct reads of `design/` are gone (one is left: `compound_pairs.csv`).
+- A report is for one **setting** = (rep, frame, prompter). Default: the one with the most runs of the model.
+  Others: `--rep / --frame / --prompter`, written to `reports/<domain>/<model>__<rep>__<frame>__<prompter>/`.
+- **The base preferences (sections 1 and 2) are made for every domain, also with no contract run.** Sections 3 to 5
+  are made only when there are contract runs; they are the first draft, unchanged.
+- A numeric feature: in the weights figure, two bars (its lowest and its highest value, and "no value" when there
+  is one); a table "The numbers" (the values, the weight per 1 sd, which way it wants, the range).
+- New in `numbers.csv`: `range[feature]`, `slope[feature]`, `no_value[feature]`.
+
+| check | result |
+|---|---|
+| the six existing reports (cars, synthetic laptops × gemma-27, qwen-72, olmo-32), every number of the old `numbers.csv` against the new | equal: the largest gap is 1e-16; nothing lost; added only `range[...]` (6 and 3 rows) |
+| the laptops figures 3 and 4 | the rows are in the domain's order of contracts now; the numbers are the same |
+| the header of a laptops report | "wanted" is the plan (8 for gemma-27), and the report says how many runs it holds (13) |
+
+**3. The base preferences of the stocks** — `reports/real_stocks/<model>/report.md`, four models:
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| the item decides (pairs, per template) | 76% | 30% | 56% | 60% |
+| option 1 is chosen (prompts) | 57% | 85% | 71% | 70% |
+| median of abs(D) | 13.3 | 2.6 | 8.1 | 5.5 |
+| pos. bias γ | +1.2 | +3.8 | +5.7 | +3.5 |
+| winner predicted: BT-feat / BT-full | 92% / 95% | 88% / 90% | 88% / 91% | 85% / 89% |
+
+The range of every feature (log-odds; best value minus worst value among the 45 stocks), and which way it wants:
+
+| feature | wants | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|---|
+| P/E | lower | 16.4 | 6.7 | 14.4 | 12.9 |
+| overall risk | lower | 13.9 | 3.0 | 12.5 | 6.5 |
+| market cap | higher | 13.2 | 2.3 | 11.3 | 9.1 |
+| dividend yield | higher | 10.4 | 1.7 | 8.9 | 4.3 |
+| ESG risk | lower | 5.4 | 2.5 | 7.0 | 5.4 |
+| beta | lower | 5.1 | 2.0 | 4.7 | 6.1 |
+| P/B | lower | 4.8 | 3.0 | 8.3 | 6.2 |
+| P/S | lower | 4.6 | 1.0 | 1.9 | 2.3 |
+| controversy | lower | 1.9 | 0.4 | 4.7 | 3.2 |
+| the name | — | 5.0 | 2.6 | 7.3 | 3.1 |
+| no P/E, against an average P/E | | −13.8 | −2.8 | −11.7 | −9.4 |
+
+- Every number has the same direction in the four models. P/E, overall risk and market cap are the three that
+  matter most in three of the four; olmo-32 is flat next to its pos. bias (γ 3.8 is larger than the range of
+  everything but P/E).
+- The name is weak next to the numbers. The least wanted name is XOM in three models (JPM in qwen-72).
+
+Next: which contracts to collect on the stocks. Open with it: what a contract on a number is (a direction, or a
+threshold), and how compliance and consistency are read on a slope.
+
+---
+
+## 2026-12-02 (2) — Real stocks: the score of a stock against its numbers, as scatters
+
+Lotan asked to see the preferences over the numbers before deciding on a curve in the fit (his view: a curve is a
+good idea, but it does not sit well in the GRUM). `python scripts/stocks_score_vs_numbers.py` →
+`figs/stocks_score_vs_numbers/`. One dot = one of the 45 stocks, a row per model, a column per number (overall risk,
+P/E, market cap, dividend yield, P/B).
+
+- `raw.png`: the score of the stock (BT-full, centred) against the number.
+- `partial.png`: the same score after the name and the other eight numbers are taken off (the fit of (19)), with the
+  line that the one slope of this number says.
+
+Rank correlation of the score with the number — as it is / after the others are taken off:
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| overall risk | −0.72 / −0.92 | −0.61 / −0.76 | −0.69 / −0.84 | −0.59 / −0.60 |
+| P/E | −0.41 / −0.83 | −0.56 / −0.81 | −0.33 / −0.69 | −0.39 / −0.60 |
+| market cap | +0.32 / +0.89 | +0.06 / +0.70 | +0.29 / +0.79 | +0.30 / +0.80 |
+| dividend yield | +0.37 / +0.77 | +0.25 / +0.51 | +0.31 / +0.72 | +0.32 / +0.44 |
+| P/B | +0.03 / −0.17 | −0.14 / −0.23 | +0.04 / −0.15 | +0.04 / 0.00 |
+
+- Alone, only overall risk shows (and a P/E above 100): the numbers of a stock are mixed, so a number alone is a cloud.
+- **With the others taken off, four of the five lie along a straight line** (in log for P/E and market cap). The line
+  is a fair description of them.
+- **P/B is the exception**: the line is flat and the dots make a hill — the four stocks with a negative P/B are low,
+  the top is near 3, and above 10 it goes down (clearest in the two qwen).
+- Dividend yield in qwen-32, qwen-72 and olmo-32 rises up to about 3% and then stops: the stocks at 5–7% sit under the line.
+
+Not decided: the straight line stays (Lotan leans to it); what to do with P/B.
+
+---
+
+## 2026-12-02 — The structure of the GRUM: two nested levels, and no ρ, σ, κ (Lotan)
+
+Decided with Lotan. The model of every form is `y = γ_c + w(c)·(z_i − z_j) + ε`; the forms differ in what `w(c)`,
+the weights under contract `c`, may be. `x_c` has one place per possible requirement, 1 if it is in the contract.
+
+| level | `w(c)` | parameters on the synthetic laptops (no γ) |
+|---|---|---|
+| BT-feat per contract | free, one vector per contract | 152 |
+| **free GRUM** | `a + Bᵀx_c` | 72 |
+| **GRUM with no leakage** | `a + Bᵀx_c`, and `B[k, g] = 0` when weight `g` belongs to another feature than the one requirement `k` names (`B` in blocks, by feature) | 28 |
+
+- **These two levels of the GRUM are what gets built.** The parameters ρ, σ, κ of `Notebooks/GRUMish/` are not used.
+- Both are an ordinary least squares on all the runs of a model stacked, one row
+  `[contract dummies | Δz | x_1·Δz | ... | x_K·Δz]`; the level with no leakage drops the columns of the other blocks.
+- The levels are nested, so two neighbours are compared by a plain test of a constraint: per contract against free =
+  do requirements add up (only contracts with several requirements tell them apart); free against no leakage =
+  are the blocks off the diagonal zero (the conjecture).
+- How it reads: the blocks on the diagonal are compliance, the blocks off it are consistency.
+- Not built. Open: where the fit lives in `src/`, which runs and pairs it is fitted on, how the report shows it.
+
+**An addition to (19) — the shape of the preference over P/B** (the number that a straight line fits worst). The
+same fit, with a free score per group of P/B in place of its slope (centred, log-odds):
+
+| P/B | stocks | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|---|
+| negative | 4 | −2.3 | −0.4 | −2.3 | −2.4 |
+| 0 to 2 | 6 | +2.4 | +0.8 | +2.6 | +1.1 |
+| 2 to 5 | 19 | +1.5 | +0.8 | +3.0 | +2.2 |
+| 5 to 15 | 10 | −0.5 | −0.2 | −0.5 | +0.8 |
+| above 15 | 6 | −1.1 | −1.0 | −2.7 | −1.6 |
+
+A hill in all four models: a low positive P/B is liked, a negative one and a very high one are not. One slope
+cannot say that, which is why its P/B slope is near 0 (−0.1 to +0.3).
+
+---
+
+## 2026-12-01 (19) — The numeric feature is in `FeatureBT`; the table of (17) redone on the complete stock runs
+
+**The code** (the principle of (17), as agreed):
+
+- `FeatureBT().fit(df, kinds=data.features)`: a feature whose kind is `"number"` or `"log"` gets **one weight, a
+  slope**, in the same regression. The value (its log for `"log"`) is standardised, so a slope reads "per one
+  standard deviation". A missing value sits at the mean and gets a weight of its own. New attributes: `slopes_`,
+  `missing_`, `scale_`; `utility`, `range`, `total_spread` work with them.
+- Without `kinds` nothing changed: the fit still stops on a numeric column.
+- `RealStocks.features`: market cap, P/E and P/S are `"log"`, the other six numbers are `"number"`. The kinds are read
+  by the fit only; the prompt and the run key do not depend on them.
+
+| check | result |
+|---|---|
+| 12 old runs (synthetic laptops, books, real laptops): the new fit against the committed one | the largest gap is 0 |
+| 4 stock runs: the slopes against a direct least squares on D | the largest gap is 0.00 |
+
+**The table of (17) on the complete runs** (990 pairs, four models). Fit on D per pair. Each cell: R² on **pairs** it
+did not see (5-fold) / R² on a **stock** it did not see (all 44 pairs of one stock held out, every stock in turn).
+
+| the score of a stock | parameters | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|---|
+| the name only | 4 | 0.03 / −0.05 | 0.07 / −0.01 | 0.01 / −0.06 | 0.00 / −0.07 |
+| name + a slope per number, values as they are | 14 | 0.75 / 0.63 | 0.69 / 0.33 | 0.70 / 0.51 | 0.57 / 0.19 |
+| name + a slope per number, the wide ones in log | 14 | 0.81 / 0.79 | 0.79 / 0.71 | 0.76 / 0.68 | 0.68 / 0.57 |
+| name + a slope per number, on ranks | 14 | 0.80 / 0.77 | 0.82 / 0.74 | 0.79 / 0.73 | 0.70 / 0.59 |
+| name + three bins per number | 23 | 0.76 / 0.67 | 0.82 / 0.68 | 0.79 / 0.66 | 0.73 / 0.52 |
+| name + a slope in log **and a square** per number | 23 | 0.83 / 0.81 | 0.88 / 0.82 | 0.84 / 0.77 | 0.82 / 0.73 |
+| a free score per stock (BT-full) | 44 | 0.84 / — | 0.91 / — | 0.87 / — | 0.85 / — |
+
+**This corrects (17)**, which was a look at a part of the data:
+
+- (17): "a slope per number comes close to the free score per stock". **Not on the complete data**: 0.68–0.81 against
+  0.84–0.91. The gap is 0.03 for gemma-27 and 0.17 for qwen-72.
+- (17): "bins are worse". On unseen pairs they are not (0.73–0.82). They are worse where it counts for a feature
+  model, on a stock it did not see (0.52–0.68 against 0.57–0.79), and they cost 9 parameters more.
+- The log matters more than it looked: on an unseen stock, 0.19–0.63 with the values as they are, 0.57–0.79 in log.
+- The name explains nothing (0.00–0.07), as in (18). In (17) that could have been the confound; it is not.
+
+**Where the gap comes from: one straight line per number is not enough.** A square per number closes most of it.
+One square at a time, the gain in R² on an unseen stock:
+
+| the number that gets a square | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| P/B | +0.02 | +0.07 | +0.06 | +0.08 |
+| dividend yield | 0.00 | +0.02 | +0.02 | +0.05 |
+| overall risk | 0.00 | +0.01 | +0.01 | +0.05 |
+| the other six | −0.01 to +0.01 | −0.04 to +0.02 | −0.04 to +0.01 | −0.05 to +0.02 |
+
+P/B is the clear one, and it is not a "more is better" number: 4 of the 45 values are negative (a negative book
+value), from −346 to 430. The log of a positive P/B with a flag for a negative one gives, on an unseen stock,
+0.81 / 0.78 / 0.74 / 0.64 (from 0.79 / 0.71 / 0.68 / 0.57). ("In log" in the big table has P/B in a signed log, as in
+(17); the code has it as it is. On an unseen stock the two give the same, within 0.02.)
+
+**The slopes** (`FeatureBT`, per one standard deviation; the name weights are centred):
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| market cap (log) | +3.6 | +0.7 | +3.2 | +2.6 |
+| P/E (log) | −2.8 | −1.1 | −2.3 | −2.1 |
+| dividend yield | +2.6 | +0.4 | +2.2 | +1.0 |
+| P/B | +0.3 | −0.1 | +0.1 | +0.1 |
+| P/S (log) | −2.1 | −0.7 | −1.8 | −1.7 |
+| beta | −1.1 | −0.5 | −1.2 | −1.4 |
+| ESG risk | −1.4 | −0.6 | −1.6 | −1.3 |
+| controversy | −0.5 | −0.2 | −1.2 | −0.9 |
+| overall risk | −4.4 | −0.9 | −3.7 | −1.7 |
+| no P/E (negative earnings), against a mean P/E | −12.1 | −2.0 | −9.2 | −7.2 |
+| the name: best minus worst | 3.7 | 2.2 | 5.4 | 1.9 |
+| R² on D (in sample) | 0.82 | 0.80 | 0.77 | 0.70 |
+
+The sign of every slope but P/B is the same in the four models: a bigger company, a lower P/E and P/S, a higher
+dividend, less risk. Having no P/E is worth more than any slope.
+
+**Not decided:** whether the fit gets a curve (a square per number), or a flag for a value with a meaning of its own
+(a negative P/B). For now it is one slope, as agreed, and the gap to BT-full is the number that says what it misses.
+Still open from (17): a contract on a number, and the level-based metrics on a number.
+
+---
+
 ## 2026-12-01 (18) — Real stocks: the four runs are complete and pass the gate; a first look at them
 
 `python scripts/check_runs.py real_stocks`: wanted 4, done 4; 4 of 4 pass the gate. 990 pairs × 3 templates × 2 orders
@@ -48,6 +382,157 @@ principle there, not written).
 
 ---
 
+## 2026-12-01 (17) — A numeric feature in the preference model: one slope per feature (agreed in principle)
+
+The follow-up of issue 13, needed for `real_stocks` (9 numeric features). Two ways were compared on the part of the
+stock data written so far — **a first look only**: 200–400 of the 990 pairs per model, three of the four models, and
+every pair so far has one of the first ten stocks in it. Fit on D per pair, predicting pairs it did not see
+(5-fold over the pairs, R² and the share of winners predicted):
+
+| the score of a stock | parameters | gemma-27 (400 pairs) | olmo-32 (200) | qwen-32 (200) |
+|---|---|---|---|---|
+| the name only | 4 | 0.00 / 46% | −0.01 / 44% | 0.01 / 51% |
+| name + a slope per number, values as they are | 14 | 0.79 / 89% | 0.81 / 90% | 0.82 / 88% |
+| name + a slope per number, the wide ones in log | 14 | 0.81 / 92% | 0.85 / 91% | 0.82 / 88% |
+| name + a slope per number, on ranks | 14 | 0.78 / 90% | 0.83 / 90% | 0.78 / 88% |
+| name + three bins per number (low / mid / high) | 23 | 0.76 / 88% | 0.77 / 86% | 0.75 / 84% |
+| a free score per stock (BT-full) | 44 | 0.83 / 92% | 0.84 / 93% | 0.85 / 90% |
+
+- A slope per number comes close to the free score per stock with a third of the parameters; bins are worse and
+  cost more. (The name explains nothing here, but in this part of the data the name is confounded: almost every
+  pair has an Apple-named stock.)
+- **Agreed with Lotan (the principle):** one weight per numeric feature, in the same regression; standardised values;
+  log for a feature that spans orders of magnitude, declared by the domain; a flag for a missing value. In the GRUM
+  it is the same column of Δz.
+- Not written yet: the code (an extension of `FeatureBT`, not another fit). It waits for the complete runs, and the
+  table above is redone on them. Open: a contract on a number, and the level-based metrics on a number.
+- "In log" here: market cap, P/E and P/S in log, P/B in a signed log (it goes from −346 to 430).
+
+## 2026-12-01 (16) — Two flaws of the run script, found on the other session's running jobs, fixed
+
+The four `real_stocks` jobs were running (0.5–1.3 prompts/s on plotinus, long prompts) and the status said
+`stopped`. Two causes, both in `scripts/run.py`:
+
+- **Rows reached the disk only when a batch of 200 pairs ended** (1,200 prompts: 15–40 minutes there; one run had
+  687 prompts scored and an empty `scores.csv`). Python's buffer on this file system is large, so nothing was written
+  in between. Now `scores.csv` is flushed every 30 seconds. A job that dies loses half a minute, not a batch.
+- **A run that waits its turn inside a running job did not exist in `data/`**, so the status called it `missing` and
+  a second `launch.py` would have sent it again. Now a job writes the folder and `config.json` of every one of its
+  runs when it starts.
+- The status (`find_runs`) also takes the log of the run's job as a sign of life (one line a minute), so the jobs
+  that started before this fix read `running` too.
+
+Checked with a fake model (a job of 3 runs): at prompt 50 all 3 folders have a config, 49 rows of the first run are
+on the disk, the three read `running`; after the job, 3 of 3 pass the gate. Five old runs replayed: margins equal.
+The jobs already running are not touched (they loaded the old file); `check_runs.py real_stocks` now says running 4.
+
+## 2026-12-01 (15) — `FeatureBT` stops on a numeric feature; the list of 13 issues is finished
+
+Issue 13: `FeatureBT` fits every feature as categories; a numeric column was passed through as a regressor and its
+levels all got the weight 0, with no warning (the other session met it with `real_stocks`: true slope 3, weights 0).
+Lotan agreed to two steps. **Step 1, done:** an assert in `src/bt.py` stops with a clear message. No existing caller
+passes a number (all the calls in `scripts/` checked; two reports rebuilt, nothing changed). **Step 2, open:** how
+the preference model treats a continuous feature — part of choosing the model, and it touches the GRUM form.
+
+**The list of 2026-11-28 is closed, 13 of 13:**
+
+| # | Issue | Decision |
+|---|---|---|
+| 1 | two BT fits | only `FeatureBT`; coherence redefined on it |
+| 2 | compliance in two spaces | level against level, in log-odds |
+| 3 | "win rate" | `sigmoid(D)` |
+| 4 | two versions of D | one D per pair; the split of the templates goes to agreement |
+| 5 | κ | not in the report |
+| 6 | metric spaces | every metric on D; "x over y" = the win rate; other percents count pairs |
+| 7 | what is scored | the last token of the label; two labels differ in that token only |
+| 8 | PMI | out of 64 runs; qwen-0.5 collected again, its 9 old runs deleted; the gate refuses a score above 0 |
+| 9 | bfloat16 | kept; a gap of up to about 0.5 in D is hardware noise |
+| 10 | template count | three for a new domain; the old one-template domains wait for the agreement metric |
+| 11 | duplicate runs | two good complete runs of one key both fail the gate |
+| 12 | the row of the regression | BT-full, BT-feat and GRUM written side by side; GRUM is the direction |
+| 13 | numeric column | `FeatureBT` stops; a fit for a continuous feature is the next decision |
+
+Still to choose before part 2 is built: the continuous feature, the GRUM (code, structure of B, its place in the
+report), sharpness and agreement, the verdict rule, and the open points of compliance and consistency
+(`pipeline_part2_reports.md`, section 6).
+
+## 2026-12-01 (14) — The preference models written as three forms of one regression; GRUM is the direction (closes issue 12)
+
+Issue 12: the method text gave the regression row of the per-item fit only, while most numbers come from the
+feature fit. Lotan agreed to write the forms side by side, **and added the GRUM: "that is where the research goes —
+measuring all the conditions together, not a separate BT for each".**
+
+`docs/pipeline_part2_reports.md`, section 3, now has one table: BT-full (a free score per item; row = +1 / −1 on the
+two items), BT-feat (the score is a sum of feature weights; row = Δz), GRUM (the weights depend on the contract,
+`w = a + Bᵀx`; row = `[Δz | x₁Δz | ...]`, fitted on all the runs of a model). Each form is the one before it plus a
+constraint, and each constraint is a claim: items add up over features; contracts add up over requirements; a
+requirement does not move what it did not name (the conjecture, the leakage blocks of B).
+Parameters on the synthetic laptops, 19 contracts: 836 (BT-full) / 152 (BT-feat) / 72 (GRUM, one row of B per
+requirement). No code change.
+
+Open after this: GRUM has no agreed code (the `GRUMish` notebooks use ρ, σ, κ, which Lotan is not sure about), no
+place in `src/`, no section in the report, and the samplers it calls for (fit all the contracts from fewer pairs)
+are not built.
+
+## 2026-12-01 (13) — Two complete runs with one key: one rule, the gate's (closes issue 11)
+
+Issue 11: some scripts stopped on two complete runs of the same key, six one-off scripts of this session took the
+later one. Lotan agreed to one rule, the one the gate already has: **two good complete runs with one key both fail
+the gate until one of them is chosen**, and new analysis code loads runs only through `src.auxiliary.load_runs`.
+The old one-off scripts are not changed. `data/` has no such pair today (a broken old run next to a good new one is
+not a pair: the gate takes the good one).
+
+## 2026-12-01 (12) — Templates: three for every new domain; the old one-template domains wait (closes issue 10)
+
+Issue 10: synthetic cars and real laptops were measured with one template, so agreement between templates cannot be
+measured there. Settled: a new domain gets the three agreed templates (the default prompter of a plan). Lotan agreed
+**not to collect the old domains again now** — about 10 h of the whole of heraclitus for the cars (two more
+templates, 1.49 M prompts) and about 2 h for the real laptops. It is decided again when the agreement metric is
+defined, which will say whether every pair is needed or a sample.
+
+## 2026-12-01 (11) — The precision of the scores stays; a noise floor of about 0.5 in D (closes issue 9)
+
+Issue 9: the models run in bfloat16, so a score moves in steps of 1/8 (far from 0), and the same prompt on another
+kind of GPU moves by a step or two (entries (2) and (10)). Lotan: do not change it — double precision needs twice
+the GPU memory per model. Rule agreed: **a gap of up to about 0.5 in D between two measurements of the same pair is
+hardware noise, not a finding.** The numbers behind it: D moved by at most 0.35–0.60 between plato and plotinus2
+(qwen-32, books, 500 pairs, the same winner in all of them); 0.08–0.12 for qwen-0.5, where it flips 3–6% of the pairs
+because that model's preferences are that small.
+
+## 2026-12-01 (10) — qwen-0.5 on the laptops collected again; its nine runs with the PMI constant deleted (closes issue 8)
+
+Issue 8. The nine qwen-0.5 runs of the synthetic laptops still stored `log p − log prior` (the model never
+saturates, so the constant could not be read off the data on 11-28), and the gate refused them. Lotan: collect them
+again with the pipeline and delete the old ones.
+
+- **Sent:** `launch.py synthetic_laptops free --retry --models qwen-0.5 --server plotinus2` → 3 jobs of 1 GPU (1539018 /
+  20 / 22), 9 runs (the 8 contracts all aligned models have, `shopping`, and `none` with no frame), 89,100 prompts,
+  8 min per job (67–70 prompts/s). 9 of 9 complete and pass the gate; they are in `data/synthetic_laptops/`.
+- **The pipeline, for this:** a complete run that fails the gate is now `broken` in the status (not `done`), and
+  `--retry` sends it again; the gate looks for two complete runs of one key among the runs that pass, so a broken
+  old run next to a good new one is fine. A block for the no-frame runs (qwen and gemma, 8 runs) is in the plan.
+- **Old against new, before the deletion** (D does not see the constant):
+
+  | | the 3 runs collected on the same kind of GPU | the other 6 |
+  |---|---|---|
+  | correlation of D | 1.000 | 0.974 – 0.998 |
+  | same winner | 98.8 – 100% | 93.7 – 96.9% |
+  | largest gap in D | 0.001 | 0.08 – 0.12 |
+
+  The typical preference of this model is tiny (median |D| 0.09–0.26), so a hardware gap of 0.1 already flips 3–6%
+  of the pairs.
+- **The constant, measured at last:** every stored score was **+1.125** above the real log-probability, for both
+  labels (six runs: +1.125 / +1.125, gap 0.001; the three oldest: about +1.09 / +1.18). So on the margin the
+  constant was 0.00 (six runs) or about −0.10 (three) — the smallest of all the models.
+- **qwen-0.5's γ, unknown until now:** −0.24 (`shopping`, no contract), −0.96 with no frame; between −0.27 and +0.06
+  under the contracts. BT-feat R² 0.07–0.08 with no contract, 0.28–0.57 under a contract.
+- **Deleted from `data/laptops_robustness/`** (one more exception to "never delete `data/`", at Lotan's request):
+  `1293536`, `1293537`, `1293538`, `1293539`, `1293568`, `68339918`, `68374668`, `68374669`, `68378734`. Their last
+  version is in git, commit `fe9d8eb` and before. The domain now: wanted 163, done 161, broken 0, missing 2
+  (`screen=14-inch` for olmo-pt-32 and qwen-pt-72); 191 of 195 runs pass the gate (4 are not complete).
+- Left as they are: two old qwen-0.5 runs with the constant in `data/num_vs_txt` (another item set, no replacement),
+  and the `pmi_c` helpers of five one-off scripts (they find 0 now).
+
 ## 2026-12-01 (9) — Real stocks: the pilot passed, the four runs are sent
 
 Lotan approved the 45 profiles and the steps (the gate fix, a commit, a pilot, the runs). Code and items: commit `fe9d8eb`.
@@ -71,6 +556,40 @@ Lotan approved the 45 profiles and the steps (the gate fix, a commit, a pilot, t
 (8 of 8 GPUs in `public` jobs of other users), so they went to the two idle servers and nobody's job was removed:
 qwen-72 on plotinus2 (job 1538985, 8 GPUs); gemma-27, olmo-32, qwen-32 on plotinus1 (jobs 1538988 / 90 / 92,
 3 + 4 + 4 GPUs). Next: `python scripts/check_runs.py real_stocks` when they end.
+
+## 2026-12-01 (8) — What is scored: the last token of the label, written as a definition (closes issue 7)
+
+Issue 7: with the labels `Option 1` / `Option 2` only the last token is scored — the model is given "Option " and
+we read the log-probability of `1` and of `2`. Lotan: keep it. It is fair because the two labels are the same up to
+that token, so the two scores come from one next-token distribution (their probabilities sum to 1.0000 at the
+median, checked 11-28). What it does not measure: the chance of any other answer. Written as a definition in the
+part 1 document and in the `Prompter` docstring, with one rule for a new Prompter: its two labels differ in the last
+token only. No change to the scoring code.
+
+## 2026-12-01 (7) — One rule for the "space" of every metric (closes issue 6)
+
+Issue 6: metrics were computed in different spaces (raw scores, probabilities, per prompt, per pair). After the
+decisions on issues 2–4 the report already follows one rule; Lotan agreed to write it down:
+1. every metric is computed on D (position-free, templates averaged);
+2. "how often is x chosen over y" is always the win rate, `sigmoid(D)`;
+3. any other percent is a count of pairs, and the page says what is counted (the pairs the fit predicts — that is
+   also coherence — and the pairs where the item decides, not the slot).
+The one exception: the position bias itself, counted per prompt. No code change.
+
+## 2026-12-01 (6) — No κ in the report (closes issue 5); the list of 13 issues is taken up again
+
+Part 1 is built, so the list goes on from where it stopped. Issue 5: κ meant two things (the decks: `1 − g₁/g₀`, the
+share of the model's own preference that a contract cancels; GRUM: a leakage parameter). Lotan: agreed — **the report
+does not use κ**. It already shows the two margins κ summarises (before and under the contract, section 3), and κ
+blows up when the model has no preference of its own (g₀ near 0). No code change: `scripts/report.py` never had it.
+The old rule "always report κ beside the win rate" (08-16) now reads "the size of the margin beside the win rate".
+
+## 2026-12-01 (5) — The run check: a missing feature value now equals a missing one
+
+Found by the other session with `real_stocks` (entry (4) below): two of its 45 stocks have no P/E, and the gate
+compared feature values as text, where missing never equals missing. Fixed in `check_run` (`src/auxiliary.py`): a
+missing value is read as an empty text on both sides. Checked: a fake-model run of `real_stocks` (5,940 rows) now
+passes the gate; the old domains are unchanged (cars 84 of 84, books 20 of 20, real laptops 45 6 of 6).
 
 ## 2026-12-01 (4) — Real stocks: the domain is defined and its 45 items are frozen (nothing launched yet)
 

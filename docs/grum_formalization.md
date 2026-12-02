@@ -5,6 +5,10 @@ phase" with one model fitted across phases, **which predicts contracts it was ne
 Real numbers in [Notebooks/archive/grum.ipynb](../Notebooks/archive/grum.ipynb) (Aug, 4 contracts) and
 [Notebooks/GRUMish/](../Notebooks/GRUMish/00_README.ipynb) (Nov, all 96 laptop runs).
 
+> **Where the GRUM sits next to the two Bradley-Terry fits** (BT-full, BT-feat — the same regression, each with one
+> more constraint) is in [pipeline_part2_reports.md](pipeline_part2_reports.md), section 3. Since 2026-12-01 the GRUM
+> is the direction of the research: all the conditions measured together.
+
 > **How to read this.** Part I (§1–§4) explains the model with one tiny made-up example — four
 > ice creams. No real data, no big tables. Part II (§5–§8) applies it to the laptops and gives the
 > measured numbers. Part III (§9–§11) is the careful stuff: identification, the lexicographic

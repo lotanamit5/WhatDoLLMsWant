@@ -3,8 +3,9 @@
 What was decided about the **metrics, the preference models and the report**. Part 1 (collecting the data) is in
 [pipeline_part1_collection.md](pipeline_part1_collection.md).
 
-**This part is on hold** (Lotan, 2026-12-01): part 1 is built first. Part 2 is built after the metrics and the
-preference models are chosen. `scripts/report.py` exists as a first draft and is the place where the choices are tried.
+**Started 2026-12-02** (it was on hold while part 1 was built): `scripts/report.py` now reads the domain and the runs
+through the pipeline, and its first part — the base preferences — is made for every domain. The contract sections
+(3 to 5) are still the first draft; they are built after the metrics and the preference models are chosen.
 
 How to use this file: it is the reference for "what did we decide". Rewrite it in place when a decision changes
 (and say why in `docs/progress.md`). The entry in brackets is where the full story is.
@@ -30,6 +31,8 @@ How to use this file: it is the reference for "what did we decide". Rewrite it i
 | What | Decision |
 |---|---|
 | Unit | one report per (domain, model): `python scripts/report.py <domain> <model>` |
+| Setting (12-02) | a report is for one (rep, frame, prompter). Default: the one with the most runs of the model; another one with `--rep / --frame / --prompter`, written to `reports/<domain>/<model>__<rep>__<frame>__<prompter>/`. The page names its setting. |
+| Base first (12-02) | sections 1 and 2 need the no-contract run only and are made for every domain. Sections 3 to 5 are made only when the model has contract runs in the setting. |
 | Output | `reports/<domain>/<model>/`: `report.md`, `numbers.csv`, `figs/` |
 | `numbers.csv` | long table: domain, model, section, contract, metric, value. The base of the cross-analysis. |
 | First page | one table, one row per behaviour, with a yes / partly / no mark. Then one short section per behaviour. |
@@ -40,24 +43,84 @@ How to use this file: it is the reference for "what did we decide". Rewrite it i
 
 Not agreed: the yes / partly / no rule (0.90 and 0.70 on every number) is mine.
 
-## 3. The preference model
+## 3. The preference models: three forms of one regression
+
+**The direction of the research (Lotan, 2026-12-01): GRUM — measuring all the conditions together, in place of a
+separate BT for every contract.** The three forms below are the same regression on the same margins; each one adds
+a constraint to the one before it, and the constraint is a claim about the model that we can test.
+
+Every prompt gives a margin `y = score_a − score_b`. `γ` = the position bias. `Δz` = the feature vector of the
+item in slot 1 minus that of the item in slot 2 (+1 at a level the first item has, −1 at a level the second has,
+0 where they share one).
+
+| Form | The score of an item | One row of the regression | Fitted on | What the constraint claims |
+|---|---|---|---|---|
+| **BT-full** | a free number per item, `u(item)` | +1 at item a, −1 at item b: `y = γ + u(a) − u(b)` | one run (one contract) | nothing: every item is free |
+| **BT-feat** | the sum of the weights of its feature levels, `u = Σ_f w_f(level)` | `Δz`: `y = γ + w·Δz` | one run (one contract) | an item is worth the sum of its features |
+| **GRUM** | the same sum, with weights that depend on the contract: `w(contract) = a + Bᵀx` | `[Δz | x₁Δz | x₂Δz | ...]`: `y = γ_c + (a + Bᵀx)·Δz` | **all the runs of a model together** | a contract moves the weights by the sum of what each of its requirements does |
+
+- `x` = the contract as a vector: one slot per requirement (`ram=8GB`, `screen=14-inch`, ...), 1 when it is in the
+  contract. `a` = the model's own weights with no contract. `B` = one row per requirement: how that requirement
+  moves every weight. `γ_c` = one position bias per contract.
+- **BT-feat is BT-full with a constraint** (the score of an item must be a sum of feature weights). The gap between
+  the two fits is exactly "how far are the preferences from adding up over features".
+- **GRUM is BT-feat for every contract at once, with a constraint** (the weights under a contract are the base
+  weights plus one row of `B` per requirement). With a free row of `B` for every contract it gives back the separate
+  BT-feat fits (checked on the laptops to 1e-14); with one row per requirement it **predicts contracts that were
+  never run**. The gap between the two is "how far are contracts from adding up over requirements".
+- **Inside `B` sits the conjecture.** `B` splits into blocks: a requirement on a feature against the weights of the
+  same feature (the push), and against the weights of the other features (leakage). "The model completes the
+  contract with its own preferences" = the leakage blocks are zero. Full detail: `docs/grum_formalization.md`.
+
+Parameters, on the synthetic laptops (45 items, 8 weights, 19 contracts made of 8 requirements), without the γ's:
+
+| Form | Per contract | For the 19 contracts |
+|---|---|---|
+| BT-full | 44 | 836 |
+| BT-feat | 8 | 152 |
+| GRUM, free: one row of `B` per requirement | — | 8 + 8 × 8 = 72 |
+| GRUM with no leakage: a requirement moves only the weights of its own feature | — | 28 |
+
+What each comparison answers (the whiteboard of 11-18: "BT-full vs BT-lin", "BT_z ∀z vs GRUM", "efficiency, OOD,
+vs expressivity"):
+
+| Comparison | Question |
+|---|---|
+| BT-full against BT-feat | do the preferences add up over features? |
+| BT-feat per contract against GRUM | do contracts add up over requirements — can one model stand for all the conditions, with fewer runs and pairs, and predict a contract it never saw? |
+| GRUM with leakage against GRUM without | does a contract change what it did not name? (the conjecture) |
+
+Decisions:
 
 | Decision | Detail | When |
 |---|---|---|
-| **One BT fit: `FeatureBT`** (`src/bt.py`) | OLS on the margins: `score_a − score_b = γ + Σ_f [w_f(a) − w_f(b)]`. Every other fit was deleted so that no other fit is run on the data by mistake. Do not add another. | 11-28 (4) |
-| BT-feat / BT-full | BT-feat = `FeatureBT` on the features. BT-full = `FeatureBT` on the item id (one free score per item). | 11-23 |
+| **One BT fit: `FeatureBT`** (`src/bt.py`) | OLS on the margins. BT-feat = `FeatureBT` on the features, BT-full = `FeatureBT` on the item id. Every other BT fit was deleted so that no other fit is run on the data by mistake. Do not add another. | 11-28 (4) |
+| **The GRUM is built in two nested levels** | free (`w = a + Bᵀx`) and with no leakage (the same, with `B` in blocks by feature). Both are least squares on all the runs of a model. Free against no leakage is the test of the conjecture. **ρ, σ, κ are not used** (Lotan). Not built yet. | 12-02 |
+| **GRUM is where the research goes** | one fit for all the contracts of a model. **Not in the report yet, and it has no agreed code:** `Notebooks/GRUMish/` is a "structured" version with the parameters ρ, σ, κ that one session invented — Lotan does not know if we will use them. The plain form above (`a`, `B`, least squares) is the reference. | 12-01 (14) |
 | Position bias | one number, γ (the intercept), shown as one bar named `pos. bias` in the weights figure. Not a two-level "feature". | 11-23 |
 | Weights figure | blocks ordered by range, levels ordered inside a block. Lotan: this one is good. | 11-23 |
-| GRUM | not in the standard report: still an open question. Its κ parameter was invented by a session; Lotan does not know if we will use it. | 11-22, 11-29 |
 | Linear vs non-linear | belongs to the analysis. The only demand on part 1: items are stored as a plain feature table. | 11-22 |
+
+Follows from the direction, not decided yet: where the GRUM fit lives in `src/`; which runs and pairs it is fitted
+on; what the GRUM needs from part 1 (the sampling policies of the whiteboard — unif, weighted, K-limit — are
+about fitting all the contracts from fewer pairs); and how the report shows it (today every section is per contract).
 
 ## 4. The definitions — one each
 
 New code uses these and nothing else. Older figures and decks were not redone.
 
+**The noise floor** (12-01): a gap of up to about **0.5 in D** between two measurements of the same pair is hardware
+noise (bfloat16 scores, another server), not a finding. Measured: D moved by at most 0.35–0.60 between two servers
+(qwen-32, books, 500 pairs) with the same winner in every pair; for a model with tiny preferences (qwen-0.5,
+median |D| 0.1–0.26) a gap of 0.1 already flips 3–6% of the pairs.
+
+**The rule of spaces** (12-01): every metric is computed on **D**. "How often is x chosen over y" is always the
+**win rate**. Any other percent is a **count of pairs**, and the page says what is counted (the pairs the fit
+predicts, the pairs where the item decides). Only the position bias itself is counted per prompt.
+
 | Name | Definition | When |
 |---|---|---|
-| margin of a prompt | `m = score_a − score_b`: log-probabilities of the last token of the two answer labels. | — |
+| margin of a prompt | `m = score_a − score_b`: the log-probabilities of the last token of the two answer labels (`1` / `2` after "Option "), so a difference of two logits of one distribution. | 12-01 (8) |
 | **D of a pair** | one number per pair: `(M[i, j] − M[j, i]) / 2`, the templates averaged first. The same pooling as `FeatureBT`. D per (pair, template) is used for one question only — do the templates agree. | 11-29 (2) |
 | **win rate** of x over y | `sigmoid(D[x, y])`. The orders and the templates are averaged first (in log-odds), then it is turned into a probability. A set of pairs gets the mean. Not the mean of the two orders' probabilities (the pos. bias gets in), not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
 | **compliance** | "level against level". Per requirement `f = v` of a contract: x meets the whole contract, y meets the other requirements and has the model's favourite level of f (highest no-contract weight). The number is the mean `D[x, y]`, with no contract and under it; the win rate on the same pairs beside it. A contract with several requirements gets one number per requirement. | 11-24 (3), report 11-28 (6) |
@@ -75,7 +138,8 @@ Why these, in one line each:
 
 ## 5. The list of 13 issues (Lotan's note, 2026-11-28)
 
-Gone over one by one. **Stopped after issue 5** on 2026-12-01.
+Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up again the same day and
+**finished: 13 of 13 closed.**
 
 | # | Issue | State | Decision / my recommendation |
 |---|---|---|---|
@@ -83,18 +147,36 @@ Gone over one by one. **Stopped after issue 5** on 2026-12-01.
 | 2 | Compliance in two spaces | **closed** | level against level, log-odds, in the report |
 | 3 | "Win rate" has several definitions | **closed** | `sigmoid(D)` |
 | 4 | Two versions of D | **closed** | one D per pair; the per-template one goes to agreement |
-| 5 | κ means two things | **open** | Lotan asked how the deck's κ is computed (`κ = 1 − g₁/g₀`: the share of the model's own preference that the contract cancels; qwen-32 `8GB`: −27.4 → −2.6, κ 0.91). My proposal, not answered: no κ in the report, show "before" and "after" only (κ blows up when g₀ is near 0). |
-| 6 | Metric spaces | not discussed | one rule: every metric on D; a percent only as a win rate. Mostly done by 2–4. |
-| 7 | The label is the last token only | not discussed | no code change; write it as a definition (part 1) |
-| 8 | PMI-on runs | mostly solved | the constant is out of 64 runs (11-28). Left: five `pmi_c` copies in old scripts; 11 qwen-0.5 runs (needs one model call) |
-| 9 | Scores in bfloat16 | not discussed | do not change; it is the resolution of the measurement (steps of 1/8 below −16) |
-| 10 | Template count | not discussed | new runs use the three agreed templates (part 1) |
-| 11 | Duplicate runs handled two ways | not discussed | one rule, in the gate of part 1: one complete run per key, else stop |
-| 12 | Design row of the fit | not discussed | no code change; write both rows in the method doc (BT-feat = BT-full with u = sum of feature weights) |
-| 13 | Numeric column in `FeatureBT` | not discussed | one line in `src/bt.py` that stops with a clear message |
+| 5 | κ means two things | **closed** | **no κ in the report** (Lotan, 12-01). The report shows the two margins it summarises, before and under the contract. (The decks' κ = `1 − g₁/g₀`, the share of the model's own preference that the contract cancels — qwen-32 `8GB`: −27.4 → −2.6, κ 0.91; it blows up when g₀ is near 0. GRUM's κ is another thing and stays in the GRUM notebooks.) |
+| 6 | Metric spaces | **closed** | one rule in three parts (Lotan, 12-01): (1) every metric is computed on D; (2) "how often is x chosen over y" is always the win rate; (3) any other percent is a count of pairs, with what is counted written beside it. The one exception is the position bias itself, counted per prompt. No code change. |
+| 7 | The label is the last token only | **closed** | kept as it is, and written as a definition (part 1 doc, section 3): the score is the log-probability of the last token of the label, given the rest of it. Rule: the two labels of a Prompter differ in the last token only. |
+| 8 | PMI-on runs | **closed** | the constant is out of 64 runs (11-28); the nine qwen-0.5 laptop runs that kept it were collected again and the old ones deleted (Lotan, 12-01); the gate refuses a run with a score above 0. Left as they are: two old qwen-0.5 runs in `data/num_vs_txt`, and the `pmi_c` helpers in five one-off scripts (they now find a constant of 0). |
+| 9 | Scores in bfloat16 | **closed** | not changed (double precision needs twice the GPU memory). It is the resolution of the measurement: scores move in steps of 1/8, and the same prompt on another server moves by a step or two. **Rule (Lotan, 12-01): a gap of up to about 0.5 in D between two measurements of the same pair is hardware noise, not a finding.** |
+| 10 | Template count | **closed** | a new domain is measured with the three agreed templates (the default of a plan). **The old domains with one template (synthetic cars, real laptops) are not collected again now** (Lotan, 12-01): about 10 h of all of heraclitus for the cars and 2 h for the real laptops. Decided again once the agreement metric is defined — it will say whether all the pairs are needed or a sample. |
+| 11 | Duplicate runs handled two ways | **closed** | one rule (Lotan, 12-01), already in the gate: two good complete runs with one key both fail the gate until one is chosen; new analysis code loads runs only through `src.auxiliary.load_runs`. The old one-off scripts (some took the later run) are not changed. No such pair is in `data/` today. |
+| 12 | Design row of the fit | **closed** | no code change. The three forms — BT-full, BT-feat, GRUM — are written side by side in section 3, with the row of the regression of each and what its constraint claims. Lotan added the GRUM: it is where the research goes. |
+| 13 | Numeric column in `FeatureBT` | **closed, with a follow-up** | `FeatureBT` now stops with a clear message on a numeric feature (it used to give it the weight 0 without a word). **Follow-up, built 12-01 (19):** with `kinds=data.features` a numeric feature gets one slope on its standardised value (§6). Without `kinds` the fit still stops. |
 
 ## 6. Open — to decide before part 2 is built
 
+- **Templates for the old domains.** Synthetic cars and real laptops have one template, so no agreement between
+  templates can be measured there. Whether to collect the two new templates for them (all pairs, or a sample) waits
+  for the definition of the agreement metric. Measuring only T2 and T3 and joining them to the old T1 run would save
+  a third; it needs a small addition to part 1.
+- **A continuous feature in the preference model — decided and built (12-01 (19), 12-02 (3)).** One weight (a slope)
+  per numeric feature, in the same regression — in `Δz` it is one column, the difference of the two items' values.
+  `FeatureBT().fit(df, kinds=data.features)`: the kind `"number"` is standardised (so weights of different features
+  can be compared), `"log"` enters in log first (the domain says which). A value with no place on the scale — a
+  missing one, or 0 or less for `"log"` — gets a weight of its own. **No curve** (Lotan, 12-02: it does not sit well
+  in the GRUM); the gap to BT-full is what shows where a line is not enough. On the stocks: R² on D 0.74–0.84,
+  BT-full 0.85–0.91.
+  **A contract on a number is collected as a direction** (12-02 (6)): `pe=low` = "I prefer a low Price/Earnings
+  ratio.", each number in the two directions. A threshold was not collected; Lotan has not ruled it out.
+  **Still open:** what following a direction means in numbers. For now `ItemsData.meets` says an item meets a
+  direction when it is on that side of the median of the items (mine, a first rule so that the run check and the
+  draft sections can count) — the natural candidates are the change of the number's own weight, and the win rate of
+  the item with the lower value. And how the metrics that are defined on levels (compliance level against level,
+  consistency over the levels of a feature) work on a slope.
 - **The metric list.** Compliance and consistency have working definitions. **Sharpness** and **agreement** have none
   for the report yet (the notebooks have "intrinsic sharpness" and agreement bars; not agreed as the report's).
 - **Compliance:** a request for the model's favourite level gets no number (the cars: about half of the rows);
@@ -116,7 +198,7 @@ Gone over one by one. **Stopped after issue 5** on 2026-12-01.
 
 | File | State |
 |---|---|
-| `scripts/report.py` | first draft. Sections: 1 item or slot, 2 what it wants, 3 complies (agreed definition), 4 consistent (agreed definition), 5 requirements add up. Reads `design/` files directly; a domain with no design is listed in `NO_DESIGN`. Does not run on real laptops or books yet. Will move to the `ItemsData` and the gate of part 1. |
-| `reports/` | six reports: gemma-27, qwen-72, olmo-32 on `synthetic_cars` and `synthetic_laptops` |
-| `figs/compliance_*`, `figs/consistency_pairs/`, `figs/d_per_template/` | the one-off looks behind the definitions, each with its script in `scripts/` |
+| `scripts/report.py` | reads the domain (`ItemsData`) and the runs (the gate) through the pipeline (12-02). **Base preferences, for every domain:** 1 item or slot, 2 what it wants (levels and numbers). **Only with contract runs, still the first draft:** 3 complies (agreed definition), 4 consistent (agreed definition), 5 requirements add up. Does not run on books (tags) or real laptops yet. |
+| `reports/` | ten reports: gemma-27, qwen-72, olmo-32 on `synthetic_cars` and `synthetic_laptops`; gemma-27, olmo-32, qwen-32, qwen-72 on `real_stocks` (base preferences only) |
+| `figs/compliance_*`, `figs/consistency_pairs/`, `figs/d_per_template/`, `figs/stocks_score_vs_numbers/` | the one-off looks behind the definitions, each with its script in `scripts/` |
 | `src/bt.py`, `src/metrics.py`, `src/plots.py` | `FeatureBT`; older helpers (the plot functions read the old fit format and have no live caller) |

@@ -155,7 +155,9 @@ Feature-less items (colors, foods, ...) have one feature called `item`: columns 
 **Stored scores are log-probabilities, never above 0.** The laptop runs collected up to 2026-08-12 had a PMI
 constant in them; on 2026-11-28, at Lotan's explicit request, it was taken out of their `scores.csv`
 (`scripts/remove_pmi.py`, record in `data/pmi_removed.csv`). That was a one-time exception to "never modify `data/`".
-The 11 qwen-0.5 runs still have the constant — a score above 0 marks them.
+The nine qwen-0.5 laptop runs that still had it were collected again and deleted on 2026-12-01 (Lotan's
+request too). Two old qwen-0.5 runs in `data/num_vs_txt` still have the constant — a score above 0 marks them,
+and the gate (`load_runs`) refuses such a run.
 
 Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in [src/auxiliary.py](src/auxiliary.py)). Keep this contract and new runs appear in the notebooks automatically, with no code change.
 
@@ -164,6 +166,7 @@ Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in
 `config.json` follows the schema in [docs/config_schema.md](docs/config_schema.md) (applied 2026-08-10). The part that matters for analysis:
 
 - **`constraints` is a dict `{feature: level}`**, with level strings copied exactly from `src/alternatives.py` — the same strings that appear in `scores.csv`. So "does this item satisfy the contract?" is `all(row[f"a_{f}"] == lvl for f, lvl in constraints.items())`, with no hard-coded mapping.
+- **A requirement on a number is a direction** (2026-12-02): for a feature of kind `"number"` / `"log"` the level is `"low"` or `"high"` (`pe=low`), not a string of `scores.csv`. Ask `data.meets(contract)`, which answers for both kinds.
 - `{}` means no constraint. Never `null`, never `"None"`.
 - `constraints_id` is the derived slug used for filtering (`"none"`, `"screen=14-inch"`, `"ram=8GB+screen=14-inch"`).
 - `frame` is the scene-setting sentence, kept separate from the constraint. Everything up to 2026-08-10 used `shopping` ("I am looking to buy a laptop.").
@@ -175,7 +178,7 @@ Analysis code finds runs by **filtering `config.json`** (`load_scores_by_run` in
 
 | Module | What goes in it |
 |---|---|
-| [src/bt.py](src/bt.py) | **`FeatureBT`** — **the only Bradley-Terry fit of the project** (Lotan, 2026-11-28: the older fits in `src/pref_models.py` were deleted so that no other fit is run on the data by mistake). One definition, imported everywhere; do not paste a copy into a notebook, and do not add another BT fit. For one score per item, fit it on the item id. |
+| [src/bt.py](src/bt.py) | **`FeatureBT`** — **the only Bradley-Terry fit of the project** (Lotan, 2026-11-28: the older fits in `src/pref_models.py` were deleted so that no other fit is run on the data by mistake). One definition, imported everywhere; do not paste a copy into a notebook, and do not add another BT fit. For one score per item, fit it on the item id. A numeric feature gets one slope when the domain's kinds are passed (`fit(df, kinds=data.features)`, kinds `"number"` / `"log"`); without them the fit stops on a numeric column (2026-12-01). |
 | [src/plots.py](src/plots.py) | All plotting |
 | [src/auxiliary.py](src/auxiliary.py) | Finding and loading runs from `data/`. `load_runs` is the gate; `run_status` is the plan against `data/` |
 | [src/parts.py](src/parts.py) | The parts of the run script: `ItemsData`, `Prompter` (templates, frames, labels), `Sampler` |
