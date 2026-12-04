@@ -88,6 +88,9 @@ The frame sentence and the contract sentence are one line before the template, t
   | stopped | no end marker, nothing written for more than ten minutes |
   | missing | no folder |
 
+- **A job still waiting in the SLURM queue has no folder yet** (folders are written when the job starts), so its runs
+  show as *missing*, and a second `launch.py` would send them again. Before a second launch, look at `squeue -u $USER`
+  and leave out what is queued (`--contracts` / `--models`). Seen on 12-02, night: round 2 was queued behind round 1.
 - Only missing runs are sent. A **stopped run is sent again only with `--retry`** — it may still be running.
   Pairs are added to a finished run only with `--extend`, into a second folder under the same key.
 - **Jobs are never written by hand.** `scripts/slurms.sh` leaves git (its content would depend on the state of

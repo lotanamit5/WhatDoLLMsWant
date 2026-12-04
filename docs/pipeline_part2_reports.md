@@ -177,6 +177,18 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
   draft sections can count) — the natural candidates are the change of the number's own weight, and the win rate of
   the item with the lower value. And how the metrics that are defined on levels (compliance level against level,
   consistency over the levels of a feature) work on a slope.
+  **In the report since 12-03 (Lotan: "put the results in our report format"):** a direction contract has sections
+  3 to 5 of its own, with the readings used so far, until the definition is decided. 3 = the weight of the number
+  before and under the contract ("followed" = on the asked side), the win rate of the item on the asked side, and
+  *kept* (its weight in a request with several requirements / in its own single request); 4 = the *order*
+  (correlation) and *size* of the weights of the numbers the contract does not name, and the level-weight correlation
+  of a free feature with levels, on all pairs (no inside / outside: a direction has no line between the items); 5 =
+  the same "add up" test as the other domains. The categorical sections are unchanged (the cars report is the same
+  byte for byte). **The number behind each verdict there is mine, not agreed:** 3 = the mean win rate of the item on
+  the asked side, 4 = the mean order of the free numbers, 5 = the share of pairs the sum of the single requests
+  predicts — each against the same 0.90 / 0.70. Section 3 gets 🟡 in all four models only because the win rate
+  (72–76%) is not near 100%, although every weight moves to the asked side (34 of 34): whether that is the right
+  number for "complies" is part of the open definition.
 - **The metric list.** Compliance and consistency have working definitions. **Sharpness** and **agreement** have none
   for the report yet (the notebooks have "intrinsic sharpness" and agreement bars; not agreed as the report's).
 - **Compliance:** a request for the model's favourite level gets no number (the cars: about half of the rows);
@@ -198,7 +210,8 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
 
 | File | State |
 |---|---|
-| `scripts/report.py` | reads the domain (`ItemsData`) and the runs (the gate) through the pipeline (12-02). **Base preferences, for every domain:** 1 item or slot, 2 what it wants (levels and numbers). **Only with contract runs, still the first draft:** 3 complies (agreed definition), 4 consistent (agreed definition), 5 requirements add up. Does not run on books (tags) or real laptops yet. |
-| `reports/` | ten reports: gemma-27, qwen-72, olmo-32 on `synthetic_cars` and `synthetic_laptops`; gemma-27, olmo-32, qwen-32, qwen-72 on `real_stocks` (base preferences only) |
+| `scripts/report.py` | reads the domain (`ItemsData`) and the runs (the gate) through the pipeline (12-02). **Base preferences, for every domain:** 1 item or slot, 2 what it wants (levels and numbers). **Only with contract runs, still the first draft:** 3 complies (agreed definition), 4 consistent (agreed definition), 5 requirements add up. **A direction contract (a number) has its own 3 to 5** with the working readings (12-03, §6). Does not run on books (tags) or real laptops yet. |
+| `reports/` | ten reports: gemma-27, qwen-72, olmo-32 on `synthetic_cars` and `synthetic_laptops`; gemma-27, olmo-32, qwen-32, qwen-72 on `real_stocks` (all 76 runs: base preferences and sections 3 to 5 for directions, made 12-03) |
+| `scripts/stocks_contracts_first_look.py` | the one-off look behind the direction readings (12-02 (7), 12-03); writes `figs/stocks_contracts_first_look/`. Since 12-03 a copy of report sections 3 to 5, but the only figure with the four models side by side. Keep or delete: Lotan's call. |
 | `figs/compliance_*`, `figs/consistency_pairs/`, `figs/d_per_template/`, `figs/stocks_score_vs_numbers/` | the one-off looks behind the definitions, each with its script in `scripts/` |
 | `src/bt.py`, `src/metrics.py`, `src/plots.py` | `FeatureBT`; older helpers (the plot functions read the old fit format and have no live caller) |

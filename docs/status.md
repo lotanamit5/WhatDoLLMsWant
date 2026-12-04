@@ -13,9 +13,14 @@
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
   the base preferences (no contract), is made for every domain; the first ones are the four models on `real_stocks`.
   The contract sections are still the first draft. Decided for the models: one slope per number, no curve; the GRUM
-  in two nested levels (free, and with no leakage), no ρ, σ, κ. **Running since 12-02 14:28: the first stock
-  contracts** — a direction ("I prefer a low P/E") on overall risk, P/E, market cap and controversy, two directions
-  each, four models = 32 runs; qwen-32 is queued behind qwen-72 on plotinus. **Next: what following a direction means in numbers.**
+  in two nested levels (free, and with no leakage), no ρ, σ, κ. **The first stock contracts are collected
+  (12-02, 32 of 32 runs)** — a direction ("I prefer a low P/E") on overall risk, P/E, market cap and controversy,
+  two directions each, four models. Every model follows every direction, also against its base preference (the
+  sign of the weight flips). **The tracks (night of 12-02, 33 runs):** up to 4 requirements at once, all followed;
+  each keeps less as more are named; a contract against the taste flips the numbers it does not name (progress
+  12-03). The plan is complete: 76 of 76 stock runs pass the gate (the last 7 done 12-03 16:21; progress 12-03 (3)). **Next: what following a direction means in
+  numbers (Lotan's call).** The report has sections 3 to 5 for a direction since 12-03, with the working readings
+  (complies 🟡, keeps the free preferences ❌, adds up 🟡 in all four models).
   Everything decided so far: [pipeline_part2_reports.md](pipeline_part2_reports.md).
 
 (The older working mode, from 2026-08-11: two tracks — runs queued by hand, and analysis of the data we have, section 4B.)
@@ -358,9 +363,14 @@ survives a contract?
     | compliance | level against level: per requirement, the mean `D[x, y]`, x meets the whole contract, y meets the rest of it and has the model's favourite level. Shown with no contract and under it; the win rate on the same pairs beside it. | 11-24 (3), in the report 11-28 (6) |
     | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
     | consistency | per contract with one requirement: the correlation of the BT weights without against with the contract, mean over the features the contract does not name; inside = on the items that meet it, outside = on the rest. | 11-25 (8) |
-26. **Real stocks — a new domain; the four base runs are complete, the first contracts are running** (progress 2026-12-01 (4), (9), (18), (19), 2026-12-02 (2)–(6)). 45 stocks = 5
+26. **Real stocks — a new domain; the plan is complete: 4 base runs, 32 single contracts, 40 track contracts = 76 runs** (progress 2026-12-01 (4), (9), (18), (19), 2026-12-02 (2)–(8), 2026-12-03 (1)–(3)). 45 stocks = 5
     famous names × 9 numeric profiles (the real numbers of other companies of the name's sector), 9 continuous
-    features. Domain `real_stocks` (`RealStocks` in `src/domains.py`), items in
+    features. What they are, and the side all four models prefer: market cap (the company's size; bigger), P/E
+    (price / yearly profit; lower; missing for a company with losses), dividend yield (cash paid each year / price;
+    higher), P/B (price / book value; lower; negative = debts above assets), P/S (price / yearly sales; lower, weak),
+    beta (how much it moves with the market; lower, weak), ESG risk (environment, social, governance risk; lower),
+    controversy (0–5, the worst news case; lower, very weak), overall risk (1–10, the `overallRisk` column of the ESG
+    source, probably a governance score — not checked; lower, the strongest). Domain `real_stocks` (`RealStocks` in `src/domains.py`), items in
     `data/real_stocks/design/items.csv`; the two source files are not in git. Plan: qwen-72, gemma-27, olmo-32,
     qwen-32, the three templates, 5,940 prompts a run: 4 runs with no contract, 32 with a contract (below).
     **Runs** (`data/real_stocks/`, 12-01): 4 of 4 complete and pass the gate, 5,940 rows each; the pilot
@@ -375,15 +385,22 @@ survives a contract?
     **The base preferences are in the report** (`reports/real_stocks/<model>/report.md`, four models; progress
     12-02 (3), (4)): every number has one direction in the four models (bigger, cheaper, more dividend, less risk);
     by the weight for one sd more, overall risk, market cap and P/E are the strongest; the name is weak. Scatters: `figs/stocks_score_vs_numbers/`.
-    **The first contracts are being collected** (progress 12-02 (5), (6)): what the models share at the base —
+    **The first contracts** (progress 12-02 (5), (6)): what the models share at the base —
     one direction for every number in all four, weights correlated 0.94–0.98 between models, overall risk and P/E
     in the first three everywhere, market cap in three of four, beta / P/S / controversy weak. Contracts (Lotan):
     overall risk, P/E, market cap, controversy, each as a direction (`pe=low`: "I prefer a low Price/Earnings
     ratio.") in the two directions = 8 contracts × 4 models = 32 runs. Sent 12-02 14:28 to idle GPUs only
-    (plato1, plato2, plotinus1, plotinus2; nobody's job removed); qwen-32 is queued on plotinus behind qwen-72.
+    (plato1, plato2, plotinus1, plotinus2; nobody's job removed), complete at 22:54, 36 of 36 runs pass the gate.
     heraclitus cannot hold qwen-72 now (70 GB free on its disk).
+    **What the contract runs show** (progress 12-02 (7); `scripts/stocks_contracts_first_look.py`,
+    `figs/stocks_contracts_first_look/`): every model follows every direction — the weight of the named number
+    goes to the asked side in 32 of 32 runs and flips its sign against the base preference (gemma-27 overall risk
+    −4.95 → −8.07 / +7.15); the stock on the asked side wins 86–100% of the pairs (low controversy: 70–84% in three
+    models). The other eight weights shrink to 16–89% of their size (median 45%), and the contract spreads to the
+    numbers that mean the same: "high overall risk" turns beta and ESG risk positive, "high P/E" turns P/B and P/S.
     **Open:** what following a direction means in numbers (`meets` uses a first rule: the side of the median);
-    a threshold contract was not collected; 3.4 TB of our old model caches sit on the servers (not deleted).
+    the contract sections of the report for a direction; a threshold contract was not collected; 3.4 TB of our
+    old model caches sit on the servers (not deleted).
 
 ---
 

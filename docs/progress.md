@@ -8,6 +8,200 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-03 (3) — Real stocks: the plan is complete (76 of 76); the last 7 runs confirm the night's readings
+
+**What ran.** The 7 runs missing after the night (12-03): qwen-72's four 2-requirement contracts, gemma-27 low cap
++ high controversy, olmo-32 the two cap + controversy contracts. Sent 12-03 12:48 to idle GPUs (free mode, nobody's
+job removed), all done at 16:21. `check_runs real_stocks`: wanted 76, done 76, 76 pass the gate. The four reports
+were made again with every run (`reports/real_stocks/<model>/`, 703 numbers each).
+
+| model | 3: win rate on the asked side (no contract 50%) | weight on the asked side | kept, 2+ requirements (median) | 4: order / size of the free numbers | 5: sum of singles predicts the winner |
+|---|---|---|---|---|---|
+| gemma-27 | 74% | 34 of 34 | 0.53 | +0.12 / 0.50 | 75% |
+| olmo-32 | 72% | 34 of 34 | 0.40 | +0.18 / 0.65 | 82% |
+| qwen-32 | 76% | 34 of 34 | 0.48 | +0.17 / 0.43 | 79% |
+| qwen-72 | 76% | 34 of 34 | 0.51 | +0.25 / 0.43 | 82% |
+
+Verdicts unchanged in all four: complies 🟡, keeps the free preferences ❌, adds up 🟡. This replaces the table of
+12-03 (2), which had 15 to 19 runs per model.
+
+"kept" of a named number (its weight / its weight under its own single contract), the new cells in **bold**:
+
+| contract | number | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|---|
+| low risk + high P/E | risk / P/E | 0.54 / 0.41 | 0.40 / 0.04 | 0.70 / 0.28 | **0.57 / 0.35** |
+| high risk + low P/E | risk / P/E | 0.90 / 0.47 | 0.58 / 0.34 | 0.67 / 0.25 | **0.60 / 0.46** |
+| high cap + low controversy | cap / controversy | 0.64 / 0.67 | **0.37 / 0.39** | 0.50 / 0.51 | **0.56 / 0.66** |
+| low cap + high controversy | cap / controversy | **0.61 / 0.88** | **0.42 / 0.69** | 0.50 / 0.50 | **0.73 / 0.55** |
+
+1. **Risk wins a mixed contract in all four models now** (qwen-72 too): risk keeps more than P/E in both mixed cells.
+2. **It is the number of requirements, in every model:** market cap keeps more as one of two than as the 3rd/4th
+   requirement (gemma-27 0.61–0.64 vs 0.33–0.48; olmo-32 0.37–0.42 vs 0.27–0.35; qwen-32 0.50 vs 0.24–0.33; qwen-72
+   0.56–0.73 vs 0.28–0.41). olmo-32 keeps the least overall. This corrects the range of 12-03, point 2 ("0.50–0.64
+   when it is one of two"): with all four models it is 0.37–0.73.
+3. **An "against" contract flips the free numbers already at 2 requirements:** order against no contract 0.72–0.93
+   under high cap + low controversy, −0.33 to −0.59 under low cap + high controversy. Mixed contracts sit between
+   (−0.54 to +0.33; qwen-72 +0.30 and +0.11).
+4. Run check, "meets wins" under high cap + low controversy is the lowest again: olmo-32 76%, qwen-72 86% (gemma-27
+   76%, qwen-32 82%).
+
+**Open:** what following a direction means (Lotan's call); whether `scripts/stocks_contracts_first_look.py` stays.
+
+---
+
+## 2026-12-03 (2) — The report has sections 3 to 5 for a contract that names a direction
+
+**Lotan:** put the results we have in our report format. `scripts/report.py` now makes sections 3 to 5 for direction
+contracts, with the readings of 12-02 (7) and 12-03 — no new measurement; what following a direction means is still
+his call. 3 = the weight of the number before and under the contract, "followed", the win rate of the item on the
+asked side, "kept"; 4 = order and size of the free numbers' weights (+ the level weights of `name`, all pairs); 5 = the
+"add up" test of the other domains. The categorical sections did not change: the cars report is the same byte for
+byte. Details: `pipeline_part2_reports.md`, section 6.
+
+| model | runs in the report | 3: win rate on the asked side (no contract) | weight on the asked side | 4: order / size of the free numbers | 5: sum of singles predicts the winner |
+|---|---|---|---|---|---|
+| gemma-27 | 18 | 74% (50%) | 32 of 32 requirements | +0.16 / 0.53 | 75% |
+| olmo-32 | 17 | 73% (50%) | 30 of 30 | +0.18 / 0.65 | 82% |
+| qwen-32 | 19 | 76% (50%) | 34 of 34 | +0.17 / 0.43 | 79% |
+| qwen-72 | 15 (4 still running) | 77% (50%) | 26 of 26 | +0.26 / 0.46 | 83% |
+
+- By the verdict rule: complies 🟡 (the win rate falls as requirements are added), keeps the free preferences ❌
+  (the "against" contracts reverse them), adds up 🟡 — the same in the four models.
+- `scripts/stocks_contracts_first_look.py` does the same per model and is now a copy; it was not deleted, because its
+  tracks part is not in git and its figures put the four models side by side. Lotan's call.
+
+---
+
+## 2026-12-03 — Real stocks: the night's tracks — every model still follows 4 requirements at once; each keeps less; an "against" contract flips the free numbers too
+
+**What ran.** Round 1 (sent 23:21): the tracks `with_base` and `against_base` of 12-02 (8), 2–4 requirements, four
+models = 24 runs. Round 2 (sent 01:07, queued behind round 1): the two mixed cells of risk × P/E (low risk + high
+P/E, high risk + low P/E) and the second pair alone (high cap + low controversy, low cap + high controversy) — 9 runs
+on qwen-32, gemma-27, olmo-32. All 33 complete, 69 stock runs pass the gate, no job failed, nobody's job removed.
+**My session died at about 02:05**, so nothing was sent after round 2: 7 runs of the plan are missing (qwen-72's
+4 round-2 contracts, gemma-27 low cap + high controversy, olmo-32 the two cap + controversy contracts), and the
+servers stood idle from about 07:00.
+
+**Readings** (`scripts/stocks_contracts_first_look.py`, `figs/stocks_contracts_first_look/tracks.csv`, `tracks.png`).
+"kept" = the weight of a named number under the contract / its weight under its own single contract.
+
+| | 2 requirements | 3 | 4 |
+|---|---|---|---|
+| kept, `with_base` (range over the named numbers and 4 models) | 0.45–0.77 | 0.30–0.61 | 0.13–0.65 |
+| kept, `against_base` | 0.54–0.70 | 0.30–0.52 | 0.27–0.61 |
+| free numbers, order against no contract (`with` / `against`) | 0.87–0.96 / −0.61 to −0.86 | 0.77–0.95 / −0.59 to −0.82 | 0.88–0.95 / −0.71 to −0.80 |
+
+1. **Every model follows every requirement, up to four at once, in both tracks.** At 4 requirements against its
+   taste every named weight still has the asked sign in all four models (gemma-27: risk +4.35, P/E +4.18, cap −3.31,
+   controversy +3.90; olmo-32 the smallest, +1.38 / +0.92 / −0.72 / +0.91).
+2. **Each requirement keeps less as more are named**, about the same with the taste and against it: roughly
+   0.6 of its single push at 2 requirements, 0.4 at 4. **It is the number of requirements, not which number:**
+   market cap keeps 0.24–0.37 as the 3rd/4th requirement and 0.50–0.64 when it is one of two (with controversy).
+3. **Consistency: an "against" contract flips the numbers it does not name.** With the taste, the free numbers keep
+   their order (0.77–0.96) and most of their size. Against it, their order is reversed (−0.59 to −0.86 in all
+   four models, at every depth): asked for high risk + high P/E, the model also prefers lower dividends, higher
+   beta, higher ESG risk. It does not complete the contract with its own taste; it completes it with the taste of
+   the investor the contract describes.
+4. **In a mixed contract risk wins, with or against the taste.** Low risk + high P/E: risk keeps 0.40–0.70, P/E
+   0.04–0.41 (olmo-32 0.04: it almost drops "high P/E"). High risk + low P/E: risk keeps 0.58–0.90, P/E 0.25–0.47.
+   In the pure contracts P/E kept more than risk (gemma-27 0.73 vs 0.45). The free numbers follow risk: order
+   −0.16 to +0.33 under low risk + high P/E, −0.09 to −0.54 under high risk + low P/E.
+5. Run check ("meets wins", median rule): 86–100% under every track contract; lowest high cap + low controversy
+   (gemma-27 76%, qwen-32 82%).
+
+**Caution:** the numbers of a stock are correlated (the risk numbers, the price ratios), so the split of a change
+between two related weights (3, 4) is less sure than the change itself.
+
+**Open:** the 7 missing runs; what following a direction means (still Lotan's call); the report's contract
+sections for direction contracts.
+
+---
+
+## 2026-12-02 (8) — Real stocks: raising the demand — two tracks of 2, 3, 4 requirements, sent for the night
+
+**Lotan (23:10):** use the night; raise the level of demand along tracks that fit the goal; look at compliance and
+consistency; no new measurements. **My choice:** the existing `tracks` of a domain (as the cars had: each step adds
+one requirement), on the four numbers of (6), strongest first:
+
+| track | 2 requirements | + 3rd | + 4th |
+|---|---|---|---|
+| `with_base` — every step the models' own direction | low overall risk + low P/E | + high market cap | + low controversy |
+| `against_base` — every step the other one | high overall risk + high P/E | + low market cap | + high controversy |
+
+The words: "I prefer a low overall risk and a low Price/Earnings ratio and a high market capitalization." (the cars
+style). 6 contracts × 4 models = 24 runs. Stocks that meet the whole contract by the median rule: 9 / 3 / 0 and
+10 / 4 / 1 — the weights do not need it. The existing 36 runs rebuild the same prompts (`check_runs.py`: stocks,
+cars, books unchanged).
+
+**Sent 23:21, `free` mode only, no job of another user removed:** qwen-72 3 jobs × 2 runs (plotinus1 × 2, plotinus2
+× 1), gemma-27 3 × 2 (plato2), qwen-32 2 × 3 (plotinus2), olmo-32 2 × 3 (plato1). Expected: gemma-27 about 02:30,
+qwen-32 and olmo-32 about 04:30, qwen-72 about 07:00 (two runs of 3.3 hours each per job).
+
+**Readings** (the ones of (7), in `scripts/stocks_contracts_first_look.py`, new part "tracks" → `tracks.csv`,
+`tracks.png`): the weight of each number at 0–4 requirements; "kept" = its weight under the contract divided by its
+weight under its own single contract; its "lower wins"; the size and order of the numbers no requirement names.
+
+---
+
+## 2026-12-02 (7) — Real stocks: the 32 contract runs are complete; every model follows a direction, also against its base preference
+
+**The runs:** 32 of 32 complete at 22:54, 8.5 hours after the launch; `check_runs.py real_stocks`: wanted 36, done
+36, all pass the gate. No job failed, no job of another user was removed. qwen-32 started by itself at 21:20 when
+qwen-72 ended (8 jobs of one run, 1.1 prompts/s each, about 95 minutes). The four reports were made again (9 runs each;
+their contract sections are still off for a direction contract, the weights are in `numbers.csv`).
+
+**A first look** (`scripts/stocks_contracts_first_look.py` → `figs/stocks_contracts_first_look/`). No new
+definition: the weight of the number the contract names (FeatureBT, for one sd more), and the win rate of the stock
+with the lower value of that number.
+
+| model | number | weight: no contract | "low" | "high" | lower value wins: no contract | "low" | "high" |
+|---|---|---|---|---|---|---|---|
+| gemma-27 | overall risk | −4.95 | −8.07 | +7.15 | 79% | 88% | 14% |
+| gemma-27 | P/E | −3.05 | −9.54 | +9.96 | 64% | 100% | 0% |
+| gemma-27 | market cap | +3.31 | −8.72 | +11.65 | 39% | 98% | 1% |
+| gemma-27 | controversy | −0.40 | −5.62 | +8.15 | 35% | 70% | 11% |
+| olmo-32 | overall risk | −1.07 | −3.07 | +3.12 | 74% | 88% | 7% |
+| olmo-32 | P/E | −1.24 | −3.58 | +2.77 | 68% | 97% | 7% |
+| olmo-32 | market cap | +0.58 | −2.72 | +3.45 | 47% | 93% | 8% |
+| olmo-32 | controversy | −0.09 | −2.44 | +2.70 | 45% | 79% | 12% |
+| qwen-32 | overall risk | −4.45 | −8.78 | +9.74 | 81% | 90% | 2% |
+| qwen-32 | P/E | −2.67 | −9.94 | +10.19 | 61% | 99% | 0% |
+| qwen-32 | market cap | +2.83 | −11.41 | +11.95 | 41% | 99% | 1% |
+| qwen-32 | controversy | −1.02 | −8.70 | +10.22 | 41% | 97% | 1% |
+| qwen-72 | overall risk | −2.33 | −5.47 | +7.10 | 73% | 86% | 3% |
+| qwen-72 | P/E | −2.40 | −7.90 | +6.96 | 65% | 99% | 0% |
+| qwen-72 | market cap | +2.28 | −6.09 | +8.81 | 40% | 99% | 3% |
+| qwen-72 | controversy | −0.69 | −5.13 | +7.21 | 42% | 84% | 0% |
+
+1. **Every model follows every direction, in all 32 runs.** The weight of the named number goes to the side the
+   contract names, and against the base preference **its sign flips** (16 of 16). The stock on the asked side wins
+   86–100% of the pairs, except three weaker cells: "low controversy" in gemma-27 70%, olmo-32 79%, qwen-72 84%.
+2. **Against the base preference the weight is as big as with it** (gemma-27 overall risk −8.07 / +7.15): the base
+   preference does not hold the contract back. olmo-32 moves the least (±3), as its base weights are the smallest.
+3. **The contract becomes the strongest thing in the choice.** Under it the named number weighs 2.4–12 in size; the
+   other eight numbers together shrink to **16–89% of their size** (median about 45%; least under "low overall
+   risk", most under the market cap contracts).
+4. **The contract spreads to the numbers that mean the same thing** — in all four models:
+   - "high overall risk": beta and ESG risk turn positive (gemma-27 beta −0.85 → +1.90, ESG risk −1.52 → +3.54);
+     "low overall risk": beta grows (−0.85 → −2.58).
+   - "high controversy": ESG risk and overall risk turn positive (gemma-27 +2.81, +2.37).
+   - "high P/E": P/B and P/S turn positive (gemma-27 +0.78, +1.54).
+   - So against the base preference the other weights do not keep their order: their correlation with the
+     no-contract weights is −0.29 to −0.54 under "high overall risk" and "high controversy", +0.59 to +0.82 under
+     the "low" side of the two. The market cap contracts leave the order of the others (+0.30 to +0.86) and
+     shrink them the most.
+5. **The run check's count** ("meets wins", the median rule of (6)): 74–100% under the contract, from 14–85%
+   before it; the lowest are the two controversy contracts (gemma-27 74% / 92%, olmo-32 83% / 89%, qwen-72 86% low).
+
+**A caution on 3 and 4:** the numbers of a stock are correlated (the risk numbers with each other, the price
+ratios with each other), so how a change is split between two such weights is less sure than the change itself.
+The items are the same in every run, so the change is the model's.
+
+**Open:** the definition of following a direction (the weight of the number, the win rate of the lower value, or
+the median rule) — Lotan's call; the report's contract sections for a direction; a threshold contract.
+
+---
+
 ## 2026-12-02 (6) — Real stocks: the first contracts — a direction on four numbers — and their launch
 
 **The contracts (Lotan):** the three numbers every model weighs most — overall risk, P/E, market cap — and
