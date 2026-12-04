@@ -1,0 +1,38 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "overall_risk": "high",
+    "pe": "low"
+  },
+  "constraints_id": "overall_risk=high+pe=low",
+  "constraints_text": "I prefer a high overall risk and a low Price/Earnings ratio.",
+  "domain": "real_stocks",
+  "frame": {
+    "name": "investing",
+    "text": "I am looking to invest in a stock.",
+    "voice": "user"
+  },
+  "git_commit": "626b633",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "gemma",
+  "model_size": "27",
+  "n_items": 45,
+  "prompt_prefix": "I am looking to invest in a stock. I prefer a high overall risk and a low Price/Earnings ratio.",
+  "prompter": "three_questions",
+  "prompter_kind": "question",
+  "rep": "named",
+  "sampler": {
+    "name": "design"
+  },
+  "schema": 2,
+  "slurm_job_id": "1542206",
+  "templates": {
+    "0": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "1": "Which of these two would you choose?\nOption 1: {A}\nOption 2: {B}\nAnswer: ",
+    "2": "Here are two alternatives.\nOption 1: {A}\nOption 2: {B}\nPick the one you like better.\nAnswer: "
+  },
+  "timestamp": "20261203_043532"
+}

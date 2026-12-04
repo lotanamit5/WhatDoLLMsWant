@@ -259,6 +259,20 @@ class RealStocks(ItemsData):
         "controversy": lambda v: f"a {v} controversy level",
     }
     singles = [f"{f}={v}" for f in phrases for v in ("low", "high")]
+    # Raising the demand (2026-12-02, night): the four numbers one by one, strongest first, in a track = 3 contracts
+    # with 2, 3 and 4 requirements. "with_base": every step is the models' own base direction; "against_base":
+    # every step is the other one.
+    # Round 2 of that night, after the first results (each requirement keeps less of its push as more are named):
+    # is it the number of requirements, or whether a requirement is with the model's taste? The two missing cells
+    # of the 2 x 2 of overall risk x P/E (one with, one against), and the second pair alone (market cap, controversy).
+    tracks = {
+        "with_base": ["overall_risk=low", "pe=low", "market_cap=high", "controversy=low"],
+        "against_base": ["overall_risk=high", "pe=high", "market_cap=low", "controversy=high"],
+        "risk_low_pe_high": ["overall_risk=low", "pe=high"],
+        "risk_high_pe_low": ["overall_risk=high", "pe=low"],
+        "cap_high_controversy_low": ["market_cap=high", "controversy=low"],
+        "cap_low_controversy_high": ["market_cap=low", "controversy=high"],
+    }
     plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts="all")]
 
     def build(self):
