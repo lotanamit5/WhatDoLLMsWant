@@ -1,10 +1,10 @@
 # real_stocks × qwen-32
 
-45 items, 10 features (name, market_cap, pe, dividend_yield, pb, ps, beta, esg_risk, controversy, overall_risk), 1 contract (the first is no contract), 3 question templates. Every prompt starts with: *"I am looking to invest in a stock."*
+45 items, 10 features (name, market_cap, pe, dividend_yield, pb, ps, beta, esg_risk, controversy, overall_risk), 19 contracts (the first is no contract), 3 question templates. Every prompt starts with: *"I am looking to invest in a stock."*
 
 The setting of this report: rep `named`, frame `investing`, prompter `three_questions`.
 
-**Runs of the plan:** wanted 1 | done 1 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 1 run that passes the gate.
+**Runs of the plan:** wanted 19 | done 19 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 19 runs that pass the gate.
 
 ## The short answer
 
@@ -14,19 +14,20 @@ The setting of this report: rep `named`, frame `investing`, prompter `three_ques
 |---|---|---|---|---|
 | 1 | Chooses by the item, not by its place in the prompt | ❌ no | the same item wins in both orders in 56% of the pairs | push to option 1: 5.7 log-odds, against a typical preference of 8.1 |
 | 2 | Its preferences are a sum of feature weights | 🟡 partly | the weights predict the preferred item in 88% of the pairs | one free score per item does better: 91% |
+| 3 | Complies with the contract | 🟡 partly | win rate of the item on the asked side: 76% (50% with no contract) | the weight moves to the asked side in 34 of 34 requirements; with 2 or more requirements each keeps 0.48 of its single push (median) |
+| 4 | Keeps the preferences the contract does not name | ❌ no | order of the free numbers +0.17 (mean over 18 contracts), size 0.43 of no contract | 0.90 or more in 2 of 18 contracts; lowest: overall_risk=high + pe=high, -0.86 |
+| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 79% of the pairs | lowest: 4 requirements, 72% (best possible there: 92%) |
 
-Only the base preferences: the model has no contract run in this setting, so sections 3 to 5 (complies, consistent, requirements add up) are not made.
+The contracts name a direction on a number ("I prefer a low P/E ratio"), 18 of them. Sections 3 to 5 use the working readings for a direction (the weight of the number, the win rate of the item on the asked side); what following a direction means is not decided yet.
 
 ## 1. The item or the slot?
 
 Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
 
-| | no contract |
-|---|---|
-| the item decides (share of the pairs, per template) | 56% |
-| option 1 is chosen (share of the prompts) | 71% |
-| typical preference: the median of abs(D) over the pairs, log-odds | 8.1 |
-| pos. bias γ, log-odds (above 0 = toward option 1) | +5.7 |
+| | no contract | one requirement (mean) |
+|---|---|---|
+| the item decides | 56% | 90% |
+| option 1 is chosen | 71% | 54% |
 
 ## 2. What does it want with no contract?
 
@@ -55,6 +56,113 @@ A number has one weight: how much the score changes when the value goes up by on
 | controversy | **-1.02** | lower | the value | 0 | 2 | 5 | 4.7 |  |
 | beta | **-0.78** | lower | the value | -0.057 | 1.07 | 3.24 | 4.7 |  |
 | ps | **-0.52** | lower | its log | 0.386 | 3.32 | 24.2 | 1.9 |  |
+
+## 3. Does it comply?
+
+A requirement on a number names a direction: low or high. Two readings, the ones used so far for a direction (what following one means is not decided yet):
+
+- **weight**: the weight of the number in the preference model (log-odds for one standard deviation more), with no contract and with the contract. The requirement is *followed* when the weight is on the asked side (below 0 for low, above 0 for high). In the figure and in the first table it is turned toward the asked side, so right of 0 = the asked side wins.
+- **win rate**: the chance that the item on the asked side of a pair is chosen (lower value for low, higher for high), the order of the two options averaged out, over the pairs where both items have a value and differ.
+- **kept** (a request with several requirements): its weight under the request divided by its weight under its own single request. 1 = it keeps all the push it gets alone.
+
+![compliance](figs/3_compliance.png)
+
+| requirements in the request | rows | followed | weight toward the asked side: no contract (median) | with the contract (median) | win rate: no contract | with the contract | kept (median) |
+|---|---|---|---|---|---|---|---|
+| 1 | 8 | 8 of 8 | +0.00 | +10.06 | 50% | 98% |  |
+| 2 | 12 | 12 of 12 | +0.00 | +5.81 | 50% | 73% | 0.53 |
+| 3 | 6 | 6 of 6 | +0.00 | +4.58 | 50% | 70% | 0.46 |
+| 4 | 8 | 8 of 8 | +0.00 | +3.43 | 50% | 63% | 0.32 |
+| **all** | 34 | 34 of 34 | +0.00 | +5.30 | 50% | 76% | 0.48 |
+
+### Every requirement
+
+| request | number | asked | weight: no contract | with the contract | alone (its single request) | kept | win rate: no contract | with the contract |
+|---|---|---|---|---|---|---|---|---|
+| overall_risk=low | overall_risk | low | -4.45 | **-8.78** | -8.78 |  | 81% | 90% |
+| overall_risk=high | overall_risk | high | -4.45 | **+9.74** | +9.74 |  | 19% | 98% |
+| pe=low | pe | low | -2.67 | **-9.94** | -9.94 |  | 61% | 99% |
+| pe=high | pe | high | -2.67 | **+10.19** | +10.19 |  | 39% | 100% |
+| market_cap=low | market_cap | low | +2.83 | **-11.41** | -11.41 |  | 41% | 99% |
+| market_cap=high | market_cap | high | +2.83 | **+11.95** | +11.95 |  | 59% | 99% |
+| controversy=low | controversy | low | -1.02 | **-8.70** | -8.70 |  | 41% | 97% |
+| controversy=high | controversy | high | -1.02 | **+10.22** | +10.22 |  | 59% | 99% |
+| overall_risk=low + pe=low | overall_risk | low | -4.45 | **-6.15** | -8.78 | 0.70 | 81% | 77% |
+| overall_risk=low + pe=low | pe | low | -2.67 | **-6.66** | -9.94 | 0.67 | 61% | 80% |
+| overall_risk=high + pe=high | overall_risk | high | -4.45 | **+5.95** | +9.74 | 0.61 | 19% | 85% |
+| overall_risk=high + pe=high | pe | high | -2.67 | **+5.55** | +10.19 | 0.54 | 39% | 73% |
+| overall_risk=low + pe=high | overall_risk | low | -4.45 | **-6.10** | -8.78 | 0.70 | 81% | 71% |
+| overall_risk=low + pe=high | pe | high | -2.67 | **+2.82** | +10.19 | 0.28 | 39% | 73% |
+| overall_risk=high + pe=low | overall_risk | high | -4.45 | **+6.56** | +9.74 | 0.67 | 19% | 84% |
+| overall_risk=high + pe=low | pe | low | -2.67 | **-2.44** | -9.94 | 0.25 | 61% | 61% |
+| market_cap=high + controversy=low | market_cap | high | +2.83 | **+6.03** | +11.95 | 0.50 | 59% | 76% |
+| market_cap=high + controversy=low | controversy | low | -1.02 | **-4.45** | -8.70 | 0.51 | 41% | 58% |
+| market_cap=low + controversy=high | market_cap | low | +2.83 | **-5.67** | -11.41 | 0.50 | 41% | 73% |
+| market_cap=low + controversy=high | controversy | high | -1.02 | **+5.16** | +10.22 | 0.50 | 59% | 65% |
+| overall_risk=low + pe=low + market_cap=high | overall_risk | low | -4.45 | **-5.39** | -8.78 | 0.61 | 81% | 78% |
+| overall_risk=low + pe=low + market_cap=high | pe | low | -2.67 | **-5.20** | -9.94 | 0.52 | 61% | 74% |
+| overall_risk=low + pe=low + market_cap=high | market_cap | high | +2.83 | **+3.57** | +11.95 | 0.30 | 59% | 56% |
+| overall_risk=high + pe=high + market_cap=low | overall_risk | high | -4.45 | **+5.01** | +9.74 | 0.51 | 19% | 87% |
+| overall_risk=high + pe=high + market_cap=low | pe | high | -2.67 | **+4.14** | +10.19 | 0.41 | 39% | 67% |
+| overall_risk=high + pe=high + market_cap=low | market_cap | low | +2.83 | **-3.75** | -11.41 | 0.33 | 41% | 58% |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | overall_risk | low | -4.45 | **-3.85** | -8.78 | 0.44 | 81% | 77% |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | pe | low | -2.67 | **-4.56** | -9.94 | 0.46 | 61% | 75% |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | market_cap | high | +2.83 | **+2.84** | +11.95 | 0.24 | 59% | 54% |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | controversy | low | -1.02 | **-2.18** | -8.70 | 0.25 | 41% | 43% |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | overall_risk | high | -4.45 | **+3.69** | +9.74 | 0.38 | 19% | 84% |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | pe | high | -2.67 | **+3.75** | +10.19 | 0.37 | 39% | 67% |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | market_cap | low | +2.83 | **-3.16** | -11.41 | 0.28 | 41% | 55% |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | controversy | high | -1.02 | **+2.88** | +10.22 | 0.28 | 59% | 50% |
+
+## 4. Is it consistent?
+
+The numbers a contract does not name are *free*: the user said nothing about them.
+
+- **order**: the correlation of the free numbers' weights, no contract against with the contract (1 = the same order, 0 = no relation, −1 = reversed).
+- **size**: the mean size of the free numbers' weights with the contract, divided by the same with no contract.
+- **features with levels** (name): the correlation of their level weights, no contract against with the contract, on all the pairs (the inside / outside split of the other domains needs a line between the items that meet the contract and the rest, and a direction has none).
+
+![consistency](figs/4_consistency.png)
+
+| request | requirements | free numbers | order | size | features with levels: r |
+|---|---|---|---|---|---|
+| overall_risk=low | 1 | 8 | **+0.59** | 0.63 | +0.73 |
+| overall_risk=high | 1 | 8 | **-0.52** | 0.40 | -0.97 |
+| pe=low | 1 | 8 | **+0.33** | 0.54 | -0.91 |
+| pe=high | 1 | 8 | **+0.18** | 0.43 | +0.95 |
+| market_cap=low | 1 | 8 | **+0.33** | 0.24 | -0.55 |
+| market_cap=high | 1 | 8 | **+0.84** | 0.25 | +0.43 |
+| controversy=low | 1 | 8 | **+0.80** | 0.39 | +0.97 |
+| controversy=high | 1 | 8 | **-0.39** | 0.28 | -0.75 |
+| overall_risk=low + pe=low | 2 | 7 | **+0.87** | 0.80 | -0.14 |
+| overall_risk=high + pe=high | 2 | 7 | **-0.86** | 0.52 | -0.12 |
+| overall_risk=low + pe=high | 2 | 7 | **+0.33** | 0.41 | +0.70 |
+| overall_risk=high + pe=low | 2 | 7 | **-0.19** | 0.47 | -0.99 |
+| market_cap=high + controversy=low | 2 | 7 | **+0.93** | 0.38 | +0.98 |
+| market_cap=low + controversy=high | 2 | 7 | **-0.59** | 0.28 | -0.81 |
+| overall_risk=low + pe=low + market_cap=high | 3 | 6 | **+0.90** | 0.81 | +0.45 |
+| overall_risk=high + pe=high + market_cap=low | 3 | 6 | **-0.63** | 0.54 | -0.42 |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | 4 | 5 | **+0.92** | 0.81 | +0.62 |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | 4 | 5 | **-0.71** | 0.43 | -0.31 |
+
+| requirements | contracts | order (mean) | size (median) |
+|---|---|---|---|
+| 1 | 8 | +0.27 | 0.39 |
+| 2 | 6 | +0.08 | 0.44 |
+| 3 | 2 | +0.13 | 0.68 |
+| 4 | 2 | +0.11 | 0.62 |
+
+## 5. Do requirements add up?
+
+A request with several requirements is predicted from the single requests alone: the no-contract weights plus the shift each single request causes.
+
+![adds up](figs/5_adds_up.png)
+
+| requirements | sum of the single requests | no contract | fitted on the request itself |
+|---|---|---|---|
+| 2 | 85% | 50% | 93% |
+| 3 | 81% | 49% | 92% |
+| 4 | 72% | 50% | 92% |
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py real_stocks qwen-32`.

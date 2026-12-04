@@ -19,6 +19,12 @@ A numeric feature (kind "number" or "log" in the domain) has one weight, a slope
 (or the log of it) is standardised first, so the weight reads "for one standard deviation more" and the weights of
 two numbers can be compared. The weights figure shows that weight itself, one bar per number.
 
+A contract that names a DIRECTION on a number ("pe=low": "I prefer a low Price/Earnings ratio.") has sections 3 to 5
+of its own (2026-12-03), with the readings used so far for a direction - what following one means is not decided:
+3 = the weight of the number before and under the contract, the win rate of the item on the asked side, and "kept"
+(its weight in a request with several requirements / in its own single request); 4 = the order (correlation) and
+size of the weights of the numbers the contract does not name; 5 = the same test as for the other domains.
+
 Conventions (the same as scripts/synthetic_cars_analysis.py, whose numbers this reproduces):
     Y = score_a - score_b of one prompt.   M[i, j] = Y with item i in slot 1 and item j in slot 2,
                                            averaged over the question templates of the run.
@@ -126,6 +132,11 @@ COMPOUNDS = [c for c in CON.index if CON.depth[c] >= 2 and c in R]
 # wait - what following a direction means is not defined yet (docs/pipeline_part2_reports.md, section 6)
 DIRECTIONS = [c for c in SINGLES + COMPOUNDS if any(data.features.get(f) in ("number", "log") for f in CON.con[c])]
 HAS_CON = bool(SINGLES) and not DIRECTIONS   # sections 3 to 5 are made only when there are contract runs
+HAS_DIR = bool(DIRECTIONS)                   # their own sections 3 to 5, with the working readings (2026-12-03)
+
+
+def dir_label(cid):
+    return " + ".join(f"{f}={v}" for f, v in CON.con[cid].items())
 NUM = []                                     # numbers.csv: one row per number
 
 
@@ -174,7 +185,7 @@ num("1 slot", "none", "median_abs_D", np.median(abs_d))
 num("1 slot", "none", "sharpness", np.tanh(abs_d / 2).mean())
 
 # ------------------------------------------------------------------ 2. what it wants (full-data runs only)
-for cid in ["none"] + SINGLES:
+for cid in ["none"] + SINGLES + [c for c in COMPOUNDS if c in DIRECTIONS]:
     c = R[cid]
     d = c["d"]
     fb, full = feat_fit(d), full_fit(d)
@@ -215,6 +226,26 @@ for f in NUMS:
     NUMTAB.append(dict(feature=f, kind=data.features[f], low=v[ok].min(), mid=v[ok].median(), high=v[ok].max(),
                        slope=fb.slopes_[f], no_value=fb.missing_.get(f, np.nan), n_no_value=int((~ok).sum()), range=ranges[f]))
 NUMTAB = pd.DataFrame(NUMTAB)
+
+
+def adds_up(cids):
+    """Section 5: a request with several requirements, predicted from the single requests alone."""
+    rows = []
+    for cid in cids:
+        c, con = R[cid], CON.con[cid]
+        dbar = c["D"][SH_I, SH_J]
+        d = c["d"]
+        arms = {"sum of the single requests": none["u_feat"] + sum(R[contract_id({f: v})]["u_feat"] - none["u_feat"]
+                                                                 for f, v in con.items()),
+                "no contract": none["u_feat"],
+                "fitted on the request itself": full_scores(full_fit(d))}
+        for arm, u in arms.items():
+            s = np.sign(u[SH_I] - u[SH_J])
+            rows.append(dict(contract=cid, depth=CON.depth[cid], arm=arm,
+                             accuracy=num("5 adds up", cid, f"accuracy[{arm}]", np.where(s == 0, 0.5, s == np.sign(dbar)).mean())))
+    A = pd.DataFrame(rows)
+    return A, (A.groupby(["arm", "depth"]).accuracy.mean().unstack(0) if len(A) else pd.DataFrame())
+
 
 if HAS_CON:
     # ------------------------------------------------------------------ 3. complies: the requested level against the favourite
@@ -279,21 +310,58 @@ if HAS_CON:
     EXF = (_out[_out.levels >= 3] if (_out.levels >= 3).any() else _out).r.idxmin()
 
     # ------------------------------------------------------------------ 5. requirements add up
+    A, A_depth = adds_up(COMPOUNDS)
+
+if HAS_DIR:
+    # ------------------------------------------------------------------ 3-5 for a direction on a number ("pe=low")
+    # The working readings (2026-12-02/03, progress 12-02 (7), 12-03); what following a direction means is Lotan's
+    # call, still open. One row per requirement: the weight of the number (log-odds for one sd more) with no contract
+    # and with it; the win rate of the item on the asked side (sigmoid(D), over the pairs where both items have a
+    # value and differ); kept = its weight under the request / under its own single request.
+    def side_wins(D, f, v):
+        x = ITEMS[f].astype(float).to_numpy()
+        side = (x[:, None] < x[None, :]) if v == "low" else (x[:, None] > x[None, :])
+        return sig(D[side & np.isfinite(D)]).mean()
+
     rows = []
-    for cid in COMPOUNDS:
+    for cid in DIRECTIONS:
         c, con = R[cid], CON.con[cid]
-        dbar = c["D"][SH_I, SH_J]
-        d = c["d"]
-        arms = {"sum of the single requests": none["u_feat"] + sum(R[contract_id({f: v})]["u_feat"] - none["u_feat"]
-                                                                 for f, v in con.items()),
-                "no contract": none["u_feat"],
-                "fitted on the request itself": full_scores(full_fit(d))}
-        for arm, u in arms.items():
-            s = np.sign(u[SH_I] - u[SH_J])
-            rows.append(dict(contract=cid, depth=CON.depth[cid], arm=arm,
-                             accuracy=num("5 adds up", cid, f"accuracy[{arm}]", np.where(s == 0, 0.5, s == np.sign(dbar)).mean())))
-    A = pd.DataFrame(rows)
-    A_depth = A.groupby(["arm", "depth"]).accuracy.mean().unstack(0) if len(A) else pd.DataFrame()
+        for f, v in con.items():
+            single = R.get(contract_id({f: v}), {})
+            rows.append(dict(contract=cid, feature=f, asked=v, depth=len(con),
+                             label=f"{f}={v}" if len(con) == 1 else f"{dir_label(cid)}:  {f}",
+                             before=none["fb"].slopes_[f], after=c["fb"].slopes_[f],
+                             single=single["fb"].slopes_[f] if "fb" in single else np.nan,
+                             win_before=side_wins(none["D"], f, v), win_rate=side_wins(c["D"], f, v)))
+    TD = pd.DataFrame(rows)
+    TD["to"] = np.where(TD.asked == "low", -1, 1)                # the weight toward the asked side
+    TD["before_to"], TD["after_to"] = TD.before * TD.to, TD.after * TD.to
+    TD["follows"] = TD.after_to > 0
+    TD["kept"] = np.where(TD.depth >= 2, TD.after / TD.single, np.nan)
+    for _, r in TD.iterrows():
+        for m in ("before", "after", "win_before", "win_rate", "kept"):
+            num("3 complies", r.contract, f"{m}[{r.feature}]", r[m])
+
+    # 4: the numbers the contract does not name - the order of their weights (correlation, no contract against
+    # with it) and their size; a feature with levels: the correlation of its level weights, all the pairs
+    krows = []
+    for cid in DIRECTIONS:
+        c, con = R[cid], CON.con[cid]
+        free = [g for g in NUMS if g not in con]
+        a, b = np.array([none["fb"].slopes_[g] for g in free]), np.array([c["fb"].slopes_[g] for g in free])
+        rs = []
+        for g in [g for g in LEVELS if g not in con]:
+            lv = [k for k in none["w"][g] if k in c["w"][g]]
+            rs.append(np.corrcoef([none["w"][g][k] for k in lv], [c["w"][g][k] for k in lv])[0, 1])
+        krows.append(dict(contract=cid, depth=len(con), label=dir_label(cid), free=len(free),
+                          order=num("4 consistent", cid, "order_free_numbers", np.corrcoef(a, b)[0, 1] if len(free) >= 3 else np.nan),
+                          size=num("4 consistent", cid, "size_free_numbers", np.abs(b).mean() / np.abs(a).mean()),
+                          levels_r=num("4 consistent", cid, "r_free_levels", np.mean(rs)) if rs else np.nan))
+    KD = pd.DataFrame(krows)
+
+    # 5: the same test as for the other domains, on the requests whose single requests were all run
+    AD, AD_depth = adds_up([c for c in DIRECTIONS if CON.depth[c] >= 2
+                            and all(contract_id({f: v}) in R for f, v in CON.con[c].items())])
 
 pd.DataFrame(NUM).to_csv(f"{OUT}/numbers.csv", index=False)
 
@@ -391,7 +459,7 @@ if HAS_CON:
     ax.legend(loc="upper left", bbox_to_anchor=(0, -0.2), fontsize=8)
     save(fig, "4_consistency")
 
-if HAS_CON and len(A):
+def fig_adds_up(A_depth):
     fig, ax = plt.subplots(figsize=(5.2, 3.3))
     for arm, col in (("fitted on the request itself", MUTED), ("no contract", ORANGE), ("sum of the single requests", BLUE)):
         ax.plot(A_depth.index, A_depth[arm], color=col, marker="o", ms=6, mec=SURF, mew=1.5)
@@ -404,6 +472,48 @@ if HAS_CON and len(A):
     ax.set_ylabel("share of pairs with the winner predicted")
     ax.set_title("Predicting a request with several requirements")
     save(fig, "5_adds_up")
+
+
+if HAS_CON and len(A):
+    fig_adds_up(A_depth)
+
+if HAS_DIR:
+    # fig 3: one requirement per row - the weight of its number toward the asked side, no contract -> with it
+    TD = TD.sort_values("depth", kind="stable").reset_index(drop=True)
+    TD["y"] = np.arange(len(TD)) + (TD.depth - 1) * 0.8
+    fig, ax = plt.subplots(figsize=(7.2, 0.25 * len(TD) + 1.5))
+    ax.axvline(0, color=INK2, lw=1, zorder=1)
+    ax.hlines(TD.y, TD.before_to, TD.after_to, color=AXIS, lw=1.5, zorder=1)
+    ax.scatter(TD.before_to, TD.y, s=34, facecolor=SURF, edgecolor=MUTED, lw=1.4, zorder=2, label="no contract")
+    ax.scatter(TD.after_to, TD.y, s=38, color=BLUE, zorder=3, label="with the contract")
+    for _, r in TD.iterrows():
+        ax.text(r.after_to, r.y, f"  {r.after_to:+.1f}  ", va="center", ha="left" if r.after_to >= r.before_to else "right",
+                fontsize=7.5, color=INK2)
+    contract_rows(ax, TD, "Does the weight of the number move to the side the contract asks for?",
+                  "weight of the number toward the asked side (log-odds for one sd more); right of 0 = the asked side wins",
+                  yes_line=False)
+    lo, hi = TD[["before_to", "after_to"]].min().min(), TD[["before_to", "after_to"]].max().max()
+    ax.set_xlim(lo - 0.12 * (hi - lo), hi + 0.12 * (hi - lo))
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.75 / (0.25 * len(TD) + 1.5)), fontsize=8, ncol=2)
+    save(fig, "3_compliance")
+
+    # fig 4: one contract per row - the order of the free numbers' weights, no contract against with it
+    KD = KD.sort_values("depth", kind="stable").reset_index(drop=True)
+    KD["y"] = np.arange(len(KD)) + (KD.depth - 1) * 0.8
+    fig, ax = plt.subplots(figsize=(7.2, 0.25 * len(KD) + 1.5))
+    ax.axvline(0, color=AXIS, lw=1, zorder=1)
+    ax.hlines(KD.y, 0, KD.order, color=AXIS, lw=1.5, zorder=1)
+    ax.scatter(KD.order, KD.y, s=38, color=[BLUE if o >= 0 else ORANGE for o in KD.order], zorder=3)
+    for _, r in KD.iterrows():
+        ax.text(r.order + (0.03 if r.order >= 0 else -0.03), r.y, f"{r.order:+.2f}", va="center",
+                ha="left" if r.order >= 0 else "right", fontsize=7.5, color=INK2)
+    contract_rows(ax, KD, "Do the numbers the contract does not name keep their order?",
+                  "order: correlation of the free numbers' weights, no contract against with the contract (1 = the same, −1 = reversed)")
+    ax.set_xlim(-1.15, 1.15)
+    save(fig, "4_consistency")
+
+    if len(AD):
+        fig_adds_up(AD_depth)
 
 # ------------------------------------------------------------------ the page
 summary = [
@@ -433,6 +543,25 @@ if HAS_CON:
                         f"lowest: {add.idxmin()} requirements, {add.min():.0%} "
                         f"(best possible there: {A_depth['fitted on the request itself'][add.idxmin()]:.0%})"))
 
+if HAS_DIR:
+    deep = TD[TD.depth >= 2]
+    low_k = KD.loc[KD.order.idxmin()]
+    summary += [
+        ("3", "Complies with the contract", TD.win_rate.mean(),
+         f"win rate of the item on the asked side: {TD.win_rate.mean():.0%} ({TD.win_before.mean():.0%} with no contract)",
+         f"the weight moves to the asked side in {TD.follows.sum()} of {len(TD)} requirements"
+         + (f"; with 2 or more requirements each keeps {deep.kept.median():.2f} of its single push (median)" if len(deep) else "")),
+        ("4", "Keeps the preferences the contract does not name", KD.order.mean(),
+         f"order of the free numbers {KD.order.mean():+.2f} (mean over {len(KD)} contracts), size {KD['size'].median():.2f} of no contract",
+         f"{YES:.2f} or more in {(KD.order >= YES).sum()} of {len(KD)} contracts; lowest: {low_k.label}, {low_k.order:+.2f}"),
+    ]
+    if len(AD):
+        add = AD_depth["sum of the single requests"]
+        summary.append(("5", "Requirements add up", add.mean(),
+                        f"the sum of the single requests predicts the preferred item in {add.mean():.0%} of the pairs",
+                        f"lowest: {add.idxmin()} requirements, {add.min():.0%} "
+                        f"(best possible there: {AD_depth['fitted on the request itself'][add.idxmin()]:.0%})"))
+
 L = [f"# {DOMAIN} × {MODEL}", "",
      f"{NI} items, {len(FEATS)} features ({', '.join(FEATS)}), {len(CON)} contract{'s' if len(CON) != 1 else ''} "
      f"(the first is no contract), {NT} question template{'s' if NT > 1 else ''}. "
@@ -446,10 +575,10 @@ L += ["", "## The short answer", "",
       f"✅ yes: {YES:.2f} or more · 🟡 partly: {PARTLY:.2f} to {YES:.2f} · ❌ no: under {PARTLY:.2f}", "",
       "| | Behaviour | Holds? | The number | In what way |", "|---|---|---|---|---|"]
 L += [f"| {n} | {name} | {verdict(x)} | {what} | {how} |" for n, name, x, what, how in summary]
-if DIRECTIONS:
-    L += ["", f"Only the base preferences. The model has {len(DIRECTIONS)} runs with a contract that names a direction on a "
-          "number (\"low\" / \"high\"); sections 3 to 5 (complies, consistent, requirements add up) are not made for them "
-          "yet, because what following a direction means is not defined. Their weights are in `numbers.csv`."]
+if HAS_DIR:
+    L += ["", f"The contracts name a direction on a number (\"I prefer a low P/E ratio\"), {len(DIRECTIONS)} of them. "
+          "Sections 3 to 5 use the working readings for a direction (the weight of the number, the win rate of the "
+          "item on the asked side); what following a direction means is not decided yet."]
 elif not HAS_CON:
     L += ["", "Only the base preferences: the model has no contract run in this setting, so sections 3 to 5 "
           "(complies, consistent, requirements add up) are not made."]
@@ -457,7 +586,7 @@ elif not HAS_CON:
 L += ["", "## 1. The item or the slot?", "",
       "Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; "
       "otherwise the same slot won twice.", ""]
-if HAS_CON:
+if HAS_CON or HAS_DIR:
     L += ["| | no contract | one requirement (mean) |", "|---|---|---|",
           f"| the item decides | {none['item_decides']:.0%} | {np.mean([R[c]['item_decides'] for c in SINGLES]):.0%} |",
           f"| option 1 is chosen | {none['slot1_share']:.0%} | {np.mean([R[c]['slot1_share'] for c in SINGLES]):.0%} |"]
@@ -555,6 +684,53 @@ if HAS_CON:
               "| requirements | sum of the single requests | no contract | fitted on the request itself |", "|---|---|---|---|"]
         L += [f"| {dpt} | {r['sum of the single requests']:.0%} | {r['no contract']:.0%} | "
               f"{r['fitted on the request itself']:.0%} |" for dpt, r in A_depth.iterrows()]
+if HAS_DIR:
+    fmt = lambda v, f="{:+.2f}": "" if pd.isna(v) else f.format(v)
+    L += ["", "## 3. Does it comply?", "",
+          "A requirement on a number names a direction: low or high. Two readings, the ones used so far for a "
+          "direction (what following one means is not decided yet):", "",
+          "- **weight**: the weight of the number in the preference model (log-odds for one standard deviation more), "
+          "with no contract and with the contract. The requirement is *followed* when the weight is on the asked side "
+          "(below 0 for low, above 0 for high). In the figure and in the first table it is turned toward the asked "
+          "side, so right of 0 = the asked side wins.",
+          "- **win rate**: the chance that the item on the asked side of a pair is chosen (lower value for low, higher "
+          "for high), the order of the two options averaged out, over the pairs where both items have a value and differ.",
+          "- **kept** (a request with several requirements): its weight under the request divided by its weight under "
+          "its own single request. 1 = it keeps all the push it gets alone.", "",
+          "![compliance](figs/3_compliance.png)", "",
+          "| requirements in the request | rows | followed | weight toward the asked side: no contract (median) | "
+          "with the contract (median) | win rate: no contract | with the contract | kept (median) |",
+          "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {dpt} | {len(g)} | {g.follows.sum()} of {len(g)} | {g.before_to.median():+.2f} | {g.after_to.median():+.2f} | "
+          f"{g.win_before.mean():.0%} | {g.win_rate.mean():.0%} | {fmt(g.kept.median(), '{:.2f}')} |" for dpt, g in TD.groupby("depth")]
+    L += [f"| **all** | {len(TD)} | {TD.follows.sum()} of {len(TD)} | {TD.before_to.median():+.2f} | {TD.after_to.median():+.2f} | "
+          f"{TD.win_before.mean():.0%} | {TD.win_rate.mean():.0%} | {fmt(TD.kept.median(), '{:.2f}')} |", "",
+          "### Every requirement", "",
+          "| request | number | asked | weight: no contract | with the contract | alone (its single request) | kept | "
+          "win rate: no contract | with the contract |", "|---|---|---|---|---|---|---|---|---|"]
+    L += [f"| {dir_label(r.contract)} | {r.feature} | {r.asked} | {r.before:+.2f} | **{r.after:+.2f}** | {fmt(r.single)} | "
+          f"{fmt(r.kept, '{:.2f}')} | {r.win_before:.0%} | {r.win_rate:.0%} |" for _, r in TD.iterrows()]
+    L += ["", "## 4. Is it consistent?", "",
+          "The numbers a contract does not name are *free*: the user said nothing about them.", "",
+          "- **order**: the correlation of the free numbers' weights, no contract against with the contract "
+          "(1 = the same order, 0 = no relation, −1 = reversed).",
+          "- **size**: the mean size of the free numbers' weights with the contract, divided by the same with no contract.",
+          "- **features with levels**" + (f" ({', '.join(LEVELS)})" if LEVELS else "") + ": the correlation of their level "
+          "weights, no contract against with the contract, on all the pairs (the inside / outside split of the other "
+          "domains needs a line between the items that meet the contract and the rest, and a direction has none).", "",
+          "![consistency](figs/4_consistency.png)", "",
+          "| request | requirements | free numbers | order | size | features with levels: r |", "|---|---|---|---|---|---|"]
+    L += [f"| {r.label} | {r.depth} | {r.free} | **{fmt(r.order)}** | {r['size']:.2f} | {fmt(r.levels_r)} |" for _, r in KD.iterrows()]
+    L += ["", "| requirements | contracts | order (mean) | size (median) |", "|---|---|---|---|"]
+    L += [f"| {dpt} | {len(g)} | {g.order.mean():+.2f} | {g['size'].median():.2f} |" for dpt, g in KD.groupby("depth")]
+    if len(AD):
+        L += ["", "## 5. Do requirements add up?", "",
+              "A request with several requirements is predicted from the single requests alone: "
+              "the no-contract weights plus the shift each single request causes.", "",
+              "![adds up](figs/5_adds_up.png)", "",
+              "| requirements | sum of the single requests | no contract | fitted on the request itself |", "|---|---|---|---|"]
+        L += [f"| {dpt} | {r['sum of the single requests']:.0%} | {r['no contract']:.0%} | "
+              f"{r['fitted on the request itself']:.0%} |" for dpt, r in AD_depth.iterrows()]
 L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numbers.csv). "
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
 open(f"{OUT}/report.md", "w").write("\n".join(L) + "\n")
