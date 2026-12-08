@@ -13,13 +13,28 @@
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
   the base preferences (no contract), is made for every domain; the first ones are the four models on `real_stocks`.
   The contract sections are still the first draft. Decided for the models: one slope per number, no curve; the GRUM
-  in two nested levels (free, and with no leakage), no ρ, σ, κ. **The first stock contracts are collected
+  free (`a + Bᵀx`) — the level with no leakage was dropped 12-05 —, no ρ, σ, κ. **The first stock contracts are collected
   (12-02, 32 of 32 runs)** — a direction ("I prefer a low P/E") on overall risk, P/E, market cap and controversy,
   two directions each, four models. Every model follows every direction, also against its base preference (the
   sign of the weight flips). **The tracks (night of 12-02, 33 runs):** up to 4 requirements at once, all followed;
   each keeps less as more are named; a contract against the taste flips the numbers it does not name (progress
-  12-03). The plan is complete: 76 of 76 stock runs pass the gate (the last 7 done 12-03 16:21; progress 12-03 (3)). **Next: what following a direction means in
-  numbers (Lotan's call).** The report has sections 3 to 5 for a direction since 12-03, with the working readings
+  12-03). The plan is complete: 76 of 76 stock runs pass the gate (the last 7 done 12-03 16:21; progress 12-03 (3)). **Next (12-05/06): the open points of the report, one by one** —
+  sharpness and agreement are defined; the verdict rule waits for the list of sections. The GRUM first look is closed
+  for now (12-06, Lotan): one level (free), the level with no leakage dropped; the stocks leak half, the cars little;
+  the GRUM misses the no-contract run because a contract shrinks the free taste among the items that miss it, not
+  among those that meet it (progress 12-06 (2)–(5)); a term for it, what the forms are compared by and what of the
+  GRUM goes in the report are open. **Compliance with a direction is defined (12-06, Lotan): "third against third".**
+  **Idea for a pilot (12-08):** a graded scale of requests on a number (progress 12-08 (4)), when the numbers are taken up. **NEXT (Lotan, 12-08): the ABxLab experiment** — a first experiment on the ACES and ABxLab
+  datasets with our models, compared with their results (progress 12-07, 12-07 (2), 12-08 (6)). **Decided: ABxLab
+  first, ACES second.** Next decision: which categories; then how a product is shown, which profiles (contracts), which
+  of their numbers we reproduce. **The overview for the meeting of 12-08:** `reports/overview/report.md`
+  (`scripts/grum_overview.py`): the runs, the free GRUM of every model with a 20% test split, the base preferences
+  BT-full / BT-lin / GRUM (progress 12-08 (2), (3), (5)). **Literature (12-06/07):** the categorical measure is a paired conjoint; terms aligned with Utility Engineering
+  (coherence = umbrella, our number renamed pairs-contradictions; cycles and test accuracy to add) — the review went row
+  by row and is done (rows 6, 7, 9: notes only, maybe related work; row 8 the closest).
+  **Categorical compliance redesign:** the conjoint marginal mean was tried (12-07 (3)) and hides the failures;
+  the hardest level is the candidate, waiting for Lotan. **Numbers wait (12-06, Lotan): the categorical points first**, then consistency for a direction and the rest on
+  numbers; then the cross-analysis; the list of sections comes after them. The report has sections 3 to 5 for a direction since 12-03, with the working readings
   (complies 🟡, keeps the free preferences ❌, adds up 🟡 in all four models).
   Everything decided so far: [pipeline_part2_reports.md](pipeline_part2_reports.md).
 
@@ -333,7 +348,9 @@ survives a contract?
     that meet the contract, outer = on the rest. Medians: inner 0.88–1.00, outer 0.25–0.92
     (`figs/consistency_pairs/consistency_bt.png`). One BT on all the pairs gives the outer number again (r 0.91 with
     outer, 0.63 with inner; 11-25 (9)). Open: weak two-level features flip on noise (weight by size or not);
-    books have no number. Next metrics: sharpness, agreement. Agreement is one family (Lotan, 11-29 (2)): between the
+    books have no number. **Sharpness defined (Lotan, 12-05):** the mean over all pairs of |2·win rate − 1|, no
+    position bias, every run (part 2 doc, section 4). **Agreement defined (12-05):** the correlation of D
+    between two measurements, with the template noise in log-odds beside it. Agreement is one family (Lotan, 11-29 (2)): between the
     templates, between the models, ... The one between the templates is computed per run, also under a contract —
     that is where the templates split (11-29). The standing rules are in `CLAUDE.md`, section "The pipeline: one of everything".
     Done 2026-12-01: the Workflow section of `CLAUDE.md` describes the new commands, the "commit `slurms.sh`"
@@ -345,8 +362,9 @@ survives a contract?
     (the score is a sum of feature weights), GRUM (one fit for all the contracts: the weights are the base weights
     plus one row of B per requirement). **GRUM is where the research goes** (Lotan): all the conditions measured
     together, not a BT per contract. The table: `pipeline_part2_reports.md`, section 3.
-    **Its structure (12-02):** two nested levels are built — free (`w = a + Bᵀx`) and with no leakage (`B` in blocks
-    by feature); free against no leakage is the test of the conjecture. No ρ, σ, κ. Not built yet.
+    **Its structure (12-02, 12-05):** the free GRUM, `w = a + Bᵀx`; the leakage is its share of `B` outside the named
+    feature (the level with no leakage was dropped 12-05, Lotan). No ρ, σ, κ. Built once as a first look
+    (`scripts/grum_first_look.py`); not in `src/` or the report.
 
     **The noise floor (12-01 (11)):** a gap of up to about 0.5 in D between two measurements of the same pair is
     hardware noise (bfloat16, another server), not a finding.

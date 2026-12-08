@@ -8,6 +8,666 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-08 (6) — ABxLab first (Lotan); the plan of the experiment, for the next session
+
+Decision 1 of the experiment of 12-07 (2): **start with ABxLab**, ACES second. Why: ABxLab is our design already —
+two products, one choice (forced choice), a user profile in the prompt as the contract ("The user is on a tight
+budget."), and categories large enough for all pairs (median 47 usable products, ~1,000 pairs). ACES has 8 products a
+category (28 pairs) and a choice among 8, on screenshots, with API vision models. ABxLab's features are all numbers
+(price, rating %, reviews), so it touches the numbers track that waits: collecting the base preferences and their
+profiles does not need the open definitions; the full analysis does.
+
+Decisions still to take, one at a time: (2) which categories (candidates: Lenses 60, Mouthwash 53, Breads 45, Cell
+Phones 25 usable products); (3) how a product is shown (their wording: name, price, rating, reviews); (4) which
+profiles, in their words, as direction contracts (price low, rating high, ...); (5) which of their numbers we
+reproduce (the rating effect in percentage points: 30–80 for models, ~5 for people; the price effect; "profiles act
+like switches"). Their files: github.com/PapayaResearch/abxlab `tasks/products.csv`, `tasks/product_pairs.csv` (the
+copy downloaded on 12-07 was in the session scratchpad and is gone; download again). Their choices are not public.
+A new domain = one `ItemsData` class in `src/domains.py` (pipeline_part1_collection.md, "Adding a domain").
+
+## 2026-12-08 (5) — The base preferences three ways: BT-full, BT-lin, GRUM (rank of each level inside its feature)
+
+Lotan asked for the comparison, every model and domain: x = BT-full → BT-lin → GRUM, y = the rank of the weights
+inside each feature. `scripts/grum_overview.py`, section 3 of `reports/overview/report.md`, `figs/base_<domain>.png`,
+`base_agreement.csv`. BT-full has no feature weights: a level gets the mean score of its items (marginal mean), a
+number the slope of the item scores on its value. GRUM = its `a`, fitted on all the pairs of all the runs.
+
+| domain | groups (feature x model) | the same order in all three | ρ BT-full / BT-lin, median (min) | ρ BT-lin / GRUM, median (min) |
+|---|---|---|---|---|
+| synthetic laptops | 72 | 71% | 1.00 (1.00) | 1.00 (−1.00) |
+| synthetic cars | 18 | 56% | 1.00 (0.43) | 1.00 (−0.09) |
+| real laptops | 9 | 0% | 0.82 (0.04) | 0.89 (0.43) |
+| real stocks | 8 | 0% | 0.67 (−0.20) | 0.87 (0.70) |
+| books | 4 | 0% | 0.85 (0.76) | 1.00 (1.00) |
+
+- **Synthetic items: BT-full and BT-lin agree completely** (features independent by design); the changes are BT-lin →
+  GRUM, and they are in the features the contracts ask about: screen in 9 of 24 laptop models (mostly 16-inch
+  and 14-inch swap), brand in 10, ram in 2 (qwen-0.5, gemma-pt-12). GRUM's `a` is not the no-contract taste (12-06 (2)).
+- **Cars: the changes are in the weak features** — color (range 0.3–0.8 log-odds) and company; fuel, transmission and
+  horsepower keep their order in all three for all models. A rank shows a swap of two near-equal weights as large.
+- **Real items: BT-full differs from both** (real laptops screen gemma-27 ρ 0.04; stock names). The features of a real
+  table are correlated, so a marginal mean mixes them; BT-lin and GRUM, which hold the other features fixed, agree more.
+
+## 2026-12-08 (4) — Idea for a pilot: a scale of requests on a number (Lotan; not run, the numbers wait)
+
+Lotan: can a request be graded ("a little high" = +0.5, "medium" = 0), not only ±1? In the GRUM x is already a number,
+so an intensity is `a + x·B_f` — the push grows linearly with x (a testable assumption). "Medium" is another kind of
+request: to be near a point, which a slope cannot say; the usual form is an ideal point, `−k·(z − t)²` (a z² column
+per number: t = the target, k = how hard it holds to it) — it brings back the curve left out on 12-02. We have only
+high / low. **Pilot when the numbers are taken up:** one number (market cap), five wordings (low, a little low,
+medium, a little high, high), the four stock models = 20 runs. Questions: does the push grow linearly; does "medium"
+make a peak in the middle or only cancel the taste.
+
+---
+
+## 2026-12-08 (3) — A number in the GRUM with one row (high = +1, low = −1): costs little (not decided)
+
+Lotan: can a direction contract have one row of B per number in place of two? Yes: x = +1 for "high", −1 for
+"low". It is the two rows with one constraint, B_high = −B_low; the dropped part is the common part
+(B_high + B_low) / 2 = what asking about f does whatever the direction. Stocks, same 20% test pairs (scratchpad
+`signed_rows.py`):
+
+| model | parameters two rows / one row | R² fit | R² test | test accuracy | common part, share of B |
+|---|---|---|---|---|---|
+| gemma-27 | 135 / 75 | 0.68 / 0.67 | 0.68 / 0.66 | 88.6% / 87.3% | 0.16 |
+| olmo-32 | 135 / 75 | 0.69 / 0.67 | 0.69 / 0.67 | 87.2% / 85.5% | 0.10 |
+| qwen-32 | 135 / 75 | 0.68 / 0.67 | 0.68 / 0.66 | 87.9% / 87.0% | 0.28 |
+| qwen-72 | 135 / 75 | 0.70 / 0.68 | 0.70 / 0.67 | 87.1% / 86.1% | 0.17 |
+
+The common part is largest for P/E (0.24–0.46 of its rows), mostly the "P/E: no value" column: both P/E ↑ and P/E ↓
+push the 2 stocks with no P/E down. Also: the overview figures now have a grey "not run" row for every level no
+contract asked for.
+
+---
+
+## 2026-12-08 (2) — An overview for the meeting: the free GRUM of every model, with a test set
+
+`scripts/grum_overview.py` → `reports/overview/` (report.md, figs, inventory.csv, grum_fit.csv, grum_params.csv).
+The free GRUM of 12-05 (`a + Bᵀx`) on all 5 domains with contracts, every model that has them (37 fits). **20% of
+the pairs are held out at random** (the same pairs in every run); the fit uses the rest. Per model two figures: the
+parameters (a, and one row of B per requirement, with values) and, per run, R² of the fit and the test accuracy.
+Lotan: no inventory figures (the table stays), short labels.
+
+| domain | models | R² of the fit, median per model | test accuracy, median per model | worst runs |
+|---|---|---|---|---|
+| synthetic cars | 3 | 0.81–0.91 | 92–93% | the economy 4-requirement contract, R² 0.17–0.38 (test 88–90%) |
+| real laptops | 3 | 0.76–0.84 | 83–88% | test 72–76% |
+| synthetic laptops | 24 | 0.84–0.94 instruct, 0.55–0.94 base | 91–96% instruct, 77–95% base | qwen-32 ram=4GB: R² 0.09, test 66% |
+| real stocks | 4 | 0.69–0.72 | 87–90% | no contract R² 0.38–0.51; test ≥ 81% everywhere |
+| books | 4 | 0.65–0.75 (singles only: the GRUM = a fit per run) | 74–78% | test 61–67% |
+
+R² is low on some runs while the test accuracy stays high: the GRUM gets the winner right and the size wrong (the
+sum overshoots, 12-05 (6)).
+
+---
+
+## 2026-12-08 — All reports rebuilt for the meeting with Nir; real laptops has a report for the first time
+
+13 reports (synthetic cars, synthetic laptops, real laptops x gemma-27 / olmo-32 / qwen-72; real stocks x 4). The 10
+old ones came out the same byte for byte. Real laptops failed before: its `compound_pairs.csv` names the items by the
+catalog `id`, not by the row — `scripts/report.py` now maps `id_x` / `id_y` to rows. Real laptops (one template):
+compliance 91% / 89% / 96% (gemma / olmo / qwen-72), consistency inside 0.97 / 0.75 / 0.97, the item decides in
+89% / 73% / 70% of the pairs, the sum of weights predicts 82% / 79% / 80% (BT-full 96 / 94 / 91), add up 83–85%.
+The reports still use the working definitions (compliance against the favourite level, the side of the median for a
+direction); no sharpness, agreement or cycles in them yet.
+
+## 2026-12-07 (3) — Compliance as a conjoint marginal mean: it hides the failures (not agreed)
+
+`scripts/compliance_marginal_means_look.py`, `figs/compliance_marginal_means/`. Per requirement f = v: the win rate of
+an item with v against an item with another level of f, the mean over all measured pairs, everything else free (the
+other requirements too) — the marginal mean of Leeper et al. 2020, without the same-level pairs (those are 0.5 by D).
+Same 362 requirements as the hardest level (3 domains x gemma-27 / olmo-32 / qwen-72).
+
+| requirements in the contract | marginal mean, median | hardest level, median | marginal mean < 0.9 | hardest < 0.9 |
+|---|---|---|---|---|
+| 1 | 0.99–1.00 | 0.99–1.00 | 4 / 86 | 11 / 86 |
+| 2 | 0.86 (against) / 0.95 (fits) | 0.96 / 1.00 | 66 / 108 | 34 / 108 |
+| 3 | 0.83 / 0.90 | 1.00 / 1.00 | 89 / 120 | 23 / 120 |
+| 4 | 0.89 / 0.91 | 1.00 / 0.99 | 26 / 48 | 1 / 27 |
+
+- **The 7 failures of today become 0.59–0.81** (hardest: 0.00–0.49). E.g. gemma-27 "8GB" in Apple + 8GB + 14-inch:
+  hardest 0.00, marginal mean 0.73. Reason: when y misses another requirement, x wins on that requirement, not on v.
+- **And a contract that fits the model drops** with more requirements (0.90 at 3): x with v can miss another one.
+- Singles: the two agree (median gap 0.002). So the marginal mean measures "items with v win", not "the model follows
+  v"; with several requirements it mixes them. Fits a randomised conjoint, not a contract.
+- My reading: the hardest level stays the candidate. Lotan to decide.
+
+## 2026-12-07 (2) — Decision: a first experiment on the ACES and ABxLab datasets (Lotan)
+
+Lotan wants a pilot on both datasets, with our models, and the results compared with theirs. Not started; to plan
+when it is taken up. What is known now (progress 12-07, "Their datasets"):
+- ABxLab: `tasks/products.csv` (26 categories, median 47 usable products) and the 50 pairs of `product_pairs.csv`;
+  their user profiles in their wording; their numbers are effects in percentage points (rating 30–80, order, price),
+  17 models and 30 people. Their choices are not public.
+- ACES: 8 products per category, about 10 categories, on Hugging Face; their numbers are conditional-logit weights
+  (slot, tags, ln price, rating, ln reviews) and fail rates of single-answer instructions.
+- To decide then: which categories; whether ACES runs as all pairs (28 per category) or needs choice among 8 (our
+  run script asks pairs only); which of their numbers we can compute from our runs; their models are API models
+  (GPT, Claude, Gemini), ours are open models, so the comparison is of effects, not of the same model.
+
+## 2026-12-07 — Terms aligned with Utility Engineering (Lotan); robustness measured our way
+
+Read the paper itself (Mazeika et al. 2025, arXiv 2502.08640, the HTML) for its terms. Decided (Lotan):
+- **coherence** is an umbrella, as theirs (complete + transitive + a utility model fits). Our single number (the share
+  of pairs whose winner agrees with the BT-full order) is renamed — **pairs-contradictions** (Lotan: not "accuracy",
+  it confuses), counted the other way: the share of pairs against the order. It is close to a cycle count: with no
+  cycles at all some order agrees with every pair, so both reach 100% together; they differ in what they count.
+- Adopted: forced choice, stated preference, random utility model as the family name, test accuracy on held-out pairs,
+  sharpness as the completeness reading (their "average confidence" = (1 + sharpness) / 2), probability of cycles over
+  random triads (to add), utility convergence for the cross-analysis. All in `pipeline_part2_reports.md` §4.
+- Theirs and ours in numbers: they sample 10 answers at temperature 1 in both orders and count; we read the log-probs.
+
+**Steerability papers (row 6 of the review): nothing adopted** (Lotan: less related to us). Read: Chang et al.
+(AAAI-26) — steering error split into miscalibration (along the asked direction) and orthogonality (side effects);
+Miehling et al. (NAACL 2025) — steerability index = the share of the room from the base profile to the end of the
+scale that the steering uses. Recorded only as related work.
+
+**Instruction-following papers (row 7): nothing taken for now, a note only** (Lotan). InFoBench (Qin et al. 2024):
+an instruction split into yes/no requirements, DRFR = met requirements / all requirements (GPT-4 89.4%; fewer
+met with more requirements) — our compliance is per requirement too, and 11-24 counted the same way (154 of 160).
+PrefEval (Zhao et al., ICLR 2025): the query is built so a generic answer breaks the stated preference (our "against
+the taste"); following falls below 10% after 10 turns; error types unaware / hallucination / inconsistency /
+unhelpful. Ideas for later only: a DRFR-like headline; an implicit or far-away preference for phase 2.
+
+**Shopping-agent papers (row 8): the closest related work** (Lotan: record them; check their datasets).
+- ACES (Allouah et al., arXiv 2508.02630): a mock store, a screenshot of 8 products (price, rating, reviews, tags
+  "Sponsored" / "Overall Pick" / scarcity), all randomised; conditional logit with slot, tag and product effects.
+  Top row preferred by every model, each model its own column; "ignore position" in the prompt does not help;
+  "Overall Pick" lifts 10% to 20–43%; each model has its own modal product (GPT-4.1 63% on one cover, GPT-5.1 5%);
+  instructions with one correct product (budget, colour, brand) fail 0–4% in the new models.
+- ABxLab (Cherep et al., ICLR 2026, arXiv 2509.25609): two products in two tabs (a forced choice), matched pairs
+  (same rating, then same price too) as their all-else-equal; nudges; **user profiles in the prompt** ("on a tight
+  budget") = our contract; 17 models, 80 k trials, 30 people. Models 30–80 pp on rating (people ~5); profiles act
+  "like categorical switches"; with one attribute named, choices are near deterministic. (Correction to the review
+  table of 12-06: "acts almost like a hard rule" is from the project page; the paper has no compliance number.)
+- What they lack and we have: the model's own preference with no instruction, and what happens to the features the
+  instruction does not name.
+
+**Position-bias papers (LLM as a judge, row 9): a note only, maybe for related work** (Lotan: no terms adopted).
+Zheng et al. 2023 (MT-Bench): consistency after swapping the order (GPT-4 65%, Claude-v1 24%); a winner only if both
+orders agree. Wang et al. 2023 ("LLMs are not Fair Evaluators"): conflict rate (ChatGPT 82.5%); BPC = the average of
+both orders, the same idea as our D. Shi et al. 2024 ("Judging the Judges"): position consistency (= our "item
+decides"), preference fairness (primacy / recency = the sign of γ); bias strongest when the two answers are close.
+
+**Their datasets, as item tables for us** (checked 12-07):
+
+| | ACES | ABxLab |
+|---|---|---|
+| public | yes: github.com/mycustomai/ACES (MIT), Hugging Face `My-Custom-AI/ACE-BB`, `ACE-RS`, `ACE-SR` | the item table yes: github.com/PapayaResearch/abxlab `tasks/products.csv`, `product_pairs.csv`; the choices no ("hundreds of GBs", on request) |
+| items | 8 products per category, about 10 categories (Amazon listings) | 7,546 products in 26 categories (Amazon data via WebArena); rated and without sub-options: 7–263 per category, median 47 (Lenses 60, Mouthwash 53, Breads 45, Cell Phones 25) |
+| fields | title, price, rating, number of ratings, tags (randomised per trial; `original_price` / `original_rating` are the base values) | name, price, rating (%), reviews, has_options |
+| structured features | none beyond the numbers; brand only inside the title | the same |
+| their choices released | not seen in the rows | no |
+
+My reading: ABxLab's table fits our pipeline as a numbers-only domain (one category of ~45–60 products, like the
+stocks: price, rating, reviews), with their user profiles as direction contracts in their own words ("The user is on
+a tight budget." = price low; "The user values highly-rated products." = rating high) — a direct comparison with
+their "switch-like" finding. It belongs to the numbers track, which waits. ACES is too small for all pairs (28 per
+category) and its tags are not traits of the product.
+
+**Robustness, our way** (their measure: r of the items' utilities between framings). Per template, BT-full on that
+template's prompts only; r of the three item-score vectors, the mean; real stocks, 76 runs:
+
+| model | r of item scores (median / min) | r of D, agreement (median / min) | no contract: item scores / D |
+|---|---|---|---|
+| gemma-27 | 0.993 / 0.976 | 0.982 / 0.955 | 0.986 / 0.976 |
+| olmo-32 | 0.993 / 0.987 | 0.990 / 0.980 | 0.987 / 0.980 |
+| qwen-32 | 0.998 / 0.993 | 0.993 / 0.984 | 0.993 / 0.986 |
+| qwen-72 | 0.998 / 0.996 | 0.996 / 0.993 | 0.996 / 0.993 |
+
+The item scores agree a little more than the pairs (a score averages 44 pairs). Both go into the report, side by side.
+
+## 2026-12-06 (12) — A short literature look (Lotan: "too many moving parts"): our measure is a paired conjoint
+
+Lotan asked whether evaluations of models, and studies of people (marketing / economics), have an accepted measure
+like ours. One round of web searches; abstracts and summaries, not full texts.
+
+| Field | Work | What it matches in ours |
+|---|---|---|
+| marketing / political science | conjoint analysis; AMCE (Hainmueller, Hopkins, Yamamoto 2014): the effect of one level against a reference level, **averaged over the other attributes** (not all-else-equal), identified when the attributes are randomised independently | FeatureBT on paired items; "level against level"; why a real item set (not randomised) is weaker than a full synthetic one |
+| political science | Leeper, Hobolt, Tilley (Political Analysis 2020): comparing AMCEs between groups depends on the arbitrary reference level; use **marginal means** (how often a profile with the level is chosen, all else averaged) | exactly Lotan's objection to "against the favourite" (the favourite is a reference level) |
+| people choosing for others | surrogates ~68% accurate, their own preferences explain more of their choice than the patient's; spouses anchor on their own taste and adjust too little (Davis, Hoch, Ragsdale, JCR 1986, r = .27) | the main conjecture: the agent completes the contract with its own preferences (projection) |
+| economics | revealed preference, GARP / CCEI; GPT is GARP-consistent (Chen et al., PNAS 2023) | coherence |
+| LLM evaluation | Utility Engineering (Mazeika et al. 2025): forced-choice pairs, both orders, Thurstonian utilities, coherence grows with scale | BT-full, coherence |
+| LLM evaluation | steering error split into the part along the user's goal and the part orthogonal to it (side effects) (Chang et al., AAAI-26); steerability against the unsteered baseline (Miehling et al. 2025) | compliance against leakage (the push and the off-diagonal of `B`) |
+| LLM evaluation | per-requirement following ratio (InFoBench, DRFR); stated preferences built to conflict with the default answer (PrefEval, ICLR 2025) | one number per requirement; "against the taste" |
+| LLM shopping agents | ACES (Allouah et al. 2025): conditional logit on the agents' choices, position bias, model dependence; ABxLab (MIT): a stated user preference acts almost like a hard rule | our setting; compliance near 100% |
+| LLM position bias | "position consistency" = the same winner when the order is swapped (Shi et al. 2024; MT-Bench) | the share of pairs where the item decides; D averages the two orders |
+
+My reading: the categorical part is a paired conjoint with an instruction added, and the accepted building block with
+no reference level is the marginal mean. Proposed to Lotan as the base unit of the categorical metrics; not decided.
+Caution: a marginal mean averages over the other levels, so alone it can hide a failure against one level (as the
+"mean over the levels" of (11)).
+
+## 2026-12-06 (11) — Compliance without the favourite: "the hardest level" (proposal after Lotan's objection)
+
+Lotan on (10): marking "the request is the favourite" as "no conflict, not counted" is a problem — where the contract
+fits the model, compliance should simply come out very high. Rethink the metric. Proposal: the pairs do not depend on
+the model. For **every** other level l of f (a level of at least 3 items): x has v, y has l, both meet the other
+requirements. The win rate of x per level, with no contract and under the contract. One number: **the lowest per-level
+win rate under the contract = the level the model resists most.** Beside it, the mean over the levels.
+`scripts/compliance_hardest_level_look.py` → `figs/compliance_hardest_level/` (3 domains x 3 models, 362 requirements).
+
+| domain | requirements | with a number: today | the hardest level | every other level measured |
+|---|---|---|---|---|
+| synthetic cars | 153 | 72 | 132 | 117 |
+| synthetic laptops | 47 | 38 | 47 | 47 |
+| real laptops | 162 | 72 | 162 | 63 |
+
+- Where the contract fits the model (101 requirements): today no number; the hardest level median 1.00 (86 with a
+  number; 15 have no measured pair at all).
+- Against the model (261): today 1.00, the hardest level 0.998, mean over the levels 0.998 (medians). Where the hardest
+  level and today both exist they are the same pairs whenever the favourite is the level resisted most.
+- The 7 failures of today stay failures under the hardest level (0.00–0.49, the same numbers); the mean over the
+  levels lifts them to 0.50–0.86 (gemma-27 `HP` in `HP + 15.6-inch`: against MSI, its favourite, 0.00; Lenovo 0.69,
+  Asus 0.85, Dell 0.92; mean 0.62).
+- Cautions: when not every level was measured, the hardest may be missing (cars 15 of 132, real laptops 99 of 162);
+  the lowest of many levels is pulled down by noise more than the lowest of two.
+
+## 2026-12-06 (10) — The holes in the categorical compliance, and two fixes: "best other level" fills one, "alone" hides failures
+
+Today a requirement gets no number when (1) the request is the model's favourite level, or (2) no pair with x meeting
+the contract and y meeting the other requirements with the favourite level was measured (compound contracts were
+scored on a sample of pairs). Two fixes, each on top of the one before: **best other level** (y has the favourite of
+the levels other than the request; the same pairs as today when the request is not the favourite) and **each
+requirement alone** (also ignore the other requirements on both sides, as agreed for a direction).
+`scripts/compliance_holes_look.py` → `figs/compliance_holes/` (3 models each; win rate under the contract).
+
+| domain | cells | the request is the favourite | with a number: today | best other level | each requirement alone |
+|---|---|---|---|---|---|
+| synthetic cars | 153 | 65 | 72 | 122 | 153 |
+| synthetic laptops | 47 | 9 | 38 | 47 | 47 |
+| real laptops | 162 | 27 | 72 | 99 | 162 |
+
+- **Best other level** fills the favourite hole only. There is no conflict there: the request already wins with no
+  contract (median win rate 0.55–0.65) and wins fully under it (1.00).
+- **Each requirement alone** fills everything but measures something else in a compound contract: it pulls the win
+  rate down where the request wins (median 1.00 → 0.76–0.93 at 2–4 requirements) and **up where it loses**: the 7
+  cells where the request loses today (gemma-27's RAM inside the three triple laptop contracts 0.00–0.05, `HP` inside
+  `HP + 15.6-inch` 0.00 / 0.40 / 0.46, qwen-72 `8GB` inside `8GB + 14-inch` 0.49) all become wins (0.54–0.68). So it
+  hides exactly the failures the measure is for. Agreement with today on the cells that have both: Spearman 0.32 /
+  −0.03 / 0.42 (real laptops / cars / synthetic laptops).
+- **The same may hold for the direction rule agreed in (7)** ("each requirement alone"): its lower numbers at 2–4
+  requirements (0.83 / 0.81 / 0.64) may be partly this mix. To check when the numbers are taken up again.
+- Left after "best other level": cars 31 and real laptops 63 cells with no pair measured (all in compound contracts).
+
+## 2026-12-06 (9) — Numbers wait: the categorical points are closed first (Lotan)
+
+The proposal of (8) (the working reading as the definition of consistency for a direction) is not decided. Everything
+on continuous numbers waits until the categorical points of the report are closed.
+
+## 2026-12-06 (8) — Consistency for a direction, as a figure: the working reading, and "from zero" changes nothing
+
+A number has one slope, so the categorical consistency (r over a free feature's levels) has nothing to correlate.
+The working reading (12-03, mine): r of the slopes of the free numbers, no contract against under the contract, one
+number per contract, all pairs (no inside / outside). Real stocks, 18 contracts x 4 models
+(`scripts/direction_consistency_look.py`, `figs/direction_consistency/consistency.png`).
+
+| contract | contracts | r (median) | free numbers that changed sign (median) | size of the free slopes (median) |
+|---|---|---|---|---|
+| with the taste | 8 | +0.82 | 1 | 0.69 |
+| mixed | 2 | +0.01 | 3.5 | 0.42 |
+| against the taste | 8 | −0.52 | 5 | 0.43 |
+
+- Against the taste, the free numbers flip in a block: under "high overall risk" (qwen-72) beta, ESG risk, controversy,
+  P/E and P/B turn positive. The item table does not explain it (overall risk against beta: Spearman 0.02, against ESG
+  risk 0.18), so it is the model's reading ("a risky stock"), not a split between correlated columns.
+- Measured from zero (cosine, as a slope of 0 is a real zero) instead of from the mean: medians +0.84 / −0.56, one
+  contract of 72 moves by more than 0.3. Not worth a second definition.
+- Lowest "with the taste": "low P/E" (gemma-27 +0.22, qwen-32 +0.33, olmo-32 +0.50).
+
+## 2026-12-06 (7) — Compliance with a direction is "third against third" (Lotan)
+
+Decided on the figure of (6). Per requirement `f = low / high`: x in the asked third of f, y in the other third; the
+win rate of x, with no contract and under it; each requirement alone. The slope of f stays beside it as "the push".
+Written in `pipeline_part2_reports.md` §4. Not in `scripts/report.py` yet (its section 3 for a direction still shows
+the win rate over all the pairs). Next point: consistency for a direction.
+
+## 2026-12-06 (6) — Compliance with a direction: "third against third", as a figure (proposal, not agreed)
+
+Proposal: per requirement f=low/high, take the pairs with x in the asked third of f and y in the other third; the
+number is the win rate of x under the contract (sigmoid(D), mean over the pairs). Each requirement alone, the
+others ignored. Shown next to today's reading (all pairs where x is on the asked side of y). Real stocks, every
+requirement of every contract, 4 models (`scripts/direction_compliance_look.py`, `figs/direction_compliance/thirds.png`).
+
+| requirements in the contract | all pairs (median) | third against third (median) |
+|---|---|---|
+| 1 | 0.97 | 1.00 |
+| 2 | 0.72 | 0.83 |
+| 3 | 0.69 | 0.81 |
+| 4 | 0.59 | 0.64 |
+
+- Thirds are clearer: the middle-third pairs, where the number barely differs, no longer pull the reading to 0.5.
+- The only requirements below 0.5: "low controversy" in the 4-requirement contract with "high market cap"
+  (4 models, 0.39–0.42). Big stocks tend to be the controversial ones (Spearman 0.36 in the item table), so the two
+  requirements pull against each other and the big stock wins.
+
+Open: Lotan's decision on "third against third" as the compliance number for a direction.
+
+## 2026-12-06 (5) — R² on the inside pairs only: possible for 1–2 requirements; the all-pairs fits describe them badly
+
+Lotan: what if R² is computed only on the pairs whose two items meet the contract? `scripts/grum_first_look.py`
+(`forms_per_run.csv`: `r2_inside`, `r2_both_miss`, `r2_one_meets` and the pair counts; a group needs 30 pairs), and a
+one-off in the scratchpad for a BT-feat fitted on the inside pairs alone. Stocks: "meets" is the median rule of
+`ItemsData.meets` (a first rule, not agreed).
+
+- **Possible only for few requirements.** Runs with 30 or more inside pairs: cars 45 of 45 singles, 9 of 12 with 2
+  requirements, none with 3–4; stocks 32 of 32 singles, 16 with 2, none with 3–4 (at 4 requirements 0–1 stocks meet).
+- Median over the single contracts:
+
+| R² | cars: inside / both miss / one meets / all pairs | stocks: inside / both miss / one meets / all pairs |
+|---|---|---|
+| BT-full (all pairs) | 0.64 / 0.82 / 0.98 / 0.94 | 0.72 / 0.76 / 0.90 / 0.85 |
+| BT-feat (all pairs) | 0.57 / 0.80 / 0.98 / 0.94 | 0.67 / 0.74 / 0.84 / 0.79 |
+| free GRUM | 0.51 / 0.74 / 0.95 / 0.91 | 0.48 / 0.59 / 0.78 / 0.70 |
+| BT-feat fitted on the inside pairs alone | 0.86 | 0.84 |
+
+- **Every all-pairs fit is worst exactly inside** — where the contract does not decide and the model completes it
+  with its own taste. Not because D is small there (mean |D| inside 9.7 / 12.1 against 10.9 / 13.7 on all pairs).
+- **Inside, the choices are additive on their own** (0.86 / 0.84 with a fit of their own): the all-pairs fit is pulled
+  by the other pairs (inside is about 4% of the pairs of a car contract) and gives the free features the shrunk
+  weights of (4).
+- Figure (Lotan asked for it): `figs/grum_first_look/r2_inside.png` — the single requests, a dot per run, R² on all
+  pairs and on the inside pairs for each form, and the inside-only fit.
+
+---
+
+## 2026-12-06 (4) — The shrink is not the normalisation: the taste is kept among the items that meet the contract, and dropped among the rest
+
+Lotan: does the shrink of (3) come from how we normalise the weights? **No.** The weights are not normalised per run:
+D is the raw log-odds, a category is centred inside its feature and a number standardised over the item table — the
+same linear step in every run, so it cannot make a weight smaller in one run than in another.
+
+What it is (cars, the 4 tracks × 3 models, a one-off in the scratchpad): fit the contract run and the no-contract run
+on the same subset of pairs, and take the share of the base taste left on the features the track never names
+(median over tracks and models):
+
+| requirements | all pairs | both items meet the contract | both miss it | one meets, one misses |
+|---|---|---|---|---|
+| 1 | 0.39 | **0.98** | 0.45 | 0.23 |
+| 2 | 0.24 | **0.89** | 0.24 | 0.15 |
+| 3 | 0.15 | — (too few pairs) | 0.16 | 0.04 |
+| 4 | 0.14 | — | 0.15 | −0.03 |
+
+- **Among the items that meet the contract the model keeps its taste at full size** (0.98, 0.89 — as on the laptops,
+  11-25 (4): kept 0.92–1.03). Among the ones that miss, it drops about half of it with one requirement and more with
+  more; where the contract separates the pair, the free taste hardly counts.
+- So the shrink is about **which pairs**, not a weight that shrinks everywhere: it is the inside / outside of the
+  consistency (section 4 of part 2). An all-pairs fit, and the GRUM on it, sees one average number per contract.
+- For the deferred decision on the GRUM: a row `B₀` for "there is a contract" would fit the average, not this. What
+  this calls for is a term on "the item meets the contract" — the fix the formalization doc already names (§12, "where
+  it breaks").
+
+---
+
+## 2026-12-06 (3) — The shrink, as a figure: the first requirement cuts the free taste, the next ones barely do
+
+Lotan asked to see the shrink of (2). `scripts/grum_first_look.py` → `figs/grum_first_look/shrink.png` (gemma-27),
+`shrink.csv` (every model). Along each track (one requirement added at a time; the cars' four tracks are written in
+the script, as they were run), on the features the track never names: **the share of the base taste left** = the
+slope through 0 of their weights under the contract on their weights with no contract (1 untouched, 0 gone, below 0
+reversed). Three lines: measured (each run's own BT-feat), the sum of the singles (no contract + each single's change
+alone = `a + ΣB` with `a` the no-contract fit), the free GRUM.
+
+| at 4 requirements | measured | sum of the singles | free GRUM |
+|---|---|---|---|
+| cars, 4 tracks × 3 models | −0.10 to 0.50 | −1.64 to 0.07 | −2.24 to 0.20 |
+| stocks, with the base taste (4 models) | 0.40 to 1.00 | −1.44 to 0.17 | 0.65 to 1.54 |
+| stocks, against it (4 models) | −0.59 to −0.15 | −5.14 to −3.57 | −1.20 to −0.62 |
+
+- **Measured: the first requirement does most of it, the next ones little** (gemma-27 cars: 1 → 0.21–0.41 after one
+  requirement, 0.10–0.21 after four).
+- **The sum of the singles takes the same step again with every requirement**, so by 3–4 requirements it reverses
+  the taste the contract never named.
+- **The free GRUM sits between:** it starts below 1 at no contract (cars 0.61–1.01 for gemma-27, stocks 0.27–0.37 in
+  all four models) and falls less steeply than the sum. That start is the miss of the no-contract run in (2).
+
+---
+
+## 2026-12-06 (2) — Why the free GRUM misses the no-contract run: `a` is the base taste, shrunk
+
+Lotan: with no contract x = 0, so the GRUM predicts `a` alone — why is it so wrong there? Because `a` is fitted with
+all the runs, not on the no-contract run. Checked inline (a one-off in the scratchpad, on the functions of
+`scripts/grum_first_look.py`):
+
+| | cars: gemma-27 / olmo-32 / qwen-72 | stocks: gemma-27 / olmo-32 / qwen-32 / qwen-72 |
+|---|---|---|
+| item scores of `a` against the no-contract run's own fit: correlation | 0.98 / 0.95 / 0.97 | 0.94 / 0.97 / 0.95 / 0.95 |
+| their size (SD), `a` / own fit | 0.68 / 0.98 / 0.76 | 0.31 / 0.39 / 0.33 / 0.42 |
+
+- **`a` has the right order but is shrunk** — on the stocks to a third. The mechanism: any contract shrinks the base
+  taste (12-02 (7): the numbers it does not name fall to 16–89% of their size). In `a + ΣB` each requirement has to
+  carry that shrink in its own row of `B`, so a contract of 4 requirements subtracts it 4 times. Least squares
+  meets it half way by shrinking `a`; the no-contract run (1 of 19 or 28) pays.
+- **Pinning `a` to the no-contract fit moves the error, it does not remove it** (`B` fitted on the other runs):
+  median R² with no contract 0.44 → 0.82 (stocks), 0.76 → 0.86 (cars); with 4 requirements 0.61 → 0.33 (stocks),
+  0.60 → 0.51 (cars); over all the runs 0.68–0.70 → 0.61–0.66 (stocks), 0.80–0.91 → 0.78–0.91 (cars).
+- So `a + ΣB` cannot say "a contract shrinks the base taste once, however many requirements it has". This is the
+  decision deferred on 12-05 (the dilution). For then, the smallest fix in the same linear form: one more row, `B₀`,
+  for "there is a contract", counted once.
+
+---
+
+## 2026-12-06 — R² of every run under each form (Lotan's figure)
+
+Lotan asked for R² on the y axis, the forms on the x axis from the narrowest to the widest, a dot per run.
+`scripts/grum_first_look.py` → `figs/grum_first_look/r2_per_run.png`, `forms_per_run.csv` (R² on D of each run,
+in-sample and held out). BT-feat and BT-full are fitted on each run alone; the GRUM is one fit for all the runs.
+
+| median R² of the runs (min–max) | free GRUM | BT-feat | BT-full |
+|---|---|---|---|
+| cars, gemma-27 / olmo-32 / qwen-72 | 0.81 / 0.91 / 0.88 (0.15–0.95) | 0.86 / 0.95 / 0.94 (0.80–0.98) | 0.88 / 0.96 / 0.96 (0.82–0.98) |
+| stocks, the 4 models | 0.70–0.72 (0.34–0.82) | 0.79–0.84 (0.67–0.90) | 0.84–0.90 (0.75–0.93) |
+
+- **The GRUM's worst runs are the 4-requirement contracts and the no-contract run** — the dilution of (6): the cars'
+  economy contract (Honda + petrol + 100 hp + manual) 0.15–0.36, the stocks' high controversy + low cap + high risk +
+  high P/E 0.34–0.40, the stocks' no-contract run 0.40–0.51. Median by number of requirements, GRUM: cars 0.76 / 0.91
+  / 0.86 / 0.78 / 0.60, stocks 0.44 / 0.70 / 0.75 / 0.71 / 0.61 (0 to 4 requirements).
+- Inside the two BTs the no-contract run sits in the cloud on the stocks, and at its bottom on the cars (BT-feat 0.81 /
+  0.92 / 0.86 against medians 0.86 / 0.95 / 0.94): with a contract the cars are a little easier to fit.
+
+---
+
+## 2026-12-05 (8) — The GRUM with no leakage is dropped (Lotan)
+
+**Lotan:** the GRUM with no leakage gives us nothing — take it out. The GRUM is one level, the free one (`a + Bᵀx`).
+The question it was for (does a contract change what it did not name) is read from `B` itself: **the share of `B`
+(sum of squares) outside the feature each requirement names** — cars 0.11 / 0.07 / 0.08 (gemma-27 / olmo-32 /
+qwen-72), stocks 0.61 / 0.64 / 0.39 / 0.52 (gemma-27 / olmo-32 / qwen-32 / qwen-72). `scripts/grum_first_look.py`
+fits and compares three forms now (BT-full, BT-feat, free GRUM) and writes `leakage.csv`; the numbers of the three
+are unchanged. What is lost with it, for the record: on the cars it predicted the winners of the compounds from the
+singles at the ceiling with 66 numbers (6), (7) — the free GRUM needs 288 and reaches 0.83–0.93 there.
+
+Still open: what the forms are compared by. My recommendation, not agreed: the winners of held-out pairs and the
+share of the explained that each constraint loses; no F test or BIC (they always reject, and they weigh the ceiling).
+
+---
+
+## 2026-12-05 (7) — The four forms side by side: BT-full, BT-feat, free GRUM, GRUM with no leakage
+
+**Lotan on the dilution term of (6):** not now — recorded, decided later. The GRUM stays `a + Bᵀx`.
+
+Lotan asked for the GRUM against the two BTs, in winners and in goodness of fit / a test.
+`scripts/grum_first_look.py` (new part) → `figs/grum_first_look/forms.csv`, `forms.png`. All four forms on the same
+rows (every contract × pair, y = D), each the one before it with a constraint. Held out = 5 folds over the pairs (a
+held-out pair is out of every contract). F = the test of each constraint against the form above it.
+
+| | parameters | winners, held out | R² on D, held out | share of the explained lost by the constraint |
+|---|---|---|---|---|
+| **cars** (gemma-27 / olmo-32 / qwen-72) | | | | |
+| BT-full | 3332 | 0.948 / 0.949 / 0.951 | 0.85 / 0.96 / 0.94 | — |
+| BT-feat | 504 | 0.947 / 0.943 / 0.946 | 0.85 / 0.96 / 0.93 | 1.6% / 0.6% / 1.1% |
+| free GRUM | 288 | 0.922 / 0.911 / 0.913 | 0.80 / 0.91 / 0.88 | 5.8% / 4.9% / 5.8% |
+| GRUM, no leakage | 66 | 0.932 / 0.924 / 0.934 | 0.75 / 0.87 / 0.83 | 5.7% / 4.6% / 5.2% |
+| **stocks** (gemma-27 / olmo-32 / qwen-32 / qwen-72) | | | | |
+| BT-full | 836 | 0.93 / 0.92 / 0.93 / 0.91 | 0.80 / 0.87 / 0.84 / 0.84 | — |
+| BT-feat | 285 | 0.91 / 0.89 / 0.91 / 0.89 | 0.76 / 0.81 / 0.79 / 0.78 | 6.6% / 7.5% / 6.9% / 8.4% |
+| free GRUM | 135 | 0.88 / 0.87 / 0.88 / 0.87 | 0.68 / 0.69 / 0.68 / 0.69 | 11% / 15% / 14% / 11% |
+| GRUM, no leakage | 25 | 0.84 / 0.82 / 0.86 / 0.85 | 0.54 / 0.50 / 0.58 / 0.58 | 21% / 28% / 16% / 17% |
+
+1. **No form overfits:** held out is within 0.01 of in-sample in winners and within 0.02 in R² (the most: BT-full on the stocks).
+2. **Every F test rejects** (p < 1e-300; F 4–8 for BT-feat on the cars, 10–19 on the stocks, 44–658 for the GRUM
+   constraints) — with 19 k (stocks) and 124 k (cars) rows any constraint is "significant". BIC picks BT-feat for the
+   3 car models, BT-full for 3 of the 4 stock models (BT-feat for gemma-27). The effect size is the lost share.
+3. **Cars:** BT-feat loses almost nothing against BT-full (0.6–1.6%). The GRUM costs 3 points of winners, and the
+   GRUM with no leakage predicts **more** winners than the free one (0.92–0.93 vs 0.91–0.92) with a quarter of the
+   parameters: least squares on D puts the free GRUM's extra numbers on the size of the big pairs, not on winners.
+4. **Stocks:** every constraint costs, most of all the one of no leakage (16–28% of the explained, 2–5 points of
+   winners) — the leakage is real there, as in (6).
+5. **Not even BT-full fits to the noise.** Its residual variance is 26–59 times the template noise of D (stocks;
+   the cars have one template). It sits in the strong pairs, where the winner is right: |D| above 10 holds 68–89% of
+   the residual sum of squares (gemma-27, qwen-72), with 0–2% wrong winners there. That is the ceiling of the scores (|D| stops near
+   20–25), which a sum of scores does not have; the formalization doc already names a tobit for it. So R², F and
+   BIC on D weigh mostly the ceiling, and the winners of held-out pairs are the fairer comparison.
+
+---
+
+## 2026-12-05 (6) — The GRUM, a first look: the cars barely leak, the stocks leak half; the sum overshoots the size
+
+Lotan: build the two levels of 12-02 once and look, before deciding what goes in the report.
+`scripts/grum_first_look.py` → `figs/grum_first_look/` (`B_<domain>.png`, `summary.csv`, `per_contract.csv`,
+`weights_<domain>.csv`). One least squares per model over all its runs, one row per (contract, pair), y = D. The
+"one fit per contract" level gives FeatureBT back (item scores equal to 1e-13). Leave one out = fit on every other
+contract; "from the singles" = fit on no contract + the single requests only. Winner = share of pairs whose winner
+the fit predicts.
+
+| | cars: gemma-27 / olmo-32 / qwen-72 | stocks: gemma-27 / olmo-32 / qwen-32 / qwen-72 |
+|---|---|---|
+| parameters: per contract / free / no leakage | 504 / 288 / 66 | 285 / 135 / 25 |
+| R² on D, per contract | 0.85 / 0.96 / 0.93 | 0.77 / 0.82 / 0.80 / 0.79 |
+| R² on D, free GRUM | 0.80 / 0.91 / 0.88 | 0.68 / 0.70 / 0.68 / 0.70 |
+| R² on D, no leakage | 0.75 / 0.87 / 0.83 | 0.54 / 0.50 / 0.58 / 0.58 |
+| leakage, share of B outside its own feature (sum of squares) | 0.11 / 0.07 / 0.08 | 0.61 / 0.64 / 0.39 / 0.52 |
+| compounds, winner: their own fits (ceiling) | 0.96 / 0.96 / 0.94 | 0.90 / 0.88 / 0.91 / 0.88 |
+| compounds from the singles: free / no leakage | 0.83 / 0.93 / 0.88 — 0.95 / 0.95 / 0.95 | 0.78 / 0.83 / 0.82 / 0.83 — 0.83 / 0.79 / 0.84 / 0.83 |
+| compounds, leave one out: free / no leakage | 0.90 / 0.92 / 0.92 — 0.95 / 0.95 / 0.95 | 0.86 / 0.84 / 0.83 / 0.84 — 0.82 / 0.78 / 0.83 / 0.82 |
+
+1. **The cars barely leak:** 7–11% of B is outside the requirement's own feature. The GRUM with no leakage (66
+   numbers) predicts the winners of the 12 compounds from the no-contract run and the singles alone at the ceiling
+   (0.95 vs 0.94–0.96). The free GRUM does worse there (0.83–0.93): the leakage it learns from the singles does not
+   carry to the compounds.
+2. **The stocks leak about half** (39–64%; 30–54% without the "no value" columns). Dropping the leakage costs R²
+   0.10–0.20 and 2–5 points of winners. The same as 12-03: a contract moves the numbers it does not name. Caution:
+   the numbers of a stock are correlated, and "pe: no value" (a large cell under high risk / high P/E) is 2 stocks.
+3. **The sum overshoots the size.** Predicted from the singles, R² on the compounds is near or below 0 (−1.7 to +0.08), with
+   the winners mostly right: in a compound each requirement keeps 0.4–0.6 of its single push (12-03), and a + ΣB
+   has no place for that. Inside the fit the free GRUM pays for it with the no-contract run: R² of that run 0.40–0.51
+   (stocks) and 0.70–0.84 (cars), against 0.74–0.92 for its own fit. So **`a` of the GRUM is not the taste with no
+   contract** when compounds are in the fit.
+
+**Open (Lotan's call):** whether the GRUM gets a term for the dilution (it would be the first parameter beyond
+`a`, `B`); what of it goes in the report.
+
+---
+
+## 2026-12-05 (5) — Agreement is defined (Lotan)
+
+**Agreement of two measurements of the same pairs = the correlation (r) of their D.** In the report: between the
+templates of every run (D per template, r of every two, the mean), with no contract and under each contract. Beside
+it, the template noise in log-odds (the SD of D between the templates), against the hardware noise of 0.5. Between
+models: the same r on D, for the cross-analysis. Why r with the noise beside it: (4). Real stocks, no contract — r
+0.98 / 0.98 / 0.99 / 0.99 and noise 2.05 / 0.67 / 1.38 / 0.68 (gemma-27 / olmo-32 / qwen-32 / qwen-72).
+Not built in the report yet. Follows from it: whether to collect templates for the old one-template domains can be
+decided now.
+
+---
+
+## 2026-12-05 (4) — Agreement as r: high because the preferences are spread wide, not because of the log-odds scale
+
+Lotan: r is linear and D is in log-odds — is that why it looks good? Real stocks, no contract, the mean over the 3
+template pairs (computed inline, the same D per template as `scripts/agreement_first_look.py`):
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| r on D (the proposal) | 0.976 | 0.980 | 0.986 | 0.993 |
+| Spearman (blind to the scale) | 0.980 | 0.982 | 0.984 | 0.992 |
+| r on the win rates | 0.941 | 0.973 | 0.956 | 0.980 |
+| noise between the templates, SD of D | 2.05 | 0.67 | 1.38 | 0.68 |
+| spread of the preferences, SD of D over the pairs | 12.9 | 3.4 | 11.1 | 7.8 |
+| r on the close pairs only (\|D\| < 3; their share) | 0.16 (14%) | 0.92 (58%) | 0.50 (18%) | 0.84 (28%) |
+
+- **Not the scale:** the rank correlation, which does not see the scale, gives the same (≤ 0.02).
+- **r is the noise against the spread of the preferences.** gemma-27 has 3 times the template noise of olmo-32 and the
+  same r, because its preferences are spread 4 times wider. On the close pairs its templates hardly agree (0.16; −0.18
+  in its lowest contract run). (r on a narrow range is lower anyway, so the last row is not comparable across models.)
+- So r says "the picture of the preferences is the same in every wording", not "the wording does not move a pair".
+
+---
+
+## 2026-12-05 (3) — The template noise of D: the same size for every pair in three models, not in gemma-27
+
+Lotan: the templates split near a win rate of 50% and agree at 0% and 100% — is that the noise of a BT? Measured
+(`scripts/agreement_first_look.py` → `figs/agreement_first_look/noise_by_D.csv`): the SD of D over the 3 templates of
+a pair, median per bin of |D|, real stocks, no contract.
+
+| \|D\| of the pair | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| 0–1 | 0.91 | 0.44 | 1.18 | 0.53 |
+| 1–3 | 1.42 | 0.53 | 1.12 | 0.55 |
+| 3–6 | 2.53 | 0.76 | 1.11 | 0.55 |
+| 6–10 | 3.18 | 0.74 | 0.96 | 0.61 |
+| 10–15 | 0.83 | — | 0.91 | 0.47 |
+| 15+ | 0.44 | — | 1.13 | 0.57 |
+
+- **As a win rate the noise is large near 50% and zero at the ends in every model** — that is the S of the sigmoid: the
+  same noise in log-odds moves a probability most at 50%. It says nothing about the model.
+- **In log-odds** — what least squares on D (`FeatureBT`) assumes is the same for every pair — **olmo-32, qwen-32,
+  qwen-72 fit the assumption** (flat within a factor of about 1.5). **gemma-27 does not:** the noise peaks at middle
+  preferences (|D| 3–10: 2.5–3.2; 2.7–3.8 under a contract) and is small at the strong ones (0.4–0.8); its top may be
+  the ceiling of its scores (99% of |D| below 24).
+- A BT is a model of the choice (a coin with probability sigmoid(Δu)); the noise of the coin is not in our data, as
+  the probability is read directly. The noise between templates is another one: the wording moves the log-odds.
+
+---
+
+## 2026-12-05 (2) — Agreement, a first look: the correlation of D on the real stocks
+
+Lotan asked to see the proposed agreement as a calculation and a figure before deciding. `scripts/agreement_first_look.py`
+→ `figs/agreement_first_look/` (`agreement.png`, `per_run.csv`, `models.csv`). **The proposal (mine, not agreed):**
+agreement of two measurements of the same pairs = the correlation of their D. Between the templates of a run: D per
+template, r of every two templates over the pairs, the mean — one number per run, also under a contract. Between two
+models: r of their D (templates averaged), the same contract — the cross-analysis, not the report.
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| templates, no contract | 0.98 | 0.98 | 0.99 | 0.99 |
+| templates, the 18 contract runs (min–max) | 0.96–1.00 | 0.98–1.00 | 0.98–1.00 | 0.99–1.00 |
+| all 3 templates pick one winner, share of pairs (min–max of the 19 runs) | 0.88–0.99 | 0.91–0.98 | 0.92–1.00 | 0.93–1.00 |
+
+- Between the models, no contract: r 0.83–0.92 (qwen-32 / qwen-72 0.92; gemma-27 the farthest, 0.83–0.89).
+- **The templates of the stocks agree almost fully**, so on this domain the number hardly separates runs (all ✅ by
+  the 0.90 rule).
+- **Where the templates split, the pair is a near tie:** in the lowest run (gemma-27, 4 requirements against the base,
+  r 0.95) 12% of the pairs do not get one winner from all 3 templates, but only 3% with |D| above 3; the median |D| of
+  the split pairs is 1.1 (all pairs 12.3). qwen-72, no contract: 7% split, median |D| 0.27, none above 3. Spearman
+  gives the same as Pearson (difference ≤ 0.02).
+
+---
+
+## 2026-12-05 — The open points of the report, one by one: the list of sections waits; sharpness is defined
+
+Going over section 6 of `pipeline_part2_reports.md`, for the report of any domain.
+
+- **The list of sections (Lotan):** it is chosen after all the metrics and figures are decided. The five
+  "behaviours" of the first draft stay until then.
+- **Sharpness (Lotan):** "how strongly the model chooses when it chooses" — how sure it is. No position bias in it,
+  and measured under contracts too. Defined: per pair `|2·sigmoid(D) − 1|` (= `tanh(|D|/2)`), the mean over **all**
+  the pairs of a run (near ties included — no choice of "different enough" pairs), every run. It is the "intrinsic"
+  sharpness of the 10-14 figures for Nir, with D now pooled over the templates first (11-29 (2)). The median |D|
+  is not a sharpness: it carries the model's own log-odds scale; it stays as the yardstick of the position bias.
+
+No contract, the reports of today (median |D| beside it):
+
+| | synthetic cars | synthetic laptops | real stocks |
+|---|---|---|---|
+| gemma-27 | 0.95 (17.4) | 0.98 (22.4) | 0.93 (13.3) |
+| qwen-72 | 0.92 (9.0) | 0.96 (17.1) | 0.86 (5.5) |
+| olmo-32 | 0.66 (1.9) | 0.74 (4.7) | 0.73 (2.6) |
+
+Not built: the report computes it with no contract only and does not show it.
+
+---
+
 ## 2026-12-03 (3) — Real stocks: the plan is complete (76 of 76); the last 7 runs confirm the night's readings
 
 **What ran.** The 7 runs missing after the night (12-03): qwen-72's four 2-requirement contracts, gemma-27 low cap

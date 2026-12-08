@@ -70,7 +70,8 @@ item in slot 1 minus that of the item in slot 2 (+1 at a level the first item ha
   never run**. The gap between the two is "how far are contracts from adding up over requirements".
 - **Inside `B` sits the conjecture.** `B` splits into blocks: a requirement on a feature against the weights of the
   same feature (the push), and against the weights of the other features (leakage). "The model completes the
-  contract with its own preferences" = the leakage blocks are zero. Full detail: `docs/grum_formalization.md`.
+  contract with its own preferences" = the leakage blocks are zero. **It is read from `B` itself** (12-05): the share
+  of `B` (sum of squares) outside the feature each requirement names. Full detail: `docs/grum_formalization.md`.
 
 Parameters, on the synthetic laptops (45 items, 8 weights, 19 contracts made of 8 requirements), without the γ's:
 
@@ -79,7 +80,6 @@ Parameters, on the synthetic laptops (45 items, 8 weights, 19 contracts made of 
 | BT-full | 44 | 836 |
 | BT-feat | 8 | 152 |
 | GRUM, free: one row of `B` per requirement | — | 8 + 8 × 8 = 72 |
-| GRUM with no leakage: a requirement moves only the weights of its own feature | — | 28 |
 
 What each comparison answers (the whiteboard of 11-18: "BT-full vs BT-lin", "BT_z ∀z vs GRUM", "efficiency, OOD,
 vs expressivity"):
@@ -88,14 +88,14 @@ vs expressivity"):
 |---|---|
 | BT-full against BT-feat | do the preferences add up over features? |
 | BT-feat per contract against GRUM | do contracts add up over requirements — can one model stand for all the conditions, with fewer runs and pairs, and predict a contract it never saw? |
-| GRUM with leakage against GRUM without | does a contract change what it did not name? (the conjecture) |
+| the leakage blocks of `B` (their share of `B`) | does a contract change what it did not name? (the conjecture) |
 
 Decisions:
 
 | Decision | Detail | When |
 |---|---|---|
 | **One BT fit: `FeatureBT`** (`src/bt.py`) | OLS on the margins. BT-feat = `FeatureBT` on the features, BT-full = `FeatureBT` on the item id. Every other BT fit was deleted so that no other fit is run on the data by mistake. Do not add another. | 11-28 (4) |
-| **The GRUM is built in two nested levels** | free (`w = a + Bᵀx`) and with no leakage (the same, with `B` in blocks by feature). Both are least squares on all the runs of a model. Free against no leakage is the test of the conjecture. **ρ, σ, κ are not used** (Lotan). Not built yet. | 12-02 |
+| **The GRUM is one level, the free one** | `w = a + Bᵀx`, least squares on all the runs of a model. **ρ, σ, κ are not used** (Lotan, 12-02). **The second level of 12-02, with no leakage (`B` in blocks by feature), is dropped** (Lotan, 12-05: it gives us nothing); the leakage is read from `B` (its share outside the named feature: cars 7–11%, stocks 39–64%). **First look 12-05** (`scripts/grum_first_look.py`, progress 12-05 (6)): the cars barely leak, the stocks leak half; `a + ΣB` overshoots the size of a compound (dilution), so `a` is pulled away from the no-contract taste. **A term for the dilution: not now** (Lotan, decided later). The forms side by side (12-05 (7)): no form overfits; every F test rejects (19–124 k rows), so the effect size is the share of the explained lost; the misfit of every form sits in the strong pairs (the ceiling of the scores), so held-out winners are the fair comparison (my recommendation, not agreed). Not in `src/`, not in the report. | 12-02, 12-05 (8) |
 | **GRUM is where the research goes** | one fit for all the contracts of a model. **Not in the report yet, and it has no agreed code:** `Notebooks/GRUMish/` is a "structured" version with the parameters ρ, σ, κ that one session invented — Lotan does not know if we will use them. The plain form above (`a`, `B`, least squares) is the reference. | 12-01 (14) |
 | Position bias | one number, γ (the intercept), shown as one bar named `pos. bias` in the weights figure. Not a two-level "feature". | 11-23 |
 | Weights figure | blocks ordered by range, levels ordered inside a block. Lotan: this one is good. | 11-23 |
@@ -124,9 +124,13 @@ predicts, the pairs where the item decides). Only the position bias itself is co
 | **D of a pair** | one number per pair: `(M[i, j] − M[j, i]) / 2`, the templates averaged first. The same pooling as `FeatureBT`. D per (pair, template) is used for one question only — do the templates agree. | 11-29 (2) |
 | **win rate** of x over y | `sigmoid(D[x, y])`. The orders and the templates are averaged first (in log-odds), then it is turned into a probability. A set of pairs gets the mean. Not the mean of the two orders' probabilities (the pos. bias gets in), not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
 | **compliance** | "level against level". Per requirement `f = v` of a contract: x meets the whole contract, y meets the other requirements and has the model's favourite level of f (highest no-contract weight). The number is the mean `D[x, y]`, with no contract and under it; the win rate on the same pairs beside it. A contract with several requirements gets one number per requirement. | 11-24 (3), report 11-28 (6) |
+| **compliance with a direction** | "third against third". Per requirement `f = low / high` of a contract: x in the asked third of the items on f, y in the other third (the middle third is not used); every such pair. The number is the win rate of x, `sigmoid(D)` averaged over the pairs, with no contract and under it. Each requirement alone: the other requirements of the contract are ignored. A contract with several requirements gets one number per requirement. The slope of f before and under the contract stays beside it, as "the push". | 12-06 |
 | **consistency** | per contract with one requirement: fit `FeatureBT` without and with the contract; for every feature the contract does not name, the correlation of its weights; the mean over those features. **Inside** = fitted on the items that meet the contract, **outside** = on the rest. | 11-25 (8), report 11-27 (2) |
-| **coherence** | the share of the pairs whose winner (sign of D) agrees with the order of the items' BT scores (BT-full). | 11-28 (5) |
-| template agreement | belongs to the **agreement** family (with agreement between models), not beside every number. Must be computed per run, also under a contract — that is where the templates split. | 11-29 (2) |
+| **coherence** (umbrella, 12-07) | as in Utility Engineering (Mazeika et al. 2025): not one number — preferences that are complete and transitive and that a utility model fits. Read from three numbers: **pairs-contradictions**, **cycles**, and sharpness (completeness). | 12-07 |
+| **pairs-contradictions** (was "coherence", renamed 12-07 by Lotan: not "accuracy", it confuses) | the share of the pairs whose winner (sign of D) **contradicts** the order of the items' BT scores (BT-full) = 1 − the old coherence. 0 = no pair against the order. On pairs held out of the fit it is 1 − their "test accuracy"; today it is on the fitted pairs. | 11-28 (5), 12-07 |
+| **cycles** (to add, 12-07) | the probability of a cycle (A > B > C > A) among random triads of items, signs of D. Utility Engineering: under 1% for the largest models. | 12-07 |
+| **sharpness** | how sure the model is when it chooses. Per pair `\|2·sigmoid(D) − 1\|` (= `tanh(\|D\|/2)`): 0 at a win rate of 50%, 1 near 0% or 100%. The number is the mean over **all** the pairs of a run, the near ties included (Lotan: no choice of "different enough" pairs). No position bias in it (D cancels the slot). Every run: with no contract and under each contract. | 12-05 |
+| **agreement** | one family (11-29 (2)): do two measurements of the same pairs say the same. The number is **the correlation (r) of their D over the same pairs**. **Between the templates of a run** (the report): D per template, r of every two templates, the mean — one number per run, with no contract and under each contract. Beside it, **the template noise in log-odds**: the SD of D between the templates (the root of the mean variance over the pairs), against the hardware noise of 0.5. **Between models**: r of their D (templates averaged), the same contract — the cross-analysis, not the report. | 12-05 |
 
 Why these, in one line each:
 - Log-odds, not Δp: Δp squashes everything to 1 once the margin passes about 6 (11-24).
@@ -135,6 +139,36 @@ Why these, in one line each:
   where the model does not comply; 11-23).
 - Mean probability hid a weak spot: gemma-27 on the laptops was 96.5% and is 77% level against level (11-28 (6)).
 - BT weights are relative inside a feature, so the consistency compares their **order** (correlation), not their size (11-27).
+- Agreement as r, with the noise beside it: r does not depend on a model's scale, so models compare; but it is the
+  noise against the spread of the preferences — gemma-27 has 3 times the template noise of olmo-32 and the same r
+  (stocks: 2.05 vs 0.67, r 0.976 vs 0.980). The noise in log-odds shows how much the wording moves one pair (12-05).
+- Sharpness in probability, not log-odds: D 6 and D 20 are the same certainty (0.995 and 1.00), and |D| carries the
+  model's own scale (olmo up to about 10, qwen 23–26). The median |D| stays only as the yardstick of the position
+  bias (section 1: γ against the typical preference, in the same units) (12-05).
+
+**Terms taken from the literature** (Lotan, 12-07; progress 12-07). Use these words in the report and the thesis:
+
+| Term | Meaning here | From |
+|---|---|---|
+| forced choice | the prompt: two options, the answer is one label | Utility Engineering |
+| stated preference | phase 1 (asking which is preferred); revealed = phase 2 (acting). The same split as theirs. | Utility Engineering |
+| random utility model (RUM) | the family name of our fits: BT (logistic), and GRUM | Utility Engineering, McFadden |
+| test accuracy | accuracy on pairs held out of the fit (to report next to the in-sample one; the fair comparison of the forms) | Utility Engineering |
+| completeness | read from **sharpness**: their proxy is the mean confidence, max(p, 1 − p) = (1 + sharpness) / 2. The name sharpness stays. | Utility Engineering |
+| robustness | their r of the items' utilities between framings. Ours stays agreement (r of D over pairs); the r of the item scores between templates goes beside it (stocks, 76 runs: median 0.993–0.998 against 0.982–0.996 on D). | Utility Engineering |
+| utility convergence | agreement between models (cosine of the utility vectors) — the cross-analysis | Utility Engineering |
+| part-worth, attribute importance | the weights of FeatureBT; the range of a feature's weights (the order of the weights figure) | conjoint analysis |
+
+**Worth taking, not decided** (12-07; one line each, details in progress 12-06 (12), 12-07):
+- conjoint's **marginal mean** as the base unit of the categorical metrics (no reference level; Leeper, Hobolt, Tilley 2020) — the next step on compliance.
+- the **edge sampling** of Utility Engineering (a random regular graph, then the close and little-sampled pairs) — for the Sampler.
+- **projection against inference** (choosing for others): the free features stay as the model's own taste (projection) or move to fit the type of user the contract implies (inference, as the stocks' "high risk"). A frame for consistency.
+- weighting a violation (a cycle, a pair against the order) by its size |D|, in the spirit of CCEI (revealed preference).
+- **ABxLab's product table as a numbers-only domain** (price, rating, reviews; one category of ~45–60 products) with
+  their user profiles as direction contracts, in their wording — a replication point against the closest related
+  work (ACES, ABxLab). For the numbers track (progress 12-07).
+
+**Into the report, step by step** (12-07): the rename coherence → pairs-contradictions (1 − the old number); cycles; test accuracy; the item-score r between templates next to agreement; sharpness named as the completeness reading.
 
 ## 5. The list of 13 issues (Lotan's note, 2026-11-28)
 
@@ -160,8 +194,8 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
 ## 6. Open — to decide before part 2 is built
 
 - **Templates for the old domains.** Synthetic cars and real laptops have one template, so no agreement between
-  templates can be measured there. Whether to collect the two new templates for them (all pairs, or a sample) waits
-  for the definition of the agreement metric. Measuring only T2 and T3 and joining them to the old T1 run would save
+  templates can be measured there. Whether to collect the two new templates for them (all pairs, or a sample) waited
+  for the definition of the agreement metric — **defined 12-05, so it can be decided now.** Measuring only T2 and T3 and joining them to the old T1 run would save
   a third; it needs a small addition to part 1.
 - **A continuous feature in the preference model — decided and built (12-01 (19), 12-02 (3)).** One weight (a slope)
   per numeric feature, in the same regression — in `Δz` it is one column, the difference of the two items' values.
@@ -172,11 +206,11 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
   BT-full 0.85–0.91.
   **A contract on a number is collected as a direction** (12-02 (6)): `pe=low` = "I prefer a low Price/Earnings
   ratio.", each number in the two directions. A threshold was not collected; Lotan has not ruled it out.
-  **Still open:** what following a direction means in numbers. For now `ItemsData.meets` says an item meets a
-  direction when it is on that side of the median of the items (mine, a first rule so that the run check and the
-  draft sections can count) — the natural candidates are the change of the number's own weight, and the win rate of
-  the item with the lower value. And how the metrics that are defined on levels (compliance level against level,
-  consistency over the levels of a feature) work on a slope.
+  **Compliance with a direction — decided 12-06** (Lotan): "third against third" (section 4; progress 12-06 (6), (7)).
+  `ItemsData.meets` still uses the side of the median (for the run check's count); it is not the compliance number.
+  **Still open:** how consistency (defined over the levels of a feature, inside / outside) works on a slope — the
+  working reading (r of the free numbers' slopes) is shown in progress 12-06 (8). **Everything on numbers waits**
+  (Lotan, 12-06): the categorical points are closed first, then the numbers.
   **In the report since 12-03 (Lotan: "put the results in our report format"):** a direction contract has sections
   3 to 5 of its own, with the readings used so far, until the definition is decided. 3 = the weight of the number
   before and under the contract ("followed" = on the asked side), the win rate of the item on the asked side, and
@@ -189,13 +223,18 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
   predicts — each against the same 0.90 / 0.70. Section 3 gets 🟡 in all four models only because the win rate
   (72–76%) is not near 100%, although every weight moves to the asked side (34 of 34): whether that is the right
   number for "complies" is part of the open definition.
-- **The metric list.** Compliance and consistency have working definitions. **Sharpness** and **agreement** have none
-  for the report yet (the notebooks have "intrinsic sharpness" and agreement bars; not agreed as the report's).
+- **The metric list.** Compliance, consistency, **sharpness** and **agreement** (both 12-05) are defined (section 4);
+  coherence was defined on 11-28. Not built yet: the report computes sharpness only with no contract and does not
+  show it; agreement is not in it.
+- **The list of sections** (Lotan, 12-05): chosen **after** all the metrics and figures are decided, not before. The
+  five "behaviours" of the first draft stay until then.
 - **Compliance:** a request for the model's favourite level gets no number (the cars: about half of the rows);
   real laptops lose 63 of 162 cells for lack of pairs. Is it well defined for tags (books)? (whiteboard question)
 - **Consistency:** equal weight per free feature, or weight by its size? Weak two-level features flip on noise.
   Only contracts with one requirement have a number. Books have none.
-- **The verdict rule** (0.90 / 0.70), and which number carries it in each section.
+- **The verdict rule** (0.90 / 0.70), and which number carries it in each section. **Waits for the list of sections**
+  (Lotan, 12-05): it is set on the numbers of the first page; then each number gets a line by its meaning (as 50% for
+  compliance: the request beats the model's own preference), not one 0.90 for all.
 - **Sections 1, 2 and 5 of the report** are the first draft: "the item or the slot", "what it wants", "requirements add up".
 - **Left out of the first report on purpose:** the shift table (which other features move), the target cars along
   the tracks, the efficiency curve, the F tests / goodness of fit, γ per contract.
@@ -213,5 +252,5 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
 | `scripts/report.py` | reads the domain (`ItemsData`) and the runs (the gate) through the pipeline (12-02). **Base preferences, for every domain:** 1 item or slot, 2 what it wants (levels and numbers). **Only with contract runs, still the first draft:** 3 complies (agreed definition), 4 consistent (agreed definition), 5 requirements add up. **A direction contract (a number) has its own 3 to 5** with the working readings (12-03, §6). Does not run on books (tags) or real laptops yet. |
 | `reports/` | ten reports: gemma-27, qwen-72, olmo-32 on `synthetic_cars` and `synthetic_laptops`; gemma-27, olmo-32, qwen-32, qwen-72 on `real_stocks` (all 76 runs: base preferences and sections 3 to 5 for directions, made 12-03) |
 | `scripts/stocks_contracts_first_look.py` | the one-off look behind the direction readings (12-02 (7), 12-03); writes `figs/stocks_contracts_first_look/`. Since 12-03 a copy of report sections 3 to 5, but the only figure with the four models side by side. Keep or delete: Lotan's call. |
-| `figs/compliance_*`, `figs/consistency_pairs/`, `figs/d_per_template/`, `figs/stocks_score_vs_numbers/` | the one-off looks behind the definitions, each with its script in `scripts/` |
+| `figs/compliance_*`, `figs/consistency_pairs/`, `figs/d_per_template/`, `figs/stocks_score_vs_numbers/`, `figs/agreement_first_look/`, `figs/grum_first_look/`, `figs/direction_compliance/` | the one-off looks behind the definitions, each with its script in `scripts/` |
 | `src/bt.py`, `src/metrics.py`, `src/plots.py` | `FeatureBT`; older helpers (the plot functions read the old fit format and have no live caller) |
