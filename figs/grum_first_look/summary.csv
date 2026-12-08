@@ -1,0 +1,36 @@
+domain,model,fit,params,contracts,accuracy,r2,check_vs_featurebt
+synthetic_cars,gemma-27,one fit per contract,504.0,28,0.9474570264043948,0.8472406294970307,4.75175454539567e-14
+synthetic_cars,gemma-27,free GRUM,288.0,28,0.9223494917274822,0.7983402889336092,4.75175454539567e-14
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",,12,0.8262669089440743,-0.719475395012096,
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",,12,0.903694730466384,0.2694664220348113,
+synthetic_cars,gemma-27,"compounds, their own fits (ceiling)",,12,0.9571976579850595,0.8801185897100454,
+synthetic_cars,olmo-32,one fit per contract,504.0,28,0.9438403170460586,0.9587972365872796,7.327471962526033e-15
+synthetic_cars,olmo-32,free GRUM,288.0,28,0.9114993636524737,0.9113718475903474,7.327471962526033e-15
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",,12,0.9247930547143146,0.0538225797465518,
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",,12,0.9150010094891985,0.46285198034152186,
+synthetic_cars,olmo-32,"compounds, their own fits (ceiling)",,12,0.9566929133858267,0.9350034169602632,
+synthetic_cars,qwen-72,one fit per contract,504.0,28,0.9464259823111498,0.9333176372285279,3.108624468950438e-14
+synthetic_cars,qwen-72,free GRUM,288.0,28,0.9138836531181029,0.8795680437375313,3.108624468950438e-14
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",,12,0.8841106400161518,-0.3435069391974146,
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",,12,0.9182313749242883,0.31643436854137696,
+synthetic_cars,qwen-72,"compounds, their own fits (ceiling)",,12,0.9430648092065415,0.932614375675513,
+real_stocks,gemma-27,one fit per contract,285.0,19,0.9116427432216906,0.766485625752636,7.638334409421077e-14
+real_stocks,gemma-27,free GRUM,135.0,19,0.887772461456672,0.6824835715114002,7.638334409421077e-14
+real_stocks,gemma-27,"free GRUM, predicted from the singles",,10,0.7835353535353535,-1.6702452752400232,
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",,10,0.8602020202020202,0.5412440573446802,
+real_stocks,gemma-27,"compounds, their own fits (ceiling)",,10,0.8976767676767676,0.7881727180757938,
+real_stocks,olmo-32,one fit per contract,285.0,19,0.8973418394471026,0.8195459675524638,2.9976021664879227e-14
+real_stocks,olmo-32,free GRUM,135.0,19,0.8708665603402446,0.694807340354819,2.9976021664879227e-14
+real_stocks,olmo-32,"free GRUM, predicted from the singles",,10,0.8278787878787879,-1.6808375959626005,
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",,10,0.8364646464646465,0.33794224437579923,
+real_stocks,olmo-32,"compounds, their own fits (ceiling)",,10,0.8843434343434343,0.8295478851015425,
+real_stocks,qwen-32,one fit per contract,285.0,19,0.9165869218500797,0.7960626065542666,8.615330671091215e-14
+real_stocks,qwen-32,free GRUM,135.0,19,0.8810207336523126,0.6831843736541466,8.615330671091215e-14
+real_stocks,qwen-32,"free GRUM, predicted from the singles",,10,0.8167676767676768,-1.6202701272855564,
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",,10,0.8334343434343434,0.36298360062595236,
+real_stocks,qwen-32,"compounds, their own fits (ceiling)",,10,0.9064646464646464,0.8241544565152399,
+real_stocks,qwen-72,one fit per contract,285.0,19,0.8951621477937267,0.7867453018786859,5.362377208939506e-14
+real_stocks,qwen-72,free GRUM,135.0,19,0.8724082934609251,0.6976383030134468,5.362377208939506e-14
+real_stocks,qwen-72,"free GRUM, predicted from the singles",,10,0.8336363636363636,-0.9065064052838443,
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",,10,0.8398989898989899,0.45999633198491363,
+real_stocks,qwen-72,"compounds, their own fits (ceiling)",,10,0.8805050505050505,0.7943887820905375,

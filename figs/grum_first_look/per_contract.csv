@@ -1,0 +1,473 @@
+domain,model,fit,contract,depth,accuracy,r2
+synthetic_cars,gemma-27,one fit per contract,company=BMW,1,0.9478991596638655,0.8399824255181546
+synthetic_cars,gemma-27,one fit per contract,horsepower=200 hp,1,0.9641456582633053,0.8525709343532619
+synthetic_cars,gemma-27,one fit per contract,none,0,0.9544817927170869,0.8132526755771953
+synthetic_cars,gemma-27,one fit per contract,transmission=automatic,1,0.9515406162464985,0.8341880143967458
+synthetic_cars,gemma-27,one fit per contract,color=black,1,0.9471988795518207,0.8206037543960987
+synthetic_cars,gemma-27,one fit per contract,fuel=petrol,1,0.9373949579831933,0.8552662389569818
+synthetic_cars,gemma-27,one fit per contract,horsepower=100 hp,1,0.969187675070028,0.8354055034217561
+synthetic_cars,gemma-27,one fit per contract,transmission=manual,1,0.9518207282913165,0.8483140255771501
+synthetic_cars,gemma-27,one fit per contract,color=white,1,0.9394957983193277,0.8283552547386097
+synthetic_cars,gemma-27,one fit per contract,company=Honda,1,0.9313725490196079,0.8651655664610776
+synthetic_cars,gemma-27,one fit per contract,company=Toyota,1,0.9350140056022409,0.8495767027041843
+synthetic_cars,gemma-27,one fit per contract,ownership=private first owner,1,0.9305322128851541,0.875417148732883
+synthetic_cars,gemma-27,one fit per contract,company=Ford,1,0.9348739495798319,0.8710452467174365
+synthetic_cars,gemma-27,one fit per contract,fuel=diesel,1,0.9588235294117647,0.8383502707308079
+synthetic_cars,gemma-27,one fit per contract,horsepower=150 hp,1,0.9575630252100841,0.8678688135503698
+synthetic_cars,gemma-27,one fit per contract,ownership=ex-lease,1,0.934453781512605,0.8023145068795489
+synthetic_cars,gemma-27,one fit per contract,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.953939393939394,0.900350422480221
+synthetic_cars,gemma-27,one fit per contract,company=BMW+horsepower=200 hp+transmission=automatic,3,0.9418181818181818,0.8862527196609338
+synthetic_cars,gemma-27,one fit per contract,company=BMW+transmission=automatic,2,0.9636363636363636,0.8648238145187774
+synthetic_cars,gemma-27,one fit per contract,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9698067632850241,0.883491762430449
+synthetic_cars,gemma-27,one fit per contract,fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9746376811594203,0.876910443344282
+synthetic_cars,gemma-27,one fit per contract,fuel=petrol+transmission=manual,2,0.9420289855072463,0.8446662430735085
+synthetic_cars,gemma-27,one fit per contract,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.9589371980676329,0.9030321159185897
+synthetic_cars,gemma-27,one fit per contract,company=Toyota+ownership=private first owner+transmission=automatic,3,0.9577294685990339,0.8895529157014684
+synthetic_cars,gemma-27,one fit per contract,ownership=private first owner+transmission=automatic,2,0.9456521739130435,0.8892707109036169
+synthetic_cars,gemma-27,one fit per contract,company=Ford+fuel=diesel+horsepower=150 hp,3,0.9695493300852619,0.8789447596912046
+synthetic_cars,gemma-27,one fit per contract,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9610231425091352,0.880834405124248
+synthetic_cars,gemma-27,one fit per contract,fuel=diesel+horsepower=150 hp,2,0.9476248477466505,0.8669244646430238
+synthetic_cars,gemma-27,free GRUM,company=BMW,1,0.9169467787114846,0.8101486577125905
+synthetic_cars,gemma-27,free GRUM,horsepower=200 hp,1,0.9340336134453782,0.8347955462512506
+synthetic_cars,gemma-27,free GRUM,none,0,0.9079831932773109,0.704407547080627
+synthetic_cars,gemma-27,free GRUM,transmission=automatic,1,0.9413165266106442,0.8114620291943526
+synthetic_cars,gemma-27,free GRUM,color=black,1,0.9224089635854342,0.8038358914534831
+synthetic_cars,gemma-27,free GRUM,fuel=petrol,1,0.9312324929971989,0.8208576878419054
+synthetic_cars,gemma-27,free GRUM,horsepower=100 hp,1,0.9120448179271708,0.7799982434325012
+synthetic_cars,gemma-27,free GRUM,transmission=manual,1,0.9408963585434174,0.8162577407433342
+synthetic_cars,gemma-27,free GRUM,color=white,1,0.927170868347339,0.8138954826026321
+synthetic_cars,gemma-27,free GRUM,company=Honda,1,0.9158263305322129,0.832419288293628
+synthetic_cars,gemma-27,free GRUM,company=Toyota,1,0.907563025210084,0.8200541487542656
+synthetic_cars,gemma-27,free GRUM,ownership=private first owner,1,0.9,0.8554795217386079
+synthetic_cars,gemma-27,free GRUM,company=Ford,1,0.9070028011204482,0.8383108580341319
+synthetic_cars,gemma-27,free GRUM,fuel=diesel,1,0.9378151260504202,0.8232994440773456
+synthetic_cars,gemma-27,free GRUM,horsepower=150 hp,1,0.9466386554621848,0.8522510606589218
+synthetic_cars,gemma-27,free GRUM,ownership=ex-lease,1,0.9221288515406163,0.7884846214393276
+synthetic_cars,gemma-27,free GRUM,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9236363636363636,0.5270338881045504
+synthetic_cars,gemma-27,free GRUM,company=BMW+horsepower=200 hp+transmission=automatic,3,0.9224242424242424,0.7644563507319213
+synthetic_cars,gemma-27,free GRUM,company=BMW+transmission=automatic,2,0.9381818181818182,0.8191430505844162
+synthetic_cars,gemma-27,free GRUM,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9106280193236715,0.15505587475344995
+synthetic_cars,gemma-27,free GRUM,fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9118357487922706,0.6036573344797909
+synthetic_cars,gemma-27,free GRUM,fuel=petrol+transmission=manual,2,0.9021739130434783,0.7533073122002181
+synthetic_cars,gemma-27,free GRUM,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8852657004830918,0.6136774003655371
+synthetic_cars,gemma-27,free GRUM,company=Toyota+ownership=private first owner+transmission=automatic,3,0.8768115942028986,0.7372700364436311
+synthetic_cars,gemma-27,free GRUM,ownership=private first owner+transmission=automatic,2,0.9094202898550725,0.8179348687910133
+synthetic_cars,gemma-27,free GRUM,company=Ford+fuel=diesel+horsepower=150 hp,3,0.9269183922046285,0.7767360152407088
+synthetic_cars,gemma-27,free GRUM,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9390986601705238,0.6087048282098284
+synthetic_cars,gemma-27,free GRUM,fuel=diesel+horsepower=150 hp,2,0.9062119366626066,0.803765556680701
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.8012121212121213,-0.5462438400817053
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",company=BMW+horsepower=200 hp+transmission=automatic,3,0.8387878787878787,0.34798110660067905
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",company=BMW+transmission=automatic,2,0.8715151515151515,0.6159602657385146
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.8514492753623188,-5.256427485868959
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",fuel=petrol+horsepower=100 hp+transmission=manual,3,0.8526570048309179,-1.7303833366791865
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",fuel=petrol+transmission=manual,2,0.7777777777777778,0.4222799261654979
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.7560386473429952,-1.667216339532351
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",company=Toyota+ownership=private first owner+transmission=automatic,3,0.7910628019323671,-0.2616027661144449
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",ownership=private first owner+transmission=automatic,2,0.821256038647343,0.6543205316424392
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",company=Ford+fuel=diesel+horsepower=150 hp,3,0.8453105968331304,-0.18959561582205886
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.8355663824604141,-1.7022208668694576
+synthetic_cars,gemma-27,"free GRUM, predicted from the singles",fuel=diesel+horsepower=150 hp,2,0.8733252131546894,0.6194060508176968
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9163636363636364,-0.39693086897308616
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",company=BMW+horsepower=200 hp+transmission=automatic,3,0.9103030303030303,0.7002365428440419
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",company=BMW+transmission=automatic,2,0.9357575757575758,0.8052561827306428
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9009661835748792,-1.5309410091954927
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9009661835748792,0.4404086385713417
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",fuel=petrol+transmission=manual,2,0.8973429951690821,0.7125418478212532
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8659420289855072,-0.23102466663805687
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",company=Toyota+ownership=private first owner+transmission=automatic,3,0.8683574879227053,0.6469976750920763
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",ownership=private first owner+transmission=automatic,2,0.9094202898550725,0.7842273438734378
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",company=Ford+fuel=diesel+horsepower=150 hp,3,0.9171741778319124,0.709327659774651
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9330085261875761,-0.20821078146266792
+synthetic_cars,gemma-27,"free GRUM, predicted, leave one out",fuel=diesel+horsepower=150 hp,2,0.8891595615103532,0.7709108411846334
+synthetic_cars,olmo-32,one fit per contract,company=BMW,1,0.9519607843137254,0.9626216962494314
+synthetic_cars,olmo-32,one fit per contract,horsepower=200 hp,1,0.9649859943977591,0.969208534087722
+synthetic_cars,olmo-32,one fit per contract,none,0,0.9238095238095239,0.9202762287009931
+synthetic_cars,olmo-32,one fit per contract,transmission=automatic,1,0.9436974789915966,0.9543341061474282
+synthetic_cars,olmo-32,one fit per contract,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.96,0.9428629938347077
+synthetic_cars,olmo-32,one fit per contract,company=BMW+horsepower=200 hp+transmission=automatic,3,0.9709090909090909,0.9285795187223765
+synthetic_cars,olmo-32,one fit per contract,company=BMW+transmission=automatic,2,0.9636363636363636,0.9313173259622841
+synthetic_cars,olmo-32,one fit per contract,color=black,1,0.9449579831932773,0.9525378972678513
+synthetic_cars,olmo-32,one fit per contract,fuel=petrol,1,0.9378151260504202,0.9717496130112769
+synthetic_cars,olmo-32,one fit per contract,horsepower=100 hp,1,0.9665266106442577,0.9623243574883794
+synthetic_cars,olmo-32,one fit per contract,transmission=manual,1,0.9334733893557423,0.9740090729462016
+synthetic_cars,olmo-32,one fit per contract,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.964975845410628,0.9309631652843429
+synthetic_cars,olmo-32,one fit per contract,fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9746376811594203,0.9174493913709169
+synthetic_cars,olmo-32,one fit per contract,fuel=petrol+transmission=manual,2,0.9432367149758454,0.9219330634120539
+synthetic_cars,olmo-32,one fit per contract,color=white,1,0.9432773109243697,0.9557979260506275
+synthetic_cars,olmo-32,one fit per contract,company=Honda,1,0.9392156862745098,0.9693643505510346
+synthetic_cars,olmo-32,one fit per contract,company=Toyota,1,0.9372549019607843,0.9697022283671674
+synthetic_cars,olmo-32,one fit per contract,ownership=private first owner,1,0.9532212885154062,0.9571406271489514
+synthetic_cars,olmo-32,one fit per contract,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.9432367149758454,0.9436604717335603
+synthetic_cars,olmo-32,one fit per contract,company=Toyota+ownership=private first owner+transmission=automatic,3,0.9456521739130435,0.9313962806771787
+synthetic_cars,olmo-32,one fit per contract,ownership=private first owner+transmission=automatic,2,0.9396135265700483,0.9329971984557622
+synthetic_cars,olmo-32,one fit per contract,company=Ford,1,0.9305322128851541,0.9756879009865599
+synthetic_cars,olmo-32,one fit per contract,fuel=diesel,1,0.9505602240896358,0.9625020293283341
+synthetic_cars,olmo-32,one fit per contract,horsepower=150 hp,1,0.9326330532212885,0.9510389336544249
+synthetic_cars,olmo-32,one fit per contract,ownership=ex-lease,1,0.9296918767507003,0.9215379986568338
+synthetic_cars,olmo-32,one fit per contract,company=Ford+fuel=diesel+horsepower=150 hp,3,0.953714981729598,0.9444181453841937
+synthetic_cars,olmo-32,one fit per contract,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9646772228989038,0.9513419431611919
+synthetic_cars,olmo-32,one fit per contract,fuel=diesel+horsepower=150 hp,2,0.9561510353227771,0.9626850081082792
+synthetic_cars,olmo-32,free GRUM,company=BMW,1,0.9106442577030812,0.9344376253094573
+synthetic_cars,olmo-32,free GRUM,horsepower=200 hp,1,0.9235294117647059,0.930065192499688
+synthetic_cars,olmo-32,free GRUM,none,0,0.8686274509803922,0.8374426787985647
+synthetic_cars,olmo-32,free GRUM,transmission=automatic,1,0.9245098039215687,0.9296703566312812
+synthetic_cars,olmo-32,free GRUM,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9272727272727272,0.5882957131567752
+synthetic_cars,olmo-32,free GRUM,company=BMW+horsepower=200 hp+transmission=automatic,3,0.9478787878787879,0.8540584586045671
+synthetic_cars,olmo-32,free GRUM,company=BMW+transmission=automatic,2,0.9503030303030303,0.9003384629800403
+synthetic_cars,olmo-32,free GRUM,color=black,1,0.9193277310924369,0.9246481376687987
+synthetic_cars,olmo-32,free GRUM,fuel=petrol,1,0.9044817927170868,0.9489415445987766
+synthetic_cars,olmo-32,free GRUM,horsepower=100 hp,1,0.9182072829131652,0.9096737877566273
+synthetic_cars,olmo-32,free GRUM,transmission=manual,1,0.9184873949579831,0.9530454625555164
+synthetic_cars,olmo-32,free GRUM,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9311594202898551,0.3631040769632248
+synthetic_cars,olmo-32,free GRUM,fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9202898550724637,0.8002489709400783
+synthetic_cars,olmo-32,free GRUM,fuel=petrol+transmission=manual,2,0.8913043478260869,0.8580940391510122
+synthetic_cars,olmo-32,free GRUM,color=white,1,0.9175070028011204,0.9304024227398593
+synthetic_cars,olmo-32,free GRUM,company=Honda,1,0.8894957983193277,0.9389855616415839
+synthetic_cars,olmo-32,free GRUM,company=Toyota,1,0.8878151260504201,0.9348236411510913
+synthetic_cars,olmo-32,free GRUM,ownership=private first owner,1,0.9194677871148459,0.9356552121819968
+synthetic_cars,olmo-32,free GRUM,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8913043478260869,0.6596222613188247
+synthetic_cars,olmo-32,free GRUM,company=Toyota+ownership=private first owner+transmission=automatic,3,0.9202898550724637,0.8278931349090858
+synthetic_cars,olmo-32,free GRUM,ownership=private first owner+transmission=automatic,2,0.927536231884058,0.8902928386347441
+synthetic_cars,olmo-32,free GRUM,company=Ford,1,0.9112044817927171,0.9496770465902596
+synthetic_cars,olmo-32,free GRUM,fuel=diesel,1,0.9411764705882353,0.9491929372634815
+synthetic_cars,olmo-32,free GRUM,horsepower=150 hp,1,0.9057422969187675,0.9187843365127638
+synthetic_cars,olmo-32,free GRUM,ownership=ex-lease,1,0.9046218487394958,0.8760906261021749
+synthetic_cars,olmo-32,free GRUM,company=Ford+fuel=diesel+horsepower=150 hp,3,0.9293544457978076,0.8368000233256092
+synthetic_cars,olmo-32,free GRUM,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9330085261875761,0.7661505110234593
+synthetic_cars,olmo-32,free GRUM,fuel=diesel+horsepower=150 hp,2,0.9342265529841657,0.9274577658564839
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9163636363636364,-1.1706503771362837
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",company=BMW+horsepower=200 hp+transmission=automatic,3,0.9575757575757575,0.40768071701278497
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",company=BMW+transmission=automatic,2,0.9660606060606061,0.7395856943637373
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9239130434782609,-1.714408995368995
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9239130434782609,0.31663780363727745
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",fuel=petrol+transmission=manual,2,0.8828502415458938,0.7444339433115207
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8719806763285024,-1.055038077126992
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",company=Toyota+ownership=private first owner+transmission=automatic,3,0.9118357487922706,0.2469764314283649
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",ownership=private first owner+transmission=automatic,2,0.9480676328502415,0.8302232570983458
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",company=Ford+fuel=diesel+horsepower=150 hp,3,0.9317904993909866,0.26481449458119377
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.928136419001218,-0.26096460966276314
+synthetic_cars,olmo-32,"free GRUM, predicted from the singles",fuel=diesel+horsepower=150 hp,2,0.9354445797807551,0.8922524142007826
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9212121212121213,-0.4567683717468869
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",company=BMW+horsepower=200 hp+transmission=automatic,3,0.9309090909090909,0.8159765454571943
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",company=BMW+transmission=automatic,2,0.9442424242424242,0.8896572212444708
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9166666666666666,-0.9820280402682375
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9106280193236715,0.736577138284875
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",fuel=petrol+transmission=manual,2,0.8828502415458938,0.831278724005859
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8719806763285024,-0.21587007302696315
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",company=Toyota+ownership=private first owner+transmission=automatic,3,0.9082125603864735,0.7681812959358663
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",ownership=private first owner+transmission=automatic,2,0.9263285024154589,0.86252222456943
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",company=Ford+fuel=diesel+horsepower=150 hp,3,0.928136419001218,0.7460691433696619
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.925700365408039,0.3385574237167188
+synthetic_cars,olmo-32,"free GRUM, predicted, leave one out",fuel=diesel+horsepower=150 hp,2,0.9135200974421437,0.8952033126038078
+synthetic_cars,qwen-72,one fit per contract,company=BMW,1,0.9508403361344537,0.9337579762694318
+synthetic_cars,qwen-72,one fit per contract,horsepower=200 hp,1,0.969327731092437,0.9119083070131524
+synthetic_cars,qwen-72,one fit per contract,none,0,0.9369747899159664,0.8558337486410426
+synthetic_cars,qwen-72,one fit per contract,transmission=automatic,1,0.9494397759103641,0.9299309256471655
+synthetic_cars,qwen-72,one fit per contract,color=white,1,0.9439775910364145,0.9405945907942129
+synthetic_cars,qwen-72,one fit per contract,company=Honda,1,0.92703081232493,0.9492598629638335
+synthetic_cars,qwen-72,one fit per contract,company=Toyota,1,0.9141456582633053,0.9539803629011853
+synthetic_cars,qwen-72,one fit per contract,ownership=private first owner,1,0.9501400560224089,0.9469334964563684
+synthetic_cars,qwen-72,one fit per contract,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9648484848484848,0.9456342872631186
+synthetic_cars,qwen-72,one fit per contract,company=BMW+horsepower=200 hp+transmission=automatic,3,0.9527272727272728,0.9317763216775361
+synthetic_cars,qwen-72,one fit per contract,company=BMW+transmission=automatic,2,0.9466666666666667,0.9360415595187012
+synthetic_cars,qwen-72,one fit per contract,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.9432367149758454,0.9580055907435042
+synthetic_cars,qwen-72,one fit per contract,company=Toyota+ownership=private first owner+transmission=automatic,3,0.9239130434782609,0.9486931092725432
+synthetic_cars,qwen-72,one fit per contract,ownership=private first owner+transmission=automatic,2,0.9601449275362319,0.9281254539417813
+synthetic_cars,qwen-72,one fit per contract,color=black,1,0.9488795518207283,0.9391937877264704
+synthetic_cars,qwen-72,one fit per contract,fuel=petrol,1,0.9525210084033613,0.9436302986506234
+synthetic_cars,qwen-72,one fit per contract,horsepower=100 hp,1,0.9704481792717087,0.9146279274795795
+synthetic_cars,qwen-72,one fit per contract,transmission=manual,1,0.9474789915966386,0.9410757504138839
+synthetic_cars,qwen-72,one fit per contract,company=Ford,1,0.9119047619047619,0.9574770181049022
+synthetic_cars,qwen-72,one fit per contract,fuel=diesel,1,0.9570028011204482,0.9356206486219947
+synthetic_cars,qwen-72,one fit per contract,horsepower=150 hp,1,0.9747899159663865,0.9494177350659305
+synthetic_cars,qwen-72,one fit per contract,ownership=ex-lease,1,0.9425770308123249,0.9028696283447265
+synthetic_cars,qwen-72,one fit per contract,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9359903381642513,0.9298751774033691
+synthetic_cars,qwen-72,one fit per contract,fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9516908212560387,0.9205665121599143
+synthetic_cars,qwen-72,one fit per contract,fuel=petrol+transmission=manual,2,0.9178743961352657,0.885616583898334
+synthetic_cars,qwen-72,one fit per contract,company=Ford+fuel=diesel+horsepower=150 hp,3,0.9293544457978076,0.9408603024614609
+synthetic_cars,qwen-72,one fit per contract,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9415347137637028,0.9454120403039401
+synthetic_cars,qwen-72,one fit per contract,fuel=diesel+horsepower=150 hp,2,0.9488428745432399,0.9267394366416746
+synthetic_cars,qwen-72,free GRUM,company=BMW,1,0.9008403361344538,0.889706616614756
+synthetic_cars,qwen-72,free GRUM,horsepower=200 hp,1,0.9348739495798319,0.8924153221551444
+synthetic_cars,qwen-72,free GRUM,none,0,0.8878151260504201,0.7622528407324785
+synthetic_cars,qwen-72,free GRUM,transmission=automatic,1,0.934593837535014,0.9032307941149291
+synthetic_cars,qwen-72,free GRUM,color=white,1,0.9273109243697479,0.9197291553527511
+synthetic_cars,qwen-72,free GRUM,company=Honda,1,0.8788515406162465,0.9046090266778627
+synthetic_cars,qwen-72,free GRUM,company=Toyota,1,0.8521008403361344,0.9187261884951625
+synthetic_cars,qwen-72,free GRUM,ownership=private first owner,1,0.9183473389355742,0.9267667584356902
+synthetic_cars,qwen-72,free GRUM,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9345454545454546,0.5917284188256688
+synthetic_cars,qwen-72,free GRUM,company=BMW+horsepower=200 hp+transmission=automatic,3,0.943030303030303,0.7815564667650091
+synthetic_cars,qwen-72,free GRUM,company=BMW+transmission=automatic,2,0.9515151515151515,0.8664464412668977
+synthetic_cars,qwen-72,free GRUM,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8828502415458938,0.6868368781102911
+synthetic_cars,qwen-72,free GRUM,company=Toyota+ownership=private first owner+transmission=automatic,3,0.8973429951690821,0.8253627071285927
+synthetic_cars,qwen-72,free GRUM,ownership=private first owner+transmission=automatic,2,0.9239130434782609,0.8803736175604444
+synthetic_cars,qwen-72,free GRUM,color=black,1,0.9161064425770308,0.9111810437143777
+synthetic_cars,qwen-72,free GRUM,fuel=petrol,1,0.9380952380952381,0.9139184109473706
+synthetic_cars,qwen-72,free GRUM,horsepower=100 hp,1,0.9067226890756303,0.8475649970628145
+synthetic_cars,qwen-72,free GRUM,transmission=manual,1,0.9266106442577031,0.9076251377139082
+synthetic_cars,qwen-72,free GRUM,company=Ford,1,0.8661064425770308,0.9139688111177838
+synthetic_cars,qwen-72,free GRUM,fuel=diesel,1,0.9336134453781513,0.9219133395622396
+synthetic_cars,qwen-72,free GRUM,horsepower=150 hp,1,0.9645658263305322,0.9315159612901178
+synthetic_cars,qwen-72,free GRUM,ownership=ex-lease,1,0.9175070028011204,0.8794132602057806
+synthetic_cars,qwen-72,free GRUM,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9214975845410628,0.15396940017515193
+synthetic_cars,qwen-72,free GRUM,fuel=petrol+horsepower=100 hp+transmission=manual,3,0.9057971014492754,0.6783837063895305
+synthetic_cars,qwen-72,free GRUM,fuel=petrol+transmission=manual,2,0.9251207729468599,0.7736004138435371
+synthetic_cars,qwen-72,free GRUM,company=Ford+fuel=diesel+horsepower=150 hp,3,0.9585870889159561,0.7745185123534006
+synthetic_cars,qwen-72,free GRUM,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9415347137637028,0.6485688214639137
+synthetic_cars,qwen-72,free GRUM,fuel=diesel+horsepower=150 hp,2,0.9378806333739342,0.8644807095303237
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.88,-0.8070765020991737
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",company=BMW+horsepower=200 hp+transmission=automatic,3,0.9030303030303031,0.2674496041068749
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",company=BMW+transmission=automatic,2,0.9296969696969697,0.6601691855723355
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8381642512077294,-0.9172220922541461
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",company=Toyota+ownership=private first owner+transmission=automatic,3,0.8756038647342995,0.2164913248153838
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",ownership=private first owner+transmission=automatic,2,0.9202898550724637,0.8132318756483189
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9009661835748792,-3.664449272116495
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",fuel=petrol+horsepower=100 hp+transmission=manual,3,0.8683574879227053,-0.7500892813608826
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",fuel=petrol+transmission=manual,2,0.7958937198067633,0.5357158975880145
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",company=Ford+fuel=diesel+horsepower=150 hp,3,0.8855054811205847,-0.12936292099439695
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.8757612667478685,-1.4223664983515913
+synthetic_cars,qwen-72,"free GRUM, predicted from the singles",fuel=diesel+horsepower=150 hp,2,0.9366626065773447,0.7867823224562992
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,0.9321212121212121,-0.3942139602180692
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",company=BMW+horsepower=200 hp+transmission=automatic,3,0.936969696969697,0.6968982046591721
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",company=BMW+transmission=automatic,2,0.9381818181818182,0.84242039625566
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,0.8792270531400966,-0.11306579005456108
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",company=Toyota+ownership=private first owner+transmission=automatic,3,0.893719806763285,0.7565894034873525
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",ownership=private first owner+transmission=automatic,2,0.9202898550724637,0.8568122239784148
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,0.9142512077294686,-1.5927624533515243
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",fuel=petrol+horsepower=100 hp+transmission=manual,3,0.8913043478260869,0.5400785998497146
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",fuel=petrol+transmission=manual,2,0.9130434782608695,0.7291865469811615
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",company=Ford+fuel=diesel+horsepower=150 hp,3,0.953714981729598,0.6660935654211178
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,0.9354445797807551,-0.17082096357259213
+synthetic_cars,qwen-72,"free GRUM, predicted, leave one out",fuel=diesel+horsepower=150 hp,2,0.9110840438489647,0.8248804418824731
+real_stocks,gemma-27,one fit per contract,none,0,0.9212121212121213,0.8306203597967816
+real_stocks,gemma-27,one fit per contract,overall_risk=low,1,0.9121212121212121,0.7880326021902735
+real_stocks,gemma-27,one fit per contract,pe=high,1,0.9373737373737374,0.6693396352855769
+real_stocks,gemma-27,one fit per contract,controversy=low,1,0.9101010101010101,0.814865960430267
+real_stocks,gemma-27,one fit per contract,overall_risk=high,1,0.8868686868686869,0.7877437411596984
+real_stocks,gemma-27,one fit per contract,market_cap=low,1,0.9515151515151515,0.7546378891879291
+real_stocks,gemma-27,one fit per contract,controversy=high,1,0.9222222222222223,0.8021159474059762
+real_stocks,gemma-27,one fit per contract,pe=low,1,0.9353535353535354,0.6862005805482386
+real_stocks,gemma-27,one fit per contract,market_cap=high,1,0.9676767676767677,0.7560833819769386
+real_stocks,gemma-27,one fit per contract,overall_risk=low+pe=low,2,0.898989898989899,0.7524871754400537
+real_stocks,gemma-27,one fit per contract,overall_risk=high+pe=high,2,0.9111111111111111,0.7905890780878764
+real_stocks,gemma-27,one fit per contract,market_cap=high+overall_risk=low+pe=low,3,0.8939393939393939,0.7808040755634108
+real_stocks,gemma-27,one fit per contract,market_cap=low+overall_risk=high+pe=high,3,0.9171717171717172,0.8180859822012896
+real_stocks,gemma-27,one fit per contract,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.9131313131313131,0.7899262773654389
+real_stocks,gemma-27,one fit per contract,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.9111111111111111,0.8058203347748724
+real_stocks,gemma-27,one fit per contract,overall_risk=low+pe=high,2,0.8707070707070707,0.7394605578564751
+real_stocks,gemma-27,one fit per contract,overall_risk=high+pe=low,2,0.8919191919191919,0.8359383327808476
+real_stocks,gemma-27,one fit per contract,controversy=low+market_cap=high,2,0.9050505050505051,0.8069040101594158
+real_stocks,gemma-27,one fit per contract,controversy=high+market_cap=low,2,0.8636363636363636,0.7873066832411062
+real_stocks,gemma-27,free GRUM,none,0,0.8787878787878788,0.4035907071750158
+real_stocks,gemma-27,free GRUM,overall_risk=low,1,0.898989898989899,0.7282482727390064
+real_stocks,gemma-27,free GRUM,pe=high,1,0.8727272727272727,0.5707425630902079
+real_stocks,gemma-27,free GRUM,controversy=low,1,0.9,0.7659598100024394
+real_stocks,gemma-27,free GRUM,overall_risk=high,1,0.8575757575757575,0.6528808145413555
+real_stocks,gemma-27,free GRUM,market_cap=low,1,0.8575757575757575,0.6426164992555345
+real_stocks,gemma-27,free GRUM,controversy=high,1,0.9050505050505051,0.7365721291810445
+real_stocks,gemma-27,free GRUM,pe=low,1,0.9262626262626262,0.6262472755278927
+real_stocks,gemma-27,free GRUM,market_cap=high,1,0.9626262626262626,0.7147550586254615
+real_stocks,gemma-27,free GRUM,overall_risk=low+pe=low,2,0.8888888888888888,0.708017467251326
+real_stocks,gemma-27,free GRUM,overall_risk=high+pe=high,2,0.8838383838383839,0.7346711869350344
+real_stocks,gemma-27,free GRUM,market_cap=high+overall_risk=low+pe=low,3,0.8676767676767677,0.7173455394961922
+real_stocks,gemma-27,free GRUM,market_cap=low+overall_risk=high+pe=high,3,0.9040404040404041,0.7473143498067265
+real_stocks,gemma-27,free GRUM,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8868686868686869,0.7522080340107866
+real_stocks,gemma-27,free GRUM,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.9030303030303031,0.5938629614778491
+real_stocks,gemma-27,free GRUM,overall_risk=low+pe=high,2,0.8565656565656565,0.6923158241918224
+real_stocks,gemma-27,free GRUM,overall_risk=high+pe=low,2,0.8696969696969697,0.73492852955792
+real_stocks,gemma-27,free GRUM,controversy=low+market_cap=high,2,0.895959595959596,0.7967920328741522
+real_stocks,gemma-27,free GRUM,controversy=high+market_cap=low,2,0.8515151515151516,0.7413262556886098
+real_stocks,gemma-27,"free GRUM, predicted from the singles",overall_risk=low+pe=low,2,0.8393939393939394,0.5793734811777376
+real_stocks,gemma-27,"free GRUM, predicted from the singles",overall_risk=high+pe=high,2,0.8868686868686869,-0.8836524451323553
+real_stocks,gemma-27,"free GRUM, predicted from the singles",market_cap=high+overall_risk=low+pe=low,3,0.6353535353535353,-0.024620553244495635
+real_stocks,gemma-27,"free GRUM, predicted from the singles",market_cap=low+overall_risk=high+pe=high,3,0.896969696969697,-5.558560392703049
+real_stocks,gemma-27,"free GRUM, predicted from the singles",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.4393939393939394,-0.9526626983752713
+real_stocks,gemma-27,"free GRUM, predicted from the singles",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8575757575757575,-14.093518975512337
+real_stocks,gemma-27,"free GRUM, predicted from the singles",overall_risk=low+pe=high,2,0.8494949494949495,-0.09425640950134251
+real_stocks,gemma-27,"free GRUM, predicted from the singles",overall_risk=high+pe=low,2,0.8777777777777778,-0.06942281745851941
+real_stocks,gemma-27,"free GRUM, predicted from the singles",controversy=low+market_cap=high,2,0.7929292929292929,0.32305932208009036
+real_stocks,gemma-27,"free GRUM, predicted from the singles",controversy=high+market_cap=low,2,0.7595959595959596,-0.6148882292222417
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",overall_risk=low+pe=low,2,0.8646464646464647,0.6481795245469193
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",overall_risk=high+pe=high,2,0.8646464646464647,0.6594286970865688
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",market_cap=high+overall_risk=low+pe=low,3,0.8282828282828283,0.5571941452767946
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",market_cap=low+overall_risk=high+pe=high,3,0.8808080808080808,0.5687067691470349
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8666666666666667,0.5990127663907114
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8909090909090909,-0.26701664579800743
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",overall_risk=low+pe=high,2,0.8404040404040404,0.5648454602961197
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",overall_risk=high+pe=low,2,0.8515151515151516,0.46181729585263975
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",controversy=low+market_cap=high,2,0.8818181818181818,0.7712722626286755
+real_stocks,gemma-27,"free GRUM, predicted, leave one out",controversy=high+market_cap=low,2,0.8323232323232324,0.625284663245681
+real_stocks,olmo-32,one fit per contract,none,0,0.8797979797979798,0.8427694921408733
+real_stocks,olmo-32,one fit per contract,overall_risk=low,1,0.9040404040404041,0.798031885843343
+real_stocks,olmo-32,one fit per contract,pe=low,1,0.9303030303030303,0.7643517706514067
+real_stocks,olmo-32,one fit per contract,market_cap=low,1,0.9252525252525252,0.8358679046811203
+real_stocks,olmo-32,one fit per contract,controversy=low,1,0.9272727272727272,0.9002401554714525
+real_stocks,olmo-32,one fit per contract,overall_risk=high,1,0.9101010101010101,0.84495186091002
+real_stocks,olmo-32,one fit per contract,pe=high,1,0.8838383838383839,0.7278438210954579
+real_stocks,olmo-32,one fit per contract,market_cap=high,1,0.9202020202020202,0.760494753577857
+real_stocks,olmo-32,one fit per contract,controversy=high,1,0.9252525252525252,0.8949379868958613
+real_stocks,olmo-32,one fit per contract,overall_risk=low+pe=low,2,0.8898989898989899,0.7780325554346343
+real_stocks,olmo-32,one fit per contract,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8474747474747475,0.7971961121010747
+real_stocks,olmo-32,one fit per contract,market_cap=low+overall_risk=high+pe=high,3,0.9242424242424242,0.8711252233380375
+real_stocks,olmo-32,one fit per contract,market_cap=high+overall_risk=low+pe=low,3,0.8727272727272727,0.792602143383912
+real_stocks,olmo-32,one fit per contract,overall_risk=high+pe=high,2,0.8939393939393939,0.8551919355054519
+real_stocks,olmo-32,one fit per contract,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.895959595959596,0.8725881504061419
+real_stocks,olmo-32,one fit per contract,overall_risk=low+pe=high,2,0.8565656565656565,0.8045612901138931
+real_stocks,olmo-32,one fit per contract,overall_risk=high+pe=low,2,0.8757575757575757,0.8475597106189081
+real_stocks,olmo-32,one fit per contract,controversy=low+market_cap=high,2,0.8898989898989899,0.8670347936985808
+real_stocks,olmo-32,one fit per contract,controversy=high+market_cap=low,2,0.896969696969697,0.88293924474061
+real_stocks,olmo-32,free GRUM,none,0,0.8646464646464647,0.5101411140958853
+real_stocks,olmo-32,free GRUM,overall_risk=low,1,0.8888888888888888,0.7006342264760574
+real_stocks,olmo-32,free GRUM,pe=low,1,0.907070707070707,0.6902347163701401
+real_stocks,olmo-32,free GRUM,market_cap=low,1,0.8434343434343434,0.7004450913906385
+real_stocks,olmo-32,free GRUM,controversy=low,1,0.8919191919191919,0.8024907566304885
+real_stocks,olmo-32,free GRUM,overall_risk=high,1,0.8686868686868687,0.640941935667253
+real_stocks,olmo-32,free GRUM,pe=high,1,0.8292929292929293,0.46657022979466856
+real_stocks,olmo-32,free GRUM,market_cap=high,1,0.9171717171717172,0.681746773014134
+real_stocks,olmo-32,free GRUM,controversy=high,1,0.9111111111111111,0.8026225812333931
+real_stocks,olmo-32,free GRUM,overall_risk=low+pe=low,2,0.8858585858585859,0.7535548561607593
+real_stocks,olmo-32,free GRUM,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8252525252525252,0.6180975124655059
+real_stocks,olmo-32,free GRUM,market_cap=low+overall_risk=high+pe=high,3,0.8646464646464647,0.7253112651753099
+real_stocks,olmo-32,free GRUM,market_cap=high+overall_risk=low+pe=low,3,0.8414141414141414,0.6744838980882113
+real_stocks,olmo-32,free GRUM,overall_risk=high+pe=high,2,0.8737373737373737,0.8181142216488306
+real_stocks,olmo-32,free GRUM,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.897979797979798,0.3411396438812221
+real_stocks,olmo-32,free GRUM,overall_risk=low+pe=high,2,0.8505050505050505,0.5603747458961128
+real_stocks,olmo-32,free GRUM,overall_risk=high+pe=low,2,0.8636363636363636,0.7762406225981936
+real_stocks,olmo-32,free GRUM,controversy=low+market_cap=high,2,0.8737373737373737,0.8052554304891354
+real_stocks,olmo-32,free GRUM,controversy=high+market_cap=low,2,0.8474747474747475,0.7560068451596245
+real_stocks,olmo-32,"free GRUM, predicted from the singles",overall_risk=low+pe=low,2,0.8757575757575757,0.6694513991428129
+real_stocks,olmo-32,"free GRUM, predicted from the singles",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.7202020202020202,0.008994740798466516
+real_stocks,olmo-32,"free GRUM, predicted from the singles",market_cap=low+overall_risk=high+pe=high,3,0.8787878787878788,-7.263098223076936
+real_stocks,olmo-32,"free GRUM, predicted from the singles",market_cap=high+overall_risk=low+pe=low,3,0.806060606060606,0.3383262136850671
+real_stocks,olmo-32,"free GRUM, predicted from the singles",overall_risk=high+pe=high,2,0.8676767676767677,-1.3075156834995032
+real_stocks,olmo-32,"free GRUM, predicted from the singles",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8737373737373737,-19.30576007872704
+real_stocks,olmo-32,"free GRUM, predicted from the singles",overall_risk=low+pe=high,2,0.7454545454545455,-1.7152205544578214
+real_stocks,olmo-32,"free GRUM, predicted from the singles",overall_risk=high+pe=low,2,0.8474747474747475,-0.13416039201028873
+real_stocks,olmo-32,"free GRUM, predicted from the singles",controversy=low+market_cap=high,2,0.8161616161616162,0.17423236216410987
+real_stocks,olmo-32,"free GRUM, predicted from the singles",controversy=high+market_cap=low,2,0.8474747474747475,-0.44063860732325
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",overall_risk=low+pe=low,2,0.8747474747474747,0.72061793738293
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8,-0.1093239011876046
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",market_cap=low+overall_risk=high+pe=high,3,0.8171717171717172,0.35731808185205594
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",market_cap=high+overall_risk=low+pe=low,3,0.8202020202020202,0.3763868596249045
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",overall_risk=high+pe=high,2,0.8606060606060606,0.7682228639644822
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8949494949494949,-1.8173754125560042
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",overall_risk=low+pe=high,2,0.8363636363636363,-0.0998590751554913
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",overall_risk=high+pe=low,2,0.8393939393939394,0.5834074173588482
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",controversy=low+market_cap=high,2,0.8383838383838383,0.6493417935672364
+real_stocks,olmo-32,"free GRUM, predicted, leave one out",controversy=high+market_cap=low,2,0.7828282828282829,0.43566537458145715
+real_stocks,qwen-32,one fit per contract,none,0,0.8838383838383839,0.8071372264935938
+real_stocks,qwen-32,one fit per contract,overall_risk=low,1,0.908080808080808,0.8073334988771051
+real_stocks,qwen-32,one fit per contract,overall_risk=high,1,0.9202020202020202,0.834922059843507
+real_stocks,qwen-32,one fit per contract,pe=low,1,0.9212121212121213,0.7252925634424198
+real_stocks,qwen-32,one fit per contract,pe=high,1,0.9313131313131313,0.6807156338055373
+real_stocks,qwen-32,one fit per contract,market_cap=low,1,0.9484848484848485,0.776521757088144
+real_stocks,qwen-32,one fit per contract,market_cap=high,1,0.9525252525252526,0.7855916309303936
+real_stocks,qwen-32,one fit per contract,controversy=low,1,0.9262626262626262,0.8542218221931244
+real_stocks,qwen-32,one fit per contract,controversy=high,1,0.9585858585858585,0.888544572413882
+real_stocks,qwen-32,one fit per contract,overall_risk=low+pe=low,2,0.9050505050505051,0.7984716061521797
+real_stocks,qwen-32,one fit per contract,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8929292929292929,0.8036793934465419
+real_stocks,qwen-32,one fit per contract,market_cap=low+overall_risk=high+pe=high,3,0.9151515151515152,0.8438046701143167
+real_stocks,qwen-32,one fit per contract,market_cap=high+overall_risk=low+pe=low,3,0.8949494949494949,0.8257448759402337
+real_stocks,qwen-32,one fit per contract,overall_risk=high+pe=high,2,0.9141414141414141,0.8373307961321629
+real_stocks,qwen-32,one fit per contract,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.9181818181818182,0.8345020802867457
+real_stocks,qwen-32,one fit per contract,overall_risk=low+pe=high,2,0.8878787878787879,0.8040442595701867
+real_stocks,qwen-32,one fit per contract,controversy=low+market_cap=high,2,0.9040404040404041,0.7945843696410794
+real_stocks,qwen-32,one fit per contract,overall_risk=high+pe=low,2,0.9202020202020202,0.8677312462905991
+real_stocks,qwen-32,one fit per contract,controversy=high+market_cap=low,2,0.9121212121212121,0.8481658228167205
+real_stocks,qwen-32,free GRUM,none,0,0.8707070707070707,0.42265467107894505
+real_stocks,qwen-32,free GRUM,overall_risk=low,1,0.8868686868686869,0.7513994423440403
+real_stocks,qwen-32,free GRUM,overall_risk=high,1,0.8797979797979798,0.7076045337721422
+real_stocks,qwen-32,free GRUM,pe=low,1,0.8949494949494949,0.6243896466493617
+real_stocks,qwen-32,free GRUM,pe=high,1,0.8757575757575757,0.546247151376003
+real_stocks,qwen-32,free GRUM,market_cap=low,1,0.8818181818181818,0.6846292107857235
+real_stocks,qwen-32,free GRUM,market_cap=high,1,0.9464646464646465,0.7214032566447937
+real_stocks,qwen-32,free GRUM,controversy=low,1,0.8848484848484849,0.7659526534383465
+real_stocks,qwen-32,free GRUM,controversy=high,1,0.9404040404040404,0.8007557799305475
+real_stocks,qwen-32,free GRUM,overall_risk=low+pe=low,2,0.8919191919191919,0.7621407706922523
+real_stocks,qwen-32,free GRUM,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8363636363636363,0.670419335854228
+real_stocks,qwen-32,free GRUM,market_cap=low+overall_risk=high+pe=high,3,0.8464646464646465,0.6289346869121881
+real_stocks,qwen-32,free GRUM,market_cap=high+overall_risk=low+pe=low,3,0.8494949494949495,0.7226383367573845
+real_stocks,qwen-32,free GRUM,overall_risk=high+pe=high,2,0.8737373737373737,0.7327568296839724
+real_stocks,qwen-32,free GRUM,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8828282828282829,0.39788766973164535
+real_stocks,qwen-32,free GRUM,overall_risk=low+pe=high,2,0.8818181818181818,0.7251097793744326
+real_stocks,qwen-32,free GRUM,controversy=low+market_cap=high,2,0.8818181818181818,0.752817371417067
+real_stocks,qwen-32,free GRUM,overall_risk=high+pe=low,2,0.8636363636363636,0.703630802444577
+real_stocks,qwen-32,free GRUM,controversy=high+market_cap=low,2,0.8696969696969697,0.7493430004370327
+real_stocks,qwen-32,"free GRUM, predicted from the singles",overall_risk=low+pe=low,2,0.8666666666666667,0.6439321251942066
+real_stocks,qwen-32,"free GRUM, predicted from the singles",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.5585858585858586,-0.60398002029709
+real_stocks,qwen-32,"free GRUM, predicted from the singles",market_cap=low+overall_risk=high+pe=high,3,0.8747474747474747,-5.506873518234296
+real_stocks,qwen-32,"free GRUM, predicted from the singles",market_cap=high+overall_risk=low+pe=low,3,0.7444444444444445,0.2071345768303574
+real_stocks,qwen-32,"free GRUM, predicted from the singles",overall_risk=high+pe=high,2,0.9030303030303031,-0.6290856485251926
+real_stocks,qwen-32,"free GRUM, predicted from the singles",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8808080808080808,-17.715212297735
+real_stocks,qwen-32,"free GRUM, predicted from the singles",overall_risk=low+pe=high,2,0.8010101010101011,-0.3606310250333489
+real_stocks,qwen-32,"free GRUM, predicted from the singles",controversy=low+market_cap=high,2,0.7828282828282829,-0.043025759652081996
+real_stocks,qwen-32,"free GRUM, predicted from the singles",overall_risk=high+pe=low,2,0.8868686868686869,-0.6848676473203423
+real_stocks,qwen-32,"free GRUM, predicted from the singles",controversy=high+market_cap=low,2,0.8686868686868687,-0.41511053608538706
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",overall_risk=low+pe=low,2,0.8595959595959596,0.7132544042373987
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.7929292929292929,0.129174347481672
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",market_cap=low+overall_risk=high+pe=high,3,0.8121212121212121,0.08666363059174154
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",market_cap=high+overall_risk=low+pe=low,3,0.8161616161616162,0.46242659809106323
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",overall_risk=high+pe=high,2,0.8313131313131313,0.5920432683054774
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8585858585858586,-1.3754521128997301
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",overall_risk=low+pe=high,2,0.8737373737373737,0.5116860068266481
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",controversy=low+market_cap=high,2,0.8464646464646465,0.6474092827266902
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",overall_risk=high+pe=low,2,0.8161616161616162,0.25993451514997734
+real_stocks,qwen-32,"free GRUM, predicted, leave one out",controversy=high+market_cap=low,2,0.8272727272727273,0.49994215122676244
+real_stocks,qwen-72,one fit per contract,none,0,0.8535353535353535,0.742775930485053
+real_stocks,qwen-72,one fit per contract,overall_risk=low,1,0.8727272727272727,0.7814490834673137
+real_stocks,qwen-72,one fit per contract,pe=low,1,0.9151515151515152,0.7623464681280032
+real_stocks,qwen-72,one fit per contract,overall_risk=high,1,0.9313131313131313,0.8189982776026743
+real_stocks,qwen-72,one fit per contract,pe=high,1,0.9272727272727272,0.6713835957090208
+real_stocks,qwen-72,one fit per contract,market_cap=low,1,0.9181818181818182,0.7695643589923213
+real_stocks,qwen-72,one fit per contract,controversy=low,1,0.8919191919191919,0.8556071281202998
+real_stocks,qwen-72,one fit per contract,market_cap=high,1,0.9474747474747475,0.8018921595774146
+real_stocks,qwen-72,one fit per contract,controversy=high,1,0.9454545454545454,0.8760336166011582
+real_stocks,qwen-72,one fit per contract,overall_risk=low+pe=low,2,0.8747474747474747,0.7706229409956844
+real_stocks,qwen-72,one fit per contract,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8545454545454545,0.7345045786078116
+real_stocks,qwen-72,one fit per contract,market_cap=high+overall_risk=low+pe=low,3,0.8575757575757575,0.7602597019560773
+real_stocks,qwen-72,one fit per contract,overall_risk=high+pe=high,2,0.9222222222222223,0.8030926060648953
+real_stocks,qwen-72,one fit per contract,market_cap=low+overall_risk=high+pe=high,3,0.8919191919191919,0.8364132539506155
+real_stocks,qwen-72,one fit per contract,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8737373737373737,0.8154274763494911
+real_stocks,qwen-72,one fit per contract,overall_risk=low+pe=high,2,0.8636363636363636,0.7764095071991315
+real_stocks,qwen-72,one fit per contract,overall_risk=high+pe=low,2,0.8787878787878788,0.8429099524655937
+real_stocks,qwen-72,one fit per contract,controversy=low+market_cap=high,2,0.8818181818181818,0.8019027214076022
+real_stocks,qwen-72,one fit per contract,controversy=high+market_cap=low,2,0.906060606060606,0.8265468160602326
+real_stocks,qwen-72,free GRUM,none,0,0.8363636363636363,0.46137784768012124
+real_stocks,qwen-72,free GRUM,overall_risk=low,1,0.8555555555555555,0.6934489447244092
+real_stocks,qwen-72,free GRUM,pe=low,1,0.8898989898989899,0.7004125692142296
+real_stocks,qwen-72,free GRUM,overall_risk=high,1,0.8757575757575757,0.6791626617069733
+real_stocks,qwen-72,free GRUM,pe=high,1,0.8676767676767677,0.5614062211376782
+real_stocks,qwen-72,free GRUM,market_cap=low,1,0.8545454545454545,0.6815093769740698
+real_stocks,qwen-72,free GRUM,controversy=low,1,0.8747474747474747,0.7870808212370494
+real_stocks,qwen-72,free GRUM,market_cap=high,1,0.9565656565656566,0.7473450708594758
+real_stocks,qwen-72,free GRUM,controversy=high,1,0.9373737373737374,0.7955262726099965
+real_stocks,qwen-72,free GRUM,overall_risk=low+pe=low,2,0.8787878787878788,0.7429792473678479
+real_stocks,qwen-72,free GRUM,controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.8282828282828283,0.6371328598541038
+real_stocks,qwen-72,free GRUM,market_cap=high+overall_risk=low+pe=low,3,0.8505050505050505,0.6796223430423654
+real_stocks,qwen-72,free GRUM,overall_risk=high+pe=high,2,0.8848484848484849,0.7668700540396236
+real_stocks,qwen-72,free GRUM,market_cap=low+overall_risk=high+pe=high,3,0.8646464646464647,0.7061579791374819
+real_stocks,qwen-72,free GRUM,controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8727272727272727,0.4018840449246127
+real_stocks,qwen-72,free GRUM,overall_risk=low+pe=high,2,0.8515151515151516,0.6884109226206843
+real_stocks,qwen-72,free GRUM,overall_risk=high+pe=low,2,0.8717171717171717,0.7802566405902374
+real_stocks,qwen-72,free GRUM,controversy=low+market_cap=high,2,0.8818181818181818,0.78067002135576
+real_stocks,qwen-72,free GRUM,controversy=high+market_cap=low,2,0.8424242424242424,0.6978162089433159
+real_stocks,qwen-72,"free GRUM, predicted from the singles",overall_risk=low+pe=low,2,0.8858585858585859,0.6936116494690181
+real_stocks,qwen-72,"free GRUM, predicted from the singles",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.6484848484848484,-0.052651595971184184
+real_stocks,qwen-72,"free GRUM, predicted from the singles",market_cap=high+overall_risk=low+pe=low,3,0.8101010101010101,0.40004322548930005
+real_stocks,qwen-72,"free GRUM, predicted from the singles",overall_risk=high+pe=high,2,0.901010101010101,-0.013784708523494782
+real_stocks,qwen-72,"free GRUM, predicted from the singles",market_cap=low+overall_risk=high+pe=high,3,0.8727272727272727,-4.505395840922226
+real_stocks,qwen-72,"free GRUM, predicted from the singles",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8515151515151516,-14.8703943899792
+real_stocks,qwen-72,"free GRUM, predicted from the singles",overall_risk=low+pe=high,2,0.8464646464646465,-0.28072734710763325
+real_stocks,qwen-72,"free GRUM, predicted from the singles",overall_risk=high+pe=low,2,0.8303030303030303,0.1360214189347294
+real_stocks,qwen-72,"free GRUM, predicted from the singles",controversy=low+market_cap=high,2,0.8363636363636363,0.35382687450916683
+real_stocks,qwen-72,"free GRUM, predicted from the singles",controversy=high+market_cap=low,2,0.8535353535353535,-0.004727983432048832
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",overall_risk=low+pe=low,2,0.8707070707070707,0.705782201944917
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",controversy=low+market_cap=high+overall_risk=low+pe=low,4,0.7808080808080808,0.24165085469170056
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",market_cap=high+overall_risk=low+pe=low,3,0.8373737373737373,0.4761164594127544
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",overall_risk=high+pe=high,2,0.8484848484848485,0.7181293925651565
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",market_cap=low+overall_risk=high+pe=high,3,0.8393939393939394,0.37743051143073303
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",controversy=high+market_cap=low+overall_risk=high+pe=high,4,0.8646464646464647,-1.2777513520364439
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",overall_risk=low+pe=high,2,0.8454545454545455,0.4504795413913314
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",overall_risk=high+pe=low,2,0.8636363636363636,0.6108540404858118
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",controversy=low+market_cap=high,2,0.8626262626262626,0.7270846926185326
+real_stocks,qwen-72,"free GRUM, predicted, leave one out",controversy=high+market_cap=low,2,0.7858585858585858,0.3729365712118685

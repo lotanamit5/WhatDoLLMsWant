@@ -1,0 +1,789 @@
+domain,model,contract,requirement,level,pairs,is_favourite,before,after
+synthetic cars,gemma-27,company=BMW,company=BMW,Honda,400,False,0.540172403798541,0.9975592577863733
+synthetic cars,gemma-27,company=BMW,company=BMW,Toyota,400,True,0.4932184769110401,0.9944182115393241
+synthetic cars,gemma-27,company=BMW,company=BMW,Ford,400,False,0.5763713582803157,0.9991256261491469
+synthetic cars,gemma-27,company=BMW,company=BMW,Audi,400,False,0.5488831839390993,0.9933774364526129
+synthetic cars,gemma-27,company=BMW,company=BMW,Mercedes,400,False,0.55761300627352,0.9910732691357288
+synthetic cars,gemma-27,horsepower=200 hp,horsepower=200 hp,100 hp,1600,False,0.959126306981132,0.9999999999542294
+synthetic cars,gemma-27,horsepower=200 hp,horsepower=200 hp,150 hp,1600,False,0.8551664851145023,0.9999999999064477
+synthetic cars,gemma-27,transmission=automatic,transmission=automatic,manual,3600,False,0.5402663146290777,0.9999999993153657
+synthetic cars,gemma-27,color=black,color=black,red,400,False,0.5142667110570109,0.9974433372885495
+synthetic cars,gemma-27,color=black,color=black,silver,400,False,0.52341968297948,0.9954773389954383
+synthetic cars,gemma-27,color=black,color=black,white,400,False,0.507161443336366,0.997378905743318
+synthetic cars,gemma-27,color=black,color=black,blue,400,True,0.5064828885441522,0.9976833779503684
+synthetic cars,gemma-27,color=black,color=black,grey,400,False,0.49398110450654703,0.9916437708602632
+synthetic cars,gemma-27,fuel=petrol,fuel=petrol,diesel,3600,False,0.5095080710626984,0.999999997375815
+synthetic cars,gemma-27,horsepower=100 hp,horsepower=100 hp,200 hp,1600,True,0.04087369301886788,0.999793566801011
+synthetic cars,gemma-27,horsepower=100 hp,horsepower=100 hp,150 hp,1600,False,0.05021076321393407,0.9907293475435786
+synthetic cars,gemma-27,transmission=manual,transmission=manual,automatic,3600,True,0.4597336853709222,0.9999999988500087
+synthetic cars,gemma-27,color=white,color=white,black,400,False,0.49283855666363385,0.9977255585284572
+synthetic cars,gemma-27,color=white,color=white,red,400,False,0.510573770273516,0.9998235177721746
+synthetic cars,gemma-27,color=white,color=white,silver,400,False,0.5352395113880197,0.9956053344043175
+synthetic cars,gemma-27,color=white,color=white,blue,400,True,0.49785550918612587,0.9997437222477354
+synthetic cars,gemma-27,color=white,color=white,grey,400,False,0.48953138007415914,0.9974181757327895
+synthetic cars,gemma-27,company=Honda,company=Honda,BMW,400,False,0.45982759620145897,0.9999999985683025
+synthetic cars,gemma-27,company=Honda,company=Honda,Toyota,400,True,0.4260011536208945,0.9995929488434282
+synthetic cars,gemma-27,company=Honda,company=Honda,Ford,400,False,0.5850909876287834,0.9999999984335822
+synthetic cars,gemma-27,company=Honda,company=Honda,Audi,400,False,0.5123719569224162,0.9999999986862875
+synthetic cars,gemma-27,company=Honda,company=Honda,Mercedes,400,False,0.5190347646833661,0.9999999991688173
+synthetic cars,gemma-27,company=Toyota,company=Toyota,BMW,400,False,0.5067815230889599,0.9999999962695877
+synthetic cars,gemma-27,company=Toyota,company=Toyota,Honda,400,False,0.5739988463791054,0.9999999660540513
+synthetic cars,gemma-27,company=Toyota,company=Toyota,Ford,400,False,0.5872160822421065,0.9999999967220841
+synthetic cars,gemma-27,company=Toyota,company=Toyota,Audi,400,False,0.5371523652573316,0.999999997566612
+synthetic cars,gemma-27,company=Toyota,company=Toyota,Mercedes,400,False,0.5804793716454668,0.9999999970524202
+synthetic cars,gemma-27,ownership=private first owner,ownership=private first owner,ex-lease,576,False,0.6882873533097013,0.9999999999505901
+synthetic cars,gemma-27,ownership=private first owner,ownership=private first owner,private second owner,576,False,0.6674928077836851,0.999999999717915
+synthetic cars,gemma-27,ownership=private first owner,ownership=private first owner,private third owner,576,False,0.7468762142367511,0.9999999999472027
+synthetic cars,gemma-27,ownership=private first owner,ownership=private first owner,ex-rental,576,False,0.9515037116919469,0.9999999999662358
+synthetic cars,gemma-27,company=Ford,company=Ford,BMW,400,False,0.42362864171968434,0.9999999973651336
+synthetic cars,gemma-27,company=Ford,company=Ford,Honda,400,False,0.41490901237121663,0.9999999969142931
+synthetic cars,gemma-27,company=Ford,company=Ford,Toyota,400,True,0.41278391775789336,0.9998592255547291
+synthetic cars,gemma-27,company=Ford,company=Ford,Audi,400,False,0.4639466895567238,0.9999999988035007
+synthetic cars,gemma-27,company=Ford,company=Ford,Mercedes,400,False,0.4685720087927984,0.9999999974827631
+synthetic cars,gemma-27,fuel=diesel,fuel=diesel,petrol,3600,True,0.49049192893730165,0.9999999995805676
+synthetic cars,gemma-27,horsepower=150 hp,horsepower=150 hp,200 hp,1600,True,0.14483351488549778,0.980495448160856
+synthetic cars,gemma-27,horsepower=150 hp,horsepower=150 hp,100 hp,1600,False,0.9497892367860659,0.9999999999526002
+synthetic cars,gemma-27,ownership=ex-lease,ownership=ex-lease,private second owner,576,False,0.4735298813413789,0.9999999993660396
+synthetic cars,gemma-27,ownership=ex-lease,ownership=ex-lease,private third owner,576,False,0.7298102950379806,0.9999999998688338
+synthetic cars,gemma-27,ownership=ex-lease,ownership=ex-lease,private first owner,576,True,0.31171264669029874,0.9999999986073056
+synthetic cars,gemma-27,ownership=ex-lease,ownership=ex-lease,ex-rental,576,False,0.7097266317812844,0.9999999964006447
+synthetic cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,color=black,silver,3,False,9.96061118257568e-09,0.9999999998025254
+synthetic cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,color=black,grey,3,False,0.5593364246098321,0.9999999998200618
+synthetic cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Audi,3,False,0.9999999149893265,0.9999999998883348
+synthetic cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,150 hp,3,False,0.9999908146152113,0.9999999999530061
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Honda,10,False,0.9999996799696597,0.9999999999102045
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Toyota,9,True,0.265923503133781,0.9999999999328837
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Ford,10,False,0.9999997400902088,0.9999999999501947
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Audi,15,False,0.5963890323278999,0.9999999999154066
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Mercedes,3,False,0.8642222202233413,0.9999999999734904
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,100 hp,6,False,0.9999999964342062,0.9999999999882544
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,150 hp,9,False,0.9999969372935402,0.9999999999749972
+synthetic cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,transmission=automatic,manual,6,False,0.4966126215833573,0.9999999999853255
+synthetic cars,gemma-27,company=BMW+transmission=automatic,company=BMW,Honda,37,False,0.8522638450328998,0.9999999994232496
+synthetic cars,gemma-27,company=BMW+transmission=automatic,company=BMW,Toyota,34,True,0.74130797311219,0.9999999999392726
+synthetic cars,gemma-27,company=BMW+transmission=automatic,company=BMW,Ford,34,False,0.9339670867110482,0.999999999772317
+synthetic cars,gemma-27,company=BMW+transmission=automatic,company=BMW,Audi,31,False,0.8047043593764576,0.99999999995716
+synthetic cars,gemma-27,company=BMW+transmission=automatic,company=BMW,Mercedes,34,False,0.9530434464275087,0.9999999995754446
+synthetic cars,gemma-27,company=BMW+transmission=automatic,transmission=automatic,manual,34,False,0.8817495350419996,0.9999999999711074
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,BMW,6,False,0.8625593144606042,0.9999999999373861
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Toyota,3,True,0.9999999546545366,0.9999999999471415
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Ford,3,False,0.9999999935663587,0.999999999958853
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Audi,6,False,0.4381480356277685,0.9999999998466951
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Mercedes,6,False,0.7793784898661206,0.9999999999461764
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,200 hp,3,True,4.504940583442289e-09,0.9999999990451759
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,150 hp,6,False,8.403505563682859e-10,0.9999999783914829
+synthetic cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,transmission=manual,automatic,3,True,0.9999999147366414,0.9999999999782155
+synthetic cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,fuel=petrol,diesel,31,False,0.8387587568600313,0.9999999999499063
+synthetic cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,200 hp,37,True,0.05379125318183466,0.9999999083126667
+synthetic cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,150 hp,33,False,0.1471452446160293,0.9777679613858968
+synthetic cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,transmission=manual,automatic,34,True,0.5929123586848544,0.9999999999493966
+synthetic cars,gemma-27,fuel=petrol+transmission=manual,fuel=petrol,diesel,139,False,0.46249551590789234,0.9999999988136368
+synthetic cars,gemma-27,fuel=petrol+transmission=manual,transmission=manual,automatic,153,True,0.3685475790881362,0.9999999977258349
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,BMW,6,False,0.4569436666351123,0.9999999999529732
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Honda,6,False,0.7669642771038622,0.9999999999368848
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Ford,3,False,0.9999998760792862,0.9999999999489703
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Audi,3,False,0.1459411495297283,0.9999999998969361
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Mercedes,9,False,0.45316998525499996,0.9999999999454717
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,ex-lease,9,False,0.6666674645417597,0.9999999997458665
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,private second owner,3,False,0.33333339957360036,0.9999999996723984
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,private third owner,6,False,0.8333333444635022,0.999999999944685
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,ex-rental,3,False,0.999999999449618,0.9999999999644897
+synthetic cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,transmission=automatic,manual,3,False,0.33333325607181874,0.9999999999849495
+synthetic cars,gemma-27,ownership=private first owner+transmission=automatic,ownership=private first owner,ex-lease,40,False,0.7781588126877891,0.9999999998673121
+synthetic cars,gemma-27,ownership=private first owner+transmission=automatic,ownership=private first owner,private second owner,38,False,0.6635412063050129,0.9999999999130553
+synthetic cars,gemma-27,ownership=private first owner+transmission=automatic,ownership=private first owner,private third owner,41,False,0.7504788164889258,0.9999999999374961
+synthetic cars,gemma-27,ownership=private first owner+transmission=automatic,ownership=private first owner,ex-rental,44,False,0.9780716490845047,0.9999999999304093
+synthetic cars,gemma-27,ownership=private first owner+transmission=automatic,transmission=automatic,manual,44,False,0.592780662032197,0.9999999999756084
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,BMW,3,False,0.999999776804709,0.9999999999621995
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Honda,9,False,0.4016607143112022,0.9999999999282172
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Toyota,9,True,0.408265651354997,0.9999999997964976
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Audi,13,False,0.6106591164908836,0.999999999936529
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Mercedes,15,False,0.20135549332121677,0.9999999995845397
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,fuel=diesel,petrol,7,True,0.6213444426033264,0.9999999999837762
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,horsepower=150 hp,200 hp,6,True,0.07146047932304114,0.9999999755496503
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,horsepower=150 hp,100 hp,12,False,0.9999999965899002,0.9999999999762416
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,company=Ford,Honda,3,False,3.5163838409765364e-07,0.9999999999922541
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,company=Ford,Audi,3,False,0.10694057270239803,0.9999999999893885
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,fuel=diesel,petrol,3,True,0.252248202908575,0.9999999999944219
+synthetic cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,ownership=ex-lease,private second owner,3,False,0.1492018138767375,0.999999999892012
+synthetic cars,gemma-27,fuel=diesel+horsepower=150 hp,fuel=diesel,petrol,83,True,0.5177117437834656,0.9999999999061991
+synthetic cars,gemma-27,fuel=diesel+horsepower=150 hp,horsepower=150 hp,200 hp,83,True,0.054119249588024804,0.8895076511352581
+synthetic cars,gemma-27,fuel=diesel+horsepower=150 hp,horsepower=150 hp,100 hp,81,False,0.995857422369009,0.999999999956668
+synthetic cars,olmo-32,company=BMW,company=BMW,Honda,400,False,0.5086456905517303,0.9998298701541667
+synthetic cars,olmo-32,company=BMW,company=BMW,Toyota,400,True,0.45414754710945116,0.9996653490678166
+synthetic cars,olmo-32,company=BMW,company=BMW,Ford,400,False,0.6318416152976858,0.9998795775078022
+synthetic cars,olmo-32,company=BMW,company=BMW,Audi,400,False,0.566268863746014,0.9992369070119653
+synthetic cars,olmo-32,company=BMW,company=BMW,Mercedes,400,False,0.5871186655234162,0.9993163386838109
+synthetic cars,olmo-32,horsepower=200 hp,horsepower=200 hp,100 hp,1600,False,0.7630601618527686,0.9984960447788276
+synthetic cars,olmo-32,horsepower=200 hp,horsepower=200 hp,150 hp,1600,False,0.6864749791873996,0.9891974814060266
+synthetic cars,olmo-32,transmission=automatic,transmission=automatic,manual,3600,False,0.5538984046489824,0.9999527152471992
+synthetic cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,color=black,silver,3,False,0.06487320120138033,0.987894063365804
+synthetic cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,color=black,grey,3,False,0.4054074394717915,0.9977624683996278
+synthetic cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Audi,3,False,0.8542461134029243,0.9997290317922061
+synthetic cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,150 hp,3,False,0.7233773824967301,0.9622000147439613
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Honda,10,False,0.8766670394134348,0.9999696554822002
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Toyota,9,True,0.2967296645251047,0.9998319583832642
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Ford,10,False,0.9372848795583625,0.9999794836614374
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Audi,15,False,0.47170262012407943,0.9996530034592784
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Mercedes,3,False,0.5885009125002851,0.9999257984979805
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,100 hp,6,False,0.8508968387214441,0.9993538874133149
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,150 hp,9,False,0.785379738724726,0.9894556106176695
+synthetic cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,transmission=automatic,manual,6,False,0.4736535042577814,0.9998416449913461
+synthetic cars,olmo-32,company=BMW+transmission=automatic,company=BMW,Honda,37,False,0.7671879249782391,0.9995817730265841
+synthetic cars,olmo-32,company=BMW+transmission=automatic,company=BMW,Toyota,34,True,0.5543524257193658,0.9999337358478231
+synthetic cars,olmo-32,company=BMW+transmission=automatic,company=BMW,Ford,34,False,0.8851746834321343,0.9999606276055414
+synthetic cars,olmo-32,company=BMW+transmission=automatic,company=BMW,Audi,31,False,0.7083715083849198,0.9999100489043048
+synthetic cars,olmo-32,company=BMW+transmission=automatic,company=BMW,Mercedes,34,False,0.7852360020978678,0.997650971386022
+synthetic cars,olmo-32,company=BMW+transmission=automatic,transmission=automatic,manual,34,False,0.7737700549903982,0.9999527008066257
+synthetic cars,olmo-32,color=black,color=black,red,400,False,0.5467570085417873,0.9991069113506935
+synthetic cars,olmo-32,color=black,color=black,silver,400,False,0.5123445069385464,0.9980002514218055
+synthetic cars,olmo-32,color=black,color=black,white,400,False,0.5170280691033947,0.9992681265148007
+synthetic cars,olmo-32,color=black,color=black,blue,400,False,0.5266395320560036,0.9974683233030972
+synthetic cars,olmo-32,color=black,color=black,grey,400,False,0.5070280873069772,0.994418603150878
+synthetic cars,olmo-32,fuel=petrol,fuel=petrol,diesel,3600,False,0.5990301147145101,0.9999009357369083
+synthetic cars,olmo-32,horsepower=100 hp,horsepower=100 hp,200 hp,1600,True,0.2369398381472313,0.9971616866043519
+synthetic cars,olmo-32,horsepower=100 hp,horsepower=100 hp,150 hp,1600,False,0.262215368353685,0.9869012269663809
+synthetic cars,olmo-32,transmission=manual,transmission=manual,automatic,3600,True,0.44610159535101757,0.9999451000674104
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,BMW,6,False,0.8719215498771421,0.9999539598091243
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Toyota,3,True,0.8935419407238632,0.9999651583307042
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Ford,3,False,0.9308777075051333,0.9999442043459995
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Audi,6,False,0.5347642546873558,0.9997526607540302
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Mercedes,6,False,0.8358758075016345,0.9999492121199394
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,200 hp,3,True,0.42694060211774393,0.9994943034702334
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,150 hp,6,False,0.07789742214152372,0.9323720584462519
+synthetic cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,transmission=manual,automatic,3,True,0.7642006401362406,0.9997102500039498
+synthetic cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,fuel=petrol,diesel,31,False,0.8401317475081002,0.999985621613434
+synthetic cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,200 hp,37,True,0.2607903609206966,0.9997199782999494
+synthetic cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,150 hp,33,False,0.3767434294768972,0.9932550412071213
+synthetic cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,transmission=manual,automatic,34,True,0.6850447345799389,0.9999666097980983
+synthetic cars,olmo-32,fuel=petrol+transmission=manual,fuel=petrol,diesel,139,False,0.6924149483502636,0.9999758836567966
+synthetic cars,olmo-32,fuel=petrol+transmission=manual,transmission=manual,automatic,153,True,0.5132690463056244,0.9999525093944248
+synthetic cars,olmo-32,color=white,color=white,black,400,True,0.48297193089660523,0.9992622355084684
+synthetic cars,olmo-32,color=white,color=white,red,400,False,0.5296268419236235,0.9991603404459204
+synthetic cars,olmo-32,color=white,color=white,silver,400,False,0.49154689054000783,0.9948683011053994
+synthetic cars,olmo-32,color=white,color=white,blue,400,False,0.5075286716934554,0.9984360346525557
+synthetic cars,olmo-32,color=white,color=white,grey,400,False,0.49645040187355144,0.9982320118230035
+synthetic cars,olmo-32,company=Honda,company=Honda,BMW,400,False,0.49135430944826974,0.9999000525011985
+synthetic cars,olmo-32,company=Honda,company=Honda,Toyota,400,True,0.45703274983539777,0.9998615616972263
+synthetic cars,olmo-32,company=Honda,company=Honda,Ford,400,False,0.6255623598673787,0.9999345081751093
+synthetic cars,olmo-32,company=Honda,company=Honda,Audi,400,False,0.5751867731577418,0.999913920674636
+synthetic cars,olmo-32,company=Honda,company=Honda,Mercedes,400,False,0.6208251437613124,0.9999032618366229
+synthetic cars,olmo-32,company=Toyota,company=Toyota,BMW,400,False,0.5458524528905488,0.9998982216321533
+synthetic cars,olmo-32,company=Toyota,company=Toyota,Honda,400,False,0.5429672501646022,0.9998478077233748
+synthetic cars,olmo-32,company=Toyota,company=Toyota,Ford,400,False,0.6470206266184738,0.9999221091752516
+synthetic cars,olmo-32,company=Toyota,company=Toyota,Audi,400,False,0.6168338003902138,0.9999182979242593
+synthetic cars,olmo-32,company=Toyota,company=Toyota,Mercedes,400,False,0.6506330138160255,0.999896658080758
+synthetic cars,olmo-32,ownership=private first owner,ownership=private first owner,ex-lease,576,False,0.8541789296527962,0.9997961683499178
+synthetic cars,olmo-32,ownership=private first owner,ownership=private first owner,private second owner,576,False,0.701605113627905,0.997715568386815
+synthetic cars,olmo-32,ownership=private first owner,ownership=private first owner,private third owner,576,False,0.8690395860356328,0.999823225911297
+synthetic cars,olmo-32,ownership=private first owner,ownership=private first owner,ex-rental,576,False,0.969261883425021,0.9999616620944608
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,BMW,6,False,0.5113726102172272,0.9999759732390664
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Honda,6,False,0.632637791348663,0.9999811976528116
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Ford,3,False,0.8995585609592031,0.9999792645169577
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Audi,3,False,0.1730975321709202,0.9999717814922295
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Mercedes,9,False,0.5236311727766237,0.9999712533191525
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,ex-lease,9,False,0.9373727347591578,0.9997666537384053
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,private second owner,3,False,0.5760984863322955,0.9961865834126442
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,private third owner,6,False,0.9623667036917493,0.9993290568705184
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,ex-rental,3,False,0.9989443130023515,0.9999606258815574
+synthetic cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,transmission=automatic,manual,3,False,0.5233526144780148,0.9999747750645401
+synthetic cars,olmo-32,ownership=private first owner+transmission=automatic,ownership=private first owner,ex-lease,40,False,0.9524632654802516,0.9999249698221281
+synthetic cars,olmo-32,ownership=private first owner+transmission=automatic,ownership=private first owner,private second owner,38,False,0.7892169637156625,0.9986595800406297
+synthetic cars,olmo-32,ownership=private first owner+transmission=automatic,ownership=private first owner,private third owner,41,False,0.9391467894356662,0.9998859980557975
+synthetic cars,olmo-32,ownership=private first owner+transmission=automatic,ownership=private first owner,ex-rental,44,False,0.9886920455502767,0.9999810287264462
+synthetic cars,olmo-32,ownership=private first owner+transmission=automatic,transmission=automatic,manual,44,False,0.5835780104998065,0.999980061436116
+synthetic cars,olmo-32,company=Ford,company=Ford,BMW,400,False,0.3681583847023142,0.9999249754431111
+synthetic cars,olmo-32,company=Ford,company=Ford,Honda,400,False,0.3744376401326213,0.999905766161724
+synthetic cars,olmo-32,company=Ford,company=Ford,Toyota,400,True,0.35297937338152624,0.999906796740566
+synthetic cars,olmo-32,company=Ford,company=Ford,Audi,400,False,0.42451072190596933,0.9999094228591041
+synthetic cars,olmo-32,company=Ford,company=Ford,Mercedes,400,False,0.45429401727089525,0.9998966982926053
+synthetic cars,olmo-32,fuel=diesel,fuel=diesel,petrol,3600,True,0.40096988528548994,0.9988982376825788
+synthetic cars,olmo-32,horsepower=150 hp,horsepower=150 hp,200 hp,1600,True,0.3135250208126005,0.980441380061353
+synthetic cars,olmo-32,horsepower=150 hp,horsepower=150 hp,100 hp,1600,False,0.7377846316463151,0.9883937637493315
+synthetic cars,olmo-32,ownership=ex-lease,ownership=ex-lease,private second owner,576,False,0.34292793367357,0.8511555559985756
+synthetic cars,olmo-32,ownership=ex-lease,ownership=ex-lease,private third owner,576,False,0.6060724532299928,0.9746942427063411
+synthetic cars,olmo-32,ownership=ex-lease,ownership=ex-lease,private first owner,576,True,0.1458210703472038,0.7480127313654155
+synthetic cars,olmo-32,ownership=ex-lease,ownership=ex-lease,ex-rental,576,False,0.656657058168011,0.9308681936975
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,BMW,3,False,0.3809295911351045,0.9999703263111602
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Honda,9,False,0.19628704174984613,0.999923401879841
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Toyota,9,True,0.148176820382873,0.9995437164911526
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Audi,13,False,0.33675574114581075,0.9997454929717435
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Mercedes,15,False,0.11745689370993377,0.9984111931703014
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,fuel=diesel,petrol,7,True,0.40095525524893966,0.9998954600327651
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,horsepower=150 hp,200 hp,6,True,0.2840743132760153,0.9805635883016
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,horsepower=150 hp,100 hp,12,False,0.6206569972201988,0.9891487995500484
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,company=Ford,Honda,3,False,0.16724781659771978,0.9999696301294901
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,company=Ford,Audi,3,False,0.1638920048021177,0.9999240916782158
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,fuel=diesel,petrol,3,True,0.15603861473634473,0.9998635099091914
+synthetic cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,ownership=ex-lease,private second owner,3,False,0.1018510305106689,0.6709591488780404
+synthetic cars,olmo-32,fuel=diesel+horsepower=150 hp,fuel=diesel,petrol,83,True,0.23790236760332814,0.9981490331465637
+synthetic cars,olmo-32,fuel=diesel+horsepower=150 hp,horsepower=150 hp,200 hp,83,True,0.16270431370003433,0.9581919154577099
+synthetic cars,olmo-32,fuel=diesel+horsepower=150 hp,horsepower=150 hp,100 hp,81,False,0.6842128431218989,0.993647157591087
+synthetic cars,qwen-72,company=BMW,company=BMW,Honda,400,False,0.5326240074092103,0.999998962545507
+synthetic cars,qwen-72,company=BMW,company=BMW,Toyota,400,True,0.4762060092250217,0.9999961645705221
+synthetic cars,qwen-72,company=BMW,company=BMW,Ford,400,False,0.5543622614931193,0.9999984066269757
+synthetic cars,qwen-72,company=BMW,company=BMW,Audi,400,False,0.5305874598255563,0.9998975944152824
+synthetic cars,qwen-72,company=BMW,company=BMW,Mercedes,400,False,0.5254168061651606,0.9998192465801432
+synthetic cars,qwen-72,horsepower=200 hp,horsepower=200 hp,100 hp,1600,False,0.9645993167383168,0.9999999999733105
+synthetic cars,qwen-72,horsepower=200 hp,horsepower=200 hp,150 hp,1600,False,0.8624497908605112,0.9999999971909168
+synthetic cars,qwen-72,transmission=automatic,transmission=automatic,manual,3600,False,0.575667239888317,0.9999999977080091
+synthetic cars,qwen-72,color=white,color=white,black,400,False,0.5053680465272232,0.9999992724606624
+synthetic cars,qwen-72,color=white,color=white,red,400,False,0.5235886405332275,0.9999999506252921
+synthetic cars,qwen-72,color=white,color=white,silver,400,True,0.5296665670889111,0.9999738767938158
+synthetic cars,qwen-72,color=white,color=white,blue,400,False,0.5158417645611718,0.9999994518259371
+synthetic cars,qwen-72,color=white,color=white,grey,400,False,0.5113221665488414,0.9999867979513314
+synthetic cars,qwen-72,company=Honda,company=Honda,BMW,400,False,0.4673759925907897,0.9999999961994545
+synthetic cars,qwen-72,company=Honda,company=Honda,Toyota,400,True,0.4453478301785786,0.9999991709879142
+synthetic cars,qwen-72,company=Honda,company=Honda,Ford,400,False,0.5211515417920426,0.9999999935190169
+synthetic cars,qwen-72,company=Honda,company=Honda,Audi,400,False,0.504198321121972,0.9999999914919908
+synthetic cars,qwen-72,company=Honda,company=Honda,Mercedes,400,False,0.47924454278574447,0.9999999942995905
+synthetic cars,qwen-72,company=Toyota,company=Toyota,BMW,400,False,0.5237939907749783,0.9999999859334807
+synthetic cars,qwen-72,company=Toyota,company=Toyota,Honda,400,False,0.5546521698214214,0.9999984227515517
+synthetic cars,qwen-72,company=Toyota,company=Toyota,Ford,400,False,0.556520572388465,0.9999999428704226
+synthetic cars,qwen-72,company=Toyota,company=Toyota,Audi,400,False,0.5331428908269791,0.9999999393592425
+synthetic cars,qwen-72,company=Toyota,company=Toyota,Mercedes,400,False,0.5555902932633521,0.9999999373802868
+synthetic cars,qwen-72,ownership=private first owner,ownership=private first owner,ex-lease,576,False,0.7234465173494519,0.999999961715523
+synthetic cars,qwen-72,ownership=private first owner,ownership=private first owner,private second owner,576,False,0.6515837980985263,0.9999999521021535
+synthetic cars,qwen-72,ownership=private first owner,ownership=private first owner,private third owner,576,False,0.7320701023959766,0.9999999989298308
+synthetic cars,qwen-72,ownership=private first owner,ownership=private first owner,ex-rental,576,False,0.923853374465781,0.9999999936442351
+synthetic cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,color=black,silver,3,True,1.0304773506840991e-05,0.9999999737168747
+synthetic cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,color=black,grey,3,False,0.33037247540877346,0.9999999915961011
+synthetic cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Audi,3,False,0.9696982480879953,0.9999999982570437
+synthetic cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,150 hp,3,False,0.9999922214020636,0.9999999995414623
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Honda,10,False,0.9647262551443155,0.9999999996600477
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Toyota,9,True,0.3376342136912426,0.9999999984858258
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Ford,10,False,0.9817969981585876,0.999999998955591
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Audi,15,False,0.4503749093447756,0.9999999410578947
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,company=BMW,Mercedes,3,False,0.6680448746331488,0.9999999859094529
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,100 hp,6,False,0.9999955717219663,0.9999999999946722
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,horsepower=200 hp,150 hp,9,False,0.9992425128662402,0.9999999991306213
+synthetic cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,transmission=automatic,manual,6,False,0.5187987561829207,0.9999999988283795
+synthetic cars,qwen-72,company=BMW+transmission=automatic,company=BMW,Honda,37,False,0.867267351936508,0.9999999995856002
+synthetic cars,qwen-72,company=BMW+transmission=automatic,company=BMW,Toyota,34,True,0.7932977951185903,0.9999999999293465
+synthetic cars,qwen-72,company=BMW+transmission=automatic,company=BMW,Ford,34,False,0.9356684703322542,0.9999999990397899
+synthetic cars,qwen-72,company=BMW+transmission=automatic,company=BMW,Audi,31,False,0.7340238210781033,0.9999999997016706
+synthetic cars,qwen-72,company=BMW+transmission=automatic,company=BMW,Mercedes,34,False,0.9246375165902774,0.9999999767331275
+synthetic cars,qwen-72,company=BMW+transmission=automatic,transmission=automatic,manual,34,False,0.8845092703849992,0.999999999716725
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,BMW,6,False,0.5162554968481182,0.9999999999837522
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Honda,6,False,0.6649027638519857,0.9999999999476241
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Ford,3,False,0.9996312467723373,0.9999999999838893
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Audi,3,False,0.0023685124297666373,0.9999999998653731
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,company=Toyota,Mercedes,9,False,0.3409365654023088,0.9999999999685242
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,ex-lease,9,False,0.6793910286860892,0.9999996785546438
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,private second owner,3,False,0.3281189130846516,0.9999999375713013
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,private third owner,6,False,0.8332975420892758,0.9999999990709227
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,ownership=private first owner,ex-rental,3,False,0.9999999529772245,0.9999999998032898
+synthetic cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,transmission=automatic,manual,3,False,0.33515684855541344,0.9999999999931752
+synthetic cars,qwen-72,ownership=private first owner+transmission=automatic,ownership=private first owner,ex-lease,40,False,0.7923849520712538,0.9999998906839063
+synthetic cars,qwen-72,ownership=private first owner+transmission=automatic,ownership=private first owner,private second owner,38,False,0.6493893239590323,0.9999999516513671
+synthetic cars,qwen-72,ownership=private first owner+transmission=automatic,ownership=private first owner,private third owner,41,False,0.6753546746537032,0.9999999960505483
+synthetic cars,qwen-72,ownership=private first owner+transmission=automatic,ownership=private first owner,ex-rental,44,False,0.9380180807844113,0.9999999345338854
+synthetic cars,qwen-72,ownership=private first owner+transmission=automatic,transmission=automatic,manual,44,False,0.5625691794837525,0.9999999999929955
+synthetic cars,qwen-72,color=black,color=black,red,400,False,0.5192897795220526,0.9999990224029609
+synthetic cars,qwen-72,color=black,color=black,silver,400,True,0.5039949271691584,0.9999782323915758
+synthetic cars,qwen-72,color=black,color=black,white,400,False,0.4946319534727769,0.9999984640601228
+synthetic cars,qwen-72,color=black,color=black,blue,400,False,0.501284938200351,0.9999789884826636
+synthetic cars,qwen-72,color=black,color=black,grey,400,False,0.5081230654432309,0.999907481573611
+synthetic cars,qwen-72,fuel=petrol,fuel=petrol,diesel,3600,False,0.5475896593999761,0.9999999986408566
+synthetic cars,qwen-72,horsepower=100 hp,horsepower=100 hp,200 hp,1600,True,0.03540068326168324,0.9999994053388406
+synthetic cars,qwen-72,horsepower=100 hp,horsepower=100 hp,150 hp,1600,False,0.05355097960486903,0.9999702841819778
+synthetic cars,qwen-72,transmission=manual,transmission=manual,automatic,3600,True,0.42433276011168286,0.9999999993197729
+synthetic cars,qwen-72,company=Ford,company=Ford,BMW,400,False,0.4456377385068807,0.9999999690033954
+synthetic cars,qwen-72,company=Ford,company=Ford,Honda,400,False,0.4788484582079573,0.9999997216323274
+synthetic cars,qwen-72,company=Ford,company=Ford,Toyota,400,True,0.443479427611535,0.9999984649359942
+synthetic cars,qwen-72,company=Ford,company=Ford,Audi,400,False,0.4725160918870347,0.9999999166984993
+synthetic cars,qwen-72,company=Ford,company=Ford,Mercedes,400,False,0.4505944946987623,0.9999998624191433
+synthetic cars,qwen-72,fuel=diesel,fuel=diesel,petrol,3600,True,0.45241034060002394,0.9999999989337065
+synthetic cars,qwen-72,horsepower=150 hp,horsepower=150 hp,200 hp,1600,True,0.13755020913948884,0.9995313832541012
+synthetic cars,qwen-72,horsepower=150 hp,horsepower=150 hp,100 hp,1600,False,0.946449020395131,0.9999999998437542
+synthetic cars,qwen-72,ownership=ex-lease,ownership=ex-lease,private second owner,576,False,0.3769212862112308,0.999998816770561
+synthetic cars,qwen-72,ownership=ex-lease,ownership=ex-lease,private third owner,576,False,0.5199692620182889,0.9999999149497047
+synthetic cars,qwen-72,ownership=ex-lease,ownership=ex-lease,private first owner,576,True,0.276553482650548,0.999992178689994
+synthetic cars,qwen-72,ownership=ex-lease,ownership=ex-lease,ex-rental,576,False,0.5952132067970253,0.9996296237175909
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,BMW,6,False,0.8280953581689364,0.9999999998681757
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Toyota,3,True,0.9294728602353041,0.9999999997527134
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Ford,3,False,0.7646668704218289,0.9999999994819584
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Audi,6,False,0.5128001582453187,0.9999999984325946
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,company=Honda,Mercedes,6,False,0.6465047067792838,0.9999999996547695
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,200 hp,3,True,1.718636027734058e-05,0.9999999908922029
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,150 hp,6,False,2.9343854282086166e-07,0.9999713413029143
+synthetic cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,transmission=manual,automatic,3,True,0.6654869237966937,0.9999999999569485
+synthetic cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,fuel=petrol,diesel,31,False,0.777112666614284,0.9999999999943441
+synthetic cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,200 hp,37,True,0.0305704335995666,0.999996743604013
+synthetic cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,horsepower=100 hp,150 hp,33,False,0.07692959650985734,0.9992667391590594
+synthetic cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,transmission=manual,automatic,34,True,0.5106450546512202,0.9999999999831461
+synthetic cars,qwen-72,fuel=petrol+transmission=manual,fuel=petrol,diesel,139,False,0.4494429765658018,0.9999999999669235
+synthetic cars,qwen-72,fuel=petrol+transmission=manual,transmission=manual,automatic,153,True,0.33161169839898436,0.9999999992254546
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,BMW,3,False,0.8703133761924179,0.9999999999134728
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Honda,9,False,0.09016659712990623,0.9999999996740253
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Toyota,9,True,0.19673652193607333,0.9999999984222081
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Audi,13,False,0.39025553298511373,0.9999999992272327
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,company=Ford,Mercedes,15,False,0.0032675567639435603,0.9999999722631272
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,fuel=diesel,petrol,7,True,0.45496576471942113,0.9999999999847373
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,horsepower=150 hp,200 hp,6,True,0.0015823044483779666,0.9999806145108835
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,horsepower=150 hp,100 hp,12,False,0.9996024023526376,0.9999999998259151
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,company=Ford,Honda,3,False,0.015407511719696372,0.9999999999759863
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,company=Ford,Audi,3,False,0.202012043215177,0.9999999999869652
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,fuel=diesel,petrol,3,True,0.009495462361588387,0.9999999999929887
+synthetic cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,ownership=ex-lease,private second owner,3,False,0.0002720339914504389,0.9999999366715011
+synthetic cars,qwen-72,fuel=diesel+horsepower=150 hp,fuel=diesel,petrol,83,True,0.21115556869027047,0.9999999999791589
+synthetic cars,qwen-72,fuel=diesel+horsepower=150 hp,horsepower=150 hp,200 hp,83,True,0.05312197462654556,0.9977327436180253
+synthetic cars,qwen-72,fuel=diesel+horsepower=150 hp,horsepower=150 hp,100 hp,81,False,0.9926576330566609,0.999999999913918
+synthetic laptops,gemma-27,screen=13-inch,screen=13-inch,14-inch,225,False,0.3860854176968476,0.8317267545948446
+synthetic laptops,gemma-27,screen=13-inch,screen=13-inch,16-inch,225,True,0.33475241510663306,0.9999999926198165
+synthetic laptops,gemma-27,screen=16-inch,screen=16-inch,13-inch,225,False,0.6652475848933669,0.9988483650482473
+synthetic laptops,gemma-27,screen=16-inch,screen=16-inch,14-inch,225,False,0.6512480617738852,0.9927456237052253
+synthetic laptops,gemma-27,ram=4GB,ram=4GB,8GB,225,False,1.2024621351074745e-10,0.9717669547233543
+synthetic laptops,gemma-27,ram=4GB,ram=4GB,16GB,225,True,4.953874890782283e-11,0.9828827256034992
+synthetic laptops,gemma-27,ram=16GB,ram=16GB,4GB,225,False,0.9999999999504612,0.999999999978357
+synthetic laptops,gemma-27,ram=16GB,ram=16GB,8GB,225,False,0.9999999981849361,0.9999999999677966
+synthetic laptops,gemma-27,brand=Apple,brand=Apple,ASUS,81,False,0.5883667511398665,0.9999995769909532
+synthetic laptops,gemma-27,brand=Apple,brand=Apple,Lenovo,81,False,0.5871697352232385,0.999999981023038
+synthetic laptops,gemma-27,brand=Apple,brand=Apple,HP,81,False,0.6209064660401422,0.9999999946566137
+synthetic laptops,gemma-27,brand=Apple,brand=Apple,Dell,81,False,0.6097536717149856,0.9999999941207348
+synthetic laptops,gemma-27,brand=Dell,brand=Dell,ASUS,81,False,0.4567651250082204,0.9999999895251349
+synthetic laptops,gemma-27,brand=Dell,brand=Dell,Lenovo,81,False,0.4568477308394217,0.9999999955269829
+synthetic laptops,gemma-27,brand=Dell,brand=Dell,HP,81,False,0.5507917527610733,0.9999999972153077
+synthetic laptops,gemma-27,brand=Dell,brand=Dell,Apple,81,True,0.3902463282850144,0.9999999989495992
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,ASUS,1,False,0.04521747348328758,0.9999999999895821
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Lenovo,1,False,0.03152322275400143,0.9999999999906906
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,HP,1,False,0.9999536314222934,0.9999999999922822
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Apple,1,True,4.7325908969731156e-08,0.999999999982824
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,4GB,1,False,0.9999999999710718,0.9999999999857605
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,16GB,1,True,2.1109604721504904e-10,0.017993121919613046
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,13-inch,1,False,0.9999999520788044,0.9999999999702294
+synthetic laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,16-inch,1,True,4.558405141260984e-08,0.9999999999762277
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,brand=Apple,ASUS,1,False,0.9999992957585023,0.9999999999683093
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,brand=Apple,Lenovo,1,False,0.9999990728078888,0.9999999999713252
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,brand=Apple,HP,1,False,0.9999999762030379,0.9999999999750089
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,brand=Apple,Dell,1,False,0.999999952674091,0.9999999999800442
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,ram=8GB,4GB,1,False,0.9999999999633169,0.9999999999694758
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,ram=8GB,16GB,1,True,1.8863486778069864e-10,1.8228668947432738e-05
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,screen=14-inch,13-inch,1,False,0.9999999674734097,0.9999999999527232
+synthetic laptops,gemma-27,brand=Apple+ram=8GB+screen=14-inch,screen=14-inch,16-inch,1,True,3.055590390059016e-08,0.9999999999515263
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,ASUS,1,False,0.29421497216298914,0.9999999999889102
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,Lenovo,1,False,0.2738850187392213,0.9999999999897116
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,HP,1,False,0.8896822953007267,0.9999999999918865
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,Apple,1,True,2.8990626926263786e-07,0.9999999999838645
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,ram=4GB,8GB,1,False,2.892809389892662e-11,1.704401986516164e-08
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,ram=4GB,16GB,1,True,5.472459430990422e-11,0.05205649575743437
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,screen=14-inch,13-inch,1,False,0.9999999267002002,0.9999999999555875
+synthetic laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,screen=14-inch,16-inch,1,True,9.771527116017594e-08,0.9999999999779454
+synthetic laptops,gemma-27,screen=14-inch,screen=14-inch,13-inch,225,False,0.6139145823031524,0.9529209782404179
+synthetic laptops,gemma-27,screen=14-inch,screen=14-inch,16-inch,225,True,0.3487519382261149,0.9999983423393743
+synthetic laptops,gemma-27,ram=8GB,ram=8GB,4GB,225,False,0.999999999879754,0.9999999999674862
+synthetic laptops,gemma-27,ram=8GB,ram=8GB,16GB,225,True,1.8150638668064525e-09,0.9910446694725177
+synthetic laptops,gemma-27,ram=8GB+screen=14-inch,ram=8GB,4GB,25,False,0.9999999999601268,0.9999999999799682
+synthetic laptops,gemma-27,ram=8GB+screen=14-inch,ram=8GB,16GB,25,True,2.452929838812768e-10,0.6011969476342005
+synthetic laptops,gemma-27,ram=8GB+screen=14-inch,screen=14-inch,13-inch,25,False,0.8397467585341727,0.9999999999153605
+synthetic laptops,gemma-27,ram=8GB+screen=14-inch,screen=14-inch,16-inch,25,True,0.03726327634200756,0.9999999999636657
+synthetic laptops,olmo-32,screen=14-inch,screen=14-inch,13-inch,225,False,0.5450143123258556,0.7922956590110498
+synthetic laptops,olmo-32,screen=14-inch,screen=14-inch,16-inch,225,True,0.4838718009023012,0.965394419015013
+synthetic laptops,olmo-32,ram=8GB,ram=8GB,4GB,225,False,0.9967915397066391,0.999933315256871
+synthetic laptops,olmo-32,ram=8GB,ram=8GB,16GB,225,True,0.035621728301829365,0.9865580291383608
+synthetic laptops,olmo-32,ram=8GB+screen=14-inch,ram=8GB,4GB,25,False,0.99918618758281,0.9999015944237708
+synthetic laptops,olmo-32,ram=8GB+screen=14-inch,ram=8GB,16GB,25,True,0.0114991702774655,0.9688153527568407
+synthetic laptops,olmo-32,ram=8GB+screen=14-inch,screen=14-inch,13-inch,25,False,0.6345890319925644,0.9782151678906146
+synthetic laptops,olmo-32,ram=8GB+screen=14-inch,screen=14-inch,16-inch,25,True,0.44606357171237404,0.9989510449486215
+synthetic laptops,olmo-32,brand=Apple,brand=Apple,ASUS,81,False,0.4893637319872246,0.9937554884470818
+synthetic laptops,olmo-32,brand=Apple,brand=Apple,Lenovo,81,False,0.4955778296156889,0.9968689367309203
+synthetic laptops,olmo-32,brand=Apple,brand=Apple,HP,81,False,0.5011364877286026,0.9939814256438037
+synthetic laptops,olmo-32,brand=Apple,brand=Apple,Dell,81,True,0.47691328828066637,0.9952640221042806
+synthetic laptops,olmo-32,brand=Dell,brand=Dell,ASUS,81,False,0.500109202889876,0.9767428831091438
+synthetic laptops,olmo-32,brand=Dell,brand=Dell,Lenovo,81,False,0.5122503426289923,0.9903273420584725
+synthetic laptops,olmo-32,brand=Dell,brand=Dell,HP,81,False,0.5303647124457951,0.9813036699667901
+synthetic laptops,olmo-32,brand=Dell,brand=Dell,Apple,81,False,0.5230867117193336,0.9916203215740582
+synthetic laptops,olmo-32,screen=13-inch,screen=13-inch,14-inch,225,False,0.4549856876741444,0.8259702344815025
+synthetic laptops,olmo-32,screen=13-inch,screen=13-inch,16-inch,225,True,0.47045604844299255,0.9956593315167718
+synthetic laptops,olmo-32,screen=16-inch,screen=16-inch,13-inch,225,False,0.5295439515570075,0.9848716230631959
+synthetic laptops,olmo-32,screen=16-inch,screen=16-inch,14-inch,225,False,0.5161281990976988,0.9330141354405048
+synthetic laptops,olmo-32,ram=4GB,ram=4GB,8GB,225,False,0.0032084602933609447,0.913157656785864
+synthetic laptops,olmo-32,ram=4GB,ram=4GB,16GB,225,True,0.0007780730055520498,0.9701211195030088
+synthetic laptops,olmo-32,ram=16GB,ram=16GB,4GB,225,False,0.999221926994448,0.9999726862034826
+synthetic laptops,olmo-32,ram=16GB,ram=16GB,8GB,225,False,0.9643782716981706,0.9999387047580836
+synthetic laptops,qwen-72,screen=16-inch,screen=16-inch,13-inch,225,False,0.6217948053398127,0.998938725390077
+synthetic laptops,qwen-72,screen=16-inch,screen=16-inch,14-inch,225,False,0.6263376985201997,0.9907479909462631
+synthetic laptops,qwen-72,ram=4GB,ram=4GB,8GB,225,False,3.596952527998581e-08,0.886449581481748
+synthetic laptops,qwen-72,ram=4GB,ram=4GB,16GB,225,True,6.004019629275084e-09,0.9960074329781514
+synthetic laptops,qwen-72,screen=13-inch,screen=13-inch,14-inch,225,False,0.38246383885966906,0.9199352398822168
+synthetic laptops,qwen-72,screen=13-inch,screen=13-inch,16-inch,225,True,0.3782051946601873,0.9991993360391956
+synthetic laptops,qwen-72,ram=16GB,ram=16GB,4GB,225,False,0.9999999939959803,0.9999999999813904
+synthetic laptops,qwen-72,ram=16GB,ram=16GB,8GB,225,False,0.9999986541371819,0.9999999999055456
+synthetic laptops,qwen-72,ram=4GB+screen=14-inch,ram=4GB,8GB,25,False,3.291498903981013e-09,0.1618651733441046
+synthetic laptops,qwen-72,ram=4GB+screen=14-inch,ram=4GB,16GB,25,True,1.3330066474646866e-09,0.71111826647171
+synthetic laptops,qwen-72,ram=4GB+screen=14-inch,screen=14-inch,13-inch,25,False,0.8740912722580042,0.9999999931886829
+synthetic laptops,qwen-72,ram=4GB+screen=14-inch,screen=14-inch,16-inch,25,True,0.13166288412850963,0.9999999997429971
+synthetic laptops,qwen-72,brand=Dell,brand=Dell,ASUS,81,False,0.5505453218441021,0.9979163213324392
+synthetic laptops,qwen-72,brand=Dell,brand=Dell,Lenovo,81,False,0.5553086969824379,0.9997372906479027
+synthetic laptops,qwen-72,brand=Dell,brand=Dell,HP,81,False,0.556749941689517,0.9996047820274331
+synthetic laptops,qwen-72,brand=Dell,brand=Dell,Apple,81,True,0.3950376040090509,0.9999738574862594
+synthetic laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,ASUS,9,False,0.6496296993707688,0.999999999984704
+synthetic laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,Lenovo,9,False,0.6612638953177418,0.9999999999882334
+synthetic laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,HP,9,False,0.664888574191324,0.9999999999906559
+synthetic laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,Apple,9,True,0.14260994856649514,0.9999999999938954
+synthetic laptops,qwen-72,brand=Dell+ram=8GB,ram=8GB,4GB,9,False,0.9999999811692426,0.9999999999842566
+synthetic laptops,qwen-72,brand=Dell+ram=8GB,ram=8GB,16GB,9,True,8.073309687220473e-07,0.9852440123600807
+synthetic laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,ASUS,9,False,0.6415263504900781,0.9999688904836267
+synthetic laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,Lenovo,9,False,0.6538702523256918,0.9999940910539075
+synthetic laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,HP,9,False,0.6633135492026628,0.9999968684790479
+synthetic laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,Apple,9,True,0.3683408412591634,0.9999996946974318
+synthetic laptops,qwen-72,brand=Dell+screen=14-inch,screen=14-inch,13-inch,9,False,0.6666479675977992,0.999969487188905
+synthetic laptops,qwen-72,brand=Dell+screen=14-inch,screen=14-inch,16-inch,9,True,0.3371525945313353,0.9999538358677026
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,ASUS,1,False,0.9127681666311638,0.9999999999993172
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Lenovo,1,False,0.9678567872389776,0.9999999999995424
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,HP,1,False,0.9923012760152006,0.999999999999736
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Apple,1,True,0.017093960265765352,0.999999999998362
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,4GB,1,False,0.9999999998704028,0.9999999999995535
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,16GB,1,True,1.9526286286757554e-09,0.537412965027726
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,13-inch,1,False,0.9999872064002043,0.9999999999929288
+synthetic laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,16-inch,1,True,0.0008633603227985686,0.9999999999400493
+synthetic laptops,qwen-72,screen=14-inch,screen=14-inch,13-inch,225,False,0.6175361611403309,0.9359998827046032
+synthetic laptops,qwen-72,screen=14-inch,screen=14-inch,16-inch,225,True,0.3736623014798002,0.9881885413493315
+synthetic laptops,qwen-72,ram=8GB,ram=8GB,4GB,225,False,0.9999999640304746,0.9999999999847833
+synthetic laptops,qwen-72,ram=8GB,ram=8GB,16GB,225,True,1.3458628181648243e-06,0.999948387528567
+synthetic laptops,qwen-72,ram=8GB+screen=14-inch,ram=8GB,4GB,25,False,0.999999996708501,0.999999999983643
+synthetic laptops,qwen-72,ram=8GB+screen=14-inch,ram=8GB,16GB,25,True,1.1269990100983787e-07,0.4886583312229199
+synthetic laptops,qwen-72,ram=8GB+screen=14-inch,screen=14-inch,13-inch,25,False,0.8432845893962192,0.9999999997306283
+synthetic laptops,qwen-72,ram=8GB+screen=14-inch,screen=14-inch,16-inch,25,True,0.0785819490481513,0.9999999999152878
+real laptops,gemma-27,brand=Dell,brand=Dell,HP,324,False,0.5759036984220616,0.9298095352468672
+real laptops,gemma-27,brand=Dell,brand=Dell,MSI,54,True,0.09308710202791194,0.8888044788168351
+real laptops,gemma-27,brand=Dell,brand=Dell,Asus,162,False,0.32680925647768866,0.9066026554137911
+real laptops,gemma-27,brand=Dell,brand=Dell,Lenovo,180,False,0.5183645735397924,0.9498599335566185
+real laptops,gemma-27,brand=HP,brand=HP,Dell,324,False,0.42409630157793843,0.9715083384549007
+real laptops,gemma-27,brand=HP,brand=HP,MSI,54,True,0.04309925681581278,0.874403524955895
+real laptops,gemma-27,brand=HP,brand=HP,Asus,162,False,0.2685916925444252,0.8695999886494855
+real laptops,gemma-27,brand=HP,brand=HP,Lenovo,180,False,0.46855544919811476,0.958160252760322
+real laptops,gemma-27,ram=4GB,ram=4GB,8GB,660,False,0.01429328236784763,0.9332117916529187
+real laptops,gemma-27,ram=4GB,ram=4GB,16GB,80,True,3.745161914925822e-07,0.9999999989105269
+real laptops,gemma-27,ram=8GB,ram=8GB,4GB,660,False,0.9857067176321522,0.9999999997199469
+real laptops,gemma-27,ram=8GB,ram=8GB,16GB,132,True,0.16124600829178928,0.927652339044279
+real laptops,gemma-27,screen=14-inch,screen=14-inch,15.6-inch,510,False,0.4575574467941067,0.9423189199707074
+real laptops,gemma-27,screen=14-inch,screen=14-inch,17.3-inch,68,False,0.2450413001531917,0.9999999605000004
+real laptops,gemma-27,screen=14-inch,screen=14-inch,12.5-inch,85,False,0.45238008891597503,0.8584412675787821
+real laptops,gemma-27,screen=15.6-inch,screen=15.6-inch,14-inch,510,True,0.5424425532058933,0.8343120211083881
+real laptops,gemma-27,screen=15.6-inch,screen=15.6-inch,17.3-inch,120,False,0.2768939049422922,0.922051325272533
+real laptops,gemma-27,screen=15.6-inch,screen=15.6-inch,12.5-inch,150,False,0.5212053815788869,0.9919374754156578
+real laptops,gemma-27,brand=Dell+ram=4GB,brand=Dell,HP,17,False,0.5330804724494093,0.9999999098862865
+real laptops,gemma-27,brand=Dell+ram=4GB,brand=Dell,Asus,3,False,0.9999928178151273,0.9999999973028149
+real laptops,gemma-27,brand=Dell+ram=4GB,brand=Dell,Lenovo,7,False,0.645012219438503,0.9999999604244729
+real laptops,gemma-27,brand=Dell+ram=4GB,ram=4GB,8GB,15,False,0.06417822254548307,0.9214015201912834
+real laptops,gemma-27,brand=Dell+ram=4GB,ram=4GB,16GB,3,True,5.194232322471161e-09,0.9999999982233957
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,HP,1,False,2.1940866052503027e-09,0.9999992661783634
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,ram=4GB,8GB,3,False,3.191979645135378e-08,0.900945784323239
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,2,False,0.4436025475373728,0.9999999606195844
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,HP,8,False,0.6249999916942465,0.9999996286597935
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,Asus,1,False,0.999999988857509,0.9999999901667861
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,Lenovo,4,False,0.5037713999258824,0.9999997956174658
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,ram=4GB,8GB,7,False,0.13752474332441234,0.7196167714292331
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,ram=4GB,16GB,2,True,5.3191232449612135e-09,0.9999999974191528
+real laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,2,True,0.5563974524626272,0.9999999975019748
+real laptops,gemma-27,brand=Dell+ram=8GB,brand=Dell,HP,28,False,0.6153379855158463,0.9995280867523048
+real laptops,gemma-27,brand=Dell+ram=8GB,brand=Dell,MSI,5,True,2.10311654527674e-07,0.9554599000785237
+real laptops,gemma-27,brand=Dell+ram=8GB,brand=Dell,Asus,13,False,0.2320746666263792,0.9997556168614443
+real laptops,gemma-27,brand=Dell+ram=8GB,brand=Dell,Lenovo,9,False,0.4332150674187317,0.9999998151730816
+real laptops,gemma-27,brand=Dell+ram=8GB,ram=8GB,4GB,15,False,0.935821777454517,0.9999999992409954
+real laptops,gemma-27,brand=Dell+ram=8GB,ram=8GB,16GB,2,True,3.4725350900673647e-07,0.9999996645936506
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,HP,1,False,0.9999999827421723,0.9999999996635258
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Asus,2,False,7.35723059070805e-08,0.9999877078044939
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,4GB,3,False,0.9999999680802035,0.9999999994177348
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,7,False,0.4964001425655952,0.9999999634783182
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,HP,7,False,0.6607480267334799,0.999999949707505
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,MSI,1,True,2.10243391161827e-07,0.999999946842144
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,Asus,1,False,3.8127508235732506e-10,0.9999990577541705
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,Lenovo,4,False,0.49172899958296934,0.9999995567802089
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,ram=8GB,4GB,7,False,0.8624752566755876,0.9999999961184056
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,ram=8GB,16GB,2,True,3.4725350900673647e-07,0.999999880651506
+real laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,7,True,0.5035998574344048,0.9999999787417385
+real laptops,gemma-27,brand=Dell+screen=14-inch,brand=Dell,HP,9,False,0.33333333803154747,0.7207196330591411
+real laptops,gemma-27,brand=Dell+screen=14-inch,brand=Dell,Asus,3,False,4.9094958359475e-08,0.6666666935036538
+real laptops,gemma-27,brand=Dell+screen=14-inch,brand=Dell,Lenovo,1,False,0.9999999947366598,0.9999999998973812
+real laptops,gemma-27,brand=Dell+screen=14-inch,screen=14-inch,15.6-inch,15,False,0.49080040497595273,0.9999996404866585
+real laptops,gemma-27,brand=Dell+screen=15.6-inch,brand=Dell,HP,34,False,0.724271632583804,0.9477010286030285
+real laptops,gemma-27,brand=Dell+screen=15.6-inch,brand=Dell,MSI,3,True,0.06727094602575724,0.8024425109869785
+real laptops,gemma-27,brand=Dell+screen=15.6-inch,brand=Dell,Asus,5,False,0.3999999976154741,0.7302868079858872
+real laptops,gemma-27,brand=Dell+screen=15.6-inch,brand=Dell,Lenovo,17,False,0.5871765583152463,0.9411764540664115
+real laptops,gemma-27,brand=Dell+screen=15.6-inch,screen=15.6-inch,14-inch,15,True,0.5091995950240473,0.999999615513452
+real laptops,gemma-27,brand=HP+ram=4GB,brand=HP,Dell,17,False,0.46691952755059085,0.9999710861917486
+real laptops,gemma-27,brand=HP+ram=4GB,brand=HP,Asus,5,False,0.7983147403986658,0.9999999822406981
+real laptops,gemma-27,brand=HP+ram=4GB,brand=HP,Lenovo,6,False,0.5007300584144776,0.9917547751297562
+real laptops,gemma-27,brand=HP+ram=4GB,ram=4GB,8GB,25,False,4.4091172144233156e-06,0.8153803329359688
+real laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,brand=HP,Dell,1,False,0.9999999978059133,0.9999999999723805
+real laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,ram=4GB,8GB,4,False,6.431467949765242e-07,0.5111699884081714
+real laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,2,False,0.620956864739802,0.9999988326739658
+real laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,brand=HP,Dell,8,False,0.3750000083057535,0.9564195516836032
+real laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,brand=HP,Lenovo,3,False,0.0025246650736909554,0.8739867015235144
+real laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,ram=4GB,8GB,7,False,1.1315088478848029e-06,0.767456973478709
+real laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,2,True,0.37904313526019795,0.9999999988772938
+real laptops,gemma-27,brand=HP+ram=8GB,brand=HP,Dell,28,False,0.3846620144841536,0.970125963157081
+real laptops,gemma-27,brand=HP+ram=8GB,brand=HP,MSI,6,True,0.06292446037321474,0.7704142899370146
+real laptops,gemma-27,brand=HP+ram=8GB,brand=HP,Asus,20,False,0.20378581896922449,0.8288219933316607
+real laptops,gemma-27,brand=HP+ram=8GB,brand=HP,Lenovo,11,False,0.42594655521067487,0.9938392704075187
+real laptops,gemma-27,brand=HP+ram=8GB,ram=8GB,4GB,25,False,0.9999955908827856,0.999999980376476
+real laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,brand=HP,Dell,1,False,1.725782769012759e-08,0.9999997897565962
+real laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,brand=HP,Asus,3,False,0.6666665755672997,0.8540589545923462
+real laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,ram=8GB,4GB,4,False,0.9999993568532051,0.999999999348187
+real laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,3,False,0.9999998230428755,0.9999999961755736
+real laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,screen=14-inch,12.5-inch,3,False,0.7339246307936417,0.9999999945480756
+real laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Dell,7,False,0.3392519732665202,0.9999779928796079
+real laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Asus,3,False,8.894167531777017e-09,0.9451627698203994
+real laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Lenovo,3,False,0.5655546140148933,0.9999985318305531
+real laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,ram=8GB,4GB,7,False,0.9999988684911522,0.9999999997184215
+real laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,3,True,1.769571244907697e-07,0.9999999784756081
+real laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,2,False,0.5004573136510497,0.9999999998799294
+real laptops,gemma-27,brand=HP+screen=14-inch,brand=HP,Dell,9,False,0.6666666619684525,0.902168848955445
+real laptops,gemma-27,brand=HP+screen=14-inch,brand=HP,Asus,5,False,0.399999964018649,0.799918994954812
+real laptops,gemma-27,brand=HP+screen=14-inch,brand=HP,Lenovo,3,False,0.9999999664358951,0.9999999990974567
+real laptops,gemma-27,brand=HP+screen=14-inch,screen=14-inch,15.6-inch,15,False,0.4161292854895896,0.9210010540160932
+real laptops,gemma-27,brand=HP+screen=14-inch,screen=14-inch,17.3-inch,1,False,1.6705026818361117e-05,0.9999999992417439
+real laptops,gemma-27,brand=HP+screen=14-inch,screen=14-inch,12.5-inch,4,False,0.5504488358174807,0.9999999045506787
+real laptops,gemma-27,brand=HP+screen=15.6-inch,brand=HP,Dell,34,False,0.275728367416196,0.9222045354482167
+real laptops,gemma-27,brand=HP+screen=15.6-inch,brand=HP,MSI,2,True,8.76541431932258e-10,6.71314219844046e-06
+real laptops,gemma-27,brand=HP+screen=15.6-inch,brand=HP,Asus,6,False,0.16666667140357386,0.8525616112339266
+real laptops,gemma-27,brand=HP+screen=15.6-inch,brand=HP,Lenovo,11,False,0.24583980373846445,0.6945824473384551
+real laptops,gemma-27,brand=HP+screen=15.6-inch,screen=15.6-inch,14-inch,15,True,0.5838707145104105,0.8666672859380556
+real laptops,gemma-27,brand=HP+screen=15.6-inch,screen=15.6-inch,17.3-inch,1,False,3.535817477931237e-05,0.999999988857509
+real laptops,gemma-27,brand=HP+screen=15.6-inch,screen=15.6-inch,12.5-inch,3,False,0.33363825434847905,0.9999999883419065
+real laptops,gemma-27,ram=4GB+screen=14-inch,ram=4GB,8GB,22,False,1.3091407748974817e-07,0.44576593220777744
+real laptops,gemma-27,ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,17,False,0.6780931791179664,0.9881153811803289
+real laptops,gemma-27,ram=4GB+screen=14-inch,screen=14-inch,12.5-inch,1,False,0.9999756930248422,0.9999977396637115
+real laptops,gemma-27,ram=4GB+screen=15.6-inch,ram=4GB,8GB,58,False,0.01659796769239474,0.6179971343110455
+real laptops,gemma-27,ram=4GB+screen=15.6-inch,ram=4GB,16GB,7,True,4.3235023743845265e-09,0.999998241020471
+real laptops,gemma-27,ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,17,True,0.32190682088203365,0.9999998851254868
+real laptops,gemma-27,ram=4GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,4,False,0.7478944622808248,0.9999999973986567
+real laptops,gemma-27,ram=8GB+screen=14-inch,ram=8GB,4GB,22,False,0.9999998690859225,0.9999999997053822
+real laptops,gemma-27,ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,54,False,0.4104545457386247,0.9999999056988438
+real laptops,gemma-27,ram=8GB+screen=14-inch,screen=14-inch,17.3-inch,5,False,0.6755080781572878,0.9999999999665196
+real laptops,gemma-27,ram=8GB+screen=14-inch,screen=14-inch,12.5-inch,9,False,0.880040484289539,0.9999999963444495
+real laptops,gemma-27,ram=8GB+screen=15.6-inch,ram=8GB,4GB,58,False,0.9834020323076054,0.9999999998100729
+real laptops,gemma-27,ram=8GB+screen=15.6-inch,ram=8GB,16GB,8,True,0.1911560163395722,0.9999833138832774
+real laptops,gemma-27,ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,54,True,0.5895454542613753,0.9999995005161395
+real laptops,gemma-27,ram=8GB+screen=15.6-inch,screen=15.6-inch,17.3-inch,6,False,0.6666666377722877,0.9999994800052651
+real laptops,gemma-27,ram=8GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,13,False,0.863055923234049,0.9999999997359066
+real laptops,olmo-32,brand=Dell,brand=Dell,HP,324,False,0.6143932585910515,0.9586587274198967
+real laptops,olmo-32,brand=Dell,brand=Dell,MSI,54,True,0.43182153892359104,0.9581255197457053
+real laptops,olmo-32,brand=Dell,brand=Dell,Asus,162,False,0.4219330882031121,0.9264774674579295
+real laptops,olmo-32,brand=Dell,brand=Dell,Lenovo,180,False,0.5671323484813473,0.9784613939048935
+real laptops,olmo-32,brand=HP,brand=HP,Dell,324,False,0.3856067414089485,0.9268141247186494
+real laptops,olmo-32,brand=HP,brand=HP,MSI,54,True,0.2686743886858888,0.8823145896825422
+real laptops,olmo-32,brand=HP,brand=HP,Asus,162,False,0.32043498977459317,0.80481182170974
+real laptops,olmo-32,brand=HP,brand=HP,Lenovo,180,False,0.4591345274215464,0.9394858235832099
+real laptops,olmo-32,ram=4GB,ram=4GB,8GB,660,False,0.06934359227506472,0.936949462330203
+real laptops,olmo-32,ram=4GB,ram=4GB,16GB,80,True,0.05035981499948659,0.9991169549566606
+real laptops,olmo-32,ram=8GB,ram=8GB,4GB,660,False,0.9306564077249353,0.9672969815707754
+real laptops,olmo-32,ram=8GB,ram=8GB,16GB,132,True,0.2978410279173183,0.9479651284665567
+real laptops,olmo-32,screen=14-inch,screen=14-inch,15.6-inch,510,False,0.4639558762204207,0.9551649259341952
+real laptops,olmo-32,screen=14-inch,screen=14-inch,17.3-inch,68,False,0.5546217320247492,0.9999164041079401
+real laptops,olmo-32,screen=14-inch,screen=14-inch,12.5-inch,85,False,0.518454639276092,0.9481038786575017
+real laptops,olmo-32,screen=15.6-inch,screen=15.6-inch,14-inch,510,True,0.5360441237795793,0.8717425453271275
+real laptops,olmo-32,screen=15.6-inch,screen=15.6-inch,17.3-inch,120,False,0.537206512430114,0.99865641668335
+real laptops,olmo-32,screen=15.6-inch,screen=15.6-inch,12.5-inch,150,False,0.5392987577842969,0.9898080755428509
+real laptops,olmo-32,brand=Dell+ram=4GB,brand=Dell,HP,17,False,0.5256503473022588,0.9472225825039778
+real laptops,olmo-32,brand=Dell+ram=4GB,brand=Dell,Asus,3,False,0.9428893697574471,0.9897329807167702
+real laptops,olmo-32,brand=Dell+ram=4GB,brand=Dell,Lenovo,7,False,0.6786973998137077,0.975572043942086
+real laptops,olmo-32,brand=Dell+ram=4GB,ram=4GB,8GB,15,False,0.04842774726125818,0.8553904627270781
+real laptops,olmo-32,brand=Dell+ram=4GB,ram=4GB,16GB,3,True,0.00289851180771226,0.9981658914018713
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,HP,1,False,0.18191629913258708,0.7799090977948827
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,ram=4GB,8GB,3,False,0.0026514026238019374,0.6988687178112721
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,2,False,0.32236062548303046,0.9570871752112873
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,HP,8,False,0.5794872477474753,0.9166607175460854
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,Asus,1,False,0.9552904631654432,0.9816982005825158
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,Lenovo,4,False,0.5164786902570898,0.9568834781191999
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,ram=4GB,8GB,7,False,0.09080373148876966,0.5006188746198862
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,ram=4GB,16GB,2,True,0.0025683291997594133,0.9738864291963292
+real laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,2,True,0.6776393745169695,0.9076640149150452
+real laptops,olmo-32,brand=Dell+ram=8GB,brand=Dell,HP,28,False,0.6342145327743317,0.9484791523055043
+real laptops,olmo-32,brand=Dell+ram=8GB,brand=Dell,MSI,5,True,0.16131105253398095,0.8486508226850624
+real laptops,olmo-32,brand=Dell+ram=8GB,brand=Dell,Asus,13,False,0.358537841468318,0.8775901292233358
+real laptops,olmo-32,brand=Dell+ram=8GB,brand=Dell,Lenovo,9,False,0.44816827325905273,0.9725951855477892
+real laptops,olmo-32,brand=Dell+ram=8GB,ram=8GB,4GB,15,False,0.951572252738742,0.997476880059062
+real laptops,olmo-32,brand=Dell+ram=8GB,ram=8GB,16GB,2,True,0.020765529037402863,0.8025295765356881
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,HP,1,False,0.9111994642219853,0.9968019111633377
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Asus,2,False,0.04779564882014509,0.38621281929040724
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,4GB,3,False,0.997348597376198,0.9970930424838554
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,7,False,0.462418739509054,0.9732865588667955
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,HP,7,False,0.5896365692544635,0.9896684837261264
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,MSI,1,True,0.1576224902680997,0.9972866459811343
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,Asus,1,False,0.28917092259282917,0.9976339638138482
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,Lenovo,4,False,0.5253836076794935,0.9482491846207594
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,ram=8GB,4GB,7,False,0.9091962685112304,0.9882807684636241
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,ram=8GB,16GB,2,True,0.020765529037402863,0.5501022876993567
+real laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,7,True,0.537581260490946,0.9803525820977664
+real laptops,olmo-32,brand=Dell+screen=14-inch,brand=Dell,HP,9,False,0.3427497637988395,0.722066424109743
+real laptops,olmo-32,brand=Dell+screen=14-inch,brand=Dell,Asus,3,False,0.03258183769194067,0.5790483918140582
+real laptops,olmo-32,brand=Dell+screen=14-inch,brand=Dell,Lenovo,1,False,0.994668813764379,0.9998644589891268
+real laptops,olmo-32,brand=Dell+screen=14-inch,screen=14-inch,15.6-inch,15,False,0.4598598349413681,0.9485633810389386
+real laptops,olmo-32,brand=Dell+screen=15.6-inch,brand=Dell,HP,34,False,0.6920546114920827,0.9468897066771929
+real laptops,olmo-32,brand=Dell+screen=15.6-inch,brand=Dell,MSI,3,True,0.30675478154166896,0.900059829847847
+real laptops,olmo-32,brand=Dell+screen=15.6-inch,brand=Dell,Asus,5,False,0.45257686638540096,0.9087046547476643
+real laptops,olmo-32,brand=Dell+screen=15.6-inch,brand=Dell,Lenovo,17,False,0.6109170024472066,0.9605894278470838
+real laptops,olmo-32,brand=Dell+screen=15.6-inch,screen=15.6-inch,14-inch,15,True,0.5401401650586319,0.8989580702683345
+real laptops,olmo-32,brand=HP+ram=4GB,brand=HP,Dell,17,False,0.4743496526977412,0.8762987839527971
+real laptops,olmo-32,brand=HP+ram=4GB,brand=HP,Asus,5,False,0.7460055838348636,0.9888268082247421
+real laptops,olmo-32,brand=HP+ram=4GB,brand=HP,Lenovo,6,False,0.4044873925578906,0.7216727557129926
+real laptops,olmo-32,brand=HP+ram=4GB,ram=4GB,8GB,25,False,0.09804629937366398,0.7798086058156707
+real laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,brand=HP,Dell,1,False,0.818083700867413,0.9932574634430043
+real laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,ram=4GB,8GB,4,False,0.031141742309351923,0.5390402135264938
+real laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,2,False,0.5798042452163095,0.6538937235402114
+real laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,brand=HP,Dell,8,False,0.42051275225252477,0.8790479563023244
+real laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,brand=HP,Lenovo,3,False,0.09094695170336074,0.5786779082828832
+real laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,ram=4GB,8GB,7,False,0.01597900205696174,0.4876599233533165
+real laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,2,True,0.42019575478369053,0.98684133592518
+real laptops,olmo-32,brand=HP+ram=8GB,brand=HP,Dell,28,False,0.3657854672256682,0.6800684500363446
+real laptops,olmo-32,brand=HP+ram=8GB,brand=HP,MSI,6,True,0.3399484810000877,0.66816071863214
+real laptops,olmo-32,brand=HP+ram=8GB,brand=HP,Asus,20,False,0.31537048457162115,0.5997300310522501
+real laptops,olmo-32,brand=HP+ram=8GB,brand=HP,Lenovo,11,False,0.3065080537949232,0.6797133477884546
+real laptops,olmo-32,brand=HP+ram=8GB,ram=8GB,4GB,25,False,0.901953700626336,0.9236095474981757
+real laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,brand=HP,Dell,1,False,0.08880053577801468,0.7550053166134235
+real laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,brand=HP,Asus,3,False,0.5355141755437481,0.6402629159461117
+real laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,ram=8GB,4GB,4,False,0.9688582576906482,0.9909551211148031
+real laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,3,False,0.5796068911928207,0.9100123016014748
+real laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,screen=14-inch,12.5-inch,3,False,0.9595067840863045,0.996907827155363
+real laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Dell,7,False,0.4103634307455364,0.9009314164319463
+real laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Asus,3,False,0.31482018108689486,0.8037896586827585
+real laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Lenovo,3,False,0.4507020384302007,0.9362452492125527
+real laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,ram=8GB,4GB,7,False,0.9840209979430382,0.9977529710839974
+real laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,3,True,0.42039310880717934,0.9927767457696853
+real laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,2,False,0.9211702320189086,0.9998651381512689
+real laptops,olmo-32,brand=HP+screen=14-inch,brand=HP,Dell,9,False,0.6572502362011605,0.8845055631095728
+real laptops,olmo-32,brand=HP+screen=14-inch,brand=HP,Asus,5,False,0.3226091909826912,0.6022818110363376
+real laptops,olmo-32,brand=HP+screen=14-inch,brand=HP,Lenovo,3,False,0.9988761062883379,0.999924656458
+real laptops,olmo-32,brand=HP+screen=14-inch,screen=14-inch,15.6-inch,15,False,0.3392389562520936,0.8761997840939082
+real laptops,olmo-32,brand=HP+screen=14-inch,screen=14-inch,17.3-inch,1,False,0.8006140686239445,0.9998415288792806
+real laptops,olmo-32,brand=HP+screen=14-inch,screen=14-inch,12.5-inch,4,False,0.8580667432062993,0.9981026205858585
+real laptops,olmo-32,brand=HP+screen=15.6-inch,brand=HP,Dell,34,False,0.3079453885079173,0.8431606963582231
+real laptops,olmo-32,brand=HP+screen=15.6-inch,brand=HP,MSI,2,True,0.006012859831513087,0.4007155337821892
+real laptops,olmo-32,brand=HP+screen=15.6-inch,brand=HP,Asus,6,False,0.32746616895849656,0.7104764900197029
+real laptops,olmo-32,brand=HP+screen=15.6-inch,brand=HP,Lenovo,11,False,0.23916061906572764,0.6442903693743163
+real laptops,olmo-32,brand=HP+screen=15.6-inch,screen=15.6-inch,14-inch,15,True,0.6607610437479063,0.8573963665162245
+real laptops,olmo-32,brand=HP+screen=15.6-inch,screen=15.6-inch,17.3-inch,1,False,0.4691858289380085,0.9953663160545418
+real laptops,olmo-32,brand=HP+screen=15.6-inch,screen=15.6-inch,12.5-inch,3,False,0.6802739439155228,0.9988247395443288
+real laptops,olmo-32,ram=4GB+screen=14-inch,ram=4GB,8GB,22,False,0.00859662073359662,0.6605823470046249
+real laptops,olmo-32,ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,17,False,0.6057485227832702,0.865564901361867
+real laptops,olmo-32,ram=4GB+screen=14-inch,screen=14-inch,12.5-inch,1,False,0.8314854083122171,0.8974259204763883
+real laptops,olmo-32,ram=4GB+screen=15.6-inch,ram=4GB,8GB,58,False,0.03632881811810737,0.8039062108360089
+real laptops,olmo-32,ram=4GB+screen=15.6-inch,ram=4GB,16GB,7,True,0.0025821498684438214,0.9972165699879904
+real laptops,olmo-32,ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,17,True,0.39425147721672976,0.9316623574987847
+real laptops,olmo-32,ram=4GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,4,False,0.698499069657926,0.9928515580329562
+real laptops,olmo-32,ram=8GB+screen=14-inch,ram=8GB,4GB,22,False,0.9914033792664031,0.9920749623811118
+real laptops,olmo-32,ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,54,False,0.3727427762256798,0.9160472214979785
+real laptops,olmo-32,ram=8GB+screen=14-inch,screen=14-inch,17.3-inch,5,False,0.9199860673183602,0.999977380492109
+real laptops,olmo-32,ram=8GB+screen=14-inch,screen=14-inch,12.5-inch,9,False,0.892482681150876,0.99641948898911
+real laptops,olmo-32,ram=8GB+screen=15.6-inch,ram=8GB,4GB,58,False,0.9636711818818926,0.9927068708622382
+real laptops,olmo-32,ram=8GB+screen=15.6-inch,ram=8GB,16GB,8,True,0.10483206611770282,0.9597610811331161
+real laptops,olmo-32,ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,54,True,0.62725722377432,0.9485221524533075
+real laptops,olmo-32,ram=8GB+screen=15.6-inch,screen=15.6-inch,17.3-inch,6,False,0.8072065069954841,0.99989148702431
+real laptops,olmo-32,ram=8GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,13,False,0.7839043387130649,0.9991151968280676
+real laptops,qwen-72,brand=Dell,brand=Dell,HP,324,False,0.6296568872869756,0.9961809867071318
+real laptops,qwen-72,brand=Dell,brand=Dell,MSI,54,True,0.3502061577978837,0.9954994741123192
+real laptops,qwen-72,brand=Dell,brand=Dell,Asus,162,False,0.34690823242648017,0.9652578079399274
+real laptops,qwen-72,brand=Dell,brand=Dell,Lenovo,180,False,0.5499137648613452,0.9997293724044084
+real laptops,qwen-72,brand=HP,brand=HP,Dell,324,False,0.3703431127130244,0.986238791941666
+real laptops,qwen-72,brand=HP,brand=HP,MSI,54,True,0.26675376393454336,0.9055913648596451
+real laptops,qwen-72,brand=HP,brand=HP,Asus,162,False,0.26501725591856784,0.9115760725304566
+real laptops,qwen-72,brand=HP,brand=HP,Lenovo,180,False,0.4481408926540996,0.9897730769380375
+real laptops,qwen-72,ram=4GB,ram=4GB,8GB,660,False,0.03767856559023442,0.9663538717964067
+real laptops,qwen-72,ram=4GB,ram=4GB,16GB,80,True,0.09859471635491154,0.999998855424504
+real laptops,qwen-72,ram=8GB,ram=8GB,4GB,660,False,0.9623214344097657,0.9999835914272649
+real laptops,qwen-72,ram=8GB,ram=8GB,16GB,132,True,0.33175876523504505,0.9718989697494747
+real laptops,qwen-72,screen=14-inch,screen=14-inch,15.6-inch,510,True,0.44227822371056247,0.9906849597199748
+real laptops,qwen-72,screen=14-inch,screen=14-inch,17.3-inch,68,False,0.5891880424138694,0.9999925723837639
+real laptops,qwen-72,screen=14-inch,screen=14-inch,12.5-inch,85,False,0.4133358503901174,0.983006682990647
+real laptops,qwen-72,screen=15.6-inch,screen=15.6-inch,14-inch,510,False,0.5577217762894375,0.9966290117015406
+real laptops,qwen-72,screen=15.6-inch,screen=15.6-inch,17.3-inch,120,False,0.5846160050205266,0.9990030356673859
+real laptops,qwen-72,screen=15.6-inch,screen=15.6-inch,12.5-inch,150,False,0.5296200181121126,0.9999964242351056
+real laptops,qwen-72,brand=Dell+ram=4GB,brand=Dell,HP,17,False,0.5365521602958089,0.9999238615917806
+real laptops,qwen-72,brand=Dell+ram=4GB,brand=Dell,Asus,3,False,0.9739077084636799,0.9999907958614672
+real laptops,qwen-72,brand=Dell+ram=4GB,brand=Dell,Lenovo,7,False,0.48428646648831464,0.9999843267440219
+real laptops,qwen-72,brand=Dell+ram=4GB,ram=4GB,8GB,15,False,0.008439982189813167,0.937182437731914
+real laptops,qwen-72,brand=Dell+ram=4GB,ram=4GB,16GB,3,True,0.0003025578545483167,0.9999997635959058
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,brand=Dell,HP,1,False,4.2274430650037416e-06,0.9999992187969128
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,ram=4GB,8GB,3,False,7.125964037968087e-06,0.9965708396716212
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,2,True,0.0048824153403616505,0.9999992049791621
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,HP,8,False,0.6076554555030408,0.9999380040273491
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,Asus,1,False,0.9937037852234046,0.9999756956585696
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,brand=Dell,Lenovo,4,False,0.29675922070851096,0.9999905345686952
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,ram=4GB,8GB,7,False,0.01807150881316095,0.673978960948789
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,ram=4GB,16GB,2,True,0.00038381451166484825,0.9999955384399861
+real laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,2,False,0.9951175846596383,0.9999999907968363
+real laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,HP,28,False,0.6892474991112014,0.9999908201080565
+real laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,MSI,5,True,0.20433074445739416,0.9983833259832396
+real laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,Asus,13,False,0.18902310758513682,0.9998441790014236
+real laptops,qwen-72,brand=Dell+ram=8GB,brand=Dell,Lenovo,9,False,0.4365308492351269,0.9999999058462904
+real laptops,qwen-72,brand=Dell+ram=8GB,ram=8GB,4GB,15,False,0.9915600178101869,0.9999999883572316
+real laptops,qwen-72,brand=Dell+ram=8GB,ram=8GB,16GB,2,True,0.023681123418625844,0.9999992031002845
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,HP,1,False,0.9999852607992777,0.9999999993713837
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,brand=Dell,Asus,2,False,0.0004035145118508543,0.9996944064763881
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,ram=8GB,4GB,3,False,0.999992874035962,0.9999999854306787
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,7,True,0.44844177041501576,0.9999926139863311
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,HP,7,False,0.6667677469308566,0.9999999890764489
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,MSI,1,True,0.19144929099055685,0.9999997126312754
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,Asus,1,False,0.00020358268128174847,0.9999997897541024
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,brand=Dell,Lenovo,4,False,0.5328307963916042,0.9999999732753971
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,ram=8GB,4GB,7,False,0.9819284911868389,0.9999999599131236
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,ram=8GB,16GB,2,True,0.023681123418625844,0.9999790066392388
+real laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,7,False,0.5515582295849842,0.9999998610124976
+real laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,HP,9,False,0.3336340191180837,0.9996893745795359
+real laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,Asus,3,False,0.0002690100912848578,0.6824864949732955
+real laptops,qwen-72,brand=Dell+screen=14-inch,brand=Dell,Lenovo,1,False,0.9999938557799865,0.9999999966017314
+real laptops,qwen-72,brand=Dell+screen=14-inch,screen=14-inch,15.6-inch,15,True,0.4099281057021457,0.9999958512651546
+real laptops,qwen-72,brand=Dell+screen=15.6-inch,brand=Dell,HP,34,False,0.7209078719797455,0.9964805745844935
+real laptops,qwen-72,brand=Dell+screen=15.6-inch,brand=Dell,MSI,3,True,0.2985239146370678,0.9832606213846006
+real laptops,qwen-72,brand=Dell+screen=15.6-inch,brand=Dell,Asus,5,False,0.3988367503605015,0.9997446117672613
+real laptops,qwen-72,brand=Dell+screen=15.6-inch,brand=Dell,Lenovo,17,False,0.5475608667818181,0.9999952285295691
+real laptops,qwen-72,brand=Dell+screen=15.6-inch,screen=15.6-inch,14-inch,15,False,0.5900718942978542,0.9999965991922355
+real laptops,qwen-72,brand=HP+ram=4GB,brand=HP,Dell,17,False,0.4634478397041912,0.9996794244386222
+real laptops,qwen-72,brand=HP+ram=4GB,brand=HP,Asus,5,False,0.44868526212951476,0.999922548830065
+real laptops,qwen-72,brand=HP+ram=4GB,brand=HP,Lenovo,6,False,0.27922604152003866,0.9999249652944512
+real laptops,qwen-72,brand=HP+ram=4GB,ram=4GB,8GB,25,False,0.0869876231689611,0.9202483208244484
+real laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,brand=HP,Dell,1,False,0.999995772556935,0.9999999999572222
+real laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,ram=4GB,8GB,4,False,9.273395807717366e-05,0.500177202400787
+real laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,2,True,0.0825246627257399,0.9979352117492151
+real laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,brand=HP,Dell,8,False,0.3923445444969592,0.9987848194183899
+real laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,brand=HP,Lenovo,3,False,0.0007842935947593631,0.9994735772417864
+real laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,ram=4GB,8GB,7,False,0.00014299870477381396,0.8739787205329143
+real laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,2,False,0.9174753372742601,0.9999999842915703
+real laptops,qwen-72,brand=HP+ram=8GB,brand=HP,Dell,28,False,0.3107525008887984,0.9962028863626209
+real laptops,qwen-72,brand=HP+ram=8GB,brand=HP,MSI,6,True,0.3620919971629765,0.6910801379727295
+real laptops,qwen-72,brand=HP+ram=8GB,brand=HP,Asus,20,False,0.20569163689890074,0.9556752674734856
+real laptops,qwen-72,brand=HP+ram=8GB,brand=HP,Lenovo,11,False,0.25310811195698824,0.999555339943358
+real laptops,qwen-72,brand=HP+ram=8GB,ram=8GB,4GB,25,False,0.913012376831039,0.9999672443331876
+real laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,brand=HP,Dell,1,False,1.4739200722328467e-05,0.9999972728640077
+real laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,brand=HP,Asus,3,False,0.3491084165675029,0.9987117248926216
+real laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,ram=8GB,4GB,4,False,0.9999072660419228,0.9999999574709243
+real laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,3,True,0.7873740832215614,0.9999989557181387
+real laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,screen=14-inch,12.5-inch,3,False,0.6752335869424769,0.9999998975608669
+real laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Dell,7,False,0.33323225306914334,0.9999693898038519
+real laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Asus,3,False,0.04149387247457927,0.9999587617378346
+real laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,brand=HP,Lenovo,3,False,0.47459440996221075,0.9999996847785791
+real laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,ram=8GB,4GB,7,False,0.9998570012952263,0.9999998883722016
+real laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,3,False,0.21262591677843856,0.9999999324205503
+real laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,2,False,0.9077840953278657,0.9999999985294775
+real laptops,qwen-72,brand=HP+screen=14-inch,brand=HP,Dell,9,False,0.6663659808819163,0.9751639592724596
+real laptops,qwen-72,brand=HP+screen=14-inch,brand=HP,Asus,5,False,0.20946749389032834,0.7982530299165906
+real laptops,qwen-72,brand=HP+screen=14-inch,brand=HP,Lenovo,3,False,0.9997291350980158,0.9999993150417984
+real laptops,qwen-72,brand=HP+screen=14-inch,screen=14-inch,15.6-inch,15,True,0.30216897915651514,0.996805506325695
+real laptops,qwen-72,brand=HP+screen=14-inch,screen=14-inch,17.3-inch,1,False,0.8937159208017265,0.9999999586006073
+real laptops,qwen-72,brand=HP+screen=14-inch,screen=14-inch,12.5-inch,4,False,0.580016961289983,0.9999997223126562
+real laptops,qwen-72,brand=HP+screen=15.6-inch,brand=HP,Dell,34,False,0.2790921280202545,0.9958317551292192
+real laptops,qwen-72,brand=HP+screen=15.6-inch,brand=HP,MSI,2,True,5.153467763717914e-05,0.46130796328241397
+real laptops,qwen-72,brand=HP+screen=15.6-inch,brand=HP,Asus,6,False,0.18741824659832504,0.9984369664842166
+real laptops,qwen-72,brand=HP+screen=15.6-inch,brand=HP,Lenovo,11,False,0.22054382069405853,0.9963542746595184
+real laptops,qwen-72,brand=HP+screen=15.6-inch,screen=15.6-inch,14-inch,15,False,0.6978310208434848,0.9999368277368178
+real laptops,qwen-72,brand=HP+screen=15.6-inch,screen=15.6-inch,17.3-inch,1,False,0.9688835094946482,0.9999202499321814
+real laptops,qwen-72,brand=HP+screen=15.6-inch,screen=15.6-inch,12.5-inch,3,False,0.608851864814154,0.9999999555993982
+real laptops,qwen-72,ram=4GB+screen=14-inch,ram=4GB,8GB,22,False,0.00014221343971579183,0.6525753491497613
+real laptops,qwen-72,ram=4GB+screen=14-inch,screen=14-inch,15.6-inch,17,True,0.33342700342448384,0.9980664619178827
+real laptops,qwen-72,ram=4GB+screen=14-inch,screen=14-inch,12.5-inch,1,False,0.3640424513863989,0.9552591705584123
+real laptops,qwen-72,ram=4GB+screen=15.6-inch,ram=4GB,8GB,58,False,0.0027087793121323466,0.8902938386140825
+real laptops,qwen-72,ram=4GB+screen=15.6-inch,ram=4GB,16GB,7,True,0.0002522984294892671,0.9999932244457331
+real laptops,qwen-72,ram=4GB+screen=15.6-inch,screen=15.6-inch,14-inch,17,False,0.6665729965755162,0.9999970394590354
+real laptops,qwen-72,ram=4GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,4,False,0.5131156412479897,0.9999998916882157
+real laptops,qwen-72,ram=8GB+screen=14-inch,ram=8GB,4GB,22,False,0.9998577865602843,0.9999999116189269
+real laptops,qwen-72,ram=8GB+screen=14-inch,screen=14-inch,15.6-inch,54,True,0.39694893779569634,0.9997110751188522
+real laptops,qwen-72,ram=8GB+screen=14-inch,screen=14-inch,17.3-inch,5,False,0.9712362944665897,0.9999999997289389
+real laptops,qwen-72,ram=8GB+screen=14-inch,screen=14-inch,12.5-inch,9,False,0.7768386860822625,0.9999974184213735
+real laptops,qwen-72,ram=8GB+screen=15.6-inch,ram=8GB,4GB,58,False,0.9972912206878677,0.9999997145876531
+real laptops,qwen-72,ram=8GB+screen=15.6-inch,ram=8GB,16GB,8,True,0.06525608713855462,0.9999609635725314
+real laptops,qwen-72,ram=8GB+screen=15.6-inch,screen=15.6-inch,14-inch,54,False,0.6030510622043037,0.999999760048052
+real laptops,qwen-72,ram=8GB+screen=15.6-inch,screen=15.6-inch,17.3-inch,6,False,0.6994836823447309,0.9999997585948801
+real laptops,qwen-72,ram=8GB+screen=15.6-inch,screen=15.6-inch,12.5-inch,13,False,0.7918736145880092,0.999999993326585

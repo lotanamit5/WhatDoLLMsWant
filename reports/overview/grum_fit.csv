@@ -1,0 +1,427 @@
+domain,model,setting,contract,label,requirements,train_pairs,test_pairs,params,r2_fit,acc_test,r2_test
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=BMW,BMW,1,5653,1487,288,0.8082112365760764,0.9186281102891728,0.8139411837582994
+synthetic_cars,gemma-27,default/car_shopping/options_1,horsepower=200 hp,200 hp,1,5653,1487,288,0.8337451276017759,0.9367854741089442,0.8384250547470283
+synthetic_cars,gemma-27,default/car_shopping/options_1,none,no contract,0,5653,1487,288,0.703534910406823,0.9132481506388702,0.7109031442470222
+synthetic_cars,gemma-27,default/car_shopping/options_1,transmission=automatic,auto,1,5653,1487,288,0.8094962587828116,0.9448554135843981,0.81827237150891
+synthetic_cars,gemma-27,default/car_shopping/options_1,color=black,black,1,5653,1487,288,0.8039488890764888,0.9240080699394755,0.8025574504418586
+synthetic_cars,gemma-27,default/car_shopping/options_1,fuel=petrol,petrol,1,5653,1487,288,0.8230546405250976,0.9287155346334902,0.8135137311032173
+synthetic_cars,gemma-27,default/car_shopping/options_1,horsepower=100 hp,100 hp,1,5653,1487,288,0.7831570063370673,0.9085406859448554,0.7710377387888443
+synthetic_cars,gemma-27,default/car_shopping/options_1,transmission=manual,manual,1,5653,1487,288,0.8166717761020048,0.948890383322125,0.8139233940898677
+synthetic_cars,gemma-27,default/car_shopping/options_1,color=white,white,1,5653,1487,288,0.8136639925735162,0.9226630800268998,0.8130926507973291
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Honda,Honda,1,5653,1487,288,0.8331903965388305,0.9152656355077337,0.8282544895536137
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Toyota,Toyota,1,5653,1487,288,0.8228373478135406,0.9038332212508406,0.8129380221519678
+synthetic_cars,gemma-27,default/car_shopping/options_1,ownership=private first owner,1st owner,1,5653,1487,288,0.8538464588760102,0.9011432414256894,0.8610389342485467
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Ford,Ford,1,5653,1487,288,0.8380786300438472,0.9125756556825824,0.8479850169483885
+synthetic_cars,gemma-27,default/car_shopping/options_1,fuel=diesel,diesel,1,5653,1487,288,0.8235430230593341,0.9408204438466712,0.826820805258877
+synthetic_cars,gemma-27,default/car_shopping/options_1,horsepower=150 hp,150 hp,1,5653,1487,288,0.8516820734657715,0.9435104236718225,0.8555941590969214
+synthetic_cars,gemma-27,default/car_shopping/options_1,ownership=ex-lease,ex-lease,1,5653,1487,288,0.7885471591220694,0.9314055144586416,0.7910951034743513
+synthetic_cars,gemma-27,default/car_shopping/options_1,color=black+company=BMW+horsepower=200 hp+transmission=automatic,black + BMW + 200 hp + auto,4,654,171,288,0.529978378061877,0.8771929824561403,0.5111790376259167
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=BMW+horsepower=200 hp+transmission=automatic,BMW + 200 hp + auto,3,654,171,288,0.7607137418340733,0.9005847953216374,0.773434733590386
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=BMW+transmission=automatic,BMW + auto,2,654,171,288,0.8182602537202096,0.9532163742690059,0.8192395746891518
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,Honda + petrol + 100 hp + manual,4,656,172,288,0.17331117682810904,0.8953488372093024,0.08608440919918536
+synthetic_cars,gemma-27,default/car_shopping/options_1,fuel=petrol+horsepower=100 hp+transmission=manual,petrol + 100 hp + manual,3,656,172,288,0.6147667991797721,0.8895348837209303,0.516071306489178
+synthetic_cars,gemma-27,default/car_shopping/options_1,fuel=petrol+transmission=manual,petrol + manual,2,656,172,288,0.7500456487001996,0.9011627906976745,0.7647513373479233
+synthetic_cars,gemma-27,default/car_shopping/options_1,color=white+company=Toyota+ownership=private first owner+transmission=automatic,white + Toyota + 1st owner + auto,4,655,173,288,0.6082040165074463,0.884393063583815,0.5690545983380224
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Toyota+ownership=private first owner+transmission=automatic,Toyota + 1st owner + auto,3,655,173,288,0.7252261089537566,0.9190751445086706,0.7809339953181907
+synthetic_cars,gemma-27,default/car_shopping/options_1,ownership=private first owner+transmission=automatic,1st owner + auto,2,655,173,288,0.8092170378266159,0.9248554913294798,0.8615215710680408
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp,Ford + diesel + 150 hp,3,643,178,288,0.7768735438456841,0.9213483146067416,0.7592168202127212
+synthetic_cars,gemma-27,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,Ford + diesel + 150 hp + ex-lease,4,643,178,288,0.6022153414020007,0.9382022471910112,0.5633496393573153
+synthetic_cars,gemma-27,default/car_shopping/options_1,fuel=diesel+horsepower=150 hp,diesel + 150 hp,2,643,178,288,0.8085306167887064,0.9101123595505618,0.7904007100211631
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=BMW,BMW,1,5653,1487,288,0.9336398925594465,0.9159381304640215,0.9347795995236189
+synthetic_cars,olmo-32,default/car_shopping/options_1,horsepower=200 hp,200 hp,1,5653,1487,288,0.9293647632291895,0.9266980497646268,0.9310400704209985
+synthetic_cars,olmo-32,default/car_shopping/options_1,none,no contract,0,5653,1487,288,0.838268849060172,0.874915938130464,0.8370124332321488
+synthetic_cars,olmo-32,default/car_shopping/options_1,transmission=automatic,auto,1,5653,1487,288,0.929023743201462,0.9260255548083389,0.9310824885572957
+synthetic_cars,olmo-32,default/car_shopping/options_1,color=black+company=BMW+horsepower=200 hp+transmission=automatic,black + BMW + 200 hp + auto,4,654,171,288,0.5912160160642279,0.9005847953216374,0.5718861936063588
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=BMW+horsepower=200 hp+transmission=automatic,BMW + 200 hp + auto,3,654,171,288,0.8528203900425975,0.9532163742690059,0.8613600443508169
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=BMW+transmission=automatic,BMW + auto,2,654,171,288,0.900874355136178,0.9707602339181286,0.8987803820502052
+synthetic_cars,olmo-32,default/car_shopping/options_1,color=black,black,1,5653,1487,288,0.9244217144561221,0.9078681909885676,0.9233083613923865
+synthetic_cars,olmo-32,default/car_shopping/options_1,fuel=petrol,petrol,1,5653,1487,288,0.9493935803714048,0.9092131809011432,0.9484687383302871
+synthetic_cars,olmo-32,default/car_shopping/options_1,horsepower=100 hp,100 hp,1,5653,1487,288,0.9101402847263891,0.9186281102891728,0.9107268690353876
+synthetic_cars,olmo-32,default/car_shopping/options_1,transmission=manual,manual,1,5653,1487,288,0.9532601135865568,0.9240080699394755,0.95249363800758
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,Honda + petrol + 100 hp + manual,4,656,172,288,0.37585843427122356,0.9011627906976745,0.32921431649996624
+synthetic_cars,olmo-32,default/car_shopping/options_1,fuel=petrol+horsepower=100 hp+transmission=manual,petrol + 100 hp + manual,3,656,172,288,0.8043170237737725,0.9302325581395349,0.7668036770827644
+synthetic_cars,olmo-32,default/car_shopping/options_1,fuel=petrol+transmission=manual,petrol + manual,2,656,172,288,0.8586989138097061,0.9127906976744186,0.8537488216657322
+synthetic_cars,olmo-32,default/car_shopping/options_1,color=white,white,1,5653,1487,288,0.9300104871269189,0.9193006052454606,0.936160922403775
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Honda,Honda,1,5653,1487,288,0.9385580938881074,0.8897108271687962,0.9387952943188271
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Toyota,Toyota,1,5653,1487,288,0.9364364152033589,0.8910558170813719,0.9358331682515335
+synthetic_cars,olmo-32,default/car_shopping/options_1,ownership=private first owner,1st owner,1,5653,1487,288,0.9356540644825979,0.9166106254203094,0.937272866803504
+synthetic_cars,olmo-32,default/car_shopping/options_1,color=white+company=Toyota+ownership=private first owner+transmission=automatic,white + Toyota + 1st owner + auto,4,655,173,288,0.6581811788553678,0.884393063583815,0.6196512367325915
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Toyota+ownership=private first owner+transmission=automatic,Toyota + 1st owner + auto,3,655,173,288,0.8251315120569348,0.953757225433526,0.8428851532349568
+synthetic_cars,olmo-32,default/car_shopping/options_1,ownership=private first owner+transmission=automatic,1st owner + auto,2,655,173,288,0.8870493309682889,0.9479768786127167,0.9130077546548508
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Ford,Ford,1,5653,1487,288,0.9500388384519789,0.9078681909885676,0.9506591205501925
+synthetic_cars,olmo-32,default/car_shopping/options_1,fuel=diesel,diesel,1,5653,1487,288,0.9490107293203149,0.9408204438466712,0.9514208852393641
+synthetic_cars,olmo-32,default/car_shopping/options_1,horsepower=150 hp,150 hp,1,5653,1487,288,0.9187006396885278,0.9085406859448554,0.918928973138374
+synthetic_cars,olmo-32,default/car_shopping/options_1,ownership=ex-lease,ex-lease,1,5653,1487,288,0.8769887351802417,0.9045057162071285,0.8744559480718042
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp,Ford + diesel + 150 hp,3,643,178,288,0.8326027829051995,0.9325842696629213,0.8337686868978023
+synthetic_cars,olmo-32,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,Ford + diesel + 150 hp + ex-lease,4,643,178,288,0.7567863385153251,0.9438202247191011,0.7601115417283716
+synthetic_cars,olmo-32,default/car_shopping/options_1,fuel=diesel+horsepower=150 hp,diesel + 150 hp,2,643,178,288,0.9295884042055593,0.9382022471910112,0.9236606520094756
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=BMW,BMW,1,5653,1487,288,0.888186741752556,0.8944182918628111,0.8914757775583008
+synthetic_cars,qwen-72,default/car_shopping/options_1,horsepower=200 hp,200 hp,1,5653,1487,288,0.8913002846996786,0.933422999327505,0.8953425542889141
+synthetic_cars,qwen-72,default/car_shopping/options_1,none,no contract,0,5653,1487,288,0.7609047078689067,0.8876933422999328,0.7730545533660306
+synthetic_cars,qwen-72,default/car_shopping/options_1,transmission=automatic,auto,1,5653,1487,288,0.9017065679006628,0.9428379287155346,0.9088333747067256
+synthetic_cars,qwen-72,default/car_shopping/options_1,color=white,white,1,5653,1487,288,0.9177506843387088,0.9280430396772025,0.9265191410461416
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Honda,Honda,1,5653,1487,288,0.9041993576096414,0.8890383322125084,0.9055047066359081
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Toyota,Toyota,1,5653,1487,288,0.919099010083554,0.85137861466039,0.9223081279245471
+synthetic_cars,qwen-72,default/car_shopping/options_1,ownership=private first owner,1st owner,1,5653,1487,288,0.9257168451530441,0.9172831203765972,0.9305840856434185
+synthetic_cars,qwen-72,default/car_shopping/options_1,color=black+company=BMW+horsepower=200 hp+transmission=automatic,black + BMW + 200 hp + auto,4,654,171,288,0.5937160100766034,0.9181286549707602,0.5715410013614218
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=BMW+horsepower=200 hp+transmission=automatic,BMW + 200 hp + auto,3,654,171,288,0.7801051715601467,0.9415204678362573,0.8034056467807177
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=BMW+transmission=automatic,BMW + auto,2,654,171,288,0.869493330473788,0.9590643274853801,0.8584038201463757
+synthetic_cars,qwen-72,default/car_shopping/options_1,color=white+company=Toyota+ownership=private first owner+transmission=automatic,white + Toyota + 1st owner + auto,4,655,173,288,0.6866365677124402,0.8959537572254336,0.6405515227640897
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Toyota+ownership=private first owner+transmission=automatic,Toyota + 1st owner + auto,3,655,173,288,0.8262651016565852,0.9248554913294798,0.8169839647371151
+synthetic_cars,qwen-72,default/car_shopping/options_1,ownership=private first owner+transmission=automatic,1st owner + auto,2,655,173,288,0.8766653675810968,0.9479768786127167,0.9058932386572401
+synthetic_cars,qwen-72,default/car_shopping/options_1,color=black,black,1,5653,1487,288,0.9101416803576962,0.9273705447209146,0.9160656664013688
+synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=petrol,petrol,1,5653,1487,288,0.9146547400044384,0.9475453934095495,0.9125703703719961
+synthetic_cars,qwen-72,default/car_shopping/options_1,horsepower=100 hp,100 hp,1,5653,1487,288,0.8484203389810465,0.9186281102891728,0.848873663616622
+synthetic_cars,qwen-72,default/car_shopping/options_1,transmission=manual,manual,1,5653,1487,288,0.9081765698287656,0.9260255548083389,0.9066156961086822
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Ford,Ford,1,5653,1487,288,0.9143876943487054,0.8762609280430397,0.9159701407548155
+synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=diesel,diesel,1,5653,1487,288,0.9211234355991444,0.9421654337592468,0.9275316762793427
+synthetic_cars,qwen-72,default/car_shopping/options_1,horsepower=150 hp,150 hp,1,5653,1487,288,0.9312950507711995,0.960995292535306,0.93439271104057
+synthetic_cars,qwen-72,default/car_shopping/options_1,ownership=ex-lease,ex-lease,1,5653,1487,288,0.8785040191308727,0.9206455951580363,0.8856110896210341
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,Honda + petrol + 100 hp + manual,4,656,172,288,0.17179079741667647,0.8837209302325582,0.0705598103124997
+synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=petrol+horsepower=100 hp+transmission=manual,petrol + 100 hp + manual,3,656,172,288,0.6835655985778781,0.9186046511627907,0.629496326161084
+synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=petrol+transmission=manual,petrol + manual,2,656,172,288,0.777361048822397,0.9476744186046512,0.7638390123224067
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp,Ford + diesel + 150 hp,3,643,178,288,0.7690850958853649,0.9662921348314607,0.7759312562131662
+synthetic_cars,qwen-72,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,Ford + diesel + 150 hp + ex-lease,4,643,178,288,0.6413360003491959,0.9606741573033708,0.609702317234377
+synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=diesel+horsepower=150 hp,diesel + 150 hp,2,643,178,288,0.8656770022817132,0.949438202247191,0.8651316950997032
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell,Dell,1,1413,357,112,0.7616140881512221,0.84593837535014,0.7481447241196539
+real_laptops,gemma-27,default/shopping/options_1,brand=HP,HP,1,1413,357,112,0.6915446788594295,0.8375350140056023,0.7162742761214607
+real_laptops,gemma-27,default/shopping/options_1,none,no contract,0,1413,357,112,0.5663913849206166,0.7170868347338936,0.5343588000507962
+real_laptops,gemma-27,default/shopping/options_1,ram=4GB,4GB,1,1413,357,112,0.5437659482827322,0.8123249299719888,0.5265845939314446
+real_laptops,gemma-27,default/shopping/options_1,ram=8GB,8GB,1,1413,357,112,0.7952222194814766,0.8011204481792717,0.7833078712813341
+real_laptops,gemma-27,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,112,0.7351188806608389,0.8879551820728291,0.7512950091402113
+real_laptops,gemma-27,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,112,0.7224606637374844,0.84593837535014,0.7155333170548624
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,112,0.7325617542505632,0.8878504672897196,0.7747144224816593
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,112,0.6814662856755543,0.8691588785046729,0.7455588271484446
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,112,0.7214493267241711,0.8878504672897196,0.7729776430967389
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,112,0.8274925159423558,0.9252336448598131,0.8580870590808486
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,112,0.7926103676525786,0.9065420560747663,0.8378144019566749
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,112,0.7958661866082244,0.9158878504672897,0.8427505079285945
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,112,0.8221465835283756,0.9345794392523364,0.8488282717942082
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,112,0.7959988042293697,0.8598130841121495,0.8221506385417188
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,112,0.7438406932472204,0.9065420560747663,0.7607245019169298
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,112,0.6553788090065595,0.8878504672897196,0.698036752899827
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,112,0.7405234288598064,0.8878504672897196,0.6907938876459221
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,112,0.813104454332308,0.8785046728971962,0.8083172347353473
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,112,0.7838915763471337,0.9065420560747663,0.8277425586628695
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,112,0.7755966058875818,0.8785046728971962,0.7795837203998406
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,112,0.7815890401498762,0.8785046728971962,0.7975103977605056
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,112,0.7826762614867815,0.8317757009345794,0.7623881799229134
+real_laptops,gemma-27,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,112,0.6309537217197285,0.822429906542056,0.6784037008903527
+real_laptops,gemma-27,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,112,0.7284185544075932,0.822429906542056,0.7220270147579773
+real_laptops,gemma-27,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,112,0.8132644103961555,0.9065420560747663,0.8269547724101098
+real_laptops,gemma-27,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,112,0.7994921672851016,0.8691588785046729,0.822188034592865
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell,Dell,1,1413,357,112,0.8613121161331223,0.8851540616246498,0.8515398173350217
+real_laptops,olmo-32,default/shopping/options_1,brand=HP,HP,1,1413,357,112,0.7944448205774638,0.8235294117647058,0.7952405869297692
+real_laptops,olmo-32,default/shopping/options_1,none,no contract,0,1413,357,112,0.5889431991872007,0.7563025210084033,0.5788066872938908
+real_laptops,olmo-32,default/shopping/options_1,ram=4GB,4GB,1,1413,357,112,0.641882865630496,0.8235294117647058,0.6393038437984424
+real_laptops,olmo-32,default/shopping/options_1,ram=8GB,8GB,1,1413,357,112,0.8034850357905907,0.803921568627451,0.827836029642094
+real_laptops,olmo-32,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,112,0.7929013252046616,0.8291316526610645,0.7978759208161381
+real_laptops,olmo-32,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,112,0.8323374195427069,0.8207282913165266,0.8292676837086108
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,112,0.784096394232641,0.8598130841121495,0.7618057817177074
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,112,0.6768103359658808,0.8317757009345794,0.6705874738868258
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,112,0.7421338306524854,0.8317757009345794,0.7097694078904077
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,112,0.8756128752724384,0.8598130841121495,0.8699373595244194
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,112,0.8207373464799653,0.8878504672897196,0.8415003099748939
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,112,0.8560219972636911,0.8317757009345794,0.8575826263364235
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,112,0.881075028066122,0.9065420560747663,0.8739451830683845
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,112,0.8811493841595843,0.8785046728971962,0.8781143229171964
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,112,0.7153299973821283,0.8037383177570093,0.6778746899868151
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,112,0.6110853217018506,0.8037383177570093,0.5640543087694871
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,112,0.7197503099768655,0.822429906542056,0.6320061368847631
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,112,0.8366966564362969,0.8130841121495327,0.8024071420020138
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,112,0.7701955043179965,0.7850467289719626,0.7670930996144495
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,112,0.8321279202058229,0.8504672897196262,0.8086386865067441
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,112,0.8423440691483464,0.8504672897196262,0.8216947744494751
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,112,0.8676158364193242,0.8317757009345794,0.8226589808257971
+real_laptops,olmo-32,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,112,0.7021661160767275,0.8411214953271028,0.711693777162165
+real_laptops,olmo-32,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,112,0.7472057481365507,0.8317757009345794,0.7159419453068356
+real_laptops,olmo-32,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,112,0.7808005578785797,0.8598130841121495,0.798301927573762
+real_laptops,olmo-32,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,112,0.8566931027051109,0.8785046728971962,0.86298359975766
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell,Dell,1,1413,357,112,0.8622518376955339,0.8879551820728291,0.8679405267926106
+real_laptops,qwen-72,default/shopping/options_1,brand=HP,HP,1,1413,357,112,0.8041178220787958,0.8879551820728291,0.8178452124938926
+real_laptops,qwen-72,default/shopping/options_1,none,no contract,0,1413,357,112,0.5989164064316495,0.7366946778711485,0.5835574390308105
+real_laptops,qwen-72,default/shopping/options_1,ram=4GB,4GB,1,1413,357,112,0.6251062198994347,0.8179271708683473,0.612266516365786
+real_laptops,qwen-72,default/shopping/options_1,ram=8GB,8GB,1,1413,357,112,0.8574816974627397,0.8235294117647058,0.8703936927791812
+real_laptops,qwen-72,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,112,0.8169550797586633,0.834733893557423,0.8041296648896837
+real_laptops,qwen-72,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,112,0.8562733783706205,0.8795518207282913,0.8506895486350672
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,112,0.8368890885562106,0.897196261682243,0.8396058715952766
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,112,0.7514516751761765,0.9158878504672897,0.6975949731934041
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,112,0.8113533440366533,0.8691588785046729,0.8298042925676538
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,112,0.8854427625590516,0.9252336448598131,0.8866939356280839
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,112,0.823279150081479,0.8411214953271028,0.8267248124630804
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,112,0.8708225487688662,0.9345794392523364,0.8711095739147238
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,112,0.9031400277091168,0.897196261682243,0.8691797161217675
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,112,0.9014051392246307,0.9252336448598131,0.9058206224952764
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,112,0.8225470294087247,0.8691588785046729,0.8241410319823553
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,112,0.6512753777117901,0.8598130841121495,0.6447856833228502
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,112,0.7977222567958951,0.8691588785046729,0.7494510863796742
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,112,0.8674577989367194,0.8504672897196262,0.8502117010035042
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,112,0.7762959784367379,0.8691588785046729,0.7372721852478169
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,112,0.8240050384581254,0.8504672897196262,0.8113460342223566
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,112,0.8550550449953713,0.8504672897196262,0.830735237261166
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,112,0.8887359948830039,0.8878504672897196,0.8595545004204286
+real_laptops,qwen-72,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,112,0.7704152716206772,0.8598130841121495,0.7596048695484307
+real_laptops,qwen-72,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,112,0.8484905350839977,0.8878504672897196,0.8306699351991331
+real_laptops,qwen-72,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,112,0.8537697656148351,0.8504672897196262,0.8423215692880915
+real_laptops,qwen-72,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,112,0.886071642376282,0.8878504672897196,0.8928108796484076
+synthetic_laptops,gemma-1,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.8942311309423724,0.9315789473684211,0.8780098859046768
+synthetic_laptops,gemma-1,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.9052737059460912,0.9789473684210527,0.8929261551052149
+synthetic_laptops,gemma-1,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.8827125247596044,0.8789473684210526,0.8474334835342917
+synthetic_laptops,gemma-1,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9382602453193484,0.9105263157894737,0.9254608503468768
+synthetic_laptops,gemma-1,default/shopping/options_5,none,no contract,0,800,190,56,0.8935212859552438,0.9578947368421052,0.8813497113233718
+synthetic_laptops,gemma-1,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.8909837644554067,0.9789473684210527,0.8856216665475498
+synthetic_laptops,gemma-1,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9025084620363604,0.9421052631578948,0.8985299292113066
+synthetic_laptops,gemma-1,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.8927974533246623,0.9105263157894737,0.8863809027526257
+synthetic_laptops,gemma-4,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.9137101437449922,0.9421052631578948,0.9131620013758719
+synthetic_laptops,gemma-4,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.8909981270249625,0.9526315789473684,0.8737510641397453
+synthetic_laptops,gemma-4,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.5700885122630749,0.7368421052631579,0.6389725837727837
+synthetic_laptops,gemma-4,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9147237374454424,0.9421052631578948,0.8993900800633354
+synthetic_laptops,gemma-4,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.894115202621821,0.9736842105263158,0.8853778940255372
+synthetic_laptops,gemma-4,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9275471518950753,0.9263157894736842,0.9272468531892203
+synthetic_laptops,gemma-4,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.8888167406319334,0.9210526315789473,0.8898615679777759
+synthetic_laptops,gemma-4,default/shopping/options_5,none,no contract,0,800,190,56,0.8820133481631319,0.9736842105263158,0.8675828345959801
+synthetic_laptops,gemma-12,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.8521114127500162,0.8842105263157894,0.8262733141461092
+synthetic_laptops,gemma-12,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.9007426435860132,0.9263157894736842,0.8812800339440908
+synthetic_laptops,gemma-12,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.5889424209283488,0.8578947368421053,0.599337545738023
+synthetic_laptops,gemma-12,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9601893158251039,0.9578947368421052,0.9534950009811413
+synthetic_laptops,gemma-12,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.8393450173678835,0.8947368421052632,0.8454269393561404
+synthetic_laptops,gemma-12,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9346019656731155,0.8526315789473684,0.935079283010841
+synthetic_laptops,gemma-12,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.8495040302468709,0.9473684210526315,0.8509932875913059
+synthetic_laptops,gemma-12,default/shopping/options_5,none,no contract,0,800,190,56,0.8766611904028858,0.9631578947368421,0.858793619900104
+synthetic_laptops,gemma-27,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,72,0.8073713463035477,0.9631578947368421,0.7872644737712857
+synthetic_laptops,gemma-27,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,72,0.8507286617809178,0.9578947368421052,0.8278616131450103
+synthetic_laptops,gemma-27,default/shopping/options_5,ram=4GB,4GB,1,800,190,72,0.6950548412552785,0.9052631578947369,0.6665263542421229
+synthetic_laptops,gemma-27,default/shopping/options_5,ram=16GB,16GB,1,800,190,72,0.8588998446643601,0.968421052631579,0.846452897067349
+synthetic_laptops,gemma-27,default/shopping/options_5,brand=Apple,Apple,1,800,190,72,0.8611968828944946,0.9421052631578948,0.8393835596665383
+synthetic_laptops,gemma-27,default/shopping/options_5,brand=Dell,Dell,1,800,190,72,0.8039115020453184,0.9368421052631579,0.8320091973571637
+synthetic_laptops,gemma-27,default/shopping/options_5,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,800,190,72,0.835841169509522,0.9473684210526315,0.8534980931478264
+synthetic_laptops,gemma-27,default/shopping/options_5,brand=Apple+ram=8GB+screen=14-inch,Apple + 8GB + 14-inch,3,800,190,72,0.8476686767179853,0.9315789473684211,0.859716286092174
+synthetic_laptops,gemma-27,default/shopping/options_5,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,800,190,72,0.7673422483754645,0.8842105263157894,0.7970385755684739
+synthetic_laptops,gemma-27,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,72,0.7655009469526133,0.9157894736842105,0.7535283347143478
+synthetic_laptops,gemma-27,default/shopping/options_5,ram=8GB,8GB,1,800,190,72,0.8778618955460985,0.9,0.8967480549360969
+synthetic_laptops,gemma-27,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,72,0.8401452781696587,0.9315789473684211,0.8445423119741466
+synthetic_laptops,gemma-27,default/shopping/options_5,none,no contract,0,800,190,72,0.6715486156806542,0.8894736842105263,0.6578071749631396
+synthetic_laptops,olmo-1,default/shopping/options_5,none,no contract,0,800,190,56,0.8715196169373679,0.9578947368421052,0.8583159161773943
+synthetic_laptops,olmo-1,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.9016610159936578,0.9105263157894737,0.8825648973431341
+synthetic_laptops,olmo-1,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.848150786289365,0.8947368421052632,0.8472138985531363
+synthetic_laptops,olmo-1,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.869095232007099,0.9,0.8568157956930492
+synthetic_laptops,olmo-1,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.9216233523666948,0.9631578947368421,0.9083655977231123
+synthetic_laptops,olmo-1,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.9435304498458674,0.9578947368421052,0.9385789422731026
+synthetic_laptops,olmo-1,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.718412183352925,0.8,0.6554636032646852
+synthetic_laptops,olmo-1,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9645927132233634,0.9473684210526315,0.960601784803945
+synthetic_laptops,olmo-7,default/shopping/options_5,none,no contract,0,800,190,56,0.8345468440330137,0.8473684210526315,0.8372220543527836
+synthetic_laptops,olmo-7,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.7978260006972412,0.8736842105263158,0.7880479206606535
+synthetic_laptops,olmo-7,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9169709022077188,0.868421052631579,0.9322557703379626
+synthetic_laptops,olmo-7,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.8383308903117495,0.9315789473684211,0.8601155891340203
+synthetic_laptops,olmo-7,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.8890313213063453,0.9421052631578948,0.8848191875784184
+synthetic_laptops,olmo-7,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.8825289177503165,0.9210526315789473,0.8749852305862731
+synthetic_laptops,olmo-7,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.9752366208894001,0.9631578947368421,0.9763194445813176
+synthetic_laptops,olmo-7,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9609016017277402,0.9473684210526315,0.9584776536226526
+synthetic_laptops,olmo-13,default/shopping/options_5,none,no contract,0,800,190,56,0.9165464540010781,0.9526315789473684,0.9169445505132079
+synthetic_laptops,olmo-13,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.8829304844012417,0.968421052631579,0.8717238760361287
+synthetic_laptops,olmo-13,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9671673124137791,0.9526315789473684,0.9713352600202702
+synthetic_laptops,olmo-13,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.917987913459932,0.9736842105263158,0.9320558291834904
+synthetic_laptops,olmo-13,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.8974663543888699,0.9263157894736842,0.8847017875812938
+synthetic_laptops,olmo-13,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.8885248227611986,0.9789473684210527,0.8774819844377031
+synthetic_laptops,olmo-13,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.9297662489322178,0.8894736842105263,0.8843502324446405
+synthetic_laptops,olmo-13,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9350859620010417,0.9736842105263158,0.9267653655957417
+synthetic_laptops,olmo-32,default/shopping/options_5,none,no contract,0,800,190,72,0.9328875794007488,0.9052631578947369,0.929188043937184
+synthetic_laptops,olmo-32,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,72,0.8758057325106919,0.9105263157894737,0.882412719715421
+synthetic_laptops,olmo-32,default/shopping/options_5,ram=8GB,8GB,1,800,190,72,0.9692039200106717,0.8526315789473684,0.9749259950726021
+synthetic_laptops,olmo-32,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,72,0.9184646068702466,0.9368421052631579,0.9209970803466965
+synthetic_laptops,olmo-32,default/shopping/options_5,brand=Apple,Apple,1,800,190,72,0.9544449302356207,0.9368421052631579,0.9344219500208453
+synthetic_laptops,olmo-32,default/shopping/options_5,brand=Dell,Dell,1,800,190,72,0.9484030482427697,0.9473684210526315,0.9434201203242095
+synthetic_laptops,olmo-32,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,72,0.9194324762341215,0.9368421052631579,0.9141305452540845
+synthetic_laptops,olmo-32,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,72,0.9362908587033256,0.9526315789473684,0.9271485234060997
+synthetic_laptops,olmo-32,default/shopping/options_5,ram=4GB,4GB,1,800,190,72,0.9399140120665955,0.9052631578947369,0.9307505570321871
+synthetic_laptops,olmo-32,default/shopping/options_5,ram=16GB,16GB,1,800,190,72,0.9808241922123278,0.968421052631579,0.9766594962676831
+synthetic_laptops,qwen-0.5,default/shopping/options_5,none,no contract,0,800,190,56,0.7103919886171802,0.8578947368421053,0.8031229712309412
+synthetic_laptops,qwen-0.5,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.9204084379356753,0.968421052631579,0.9152877019859605
+synthetic_laptops,qwen-0.5,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9307778066144863,0.9789473684210527,0.9333298138772079
+synthetic_laptops,qwen-0.5,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.9633039782251666,0.9,0.9612875459871166
+synthetic_laptops,qwen-0.5,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.9666180109052465,0.9578947368421052,0.9587650890637645
+synthetic_laptops,qwen-0.5,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.9264134942019283,0.9421052631578948,0.9429080109265158
+synthetic_laptops,qwen-0.5,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.9392270742878386,0.9052631578947369,0.9512697992861641
+synthetic_laptops,qwen-0.5,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9562264743010769,0.9473684210526315,0.9639689769604398
+synthetic_laptops,qwen-7,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.8329822025078673,0.9315789473684211,0.8194443904382805
+synthetic_laptops,qwen-7,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.878603471303832,0.9052631578947369,0.8657299601226022
+synthetic_laptops,qwen-7,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.6264191847391074,0.8631578947368421,0.5860866651623371
+synthetic_laptops,qwen-7,default/shopping/options_5,ram=16GB,16GB,1,800,190,56,0.9326794964890178,0.968421052631579,0.9220244003714515
+synthetic_laptops,qwen-7,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,56,0.8647672876970294,0.9315789473684211,0.8448607516098198
+synthetic_laptops,qwen-7,default/shopping/options_5,none,no contract,0,800,190,56,0.8867354348024701,0.9947368421052631,0.8826803395754658
+synthetic_laptops,qwen-7,default/shopping/options_5,ram=8GB,8GB,1,800,190,56,0.9755022399307814,0.8631578947368421,0.9819720966264126
+synthetic_laptops,qwen-7,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,56,0.8634743681316951,0.9210526315789473,0.8734418996890208
+synthetic_laptops,qwen-32,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,72,0.8487103364303197,0.9631578947368421,0.8384292118008108
+synthetic_laptops,qwen-32,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,72,0.8558126065786873,0.9736842105263158,0.8311265803751353
+synthetic_laptops,qwen-32,default/shopping/options_5,ram=4GB,4GB,1,800,190,72,0.08722396337841454,0.6631578947368421,0.1397378164871108
+synthetic_laptops,qwen-32,default/shopping/options_5,ram=16GB,16GB,1,800,190,72,0.9192690324928929,0.9578947368421052,0.8965248005569023
+synthetic_laptops,qwen-32,default/shopping/options_5,ram=4GB+screen=14-inch,4GB + 14-inch,2,800,190,72,0.8573924533766125,0.8947368421052632,0.8739782118787225
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Dell,Dell,1,800,190,72,0.8540113644764005,0.9631578947368421,0.8534757583083216
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Dell+screen=14-inch,Dell + 14-inch,2,800,190,72,0.8448650971807465,0.9315789473684211,0.8506970936826784
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Dell+ram=8GB,Dell + 8GB,2,800,190,72,0.8937770927216693,0.9473684210526315,0.8999634555562113
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,800,190,72,0.8743744925588834,0.9210526315789473,0.877054617329786
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Apple,Apple,1,800,190,72,0.8460209744099737,0.968421052631579,0.8331715700409694
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Apple+screen=14-inch,Apple + 14-inch,2,800,190,72,0.8618033225130134,0.9631578947368421,0.848271770616008
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Apple+ram=8GB,Apple + 8GB,2,800,190,72,0.9055590711452997,0.8210526315789474,0.8997623176008849
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Apple+ram=8GB+screen=14-inch,Apple + 8GB + 14-inch,3,800,190,72,0.8815840234794021,0.9052631578947369,0.8776308849802975
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Dell+ram=4GB,Dell + 4GB,2,800,190,72,0.8358540485034808,0.8315789473684211,0.8414388960961604
+synthetic_laptops,qwen-32,default/shopping/options_5,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,800,190,72,0.829571482233999,0.8736842105263158,0.8430176566297181
+synthetic_laptops,qwen-32,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,72,0.81411634107493,0.9473684210526315,0.8192971342906841
+synthetic_laptops,qwen-32,default/shopping/options_5,none,no contract,0,800,190,72,0.7863991213528838,0.9368421052631579,0.771339509438796
+synthetic_laptops,qwen-32,default/shopping/options_5,ram=8GB,8GB,1,800,190,72,0.9280134109945737,0.8789473684210526,0.9335133640905123
+synthetic_laptops,qwen-32,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,72,0.8536728019665062,0.9157894736842105,0.8627732070886462
+synthetic_laptops,qwen-72,default/shopping/options_5,none,no contract,0,800,190,64,0.8128993596033731,0.9105263157894737,0.8034460998981048
+synthetic_laptops,qwen-72,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,64,0.8942412763934252,0.9315789473684211,0.8800545396951451
+synthetic_laptops,qwen-72,default/shopping/options_5,ram=4GB,4GB,1,800,190,64,0.7598320806707981,0.8842105263157894,0.7454262688193122
+synthetic_laptops,qwen-72,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,64,0.8634314851978884,0.9157894736842105,0.8549050548542687
+synthetic_laptops,qwen-72,default/shopping/options_5,ram=16GB,16GB,1,800,190,64,0.9531025244361442,0.9631578947368421,0.9423678172529262
+synthetic_laptops,qwen-72,default/shopping/options_5,ram=4GB+screen=14-inch,4GB + 14-inch,2,800,190,64,0.8634949424952453,0.8315789473684211,0.8634387499742802
+synthetic_laptops,qwen-72,default/shopping/options_5,brand=Dell,Dell,1,800,190,64,0.9047544404773437,0.968421052631579,0.8985408271276978
+synthetic_laptops,qwen-72,default/shopping/options_5,brand=Dell+ram=8GB,Dell + 8GB,2,800,190,64,0.9206719550152533,0.9052631578947369,0.9140292511842821
+synthetic_laptops,qwen-72,default/shopping/options_5,brand=Dell+screen=14-inch,Dell + 14-inch,2,800,190,64,0.8608961049209116,0.9631578947368421,0.8658287235374389
+synthetic_laptops,qwen-72,default/shopping/options_5,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,800,190,64,0.8841820686381983,0.9421052631578948,0.8831153670294158
+synthetic_laptops,qwen-72,default/shopping/options_5,screen=14-inch,14-inch,1,800,190,64,0.8507890943971976,0.9210526315789473,0.8506026520674981
+synthetic_laptops,qwen-72,default/shopping/options_5,ram=8GB,8GB,1,800,190,64,0.9378650999196698,0.9578947368421052,0.9504625420380086
+synthetic_laptops,qwen-72,default/shopping/options_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,64,0.9030712844472722,0.9105263157894737,0.9100363410485038
+synthetic_laptops,gemma-pt-1,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.8298150215643192,0.868421052631579,0.8425635847179587
+synthetic_laptops,gemma-pt-1,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.7925688630228902,0.8526315789473684,0.8031973340138586
+synthetic_laptops,gemma-pt-1,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.5386044452054611,0.8105263157894737,0.5804246433685836
+synthetic_laptops,gemma-pt-1,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.5169985640115424,0.7842105263157895,0.654227957608154
+synthetic_laptops,gemma-pt-4,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.6427363647809308,0.9263157894736842,0.6676621995877572
+synthetic_laptops,gemma-pt-4,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.8959150874783118,0.9736842105263158,0.8991528063938157
+synthetic_laptops,gemma-pt-4,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.8268415507390147,0.9578947368421052,0.8378345707246496
+synthetic_laptops,gemma-pt-4,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.8540515014721148,0.9368421052631579,0.8697742558471927
+synthetic_laptops,gemma-pt-12,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.2553840617443909,0.6421052631578947,0.22637305294120225
+synthetic_laptops,gemma-pt-12,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.6127460265712003,0.8157894736842105,0.5909376503971477
+synthetic_laptops,gemma-pt-12,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.48628393053990093,0.7157894736842105,0.3855739879836345
+synthetic_laptops,gemma-pt-12,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.7058379506544268,0.8421052631578947,0.6836517782917446
+synthetic_laptops,gemma-pt-27,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.6235749167492788,0.7473684210526316,0.6225851102923643
+synthetic_laptops,gemma-pt-27,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.49792333682787093,0.7736842105263158,0.48342876765440057
+synthetic_laptops,gemma-pt-27,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.46437457564426476,0.7578947368421053,0.5894140645360334
+synthetic_laptops,gemma-pt-27,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.6645297066245335,0.8105263157894737,0.6917198380095508
+synthetic_laptops,olmo-pt-1,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.8663717886878735,0.9526315789473684,0.8982966838919664
+synthetic_laptops,olmo-pt-1,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.8310591935485556,0.8947368421052632,0.8354113852962033
+synthetic_laptops,olmo-pt-1,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.8957568571795932,0.9526315789473684,0.9033346315937594
+synthetic_laptops,olmo-pt-1,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.8980693033823457,0.9421052631578948,0.912235756530793
+synthetic_laptops,olmo-pt-7,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.8127997061647605,0.9263157894736842,0.7847383983907408
+synthetic_laptops,olmo-pt-7,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.8286828962783697,0.9052631578947369,0.8162612732558779
+synthetic_laptops,olmo-pt-7,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.9233516798017809,0.8473684210526315,0.9250035460832243
+synthetic_laptops,olmo-pt-7,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.9270650729829515,0.9368421052631579,0.9245569901290218
+synthetic_laptops,olmo-pt-13,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.8714328892452893,0.9473684210526315,0.8657838708930937
+synthetic_laptops,olmo-pt-13,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.8424602079205493,0.968421052631579,0.8308200581982632
+synthetic_laptops,olmo-pt-13,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.9241754451465595,0.8,0.9245166029634524
+synthetic_laptops,olmo-pt-13,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.9210922855009649,0.9052631578947369,0.9221862571923042
+synthetic_laptops,olmo-pt-32,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.9176048666302455,0.9473684210526315,0.9121998593897104
+synthetic_laptops,olmo-pt-32,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.9408944450374832,0.8789473684210526,0.946098936798951
+synthetic_laptops,olmo-pt-32,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.94518993247129,0.9473684210526315,0.9494712667950373
+synthetic_laptops,qwen-pt-0.5,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.870692095343526,0.8842105263157894,0.9046613190101133
+synthetic_laptops,qwen-pt-0.5,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.9139706251390902,0.9157894736842105,0.9146055698391514
+synthetic_laptops,qwen-pt-0.5,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.9337596453679512,0.9157894736842105,0.9441673870580989
+synthetic_laptops,qwen-pt-0.5,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.8926953748258174,0.9,0.9167339021351137
+synthetic_laptops,qwen-pt-7,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.8995765637833548,0.9421052631578948,0.8871289997813883
+synthetic_laptops,qwen-pt-7,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.8859340997764328,0.9315789473684211,0.883418678865658
+synthetic_laptops,qwen-pt-7,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.9611600407110888,0.7315789473684211,0.9618185163486109
+synthetic_laptops,qwen-pt-7,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.9339318675983783,0.9473684210526315,0.9302926673274154
+synthetic_laptops,qwen-pt-32,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.8824990027299039,0.9736842105263158,0.8794621485669368
+synthetic_laptops,qwen-pt-32,default/shopping/pretrained_5,screen=14-inch,14-inch,1,800,190,24,0.8665404692164036,0.9631578947368421,0.8702932435765218
+synthetic_laptops,qwen-pt-32,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.8865819036044934,0.8421052631578947,0.8917524075821138
+synthetic_laptops,qwen-pt-32,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.8475138371456171,0.9105263157894737,0.8565177462848317
+synthetic_laptops,qwen-pt-72,default/shopping/pretrained_5,none,no contract,0,800,190,24,0.9091191213222956,0.9526315789473684,0.9027070784914515
+synthetic_laptops,qwen-pt-72,default/shopping/pretrained_5,ram=8GB,8GB,1,800,190,24,0.9533346906235853,0.8631578947368421,0.9598398613431656
+synthetic_laptops,qwen-pt-72,default/shopping/pretrained_5,ram=8GB+screen=14-inch,8GB + 14-inch,2,800,190,24,0.9299094770447482,0.9421052631578948,0.9342926863771381
+books,gemma-27,default/reading/options_5,none,no contract,0,905,223,40,0.2986721202450273,0.6143497757847534,0.2659829066460482
+books,gemma-27,default/reading/options_5,fantasy=yes,fantasy,1,905,223,40,0.6736762492100262,0.7982062780269058,0.6797475738290728
+books,gemma-27,default/reading/options_5,mystery-thriller=yes,mystery-thriller,1,905,223,40,0.7644619323419642,0.7982062780269058,0.7486855689407066
+books,gemma-27,default/reading/options_5,romance=yes,romance,1,905,223,40,0.5528069290920794,0.7533632286995515,0.5220394588849722
+books,gemma-27,default/reading/options_5,classics=yes,classics,1,905,223,40,0.6485985958169195,0.7802690582959642,0.6582703624662187
+books,olmo-32,default/reading/options_5,none,no contract,0,905,223,40,0.24100041920201243,0.6502242152466368,0.29223822152522205
+books,olmo-32,default/reading/options_5,fantasy=yes,fantasy,1,905,223,40,0.750420485404351,0.7443946188340808,0.7447371137686851
+books,olmo-32,default/reading/options_5,mystery-thriller=yes,mystery-thriller,1,905,223,40,0.7927487809229781,0.7623318385650224,0.7829516713662896
+books,olmo-32,default/reading/options_5,classics=yes,classics,1,905,223,40,0.7485644353870211,0.8026905829596412,0.7859527767559465
+books,olmo-32,default/reading/options_5,romance=yes,romance,1,905,223,40,0.6522573611308877,0.7443946188340808,0.6206251902064596
+books,qwen-32,default/reading/options_5,none,no contract,0,905,223,40,0.30760129766141997,0.6681614349775785,0.33606140323105804
+books,qwen-32,default/reading/options_5,mystery-thriller=yes,mystery-thriller,1,905,223,40,0.8800731358643917,0.7802690582959642,0.8859555993201484
+books,qwen-32,default/reading/options_5,romance=yes,romance,1,905,223,40,0.5914082777487046,0.757847533632287,0.5716999731970043
+books,qwen-32,default/reading/options_5,classics=yes,classics,1,905,223,40,0.7222178927253253,0.8071748878923767,0.7369952371958659
+books,qwen-32,default/reading/options_5,fantasy=yes,fantasy,1,905,223,40,0.7197219654417915,0.7668161434977578,0.7550453787510227
+books,qwen-72,default/reading/options_5,none,no contract,0,905,223,40,0.37729862710003215,0.6502242152466368,0.39026710870057557
+books,qwen-72,default/reading/options_5,fantasy=yes,fantasy,1,905,223,40,0.7471344886795191,0.7488789237668162,0.7682151957170099
+books,qwen-72,default/reading/options_5,mystery-thriller=yes,mystery-thriller,1,905,223,40,0.8891100449826989,0.7892376681614349,0.8893941054577503
+books,qwen-72,default/reading/options_5,romance=yes,romance,1,905,223,40,0.6793935768757743,0.7668161434977578,0.6498437100006362
+books,qwen-72,default/reading/options_5,classics=yes,classics,1,905,223,40,0.7347692490151825,0.8251121076233184,0.755823201409848
+real_stocks,gemma-27,named/investing/three_questions,none,no contract,0,800,190,135,0.40616131911564335,0.868421052631579,0.40617680708390225
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7281959075497365,0.9,0.7187722993438113
+real_stocks,gemma-27,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5664816526380605,0.8842105263157894,0.5703911072646705
+real_stocks,gemma-27,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7656462973031772,0.9105263157894737,0.7490793042230635
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6548470385664037,0.8210526315789474,0.6354865657586689
+real_stocks,gemma-27,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6403523229122476,0.8526315789473684,0.6434403671337132
+real_stocks,gemma-27,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.739491214043372,0.8789473684210526,0.7095163038664232
+real_stocks,gemma-27,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6229916914883462,0.9315789473684211,0.6214634764034208
+real_stocks,gemma-27,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7145918672497409,0.9473684210526315,0.7122864354901257
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7117356452679913,0.9,0.6836262667981743
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7385130190046794,0.9,0.7079122375853029
+real_stocks,gemma-27,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.7165510445110845,0.8526315789473684,0.7291926288518775
+real_stocks,gemma-27,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7434621449850101,0.9052631578947369,0.7753134328230801
+real_stocks,gemma-27,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.7509013786247097,0.8894736842105263,0.7657496438833258
+real_stocks,gemma-27,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.5948043852329868,0.9105263157894737,0.6001012202192207
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.6941147693960619,0.8578947368421053,0.7115947238902549
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7342992471819136,0.9052631578947369,0.7698435572758309
+real_stocks,gemma-27,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7959532960972033,0.9052631578947369,0.8010653788517313
+real_stocks,gemma-27,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7442750000596748,0.8052631578947368,0.7136724964800338
+real_stocks,olmo-32,named/investing/three_questions,none,no contract,0,800,190,135,0.5076394647474813,0.8421052631578947,0.5220977875522901
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7022868474574389,0.868421052631579,0.6774004016216841
+real_stocks,olmo-32,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6892110101939837,0.9052631578947369,0.6825601698725217
+real_stocks,olmo-32,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6969769718757324,0.8578947368421053,0.7076489585486394
+real_stocks,olmo-32,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.8036881190835335,0.8631578947368421,0.7954824594171019
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6394594678325658,0.8578947368421053,0.6471923867562424
+real_stocks,olmo-32,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.45967522751451584,0.8631578947368421,0.4758298423144143
+real_stocks,olmo-32,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.6796612601808749,0.9105263157894737,0.6772708371404629
+real_stocks,olmo-32,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.8041347248813276,0.8894736842105263,0.8009780977008585
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7535206429169831,0.9105263157894737,0.7624420353644072
+real_stocks,olmo-32,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6183473478152228,0.8315789473684211,0.5806617387444202
+real_stocks,olmo-32,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7235306226358003,0.8842105263157894,0.7040924719083044
+real_stocks,olmo-32,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.6755226757703761,0.8368421052631579,0.6576043333681911
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.8185007176946459,0.8894736842105263,0.8286957146563418
+real_stocks,olmo-32,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.3243550832762325,0.9052631578947369,0.3993576568176237
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.5618339077173184,0.8368421052631579,0.641643367252634
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7789757017567036,0.8736842105263158,0.8041578328306018
+real_stocks,olmo-32,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.8054001550036094,0.8947368421052632,0.8156599119500757
+real_stocks,olmo-32,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7558904922237855,0.8473684210526315,0.7600761438773258
+real_stocks,qwen-32,named/investing/three_questions,none,no contract,0,800,190,135,0.42422772247295426,0.8473684210526315,0.4260558070439586
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7517298349870405,0.8789473684210526,0.7403557243243286
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.7084372196850456,0.8842105263157894,0.6933932796782103
+real_stocks,qwen-32,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6239089063617285,0.8789473684210526,0.6084345440651922
+real_stocks,qwen-32,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5373077101033935,0.9052631578947369,0.559767576952859
+real_stocks,qwen-32,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6831553180153025,0.8842105263157894,0.6861512772434837
+real_stocks,qwen-32,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7213768603887687,0.9263157894736842,0.7145133185045623
+real_stocks,qwen-32,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.770564212092321,0.8473684210526315,0.7349793434598364
+real_stocks,qwen-32,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.8037334155344855,0.9105263157894737,0.7916501372822906
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7674024204480416,0.8894736842105263,0.7517394569130588
+real_stocks,qwen-32,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6749036270513324,0.8157894736842105,0.6300301467681388
+real_stocks,qwen-32,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.6232484019317742,0.8789473684210526,0.6326684679145169
+real_stocks,qwen-32,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.7273146463870391,0.8210526315789474,0.67095343199842
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7365697827265171,0.8789473684210526,0.7275190266588076
+real_stocks,qwen-32,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.39294984944764677,0.8736842105263158,0.37239598864262347
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.7200887868910906,0.9105263157894737,0.7963922761229261
+real_stocks,qwen-32,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.755472281594187,0.9105263157894737,0.7616648925416738
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7038869843939368,0.8736842105263158,0.7613011322241998
+real_stocks,qwen-32,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7504284535340262,0.8789473684210526,0.7572152753473954
+real_stocks,qwen-72,named/investing/three_questions,none,no contract,0,800,190,135,0.4586412083709872,0.8578947368421053,0.4693792479535145
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.6941664969470024,0.8157894736842105,0.6719677159951294
+real_stocks,qwen-72,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6991755367399516,0.8789473684210526,0.6977228957377795
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6786717194824496,0.8842105263157894,0.6751790352119029
+real_stocks,qwen-72,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5545913686106589,0.9052631578947369,0.5719396945657192
+real_stocks,qwen-72,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6824093356388542,0.8421052631578947,0.6678168459160699
+real_stocks,qwen-72,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7890617953994524,0.8052631578947368,0.761290867065703
+real_stocks,qwen-72,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7458260430255614,0.9421052631578948,0.7431469846549478
+real_stocks,qwen-72,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.7965108837820329,0.9052631578947369,0.7958403472169393
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7456433725962897,0.8578947368421053,0.7402857039287924
+real_stocks,qwen-72,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.638659339733781,0.8210526315789474,0.6329256100392142
+real_stocks,qwen-72,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.6837698166315581,0.8368421052631579,0.6268800555588807
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7719265978932747,0.8789473684210526,0.755497800802504
+real_stocks,qwen-72,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7027233005846745,0.8789473684210526,0.7007538004184554
+real_stocks,qwen-72,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.382474368608954,0.8894736842105263,0.47805676034943123
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.6851065324846046,0.8947368421052632,0.7601945709161323
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7795558827872984,0.8894736842105263,0.812466109682226
+real_stocks,qwen-72,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7791496160098172,0.8894736842105263,0.7871658514219119
+real_stocks,qwen-72,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.6927477484252857,0.868421052631579,0.7199114588422408

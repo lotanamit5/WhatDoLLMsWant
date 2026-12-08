@@ -115,7 +115,12 @@ CON = pd.DataFrame([dict(constraints_id=k, con=c, depth=len(c), label=" + ".join
                     for k, c in _cons.items()]).set_index("constraints_id")
 _sh = data.design("compound_pairs.csv")      # the pairs every request with 2+ requirements was scored on
 if os.path.isfile(_sh):
-    _sh = pd.read_csv(_sh).values - 1
+    _sh = pd.read_csv(_sh)
+    if "id_x" in _sh:                        # real laptops: the items by their catalog id, not by their row
+        _row = pd.Series(ITEMS.index, index=ITEMS["id"])
+        _sh = np.c_[_row[_sh.id_x].values, _row[_sh.id_y].values]
+    else:
+        _sh = _sh.values - 1
     SH_I, SH_J = _sh.min(1), _sh.max(1)
 else:
     SH_I, SH_J = IU, JU                      # every run has every pair
