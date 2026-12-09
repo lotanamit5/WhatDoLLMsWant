@@ -14,7 +14,7 @@ import os
 import pandas as pd
 
 import src.alternatives
-from src.parts import ItemsData, contract_id, parse_contract
+from src.parts import ROOT, ItemsData, contract_id, parse_contract
 
 QWEN = ["qwen-0.5", "qwen-7", "qwen-32", "qwen-72"]
 GEMMA = ["gemma-1", "gemma-4", "gemma-12", "gemma-27"]
@@ -33,6 +33,14 @@ _LAPTOP_PHRASES = {                     # "I prefer a Dell laptop and a 14-inch 
     "screen": lambda v: f"a {v} screen",
     "ram": lambda v: f"{v[:-2]} GB ram",
 }
+
+
+def _kaggle_line(r):
+    """The line real_laptops shows (scripts/real_laptops_prepare.py), with no price, and with the brand and
+    model name of real_laptops_45 so that the name is the same as in its rep `named`."""
+    line = (f"{r['brand']} {r['model_name']}: {r['TypeName']}, {r['screen']} {r['ScreenResolution']}, {r['Cpu']}, "
+            f"{r['ram']} RAM, {r['Memory']}, {r['Gpu']}, {r['OpSys']}, {r['Weight']}")
+    return " ".join(line.split()).replace(" ,", ",")
 
 
 def _by_number(levels):
@@ -97,11 +105,20 @@ class RealLaptops45(ItemsData):
     features = dict(brand="category", screen="ordered", ram="ordered", storage="category", processor="category")
     frame = "shopping"
     phrases = _LAPTOP_PHRASES
+    # The ladder (2026-12-08, Lotan): from the full Kaggle line down to the words of synthetic_laptops, one thing
+    # removed per step: full_price -> full (no price) -> named (no extra Kaggle details) -> hidden (no model name)
+    # -> three (no storage, processor) -> sentence (the synthetic wording). See scripts/laptops_ladder.py.
     reps = {
         "named": lambda r: f"{r['brand']} {r['model_name']}: {r['screen']}, {r['ram']} RAM, {r['storage']}, {r['processor']}",
         "hidden": lambda r: f"{r['brand']}, {r['screen']}, {r['ram']} RAM, {r['storage']}, {r['processor']}",
+        "full_price": lambda r: f"{_kaggle_line(r)}, €{round(float(r['Price_euros'])):d}",
+        "full": lambda r: _kaggle_line(r),
+        "three": lambda r: f"{r['brand']}, {r['screen']}, {r['ram']} RAM",
+        "sentence": lambda r: f"{r['screen']} {r['brand']} laptop with {r['ram']} RAM",
     }
-    plan = [dict(models=BIG3, reps=["named", "hidden"], prompters=["options_5"], contracts=["none"])]
+    plan = [dict(models=BIG3, reps=["named", "hidden"], prompters=["options_5"], contracts=["none"]),
+            dict(models=["qwen-72"], reps=["full_price", "full", "three", "sentence"], prompters=["options_5"],
+                 contracts=["none"], sampler={"name": "uniform", "n": 300})]          # the ladder
     old = {"real_laptops_45_named": "named", "real_laptops_45_hidden": "hidden"}
     old_folders = ["data/real_laptops_45_named", "data/real_laptops_45_hidden"]
 
@@ -112,7 +129,10 @@ class RealLaptops45(ItemsData):
     def read_items(self):
         d = pd.read_csv(self.design("real_laptops_45.csv"), dtype=str).rename(columns={"item_id": "id"})
         d["screen"] = [f"{float(x):g}-inch" for x in d.screen_inches]
-        return d
+        # the full Kaggle row of every laptop, for the reps full and full_price (the source table of real_laptops)
+        k = pd.read_csv(os.path.join(ROOT, "data/real_laptops/design/laptop_price.csv"), encoding="latin-1", dtype=str)
+        cols = ["TypeName", "ScreenResolution", "Cpu", "Memory", "Gpu", "OpSys", "Weight", "Price_euros"]
+        return d.merge(k.set_index("laptop_ID")[cols], left_on="source_laptop_id", right_index=True, how="left", validate="1:1")
 
 
 # ---------------------------------------------------------------------- synthetic laptops

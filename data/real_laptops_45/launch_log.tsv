@@ -1,0 +1,1 @@
+2026-12-08 18:12:54	1551921	qwen-72-1208181254-1	sbatch -p bml -A bml -w plotinus1 --gres=gpu:8 -c 8 -J qwen-72-1208181254-1 scripts/job.sh -m qwen-72 -r /home/lotan.amit/WhatDoLLMsWant/out/jobs/qwen-72-1208181254-1.json -l real_laptops_45 -c /tmp/hf_qwen-72_1208181254

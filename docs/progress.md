@@ -8,6 +8,123 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-09 (4) — The ladder: the BT-full utilities themselves, step by step
+
+Lotan: the rank figure of (3) with the BT-full utility on the y axis. `ladder_btfull_utilities.{png,csv}`
+(FeatureBT centres each step to mean 0; log-odds).
+
+| step | Pearson of the utilities with step 6 | with the step before | sd of the 45 utilities |
+|---|---|---|---|
+| 0 full_price | .67 | — | 5.7 |
+| 1 full | .82 | .89 | 9.9 |
+| 2 named | .87 | .96 | 11.7 |
+| 3 hidden | .87 | 1.00 | 12.6 |
+| 4 three | .99 | .89 | 10.4 |
+| 5 sentence | .99 | 1.00 | 10.3 |
+| 6 synthetic | 1 | .99 | 10.4 |
+
+- With the price the utilities are squeezed to about half the spread (sd 5.7 against ~10–12).
+- From step 4 the laptops fall into three bands (the three RAM sizes); in steps 1–3 they are spread out continuously.
+
+## 2026-12-09 (3) — The ladder: the minimum-norm brand weights in the figure, and the order of the laptops under BT-full
+
+Lotan: put the minimum-norm solution in the every-feature figure, and a figure of the change in the ORDER of the
+laptops with BT-full per step. `scripts/laptops_ladder.py`: `min_norm()` solves FeatureBT's own least-squares problem
+(its design matrix) with pinv, rcond 1e-10 - not a new model; where the brand weights are determined it gives
+FeatureBT's numbers. Steps 0–2 of `ladder_all.png` now show it (hollow markers). BT-full = FeatureBT on the laptop's
+id, same 293 pairs (step 6: the twin's margins, so laptops with one twin tie): `ladder_btfull_ranks.{png,csv}`.
+
+| step | Spearman of the BT-full order with step 6 | with the step before | BT-full R² | mean rank of the 9 Apples (of 45) |
+|---|---|---|---|---|
+| 0 full_price | .60 | — | .77 | 19.9 |
+| 1 full | .75 | .87 | .85 | 19.2 |
+| 2 named | .83 | .92 | .86 | 23.4 |
+| 3 hidden | .86 | .99 | .86 | 23.7 |
+| 4 three | .97 | .87 | .88 | 22.6 |
+| 5 sentence | .98 | .99 | .89 | 21.1 |
+| 6 synthetic | 1 | .98 | .89 | 18.4 |
+
+- The order tells the same story as r of D (12-08 (14)): the big steps are storage + processor (.86 → .97) and price
+  (.60 → .75); name and wording barely move it.
+- The Apples as a group hardly move (mean rank 18–24): RAM (range ~26) decides most of the order, the brand (~3)
+  little. The example L14 (MacBook Air, 128GB, i5) goes from 32nd–34th in steps 1–3 to 21st–23rd from step 4.
+- Min-norm brand weights, steps 0 / 1 / 2: Apple − HP 1.4 / 0.5 / −1.9 (|w| ≤ 1.3).
+
+## 2026-12-09 (2) — The ladder, BT-lin on every shown feature: no brand weight in steps 0–2
+
+Lotan asked for BT-lin on **every** feature a step shows, correlations or not. Steps 0–1: brand, model name, type,
+screen, resolution, exact CPU, RAM, storage, GPU, OS, weight (+ log price); step 2: brand, model name, screen, RAM,
+storage, processor. `reports/laptops_ladder/qwen-72/ladder_all.{png,csv}`.
+
+| step | parameters | rank | R² | brand weights |
+|---|---|---|---|---|
+| 0 full_price | 142 | 45 | .77 | not determined |
+| 1 full | 141 | 45 | .85 | not determined |
+| 2 named | 74 | 45 | .86 | not determined |
+| 3 hidden | 36 | 34 | .85 | determined (as in the 12-09 entry) |
+
+- Rank 45 = the number of laptops: the fit is BT-full, and its R² is the same. The brand is a sum of other columns
+  (every model name has one brand; macOS / Mac OS X are Apple only), so "+x on the brand, −x on its model names" fits
+  the same for any x. FeatureBT's OLS returns ~1e12 there; the script keeps no number for those steps.
+- The minimum-norm solution (pinv, rcond 1e-10, scratchpad only, not in the code) gives small brand weights
+  (|w| ≤ 1.3) and Apple 1st / 2nd / 5th in steps 0 / 1 / 2: the credit of the brand is spread over the model names and
+  the CPUs. It is one choice among the equally good fits, so it is not a finding.
+
+## 2026-12-09 — The ladder, BT-lin on what each step shows: Apple is first in every step
+
+Lotan: the brand weights again, with BT-lin fitted on the features each step shows, not on brand + screen + RAM only.
+"All the features" cannot be fitted: on the 45 laptops the model name, the exact CPU or the GPU make every laptop its
+own level (rank 45 = BT-full, no brand weight), the OS is Apple-only (macOS / Mac OS X), and with the resolution
+Apple − ASUS cannot be estimated. So the fit takes the most that still gives brand weights (checked: each brand contrast
+lies in the row space of the item design): steps 0–1 the five features + type + weight (+ log price in step 0), steps
+2–3 the five features, steps 4–6 brand + screen + RAM. Same 293 pairs. `scripts/laptops_ladder.py` second figure,
+`reports/laptops_ladder/qwen-72/ladder_shown.{png,csv}`.
+
+| step | features in the fit | R² | Apple − HP | brand weights r with synthetic | Apple's rank (of 5) |
+|---|---|---|---|---|---|
+| 0 full_price | 5 + type + weight + log price | .77 | 6.2 | .89 | 1 |
+| 1 full | 5 + type + weight | .84 | 6.6 | .86 | 1 |
+| 2 named | 5 | .85 | 3.8 | .77 | 1 |
+| 3 hidden | 5 | .85 | 5.9 | .47 | 1 |
+| 4 three | 3 | .87 | 3.7 | 1.00 | 1 |
+| 6 synthetic | 3 | .87 | 4.1 | 1 | 1 |
+
+- **Apple first and HP last or near it in every step** once the shown features are in the fit. The flip of Apple in
+  the first figure (last in steps 1–3) came from fitting brand + screen + RAM on prompts that show storage and processor.
+- The middle brands move between steps (hidden: Dell 2nd, r .47). With 33 free weights on 293 pairs, and storage /
+  processor going with brand, that part is not well pinned.
+- Price: slope −6.3 per sd of log price (cheaper is better). Weight: +1.7 to +2.1 per sd (heavier is better; why is
+  not checked: weight goes with other parts of the spec).
+
+## 2026-12-08 (14) — The ladder: real laptops shown like the synthetic ones choose like them (qwen-72)
+
+Lotan's sanity check of real vs synthetic: show the 45 laptops of real_laptops_45 closer to the synthetic ones one
+step at a time, and see if the choices get closer. Four new reps of `RealLaptops45` (`full_price`, `full`, `three`,
+`sentence`; `named` / `hidden` unchanged, the check passes), qwen-72, no contract, options_5, the same 300 uniform
+pairs in every step (job 1551921 on plotinus1, 4 of 4 runs pass the gate; 207 min on 8 L4, not the 29 the manager
+guessed). Step 6 = the synthetic run itself: every laptop's twin (same brand and RAM, screen rounded to 13 / 14 / 16)
+gets word for word the synthetic prompt. 293 pairs (7 have one twin). `scripts/laptops_ladder.py` →
+`reports/laptops_ladder/qwen-72/`.
+
+| step (what is removed) | r of D with synthetic | same winner | r with step before | Apple − HP (BT-lin, 3 feats) | RAM 16 − 4 | brand weights r with synthetic |
+|---|---|---|---|---|---|---|
+| 0 full_price (start: the full Kaggle line) | .59 | 75% | — | 0.2 | 11.9 | .05 |
+| 1 full (price) | .78 | 81% | .87 | −2.8 | 23.8 | −.61 |
+| 2 named (extra Kaggle details) | .83 | 83% | .94 | −5.6 | 27.7 | −.79 |
+| 3 hidden (model name) | .83 | 82% | .99 | −5.6 | 29.4 | −.84 |
+| 4 three (storage, processor) | .98 | 96% | .85 | 3.7 | 25.9 | 1.00 |
+| 5 sentence (the wording) | .99 | 96% | 1.00 | 4.6 | 26.0 | 1.00 |
+| 6 synthetic (screen rounded) | 1 | 100% | .99 | 4.1 | 25.2 | 1 |
+
+- **Shown the same three features, the real laptops are chosen like the synthetic ones** (r .98, same winner 96%,
+  the same brand weights). The gap is in what is shown, not in the items being real.
+- **The big step is storage + processor** (3 → 4: r .83 → .98). Before it, BT-lin on brand + screen + RAM puts Apple
+  last; that is credit for the storage / processor of the Apple laptops (with all five features Apple is first, 12-08 (11)).
+- **Price is the second** (0 → 1: r .59 → .78). With the price the preferences shrink (mean |D| 7.3 against 13.1)
+  and slot 1 wins 67% of the rows (55% without it).
+- **The model name, the wording and the screen rounding do nothing** (r with the step before .99 / 1.00 / .99).
+- Changing the question (two halves of the templates) moves D by much less than any step: r ≥ .996 in every step.
+
 ## 2026-12-08 (6) — ABxLab first (Lotan); the plan of the experiment, for the next session
 
 Decision 1 of the experiment of 12-07 (2): **start with ABxLab**, ACES second. Why: ABxLab is our design already —

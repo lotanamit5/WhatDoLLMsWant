@@ -37,6 +37,10 @@
   numbers; then the cross-analysis; the list of sections comes after them. The report has sections 3 to 5 for a direction since 12-03, with the working readings
   (complies 🟡, keeps the free preferences ❌, adds up 🟡 in all four models).
   Everything decided so far: [pipeline_part2_reports.md](pipeline_part2_reports.md).
+  **The ladder (12-08, qwen-72, 300 pairs; progress 12-08 (14)):** the real 45 shown with brand + screen + RAM only
+  choose like the synthetic ones (r of D .98, same winner 96%); the gap is storage + processor (.83 → .98) and price
+  (.59 → .78); name, wording, screen rounding: nothing. BT-lin on what each step shows: Apple first in
+  every step (progress 12-09). Open: the same ladder on gemma-27 / olmo-32 (not decided).
 
 (The older working mode, from 2026-08-11: two tracks — runs queued by hand, and analysis of the data we have, section 4B.)
 

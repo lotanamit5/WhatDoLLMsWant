@@ -107,9 +107,10 @@ send to the GPU servers. An agent may launch, through `scripts/launch.py` only, 
 1. **`dry` first, always.** Read the plan and what is running on the server.
 2. **A pilot before the first real launch** of a new domain, a new prompter or a changed run script:
    `--out <name>_pilot --sample 50`, then `python scripts/check_runs.py <domain> --out <name>_pilot`.
-3. **Prefer an idle server (`--server`) or `free`.** The default mode takes GPUs that `public` jobs of other
-   people hold. The lab is allowed to ("VIP access"), so it is permitted when the free GPUs are not enough —
-   say in the report how many jobs were removed.
+3. **Pick the fastest server, not the idle one** (Lotan, 2026-12-09). The default mode stops `public` jobs of
+   other people when the free GPUs are not enough. That is fine, it is what the lab's VIP access is for: SLURM
+   puts them back in the queue after ours. Do not move to a slower idle server to spare them, and do not ask
+   first. Say in one line of the report how many jobs were removed.
 4. **A batch of more than a few GPU-hours:** show Lotan the `dry` plan before sending, unless he asked for that batch.
 
 Never launch from the local WSL machine: no GPUs, no SLURM, wrong paths. Do not change the shared conda env
