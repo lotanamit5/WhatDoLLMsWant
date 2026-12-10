@@ -5,7 +5,8 @@ Run from the repo root:
     (a third argument, a constraints_id, picks the contract shown as the example of section 4)
 The domain is its ItemsData (src/domains.py): the item table, the kind of every feature, the contracts. The runs
 of the model are read through the gate (src.auxiliary.load_runs), so a run that is not complete or fails a
-structure check never reaches the report. Writes reports/<domain>/<model>/: report.md, numbers.csv, figs/.
+structure check never reaches the report. Writes reports/<domain>/<model>/: report.md (the figures only),
+report_text.md (the text: every verdict and number), numbers.csv, figs/.
 
 A report is made for ONE setting = (rep, frame, prompter): how an item is shown, the scene sentence, how the
 question is asked. Default: the setting in which the model has the most runs. Another one: --rep / --frame /
@@ -115,6 +116,8 @@ for key, run in RUNS.items():
                          prompt=run["cfg"]["prompt_prefix"], folder=run["folder"])
 assert "none" in R, "the no-contract run is missing - nothing to compare against"
 none = R["none"]
+_m = np.isfinite(none["D"][IU, JU])          # a sampled design (`uniform`): only the pairs that were measured
+IU, JU = IU[_m], JU[_m]
 NT = {len(c["Mt"]) for c in R.values()}
 assert len(NT) == 1, "runs with a different number of templates"
 NT, = NT
@@ -326,7 +329,9 @@ if HAS_CON:
     EXF = (_out[_out.levels >= 3] if (_out.levels >= 3).any() else _out).r.idxmin()
 
     # ------------------------------------------------------------------ 5. requirements add up
-    A, A_depth = adds_up(COMPOUNDS)
+    # only the requests whose single requests were all run (office chairs: "armrests=adjustable" is a step of a
+    # track, never asked alone)
+    A, A_depth = adds_up([c for c in COMPOUNDS if all(contract_id({f: v}) in R for f, v in CON.con[c].items())])
 
 if HAS_DIR:
     # ------------------------------------------------------------------ 3-5 for a direction on a number ("pe=low")
@@ -808,6 +813,10 @@ if HAS_CURVE:
     L += [f"| {n} | " + " | ".join(f"{CM['r2'][l][n]:.2f} / {CM['acc'][l][n]:.0%}" for *_, l in LINES) + " |" for n in CM.index]
 L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numbers.csv). "
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
-open(f"{OUT}/report.md", "w").write("\n".join(L) + "\n")
+open(f"{OUT}/report_text.md", "w").write("\n".join(L) + "\n")
+# report.md is the figures alone (Lotan, 2026-12-09: the text is visual noise); for now the weights figure and the
+# fit (section 6). The text, with every verdict and number, is report_text.md - the one to read the results from.
+open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n\n![weights](figs/2_weights.png)\n"
+                                    + ("\n![fit](figs/6_fit_curve.png)\n" if HAS_CURVE else ""))
 print("\n".join(L[:16 + len(not_done) + len(summary)]))
-print(f"\nwrote {OUT}/report.md, numbers.csv ({len(NUM)} numbers), figs/")
+print(f"\nwrote {OUT}/report.md (figures), report_text.md (text), numbers.csv ({len(NUM)} numbers), figs/")
