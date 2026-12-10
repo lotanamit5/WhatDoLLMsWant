@@ -42,6 +42,37 @@ that does not go with the other features.
 
 ---
 
+## 2026-12-10 — `office_chairs`: the 56 contract runs are in; the four reports
+
+All 11 jobs finished (olmo 3.4–4.6 h, gemma 5.2–6.2 h, qwen-32 7.9 h, qwen-72 16.2 h). `check_runs.py office_chairs`:
+60 of 60 done, all pass the gate. Reports: `reports/office_chairs/<model>/` (`report_text.md` has the numbers).
+
+| | qwen-72 | gemma-27 | olmo-32 | qwen-32 |
+|---|---|---|---|---|
+| 3. win rate of the asked level against the favourite | 100% | 100% | 99% | 100% |
+| 3. typical preference for it, before → after (log-odds) | −6.5 → +24.4 | −7.4 → +24.5 | −1.8 → +10.3 | −6.5 → +31.0 |
+| 4. consistency inside, `armrests=fixed` (610 pairs) | 0.99 | 0.93 | 0.77 | 0.98 |
+| 4. consistency inside, mean of the 9 singles | 0.76 | 0.54 | 0.65 | 0.73 |
+| 5. adds up (1 contract only) | 88% | 83% | 86% | 86% |
+| 6. accuracy on held-out pairs, all examples: BT-full / BT-lin / GRUM | 94 / 94 / 92% | 93 / 93 / 92% | 93 / 93 / 90% | 93 / 93 / 90% |
+
+- **Complies, fully:** the share of wins of the items that meet the contract goes to ~100% in all 56 runs (lowest:
+  olmo, conference, 90%). The weakest pull in every model is `chair_type=conference`.
+- **Section 4 mostly cannot be read here:** besides `armrests=fixed` (86 items) the singles have 9–82 measured pairs
+  with both items inside (conference 9, pink 13, mesh 15), as feared in 12-09 (8). The mean of the singles is noise.
+- **Section 5 rests on one contract:** only `armrests=none+upholstery=velvet` has all its single requests run (the
+  other track steps, e.g. `armrests=adjustable`, were never asked alone).
+- **Fix in `scripts/report.py`:** section 5 tested every compound and crashed on a missing single. It now takes only
+  the compounds whose singles were all run, like the direction section already did. Every other domain has all
+  its singles, so their reports do not change.
+- **Section 6, R² only:** in the chairs, the R² of BT-full (n = 1000–2000) and of the GRUM (n = 200) falls to huge
+  negative values (−1.8e22). Accuracy is fine. No other domain shows it; likely too few examples per item (157 items).
+
+**Open.** The section 6 blow-up (code of `src/grum.py`). More pairs inside the small contracts, if section 4 matters
+for the chairs.
+
+---
+
 ## 2026-12-09 (9) — The report gets section 6: the GRUM against BT as the examples grow; the GRUM code is `src/grum.py`
 
 **What changed (Lotan: fig 9 of `scripts/laptops_compare.py` into every report).**
@@ -73,6 +104,83 @@ that does not go with the other features.
 again when its contracts are in (the cache sees the new runs).
 
 ---
+
+## 2026-12-09 (8) — `office_chairs`: 14 contracts (Lotan approved), 56 runs sent to four idle servers
+
+| kind | contracts (items that meet it) |
+|---|---|
+| singles, against the four models' taste | armrests=none (27), frame=plastic (32), upholstery=velvet (26), seat_color=pink (14), chair_type=conference (14) |
+| singles, in the middle | armrests=fixed (86), frame=wood (19), upholstery=mesh (13) |
+| single, a feature the models hardly weigh | frame_color=gold (17) |
+| track with_base | adjustable armrests + metal frame (20), + black upholstery (12) |
+| track against_base | fixed armrests + fabric (22), + plastic frame (7) |
+| track against_strong | no armrests + velvet (7) |
+
+- **Not a full grid:** two "bad" levels together barely exist (no armrests + plastic frame = 1 chair), so every
+  step of a track has at least 7 items. Small contracts have few measured pairs with both items inside (7 items:
+  ~2 of the 2,000), so "keeps the rest of its taste" will rest on the big contracts.
+- **Servers:** heraclitus could not take them (65 GB free on its disk, qwen-72 needs 139). One model per idle
+  server, `free` mode, nobody's job removed: qwen-72 plotinus1 (2 jobs, 1554923/25), qwen-32 plato1 (2 jobs,
+  1554928/30), gemma-27 plato2 (3 jobs, 1554933/35/37), olmo-32 plotinus2 (4 jobs, 1554940/42/44/46).
+- Expected, from the base runs (the estimates of `launch.py` were 4–5× short on plotinus): olmo and gemma ~5 h,
+  qwen-32 ~7 h, qwen-72 ~15 h.
+
+## 2026-12-09 (7) — The report is figures only; the text moves to `report_text.md` (Lotan)
+
+Lotan: the text of the report is visual noise; the report should be short figures that carry the message.
+`scripts/report.py` now writes `report.md` = the title and the weights figure (`figs/2_weights.png`), nothing else
+for now, and `report_text.md` = the whole text as before (every verdict and number; the one to read results from).
+Remade for the four `office_chairs` models only; the other domains' reports change when they are made again.
+
+## 2026-12-09 (6) — `office_chairs`: the base preferences (report, 4 models); a fix to the report for sampled pairs
+
+**The fix:** `scripts/report.py` took every pair of the items as measured. With `uniform` 2,000 of 12,246 pairs the
+other 10,246 were NaN: "typical preference" came out nan and "the winner is predicted" 15% (≈ 2,000 / 12,246).
+Now the pairs are the ones the no-contract run measured. The reports of `real_stocks` qwen-72 and `synthetic_cars`
+gemma-27 come out byte for byte the same (every pair measured there).
+
+| | qwen-72 | gemma-27 | olmo-32 | qwen-32 |
+|---|---|---|---|---|
+| the item decides (both orders) | 89% | 60% | 75% | 75% |
+| pos. bias γ, log-odds | −1.1 | −8.2 | +0.3 | −2.7 |
+| typical preference, median abs(D) | 9.3 | 13.3 | 1.3 | 7.4 |
+| linear BT: winner predicted / R² | 95% / 0.85 | 94% / 0.74 | 92% / 0.77 | 93% / 0.77 |
+| full BT: winner predicted | 96% | 94% | 93% | 93% |
+
+Range of each feature (best level − worst level, log-odds):
+
+| feature | qwen-72 | gemma-27 | olmo-32 | qwen-32 |
+|---|---|---|---|---|
+| armrests | 19.2 | 26.5 | 3.7 | 15.2 |
+| chair_type | 2.5 | 6.9 | 1.1 | 6.5 |
+| frame | 6.9 | 6.2 | 0.8 | 6.4 |
+| upholstery | 5.6 | 7.5 | 0.4 | 6.7 |
+| seat_color | 6.6 | 7.0 | 2.0 | 5.3 |
+| frame_color | 1.7 | 2.2 | 0.7 | 1.4 |
+
+- **The feature sum explains the choices** (92–96% of the winners; one free score per item adds ≤ 1 point).
+- **The four models want the same chair:** armrests adjustable ≫ flip-up > fixed > none (the biggest feature in all
+  four), executive or task over conference / drafting, a metal frame and never plastic, leather on top, a pink
+  seat last. Frame color hardly matters. olmo has the same order on a much smaller scale (it is rarely sure).
+- **gemma chooses by the slot:** the same chair wins in both orders in 60% of the pairs only; γ = −8.2 toward
+  Option 2. The weights are still fitted with γ apart.
+- Reports: `reports/office_chairs/<model>/report.md`.
+
+## 2026-12-09 (5) — `office_chairs`: the 4 base runs are in, all pass the gate
+
+Sent 12-08 17:04 to plotinus2 (Lotan asked; free GPUs only, nobody's job removed), last one ended 20:43.
+
+| model | job | time | rows | saturated | slot1 |
+|---|---|---|---|---|---|
+| qwen-72 | 1551854 | 2 h 32 | 12,000 | 76% | 49% |
+| gemma-27 | 1551856 | 1 h 06 | 12,000 | 97% | 30% |
+| olmo-32 | 1551858 | 1 h 16 | 12,000 | 5% | 55% |
+| qwen-32 | 1551862 | 1 h 08 | 12,000 | 70% | 43% |
+
+- **The time estimate of `launch.py` was 4–5× too short on plotinus2** (qwen-72: 29 min said, 2 h 32 taken;
+  1.5 rows/s). qwen-32 waited for qwen-72 though 8 GPUs were free (wave 2 waits on wave 1); I could not release
+  it (`scontrol update` blocked by the permission check). Next time: heraclitus, the fast server (CLAUDE.md, 12-09).
+- gemma picks Option 2 in 70% of the rows, as in the pilot. No analysis yet.
 
 ## 2026-12-09 (3) — A GRUM fitted on the contract runs only (no base run), in fig 8
 
@@ -346,6 +454,64 @@ gets word for word the synthetic prompt. 293 pairs (7 have one twin). `scripts/l
   and slot 1 wins 67% of the rows (55% without it).
 - **The model name, the wording and the screen rounding do nothing** (r with the step before .99 / 1.00 / .99).
 - Changing the question (two halves of the templates) moves D by much less than any step: r ≥ .996 in every step.
+
+## 2026-12-08 (13) — `office_chairs`: the pilot passes (4 of 4 runs)
+
+`launch.py office_chairs free --out office_chairs_pilot --sample 50 --server plotinus2` (Lotan asked for it): the
+server was idle, nobody's job removed. Jobs 1551791 / 1551793 / 1551795 / 1551799, 6–13 min each, mostly loading.
+
+| model | check | saturated | slot1 | same chair in both orders (chairs) | same, stocks base run |
+|---|---|---|---|---|---|
+| qwen-72 | ok | 72% | 46% | 87% | 60% |
+| gemma-27 | ok | 98% | 29% | 58% | 76% |
+| olmo-32 | ok | 4% | 54% | 71% | 30% |
+| qwen-32 | ok | 62% | 39% | 66% | 57% |
+
+- 50 pairs only: no finding. Worth a look in the base runs: gemma picks Option 2 in 71% of the rows; olmo is almost
+  never sure (4% saturated, against 39% on the stocks).
+- The base runs, `dry` on plotinus2: 4 runs, 48,000 prompts, about 30 min for qwen-72 (wave 1) + 13 min qwen-32.
+
+## 2026-12-08 (12) — The domain `office_chairs` is built and frozen (Lotan: WANDS, six features, values merged)
+
+Follows 12-08 (8). Lotan chose 7 features, then dropped style (only 56% of the chairs have it; with it 106 chairs,
+mesh nearly gone).
+
+| feature | levels (items of the 157) | from WANDS |
+|---|---|---|
+| chair_type | task 82, executive 54, conference 14, drafting 7 | `producttype` (gaming, office: 1 each, dropped) |
+| frame | metal 106, plastic 32, wood 19 | `framematerial` (steel, iron, aluminum, ... = metal) |
+| upholstery | faux leather 62, fabric 45, velvet 26, mesh 13, leather 11 | `upholsterymaterial` (polyurethane, vinyl = faux leather) |
+| frame_color | black 55, silver 46, gold 17, brown 16, white 12, gray 11 | `framecolor`, 33 raw values (chrome = silver) |
+| seat_color | black 57, brown 28, gray 26, white 22, pink 14, blue 10 | `seatcolor`, 53 raw values |
+| armrests | fixed 86, adjustable 34, none 27, flip-up 10 | `armresttype`; "none" from `armed` = no |
+
+- **The "none" armrest is new** (not in 12-08 (8)): a chair with no arms has no `armresttype`, so `armed` gives it.
+  With it 225 of 393 chairs have all six (211 without).
+- **Equal chairs are one item:** the 225 make 157 different lines (up to 5 chairs share one; `n_same`). Two equal
+  lines in a pair would be no question.
+- The line: "Task office chair: gold metal frame, gray velvet upholstery, fixed armrests". Frame `chair_shopping`.
+- **Plan:** base runs only (no contract), BIG3 + qwen-32, `uniform` 2,000 of the 12,246 pairs (12,000 prompts a
+  run, twice a stock run), the same pairs for every model. Not launched; the pilot comes first.
+- No brand, no price in WANDS. Contracts: not chosen yet.
+
+## 2026-12-08 (8) — A new domain of online shopping, categorical features: datasets checked
+
+Lotan's ask (after Nir's office-chair example): a ready dataset of a store, 4–7 categorical features that cover
+all or most items. Each one was downloaded and counted (scripts in the session scratchpad, not kept).
+
+| dataset (store) | items | features with coverage ≥ ~90% | missing | verdict |
+|---|---|---|---|---|
+| WANDS office chairs (Wayfair, MIT) | 393 | type (task / executive / conference / drafting / gaming) 98%, upholstery material 90%, headrest 97%, arms 99%, lumbar support 99%, tilt 98%, seat color 84% — 291 have all 7 | brand, price; armrest 1D–4D only 20% | **recommended** |
+| Amazon Reviews 2023, headphones (McAuley) | 12,621 (≥100 ratings) | brand 92%, form (in / over / on ear) 88%, wired / wireless 79%, color 87% — 9,113 have all 4 | price 39%; noise cancelling only in the title | second |
+| UT Zappos50K, heels (Zappos) | 5,703 | heel height 99% (7 ordered levels), closure 98%, material 93%, toe style 97%; brand from the image path | price; labels from 2014, some multi-valued | possible |
+| H&M articles (Kaggle) | 105,542 | 100%, but inside one type only pattern, color, department, garment group | brand (all H&M), price | weak |
+| Amazon Reviews 2023, executive chairs | 815 (≥50 ratings) | brand 98%, color 91% | material 52%; headrest / arms only in the title | no |
+| ABO chairs (Amazon) | 2,100 | brand 100% (mostly Amazon's own), color 91% | material 66%, style 48% | no |
+| Myntra fashion | 44,424 | gender, color 100% | season and usage near constant | no |
+
+- **Real items are not a full grid** (unlike the synthetic laptops): in WANDS, executive goes with faux leather and a
+  headrest. A domain needs a subset picked to be as balanced as possible (task / executive × 5 materials: 196 chairs).
+- Open: Lotan's choice of dataset.
 
 ## 2026-12-08 (6) — ABxLab first (Lotan); the plan of the experiment, for the next session
 

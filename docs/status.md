@@ -24,7 +24,8 @@
   the GRUM misses the no-contract run because a contract shrinks the free taste among the items that miss it, not
   among those that meet it (progress 12-06 (2)–(5)); a term for it, what the forms are compared by and what of the
   GRUM goes in the report are open. **Compliance with a direction is defined (12-06, Lotan): "third against third".**
-  **Idea for a pilot (12-08):** a graded scale of requests on a number (progress 12-08 (4)), when the numbers are taken up. **NEXT (Lotan, 12-08): the ABxLab experiment** — a first experiment on the ACES and ABxLab
+  **A new categorical domain, `office_chairs` (12-08):** 157 Wayfair chairs (WANDS), 6 categorical features, built
+  and frozen (progress 12-08 (8), (12)). The pilot passed (progress 12-08 (13)); the 4 base runs are in, all pass the gate (progress 12-09 (5)). The base preferences (progress 12-09 (6)): the feature sum predicts 92-96% of the winners; all four models want adjustable armrests most; gemma chooses by the slot (60%). The 14 contracts (progress 12-09 (8)) are in, 60 of 60 runs pass, and the four reports are made (progress 12-10): every model complies (~100% wins); "keeps the rest" can be read for `armrests=fixed` only (0.77–0.99), the other contracts have too few pairs inside; "adds up" rests on one contract. Open: the R² blow-up of section 6 in the chairs. **Idea for a pilot (12-08):** a graded scale of requests on a number (progress 12-08 (4)), when the numbers are taken up. **NEXT (Lotan, 12-08): the ABxLab experiment** — a first experiment on the ACES and ABxLab
   datasets with our models, compared with their results (progress 12-07, 12-07 (2), 12-08 (6)). **Decided: ABxLab
   first, ACES second.** Next decision: which categories; then how a product is shown, which profiles (contracts), which
   of their numbers we reproduce. **The overview for the meeting of 12-08:** `reports/overview/report.md`
