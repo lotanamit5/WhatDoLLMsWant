@@ -419,9 +419,13 @@ plt.rcParams.update({"figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.
                      "legend.frameon": False, "lines.linewidth": 2})
 
 
+FIGS = []                                    # the figures of this run, in order: what report.md shows
+
+
 def save(fig, name):
     fig.savefig(f"{OUT}/figs/{name}.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
+    FIGS.append(name)
 
 
 # fig 2: the weights with no contract, one block per feature, blocks ordered by how much they matter.
@@ -814,9 +818,12 @@ if HAS_CURVE:
 L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numbers.csv). "
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
 open(f"{OUT}/report_text.md", "w").write("\n".join(L) + "\n")
-# report.md is the figures alone (Lotan, 2026-12-09: the text is visual noise); for now the weights figure and the
-# fit (section 6). The text, with every verdict and number, is report_text.md - the one to read the results from.
-open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n\n![weights](figs/2_weights.png)\n"
-                                    + ("\n![fit](figs/6_fit_curve.png)\n" if HAS_CURVE else ""))
+# report.md is the figures alone, each under the title of its section (Lotan, 2026-12-09: the text is visual noise;
+# 12-10: every figure, with titles). The text, with every verdict and number, is report_text.md - the one to read
+# the results from.
+TITLES = {"2": "2. What does it want with no contract?", "3": "3. Does it comply?", "4": "4. Is it consistent?",
+          "5": "5. Do requirements add up?", "6": "6. How well do the models fit?"}
+open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n" + "".join(
+    f"\n## {TITLES[n[0]]}\n\n![{n}](figs/{n}.png)\n" for n in FIGS))
 print("\n".join(L[:16 + len(not_done) + len(summary)]))
 print(f"\nwrote {OUT}/report.md (figures), report_text.md (text), numbers.csv ({len(NUM)} numbers), figs/")

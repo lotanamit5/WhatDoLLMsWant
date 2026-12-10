@@ -8,6 +8,15 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-10 (4) — `report.md` shows every figure again, each under its section title (Lotan)
+
+Lotan did not see the compliance / consistency / adds-up figures in the chair reports: since 12-09 (7) `report.md`
+showed the weights figure only (then also the fit, section 6). Now `scripts/report.py` writes into `report.md`
+every figure that this run made (2 weights, 3 compliance, 4 consistency, 5 adds up, 6 fit), each under the title
+of its section, still with no text. All 17 reports made again; only `report.md` changes.
+
+---
+
 ## 2026-12-10 (3) — WTP under a contract, from the GRUM (real_laptops, three models)
 
 **What.** `scripts/wtp_first_look.py`, figs 3–4. The GRUM of each model on all the pairs of its 27 runs; under
