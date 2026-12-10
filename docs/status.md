@@ -45,7 +45,8 @@
   of examples, BT-full / BT-lin / GRUM uniform / GRUM weighted; the GRUM code is `src/grum.py`.
   **The price is a feature of real_laptops since 12-10** (Lotan; progress 12-10 (2)). **WTP, first look:** with no
   contract only qwen-72 prefers the cheaper laptop (gemma +1.29, olmo ≈ 0), so only it has a WTP (MSI ×4.3 Dell,
-  16GB ×3 8GB); under contracts the price slope is below 0 in 73 of 78 runs. Open: WTP under a contract (GRUM).
+  16GB ×3 8GB); under contracts the price slope is below 0 in 73 of 78 runs. **Under a contract (GRUM, 12-10 (3)):**
+  the anchor holds in 69 of 78 contracts; a request for 15.6-inch removes it (gemma, olmo), one for 4GB steepens it.
   Open: fewer storage / processor levels in real_laptops_45; the other columns of real_laptops (CPU, GPU, storage);
   the figures for gemma-27 / olmo-32.
   **The ladder (12-08, qwen-72, 300 pairs; progress 12-08 (14)):** the real 45 shown with brand + screen + RAM only

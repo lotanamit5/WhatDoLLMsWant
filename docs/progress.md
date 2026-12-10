@@ -8,6 +8,29 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-10 (3) — WTP under a contract, from the GRUM (real_laptops, three models)
+
+**What.** `scripts/wtp_first_look.py`, figs 3–4. The GRUM of each model on all the pairs of its 27 runs; under
+contract c the price slope is β(c) = the price column of `a + x_c B`, and the WTP of a level as in (2). 95% intervals:
+200 bootstraps (the pairs of every run drawn again). A cell is left grey when the interval of β(c) reaches 0.
+
+| model | contracts with β(c) below 0 (whole interval) | β(c), median of the contracts | β, no contract: GRUM / BT-lin |
+|---|---|---|---|
+| gemma-27 | 21 of 26 | −2.36 | −0.44 / +1.29 |
+| olmo-32 | 22 of 26 | −1.35 | −0.45 / +0.05 |
+| qwen-72 | 26 of 26 | −3.16 | −1.97 / −1.78 |
+
+- β(c) of the GRUM is the BT-lin one of the same run (fig 3: on the diagonal), except the no-contract run: the GRUM
+  misses it (progress 12-06 (2)–(5)), so its no-contract row is not the base preferences.
+- The contract moves the anchor itself: a request for 15.6-inch removes it in gemma and olmo (β(c) ≥ 0, also with
+  Dell or HP); under a request for 4GB it is the steepest of the single requests (gemma −6.6, olmo −2.7, qwen −4.6).
+- WTP of the features the contract does not name, median over the contracts: brands near ×1 (gemma: MSI ×2.4 of
+  Dell); 16GB ×1.9 (gemma), ×3.1 (olmo), ×2.2 (qwen) the price of 8GB; 4GB ≤ ×0.06, beyond the span of the table.
+
+**Open.** What a WTP means when the contract changes β; the shown specs that are not modelled (CPU, GPU, storage).
+
+---
+
 ## 2026-12-10 (2) — real_laptops: the price is a feature of the domain; willingness to pay, a first look
 
 **What changed (Lotan).** `RealLaptops.features` has `price="log"` (the euros at the end of the line the model sees).

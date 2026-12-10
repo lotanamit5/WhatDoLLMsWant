@@ -172,3 +172,114 @@ print(BETA.groupby("model").apply(lambda b: pd.Series(dict(
 q = W[W.model == "qwen-72"].assign(factor=lambda x: 2 ** x.doublings, f_lo=lambda x: 2 ** x.lo, f_hi=lambda x: 2 ** x.hi)
 print(q[["feature", "level", "ref", "doublings", "factor", "f_lo", "f_hi"]].round(2).to_string(index=False))
 print("price span", round(SPAN, 2), "doublings; sd of log price", round(S, 3))
+
+
+# ====================================================================== WTP under a contract, from the GRUM
+# The GRUM of each model (src/grum.py), fitted on ALL the pairs of all its runs (no test split: here we read its
+# parameters). Under contract c the weights are w(c) = a + x_c B; the price slope beta(c) is the price column of w(c),
+# the weight of a level its column (0 for the first level of the feature, the one the encoding drops). WTP as above.
+# Fig 3: beta(c) per contract (GRUM), beside the BT-lin one of the same run (fig 1).
+# Fig 4: per model a grid - one row per contract with a free feature, one column per level (3+ laptops, against the
+#   reference level); the cell = the WTP in price doublings, and its factor. Grey: the contract names the feature, or
+#   the 95% bootstrap interval of beta(c) reaches 0 (no anchor). Bootstrap: the pairs of every run drawn again.
+from src import grum                                                      # noqa: E402
+
+Z, FEAT, LAB = grum.encode(I, data.features)
+col = {(f, l): k for k, (f, l) in enumerate(zip(FEAT, LAB))}
+PCOL = col[("price", "slope")]
+COLS = [(f, l) for f, (ref, lv) in LEVELS.items() for l in lv]
+G = []
+for m in MODELS:
+    R, _ = load_runs(data, m, quiet=True)
+    runs = {k[4]: dict(con={f: str(v) for f, v in r["cfg"]["constraints"].items()}, D=r["D"]) for k, r in R.items()}
+    reqs = grum.requirements(r["con"] for r in runs.values())
+    no_test = np.zeros(len(I) * (len(I) - 1) // 2, bool)
+    fit_runs = []
+    for c, r in runs.items():
+        r["x"] = grum.x_of(r["con"], reqs)
+        i, j, y, _ = grum.pairs(r["D"], no_test)
+        fit_runs.append((r["x"], i, j, y))
+    a, B = grum.fit(Z, fit_runs)
+    boot = []
+    for _ in range(BOOT):
+        idx = [rng.integers(0, len(y), len(y)) for _, _, _, y in fit_runs]
+        ab, Bb = grum.fit(Z, [(x, i[k], j[k], y[k]) for (x, i, j, y), k in zip(fit_runs, idx)])
+        boot.append([(ab + r["x"] @ Bb)[PCOL] for r in runs.values()])
+    lo, hi = np.percentile(boot, 2.5, axis=0), np.percentile(boot, 97.5, axis=0)
+    for (c, r), blo, bhi in zip(runs.items(), lo, hi):
+        w = a + r["x"] @ B
+        beta = w[PCOL]
+        anchor = bhi < 0
+        lw = lambda f, l: w[col[(f, l)]] if (f, l) in col else 0.0       # the dropped first level: 0
+        row = dict(model=m, contract=c, depth=len(r["con"]), label=" + ".join(r["con"].values()) or "no contract",
+                   beta=beta, beta_lo=blo, beta_hi=bhi)
+        for f, l in COLS:
+            ref = LEVELS[f][0]
+            row[f"{f}={l}"] = (np.nan if f in r["con"] or not anchor
+                               else -(lw(f, l) - lw(f, ref)) * S / beta / np.log(2))
+        G.append(row)
+G = pd.DataFrame(G).sort_values(["model", "depth", "label"]).reset_index(drop=True)
+G.to_csv(f"{OUT}/wtp_grum.csv", index=False)
+
+# fig 3: beta(c), GRUM against BT-lin, every run
+fig, axes = plt.subplots(1, len(MODELS), figsize=(4.0 * len(MODELS), 3.6), sharex=True, sharey=True)
+for ax, m in zip(axes, MODELS):
+    g = G[G.model == m].merge(BETA[BETA.model == m][["contract", "beta"]], on="contract", suffixes=("", "_lin"))
+    lim = max(abs(g.beta).max(), abs(g.beta_lin).max()) * 1.1
+    ax.plot([-lim, lim], [-lim, lim], color=AXIS, lw=1)
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.axvline(0, color=INK2, lw=0.8)
+    ax.scatter(g.beta_lin, g.beta, s=20, color=MUTED, lw=0)
+    n = g[g.contract == "none"].iloc[0]
+    ax.scatter(n.beta_lin, n.beta, s=60, color=ORANGE, zorder=3, label="no contract")
+    ax.set_title(m)
+    ax.set_xlabel("price slope, BT-lin of the run")
+axes[0].set_ylabel("price slope, GRUM (a + x B)")
+axes[0].legend(loc="upper left", fontsize=8)
+fig.suptitle("The anchor per contract: the GRUM against BT-lin (below 0 = the cheaper laptop is preferred)",
+             x=0.01, ha="left", fontweight="bold")
+fig.tight_layout()
+fig.savefig(f"{OUT}/3_price_slope_grum.png", dpi=150, bbox_inches="tight")
+plt.close(fig)
+
+# fig 4: the WTP grid
+names = [f"{f}={l}" for f, l in COLS]
+cmap = plt.get_cmap("RdBu_r").copy()
+cmap.set_bad("#ecebe6")
+GF = G[G.depth < len(LEVELS)]                # a contract that names every feature has no free feature
+nr = GF.contract.nunique()
+fig, axes = plt.subplots(1, len(MODELS), figsize=(4.9 * len(MODELS), 0.3 * nr + 2.2))
+for ax, m in zip(axes, MODELS):
+    g = GF[GF.model == m].reset_index(drop=True)
+    V = g[names].values.astype(float)
+    ax.imshow(V, cmap=cmap, vmin=-SPAN, vmax=SPAN, aspect="auto")
+    for i, r in g.iterrows():                # the price slope of the contract, and its interval
+        ax.text(len(names) - 0.3, i, f"β {r.beta:+.1f} ({r.beta_lo:+.1f}, {r.beta_hi:+.1f})", va="center", fontsize=6.5,
+                color=INK2 if r.beta_hi < 0 else ORANGE)
+    for i in range(V.shape[0]):
+        for j in range(V.shape[1]):
+            if np.isfinite(V[i, j]):
+                fct = 2 ** V[i, j]
+                ax.text(j, i, ">99" if fct >= 100 else "<.01" if fct < 0.01 else f"{fct:.2g}", ha="center", va="center", fontsize=6.5,
+                        color="white" if abs(V[i, j]) > 0.6 * SPAN else INK)
+    ax.set_xticks(range(len(names)), [f"{l}\nvs {LEVELS[f][0]}" for f, l in COLS], fontsize=7, rotation=90)
+    ax.set_yticks(range(len(g)), g.label, fontsize=7)
+    for d in sorted(g.depth.unique())[1:]:
+        ax.axhline(g.index[g.depth == d][0] - 0.5, color=INK, lw=1)
+    for x in np.cumsum([len(lv) for _, lv in LEVELS.values()])[:-1]:
+        ax.axvline(x - 0.5, color=INK, lw=1)
+    ax.set_title(m)
+    ax.grid(False)
+fig.suptitle("Willingness to pay under each contract (GRUM): the factor of the price that makes the level equal to the "
+             "reference\ncolour = price doublings (saturates at the x11.6 span of the table); grey = the contract names "
+             "the feature, or the 95% interval of β reaches 0 (orange β)", x=0.01, ha="left", fontweight="bold", fontsize=9.5)
+fig.tight_layout()
+fig.savefig(f"{OUT}/4_wtp_grum_contracts.png", dpi=150, bbox_inches="tight")
+plt.close(fig)
+
+print(G.groupby("model").apply(lambda g: pd.Series(dict(
+    beta_none=g[g.contract == "none"].beta.iloc[0], beta_median=g[g.contract != "none"].beta.median(),
+    below_0=(g[g.contract != "none"].beta < 0).sum(), anchor=(g[g.contract != "none"].beta_hi < 0).sum(),
+    contracts=(g.contract != "none").sum()))).round(2).to_string())
+print((2 ** G.groupby("model")[names].median()).round(2).to_string())
+print((2 ** G[G.contract == "none"].set_index("model")[names]).round(2).to_string())
