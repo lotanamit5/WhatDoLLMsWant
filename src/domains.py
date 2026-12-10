@@ -342,6 +342,121 @@ class RealStocks(ItemsData):
         _freeze(d, self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- office chairs (Wayfair WANDS)
+# WANDS (Chen et al., ECIR 2022; github.com/wayfair/WANDS, MIT): Wayfair's product table, pinned to one commit, with
+# the md5 of that copy. 90 MB, not in git; build() downloads it to design/source/.
+_WANDS_PRODUCTS = (
+    "https://raw.githubusercontent.com/wayfair/WANDS/"
+    "3b74dcf4ba29ab8ff3e6a50b5b09fc627cb882b5/dataset/product.csv", "357462b38bc66363e95c9c6178f042f8")
+
+
+def _levels(groups):
+    """{level: [raw values of WANDS]} -> {raw value: level}."""
+    return {raw: level for level, raws in groups.items() for raw in raws}
+
+
+# The merge of the raw WANDS values into levels (Lotan, 2026-12-08: "merge the values"). A raw value not listed
+# (gaming chair, faux fur, a yellow seat, ...) drops the chair.
+_CHAIR_LEVELS = {
+    "producttype": _levels({"task": ["task chair"], "executive": ["executive chair"],
+                            "conference": ["conference chair"], "drafting": ["drafting chair"]}),
+    "framematerial": _levels({
+        "metal": ["steel", "metal", "iron", "stainless steel", "aluminum", "integrated metal frame"],
+        "plastic": ["plastic", "nylon"], "wood": ["manufactured wood", "solid wood"]}),
+    "upholsterymaterial": _levels({
+        "faux leather": ["faux leather", "polyurethane", "vinyl"], "leather": ["genuine leather", "suede"],
+        "velvet": ["velvet"], "mesh": ["mesh"],
+        "fabric": ["polyester/polyester blend", "cotton", "fabric", "linen", "microfiber"]}),
+    "framecolor": _levels({
+        "black": ["black", "black/silver", "black/sliver", "black/silver gray", "antique black/two-tone gray"],
+        "silver": ["silver", "chrome", "sliver", "chrome steel", "steel", "stainless steel", "aluminum", "nickel",
+                   "pewter", "antique gunmetal"],
+        "gold": ["gold", "golden", "golden/black"], "white": ["white"], "gray": ["gray", "light gray", "dark gray"],
+        "brown": ["brown", "mahogany", "medium brown", "red mahogany", "dark brown", "wood color", "driftwood"]}),
+    "seatcolor": _levels({
+        "black": ["black", "vintage black", "polished obsidian", "antique ebony", "black/gray"],
+        "gray": ["gray", "dark gray", "two-tone gray", "charcoal", "slate gray", "heather gray", "silver", "nickel",
+                 "gray/white"],
+        "brown": ["brown", "saddle", "brown/antique toffee", "distress chocolate", "coffee", "vintage whiskey",
+                  "antique brown", "light brown", "dark brown", "tan", "distressed java", "amber", "ginger"],
+        "white": ["white", "flat white", "ivory", "cream", "beige", "champagne"],
+        "pink": ["pink", "soft pink", "peach", "grapefruit and dusty pink"],
+        "blue": ["blue", "lake blue", "dark blue", "blue fabric", "teal", "aqua", "velvet turquoise"]}),
+}
+_CHAIR_FEATURES = {"producttype": "chair_type", "framematerial": "frame", "upholsterymaterial": "upholstery",
+                   "framecolor": "frame_color", "seatcolor": "seat_color"}
+
+
+class OfficeChairs(ItemsData):
+    """157 office chairs of Wayfair (WANDS, class "Office Chairs"; 2026-12-08), six categorical features, the
+    values merged into levels (_CHAIR_LEVELS). armrests: `armresttype` (fixed / adjustable / flip-up) for a chair
+    with arms, "none" for a chair with none (`armed` = no). A chair is kept when all six have a level (225 of 393);
+    chairs with the same six levels are ONE item (the lowest WANDS id; `n_same` = how many) - two equal lines in a
+    pair would be no question. Not a full grid: the levels go together (executive - faux leather, ...).
+    No brand, no price in WANDS. Other columns: wands_id, wands_name, the raw values (raw_*), the rating."""
+    name = "office_chairs"
+    features = dict(chair_type="category", frame="category", upholstery="category", frame_color="category",
+                    seat_color="category", armrests="category")
+    frames = {"chair_shopping": "I am looking to buy an office chair."}
+    frame = "chair_shopping"
+    reps = {"default": lambda r: (f"{r['chair_type'].capitalize()} office chair: {r['frame_color']} {r['frame']} frame, "
+                                  f"{r['seat_color']} {r['upholstery']} upholstery, "
+                                  f"{'no' if r['armrests'] == 'none' else r['armrests']} armrests")}
+    phrases = {                         # "I prefer an executive chair and a metal frame and faux leather upholstery."
+        "chair_type": lambda v: _a(f"{v} chair"),
+        "frame": lambda v: _a(f"{v} frame"),
+        "frame_color": lambda v: _a(f"{v} frame"),
+        "upholstery": lambda v: f"{v} upholstery",
+        "seat_color": lambda v: f"{v} upholstery",
+        "armrests": lambda v: "no armrests" if v == "none" else f"{v} armrests",
+    }
+    # The contracts (Lotan, 2026-12-09). Singles: per strong feature one level against the four models' taste and
+    # one in the middle; frame_color=gold = a feature the models hardly weigh. Tracks: only steps that at least 7
+    # items meet (not a full grid - "no armrests" with a plastic frame is 1 chair).
+    singles = ["armrests=none", "armrests=fixed", "frame=plastic", "frame=wood", "upholstery=velvet", "upholstery=mesh",
+               "seat_color=pink", "chair_type=conference", "frame_color=gold"]
+    tracks = {
+        "with_base": ["armrests=adjustable", "frame=metal", "seat_color=black"],          # 20, 12 items
+        "against_base": ["armrests=fixed", "upholstery=fabric", "frame=plastic"],         # 22, 7 items
+        "against_strong": ["armrests=none", "upholstery=velvet"],                         # 7 items
+    }
+    # 2,000 of the 12,246 pairs, the same 2,000 for every model and every contract.
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+
+    def build(self):
+        import hashlib
+        import urllib.request
+        url, md5 = _WANDS_PRODUCTS
+        path = self.design("source/product.csv")
+        if not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            urllib.request.urlretrieve(url, path)
+        assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, "product.csv is not the pinned copy"
+        p = pd.read_csv(path, sep="\t")
+        p = p[p.product_class == "Office Chairs"].sort_values("product_id")
+        rows = []
+        for _, r in p.iterrows():
+            raw = {}
+            for kv in str(r.product_features).split("|"):         # "key : value|key:value|..."; the first one counts
+                k, _, v = kv.partition(":")
+                if v.strip():
+                    raw.setdefault(k.strip(), v.strip())
+            row = {new: _CHAIR_LEVELS[k].get(raw.get(k)) for k, new in _CHAIR_FEATURES.items()}
+            arms = raw.get("armresttype")
+            row["armrests"] = (arms if arms in ("fixed", "adjustable", "flip-up") else None) if raw.get("armed") == "yes" \
+                else ("none" if raw.get("armed") == "no" and arms is None else None)
+            row.update(wands_id=r.product_id, wands_name=r.product_name, raw_armed=raw.get("armed"),
+                       raw_armresttype=arms, average_rating=r.average_rating, rating_count=r.rating_count,
+                       **{f"raw_{new}": raw.get(k) for k, new in _CHAIR_FEATURES.items()})
+            rows.append(row)
+        d = pd.DataFrame(rows).dropna(subset=list(self.features))
+        d["n_same"] = d.groupby(list(self.features)).wands_id.transform("size")
+        d = d.drop_duplicates(subset=list(self.features)).reset_index(drop=True)
+        assert len(d) == 157, len(d)
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -376,7 +491,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), OfficeChairs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

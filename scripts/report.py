@@ -41,12 +41,18 @@ has the model's favourite level of f (the highest no-contract weight, among the 
 The number = the mean D[x, y], in the no-contract run (before) and under the contract (after); beside it, the
 win rate of x over y under the contract.
 No number when v is the favourite level itself (nothing to override) or when no such pair was scored.
+The fit (section 6, 2026-12-09; src/grum.py): how well four models predict D of the held-out pairs (20% of the
+pairs, the same in every run) when fitted on n examples only. An example = one training pair of one run; the same
+draw of n examples feeds all four. BT-full and BT-lin: one fit per run, on uniform draws. GRUM: one fit for all the
+runs, on uniform draws and on draws with chance 1 / (requirements of the contract + 1). 10 draws per point. Made when
+there is a contract run. Slow (thousands of BT fits): kept in learning_curve.csv, computed again when the runs change.
 Consistency (section 4, the working definition of 2026-11-25): for a contract "f = v", the feature BT is fitted
 on the pairs of items that both meet it (inside) and on the pairs of items that both do not (outside), in the
 no-contract run and in the contract run. For every feature the contract does not name (free), r = the
 correlation of its weights, without against with. The consistency of the contract = the mean r.
 """
 import argparse
+import hashlib
 import os
 import sys
 
@@ -60,6 +66,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from src.auxiliary import load_runs, run_status
 from src.bt import FeatureBT
 from src.domains import DOMAINS
+from src import grum
 from src.parts import contract_id
 
 ap = argparse.ArgumentParser()
@@ -100,6 +107,10 @@ os.makedirs(f"{OUT}/figs", exist_ok=True)
 R = {}                                       # constraints_id -> the run of this setting
 for key, run in RUNS.items():
     if (key[2], key[3], key[5]) == SETTING:
+        for f in FEATS:                      # a feature added to the domain after the run (real_laptops: price)
+            if f"a_{f}" not in run["d"]:
+                run["d"][f"a_{f}"] = ITEMS[f].values[run["d"].ia.astype(int)]
+                run["d"][f"b_{f}"] = ITEMS[f].values[run["d"].ib.astype(int)]
         R[key[4]] = dict(d=run["d"], Mt=run["Mt"], D=run["D"], con={f: str(v) for f, v in run["cfg"]["constraints"].items()},
                          prompt=run["cfg"]["prompt_prefix"], folder=run["folder"])
 assert "none" in R, "the no-contract run is missing - nothing to compare against"
@@ -368,6 +379,28 @@ if HAS_DIR:
     AD, AD_depth = adds_up([c for c in DIRECTIONS if CON.depth[c] >= 2
                             and all(contract_id({f: v}) in R for f, v in CON.con[c].items())])
 
+# ------------------------------------------------------------------ 6. the fit, as it gets more examples (src/grum.py)
+HAS_CURVE = len(R) >= 2                      # a contract run: the GRUM has something to learn B from
+CURVE_DRAWS = 10
+LINES = [("BT-full", "uniform", "BT-full (baseline)"), ("BT-lin", "uniform", "BT-lin (baseline)"),
+         ("GRUM", "uniform", "GRUM, uniform draws"), ("GRUM", "weighted", "GRUM, draws weighted 1 / (requirements + 1)")]
+if HAS_CURVE:
+    _key = hashlib.md5("\n".join(sorted(c["folder"] for c in R.values()) + [str(CURVE_DRAWS), str(data.features)])
+                       .encode()).hexdigest()[:12]
+    _fn = f"{OUT}/learning_curve.csv"
+    LC = pd.read_csv(_fn) if os.path.isfile(_fn) else None
+    if LC is None or LC.runs.iloc[0] != _key:
+        print(f"section 6: the learning curve of {len(R)} runs (slow; kept in {_fn})")
+        LC = grum.learning_curve(grum.encode(ITEMS, data.features)[0], ITEMS, data.features,
+                                 {cid: dict(con=c["con"], D=c["D"], d=c["d"]) for cid, c in R.items()},
+                                 draws=CURVE_DRAWS, log=lambda m: print(f"  {m}", flush=True)).assign(runs=_key)
+        LC.to_csv(_fn, index=False)
+    CURVE = pd.concat([LC[(LC.method == m) & (LC.policy == p)].assign(line=lab) for m, p, lab in LINES])
+    CM = CURVE.groupby(["n", "line"], sort=False)[["r2", "acc"]].mean().unstack("line")
+    for _l in [l for *_, l in LINES]:
+        num("6 fit", _l, "r2_all_examples", CM["r2"][_l].iloc[-1])
+        num("6 fit", _l, "acc_all_examples", CM["acc"][_l].iloc[-1])
+
 pd.DataFrame(NUM).to_csv(f"{OUT}/numbers.csv", index=False)
 
 # ------------------------------------------------------------------ figures
@@ -519,6 +552,28 @@ if HAS_DIR:
 
     if len(AD):
         fig_adds_up(AD_depth)
+
+if HAS_CURVE:
+    # fig 6: R2 and accuracy on the test pairs against the number of examples; line = the mean of the draws, band =
+    # min to max
+    STY = {"BT-full (baseline)": dict(color=MUTED, ls="-"), "BT-lin (baseline)": dict(color=BLUE, ls="-"),
+           "GRUM, uniform draws": dict(color=ORANGE, ls="-"),
+           "GRUM, draws weighted 1 / (requirements + 1)": dict(color="#8e44ad", ls="--")}
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.9))
+    for ax, (metric, ylabel) in zip(axes, (("r2", "R² on D, held-out pairs"), ("acc", "accuracy on D, held-out pairs"))):
+        for _l, _st in STY.items():
+            _g = CURVE[CURVE.line == _l].groupby("n")[metric]
+            ax.plot(_g.mean().index, _g.mean().values, marker="o", ms=4, label=_l, **_st)
+            ax.fill_between(_g.min().index, _g.min().values, _g.max().values, color=_st["color"], alpha=0.12, lw=0)
+        ax.set_xscale("log")
+        ax.set_xlabel("examples (pairs × runs)")
+        ax.set_ylabel(ylabel)
+        _lo = CURVE.groupby(["line", "n"])[metric].mean().min()
+        ax.set_ylim(max(-0.2, _lo - 0.05) if metric == "r2" else max(0.45, _lo - 0.03), 1)
+    axes[0].set_title("How well the models fit, as they get more examples")
+    fig.tight_layout()
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8.5)
+    save(fig, "6_fit_curve")
 
 # ------------------------------------------------------------------ the page
 summary = [
@@ -736,6 +791,21 @@ if HAS_DIR:
               "| requirements | sum of the single requests | no contract | fitted on the request itself |", "|---|---|---|---|"]
         L += [f"| {dpt} | {r['sum of the single requests']:.0%} | {r['no contract']:.0%} | "
               f"{r['fitted on the request itself']:.0%} |" for dpt, r in AD_depth.iterrows()]
+if HAS_CURVE:
+    L += ["", "## 6. How well do the models fit?", "",
+          f"Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples "
+          f"only. An example = one training pair of one run ({len(R)} runs, {CM.index[-1]} examples in all); the same "
+          f"draw of n examples feeds all four.", "",
+          "- **BT-full**: one free score per item; **BT-lin**: one weight per level (a slope per number). One fit per "
+          "run, on that run's drawn pairs. A run with no drawn pair predicts nothing (0).",
+          "- **GRUM**: one fit for all the runs, the weights under a contract = a + the sum of its requirements' rows "
+          "of B. Drawn uniformly, or with the chance of an example 1 / (requirements of its contract + 1).",
+          f"- **R²** = 1 − residual / sum of D²; **accuracy** = the share of pairs whose winner is predicted (a tie "
+          f"counts half). The mean over the runs, then over {CURVE_DRAWS} draws.", "",
+          "![fit](figs/6_fit_curve.png)", "",
+          "R² / accuracy:", "",
+          "| examples | " + " | ".join(l for *_, l in LINES) + " |", "|---" * (len(LINES) + 1) + "|"]
+    L += [f"| {n} | " + " | ".join(f"{CM['r2'][l][n]:.2f} / {CM['acc'][l][n]:.0%}" for *_, l in LINES) + " |" for n in CM.index]
 L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numbers.csv). "
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
 open(f"{OUT}/report.md", "w").write("\n".join(L) + "\n")

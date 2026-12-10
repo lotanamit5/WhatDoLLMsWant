@@ -26,6 +26,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from src.auxiliary import load_runs
 from src.bt import FeatureBT
 from src.domains import DOMAINS
+from src import grum
 
 OUT = "reports/overview"
 os.makedirs(f"{OUT}/figs", exist_ok=True)
@@ -46,23 +47,6 @@ def model_order(ms):
         pt = rest[0] == "pt"
         return (pt, fam.get(f, 9), float(rest[-1]))
     return sorted(ms, key=k)
-
-
-def encode(data):
-    """The FeatureBT columns of every item; per column its feature and level ("slope" / "no value" for a number)."""
-    I = data.items().reset_index(drop=True)
-    cols, feat, lab = [], [], []
-    for f, kind in data.features.items():
-        if kind in ("number", "log"):
-            v = I[f].astype(float)
-            v = np.log(v.where(v > 0)) if kind == "log" else v
-            cols.append(((v - v.mean()) / v.std(ddof=0)).fillna(0.0).values); feat.append(f); lab.append("slope")
-            if v.isna().any():
-                cols.append(v.isna().astype(float).values); feat.append(f); lab.append("no value")
-        else:
-            for lvl in sorted(I[f].astype(str).unique())[1:]:
-                cols.append((I[f].astype(str) == lvl).astype(float).values); feat.append(f); lab.append(lvl)
-    return np.column_stack(cols), feat, lab
 
 
 # ------------------------------------------------------------------ 1. the inventory
@@ -146,7 +130,11 @@ def base_three(data, d, FEAT, a_vec):
     BT-full: FeatureBT on the item; a level gets the mean score of the items that have it (its marginal mean), a
     number the slope of the item scores on its standardised value. BT-lin: FeatureBT on the features. GRUM: its a."""
     I = data.items().reset_index(drop=True)
-    fs = [f for f in data.features if f"a_{f}" in d]
+    d = d.copy()
+    for f in data.features:                  # a feature added to the domain after the run (real_laptops: price)
+        if f"a_{f}" not in d:
+            d[f"a_{f}"], d[f"b_{f}"] = I[f].values[d.ia.astype(int)], I[f].values[d.ib.astype(int)]
+    fs = list(data.features)
     lin = FeatureBT(r2_warn=None).fit(d[[f"{p}_{f}" for p in "ab" for f in fs] + ["score_a", "score_b"]],
                                       kinds=data.features)
     full = FeatureBT(r2_warn=None).fit(pd.DataFrame(dict(a_item=d.ia.astype(int).astype(str),
@@ -189,15 +177,13 @@ def blocks(data, base):
 
 BASE = {}
 
-# ------------------------------------------------------------------ 2. the free GRUM per (domain, model)
-TEST = 0.2                                    # the share of the pairs held out of the fit (the same pairs in every run)
+# ------------------------------------------------------------------ 2. the free GRUM per (domain, model): src/grum.py
 figs = {}
 for DOMAIN in CDOMS:
     data = DOMAINS[DOMAIN]
-    Z, FEAT, LAB = encode(data)
+    Z, FEAT, LAB = grum.encode(data.items().reset_index(drop=True), data.features)
     q = Z.shape[1]
-    IU, JU = np.triu_indices(len(Z), 1)
-    is_test = np.random.default_rng(0).random(len(IU)) < TEST
+    is_test = grum.test_mask(len(Z))              # the pairs held out of the fit (the same pairs in every run)
     COLS = columns(data, FEAT, LAB)
     RUNS, _ = load_runs(data, quiet=True)
     models = model_order({k[0] for k in RUNS if k[4] != "none"})
@@ -209,27 +195,17 @@ for DOMAIN in CDOMS:
         for k, r in mine.items():
             if (k[2], k[3], k[5]) != st:
                 continue
-            D = r["D"][IU, JU]
-            ok = np.isfinite(D)
-            runs[k[4]] = dict(y=D[ok], dz=Z[IU[ok]] - Z[JU[ok]], test=is_test[ok],
+            i, j, y, te = grum.pairs(r["D"], is_test)
+            runs[k[4]] = dict(y=y, dz=Z[i] - Z[j], test=te, i=i, j=j,
                               con={f: str(v) for f, v in r["cfg"]["constraints"].items()})
         if "none" not in runs or len(runs) < 2:
             continue
-        reqs = sorted({f"{f}={v}" for r in runs.values() for f, v in r["con"].items()})
+        reqs = grum.requirements(r["con"] for r in runs.values())
         K = len(reqs)
-        G, h = np.zeros(((K + 1) * q, (K + 1) * q)), np.zeros((K + 1) * q)
-        Ga, ha = np.zeros_like(G), np.zeros_like(h)          # all the pairs: the GRUM of section 3
         for r in runs.values():
-            r["x"] = np.array([float(r["con"].get(s.split("=", 1)[0]) == s.split("=", 1)[1]) for s in reqs])
-            u = np.r_[1.0, r["x"]]
-            tr = ~r["test"]
-            G += np.kron(np.outer(u, u), r["dz"][tr].T @ r["dz"][tr])
-            h += np.kron(u, r["dz"][tr].T @ r["y"][tr])
-            Ga += np.kron(np.outer(u, u), r["dz"].T @ r["dz"])
-            ha += np.kron(u, r["dz"].T @ r["y"])
-        beta = np.linalg.lstsq(G, h, rcond=None)[0]
-        a, B = beta[:q], beta[q:].reshape(K, q)
-        a_all = np.linalg.lstsq(Ga, ha, rcond=None)[0][:q]
+            r["x"] = grum.x_of(r["con"], reqs)
+        a, B = grum.fit(Z, [(r["x"], r["i"][~r["test"]], r["j"][~r["test"]], r["y"][~r["test"]]) for r in runs.values()])
+        a_all = grum.fit(Z, [(r["x"], r["i"], r["j"], r["y"]) for r in runs.values()])[0]   # all the pairs: section 3
         d0 = next(r["d"] for k, r in mine.items() if k[4] == "none" and (k[2], k[3], k[5]) == st)
         BASE[(DOMAIN, MODEL)] = base_three(data, d0, FEAT, a_all)
         rows_fit = []
@@ -368,7 +344,7 @@ L += ["", "Domains with no contract: the simple domains of 2026-10 (24 models: 3
       "One fit per model over all its runs of one setting (no contract + every contract). The weights under contract c "
       "are **a + the rows of B of its requirements**. A level of a category is centred inside its feature; a number "
       "has one slope (log-odds for one standard deviation; ↑ / ↓ = the contract asks for high / low).",
-      f"**{TEST:.0%} of the pairs are held out at random** (the same pairs in every run) and never used in the fit.", "",
+      f"**{grum.TEST:.0%} of the pairs are held out at random** (the same pairs in every run) and never used in the fit.", "",
       "- **The parameters:** the top row is `a` (the weights with no contract); each row below is one requirement (`B`): how it "
       "moves every weight. Framed = the feature the requirement names; outside the frame = leakage.",
       "- **The fit per run:** R² on D on the training pairs (blue), and the share of the test pairs whose winner the "

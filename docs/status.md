@@ -37,6 +37,16 @@
   numbers; then the cross-analysis; the list of sections comes after them. The report has sections 3 to 5 for a direction since 12-03, with the working readings
   (complies 🟡, keeps the free preferences ❌, adds up 🟡 in all four models).
   Everything decided so far: [pipeline_part2_reports.md](pipeline_part2_reports.md).
+  **Started 12-08 (Lotan): the three laptop domains compared** (`scripts/laptops_compare.py`, figures only, agreed one
+  at a time; progress 12-08 (9)). Done: BT-lin weights side by side, the two reps of real_laptops_45, BT-lin vs BT-full
+  there (qwen-72); figs 4–9, the GRUM against BT per contract and as the examples grow (progress 12-09 (2)–(3)).
+  **Fig 9 is now section 6 of every report** (12-09, Lotan; progress 12-09 (9)): R² and accuracy against the number
+  of examples, BT-full / BT-lin / GRUM uniform / GRUM weighted; the GRUM code is `src/grum.py`.
+  **The price is a feature of real_laptops since 12-10** (Lotan; progress 12-10 (2)). **WTP, first look:** with no
+  contract only qwen-72 prefers the cheaper laptop (gemma +1.29, olmo ≈ 0), so only it has a WTP (MSI ×4.3 Dell,
+  16GB ×3 8GB); under contracts the price slope is below 0 in 73 of 78 runs. Open: WTP under a contract (GRUM).
+  Open: fewer storage / processor levels in real_laptops_45; the other columns of real_laptops (CPU, GPU, storage);
+  the figures for gemma-27 / olmo-32.
   **The ladder (12-08, qwen-72, 300 pairs; progress 12-08 (14)):** the real 45 shown with brand + screen + RAM only
   choose like the synthetic ones (r of D .98, same winner 96%); the gap is storage + processor (.83 → .98) and price
   (.59 → .78); name, wording, screen rounding: nothing. BT-lin on what each step shows: Apple first in
