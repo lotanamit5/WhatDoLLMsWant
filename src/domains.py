@@ -79,9 +79,11 @@ class SyntheticCars(ItemsData):
 # ---------------------------------------------------------------------- real laptops
 class RealLaptops(ItemsData):
     """60 real laptops from the Kaggle price table (2026-11-12); the line shown is the full spec, price included.
-    The design was built by scripts/real_laptops_prepare.py and is frozen."""
+    The design was built by scripts/real_laptops_prepare.py and is frozen.
+    The price (euros, the number at the end of the line) is a feature since 2026-12-10 (Lotan): one slope on its log.
+    The runs before that have no a_price / b_price columns; the analysis takes it from the item table by id."""
     name = "real_laptops"
-    features = dict(brand="category", screen="ordered", ram="ordered")
+    features = dict(brand="category", screen="ordered", ram="ordered", price="log")
     frame = "shopping"
     phrases = _LAPTOP_PHRASES
     plan = [dict(models=BIG3, prompters=["options_1"], contracts="all")]
@@ -90,6 +92,11 @@ class RealLaptops(ItemsData):
     @property
     def order(self):
         return {f: _by_number(self.items()[f].unique()) for f in ("screen", "ram")}
+
+    def read_items(self):
+        it = super().read_items()
+        it["price"] = it.Price_euros.astype(float)
+        return it
 
     def pairs(self, contract):
         """A contract with 2+ requirements is scored on the shared compound pairs only."""
