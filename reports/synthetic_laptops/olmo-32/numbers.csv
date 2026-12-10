@@ -250,3 +250,11 @@ synthetic_laptops,olmo-32,4 consistent,brand=Dell,consistency_outside,0.70666821
 synthetic_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.8878787878787879
 synthetic_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[no contract],0.598989898989899
 synthetic_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.9656565656565657
+synthetic_laptops,olmo-32,6 fit,BT-full (baseline),r2_all_examples,0.9533082635978356
+synthetic_laptops,olmo-32,6 fit,BT-full (baseline),acc_all_examples,0.9505263157894737
+synthetic_laptops,olmo-32,6 fit,BT-lin (baseline),r2_all_examples,0.9398692058107333
+synthetic_laptops,olmo-32,6 fit,BT-lin (baseline),acc_all_examples,0.9421052631578947
+synthetic_laptops,olmo-32,6 fit,"GRUM, uniform draws",r2_all_examples,0.9334055031377011
+synthetic_laptops,olmo-32,6 fit,"GRUM, uniform draws",acc_all_examples,0.9252631578947368
+synthetic_laptops,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.9334055031377011
+synthetic_laptops,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9252631578947368

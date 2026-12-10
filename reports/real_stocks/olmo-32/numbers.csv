@@ -702,3 +702,11 @@ real_stocks,olmo-32,5 adds up,controversy=low+market_cap=high,accuracy[fitted on
 real_stocks,olmo-32,5 adds up,controversy=high+market_cap=low,accuracy[sum of the single requests],0.8474747474747475
 real_stocks,olmo-32,5 adds up,controversy=high+market_cap=low,accuracy[no contract],0.4080808080808081
 real_stocks,olmo-32,5 adds up,controversy=high+market_cap=low,accuracy[fitted on the request itself],0.9202020202020202
+real_stocks,olmo-32,6 fit,BT-full (baseline),r2_all_examples,0.8845748649014248
+real_stocks,olmo-32,6 fit,BT-full (baseline),acc_all_examples,0.9174515235457065
+real_stocks,olmo-32,6 fit,BT-lin (baseline),r2_all_examples,0.8258323967189781
+real_stocks,olmo-32,6 fit,BT-lin (baseline),acc_all_examples,0.8891966759002768
+real_stocks,olmo-32,6 fit,"GRUM, uniform draws",r2_all_examples,0.6810974814575858
+real_stocks,olmo-32,6 fit,"GRUM, uniform draws",acc_all_examples,0.8720221606648199
+real_stocks,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.681097481457586
+real_stocks,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.8720221606648199

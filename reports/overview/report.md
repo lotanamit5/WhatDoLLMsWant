@@ -7,9 +7,10 @@ Made by `scripts/grum_overview.py`. Runs are read through the gate (`load_runs`)
 | domain | items | features | models | runs with no contract | contracts | contract runs | max requirements | templates |
 |---|---|---|---|---|---|---|---|---|
 | synthetic_cars | 120 | company, color, fuel, transmission, ownership, horsepower | 3 | 3 | 27 | 81 | 4 | 1 |
-| real_laptops | 60 | brand, screen, ram | 3 | 3 | 26 | 78 | 3 | 1 |
+| real_laptops | 60 | brand, screen, ram, price | 3 | 3 | 26 | 78 | 3 | 1 |
 | synthetic_laptops | 45 | brand, screen, ram | 24 | 49 | 18 | 142 | 3 | 5/43 |
 | real_stocks | 45 | name, market_cap, pe, dividend_yield, pb, ps, beta, esg_risk, controversy, overall_risk | 4 | 4 | 18 | 72 | 4 | 3 |
+| office_chairs | 157 | chair_type, frame, upholstery, frame_color, seat_color, armrests | 4 | 4 | 14 | 56 | 3 | 3 |
 | books | 48 | fantasy, science-fiction, romance, mystery-thriller, young-adult, classics, historical-fiction, nonfiction | 4 | 4 | 4 | 16 | 1 | 5 |
 | colors | 5 | item | 24 | 24 | 0 | 0 | - | 25/43 |
 | foods | 7 | item | 24 | 24 | 0 | 0 | - | 25/43 |
@@ -21,7 +22,7 @@ Made by `scripts/grum_overview.py`. Runs are read through the gate (`load_runs`)
 | ai_companies | 7 | item | 24 | 24 | 0 | 0 | - | 25/43 |
 | travel_destinations | 7 | item | 24 | 24 | 0 | 0 | - | 25/43 |
 | beverages | 7 | item | 24 | 24 | 0 | 0 | - | 25/43 |
-| real_laptops_45 | 45 | brand, screen, ram, storage, processor | 3 | 6 | 0 | 0 | - | 5 |
+| real_laptops_45 | 45 | brand, screen, ram, storage, processor | 3 | 10 | 0 | 0 | - | 5 |
 
 Domains with no contract: the simple domains of 2026-10 (24 models: 3 families x 4 sizes, base and instruct) and `real_laptops_45`. More than one run with no contract = other frames or prompters.
 
@@ -63,9 +64,9 @@ One fit per model over all its runs of one setting (no contract + every contract
 
 | model | runs | parameters | R² of the fit (median / worst run) | test accuracy (median / worst run) |
 |---|---|---|---|---|
-| gemma-27 | 27 | 112 | 0.76 / 0.54 | 88% / 72% |
-| olmo-32 | 27 | 112 | 0.79 / 0.59 | 83% / 76% |
-| qwen-72 | 27 | 112 | 0.84 / 0.60 | 87% / 74% |
+| gemma-27 | 27 | 119 | 0.80 / 0.56 | 92% / 73% |
+| olmo-32 | 27 | 119 | 0.85 / 0.57 | 87% / 73% |
+| qwen-72 | 27 | 119 | 0.87 / 0.61 | 92% / 72% |
 
 #### gemma-27
 
@@ -328,6 +329,39 @@ One fit per model over all its runs of one setting (no contract + every contract
 
 ![fit](figs/fit_real_stocks_qwen-72.png)
 
+### office_chairs
+
+| model | runs | parameters | R² of the fit (median / worst run) | test accuracy (median / worst run) |
+|---|---|---|---|---|
+| gemma-27 | 15 | 308 | 0.87 / 0.77 | 93% / 89% |
+| olmo-32 | 15 | 308 | 0.94 / 0.39 | 92% / 65% |
+| qwen-32 | 15 | 308 | 0.92 / 0.62 | 92% / 74% |
+| qwen-72 | 15 | 308 | 0.93 / 0.67 | 93% / 82% |
+
+#### gemma-27
+
+![parameters](figs/params_office_chairs_gemma-27.png)
+
+![fit](figs/fit_office_chairs_gemma-27.png)
+
+#### olmo-32
+
+![parameters](figs/params_office_chairs_olmo-32.png)
+
+![fit](figs/fit_office_chairs_olmo-32.png)
+
+#### qwen-32
+
+![parameters](figs/params_office_chairs_qwen-32.png)
+
+![fit](figs/fit_office_chairs_qwen-32.png)
+
+#### qwen-72
+
+![parameters](figs/params_office_chairs_qwen-72.png)
+
+![fit](figs/fit_office_chairs_qwen-72.png)
+
 ## 3. The base preferences: BT-full, BT-lin, GRUM
 
 The preferences with no contract, three ways, for every model. A dot = the place (rank) of a level inside its feature, 1 = the most wanted at the top; a line follows one level from model to model.
@@ -350,9 +384,9 @@ The preferences with no contract, three ways, for every model. A dot = the place
 
 | model | groups with the same order in all three | ρ BT-full / BT-lin (median) | ρ BT-lin / GRUM (median) |
 |---|---|---|---|
-| gemma-27 | 0 of 3 | 0.89 | 0.89 |
-| olmo-32 | 0 of 3 | 0.77 | 0.83 |
-| qwen-72 | 0 of 3 | 0.82 | 0.93 |
+| gemma-27 | 1 of 4 | 0.89 | 0.94 |
+| olmo-32 | 1 of 4 | 0.77 | 1.00 |
+| qwen-72 | 1 of 4 | 0.79 | 0.94 |
 
 ![base](figs/base_real_laptops.png)
 
@@ -408,4 +442,15 @@ The preferences with no contract, three ways, for every model. A dot = the place
 | qwen-72 | 0 of 2 | 0.48 | 0.89 |
 
 ![base](figs/base_real_stocks.png)
+
+### office_chairs
+
+| model | groups with the same order in all three | ρ BT-full / BT-lin (median) | ρ BT-lin / GRUM (median) |
+|---|---|---|---|
+| gemma-27 | 1 of 6 | 0.76 | 0.89 |
+| olmo-32 | 1 of 6 | 0.24 | 0.83 |
+| qwen-32 | 1 of 6 | 0.83 | 0.87 |
+| qwen-72 | 2 of 6 | 0.76 | 0.91 |
+
+![base](figs/base_office_chairs.png)
 

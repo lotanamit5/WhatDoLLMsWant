@@ -869,3 +869,11 @@ synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp,accu
 synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[sum of the single requests],0.802
 synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[no contract],0.508
 synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[fitted on the request itself],0.948
+synthetic_cars,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9471555676276536
+synthetic_cars,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9521461163002797
+synthetic_cars,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.9340908129059768
+synthetic_cars,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9504794645440782
+synthetic_cars,qwen-72,6 fit,"GRUM, uniform draws",r2_all_examples,0.811167605255523
+synthetic_cars,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.9242020212035048
+synthetic_cars,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8111676052555223
+synthetic_cars,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9242020212035048

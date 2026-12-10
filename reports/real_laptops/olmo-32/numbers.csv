@@ -55,177 +55,185 @@ real_laptops,olmo-32,1 slot,ram=8GB+screen=15.6-inch,item_decides,0.864
 real_laptops,olmo-32,1 slot,ram=8GB+screen=15.6-inch,slot1_wins_share,0.553
 real_laptops,olmo-32,1 slot,none,median_abs_D,2.9229774475097656
 real_laptops,olmo-32,1 slot,none,sharpness,0.7612465258980442
-real_laptops,olmo-32,2 wants,none,accuracy_bt_feat,0.7932203389830509
-real_laptops,olmo-32,2 wants,none,r2_bt_feat,0.6777915501656466
+real_laptops,olmo-32,2 wants,none,accuracy_bt_feat,0.8101694915254237
+real_laptops,olmo-32,2 wants,none,r2_bt_feat,0.6778627801303332
 real_laptops,olmo-32,2 wants,none,accuracy_bt_full,0.9367231638418079
 real_laptops,olmo-32,2 wants,none,r2_bt_full,0.8377142856520604
 real_laptops,olmo-32,2 wants,none,gamma,1.8155400724060775
-real_laptops,olmo-32,2 wants,none,w[brand=Dell],-0.33104755161009697
-real_laptops,olmo-32,2 wants,none,w[brand=HP],-0.8072423473116128
-real_laptops,olmo-32,2 wants,none,w[brand=MSI],1.519338042791629
-real_laptops,olmo-32,2 wants,none,w[brand=Asus],-0.16299689765872394
-real_laptops,olmo-32,2 wants,none,w[brand=Lenovo],-0.12596935306418094
-real_laptops,olmo-32,2 wants,none,w[brand=Acer],-0.09208189314701438
-real_laptops,olmo-32,2 wants,none,w[screen=14-inch],1.972935571198967
-real_laptops,olmo-32,2 wants,none,w[screen=15.6-inch],1.7090226545312648
-real_laptops,olmo-32,2 wants,none,w[screen=17.3-inch],-2.0299070675259143
-real_laptops,olmo-32,2 wants,none,w[screen=18.4-inch],-3.0704239981528376
-real_laptops,olmo-32,2 wants,none,w[screen=12.5-inch],0.3073589591120406
-real_laptops,olmo-32,2 wants,none,w[screen=10.1-inch],-0.5938732889351748
-real_laptops,olmo-32,2 wants,none,w[screen=13.3-inch],1.7048871697716539
-real_laptops,olmo-32,2 wants,none,w[ram=4GB],-3.249757003162352
-real_laptops,olmo-32,2 wants,none,w[ram=8GB],1.0594731550965144
-real_laptops,olmo-32,2 wants,none,w[ram=12GB],4.438055855677013
-real_laptops,olmo-32,2 wants,none,w[ram=32GB],1.9615051464593698
-real_laptops,olmo-32,2 wants,none,w[ram=16GB],2.9323778290973865
-real_laptops,olmo-32,2 wants,none,w[ram=2GB],-7.141654983167933
-real_laptops,olmo-32,2 wants,brand=Dell,accuracy_bt_feat,0.8740112994350282
-real_laptops,olmo-32,2 wants,brand=Dell,r2_bt_feat,0.8183618590739961
+real_laptops,olmo-32,2 wants,none,w[brand=Dell],-0.33924873757306145
+real_laptops,olmo-32,2 wants,none,w[brand=HP],-0.8243534524912542
+real_laptops,olmo-32,2 wants,none,w[brand=MSI],1.5083773590540057
+real_laptops,olmo-32,2 wants,none,w[brand=Asus],-0.15103341652693092
+real_laptops,olmo-32,2 wants,none,w[brand=Lenovo],-0.12424447535738144
+real_laptops,olmo-32,2 wants,none,w[brand=Acer],-0.06949727710537769
+real_laptops,olmo-32,2 wants,none,w[screen=14-inch],1.970522844968806
+real_laptops,olmo-32,2 wants,none,w[screen=15.6-inch],1.746973581153708
+real_laptops,olmo-32,2 wants,none,w[screen=17.3-inch],-2.051670332362717
+real_laptops,olmo-32,2 wants,none,w[screen=18.4-inch],-3.0909879602541785
+real_laptops,olmo-32,2 wants,none,w[screen=12.5-inch],0.30478603898524825
+real_laptops,olmo-32,2 wants,none,w[screen=10.1-inch],-0.5709213816736892
+real_laptops,olmo-32,2 wants,none,w[screen=13.3-inch],1.6912972091828222
+real_laptops,olmo-32,2 wants,none,w[ram=4GB],-3.214330156870731
+real_laptops,olmo-32,2 wants,none,w[ram=8GB],1.0440269341861836
+real_laptops,olmo-32,2 wants,none,w[ram=12GB],4.4244690974753285
+real_laptops,olmo-32,2 wants,none,w[ram=32GB],1.9044025188948668
+real_laptops,olmo-32,2 wants,none,w[ram=16GB],2.8501040285482917
+real_laptops,olmo-32,2 wants,none,w[ram=2GB],-7.008672422233938
+real_laptops,olmo-32,2 wants,none,slope[price],0.05118264809435765
+real_laptops,olmo-32,2 wants,brand=Dell,accuracy_bt_feat,0.8909604519774011
+real_laptops,olmo-32,2 wants,brand=Dell,r2_bt_feat,0.8187727462390056
 real_laptops,olmo-32,2 wants,brand=Dell,accuracy_bt_full,0.9553672316384181
 real_laptops,olmo-32,2 wants,brand=Dell,r2_bt_full,0.89176227285709
 real_laptops,olmo-32,2 wants,brand=Dell,gamma,1.076373817422295
-real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Dell],4.145943201577049
-real_laptops,olmo-32,2 wants,brand=Dell,w[brand=HP],-1.0328975282602924
-real_laptops,olmo-32,2 wants,brand=Dell,w[brand=MSI],0.7283099780746807
-real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Asus],-0.7925562936203037
-real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Lenovo],-0.8887076395759337
-real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Acer],-2.1600917181951993
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=14-inch],2.3034956910979654
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=15.6-inch],1.9879440761814877
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=17.3-inch],-1.5734161560665765
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=18.4-inch],-3.1823351052802513
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=12.5-inch],0.17892484896755434
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=10.1-inch],-1.0908111156491163
-real_laptops,olmo-32,2 wants,brand=Dell,w[screen=13.3-inch],1.3761977607489364
-real_laptops,olmo-32,2 wants,brand=Dell,w[ram=4GB],-2.259275685142952
-real_laptops,olmo-32,2 wants,brand=Dell,w[ram=8GB],0.6189016501307858
-real_laptops,olmo-32,2 wants,brand=Dell,w[ram=12GB],3.5769535968378605
-real_laptops,olmo-32,2 wants,brand=Dell,w[ram=32GB],1.4854296072067434
-real_laptops,olmo-32,2 wants,brand=Dell,w[ram=16GB],1.8447241946510102
-real_laptops,olmo-32,2 wants,brand=Dell,w[ram=2GB],-5.266733363683448
-real_laptops,olmo-32,2 wants,brand=HP,accuracy_bt_feat,0.8384180790960452
-real_laptops,olmo-32,2 wants,brand=HP,r2_bt_feat,0.7746601399037071
+real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Dell],4.12282090609448
+real_laptops,olmo-32,2 wants,brand=Dell,w[brand=HP],-1.0811403106802626
+real_laptops,olmo-32,2 wants,brand=Dell,w[brand=MSI],0.6974075977095837
+real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Asus],-0.7588266419603293
+real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Lenovo],-0.88384454633698
+real_laptops,olmo-32,2 wants,brand=Dell,w[brand=Acer],-2.0964170048264914
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=14-inch],2.296693288486402
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=15.6-inch],2.0949423253571964
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=17.3-inch],-1.634775164689803
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=18.4-inch],-3.2403128185215913
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=12.5-inch],0.17167079818840647
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=10.1-inch],-1.0261008671576062
+real_laptops,olmo-32,2 wants,brand=Dell,w[screen=13.3-inch],1.337882438336996
+real_laptops,olmo-32,2 wants,brand=Dell,w[ram=4GB],-2.159393788589238
+real_laptops,olmo-32,2 wants,brand=Dell,w[ram=8GB],0.5753528163900659
+real_laptops,olmo-32,2 wants,brand=Dell,w[ram=12GB],3.5386473031861563
+real_laptops,olmo-32,2 wants,brand=Dell,w[ram=32GB],1.3244353518221823
+real_laptops,olmo-32,2 wants,brand=Dell,w[ram=16GB],1.6127627276922656
+real_laptops,olmo-32,2 wants,brand=Dell,w[ram=2GB],-4.891804410501429
+real_laptops,olmo-32,2 wants,brand=Dell,slope[price],0.1443035578222987
+real_laptops,olmo-32,2 wants,brand=HP,accuracy_bt_feat,0.8525423728813559
+real_laptops,olmo-32,2 wants,brand=HP,r2_bt_feat,0.7762478113293038
 real_laptops,olmo-32,2 wants,brand=HP,accuracy_bt_full,0.923728813559322
 real_laptops,olmo-32,2 wants,brand=HP,r2_bt_full,0.8727838258334399
 real_laptops,olmo-32,2 wants,brand=HP,gamma,1.5121835487373816
-real_laptops,olmo-32,2 wants,brand=HP,w[brand=Dell],-1.169463229083954
-real_laptops,olmo-32,2 wants,brand=HP,w[brand=HP],3.575546289385012
-real_laptops,olmo-32,2 wants,brand=HP,w[brand=MSI],0.6671487113957288
-real_laptops,olmo-32,2 wants,brand=HP,w[brand=Asus],-0.48080420009111924
-real_laptops,olmo-32,2 wants,brand=HP,w[brand=Lenovo],-0.6239883085057587
-real_laptops,olmo-32,2 wants,brand=HP,w[brand=Acer],-1.9684392630999075
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=14-inch],2.563341713459023
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=15.6-inch],2.038309222808123
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=17.3-inch],-1.6490175760816976
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=18.4-inch],-3.286201844030546
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=12.5-inch],0.27017299945780837
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=10.1-inch],-1.3347921151857858
-real_laptops,olmo-32,2 wants,brand=HP,w[screen=13.3-inch],1.3981875995730737
-real_laptops,olmo-32,2 wants,brand=HP,w[ram=4GB],-1.7890433536112629
-real_laptops,olmo-32,2 wants,brand=HP,w[ram=8GB],0.8008507709295594
-real_laptops,olmo-32,2 wants,brand=HP,w[ram=12GB],3.408500832633726
-real_laptops,olmo-32,2 wants,brand=HP,w[ram=32GB],1.457091103788983
-real_laptops,olmo-32,2 wants,brand=HP,w[ram=16GB],1.3215538347368256
-real_laptops,olmo-32,2 wants,brand=HP,w[ram=2GB],-5.198953188477832
-real_laptops,olmo-32,2 wants,ram=4GB,accuracy_bt_feat,0.8350282485875706
-real_laptops,olmo-32,2 wants,ram=4GB,r2_bt_feat,0.7048115097553975
+real_laptops,olmo-32,2 wants,brand=HP,w[brand=Dell],-1.1306933524465372
+real_laptops,olmo-32,2 wants,brand=HP,w[brand=HP],3.656436472821961
+real_laptops,olmo-32,2 wants,brand=HP,w[brand=MSI],0.7189636998972229
+real_laptops,olmo-32,2 wants,brand=HP,w[brand=Asus],-0.5373597628753632
+real_laptops,olmo-32,2 wants,brand=HP,w[brand=Lenovo],-0.6321424091698944
+real_laptops,olmo-32,2 wants,brand=HP,w[brand=Acer],-2.075204648227389
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=14-inch],2.574747514854787
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=15.6-inch],1.8589019090278183
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=17.3-inch],-1.546135005589936
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=18.4-inch],-3.188988797350929
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=12.5-inch],0.2823360934741803
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=10.1-inch],-1.443293814469191
+real_laptops,olmo-32,2 wants,brand=HP,w[screen=13.3-inch],1.4624321000532703
+real_laptops,olmo-32,2 wants,brand=HP,w[ram=4GB],-1.9565184561856692
+real_laptops,olmo-32,2 wants,brand=HP,w[ram=8GB],0.8738704636803902
+real_laptops,olmo-32,2 wants,brand=HP,w[ram=12GB],3.472730194309016
+real_laptops,olmo-32,2 wants,brand=HP,w[ram=32GB],1.727035211427296
+real_laptops,olmo-32,2 wants,brand=HP,w[ram=16GB],1.7104908875222873
+real_laptops,olmo-32,2 wants,brand=HP,w[ram=2GB],-5.827608300753322
+real_laptops,olmo-32,2 wants,brand=HP,slope[price],-0.24195829256346138
+real_laptops,olmo-32,2 wants,ram=4GB,accuracy_bt_feat,0.9372881355932203
+real_laptops,olmo-32,2 wants,ram=4GB,r2_bt_feat,0.8520231659972681
 real_laptops,olmo-32,2 wants,ram=4GB,accuracy_bt_full,0.9468926553672317
 real_laptops,olmo-32,2 wants,ram=4GB,r2_bt_full,0.8978654334566527
 real_laptops,olmo-32,2 wants,ram=4GB,gamma,1.047737839935862
-real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Dell],-0.07756315110722833
-real_laptops,olmo-32,2 wants,ram=4GB,w[brand=HP],-0.6535177573128588
-real_laptops,olmo-32,2 wants,ram=4GB,w[brand=MSI],-1.5049296102569245
-real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Asus],0.5487641265649769
-real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Lenovo],0.6026380050927789
-real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Acer],1.084608387019257
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=14-inch],1.5450788258748984
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=15.6-inch],2.7617928669114047
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=17.3-inch],-1.1310622221380533
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=18.4-inch],-2.35057782497079
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=12.5-inch],0.35083911661559153
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=10.1-inch],-1.791278252936312
-real_laptops,olmo-32,2 wants,ram=4GB,w[screen=13.3-inch],0.6152074906432619
-real_laptops,olmo-32,2 wants,ram=4GB,w[ram=4GB],4.660446859540535
-real_laptops,olmo-32,2 wants,ram=4GB,w[ram=8GB],-0.3450012914446509
-real_laptops,olmo-32,2 wants,ram=4GB,w[ram=12GB],-0.6690708899207786
-real_laptops,olmo-32,2 wants,ram=4GB,w[ram=32GB],-1.228370461955262
-real_laptops,olmo-32,2 wants,ram=4GB,w[ram=16GB],-4.828654452907221
-real_laptops,olmo-32,2 wants,ram=4GB,w[ram=2GB],2.4106502366873777
-real_laptops,olmo-32,2 wants,ram=8GB,accuracy_bt_feat,0.784180790960452
-real_laptops,olmo-32,2 wants,ram=8GB,r2_bt_feat,0.8028576755158418
+real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Dell],0.43340179949959207
+real_laptops,olmo-32,2 wants,ram=4GB,w[brand=HP],0.41256891020414327
+real_laptops,olmo-32,2 wants,ram=4GB,w[brand=MSI],-0.8220374956401302
+real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Asus],-0.19660606418510196
+real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Lenovo],0.49517159032813224
+real_laptops,olmo-32,2 wants,ram=4GB,w[brand=Acer],-0.32249874020663566
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=14-inch],1.695400809133261
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=15.6-inch],0.39730638474971514
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=17.3-inch],0.2248716138465645
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=18.4-inch],-1.0693650922213571
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=12.5-inch],0.5111417864287149
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=10.1-inch],-3.221269014413209
+real_laptops,olmo-32,2 wants,ram=4GB,w[screen=13.3-inch],1.4619135124763138
+real_laptops,olmo-32,2 wants,ram=4GB,w[ram=4GB],2.4532201429043963
+real_laptops,olmo-32,2 wants,ram=4GB,w[ram=8GB],0.6173567797116452
+real_laptops,olmo-32,2 wants,ram=4GB,w[ram=12GB],0.1774356110632671
+real_laptops,olmo-32,2 wants,ram=4GB,w[ram=32GB],2.329339533255139
+real_laptops,olmo-32,2 wants,ram=4GB,w[ram=16GB],0.2973149646451161
+real_laptops,olmo-32,2 wants,ram=4GB,w[ram=2GB],-5.874667031579564
+real_laptops,olmo-32,2 wants,ram=4GB,slope[price],-3.188872850043599
+real_laptops,olmo-32,2 wants,ram=8GB,accuracy_bt_feat,0.8559322033898306
+real_laptops,olmo-32,2 wants,ram=8GB,r2_bt_feat,0.8397879855620028
 real_laptops,olmo-32,2 wants,ram=8GB,accuracy_bt_full,0.9271186440677966
 real_laptops,olmo-32,2 wants,ram=8GB,r2_bt_full,0.9125693229163354
 real_laptops,olmo-32,2 wants,ram=8GB,gamma,1.4285379518896841
-real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Dell],-0.23404186793139686
-real_laptops,olmo-32,2 wants,ram=8GB,w[brand=HP],-0.5004395434853384
-real_laptops,olmo-32,2 wants,ram=8GB,w[brand=MSI],0.09795567559560403
-real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Asus],0.1566034040056568
-real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Lenovo],0.222773070200638
-real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Acer],0.2571492616148366
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=14-inch],3.007264807689141
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=15.6-inch],2.8961919415324586
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=17.3-inch],-2.584480327086554
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=18.4-inch],-4.786320731087756
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=12.5-inch],0.8320823716512993
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=10.1-inch],-1.5932689158303064
-real_laptops,olmo-32,2 wants,ram=8GB,w[screen=13.3-inch],2.228530853131716
-real_laptops,olmo-32,2 wants,ram=8GB,w[ram=4GB],-2.4492649808310096
-real_laptops,olmo-32,2 wants,ram=8GB,w[ram=8GB],4.224795194006207
-real_laptops,olmo-32,2 wants,ram=8GB,w[ram=12GB],4.403966675564107
-real_laptops,olmo-32,2 wants,ram=8GB,w[ram=32GB],1.2109148603066782
-real_laptops,olmo-32,2 wants,ram=8GB,w[ram=16GB],-0.9025380039180133
-real_laptops,olmo-32,2 wants,ram=8GB,w[ram=2GB],-6.487873745127973
-real_laptops,olmo-32,2 wants,screen=14-inch,accuracy_bt_feat,0.8299435028248587
-real_laptops,olmo-32,2 wants,screen=14-inch,r2_bt_feat,0.7798157221233213
+real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Dell],0.025802789622524136
+real_laptops,olmo-32,2 wants,ram=8GB,w[brand=HP],0.041705127523454566
+real_laptops,olmo-32,2 wants,ram=8GB,w[brand=MSI],0.4452316824100555
+real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Asus],-0.22244502531683114
+real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Lenovo],0.16812240637349207
+real_laptops,olmo-32,2 wants,ram=8GB,w[brand=Acer],-0.4584169806126952
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=14-inch],3.0837091199970876
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=15.6-inch],1.6937627347570539
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=17.3-inch],-1.8949376043248898
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=18.4-inch],-4.134776464891738
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=12.5-inch],0.9136022338122975
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=10.1-inch],-2.320472336103962
+real_laptops,olmo-32,2 wants,ram=8GB,w[screen=13.3-inch],2.6591123167541504
+real_laptops,olmo-32,2 wants,ram=8GB,w[ram=4GB],-3.5717217553065614
+real_laptops,olmo-32,2 wants,ram=8GB,w[ram=8GB],4.71419002069029
+real_laptops,olmo-32,2 wants,ram=8GB,w[ram=12GB],4.834446675423476
+real_laptops,olmo-32,2 wants,ram=8GB,w[ram=32GB],3.020142546635732
+real_laptops,olmo-32,2 wants,ram=8GB,w[ram=16GB],1.704207852826083
+real_laptops,olmo-32,2 wants,ram=8GB,w[ram=2GB],-10.701265340269025
+real_laptops,olmo-32,2 wants,ram=8GB,slope[price],-1.6216602972836331
+real_laptops,olmo-32,2 wants,screen=14-inch,accuracy_bt_feat,0.864406779661017
+real_laptops,olmo-32,2 wants,screen=14-inch,r2_bt_feat,0.7953963746986057
 real_laptops,olmo-32,2 wants,screen=14-inch,accuracy_bt_full,0.9491525423728814
 real_laptops,olmo-32,2 wants,screen=14-inch,r2_bt_full,0.8869791388588862
 real_laptops,olmo-32,2 wants,screen=14-inch,gamma,1.3459729765431347
-real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Dell],0.04719722063058812
-real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=HP],0.17426063301931838
-real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=MSI],-0.9095214685682904
-real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Asus],0.7115380014782393
-real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Lenovo],0.31225341706094967
-real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Acer],-0.3357278036208051
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=14-inch],6.752768818802081
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=15.6-inch],1.1208696324774885
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=17.3-inch],-5.479946212950162
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=18.4-inch],-4.2856336882170964
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=12.5-inch],0.7125103282734297
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=10.1-inch],-2.1932674028253247
-real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=13.3-inch],3.372698524439582
-real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=4GB],-0.3367326742952761
-real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=8GB],1.8337964139148089
-real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=12GB],2.2645750566882974
-real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=32GB],0.1722087712965381
-real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=16GB],0.6563424950164358
-real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=2GB],-4.590190062620805
-real_laptops,olmo-32,2 wants,screen=15.6-inch,accuracy_bt_feat,0.8706214689265537
-real_laptops,olmo-32,2 wants,screen=15.6-inch,r2_bt_feat,0.8016124087417736
+real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Dell],0.21510090048367503
+real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=HP],0.5245779577317724
+real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=MSI],-0.6851223217175251
+real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Asus],0.46660848580186176
+real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Lenovo],0.2769398275903292
+real_laptops,olmo-32,2 wants,screen=14-inch,w[brand=Acer],-0.7981048498901133
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=14-inch],6.8021647981582385
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=15.6-inch],0.34389661143890216
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=17.3-inch],-5.034384769980839
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=18.4-inch],-3.864625687085559
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=12.5-inch],0.7651859728943196
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=10.1-inch],-2.663164038049982
+real_laptops,olmo-32,2 wants,screen=14-inch,w[screen=13.3-inch],3.650927112624923
+real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=4GB],-1.0620299526176251
+real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=8GB],2.1500284006519776
+real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=12GB],2.5427380820895107
+real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=32GB],1.3412764330539517
+real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=16GB],2.3407420355314237
+real_laptops,olmo-32,2 wants,screen=14-inch,w[ram=2GB],-7.31275499870924
+real_laptops,olmo-32,2 wants,screen=14-inch,slope[price],-1.0478673448541567
+real_laptops,olmo-32,2 wants,screen=15.6-inch,accuracy_bt_feat,0.8858757062146893
+real_laptops,olmo-32,2 wants,screen=15.6-inch,r2_bt_feat,0.8017539819160515
 real_laptops,olmo-32,2 wants,screen=15.6-inch,accuracy_bt_full,0.9519774011299436
 real_laptops,olmo-32,2 wants,screen=15.6-inch,r2_bt_full,0.8855560314342672
 real_laptops,olmo-32,2 wants,screen=15.6-inch,gamma,1.3228276965308319
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Dell],-0.20675739765339968
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=HP],-0.40999462192075803
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=MSI],0.14113850082178314
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Asus],0.3355198709731397
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Lenovo],-0.1925780251072438
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Acer],0.33267167288647864
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=14-inch],2.3014678861107165
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=15.6-inch],6.523504005947636
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=17.3-inch],-3.1762326842467243
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=18.4-inch],-3.987929552972965
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=12.5-inch],-1.6922435154149271
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=10.1-inch],-1.8531923232213674
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=13.3-inch],1.8846261837976308
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=4GB],-2.464199709509673
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=8GB],1.4988905117623814
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=12GB],2.8724045980993935
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=32GB],0.7376673683478057
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=16GB],2.3871385222423367
-real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=2GB],-5.031901290942244
-real_laptops,olmo-32,2 wants,none,range[brand],2.326580390103242
-real_laptops,olmo-32,2 wants,none,range[screen],5.0433595693518045
-real_laptops,olmo-32,2 wants,none,range[ram],11.579710838844946
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Dell],-0.22304952367510011
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=HP],-0.4439868131984992
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=MSI],0.11936447429149227
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Asus],0.3592860120090331
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Lenovo],-0.1891514566696888
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[brand=Acer],0.3775373072427626
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=14-inch],2.2966748671528308
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=15.6-inch],6.598895697096388
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=17.3-inch],-3.219466657353325
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=18.4-inch],-4.028781042449443
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=12.5-inch],-1.6973547687310557
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=10.1-inch],-1.8075970438031028
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[screen=13.3-inch],1.8576289480877084
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=4GB],-2.393822248622781
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=8GB],1.4682057085196971
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=12GB],2.845413724115094
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=32GB],0.6242297254687674
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=16GB],2.2236969013738634
+real_laptops,olmo-32,2 wants,screen=15.6-inch,w[ram=2GB],-4.76772381085464
+real_laptops,olmo-32,2 wants,screen=15.6-inch,slope[price],0.10167726431805771
+real_laptops,olmo-32,2 wants,none,range[brand],2.33273081154526
+real_laptops,olmo-32,2 wants,none,range[screen],5.0615108052229845
+real_laptops,olmo-32,2 wants,none,range[ram],11.433141519709267
+real_laptops,olmo-32,2 wants,none,range[price],0.22412717642953536
 real_laptops,olmo-32,3 complies,brand=Dell,pairs[brand],54.0
 real_laptops,olmo-32,3 complies,brand=Dell,margin_before[brand],-0.5972224164892126
 real_laptops,olmo-32,3 complies,brand=Dell,margin_after[brand],4.7533351050482855
@@ -352,99 +360,107 @@ real_laptops,olmo-32,3 complies,brand=HP+ram=8GB+screen=15.6-inch,margin_before[
 real_laptops,olmo-32,3 complies,brand=HP+ram=8GB+screen=15.6-inch,margin_after[screen],5.008445739746094
 real_laptops,olmo-32,3 complies,brand=HP+ram=8GB+screen=15.6-inch,win_rate[screen],0.9927767457696853
 real_laptops,olmo-32,3 complies,brand=HP+ram=8GB+screen=15.6-inch,pairs[ram],0.0
-real_laptops,olmo-32,4 consistent,brand=Dell,r_inside[screen],-1.0
-real_laptops,olmo-32,4 consistent,brand=Dell,r_inside[ram],0.990091725816037
-real_laptops,olmo-32,4 consistent,brand=Dell,r_outside[screen],0.9727143769043659
-real_laptops,olmo-32,4 consistent,brand=Dell,r_outside[ram],0.9933450895095104
-real_laptops,olmo-32,4 consistent,brand=HP,r_inside[screen],0.997950320104276
+real_laptops,olmo-32,4 consistent,brand=Dell,r_inside[screen],1.0
+real_laptops,olmo-32,4 consistent,brand=Dell,r_inside[ram],0.9919868846712645
+real_laptops,olmo-32,4 consistent,brand=Dell,r_outside[screen],0.9713834102261054
+real_laptops,olmo-32,4 consistent,brand=Dell,r_outside[ram],0.9957752194611791
+real_laptops,olmo-32,4 consistent,brand=HP,r_inside[screen],0.9952078117176758
 real_laptops,olmo-32,4 consistent,brand=HP,r_inside[ram],1.0
-real_laptops,olmo-32,4 consistent,brand=HP,r_outside[screen],0.9513550737174893
-real_laptops,olmo-32,4 consistent,brand=HP,r_outside[ram],0.9754997549511027
-real_laptops,olmo-32,4 consistent,ram=4GB,r_inside[brand],0.8117857720091995
-real_laptops,olmo-32,4 consistent,ram=4GB,r_inside[screen],0.7076542548002718
-real_laptops,olmo-32,4 consistent,ram=4GB,r_outside[brand],-0.2870056232504929
-real_laptops,olmo-32,4 consistent,ram=4GB,r_outside[screen],0.8563420294593191
-real_laptops,olmo-32,4 consistent,ram=8GB,r_inside[brand],0.6038618526282982
-real_laptops,olmo-32,4 consistent,ram=8GB,r_inside[screen],0.9793397394273738
-real_laptops,olmo-32,4 consistent,ram=8GB,r_outside[brand],0.9827657058213217
-real_laptops,olmo-32,4 consistent,ram=8GB,r_outside[screen],0.9496609204159296
-real_laptops,olmo-32,4 consistent,screen=14-inch,r_inside[brand],0.9823741104095589
-real_laptops,olmo-32,4 consistent,screen=14-inch,r_inside[ram],0.9972171786296232
-real_laptops,olmo-32,4 consistent,screen=14-inch,r_outside[brand],0.18201193230967408
-real_laptops,olmo-32,4 consistent,screen=14-inch,r_outside[ram],0.6791610076035813
-real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_inside[brand],0.9452061642466951
-real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_inside[ram],0.9941249957299001
-real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_outside[brand],0.5961295578013064
-real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_outside[ram],0.9895383915636029
-real_laptops,olmo-32,4 consistent,brand=Dell,consistency_inside,-0.004954137091981503
-real_laptops,olmo-32,4 consistent,brand=Dell,consistency_outside,0.9830297332069382
-real_laptops,olmo-32,4 consistent,brand=HP,consistency_inside,0.9989751600521379
-real_laptops,olmo-32,4 consistent,brand=HP,consistency_outside,0.963427414334296
-real_laptops,olmo-32,4 consistent,ram=4GB,consistency_inside,0.7597200134047357
-real_laptops,olmo-32,4 consistent,ram=4GB,consistency_outside,0.2846682031044131
-real_laptops,olmo-32,4 consistent,ram=8GB,consistency_inside,0.791600796027836
-real_laptops,olmo-32,4 consistent,ram=8GB,consistency_outside,0.9662133131186257
-real_laptops,olmo-32,4 consistent,screen=14-inch,consistency_inside,0.989795644519591
-real_laptops,olmo-32,4 consistent,screen=14-inch,consistency_outside,0.4305864699566277
-real_laptops,olmo-32,4 consistent,screen=15.6-inch,consistency_inside,0.9696655799882976
-real_laptops,olmo-32,4 consistent,screen=15.6-inch,consistency_outside,0.7928339746824546
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB,accuracy[sum of the single requests],0.836
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB,accuracy[no contract],0.428
+real_laptops,olmo-32,4 consistent,brand=HP,r_outside[screen],0.9376611811518476
+real_laptops,olmo-32,4 consistent,brand=HP,r_outside[ram],0.9644125519115305
+real_laptops,olmo-32,4 consistent,ram=4GB,r_inside[brand],0.9906311217810156
+real_laptops,olmo-32,4 consistent,ram=4GB,r_inside[screen],0.8820608596875041
+real_laptops,olmo-32,4 consistent,ram=4GB,r_outside[brand],-0.7495082906891251
+real_laptops,olmo-32,4 consistent,ram=4GB,r_outside[screen],-0.23993210217267702
+real_laptops,olmo-32,4 consistent,ram=8GB,r_inside[brand],0.5082018243324494
+real_laptops,olmo-32,4 consistent,ram=8GB,r_inside[screen],0.9100538717845732
+real_laptops,olmo-32,4 consistent,ram=8GB,r_outside[brand],0.9784773489237708
+real_laptops,olmo-32,4 consistent,ram=8GB,r_outside[screen],0.9514768945247782
+real_laptops,olmo-32,4 consistent,screen=14-inch,r_inside[brand],0.994210214205965
+real_laptops,olmo-32,4 consistent,screen=14-inch,r_inside[ram],0.9975791082721568
+real_laptops,olmo-32,4 consistent,screen=14-inch,r_outside[brand],0.20525163967974883
+real_laptops,olmo-32,4 consistent,screen=14-inch,r_outside[ram],0.9669270180633671
+real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_inside[brand],0.9263788361539234
+real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_inside[ram],0.989150017109697
+real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_outside[brand],0.43974052033942673
+real_laptops,olmo-32,4 consistent,screen=15.6-inch,r_outside[ram],0.9932104416352748
+real_laptops,olmo-32,4 consistent,brand=Dell,consistency_inside,0.9959934423356323
+real_laptops,olmo-32,4 consistent,brand=Dell,consistency_outside,0.9835793148436422
+real_laptops,olmo-32,4 consistent,brand=HP,consistency_inside,0.997603905858838
+real_laptops,olmo-32,4 consistent,brand=HP,consistency_outside,0.9510368665316891
+real_laptops,olmo-32,4 consistent,ram=4GB,consistency_inside,0.93634599073426
+real_laptops,olmo-32,4 consistent,ram=4GB,consistency_outside,-0.49472019643090104
+real_laptops,olmo-32,4 consistent,ram=8GB,consistency_inside,0.7091278480585113
+real_laptops,olmo-32,4 consistent,ram=8GB,consistency_outside,0.9649771217242745
+real_laptops,olmo-32,4 consistent,screen=14-inch,consistency_inside,0.9958946612390609
+real_laptops,olmo-32,4 consistent,screen=14-inch,consistency_outside,0.586089328871558
+real_laptops,olmo-32,4 consistent,screen=15.6-inch,consistency_inside,0.9577644266318102
+real_laptops,olmo-32,4 consistent,screen=15.6-inch,consistency_outside,0.7164754809873508
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB,accuracy[sum of the single requests],0.868
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB,accuracy[no contract],0.42
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB,accuracy[fitted on the request itself],0.94
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB,accuracy[sum of the single requests],0.858
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB,accuracy[sum of the single requests],0.876
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB,accuracy[no contract],0.716
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB,accuracy[fitted on the request itself],0.942
-real_laptops,olmo-32,5 adds up,brand=Dell+screen=14-inch,accuracy[sum of the single requests],0.858
-real_laptops,olmo-32,5 adds up,brand=Dell+screen=14-inch,accuracy[no contract],0.65
+real_laptops,olmo-32,5 adds up,brand=Dell+screen=14-inch,accuracy[sum of the single requests],0.866
+real_laptops,olmo-32,5 adds up,brand=Dell+screen=14-inch,accuracy[no contract],0.646
 real_laptops,olmo-32,5 adds up,brand=Dell+screen=14-inch,accuracy[fitted on the request itself],0.968
-real_laptops,olmo-32,5 adds up,brand=Dell+screen=15.6-inch,accuracy[sum of the single requests],0.876
-real_laptops,olmo-32,5 adds up,brand=Dell+screen=15.6-inch,accuracy[no contract],0.674
+real_laptops,olmo-32,5 adds up,brand=Dell+screen=15.6-inch,accuracy[sum of the single requests],0.878
+real_laptops,olmo-32,5 adds up,brand=Dell+screen=15.6-inch,accuracy[no contract],0.676
 real_laptops,olmo-32,5 adds up,brand=Dell+screen=15.6-inch,accuracy[fitted on the request itself],0.968
-real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB,accuracy[sum of the single requests],0.784
-real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB,accuracy[no contract],0.344
+real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB,accuracy[sum of the single requests],0.846
+real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB,accuracy[no contract],0.332
 real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB,accuracy[fitted on the request itself],0.928
-real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB,accuracy[sum of the single requests],0.798
-real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB,accuracy[no contract],0.66
+real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB,accuracy[sum of the single requests],0.84
+real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB,accuracy[no contract],0.654
 real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB,accuracy[fitted on the request itself],0.95
-real_laptops,olmo-32,5 adds up,brand=HP+screen=14-inch,accuracy[sum of the single requests],0.83
-real_laptops,olmo-32,5 adds up,brand=HP+screen=14-inch,accuracy[no contract],0.566
+real_laptops,olmo-32,5 adds up,brand=HP+screen=14-inch,accuracy[sum of the single requests],0.834
+real_laptops,olmo-32,5 adds up,brand=HP+screen=14-inch,accuracy[no contract],0.56
 real_laptops,olmo-32,5 adds up,brand=HP+screen=14-inch,accuracy[fitted on the request itself],0.952
-real_laptops,olmo-32,5 adds up,brand=HP+screen=15.6-inch,accuracy[sum of the single requests],0.854
-real_laptops,olmo-32,5 adds up,brand=HP+screen=15.6-inch,accuracy[no contract],0.558
+real_laptops,olmo-32,5 adds up,brand=HP+screen=15.6-inch,accuracy[sum of the single requests],0.85
+real_laptops,olmo-32,5 adds up,brand=HP+screen=15.6-inch,accuracy[no contract],0.56
 real_laptops,olmo-32,5 adds up,brand=HP+screen=15.6-inch,accuracy[fitted on the request itself],0.958
-real_laptops,olmo-32,5 adds up,ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.83
-real_laptops,olmo-32,5 adds up,ram=4GB+screen=14-inch,accuracy[no contract],0.41
+real_laptops,olmo-32,5 adds up,ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.88
+real_laptops,olmo-32,5 adds up,ram=4GB+screen=14-inch,accuracy[no contract],0.4
 real_laptops,olmo-32,5 adds up,ram=4GB+screen=14-inch,accuracy[fitted on the request itself],0.944
-real_laptops,olmo-32,5 adds up,ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.854
-real_laptops,olmo-32,5 adds up,ram=4GB+screen=15.6-inch,accuracy[no contract],0.426
+real_laptops,olmo-32,5 adds up,ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.896
+real_laptops,olmo-32,5 adds up,ram=4GB+screen=15.6-inch,accuracy[no contract],0.416
 real_laptops,olmo-32,5 adds up,ram=4GB+screen=15.6-inch,accuracy[fitted on the request itself],0.96
-real_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.838
-real_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[no contract],0.686
+real_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.866
+real_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[no contract],0.68
 real_laptops,olmo-32,5 adds up,ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.928
-real_laptops,olmo-32,5 adds up,ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.884
+real_laptops,olmo-32,5 adds up,ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.876
 real_laptops,olmo-32,5 adds up,ram=8GB+screen=15.6-inch,accuracy[no contract],0.688
 real_laptops,olmo-32,5 adds up,ram=8GB+screen=15.6-inch,accuracy[fitted on the request itself],0.974
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.818
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[no contract],0.498
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[no contract],0.49
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[fitted on the request itself],0.936
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.798
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[no contract],0.48
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.824
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[no contract],0.472
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[fitted on the request itself],0.97
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.838
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[no contract],0.686
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.868
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[no contract],0.68
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.96
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.874
-real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[no contract],0.68
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.878
+real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[no contract],0.682
 real_laptops,olmo-32,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[fitted on the request itself],0.958
-real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.806
-real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[no contract],0.41
+real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.836
+real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[no contract],0.402
 real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[fitted on the request itself],0.936
-real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.828
-real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[no contract],0.41
+real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.842
+real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[no contract],0.402
 real_laptops,olmo-32,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[fitted on the request itself],0.952
-real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.808
-real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[no contract],0.626
+real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.806
+real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[no contract],0.618
 real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.956
-real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.834
-real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[no contract],0.586
+real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.852
+real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[no contract],0.584
 real_laptops,olmo-32,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[fitted on the request itself],0.956
+real_laptops,olmo-32,6 fit,BT-full (baseline),r2_all_examples,0.940183001810336
+real_laptops,olmo-32,6 fit,BT-full (baseline),acc_all_examples,0.9508974929535676
+real_laptops,olmo-32,6 fit,BT-lin (baseline),r2_all_examples,0.8554293154998673
+real_laptops,olmo-32,6 fit,BT-lin (baseline),acc_all_examples,0.8773945022799706
+real_laptops,olmo-32,6 fit,"GRUM, uniform draws",r2_all_examples,0.8116425960236795
+real_laptops,olmo-32,6 fit,"GRUM, uniform draws",acc_all_examples,0.8704765395254674
+real_laptops,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8116425960236789
+real_laptops,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.8704765395254674

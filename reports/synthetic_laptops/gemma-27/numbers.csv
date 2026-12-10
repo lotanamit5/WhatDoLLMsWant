@@ -298,3 +298,11 @@ synthetic_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[
 synthetic_laptops,gemma-27,5 adds up,brand=Apple+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.706060606060606
 synthetic_laptops,gemma-27,5 adds up,brand=Apple+ram=8GB+screen=14-inch,accuracy[no contract],0.6646464646464646
 synthetic_laptops,gemma-27,5 adds up,brand=Apple+ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.9353535353535354
+synthetic_laptops,gemma-27,6 fit,BT-full (baseline),r2_all_examples,0.8511420604754351
+synthetic_laptops,gemma-27,6 fit,BT-full (baseline),acc_all_examples,0.9465587044534414
+synthetic_laptops,gemma-27,6 fit,BT-lin (baseline),r2_all_examples,0.8540161395681799
+synthetic_laptops,gemma-27,6 fit,BT-lin (baseline),acc_all_examples,0.9461538461538462
+synthetic_laptops,gemma-27,6 fit,"GRUM, uniform draws",r2_all_examples,0.8047982251265904
+synthetic_laptops,gemma-27,6 fit,"GRUM, uniform draws",acc_all_examples,0.928744939271255
+synthetic_laptops,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8047982251265905
+synthetic_laptops,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.928744939271255

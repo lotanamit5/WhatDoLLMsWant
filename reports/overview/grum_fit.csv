@@ -83,87 +83,87 @@ synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=petrol+transmission=m
 synthetic_cars,qwen-72,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp,Ford + diesel + 150 hp,3,643,178,288,0.7690850958853649,0.9662921348314607,0.7759312562131662
 synthetic_cars,qwen-72,default/car_shopping/options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,Ford + diesel + 150 hp + ex-lease,4,643,178,288,0.6413360003491959,0.9606741573033708,0.609702317234377
 synthetic_cars,qwen-72,default/car_shopping/options_1,fuel=diesel+horsepower=150 hp,diesel + 150 hp,2,643,178,288,0.8656770022817132,0.949438202247191,0.8651316950997032
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell,Dell,1,1413,357,112,0.7616140881512221,0.84593837535014,0.7481447241196539
-real_laptops,gemma-27,default/shopping/options_1,brand=HP,HP,1,1413,357,112,0.6915446788594295,0.8375350140056023,0.7162742761214607
-real_laptops,gemma-27,default/shopping/options_1,none,no contract,0,1413,357,112,0.5663913849206166,0.7170868347338936,0.5343588000507962
-real_laptops,gemma-27,default/shopping/options_1,ram=4GB,4GB,1,1413,357,112,0.5437659482827322,0.8123249299719888,0.5265845939314446
-real_laptops,gemma-27,default/shopping/options_1,ram=8GB,8GB,1,1413,357,112,0.7952222194814766,0.8011204481792717,0.7833078712813341
-real_laptops,gemma-27,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,112,0.7351188806608389,0.8879551820728291,0.7512950091402113
-real_laptops,gemma-27,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,112,0.7224606637374844,0.84593837535014,0.7155333170548624
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,112,0.7325617542505632,0.8878504672897196,0.7747144224816593
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,112,0.6814662856755543,0.8691588785046729,0.7455588271484446
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,112,0.7214493267241711,0.8878504672897196,0.7729776430967389
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,112,0.8274925159423558,0.9252336448598131,0.8580870590808486
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,112,0.7926103676525786,0.9065420560747663,0.8378144019566749
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,112,0.7958661866082244,0.9158878504672897,0.8427505079285945
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,112,0.8221465835283756,0.9345794392523364,0.8488282717942082
-real_laptops,gemma-27,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,112,0.7959988042293697,0.8598130841121495,0.8221506385417188
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,112,0.7438406932472204,0.9065420560747663,0.7607245019169298
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,112,0.6553788090065595,0.8878504672897196,0.698036752899827
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,112,0.7405234288598064,0.8878504672897196,0.6907938876459221
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,112,0.813104454332308,0.8785046728971962,0.8083172347353473
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,112,0.7838915763471337,0.9065420560747663,0.8277425586628695
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,112,0.7755966058875818,0.8785046728971962,0.7795837203998406
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,112,0.7815890401498762,0.8785046728971962,0.7975103977605056
-real_laptops,gemma-27,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,112,0.7826762614867815,0.8317757009345794,0.7623881799229134
-real_laptops,gemma-27,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,112,0.6309537217197285,0.822429906542056,0.6784037008903527
-real_laptops,gemma-27,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,112,0.7284185544075932,0.822429906542056,0.7220270147579773
-real_laptops,gemma-27,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,112,0.8132644103961555,0.9065420560747663,0.8269547724101098
-real_laptops,gemma-27,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,112,0.7994921672851016,0.8691588785046729,0.822188034592865
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell,Dell,1,1413,357,112,0.8613121161331223,0.8851540616246498,0.8515398173350217
-real_laptops,olmo-32,default/shopping/options_1,brand=HP,HP,1,1413,357,112,0.7944448205774638,0.8235294117647058,0.7952405869297692
-real_laptops,olmo-32,default/shopping/options_1,none,no contract,0,1413,357,112,0.5889431991872007,0.7563025210084033,0.5788066872938908
-real_laptops,olmo-32,default/shopping/options_1,ram=4GB,4GB,1,1413,357,112,0.641882865630496,0.8235294117647058,0.6393038437984424
-real_laptops,olmo-32,default/shopping/options_1,ram=8GB,8GB,1,1413,357,112,0.8034850357905907,0.803921568627451,0.827836029642094
-real_laptops,olmo-32,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,112,0.7929013252046616,0.8291316526610645,0.7978759208161381
-real_laptops,olmo-32,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,112,0.8323374195427069,0.8207282913165266,0.8292676837086108
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,112,0.784096394232641,0.8598130841121495,0.7618057817177074
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,112,0.6768103359658808,0.8317757009345794,0.6705874738868258
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,112,0.7421338306524854,0.8317757009345794,0.7097694078904077
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,112,0.8756128752724384,0.8598130841121495,0.8699373595244194
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,112,0.8207373464799653,0.8878504672897196,0.8415003099748939
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,112,0.8560219972636911,0.8317757009345794,0.8575826263364235
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,112,0.881075028066122,0.9065420560747663,0.8739451830683845
-real_laptops,olmo-32,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,112,0.8811493841595843,0.8785046728971962,0.8781143229171964
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,112,0.7153299973821283,0.8037383177570093,0.6778746899868151
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,112,0.6110853217018506,0.8037383177570093,0.5640543087694871
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,112,0.7197503099768655,0.822429906542056,0.6320061368847631
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,112,0.8366966564362969,0.8130841121495327,0.8024071420020138
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,112,0.7701955043179965,0.7850467289719626,0.7670930996144495
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,112,0.8321279202058229,0.8504672897196262,0.8086386865067441
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,112,0.8423440691483464,0.8504672897196262,0.8216947744494751
-real_laptops,olmo-32,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,112,0.8676158364193242,0.8317757009345794,0.8226589808257971
-real_laptops,olmo-32,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,112,0.7021661160767275,0.8411214953271028,0.711693777162165
-real_laptops,olmo-32,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,112,0.7472057481365507,0.8317757009345794,0.7159419453068356
-real_laptops,olmo-32,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,112,0.7808005578785797,0.8598130841121495,0.798301927573762
-real_laptops,olmo-32,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,112,0.8566931027051109,0.8785046728971962,0.86298359975766
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell,Dell,1,1413,357,112,0.8622518376955339,0.8879551820728291,0.8679405267926106
-real_laptops,qwen-72,default/shopping/options_1,brand=HP,HP,1,1413,357,112,0.8041178220787958,0.8879551820728291,0.8178452124938926
-real_laptops,qwen-72,default/shopping/options_1,none,no contract,0,1413,357,112,0.5989164064316495,0.7366946778711485,0.5835574390308105
-real_laptops,qwen-72,default/shopping/options_1,ram=4GB,4GB,1,1413,357,112,0.6251062198994347,0.8179271708683473,0.612266516365786
-real_laptops,qwen-72,default/shopping/options_1,ram=8GB,8GB,1,1413,357,112,0.8574816974627397,0.8235294117647058,0.8703936927791812
-real_laptops,qwen-72,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,112,0.8169550797586633,0.834733893557423,0.8041296648896837
-real_laptops,qwen-72,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,112,0.8562733783706205,0.8795518207282913,0.8506895486350672
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,112,0.8368890885562106,0.897196261682243,0.8396058715952766
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,112,0.7514516751761765,0.9158878504672897,0.6975949731934041
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,112,0.8113533440366533,0.8691588785046729,0.8298042925676538
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,112,0.8854427625590516,0.9252336448598131,0.8866939356280839
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,112,0.823279150081479,0.8411214953271028,0.8267248124630804
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,112,0.8708225487688662,0.9345794392523364,0.8711095739147238
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,112,0.9031400277091168,0.897196261682243,0.8691797161217675
-real_laptops,qwen-72,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,112,0.9014051392246307,0.9252336448598131,0.9058206224952764
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,112,0.8225470294087247,0.8691588785046729,0.8241410319823553
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,112,0.6512753777117901,0.8598130841121495,0.6447856833228502
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,112,0.7977222567958951,0.8691588785046729,0.7494510863796742
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,112,0.8674577989367194,0.8504672897196262,0.8502117010035042
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,112,0.7762959784367379,0.8691588785046729,0.7372721852478169
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,112,0.8240050384581254,0.8504672897196262,0.8113460342223566
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,112,0.8550550449953713,0.8504672897196262,0.830735237261166
-real_laptops,qwen-72,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,112,0.8887359948830039,0.8878504672897196,0.8595545004204286
-real_laptops,qwen-72,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,112,0.7704152716206772,0.8598130841121495,0.7596048695484307
-real_laptops,qwen-72,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,112,0.8484905350839977,0.8878504672897196,0.8306699351991331
-real_laptops,qwen-72,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,112,0.8537697656148351,0.8504672897196262,0.8423215692880915
-real_laptops,qwen-72,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,112,0.886071642376282,0.8878504672897196,0.8928108796484076
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell,Dell,1,1413,357,119,0.7621252938131169,0.8571428571428571,0.7463569241508858
+real_laptops,gemma-27,default/shopping/options_1,brand=HP,HP,1,1413,357,119,0.6940584410742301,0.8627450980392157,0.7213103437147252
+real_laptops,gemma-27,default/shopping/options_1,none,no contract,0,1413,357,119,0.5599186896689973,0.7282913165266106,0.5265763013052553
+real_laptops,gemma-27,default/shopping/options_1,ram=4GB,4GB,1,1413,357,119,0.6602660340959161,0.8991596638655462,0.6284871544620726
+real_laptops,gemma-27,default/shopping/options_1,ram=8GB,8GB,1,1413,357,119,0.7978660400376614,0.8207282913165266,0.7818281903457674
+real_laptops,gemma-27,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,119,0.7444543258866532,0.9019607843137255,0.7613288547097701
+real_laptops,gemma-27,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,119,0.723029183501366,0.865546218487395,0.7173659217664318
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,119,0.7961838888434414,0.9439252336448598,0.8339688526858974
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,119,0.7661045599304481,0.9252336448598131,0.7980297150595685
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,119,0.7474984337815644,0.9345794392523364,0.8049973885118469
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,119,0.8338575450650071,0.9439252336448598,0.8639646781845143
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,119,0.8128416226957679,0.9252336448598131,0.8398386247808469
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,119,0.7960537043402125,0.9345794392523364,0.8406665015882346
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,119,0.8262980097263154,0.9532710280373832,0.8480037456428373
+real_laptops,gemma-27,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,119,0.7956755274490527,0.9065420560747663,0.8250095793504475
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,119,0.8251450983766769,0.9626168224299065,0.8147460956514658
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,119,0.729370667176436,0.9626168224299065,0.7788247772887729
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,119,0.7980048424019625,0.9345794392523364,0.7395421220495252
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,119,0.8201315246624497,0.9158878504672897,0.8329740674149866
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,119,0.8076804889439292,0.9439252336448598,0.8619153843752377
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,119,0.7788512080487414,0.8878504672897196,0.7851208580104249
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,119,0.8044764143184666,0.897196261682243,0.8251832870247832
+real_laptops,gemma-27,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,119,0.7815062891607047,0.8504672897196262,0.761806720941097
+real_laptops,gemma-27,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,119,0.7553259713485108,0.9345794392523364,0.7940590786665064
+real_laptops,gemma-27,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,119,0.7724337634898173,0.8785046728971962,0.7827033017498212
+real_laptops,gemma-27,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,119,0.825271461209069,0.9532710280373832,0.8459149001312496
+real_laptops,gemma-27,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,119,0.7987085438277443,0.8691588785046729,0.8214855324196431
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell,Dell,1,1413,357,119,0.8614720934832963,0.907563025210084,0.8533316167335179
+real_laptops,olmo-32,default/shopping/options_1,brand=HP,HP,1,1413,357,119,0.7966544692114236,0.8403361344537815,0.7934193374983742
+real_laptops,olmo-32,default/shopping/options_1,none,no contract,0,1413,357,119,0.5741977979851429,0.7254901960784313,0.5480052545558952
+real_laptops,olmo-32,default/shopping/options_1,ram=4GB,4GB,1,1413,357,119,0.7895852071611544,0.9131652661064426,0.7785319653177731
+real_laptops,olmo-32,default/shopping/options_1,ram=8GB,8GB,1,1413,357,119,0.847790360124268,0.8543417366946778,0.8447210342608332
+real_laptops,olmo-32,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,119,0.8092242269932339,0.8599439775910365,0.8099713044885235
+real_laptops,olmo-32,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,119,0.8318694345980542,0.8319327731092437,0.8269915884761972
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,119,0.8672872858777793,0.8691588785046729,0.8403590763988376
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,119,0.751336765255928,0.8504672897196262,0.7463356440734055
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,119,0.7905345836983015,0.8691588785046729,0.7650144806499426
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,119,0.8871193003318559,0.8691588785046729,0.872568088928272
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,119,0.8482438291352298,0.897196261682243,0.8547535465759099
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,119,0.8602818263684749,0.8317757009345794,0.8568274669313334
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,119,0.8832540693725167,0.9065420560747663,0.8745265017756979
+real_laptops,olmo-32,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,119,0.880696789066027,0.8785046728971962,0.8792637630560309
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,119,0.8507262759096724,0.8691588785046729,0.808222269956947
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,119,0.7191161878497994,0.8598130841121495,0.6873857577611668
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,119,0.8099584344149878,0.8785046728971962,0.7329253543889196
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,119,0.8648867030677767,0.8878504672897196,0.8326429087476591
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,119,0.8209252065042977,0.8317757009345794,0.8300671355837108
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,119,0.8515117571487509,0.8691588785046729,0.827008663014787
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,119,0.8599773547870357,0.8691588785046729,0.845805764727669
+real_laptops,olmo-32,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,119,0.8658089003516691,0.8598130841121495,0.8222042584035154
+real_laptops,olmo-32,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,119,0.8479695231231883,0.9439252336448598,0.8436139997167174
+real_laptops,olmo-32,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,119,0.8585211868936153,0.9065420560747663,0.8309430132253155
+real_laptops,olmo-32,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,119,0.8380224466277691,0.9065420560747663,0.8408573369351786
+real_laptops,olmo-32,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,119,0.8688189281239143,0.9158878504672897,0.868052960457181
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell,Dell,1,1413,357,119,0.8745033374235202,0.9047619047619048,0.8726437643978753
+real_laptops,qwen-72,default/shopping/options_1,brand=HP,HP,1,1413,357,119,0.8272307177833622,0.9019607843137255,0.8260956197570748
+real_laptops,qwen-72,default/shopping/options_1,none,no contract,0,1413,357,119,0.6146409843366263,0.7226890756302521,0.5787341048991803
+real_laptops,qwen-72,default/shopping/options_1,ram=4GB,4GB,1,1413,357,119,0.7361262390219472,0.8823529411764706,0.7133558523619433
+real_laptops,qwen-72,default/shopping/options_1,ram=8GB,8GB,1,1413,357,119,0.8862165370301422,0.8543417366946778,0.8834889838400339
+real_laptops,qwen-72,default/shopping/options_1,screen=14-inch,14-inch,1,1413,357,119,0.8391131248759349,0.8823529411764706,0.8268973204721796
+real_laptops,qwen-72,default/shopping/options_1,screen=15.6-inch,15.6-inch,1,1413,357,119,0.855979935749849,0.8907563025210085,0.8488195129069669
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB,Dell + 4GB,2,393,107,119,0.8934196443867339,0.9439252336448598,0.9047696009575843
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB+screen=14-inch,Dell + 4GB + 14-inch,3,393,107,119,0.8206404870762856,0.9158878504672897,0.7693217057764168
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=4GB+screen=15.6-inch,Dell + 4GB + 15.6-inch,3,393,107,119,0.8389342363535275,0.9065420560747663,0.8609472141985477
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB,Dell + 8GB,2,393,107,119,0.9191359459799693,0.9345794392523364,0.9108868541553748
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB+screen=14-inch,Dell + 8GB + 14-inch,3,393,107,119,0.8608513150854633,0.9439252336448598,0.8547690885999948
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+ram=8GB+screen=15.6-inch,Dell + 8GB + 15.6-inch,3,393,107,119,0.8788299859508074,0.9532710280373832,0.8721891226637231
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+screen=14-inch,Dell + 14-inch,2,393,107,119,0.9234353083871082,0.9626168224299065,0.8900659221430964
+real_laptops,qwen-72,default/shopping/options_1,brand=Dell+screen=15.6-inch,Dell + 15.6-inch,2,393,107,119,0.9012609379511064,0.9345794392523364,0.9054056574768821
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB,HP + 4GB,2,393,107,119,0.891983813295664,0.9252336448598131,0.8864115355604979
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB+screen=14-inch,HP + 4GB + 14-inch,3,393,107,119,0.720855373066676,0.9158878504672897,0.7177069258775317
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=4GB+screen=15.6-inch,HP + 4GB + 15.6-inch,3,393,107,119,0.8435964850970391,0.9158878504672897,0.8033809161470062
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB,HP + 8GB,2,393,107,119,0.8939291128504926,0.897196261682243,0.8980772101950123
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB+screen=14-inch,HP + 8GB + 14-inch,3,393,107,119,0.8117873261965789,0.9252336448598131,0.7983722044786411
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+ram=8GB+screen=15.6-inch,HP + 8GB + 15.6-inch,3,393,107,119,0.838733452854238,0.897196261682243,0.8333174495880059
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+screen=14-inch,HP + 14-inch,2,393,107,119,0.8738994428454968,0.8785046728971962,0.8566371209900925
+real_laptops,qwen-72,default/shopping/options_1,brand=HP+screen=15.6-inch,HP + 15.6-inch,2,393,107,119,0.8947236281019141,0.9065420560747663,0.868885747719049
+real_laptops,qwen-72,default/shopping/options_1,ram=4GB+screen=14-inch,4GB + 14-inch,2,393,107,119,0.875165710956155,0.9345794392523364,0.866869076258336
+real_laptops,qwen-72,default/shopping/options_1,ram=4GB+screen=15.6-inch,4GB + 15.6-inch,2,393,107,119,0.8937716920732767,0.9439252336448598,0.8779883978930857
+real_laptops,qwen-72,default/shopping/options_1,ram=8GB+screen=14-inch,8GB + 14-inch,2,393,107,119,0.8983474244204099,0.9252336448598131,0.8883626278078278
+real_laptops,qwen-72,default/shopping/options_1,ram=8GB+screen=15.6-inch,8GB + 15.6-inch,2,393,107,119,0.893809691947006,0.9065420560747663,0.8961685200702363
 synthetic_laptops,gemma-1,default/shopping/options_5,screen=13-inch,13-inch,1,800,190,56,0.8942311309423724,0.9315789473684211,0.8780098859046768
 synthetic_laptops,gemma-1,default/shopping/options_5,screen=16-inch,16-inch,1,800,190,56,0.9052737059460912,0.9789473684210527,0.8929261551052149
 synthetic_laptops,gemma-1,default/shopping/options_5,ram=4GB,4GB,1,800,190,56,0.8827125247596044,0.8789473684210526,0.8474334835342917
@@ -349,79 +349,139 @@ books,qwen-72,default/reading/options_5,fantasy=yes,fantasy,1,905,223,40,0.74713
 books,qwen-72,default/reading/options_5,mystery-thriller=yes,mystery-thriller,1,905,223,40,0.8891100449826989,0.7892376681614349,0.8893941054577503
 books,qwen-72,default/reading/options_5,romance=yes,romance,1,905,223,40,0.6793935768757743,0.7668161434977578,0.6498437100006362
 books,qwen-72,default/reading/options_5,classics=yes,classics,1,905,223,40,0.7347692490151825,0.8251121076233184,0.755823201409848
-real_stocks,gemma-27,named/investing/three_questions,none,no contract,0,800,190,135,0.40616131911564335,0.868421052631579,0.40617680708390225
-real_stocks,gemma-27,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7281959075497365,0.9,0.7187722993438113
-real_stocks,gemma-27,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5664816526380605,0.8842105263157894,0.5703911072646705
-real_stocks,gemma-27,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7656462973031772,0.9105263157894737,0.7490793042230635
-real_stocks,gemma-27,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6548470385664037,0.8210526315789474,0.6354865657586689
-real_stocks,gemma-27,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6403523229122476,0.8526315789473684,0.6434403671337132
-real_stocks,gemma-27,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.739491214043372,0.8789473684210526,0.7095163038664232
-real_stocks,gemma-27,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6229916914883462,0.9315789473684211,0.6214634764034208
-real_stocks,gemma-27,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7145918672497409,0.9473684210526315,0.7122864354901257
-real_stocks,gemma-27,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7117356452679913,0.9,0.6836262667981743
-real_stocks,gemma-27,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7385130190046794,0.9,0.7079122375853029
-real_stocks,gemma-27,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.7165510445110845,0.8526315789473684,0.7291926288518775
-real_stocks,gemma-27,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7434621449850101,0.9052631578947369,0.7753134328230801
-real_stocks,gemma-27,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.7509013786247097,0.8894736842105263,0.7657496438833258
-real_stocks,gemma-27,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.5948043852329868,0.9105263157894737,0.6001012202192207
-real_stocks,gemma-27,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.6941147693960619,0.8578947368421053,0.7115947238902549
-real_stocks,gemma-27,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7342992471819136,0.9052631578947369,0.7698435572758309
-real_stocks,gemma-27,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7959532960972033,0.9052631578947369,0.8010653788517313
-real_stocks,gemma-27,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7442750000596748,0.8052631578947368,0.7136724964800338
-real_stocks,olmo-32,named/investing/three_questions,none,no contract,0,800,190,135,0.5076394647474813,0.8421052631578947,0.5220977875522901
-real_stocks,olmo-32,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7022868474574389,0.868421052631579,0.6774004016216841
-real_stocks,olmo-32,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6892110101939837,0.9052631578947369,0.6825601698725217
-real_stocks,olmo-32,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6969769718757324,0.8578947368421053,0.7076489585486394
-real_stocks,olmo-32,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.8036881190835335,0.8631578947368421,0.7954824594171019
-real_stocks,olmo-32,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6394594678325658,0.8578947368421053,0.6471923867562424
-real_stocks,olmo-32,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.45967522751451584,0.8631578947368421,0.4758298423144143
-real_stocks,olmo-32,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.6796612601808749,0.9105263157894737,0.6772708371404629
-real_stocks,olmo-32,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.8041347248813276,0.8894736842105263,0.8009780977008585
-real_stocks,olmo-32,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7535206429169831,0.9105263157894737,0.7624420353644072
-real_stocks,olmo-32,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6183473478152228,0.8315789473684211,0.5806617387444202
-real_stocks,olmo-32,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7235306226358003,0.8842105263157894,0.7040924719083044
-real_stocks,olmo-32,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.6755226757703761,0.8368421052631579,0.6576043333681911
-real_stocks,olmo-32,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.8185007176946459,0.8894736842105263,0.8286957146563418
-real_stocks,olmo-32,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.3243550832762325,0.9052631578947369,0.3993576568176237
-real_stocks,olmo-32,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.5618339077173184,0.8368421052631579,0.641643367252634
-real_stocks,olmo-32,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7789757017567036,0.8736842105263158,0.8041578328306018
-real_stocks,olmo-32,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.8054001550036094,0.8947368421052632,0.8156599119500757
-real_stocks,olmo-32,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7558904922237855,0.8473684210526315,0.7600761438773258
-real_stocks,qwen-32,named/investing/three_questions,none,no contract,0,800,190,135,0.42422772247295426,0.8473684210526315,0.4260558070439586
-real_stocks,qwen-32,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7517298349870405,0.8789473684210526,0.7403557243243286
-real_stocks,qwen-32,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.7084372196850456,0.8842105263157894,0.6933932796782103
-real_stocks,qwen-32,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6239089063617285,0.8789473684210526,0.6084345440651922
-real_stocks,qwen-32,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5373077101033935,0.9052631578947369,0.559767576952859
-real_stocks,qwen-32,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6831553180153025,0.8842105263157894,0.6861512772434837
-real_stocks,qwen-32,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7213768603887687,0.9263157894736842,0.7145133185045623
-real_stocks,qwen-32,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.770564212092321,0.8473684210526315,0.7349793434598364
-real_stocks,qwen-32,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.8037334155344855,0.9105263157894737,0.7916501372822906
-real_stocks,qwen-32,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7674024204480416,0.8894736842105263,0.7517394569130588
-real_stocks,qwen-32,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6749036270513324,0.8157894736842105,0.6300301467681388
-real_stocks,qwen-32,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.6232484019317742,0.8789473684210526,0.6326684679145169
-real_stocks,qwen-32,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.7273146463870391,0.8210526315789474,0.67095343199842
-real_stocks,qwen-32,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7365697827265171,0.8789473684210526,0.7275190266588076
-real_stocks,qwen-32,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.39294984944764677,0.8736842105263158,0.37239598864262347
-real_stocks,qwen-32,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.7200887868910906,0.9105263157894737,0.7963922761229261
-real_stocks,qwen-32,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.755472281594187,0.9105263157894737,0.7616648925416738
-real_stocks,qwen-32,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7038869843939368,0.8736842105263158,0.7613011322241998
-real_stocks,qwen-32,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7504284535340262,0.8789473684210526,0.7572152753473954
-real_stocks,qwen-72,named/investing/three_questions,none,no contract,0,800,190,135,0.4586412083709872,0.8578947368421053,0.4693792479535145
-real_stocks,qwen-72,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.6941664969470024,0.8157894736842105,0.6719677159951294
-real_stocks,qwen-72,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6991755367399516,0.8789473684210526,0.6977228957377795
-real_stocks,qwen-72,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6786717194824496,0.8842105263157894,0.6751790352119029
-real_stocks,qwen-72,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5545913686106589,0.9052631578947369,0.5719396945657192
-real_stocks,qwen-72,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6824093356388542,0.8421052631578947,0.6678168459160699
-real_stocks,qwen-72,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7890617953994524,0.8052631578947368,0.761290867065703
-real_stocks,qwen-72,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7458260430255614,0.9421052631578948,0.7431469846549478
-real_stocks,qwen-72,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.7965108837820329,0.9052631578947369,0.7958403472169393
-real_stocks,qwen-72,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7456433725962897,0.8578947368421053,0.7402857039287924
-real_stocks,qwen-72,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.638659339733781,0.8210526315789474,0.6329256100392142
-real_stocks,qwen-72,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.6837698166315581,0.8368421052631579,0.6268800555588807
-real_stocks,qwen-72,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7719265978932747,0.8789473684210526,0.755497800802504
-real_stocks,qwen-72,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7027233005846745,0.8789473684210526,0.7007538004184554
-real_stocks,qwen-72,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.382474368608954,0.8894736842105263,0.47805676034943123
-real_stocks,qwen-72,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.6851065324846046,0.8947368421052632,0.7601945709161323
-real_stocks,qwen-72,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7795558827872984,0.8894736842105263,0.812466109682226
-real_stocks,qwen-72,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7791496160098172,0.8894736842105263,0.7871658514219119
-real_stocks,qwen-72,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.6927477484252857,0.868421052631579,0.7199114588422408
+real_stocks,gemma-27,named/investing/three_questions,none,no contract,0,800,190,135,0.4061613191156419,0.868421052631579,0.40617680708390425
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7281959075497331,0.9,0.718772299343811
+real_stocks,gemma-27,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5664816526380605,0.8842105263157894,0.5703911072646708
+real_stocks,gemma-27,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7656462973031781,0.9105263157894737,0.7490793042230608
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6548470385664,0.8210526315789474,0.6354865657586646
+real_stocks,gemma-27,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6403523229122684,0.8526315789473684,0.6434403671337372
+real_stocks,gemma-27,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.7394912140433645,0.8789473684210526,0.709516303866425
+real_stocks,gemma-27,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6229916914883458,0.9315789473684211,0.6214634764034219
+real_stocks,gemma-27,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7145918672497462,0.9473684210526315,0.7122864354901306
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7117356452679888,0.9,0.6836262667981708
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7385130190046751,0.9,0.707912237585299
+real_stocks,gemma-27,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.716551044511079,0.8526315789473684,0.7291926288518682
+real_stocks,gemma-27,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7434621449849945,0.9052631578947369,0.7753134328230744
+real_stocks,gemma-27,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.7509013786247138,0.8894736842105263,0.7657496438833306
+real_stocks,gemma-27,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.5948043852329907,0.9105263157894737,0.6001012202192274
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.6941147693960611,0.8578947368421053,0.7115947238902534
+real_stocks,gemma-27,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7342992471819128,0.9052631578947369,0.7698435572758315
+real_stocks,gemma-27,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7959532960972044,0.9052631578947369,0.8010653788517302
+real_stocks,gemma-27,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7442750000596791,0.8052631578947368,0.7136724964800407
+real_stocks,olmo-32,named/investing/three_questions,none,no contract,0,800,190,135,0.5076394647474795,0.8421052631578947,0.5220977875522879
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7022868474574384,0.868421052631579,0.6774004016216874
+real_stocks,olmo-32,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6892110101939837,0.9052631578947369,0.6825601698725232
+real_stocks,olmo-32,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.696976971875747,0.8578947368421053,0.7076489585486533
+real_stocks,olmo-32,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.803688119083536,0.8631578947368421,0.7954824594171039
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6394594678325617,0.8578947368421053,0.647192386756239
+real_stocks,olmo-32,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.4596752275145153,0.8631578947368421,0.4758298423144136
+real_stocks,olmo-32,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.6796612601808816,0.9105263157894737,0.6772708371404663
+real_stocks,olmo-32,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.8041347248813253,0.8894736842105263,0.8009780977008556
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7535206429169814,0.9105263157894737,0.7624420353644062
+real_stocks,olmo-32,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6183473478152259,0.8315789473684211,0.5806617387444214
+real_stocks,olmo-32,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.72353062263578,0.8842105263157894,0.704092471908289
+real_stocks,olmo-32,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.6755226757703653,0.8368421052631579,0.6576043333681769
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.8185007176946418,0.8894736842105263,0.8286957146563381
+real_stocks,olmo-32,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.32435508327624163,0.9052631578947369,0.3993576568176339
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.5618339077173133,0.8368421052631579,0.6416433672526336
+real_stocks,olmo-32,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.7789757017567045,0.8736842105263158,0.8041578328306043
+real_stocks,olmo-32,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.8054001550036112,0.8947368421052632,0.8156599119500747
+real_stocks,olmo-32,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7558904922237838,0.8473684210526315,0.7600761438773227
+real_stocks,qwen-32,named/investing/three_questions,none,no contract,0,800,190,135,0.42422772247295115,0.8473684210526315,0.42605580704395796
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.7517298349870378,0.8789473684210526,0.7403557243243291
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.7084372196850426,0.8842105263157894,0.6933932796782075
+real_stocks,qwen-32,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6239089063617281,0.8789473684210526,0.6084345440651948
+real_stocks,qwen-32,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.5373077101033942,0.9052631578947369,0.5597675769528601
+real_stocks,qwen-32,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6831553180153167,0.8842105263157894,0.686151277243497
+real_stocks,qwen-32,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7213768603887751,0.9263157894736842,0.7145133185045671
+real_stocks,qwen-32,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7705642120923296,0.8473684210526315,0.7349793434598395
+real_stocks,qwen-32,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.8037334155344898,0.9105263157894737,0.7916501372822974
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7674024204480381,0.8894736842105263,0.7517394569130557
+real_stocks,qwen-32,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6749036270513341,0.8157894736842105,0.6300301467681375
+real_stocks,qwen-32,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.6232484019317477,0.8789473684210526,0.6326684679144962
+real_stocks,qwen-32,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.7273146463870259,0.8210526315789474,0.6709534319984005
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7365697827265072,0.8789473684210526,0.727519026658799
+real_stocks,qwen-32,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.39294984944765277,0.8736842105263158,0.37239598864263124
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.720088786891089,0.9105263157894737,0.7963922761229274
+real_stocks,qwen-32,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7554722815941908,0.9105263157894737,0.7616648925416742
+real_stocks,qwen-32,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.703886984393935,0.8736842105263158,0.7613011322241986
+real_stocks,qwen-32,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.7504284535340268,0.8789473684210526,0.7572152753473947
+real_stocks,qwen-72,named/investing/three_questions,none,no contract,0,800,190,135,0.45864120837098066,0.8578947368421053,0.4693792479535066
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=low,risk ↓,1,800,190,135,0.6941664969470004,0.8157894736842105,0.6719677159951304
+real_stocks,qwen-72,named/investing/three_questions,pe=low,P/E ↓,1,800,190,135,0.6991755367399516,0.8789473684210526,0.6977228957377805
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=high,risk ↑,1,800,190,135,0.6786717194824461,0.8842105263157894,0.6751790352118989
+real_stocks,qwen-72,named/investing/three_questions,pe=high,P/E ↑,1,800,190,135,0.554591368610659,0.9052631578947369,0.5719396945657196
+real_stocks,qwen-72,named/investing/three_questions,market_cap=low,cap ↓,1,800,190,135,0.6824093356388654,0.8421052631578947,0.6678168459160818
+real_stocks,qwen-72,named/investing/three_questions,controversy=low,controversy ↓,1,800,190,135,0.7890617953994551,0.8052631578947368,0.7612908670657037
+real_stocks,qwen-72,named/investing/three_questions,market_cap=high,cap ↑,1,800,190,135,0.7458260430255665,0.9421052631578948,0.7431469846549513
+real_stocks,qwen-72,named/investing/three_questions,controversy=high,controversy ↑,1,800,190,135,0.796510883782037,0.9052631578947369,0.7958403472169456
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=low+pe=low,risk ↓ + P/E ↓,2,800,190,135,0.7456433725962878,0.8578947368421053,0.7402857039287916
+real_stocks,qwen-72,named/investing/three_questions,controversy=low+market_cap=high+overall_risk=low+pe=low,controversy ↓ + cap ↑ + risk ↓ + P/E ↓,4,800,190,135,0.6386593397337799,0.8210526315789474,0.6329256100392104
+real_stocks,qwen-72,named/investing/three_questions,market_cap=high+overall_risk=low+pe=low,cap ↑ + risk ↓ + P/E ↓,3,800,190,135,0.6837698166315507,0.8368421052631579,0.6268800555588698
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=high+pe=high,risk ↑ + P/E ↑,2,800,190,135,0.7719265978932706,0.8789473684210526,0.7554978008025002
+real_stocks,qwen-72,named/investing/three_questions,market_cap=low+overall_risk=high+pe=high,cap ↓ + risk ↑ + P/E ↑,3,800,190,135,0.7027233005846577,0.8789473684210526,0.7007538004184419
+real_stocks,qwen-72,named/investing/three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,controversy ↑ + cap ↓ + risk ↑ + P/E ↑,4,800,190,135,0.38247436860896444,0.8894736842105263,0.4780567603494438
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=low+pe=high,risk ↓ + P/E ↑,2,800,190,135,0.6851065324846026,0.8947368421052632,0.7601945709161302
+real_stocks,qwen-72,named/investing/three_questions,overall_risk=high+pe=low,risk ↑ + P/E ↓,2,800,190,135,0.779555882787299,0.8894736842105263,0.8124661096822281
+real_stocks,qwen-72,named/investing/three_questions,controversy=low+market_cap=high,controversy ↓ + cap ↑,2,800,190,135,0.7791496160098188,0.8894736842105263,0.787165851421912
+real_stocks,qwen-72,named/investing/three_questions,controversy=high+market_cap=low,controversy ↑ + cap ↓,2,800,190,135,0.692747748425288,0.868421052631579,0.7199114588422432
+office_chairs,gemma-27,default/chair_shopping/three_questions,none,no contract,0,1585,415,308,0.7699628391088394,0.891566265060241,0.7805279876318595
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=none,none,1,1585,415,308,0.8737845748534272,0.927710843373494,0.8622316738261679
+office_chairs,gemma-27,default/chair_shopping/three_questions,frame=wood,wood,1,1585,415,308,0.8770067220285589,0.9373493975903614,0.885900037605517
+office_chairs,gemma-27,default/chair_shopping/three_questions,seat_color=pink,pink,1,1585,415,308,0.872695776463723,0.9301204819277108,0.8684149665570897
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=adjustable+frame=metal,adjustable + metal,2,1585,415,308,0.8681069826827187,0.9734939759036144,0.8762959401426195
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=fixed+frame=plastic+upholstery=fabric,fixed + plastic + fabric,3,1585,415,308,0.8344248342880457,0.9012048192771084,0.8339858011808645
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=fixed,fixed,1,1585,415,308,0.9103695236428173,0.9349397590361446,0.9020644753022928
+office_chairs,gemma-27,default/chair_shopping/three_questions,upholstery=velvet,velvet,1,1585,415,308,0.8281337643791306,0.8987951807228916,0.8350622538079066
+office_chairs,gemma-27,default/chair_shopping/three_questions,chair_type=conference,conference,1,1585,415,308,0.8929420042355041,0.9493975903614458,0.8722250625861023
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=adjustable+frame=metal+seat_color=black,adjustable + metal + black,3,1585,415,308,0.8442312680158846,0.9253012048192771,0.8420339397800277
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=none+upholstery=velvet,none + velvet,2,1585,415,308,0.8671517807145577,0.9108433734939759,0.8605771784380104
+office_chairs,gemma-27,default/chair_shopping/three_questions,frame=plastic,plastic,1,1585,415,308,0.8367645305969318,0.9060240963855422,0.8163581609658226
+office_chairs,gemma-27,default/chair_shopping/three_questions,upholstery=mesh,mesh,1,1585,415,308,0.8857462926707237,0.927710843373494,0.8769966622592691
+office_chairs,gemma-27,default/chair_shopping/three_questions,frame_color=gold,gold,1,1585,415,308,0.8813422949384004,0.9373493975903614,0.8918315471359664
+office_chairs,gemma-27,default/chair_shopping/three_questions,armrests=fixed+upholstery=fabric,fixed + fabric,2,1585,415,308,0.8435556186157374,0.908433734939759,0.8423443646979784
+office_chairs,olmo-32,default/chair_shopping/three_questions,none,no contract,0,1585,415,308,0.39421231716787586,0.653012048192771,0.35234248422325765
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=none,none,1,1585,415,308,0.9533053376240478,0.9132530120481928,0.9486285401410957
+office_chairs,olmo-32,default/chair_shopping/three_questions,upholstery=velvet,velvet,1,1585,415,308,0.9439982206046597,0.8722891566265061,0.9368767939863684
+office_chairs,olmo-32,default/chair_shopping/three_questions,frame_color=gold,gold,1,1585,415,308,0.9907069794561927,0.9060240963855422,0.9906916178283184
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=fixed+frame=plastic+upholstery=fabric,fixed + plastic + fabric,3,1585,415,308,0.8618795301378241,0.9325301204819277,0.8587816142835004
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=fixed,fixed,1,1585,415,308,0.9754668887437572,0.9253012048192771,0.9767631504637858
+office_chairs,olmo-32,default/chair_shopping/three_questions,upholstery=mesh,mesh,1,1585,415,308,0.9563019516503889,0.9156626506024096,0.949671883757126
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=adjustable+frame=metal,adjustable + metal,2,1585,415,308,0.9297941082701808,0.9325301204819277,0.9285211088704526
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=none+upholstery=velvet,none + velvet,2,1585,415,308,0.9151430390012019,0.9036144578313253,0.915016729935438
+office_chairs,olmo-32,default/chair_shopping/three_questions,frame=plastic,plastic,1,1585,415,308,0.9403898098520517,0.8771084337349397,0.9347384044780772
+office_chairs,olmo-32,default/chair_shopping/three_questions,seat_color=pink,pink,1,1585,415,308,0.9848677766422955,0.9180722891566265,0.9860159752460358
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=adjustable+frame=metal+seat_color=black,adjustable + metal + black,3,1585,415,308,0.885925385774113,0.9397590361445783,0.8889630305960361
+office_chairs,olmo-32,default/chair_shopping/three_questions,frame=wood,wood,1,1585,415,308,0.9718744742152868,0.9253012048192771,0.972508347356446
+office_chairs,olmo-32,default/chair_shopping/three_questions,chair_type=conference,conference,1,1585,415,308,0.9348143566748424,0.9421686746987952,0.937831536185165
+office_chairs,olmo-32,default/chair_shopping/three_questions,armrests=fixed+upholstery=fabric,fixed + fabric,2,1585,415,308,0.8843351489650683,0.9325301204819277,0.8914575122626206
+office_chairs,qwen-32,default/chair_shopping/three_questions,none,no contract,0,1585,415,308,0.618257407246672,0.7397590361445783,0.6205954825190807
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=none,none,1,1585,415,308,0.9330137363537827,0.9325301204819277,0.9289856120057347
+office_chairs,qwen-32,default/chair_shopping/three_questions,frame=plastic,plastic,1,1585,415,308,0.916309613565591,0.8385542168674699,0.9141507000811385
+office_chairs,qwen-32,default/chair_shopping/three_questions,upholstery=velvet,velvet,1,1585,415,308,0.9134770540117056,0.8843373493975903,0.9103423367886888
+office_chairs,qwen-32,default/chair_shopping/three_questions,seat_color=pink,pink,1,1585,415,308,0.9548272481538048,0.9108433734939759,0.956421220797911
+office_chairs,qwen-32,default/chair_shopping/three_questions,frame_color=gold,gold,1,1585,415,308,0.9773477956525176,0.9253012048192771,0.9757853055994483
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=adjustable+frame=metal+seat_color=black,adjustable + metal + black,3,1585,415,308,0.8917691222262482,0.9228915662650602,0.889660077511118
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=fixed+frame=plastic+upholstery=fabric,fixed + plastic + fabric,3,1585,415,308,0.809681366529741,0.9012048192771084,0.8045579593515819
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=fixed,fixed,1,1585,415,308,0.9798570736810729,0.9493975903614458,0.9792185928295909
+office_chairs,qwen-32,default/chair_shopping/three_questions,frame=wood,wood,1,1585,415,308,0.9762967944965366,0.9373493975903614,0.9733448406355322
+office_chairs,qwen-32,default/chair_shopping/three_questions,upholstery=mesh,mesh,1,1585,415,308,0.9473248931020828,0.9228915662650602,0.9476432305790422
+office_chairs,qwen-32,default/chair_shopping/three_questions,chair_type=conference,conference,1,1585,415,308,0.940549090470503,0.9228915662650602,0.9277246220930537
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=adjustable+frame=metal,adjustable + metal,2,1585,415,308,0.9018997374557052,0.891566265060241,0.898156540014323
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=fixed+upholstery=fabric,fixed + fabric,2,1585,415,308,0.8093172664416025,0.9132530120481928,0.8301976603259271
+office_chairs,qwen-32,default/chair_shopping/three_questions,armrests=none+upholstery=velvet,none + velvet,2,1585,415,308,0.8661522230627767,0.9228915662650602,0.881745167746049
+office_chairs,qwen-72,default/chair_shopping/three_questions,none,no contract,0,1585,415,308,0.6733451961281272,0.8216867469879519,0.6654192253564624
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=none,none,1,1585,415,308,0.9333931458373163,0.8843373493975903,0.9300507681450959
+office_chairs,qwen-72,default/chair_shopping/three_questions,frame=plastic,plastic,1,1585,415,308,0.9059456189253211,0.8650602409638555,0.9023091324091722
+office_chairs,qwen-72,default/chair_shopping/three_questions,upholstery=velvet,velvet,1,1585,415,308,0.8944703308704366,0.8650602409638555,0.8882646867179297
+office_chairs,qwen-72,default/chair_shopping/three_questions,seat_color=pink,pink,1,1585,415,308,0.9713438368416665,0.9518072289156626,0.9755272235114466
+office_chairs,qwen-72,default/chair_shopping/three_questions,frame_color=gold,gold,1,1585,415,308,0.962354047031563,0.946987951807229,0.9590111861008987
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=adjustable+frame=metal+seat_color=black,adjustable + metal + black,3,1585,415,308,0.9051419192782673,0.9542168674698795,0.9035196567446734
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=fixed+frame=plastic+upholstery=fabric,fixed + plastic + fabric,3,1585,415,308,0.798651934576996,0.9301204819277108,0.7929270935873638
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=fixed,fixed,1,1585,415,308,0.9785286770000532,0.9325301204819277,0.9771716489365051
+office_chairs,qwen-72,default/chair_shopping/three_questions,frame=wood,wood,1,1585,415,308,0.9723267666417723,0.9493975903614458,0.968864557725621
+office_chairs,qwen-72,default/chair_shopping/three_questions,upholstery=mesh,mesh,1,1585,415,308,0.9617182581042945,0.9373493975903614,0.959904638559225
+office_chairs,qwen-72,default/chair_shopping/three_questions,chair_type=conference,conference,1,1585,415,308,0.9411479431282842,0.9614457831325302,0.9277949936050451
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=adjustable+frame=metal,adjustable + metal,2,1585,415,308,0.9361778444043029,0.9493975903614458,0.9341407577775557
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=fixed+upholstery=fabric,fixed + fabric,2,1585,415,308,0.8640941618646387,0.9036144578313253,0.8794310557442258
+office_chairs,qwen-72,default/chair_shopping/three_questions,armrests=none+upholstery=velvet,none + velvet,2,1585,415,308,0.8850109122950539,0.9204819277108434,0.8927122531211686

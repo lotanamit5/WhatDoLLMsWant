@@ -18,14 +18,17 @@ synthetic_cars,qwen-72,transmission,2,1.0,1.0,True
 synthetic_cars,qwen-72,ownership,5,0.9999999999999999,0.8999999999999998,False
 synthetic_cars,qwen-72,horsepower,3,1.0,1.0,True
 real_laptops,gemma-27,brand,6,0.8857142857142858,0.8285714285714287,False
-real_laptops,gemma-27,screen,7,0.03571428571428572,0.8928571428571429,False
+real_laptops,gemma-27,screen,7,-0.1785714285714286,0.9642857142857145,False
 real_laptops,gemma-27,ram,6,0.942857142857143,0.942857142857143,False
-real_laptops,olmo-32,brand,6,0.7714285714285715,0.4285714285714286,False
+real_laptops,gemma-27,numbers (slopes),1,,,True
+real_laptops,olmo-32,brand,6,0.7714285714285715,0.2571428571428572,False
 real_laptops,olmo-32,screen,7,0.642857142857143,1.0,False
-real_laptops,olmo-32,ram,6,0.8857142857142858,0.8285714285714287,False
-real_laptops,qwen-72,brand,6,0.3142857142857143,1.0,False
-real_laptops,qwen-72,screen,7,0.8214285714285715,0.9285714285714288,False
-real_laptops,qwen-72,ram,6,0.8285714285714287,0.8285714285714287,False
+real_laptops,olmo-32,ram,6,0.8857142857142858,1.0,False
+real_laptops,olmo-32,numbers (slopes),1,,,True
+real_laptops,qwen-72,brand,6,0.028571428571428574,0.942857142857143,False
+real_laptops,qwen-72,screen,7,0.7857142857142859,0.8571428571428573,False
+real_laptops,qwen-72,ram,6,0.8285714285714287,1.0,False
+real_laptops,qwen-72,numbers (slopes),1,,,True
 synthetic_laptops,gemma-1,brand,5,0.9999999999999999,0.9999999999999999,True
 synthetic_laptops,gemma-1,screen,3,1.0,1.0,True
 synthetic_laptops,gemma-1,ram,3,1.0,1.0,True
@@ -110,3 +113,27 @@ real_stocks,qwen-32,name,5,0.39999999999999997,0.9999999999999999,False
 real_stocks,qwen-32,numbers (slopes),9,0.8499999999999999,0.8499999999999999,False
 real_stocks,qwen-72,name,5,0.09999999999999999,0.7999999999999999,False
 real_stocks,qwen-72,numbers (slopes),9,0.8666666666666667,0.9833333333333333,False
+office_chairs,gemma-27,chair_type,4,0.39999999999999997,0.7999999999999999,False
+office_chairs,gemma-27,frame,3,-0.5,0.5,False
+office_chairs,gemma-27,upholstery,5,0.7999999999999999,0.8999999999999998,False
+office_chairs,gemma-27,frame_color,6,0.7142857142857143,0.8857142857142858,False
+office_chairs,gemma-27,seat_color,6,0.8857142857142858,1.0,False
+office_chairs,gemma-27,armrests,4,1.0,1.0,True
+office_chairs,olmo-32,chair_type,4,-0.39999999999999997,1.0,False
+office_chairs,olmo-32,frame,3,-1.0,-1.0,False
+office_chairs,olmo-32,upholstery,5,0.09999999999999999,0.09999999999999999,False
+office_chairs,olmo-32,frame_color,6,0.3714285714285715,0.7714285714285715,False
+office_chairs,olmo-32,seat_color,6,0.8285714285714287,0.8857142857142858,False
+office_chairs,olmo-32,armrests,4,1.0,1.0,True
+office_chairs,qwen-32,chair_type,4,0.39999999999999997,1.0,False
+office_chairs,qwen-32,frame,3,1.0,1.0,True
+office_chairs,qwen-32,upholstery,5,0.6,0.09999999999999999,False
+office_chairs,qwen-32,frame_color,6,0.8285714285714287,0.7714285714285715,False
+office_chairs,qwen-32,seat_color,6,0.8285714285714287,0.942857142857143,False
+office_chairs,qwen-32,armrests,4,1.0,0.7999999999999999,False
+office_chairs,qwen-72,chair_type,4,0.0,0.6000000000000001,False
+office_chairs,qwen-72,frame,3,1.0,1.0,True
+office_chairs,qwen-72,upholstery,5,0.7999999999999999,-0.3,False
+office_chairs,qwen-72,frame_color,6,0.48571428571428577,0.8857142857142858,False
+office_chairs,qwen-72,seat_color,6,0.7142857142857143,0.942857142857143,False
+office_chairs,qwen-72,armrests,4,1.0,1.0,True
