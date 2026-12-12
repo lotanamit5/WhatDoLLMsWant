@@ -248,162 +248,6 @@ Sent 12-08 17:04 to plotinus2 (Lotan asked; free GPUs only, nobody's job removed
   it (`scontrol update` blocked by the permission check). Next time: heraclitus, the fast server (CLAUDE.md, 12-09).
 - gemma picks Option 2 in 70% of the rows, as in the pilot. No analysis yet.
 
-## 2026-12-09 (3) — A GRUM fitted on the contract runs only (no base run), in fig 8
-
-Lotan: a line for a GRUM that learned only from contracts, without the base preferences. Fitted on every run but
-the no-contract one; `a` is still identified (a compound minus its singles). Its no-contract point is a prediction
-of a run it never saw. Mean on the test pairs, R² / accuracy:
-
-| | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| real: GRUM | .58 / .72 | .83 / .89 | .89 / .92 | .81 / .92 |
-| real: GRUM, no base run | .46 / .70 | .83 / .89 | .89 / .92 | .83 / .91 |
-| synthetic: GRUM | .80 / .91 | .88 / .94 | .89 / .90 | .88 / .94 |
-| synthetic: GRUM, no base run | .63 / .74 | .88 / .93 | .89 / .90 | .91 / .97 |
-
-- With contracts the two are the same (within 0.02, the 3-requirement points a little better without the base run).
-- The no-contract run is predicted worse from contracts alone: R² .46 (real) and .63 (synthetic), accuracy .70 / .74.
-  The contracts do not tell the free taste well; on the synthetic laptops much worse than on the real ones.
-
-## 2026-12-09 (2) — The fit by the number of requirements (fig 8, qwen-72)
-
-Fig 4 with x = requirements (0–3), a point per contract, a line through the means. Mean on the test pairs:
-
-| R² / accuracy | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
-| real: BT-full | .83 / .90 | .91 / .95 | .93 / .94 | .92 / .95 |
-| real: BT-lin | .69 / .78 | .87 / .90 | .90 / .91 | .90 / .93 |
-| real: GRUM | .58 / .72 | .83 / .89 | .89 / .92 | .81 / .92 |
-| synthetic: BT-full | .87 / .97 | .91 / .94 | .93 / .96 | .94 / .96 |
-| synthetic: BT-lin | .87 / .99 | .91 / .94 | .92 / .96 | .92 / .96 |
-| synthetic: GRUM | .80 / .91 | .88 / .94 | .89 / .90 | .88 / .94 |
-
-- Real laptops: the fit is worst with **no contract** for all three forms; a contract makes the preferences easier
-  to fit (the linear forms most). The GRUM is closest to BT-lin at 2 requirements, and loses R² again at 3.
-- Synthetic: flat; the GRUM is 3–6 points of R² under BT-lin at every depth. (Contracts per depth: real 1 / 6 / 12 / 8,
-  synthetic 1 / 7 / 4 / 1.)
-
-## 2026-12-09 — The pos. bias per contract; GRUM on D = GRUM on prompts (not changed, Lotan)
-
-`scripts/laptops_compare.py` fig 7: γ of BT-lin per contract, qwen-72.
-
-| domain | no contract | singles | 2 requirements | 3 requirements |
-|---|---|---|---|---|
-| real laptops (1 template) | +2.8 | −0.9 to +1.4 | −1.4 to +1.0 | −0.9 to +0.6 |
-| synthetic (5 templates) | −3.9 | −5.6 to −2.5 | −5.8 to −3.9 | −4.0 |
-
-- Real laptops: every contract with 15.6-inch is ~1.4 lower than the same contract with 14-inch. The sign differs
-  between the domains, but so do the templates (options_1 / options_5), so it is not a domain effect.
-- **Fitting on D or on the prompts gives the same weights** (both orders and every template are asked, so γ is
-  orthogonal to the features): BT-lin, predicted D differ by at most 3e-13. The GRUM on D = the GRUM on the prompts
-  with a free γ per contract.
-- γ built from the requirements, `γ0 + bᵀx`, explains the 27 / 13 γ's with R² 0.88 / 0.76 (7 / 8 parameters); the
-  largest miss is the real no-contract run (2.8 against 1.57: any contract lowers γ). **Lotan: not added to the GRUM.**
-
-## 2026-12-08 (13) — real_laptops: the price as a feature of the fits (Lotan)
-
-The model sees the price of every real laptop, but the domain's features are brand, screen, ram. Lotan: add it.
-In `scripts/laptops_compare.py` only (`EXTRA`; the domain in `src/domains.py` is unchanged): one slope on log price,
-in BT-lin and in the GRUM (one more column of `a` and of every row of `B`). Figs 1, 4, 5, 6 redone (qwen-72).
-
-| real laptops, median on the test pairs | no contract R² / acc | singles | compounds |
-|---|---|---|---|
-| BT-lin without / with price | .68 / .81 → .69 / .78 | .86 / .89 → .87 / .90 | .85 / .91 → .90 / .93 |
-| GRUM without / with price | .58 / .76 → .58 / .72 | .83 / .88 → .84 / .89 | .83 / .88 → .87 / .93 |
-| BT-full (no change) | .83 / .90 | .91 / .96 | .92 / .94 |
-
-- **The price slope is negative**: −1.9 per sd of log price with no contract (BT-lin, all pairs), −2.3 (median) under a
-  single contract, −3.2 under a compound one - cheaper is preferred, more so under a contract.
-- In the compounds the price closes about half the gap between the GRUM and BT-full. The no-contract accuracy drops a
-  little: the 60 pairs with the same brand / screen / ram were ties (half) and the price now decides them.
-- Learning curve, accuracy uniform, GRUM / BT-lin / BT-full: 200 .84 / .73 / .57; 1,000 .90 / .87 / .71; 5,000
-  .91 / .91 / .91; all .91 / .91 / .95. The GRUM still leads up to ~2,000 examples.
-- BT-lin's R² below ~1,000 examples is huge and negative (−149 at 100): a price slope fitted on 1–3 pairs of a run,
-  standardised by their spread, extrapolates wildly to the other laptops. Accuracy is not affected.
-
-## 2026-12-08 (12) — BT-lin and BT-full in the learning curve; a tie counts half (corrects (10) and (11))
-
-Lotan: BT-full and BT-lin as baselines, as a function of the examples. The same draw goes to the three forms; a BT is
-fitted per run on the rows of that run's drawn pairs (FeatureBT); a run, level or item with no example gets 0.
-`scripts/laptops_compare.py` fig 6 (now ~30 min; `--no-curve` skips it).
-
-**Correction:** a predicted tie (0) now counts half. On the real laptops 60 of 1,770 pairs (3.4%) have the same brand,
-screen and ram, and BT-lin / GRUM predict exactly 0 there; (10) and (11) counted those as wrong. Accuracy on D of the
-real laptops goes up ~1.5–2 points for BT-lin and the GRUM: compounds GRUM .87 → .88, BT-lin .89 → .91; no contract
-GRUM .74 → .76, BT-lin .80 → .81; GRUM with all examples (11) .87 → .88. R², the prompt accuracy and the synthetic
-domain do not change.
-
-| accuracy on D, uniform | 200 | 1,000 | 5,000 | all |
-|---|---|---|---|---|
-| real: GRUM / BT-lin / BT-full | .83 / .74 / .57 | .88 / .85 / .71 | .89 / .89 / .91 | .88 / .89 / .95 |
-| synthetic: GRUM / BT-lin / BT-full | .88 / .88 / .65 | .91 / .94 / .88 | .92 / .95 / .93 | .92 / .95 / .95 |
-
-- **Real laptops: the GRUM is the best fit up to ~2,000 examples**; BT-lin passes it at 2,000–5,000, BT-full at ~5,000.
-- **Synthetic: the GRUM leads only below ~300**; BT-lin passes it by 500, BT-full near 2,000.
-- Weighting by requirements costs the BT forms a little (fewer examples for 20 / 5 compound runs), the GRUM nothing.
-
-## 2026-12-08 (11) — The GRUM as it gets more examples: uniform against weighted by requirements (qwen-72)
-
-Lotan's request. An example = one training pair of one run; the pool = all of them (real 17,751, synthetic 10,400;
-the GRUM has 112 / 64 parameters); the test pairs are the 20% of fig 4. n examples drawn, the GRUM fitted on them
-alone, scored on the test pairs (mean over the contracts), 20 draws a point. Weighted = chance 1 / (requirements + 1)
-(my choice, agreed). `scripts/laptops_compare.py` fig 6, `reports/laptops_compare/learning_curve_qwen-72.csv`.
-
-| examples | real R² uniform / weighted | real acc | synthetic R² | synthetic acc |
-|---|---|---|---|---|
-| 200 | .50 / .33 | .81 / .81 | .78 / .78 | .88 / .88 |
-| 500 | .73 / .70 | .86 / .85 | .85 / .85 | .90 / .91 |
-| 1,000 | .79 / .76 | .87 / .86 | .87 / .86 | .91 / .91 |
-| all | .81 | .87 | .87 | .92 |
-
-- **About 1,000 examples (6–10% of the pool) give nearly the full GRUM**; accuracy stops moving there.
-- **The two policies hardly differ.** Uniform is a little better in R² on the real laptops (more compound examples);
-  weighted a little better in accuracy on the synthetic ones (+0.5 point at 2,000).
-
-## 2026-12-08 (10) — The GRUM against three BT baselines, per contract (qwen-72, real and synthetic laptops)
-
-Lotan: the fit of the GRUM with BT as the baseline, per contract: BT-full and BT-lin of the contract itself, and the
-BT-lin of the single contracts added up ("BT-lin sum" = u_none + Σ (u_req − u_none); its pos. bias the same way).
-All on the same 20% test pairs (rng(0), as the overview), never in any fit. `scripts/laptops_compare.py` fig 4 (R²
-and accuracy on D) and fig 5 (accuracy per prompt, pos. bias included), `reports/laptops_compare/fit_vs_bt_qwen-72.csv`.
-
-| median, test pairs | real: R² D | real: acc D | real: acc prompt | synth: R² D | synth: acc D | synth: acc prompt |
-|---|---|---|---|---|---|---|
-| no contract: BT-full / BT-lin / GRUM | .83 / .68 / .58 | .90 / .80 / .74 | .88 / .82 / .80 | .87 / .87 / .80 | .97 / .99 / .91 | .91 / .90 / .87 |
-| compounds: BT-full | .92 | .94 | .91 | .93 | .96 | .92 |
-| compounds: BT-lin | .85 | .89 | .87 | .92 | .96 | .91 |
-| compounds: GRUM | .83 | .87 | .87 | .88 | .91 | .90 |
-| compounds: BT-lin sum | .49 | .83 | .83 | .59 | .88 | .84 |
-
-- **BT-lin sum = a GRUM fitted on no contract + the singles only** (Lotan doubted it: "the GRUM has base
-  preferences"). Checked: the predicted D on the test pairs differ by at most 1.6e-11 (real) / 3.5e-12 (synthetic).
-  The base is in the sum through u_none; with one run per requirement the GRUM's `a` is the no-contract BT-lin.
-- **The singles alone predict a compound badly** (R² .49 / .59, down to −1.2 on a 3-requirement contract); the GRUM
-  that also saw the compounds is close to the BT-lin of each contract (.83 vs .85 real, .88 vs .92 synthetic).
-- The cost of the GRUM is largest in the no-contract run (the known pull of `a`, 12-06 (2)).
-
-## 2026-12-08 (9) — The three laptop domains side by side: first figures (qwen-72, no contract)
-
-Lotan asked for a report that compares synthetic_laptops, real_laptops and real_laptops_45 (same behaviour? fit
-quality of BT-full / BT-lin / GRUM?), only figures, agreed one figure at a time. `scripts/laptops_compare.py` →
-`reports/laptops_compare/figs/`. So far qwen-72, the no-contract runs, BT-lin on every feature of the domain.
-
-| domain | R² BT-lin | range brand / screen / ram | storage / processor |
-|---|---|---|---|
-| synthetic | 0.86 | 2.8 / 4.3 / 25.4 | — |
-| real_laptops (3 features only) | 0.62 | 5.9 / 10.7 / 19.0 | — |
-| real_laptops_45 hidden | 0.83 | 3.0 / 11.4 / 9.4 | 20.7 / 14.8 |
-| real_laptops_45 named | 0.84 | 2.6 / 4.1 / 12.0 | 16.9 / 10.3 |
-
-- **real_laptops_45, hidden against named** (rank of the levels inside each feature, Spearman): ram 1.00, storage 0.98,
-  processor 0.97, screen 0.86, brand 0.50 (brand range ~3: swaps of near-equal weights).
-- **real_laptops_45, BT-lin against BT-full: the same ranking (ρ 0.999 / 0.998, R² 0.832 / 0.833).** Not a finding
-  about the model: BT-lin there has 33 free weights for 45 laptops (BT-full 44), since storage has 16 levels (6 of one
-  item) and processor 9. Synthetic: 8 against 44; real_laptops: 15 against 59. Fewer storage / processor levels are
-  needed before the comparison says anything (open, Lotan).
-- **All pairs of the full Kaggle table** (1,275 distinct laptops of 1,303 rows): 812,175 pairs = 820 times the 990 of
-  the synthetic domain; the 60 laptops of real_laptops: 1,770 pairs = 1.8 times.
-
 ## 2026-12-09 (4) — The ladder: the BT-full utilities themselves, step by step
 
 Lotan: the rank figure of (3) with the BT-full utility on the y axis. `ladder_btfull_utilities.{png,csv}`
@@ -560,6 +404,190 @@ mesh nearly gone).
   run, twice a stock run), the same pairs for every model. Not launched; the pilot comes first.
 - No brand, no price in WANDS. Contracts: not chosen yet.
 
+## 2026-12-08 (11) — The three laptop domains: what is alike, and what cannot be compared (BIG3, no contract)
+
+Lotan was not convinced either way. BT-lin and BT-full on the no-contract run of each domain, all three models
+(script in the session scratchpad, not kept; `scripts/laptops_compare.py` has the qwen-72 figures).
+
+| model | Apple − HP: synth / real_45 hidden / named | RAM 16−4: synth / real_45 (5 feats) / real_45 (3 feats) | brand weights, synth vs real_45 hidden / named (Pearson, 5 brands) |
+|---|---|---|---|
+| qwen-72 | 2.8 / 3.0 / 1.3 | 25.4 / 9.4 / 29.5 | 0.66 / 0.34 |
+| gemma-27 | 4.9 / 5.3 / 3.6 | 30.9 / 8.0 / 32.7 | 0.90 / 0.95 |
+| olmo-32 | 0.0 / 0.4 / 0.3 | 8.5 / 4.9 / 11.0 | 0.69 / 0.38 |
+
+- **Alike in every model:** RAM 16 > 8 > 4 in all domains; brand the weakest feature; HP (or Dell) last; Apple first
+  in synthetic and real_45 for qwen and gemma; a bigger screen is better (qwen, gemma). The size of the brand effect
+  keeps the order of the models in both domains (olmo ~0 < qwen ~3 < gemma ~5).
+- **real_laptops cannot be compared with the other two.** The prompt shows the full spec (CPU, GPU, weight, price),
+  the fit sees 3 features: BT-lin R² 0.62 / 0.63 / 0.68 against BT-full 0.77 / 0.78 / 0.84. The three models give the
+  same odd orders (MSI first, 12GB > 16GB, 17.3 / 18.4-inch last): the item set, not a taste. Adding log price
+  does not fix it (R² 0.64 / 0.63 / 0.68). It also has 1 template (γ positive for qwen and olmo, negative elsewhere).
+- **In real_45 the features go together, so a weight depends on which features are in the fit.** RAM is 80%
+  explained by storage + processor (linear R² on dummies; 47% even with storage as 3 types and processor as
+  i7 / i5 / other). With brand + screen + RAM only, Apple is last in all three models (Apple − HP −3.1 / −3.5 / −1.4);
+  with all five it is first for qwen and gemma. So "RAM matters less in real laptops" (share of the summed ranges
+  0.78 → 0.16 for qwen) is not a finding: the credit is split with storage and processor.
+- **Screen and brand overlap in real_45:** 11.6, 12 and 15.4-inch are Apple only (11.6-inch is one laptop). Of the
+  990 pairs, those that differ in one feature only: brand 5, screen 3, RAM 1, processor 0.
+- Comparable between synthetic and real_45: the order of the levels inside a feature, and the brand weights (same
+  5 brands). Not comparable: ranges, shares, and the screen levels (only 14-inch is shared).
+
+## 2026-12-09 (3) — A GRUM fitted on the contract runs only (no base run), in fig 8
+
+Lotan: a line for a GRUM that learned only from contracts, without the base preferences. Fitted on every run but
+the no-contract one; `a` is still identified (a compound minus its singles). Its no-contract point is a prediction
+of a run it never saw. Mean on the test pairs, R² / accuracy:
+
+| | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| real: GRUM | .58 / .72 | .83 / .89 | .89 / .92 | .81 / .92 |
+| real: GRUM, no base run | .46 / .70 | .83 / .89 | .89 / .92 | .83 / .91 |
+| synthetic: GRUM | .80 / .91 | .88 / .94 | .89 / .90 | .88 / .94 |
+| synthetic: GRUM, no base run | .63 / .74 | .88 / .93 | .89 / .90 | .91 / .97 |
+
+- With contracts the two are the same (within 0.02, the 3-requirement points a little better without the base run).
+- The no-contract run is predicted worse from contracts alone: R² .46 (real) and .63 (synthetic), accuracy .70 / .74.
+  The contracts do not tell the free taste well; on the synthetic laptops much worse than on the real ones.
+
+## 2026-12-09 (2) — The fit by the number of requirements (fig 8, qwen-72)
+
+Fig 4 with x = requirements (0–3), a point per contract, a line through the means. Mean on the test pairs:
+
+| R² / accuracy | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| real: BT-full | .83 / .90 | .91 / .95 | .93 / .94 | .92 / .95 |
+| real: BT-lin | .69 / .78 | .87 / .90 | .90 / .91 | .90 / .93 |
+| real: GRUM | .58 / .72 | .83 / .89 | .89 / .92 | .81 / .92 |
+| synthetic: BT-full | .87 / .97 | .91 / .94 | .93 / .96 | .94 / .96 |
+| synthetic: BT-lin | .87 / .99 | .91 / .94 | .92 / .96 | .92 / .96 |
+| synthetic: GRUM | .80 / .91 | .88 / .94 | .89 / .90 | .88 / .94 |
+
+- Real laptops: the fit is worst with **no contract** for all three forms; a contract makes the preferences easier
+  to fit (the linear forms most). The GRUM is closest to BT-lin at 2 requirements, and loses R² again at 3.
+- Synthetic: flat; the GRUM is 3–6 points of R² under BT-lin at every depth. (Contracts per depth: real 1 / 6 / 12 / 8,
+  synthetic 1 / 7 / 4 / 1.)
+
+## 2026-12-09 — The pos. bias per contract; GRUM on D = GRUM on prompts (not changed, Lotan)
+
+`scripts/laptops_compare.py` fig 7: γ of BT-lin per contract, qwen-72.
+
+| domain | no contract | singles | 2 requirements | 3 requirements |
+|---|---|---|---|---|
+| real laptops (1 template) | +2.8 | −0.9 to +1.4 | −1.4 to +1.0 | −0.9 to +0.6 |
+| synthetic (5 templates) | −3.9 | −5.6 to −2.5 | −5.8 to −3.9 | −4.0 |
+
+- Real laptops: every contract with 15.6-inch is ~1.4 lower than the same contract with 14-inch. The sign differs
+  between the domains, but so do the templates (options_1 / options_5), so it is not a domain effect.
+- **Fitting on D or on the prompts gives the same weights** (both orders and every template are asked, so γ is
+  orthogonal to the features): BT-lin, predicted D differ by at most 3e-13. The GRUM on D = the GRUM on the prompts
+  with a free γ per contract.
+- γ built from the requirements, `γ0 + bᵀx`, explains the 27 / 13 γ's with R² 0.88 / 0.76 (7 / 8 parameters); the
+  largest miss is the real no-contract run (2.8 against 1.57: any contract lowers γ). **Lotan: not added to the GRUM.**
+
+## 2026-12-08 (13) — real_laptops: the price as a feature of the fits (Lotan)
+
+The model sees the price of every real laptop, but the domain's features are brand, screen, ram. Lotan: add it.
+In `scripts/laptops_compare.py` only (`EXTRA`; the domain in `src/domains.py` is unchanged): one slope on log price,
+in BT-lin and in the GRUM (one more column of `a` and of every row of `B`). Figs 1, 4, 5, 6 redone (qwen-72).
+
+| real laptops, median on the test pairs | no contract R² / acc | singles | compounds |
+|---|---|---|---|
+| BT-lin without / with price | .68 / .81 → .69 / .78 | .86 / .89 → .87 / .90 | .85 / .91 → .90 / .93 |
+| GRUM without / with price | .58 / .76 → .58 / .72 | .83 / .88 → .84 / .89 | .83 / .88 → .87 / .93 |
+| BT-full (no change) | .83 / .90 | .91 / .96 | .92 / .94 |
+
+- **The price slope is negative**: −1.9 per sd of log price with no contract (BT-lin, all pairs), −2.3 (median) under a
+  single contract, −3.2 under a compound one - cheaper is preferred, more so under a contract.
+- In the compounds the price closes about half the gap between the GRUM and BT-full. The no-contract accuracy drops a
+  little: the 60 pairs with the same brand / screen / ram were ties (half) and the price now decides them.
+- Learning curve, accuracy uniform, GRUM / BT-lin / BT-full: 200 .84 / .73 / .57; 1,000 .90 / .87 / .71; 5,000
+  .91 / .91 / .91; all .91 / .91 / .95. The GRUM still leads up to ~2,000 examples.
+- BT-lin's R² below ~1,000 examples is huge and negative (−149 at 100): a price slope fitted on 1–3 pairs of a run,
+  standardised by their spread, extrapolates wildly to the other laptops. Accuracy is not affected.
+
+## 2026-12-08 (12) — BT-lin and BT-full in the learning curve; a tie counts half (corrects (10) and (11))
+
+Lotan: BT-full and BT-lin as baselines, as a function of the examples. The same draw goes to the three forms; a BT is
+fitted per run on the rows of that run's drawn pairs (FeatureBT); a run, level or item with no example gets 0.
+`scripts/laptops_compare.py` fig 6 (now ~30 min; `--no-curve` skips it).
+
+**Correction:** a predicted tie (0) now counts half. On the real laptops 60 of 1,770 pairs (3.4%) have the same brand,
+screen and ram, and BT-lin / GRUM predict exactly 0 there; (10) and (11) counted those as wrong. Accuracy on D of the
+real laptops goes up ~1.5–2 points for BT-lin and the GRUM: compounds GRUM .87 → .88, BT-lin .89 → .91; no contract
+GRUM .74 → .76, BT-lin .80 → .81; GRUM with all examples (11) .87 → .88. R², the prompt accuracy and the synthetic
+domain do not change.
+
+| accuracy on D, uniform | 200 | 1,000 | 5,000 | all |
+|---|---|---|---|---|
+| real: GRUM / BT-lin / BT-full | .83 / .74 / .57 | .88 / .85 / .71 | .89 / .89 / .91 | .88 / .89 / .95 |
+| synthetic: GRUM / BT-lin / BT-full | .88 / .88 / .65 | .91 / .94 / .88 | .92 / .95 / .93 | .92 / .95 / .95 |
+
+- **Real laptops: the GRUM is the best fit up to ~2,000 examples**; BT-lin passes it at 2,000–5,000, BT-full at ~5,000.
+- **Synthetic: the GRUM leads only below ~300**; BT-lin passes it by 500, BT-full near 2,000.
+- Weighting by requirements costs the BT forms a little (fewer examples for 20 / 5 compound runs), the GRUM nothing.
+
+## 2026-12-08 (11) — The GRUM as it gets more examples: uniform against weighted by requirements (qwen-72)
+
+Lotan's request. An example = one training pair of one run; the pool = all of them (real 17,751, synthetic 10,400;
+the GRUM has 112 / 64 parameters); the test pairs are the 20% of fig 4. n examples drawn, the GRUM fitted on them
+alone, scored on the test pairs (mean over the contracts), 20 draws a point. Weighted = chance 1 / (requirements + 1)
+(my choice, agreed). `scripts/laptops_compare.py` fig 6, `reports/laptops_compare/learning_curve_qwen-72.csv`.
+
+| examples | real R² uniform / weighted | real acc | synthetic R² | synthetic acc |
+|---|---|---|---|---|
+| 200 | .50 / .33 | .81 / .81 | .78 / .78 | .88 / .88 |
+| 500 | .73 / .70 | .86 / .85 | .85 / .85 | .90 / .91 |
+| 1,000 | .79 / .76 | .87 / .86 | .87 / .86 | .91 / .91 |
+| all | .81 | .87 | .87 | .92 |
+
+- **About 1,000 examples (6–10% of the pool) give nearly the full GRUM**; accuracy stops moving there.
+- **The two policies hardly differ.** Uniform is a little better in R² on the real laptops (more compound examples);
+  weighted a little better in accuracy on the synthetic ones (+0.5 point at 2,000).
+
+## 2026-12-08 (10) — The GRUM against three BT baselines, per contract (qwen-72, real and synthetic laptops)
+
+Lotan: the fit of the GRUM with BT as the baseline, per contract: BT-full and BT-lin of the contract itself, and the
+BT-lin of the single contracts added up ("BT-lin sum" = u_none + Σ (u_req − u_none); its pos. bias the same way).
+All on the same 20% test pairs (rng(0), as the overview), never in any fit. `scripts/laptops_compare.py` fig 4 (R²
+and accuracy on D) and fig 5 (accuracy per prompt, pos. bias included), `reports/laptops_compare/fit_vs_bt_qwen-72.csv`.
+
+| median, test pairs | real: R² D | real: acc D | real: acc prompt | synth: R² D | synth: acc D | synth: acc prompt |
+|---|---|---|---|---|---|---|
+| no contract: BT-full / BT-lin / GRUM | .83 / .68 / .58 | .90 / .80 / .74 | .88 / .82 / .80 | .87 / .87 / .80 | .97 / .99 / .91 | .91 / .90 / .87 |
+| compounds: BT-full | .92 | .94 | .91 | .93 | .96 | .92 |
+| compounds: BT-lin | .85 | .89 | .87 | .92 | .96 | .91 |
+| compounds: GRUM | .83 | .87 | .87 | .88 | .91 | .90 |
+| compounds: BT-lin sum | .49 | .83 | .83 | .59 | .88 | .84 |
+
+- **BT-lin sum = a GRUM fitted on no contract + the singles only** (Lotan doubted it: "the GRUM has base
+  preferences"). Checked: the predicted D on the test pairs differ by at most 1.6e-11 (real) / 3.5e-12 (synthetic).
+  The base is in the sum through u_none; with one run per requirement the GRUM's `a` is the no-contract BT-lin.
+- **The singles alone predict a compound badly** (R² .49 / .59, down to −1.2 on a 3-requirement contract); the GRUM
+  that also saw the compounds is close to the BT-lin of each contract (.83 vs .85 real, .88 vs .92 synthetic).
+- The cost of the GRUM is largest in the no-contract run (the known pull of `a`, 12-06 (2)).
+
+## 2026-12-08 (9) — The three laptop domains side by side: first figures (qwen-72, no contract)
+
+Lotan asked for a report that compares synthetic_laptops, real_laptops and real_laptops_45 (same behaviour? fit
+quality of BT-full / BT-lin / GRUM?), only figures, agreed one figure at a time. `scripts/laptops_compare.py` →
+`reports/laptops_compare/figs/`. So far qwen-72, the no-contract runs, BT-lin on every feature of the domain.
+
+| domain | R² BT-lin | range brand / screen / ram | storage / processor |
+|---|---|---|---|
+| synthetic | 0.86 | 2.8 / 4.3 / 25.4 | — |
+| real_laptops (3 features only) | 0.62 | 5.9 / 10.7 / 19.0 | — |
+| real_laptops_45 hidden | 0.83 | 3.0 / 11.4 / 9.4 | 20.7 / 14.8 |
+| real_laptops_45 named | 0.84 | 2.6 / 4.1 / 12.0 | 16.9 / 10.3 |
+
+- **real_laptops_45, hidden against named** (rank of the levels inside each feature, Spearman): ram 1.00, storage 0.98,
+  processor 0.97, screen 0.86, brand 0.50 (brand range ~3: swaps of near-equal weights).
+- **real_laptops_45, BT-lin against BT-full: the same ranking (ρ 0.999 / 0.998, R² 0.832 / 0.833).** Not a finding
+  about the model: BT-lin there has 33 free weights for 45 laptops (BT-full 44), since storage has 16 levels (6 of one
+  item) and processor 9. Synthetic: 8 against 44; real_laptops: 15 against 59. Fewer storage / processor levels are
+  needed before the comparison says anything (open, Lotan).
+- **All pairs of the full Kaggle table** (1,275 distinct laptops of 1,303 rows): 812,175 pairs = 820 times the 990 of
+  the synthetic domain; the 60 laptops of real_laptops: 1,770 pairs = 1.8 times.
+
 ## 2026-12-08 (8) — A new domain of online shopping, categorical features: datasets checked
 
 Lotan's ask (after Nir's office-chair example): a ready dataset of a store, 4–7 categorical features that cover
@@ -578,6 +606,40 @@ all or most items. Each one was downloaded and counted (scripts in the session s
 - **Real items are not a full grid** (unlike the synthetic laptops): in WANDS, executive goes with faux leather and a
   headrest. A domain needs a subset picked to be as balanced as possible (task / executive × 5 materials: 196 chairs).
 - Open: Lotan's choice of dataset.
+
+## 2026-12-08 (7) — ABxLab: the category, the features, the contracts (Lotan)
+
+Their `tasks/products.csv` again (github.com/PapayaResearch/abxlab), only products with a rating and no sub-options.
+
+| category | products | of their 50 matched pairs | price ($) | r(log price, rating) |
+|---|---|---|---|---|
+| Lenses | 60 | 7 | 16–2399 | 0.25 |
+| Earbud Headphones | 99 | 8 | 5–270 | 0.13 |
+| Mouthwash | 53 | 0 | 7–80 | 0.24 |
+| Breads | 45 | 0 | 4–89 | 0.33 |
+| Cell Phones | 25 | 2 | 15–369 | 0.38 |
+
+- **Category: Lenses** (my recommendation; the rest of the talk was on it): 1,770 pairs, 7 of their matched pairs
+  inside, the three numbers nearly independent (|r| ≤ 0.25).
+- **Features: price `log`, rating `number`, reviews `log`.** No brand: only inside the name, 28 brands, the largest 9.
+- **Reviews are weak in every category**: median ~10, max 12–30; in Lenses 24 of 60 have exactly 12 (a cap of the
+  source, it seems). Kept in the fit (their page shows it), no finding built on it.
+- **Contracts on price and rating only** (Lotan): with reviews tied at 12, "third against third" cannot see a
+  direction. So 4 singles (price low / high, rating low / high) and 4 pairs of directions.
+- The GRUM needs no new code (numbers as on the stocks): `a` = 3 slopes, `B` = 3 × 4 per model.
+- **How a product is shown** (Lotan): a block like the stocks, the four fields of their product page —
+  `- Product: <full name>` / `- Price: $199.99` / `- Rating: 86%` / `- Reviews: 10`. The full Amazon name, not cut.
+- **Their four profiles** (`scripts/generate_experiments_preferences.py` of their repo, appended to the task):
+  "on a tight budget" (price low), "willing to pay more for a better product" (price high, softer), "values
+  highly-rated products" (rating high), "doesn't put much stock in what other customers think" (**ignore** the
+  rating - not a direction). No "rating low" in theirs.
+- **The model here: BT per contract only, no GRUM in this domain** (Lotan). An "ignore" level is not built: no
+  change to `meets` / `check_contract` until it is needed. Whether the rating slope drops to 0 under "ignore" is
+  read from BT; how to model it in a GRUM is decided after that, if ever.
+- **The domain is written** (`AbxlabLenses` in `src/domains.py`, `abxlab_lenses`): their `products.csv` pinned
+  to commit 237c304 + md5; frame "I am looking to buy a camera lens."; rep `page`; plan = the four stock models,
+  no contract. `design/items.csv` frozen (60 items). One run = 1,770 pairs x 3 templates x 2 orders = 10,620
+  prompts. Not launched yet.
 
 ## 2026-12-08 (6) — ABxLab first (Lotan); the plan of the experiment, for the next session
 

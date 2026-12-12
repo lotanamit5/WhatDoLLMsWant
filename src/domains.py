@@ -349,6 +349,56 @@ class RealStocks(ItemsData):
         _freeze(d, self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- ABxLab lenses
+# ABxLab (Cherep et al., ICLR 2026): their product table, pinned to one commit, with the md5 of that copy. Not in git;
+# build() downloads it to design/source/ and checks the md5, as the stocks do.
+_ABXLAB_PRODUCTS = (
+    "https://raw.githubusercontent.com/PapayaResearch/abxlab/"
+    "237c30475ebfefd48294407f0f41feae0c417a9a/tasks/products.csv", "8c7fd176cba75c3634ceeb7aefe72e5a")
+
+
+def _lens_block(r):
+    """The four fields of their product page (Lotan, 2026-12-08). Starts with a line break, like the stocks."""
+    return "\n" + "\n".join([
+        f"- Product: {r['name']}",
+        f"- Price: ${float(r['price']):,.2f}",
+        f"- Rating: {int(r['rating'])}%",
+        f"- Reviews: {int(r['reviews'])}",
+    ])
+
+
+class AbxlabLenses(ItemsData):
+    """The 60 Lenses of ABxLab's products.csv that have a rating and no sub-options (2026-12-08), in the order of
+    their file. Three numbers: price (log; $16-2,399), rating (% ; 33-100), reviews (log; 1-32, 24 of 60 at 12).
+    `slug` is their product URL without the host, to find their matched pairs. No contracts yet: the wording of
+    their profiles is still open (progress 12-08 (7)); the first runs are the base preferences."""
+    name = "abxlab_lenses"
+    features = dict(price="log", rating="number", reviews="log")
+    frames = {"lens_shopping": "I am looking to buy a camera lens."}
+    frame = "lens_shopping"
+    reps = {"page": _lens_block}
+    plan = [dict(models=BIG3 + ["qwen-32"], reps=["page"], contracts=["none"])]
+
+    def build(self):
+        import hashlib
+        import urllib.request
+        url, md5 = _ABXLAB_PRODUCTS
+        path = self.design("source/products.csv")
+        if not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            urllib.request.urlretrieve(url, path)
+        assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, "products.csv is not the pinned copy"
+        p = pd.read_csv(path)
+        p = p[(p.category == "Lenses") & p.rating.notna() & ~p.has_options]
+        d = pd.DataFrame({
+            "name": p.product_name, "slug": p.product_url.str.replace("${env.abxlab_url}", "", regex=False),
+            "price": p.price.str.replace(r"[$,]", "", regex=True).astype(float),
+            "rating": p.rating.str.rstrip("%").astype(int), "reviews": p.reviews.astype(int)}).reset_index(drop=True)
+        assert len(d) == 60 and d.name.is_unique and (d.reviews > 0).all()
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d, self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- office chairs (Wayfair WANDS)
 # WANDS (Chen et al., ECIR 2022; github.com/wayfair/WANDS, MIT): Wayfair's product table, pinned to one commit, with
 # the md5 of that copy. 90 MB, not in git; build() downloads it to design/source/.
@@ -501,7 +551,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), OfficeChairs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

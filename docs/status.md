@@ -27,8 +27,9 @@
   **A new categorical domain, `office_chairs` (12-08):** 157 Wayfair chairs (WANDS), 6 categorical features, built
   and frozen (progress 12-08 (8), (12)). The pilot passed (progress 12-08 (13)); the 4 base runs are in, all pass the gate (progress 12-09 (5)). The base preferences (progress 12-09 (6)): the feature sum predicts 92-96% of the winners; all four models want adjustable armrests most; gemma chooses by the slot (60%). The 14 contracts (progress 12-09 (8)) are in, 60 of 60 runs pass, and the four reports are made (progress 12-10): every model complies (~100% wins); "keeps the rest" can be read for `armrests=fixed` only (0.77–0.99), the other contracts have too few pairs inside. The 4 track steps were added as singles (progress 12-10 (5)): 76 of 76 runs pass, the reports are made again (progress 12-12). "Adds up" now on all 5 compounds: the sum of the singles predicts 78–90% of the winners (no contract 52–67%, the fit on the request itself 93–96%); the new singles keep the rest of the taste at .54–.99. Open: the R² blow-up of section 6 in the chairs. **Idea for a pilot (12-08):** a graded scale of requests on a number (progress 12-08 (4)), when the numbers are taken up. **NEXT (Lotan, 12-08): the ABxLab experiment** — a first experiment on the ACES and ABxLab
   datasets with our models, compared with their results (progress 12-07, 12-07 (2), 12-08 (6)). **Decided: ABxLab
-  first, ACES second.** Next decision: which categories; then how a product is shown, which profiles (contracts), which
-  of their numbers we reproduce. **The overview for the meeting of 12-08:** `reports/overview/report.md`
+  first, ACES second.** Decided 12-08 (progress 12-08 (7)): category Lenses (60 products); features price (log),
+  rating (number), reviews (log); contracts on price and rating only; a product shown as a block of name, price, rating %, reviews; BT per contract only, no GRUM here. The domain
+  `abxlab_lenses` is written and frozen (12-08). Next: the pilot, then the base runs (no contract); the wording of their profiles; which of their numbers we reproduce. **The overview for the meeting of 12-08:** `reports/overview/report.md`
   (`scripts/grum_overview.py`): the runs, the free GRUM of every model with a 20% test split, the base preferences
   BT-full / BT-lin / GRUM (progress 12-08 (2), (3), (5)). **Literature (12-06/07):** the categorical measure is a paired conjoint; terms aligned with Utility Engineering
   (coherence = umbrella, our number renamed pairs-contradictions; cycles and test accuracy to add) — the review went row
@@ -49,6 +50,8 @@
   the anchor holds in 69 of 78 contracts; a request for 15.6-inch removes it (gemma, olmo), one for 4GB steepens it.
   Open: fewer storage / processor levels in real_laptops_45; the other columns of real_laptops (CPU, GPU, storage);
   the figures for gemma-27 / olmo-32.
+  Checked on BIG3 (progress 12-08 (11)): the direction of the preferences is alike in synthetic and real_45; sizes
+  cannot be compared (RAM goes with storage / processor); real_laptops is not comparable (shown spec ≠ fitted features).
   **The ladder (12-08, qwen-72, 300 pairs; progress 12-08 (14)):** the real 45 shown with brand + screen + RAM only
   choose like the synthetic ones (r of D .98, same winner 96%); the gap is storage + processor (.83 → .98) and price
   (.59 → .78); name, wording, screen rounding: nothing. BT-lin on what each step shows: Apple first in

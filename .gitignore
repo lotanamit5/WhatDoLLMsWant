@@ -229,3 +229,6 @@ data/real_stocks/design/source/
 
 # office chairs: the WANDS product table (90 MB) stays out of git; build() of OfficeChairs downloads the pinned copy.
 data/office_chairs/design/source/
+
+# ABxLab lenses: their products.csv stays out of git; build() of AbxlabLenses downloads the pinned copy and checks the md5.
+data/abxlab_lenses/design/source/
