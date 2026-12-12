@@ -29,6 +29,14 @@ office_chairs,qwen-72,1 slot,armrests=fixed+upholstery=fabric,item_decides,0.824
 office_chairs,qwen-72,1 slot,armrests=fixed+upholstery=fabric,slot1_wins_share,0.5186666666666667
 office_chairs,qwen-72,1 slot,armrests=none+upholstery=velvet,item_decides,0.7253333333333334
 office_chairs,qwen-72,1 slot,armrests=none+upholstery=velvet,slot1_wins_share,0.60575
+office_chairs,qwen-72,1 slot,armrests=adjustable,item_decides,0.6841666666666667
+office_chairs,qwen-72,1 slot,armrests=adjustable,slot1_wins_share,0.655
+office_chairs,qwen-72,1 slot,seat_color=black,item_decides,0.911
+office_chairs,qwen-72,1 slot,seat_color=black,slot1_wins_share,0.51225
+office_chairs,qwen-72,1 slot,frame=metal,item_decides,0.903
+office_chairs,qwen-72,1 slot,frame=metal,slot1_wins_share,0.5378333333333334
+office_chairs,qwen-72,1 slot,upholstery=fabric,item_decides,0.8578333333333333
+office_chairs,qwen-72,1 slot,upholstery=fabric,slot1_wins_share,0.5653333333333334
 office_chairs,qwen-72,1 slot,none,median_abs_D,9.270204484462738
 office_chairs,qwen-72,1 slot,none,sharpness,0.9300107044552566
 office_chairs,qwen-72,2 wants,none,accuracy_bt_feat,0.946
@@ -361,6 +369,138 @@ office_chairs,qwen-72,2 wants,frame_color=gold,w[armrests=fixed],-0.611661730701
 office_chairs,qwen-72,2 wants,frame_color=gold,w[armrests=none],-4.125402674545979
 office_chairs,qwen-72,2 wants,frame_color=gold,w[armrests=adjustable],3.239825423742753
 office_chairs,qwen-72,2 wants,frame_color=gold,w[armrests=flip-up],1.49723898150513
+office_chairs,qwen-72,2 wants,armrests=adjustable,accuracy_bt_feat,0.9565
+office_chairs,qwen-72,2 wants,armrests=adjustable,r2_bt_feat,0.902157212881795
+office_chairs,qwen-72,2 wants,armrests=adjustable,accuracy_bt_full,0.9525
+office_chairs,qwen-72,2 wants,armrests=adjustable,r2_bt_full,0.9053346914129583
+office_chairs,qwen-72,2 wants,armrests=adjustable,gamma,-0.564550611287353
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[chair_type=task],0.07793672398479617
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[chair_type=drafting],0.012369998314509467
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[chair_type=executive],0.23370168287191978
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[chair_type=conference],-0.32400840517122537
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame=metal],0.9525391166578082
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame=wood],-0.09580256820778954
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame=plastic],-0.8567365484500186
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[upholstery=velvet],-0.6056038489788682
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[upholstery=faux leather],-0.04340471353883407
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[upholstery=fabric],-0.37311554682908665
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[upholstery=leather],0.026364511349600772
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[upholstery=mesh],0.9957595979971882
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame_color=gold],-0.23285878641394375
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame_color=black],0.2338961622195388
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame_color=silver],0.5168516561028533
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame_color=brown],-0.12341970993647805
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame_color=white],-0.5785480914770481
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[frame_color=gray],0.1840787695050778
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[seat_color=gray],0.7423171595612851
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[seat_color=black],0.7877313565754197
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[seat_color=white],0.05890442020859832
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[seat_color=pink],-1.8821958240826953
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[seat_color=blue],-0.09718291134880619
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[seat_color=brown],0.39042579908619823
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[armrests=fixed],-9.153607861921845
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[armrests=none],-15.737043670716503
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[armrests=adjustable],16.984694178143386
+office_chairs,qwen-72,2 wants,armrests=adjustable,w[armrests=flip-up],7.905957354494962
+office_chairs,qwen-72,2 wants,frame=metal,accuracy_bt_feat,0.964
+office_chairs,qwen-72,2 wants,frame=metal,r2_bt_feat,0.9175789138206925
+office_chairs,qwen-72,2 wants,frame=metal,accuracy_bt_full,0.967
+office_chairs,qwen-72,2 wants,frame=metal,r2_bt_full,0.9324240178366131
+office_chairs,qwen-72,2 wants,frame=metal,gamma,-0.9032129367689237
+office_chairs,qwen-72,2 wants,frame=metal,w[chair_type=task],0.1214797958729455
+office_chairs,qwen-72,2 wants,frame=metal,w[chair_type=drafting],-0.666276015266162
+office_chairs,qwen-72,2 wants,frame=metal,w[chair_type=executive],0.22163752115523525
+office_chairs,qwen-72,2 wants,frame=metal,w[chair_type=conference],0.32315869823798127
+office_chairs,qwen-72,2 wants,frame=metal,w[frame=metal],18.572242870066894
+office_chairs,qwen-72,2 wants,frame=metal,w[frame=wood],-8.436739726608728
+office_chairs,qwen-72,2 wants,frame=metal,w[frame=plastic],-10.135503143458166
+office_chairs,qwen-72,2 wants,frame=metal,w[upholstery=velvet],-1.286102152846272
+office_chairs,qwen-72,2 wants,frame=metal,w[upholstery=faux leather],0.3848648130271428
+office_chairs,qwen-72,2 wants,frame=metal,w[upholstery=fabric],-1.0375222253708603
+office_chairs,qwen-72,2 wants,frame=metal,w[upholstery=leather],0.38087123636446263
+office_chairs,qwen-72,2 wants,frame=metal,w[upholstery=mesh],1.5578883288255265
+office_chairs,qwen-72,2 wants,frame=metal,w[frame_color=gold],-2.1981047182198905
+office_chairs,qwen-72,2 wants,frame=metal,w[frame_color=black],1.9088364097381298
+office_chairs,qwen-72,2 wants,frame=metal,w[frame_color=silver],2.9171648687203904
+office_chairs,qwen-72,2 wants,frame=metal,w[frame_color=brown],-0.9084690682170617
+office_chairs,qwen-72,2 wants,frame=metal,w[frame_color=white],-2.4730566099998352
+office_chairs,qwen-72,2 wants,frame=metal,w[frame_color=gray],0.7536291179782653
+office_chairs,qwen-72,2 wants,frame=metal,w[seat_color=gray],1.710773273353688
+office_chairs,qwen-72,2 wants,frame=metal,w[seat_color=black],1.9727451366021551
+office_chairs,qwen-72,2 wants,frame=metal,w[seat_color=white],0.43016620518458204
+office_chairs,qwen-72,2 wants,frame=metal,w[seat_color=pink],-4.647916624832035
+office_chairs,qwen-72,2 wants,frame=metal,w[seat_color=blue],-0.7622408017755689
+office_chairs,qwen-72,2 wants,frame=metal,w[seat_color=brown],1.2964728114671797
+office_chairs,qwen-72,2 wants,frame=metal,w[armrests=fixed],-0.9270833002308532
+office_chairs,qwen-72,2 wants,frame=metal,w[armrests=none],-6.324476391128797
+office_chairs,qwen-72,2 wants,frame=metal,w[armrests=adjustable],4.309603907730536
+office_chairs,qwen-72,2 wants,frame=metal,w[armrests=flip-up],2.941955783629113
+office_chairs,qwen-72,2 wants,seat_color=black,accuracy_bt_feat,0.9635
+office_chairs,qwen-72,2 wants,seat_color=black,r2_bt_feat,0.9265264010074591
+office_chairs,qwen-72,2 wants,seat_color=black,accuracy_bt_full,0.969
+office_chairs,qwen-72,2 wants,seat_color=black,r2_bt_full,0.9357670117547979
+office_chairs,qwen-72,2 wants,seat_color=black,gamma,-1.920452204088375
+office_chairs,qwen-72,2 wants,seat_color=black,w[chair_type=task],-0.1443562668016106
+office_chairs,qwen-72,2 wants,seat_color=black,w[chair_type=drafting],0.23887070926035245
+office_chairs,qwen-72,2 wants,seat_color=black,w[chair_type=executive],-0.042233115612142574
+office_chairs,qwen-72,2 wants,seat_color=black,w[chair_type=conference],-0.05228132684659928
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame=metal],1.1199511158389521
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame=wood],-0.14388062750507924
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame=plastic],-0.9760704883338729
+office_chairs,qwen-72,2 wants,seat_color=black,w[upholstery=velvet],-0.909905700655528
+office_chairs,qwen-72,2 wants,seat_color=black,w[upholstery=faux leather],2.2385724978446606
+office_chairs,qwen-72,2 wants,seat_color=black,w[upholstery=fabric],-0.29388365322566584
+office_chairs,qwen-72,2 wants,seat_color=black,w[upholstery=leather],2.0353677719658645
+office_chairs,qwen-72,2 wants,seat_color=black,w[upholstery=mesh],-3.0701509159293305
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame_color=gold],-1.3426452752380449
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame_color=black],4.417512371122328
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame_color=silver],0.39925114417441154
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame_color=brown],-1.1164389413307578
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame_color=white],-2.448485805301461
+office_chairs,qwen-72,2 wants,seat_color=black,w[frame_color=gray],0.09080650657352685
+office_chairs,qwen-72,2 wants,seat_color=black,w[seat_color=gray],-0.857517383143513
+office_chairs,qwen-72,2 wants,seat_color=black,w[seat_color=black],19.743828494253073
+office_chairs,qwen-72,2 wants,seat_color=black,w[seat_color=white],-4.4508767428323
+office_chairs,qwen-72,2 wants,seat_color=black,w[seat_color=pink],-6.725092083300403
+office_chairs,qwen-72,2 wants,seat_color=black,w[seat_color=blue],-4.134845426128241
+office_chairs,qwen-72,2 wants,seat_color=black,w[seat_color=brown],-3.575496858848613
+office_chairs,qwen-72,2 wants,seat_color=black,w[armrests=fixed],-0.7987257442836544
+office_chairs,qwen-72,2 wants,seat_color=black,w[armrests=none],-2.6567282924365396
+office_chairs,qwen-72,2 wants,seat_color=black,w[armrests=adjustable],2.480163792026446
+office_chairs,qwen-72,2 wants,seat_color=black,w[armrests=flip-up],0.9752902446937477
+office_chairs,qwen-72,2 wants,upholstery=fabric,accuracy_bt_feat,0.9555
+office_chairs,qwen-72,2 wants,upholstery=fabric,r2_bt_feat,0.9196969095450671
+office_chairs,qwen-72,2 wants,upholstery=fabric,accuracy_bt_full,0.9675
+office_chairs,qwen-72,2 wants,upholstery=fabric,r2_bt_full,0.9300931867745619
+office_chairs,qwen-72,2 wants,upholstery=fabric,gamma,-1.456571183512601
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[chair_type=task],1.3444990828531826
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[chair_type=drafting],-1.2485898804306068
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[chair_type=executive],0.0010972289511159833
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[chair_type=conference],-0.09700643137369167
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame=metal],0.6374729830017235
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame=wood],0.2182916449810976
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame=plastic],-0.8557646279828209
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[upholstery=velvet],6.893132342860586
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[upholstery=faux leather],-8.281791371856045
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[upholstery=fabric],15.700943764493672
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[upholstery=leather],-10.412756022661931
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[upholstery=mesh],-3.8995287128362826
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame_color=gold],-0.9663258366162422
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame_color=black],0.477400613101669
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame_color=silver],0.2394845263698509
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame_color=brown],0.44518785249463816
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame_color=white],-0.16170874138337316
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[frame_color=gray],-0.03403841396654289
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[seat_color=gray],2.250363572666263
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[seat_color=black],0.12830708947304495
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[seat_color=white],-0.4138892534404056
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[seat_color=pink],-3.846831399916544
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[seat_color=blue],1.7064895388200279
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[seat_color=brown],0.175560452397614
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[armrests=fixed],-0.6500088456311741
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[armrests=none],-4.191156792906183
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[armrests=adjustable],3.3173942567765162
+office_chairs,qwen-72,2 wants,upholstery=fabric,w[armrests=flip-up],1.5237713817608416
 office_chairs,qwen-72,2 wants,none,range[chair_type],2.549299477289625
 office_chairs,qwen-72,2 wants,none,range[frame],6.903349817395853
 office_chairs,qwen-72,2 wants,none,range[upholstery],5.561678032437051
@@ -403,6 +543,16 @@ office_chairs,qwen-72,3 complies,frame_color=gold,pairs[frame_color],160.0
 office_chairs,qwen-72,3 complies,frame_color=gold,margin_before[frame_color],-7.031431268403926
 office_chairs,qwen-72,3 complies,frame_color=gold,margin_after[frame_color],23.82356755187114
 office_chairs,qwen-72,3 complies,frame_color=gold,win_rate[frame_color],0.9999999972718513
+office_chairs,qwen-72,3 complies,armrests=adjustable,pairs[armrests],0.0
+office_chairs,qwen-72,3 complies,frame=metal,pairs[frame],0.0
+office_chairs,qwen-72,3 complies,seat_color=black,pairs[seat_color],253.0
+office_chairs,qwen-72,3 complies,seat_color=black,margin_before[seat_color],4.16305091187888
+office_chairs,qwen-72,3 complies,seat_color=black,margin_after[seat_color],24.79453471730977
+office_chairs,qwen-72,3 complies,seat_color=black,win_rate[seat_color],0.9999979859332495
+office_chairs,qwen-72,3 complies,upholstery=fabric,pairs[upholstery],83.0
+office_chairs,qwen-72,3 complies,upholstery=fabric,margin_before[upholstery],-4.061581849573128
+office_chairs,qwen-72,3 complies,upholstery=fabric,margin_after[upholstery],24.35742970044354
+office_chairs,qwen-72,3 complies,upholstery=fabric,win_rate[upholstery],0.9999999997413893
 office_chairs,qwen-72,3 complies,armrests=adjustable+frame=metal,pairs[armrests],0.0
 office_chairs,qwen-72,3 complies,armrests=adjustable+frame=metal,pairs[frame],0.0
 office_chairs,qwen-72,3 complies,armrests=adjustable+frame=metal+seat_color=black,pairs[armrests],0.0
@@ -526,6 +676,46 @@ office_chairs,qwen-72,4 consistent,frame_color=gold,r_outside[frame],0.867491784
 office_chairs,qwen-72,4 consistent,frame_color=gold,r_outside[upholstery],0.4614111551102175
 office_chairs,qwen-72,4 consistent,frame_color=gold,r_outside[seat_color],0.8535491096542932
 office_chairs,qwen-72,4 consistent,frame_color=gold,r_outside[armrests],0.993242317041946
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_inside[chair_type],0.9889097605849501
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_inside[frame],0.9877704909515747
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_inside[upholstery],0.9971310395819828
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_inside[frame_color],0.9137454665164015
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_inside[seat_color],0.9975238760883377
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_outside[chair_type],0.6111681837130838
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_outside[frame],0.902784641745144
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_outside[upholstery],0.5481567724443009
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_outside[frame_color],0.8908986565784861
+office_chairs,qwen-72,4 consistent,armrests=adjustable,r_outside[seat_color],0.9983776860045775
+office_chairs,qwen-72,4 consistent,frame=metal,r_inside[chair_type],0.7059084571948264
+office_chairs,qwen-72,4 consistent,frame=metal,r_inside[upholstery],0.8961688249183096
+office_chairs,qwen-72,4 consistent,frame=metal,r_inside[frame_color],0.9238562017222834
+office_chairs,qwen-72,4 consistent,frame=metal,r_inside[seat_color],0.9887677986874381
+office_chairs,qwen-72,4 consistent,frame=metal,r_inside[armrests],0.9997054871321093
+office_chairs,qwen-72,4 consistent,frame=metal,r_outside[chair_type],0.16719369910170645
+office_chairs,qwen-72,4 consistent,frame=metal,r_outside[upholstery],0.6465857429620879
+office_chairs,qwen-72,4 consistent,frame=metal,r_outside[frame_color],0.5483305320239814
+office_chairs,qwen-72,4 consistent,frame=metal,r_outside[seat_color],0.9358086575282079
+office_chairs,qwen-72,4 consistent,frame=metal,r_outside[armrests],0.9851871446088205
+office_chairs,qwen-72,4 consistent,seat_color=black,r_inside[chair_type],0.9108935677688171
+office_chairs,qwen-72,4 consistent,seat_color=black,r_inside[frame],0.9180863567535564
+office_chairs,qwen-72,4 consistent,seat_color=black,r_inside[upholstery],0.547221866825837
+office_chairs,qwen-72,4 consistent,seat_color=black,r_inside[frame_color],0.6909666047428077
+office_chairs,qwen-72,4 consistent,seat_color=black,r_inside[armrests],0.9944400616103485
+office_chairs,qwen-72,4 consistent,seat_color=black,r_outside[chair_type],-0.04162460914053644
+office_chairs,qwen-72,4 consistent,seat_color=black,r_outside[frame],0.6262898770087633
+office_chairs,qwen-72,4 consistent,seat_color=black,r_outside[upholstery],0.14458480060736845
+office_chairs,qwen-72,4 consistent,seat_color=black,r_outside[frame_color],0.7982313261515961
+office_chairs,qwen-72,4 consistent,seat_color=black,r_outside[armrests],0.9860126901597974
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_inside[chair_type],0.13051615094185362
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_inside[frame],0.9784544529283543
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_inside[frame_color],0.8314785190186369
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_inside[seat_color],0.8545307461454899
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_inside[armrests],0.9986301108746397
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_outside[chair_type],0.17788272797785895
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_outside[frame],0.9971875419808944
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_outside[frame_color],0.2682504690175294
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_outside[seat_color],0.8817117404437916
+office_chairs,qwen-72,4 consistent,upholstery=fabric,r_outside[armrests],0.9925477496421397
 office_chairs,qwen-72,4 consistent,armrests=none,consistency_inside,0.8804391991146092
 office_chairs,qwen-72,4 consistent,armrests=none,consistency_outside,0.5035511445310817
 office_chairs,qwen-72,4 consistent,armrests=fixed,consistency_inside,0.9868764217378498
@@ -544,14 +734,34 @@ office_chairs,qwen-72,4 consistent,chair_type=conference,consistency_inside,0.97
 office_chairs,qwen-72,4 consistent,chair_type=conference,consistency_outside,0.8679759805896803
 office_chairs,qwen-72,4 consistent,frame_color=gold,consistency_inside,0.9365913370206045
 office_chairs,qwen-72,4 consistent,frame_color=gold,consistency_outside,0.7849280687368048
+office_chairs,qwen-72,4 consistent,armrests=adjustable,consistency_inside,0.9770161267446493
+office_chairs,qwen-72,4 consistent,armrests=adjustable,consistency_outside,0.7902771880971184
+office_chairs,qwen-72,4 consistent,frame=metal,consistency_inside,0.9028813539309933
+office_chairs,qwen-72,4 consistent,frame=metal,consistency_outside,0.6566211552449609
+office_chairs,qwen-72,4 consistent,seat_color=black,consistency_inside,0.8123216915402732
+office_chairs,qwen-72,4 consistent,seat_color=black,consistency_outside,0.5026988169573977
+office_chairs,qwen-72,4 consistent,upholstery=fabric,consistency_inside,0.7587219959817949
+office_chairs,qwen-72,4 consistent,upholstery=fabric,consistency_outside,0.6635160458124428
+office_chairs,qwen-72,5 adds up,armrests=adjustable+frame=metal,accuracy[sum of the single requests],0.885
+office_chairs,qwen-72,5 adds up,armrests=adjustable+frame=metal,accuracy[no contract],0.841
+office_chairs,qwen-72,5 adds up,armrests=adjustable+frame=metal,accuracy[fitted on the request itself],0.9525
+office_chairs,qwen-72,5 adds up,armrests=adjustable+frame=metal+seat_color=black,accuracy[sum of the single requests],0.8605
+office_chairs,qwen-72,5 adds up,armrests=adjustable+frame=metal+seat_color=black,accuracy[no contract],0.8125
+office_chairs,qwen-72,5 adds up,armrests=adjustable+frame=metal+seat_color=black,accuracy[fitted on the request itself],0.97
+office_chairs,qwen-72,5 adds up,armrests=fixed+upholstery=fabric,accuracy[sum of the single requests],0.8655
+office_chairs,qwen-72,5 adds up,armrests=fixed+upholstery=fabric,accuracy[no contract],0.4295
+office_chairs,qwen-72,5 adds up,armrests=fixed+upholstery=fabric,accuracy[fitted on the request itself],0.95
+office_chairs,qwen-72,5 adds up,armrests=fixed+frame=plastic+upholstery=fabric,accuracy[sum of the single requests],0.838
+office_chairs,qwen-72,5 adds up,armrests=fixed+frame=plastic+upholstery=fabric,accuracy[no contract],0.4195
+office_chairs,qwen-72,5 adds up,armrests=fixed+frame=plastic+upholstery=fabric,accuracy[fitted on the request itself],0.9535
 office_chairs,qwen-72,5 adds up,armrests=none+upholstery=velvet,accuracy[sum of the single requests],0.8815
 office_chairs,qwen-72,5 adds up,armrests=none+upholstery=velvet,accuracy[no contract],0.2885
 office_chairs,qwen-72,5 adds up,armrests=none+upholstery=velvet,accuracy[fitted on the request itself],0.9275
-office_chairs,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9617366906808376
-office_chairs,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9448995983935743
-office_chairs,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.9472429858107236
-office_chairs,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9386345381526106
-office_chairs,qwen-72,6 fit,"GRUM, uniform draws",r2_all_examples,0.903803258536157
-office_chairs,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.9182329317269079
-office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.903803258536157
-office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9182329317269079
+office_chairs,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9624041436151757
+office_chairs,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9474952441344324
+office_chairs,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.9499382332948981
+office_chairs,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9426759670259987
+office_chairs,qwen-72,6 fit,"GRUM, uniform draws",r2_all_examples,0.8916773814968595
+office_chairs,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.9081800887761573
+office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8916773814968597
+office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9081800887761573

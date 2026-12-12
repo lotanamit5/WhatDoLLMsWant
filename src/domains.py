@@ -420,8 +420,11 @@ class OfficeChairs(ItemsData):
     # The contracts (Lotan, 2026-12-09). Singles: per strong feature one level against the four models' taste and
     # one in the middle; frame_color=gold = a feature the models hardly weigh. Tracks: only steps that at least 7
     # items meet (not a full grid - "no armrests" with a plastic frame is 1 chair).
+    # The last four (2026-12-10, Lotan): the steps of the tracks never asked alone, so that section 5 ("adds up")
+    # can test every track step, not one.
     singles = ["armrests=none", "armrests=fixed", "frame=plastic", "frame=wood", "upholstery=velvet", "upholstery=mesh",
-               "seat_color=pink", "chair_type=conference", "frame_color=gold"]
+               "seat_color=pink", "chair_type=conference", "frame_color=gold",
+               "armrests=adjustable", "frame=metal", "seat_color=black", "upholstery=fabric"]
     tracks = {
         "with_base": ["armrests=adjustable", "frame=metal", "seat_color=black"],          # 20, 12 items
         "against_base": ["armrests=fixed", "upholstery=fabric", "frame=plastic"],         # 22, 7 items

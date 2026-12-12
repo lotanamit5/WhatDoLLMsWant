@@ -513,7 +513,7 @@ def fig_adds_up(A_depth):
         ax.text(A_depth.index[-1] + 0.08, A_depth[arm].iloc[-1], arm, color=INK2, va="center", fontsize=8)
     ax.set_xticks(A_depth.index)
     ax.set_xlim(A_depth.index[0] - 0.2, A_depth.index[-1] + 1.6)
-    ax.set_ylim(0.45, 1.0)
+    ax.set_ylim(max(0, min(0.45, np.nanmin(A_depth.values) - 0.05)), 1.0)   # low enough for "no contract" (chairs: 29%)
     ax.axhline(0.5, color=AXIS, lw=1)
     ax.set_xlabel("number of requirements in the request")
     ax.set_ylabel("share of pairs with the winner predicted")

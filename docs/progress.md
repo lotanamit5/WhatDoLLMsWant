@@ -8,6 +8,40 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-12 — `office_chairs`: the 16 singles are in; "adds up" on all 5 compounds
+
+All 6 jobs completed (gemma heraclitus 1.0 h, olmo 2.3 h, qwen-72 4.7 h, qwen-32 5.8 h). `check_runs.py`: 76 of 76
+done, all pass the gate. The 4 chair reports made again; fig 5 now has a line.
+
+| | qwen-72 | gemma-27 | olmo-32 | qwen-32 |
+|---|---|---|---|---|
+| 5. sum of the single requests: 2 / 3 requirements | 88 / 85% | 84 / 78% | 90 / 88% | 85 / 85% |
+| 5. no contract: 2 / 3 | 52 / 62% | 57 / 67% | 56 / 62% | 52 / 58% |
+| 5. fitted on the request itself: 2 / 3 | 94 / 96% | 94 / 94% | 95 / 95% | 93 / 95% |
+| 4. consistency inside, the 4 new singles (34–106 items) | .76–.98 | .54–.97 | .77–.92 | .85–.99 |
+| 4. consistency inside, mean of all 13 singles | 0.79 | 0.63 | 0.72 | 0.79 |
+
+- **Adds up, partly:** the sum of the singles is 23–36 points above "no contract", and 6–16 below the fit on the
+  request itself. The gap grows with 3 requirements only for gemma (78 against 94).
+- **The new singles are big enough to read section 4:** mostly .8–.99; the lowest is `seat_color=black` (gemma .54).
+- Every model still complies (~100% wins for the asked level, all 16 new runs).
+
+---
+
+## 2026-12-10 (5) — `office_chairs`: the four track steps never asked alone are sent as singles (Lotan); fig 5 axis
+
+- **Why:** fig 5 of the chair reports was empty: section 5 needs every requirement of a compound run alone, and only
+  `armrests=none+upholstery=velvet` had that (one point per line, no line).
+- **Added to `singles`:** `armrests=adjustable` (34 items), `frame=metal` (106), `seat_color=black` (57),
+  `upholstery=fabric` (45). Then section 5 has all 5 compounds: 3 with 2 requirements, 2 with 3.
+- **Sent 17:41, 16 runs, `free` mode, nobody's job removed:** gemma-27 heraclitus (1571241; the only model whose
+  weights fit its disk, 68 GB free), qwen-72 plotinus1 (1571245/47), qwen-32 plato2 (1571251), olmo-32 plotinus2
+  (1571254/56). Expected ~2.5–4.5 h, qwen-72 and qwen-32 last.
+- **Fig 5:** the y axis started at 0.45 and hid "no contract" (chairs 29%, stocks down to 13%). It now starts low
+  enough to show it.
+
+---
+
 ## 2026-12-10 (4) — `report.md` shows every figure again, each under its section title (Lotan)
 
 Lotan did not see the compliance / consistency / adds-up figures in the chair reports: since 12-09 (7) `report.md`

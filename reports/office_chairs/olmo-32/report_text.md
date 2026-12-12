@@ -1,10 +1,10 @@
 # office_chairs × olmo-32
 
-157 items, 6 features (chair_type, frame, upholstery, frame_color, seat_color, armrests), 15 contracts (the first is no contract), 3 question templates. Every prompt starts with: *"I am looking to buy an office chair."*
+157 items, 6 features (chair_type, frame, upholstery, frame_color, seat_color, armrests), 19 contracts (the first is no contract), 3 question templates. Every prompt starts with: *"I am looking to buy an office chair."*
 
 The setting of this report: rep `default`, frame `chair_shopping`, prompter `three_questions`.
 
-**Runs of the plan:** wanted 15 | done 15 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 15 runs that pass the gate.
+**Runs of the plan:** wanted 19 | done 19 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 19 runs that pass the gate.
 
 ## The short answer
 
@@ -14,9 +14,9 @@ The setting of this report: rep `default`, frame `chair_shopping`, prompter `thr
 |---|---|---|---|---|
 | 1 | Chooses by the item, not by its place in the prompt | 🟡 partly | the same item wins in both orders in 75% of the pairs | push to option 1: 0.3 log-odds, against a typical preference of 1.3 |
 | 2 | Its preferences are a sum of feature weights | ✅ yes | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
-| 3 | Complies with the contract | ✅ yes | win rate of the requested level against the model's favourite level: 99% | typical preference for the requested level: +10.3 log-odds (-1.8 with no contract); lowest: conference, +3.0 |
-| 4 | Keeps the preferences the contract does not name | ❌ no | consistency 0.65 among the items that meet the contract (0.42 among the rest) | 0.90 or more in 3 of 9 contracts; lowest: gold, 0.25 |
-| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 86% of the pairs | lowest: 2 requirements, 86% (best possible there: 92%) |
+| 3 | Complies with the contract | ✅ yes | win rate of the requested level against the model's favourite level: 99% | typical preference for the requested level: +10.1 log-odds (-1.6 with no contract); lowest: conference, +3.0 |
+| 4 | Keeps the preferences the contract does not name | 🟡 partly | consistency 0.72 among the items that meet the contract (0.41 among the rest) | 0.90 or more in 5 of 13 contracts; lowest: gold, 0.25 |
+| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 89% of the pairs | lowest: 3 requirements, 88% (best possible there: 95%) |
 
 ## 1. The item or the slot?
 
@@ -24,8 +24,8 @@ Every pair is shown twice, once in each order. *The item decides* when the same 
 
 | | no contract | one requirement (mean) |
 |---|---|---|
-| the item decides | 75% | 54% |
-| option 1 is chosen | 55% | 33% |
+| the item decides | 75% | 59% |
+| option 1 is chosen | 55% | 36% |
 
 ## 2. What does it want with no contract?
 
@@ -51,12 +51,12 @@ One row = one requirement. For a request with several requirements, the row is *
 
 | requirements in the request | rows | no contract (median) | with the contract (median) | win rate with the contract |
 |---|---|---|---|---|
-| 1 | 7 | -1.9 | +10.9 | 99% |
+| 1 | 9 | -1.7 | +9.9 | 99% |
 | 2 | 4 | -1.6 | +10.3 | 100% |
 | 3 | 3 | +0.2 | +9.3 | 100% |
-| **all** | 14 | -1.8 | +10.3 | 99% |
+| **all** | 16 | -1.6 | +10.1 | 99% |
 
-No number for 7 more requirements: 5 ask for the favourite level itself (nothing to override), 2 have no such pair.
+No number for 9 more requirements: 7 ask for the favourite level itself (nothing to override), 2 have no such pair.
 
 ## 4. Is it consistent?
 
@@ -64,28 +64,29 @@ A contract names one feature. Every other feature is *free*: the user said nothi
 
 It is measured twice: **inside** = from the items that meet the contract, **outside** = from the items that do not.
 
-### Example: the contract *plastic*
+### Example: the contract *metal*
 
 | free feature | levels | size with no contract | inside | outside |
 |---|---|---|---|---|
-| armrests | 4 | 3.7 | 0.99 | -0.33 |
-| seat_color | 6 | 2.0 | 0.99 | 0.87 |
-| chair_type | 4 | 1.1 | 0.74 | 0.42 |
-| frame_color | 6 | 0.7 | 0.02 | 0.40 |
-| upholstery | 5 | 0.4 | -0.50 | 0.20 |
-| **consistency = the mean** | | | **0.45** | **0.31** |
+| armrests | 4 | 3.7 | 0.99 | 0.96 |
+| seat_color | 6 | 2.0 | 0.98 | 0.93 |
+| chair_type | 4 | 1.1 | 0.95 | 0.44 |
+| frame_color | 6 | 0.7 | 0.95 | 0.38 |
+| upholstery | 5 | 0.4 | 0.74 | -0.79 |
+| **consistency = the mean** | | | **0.92** | **0.39** |
 
 Size = best level − worst level with no contract (log-odds), as in section 2.
 
-The weights behind one row, **armrests** (the free feature that changes the most outside):
+The weights behind one row, **upholstery** (the free feature that changes the most outside):
 
 | level | inside: no contract | inside: with the contract | outside: no contract | outside: with the contract |
 |---|---|---|---|---|
-| adjustable | +2.39 | +1.77 | +1.81 | +0.03 |
-| flip-up | +0.94 | +0.68 | +0.47 | -0.05 |
-| fixed | -0.98 | -0.97 | -0.48 | -0.34 |
-| none | -2.36 | -1.48 | -1.80 | +0.35 |
-| **correlation** | | **0.99** | | **-0.33** |
+| mesh | +0.35 | +1.01 | -0.21 | +0.77 |
+| velvet | +0.06 | -0.40 | +0.51 | -0.48 |
+| leather | +0.03 | -0.23 | +0.19 | -0.52 |
+| faux leather | -0.19 | -0.18 | -0.23 | +0.14 |
+| fabric | -0.26 | -0.20 | -0.25 | +0.09 |
+| **correlation** | | **0.74** | | **-0.79** |
 
 ### Every contract with one requirement
 
@@ -93,9 +94,9 @@ The weights behind one row, **armrests** (the free feature that changes the most
 
 | | inside | outside |
 |---|---|---|
-| mean | 0.65 | 0.42 |
-| median | 0.57 | 0.31 |
-| contracts at 0.90 or more | 3 of 9 | 1 of 9 |
+| mean | 0.72 | 0.41 |
+| median | 0.77 | 0.39 |
+| contracts at 0.90 or more | 5 of 13 | 1 of 13 |
 
 Requests with several requirements are not here: too few items meet them to fit the weights.
 
@@ -107,11 +108,12 @@ A request with several requirements is predicted from the single requests alone:
 
 | requirements | sum of the single requests | no contract | fitted on the request itself |
 |---|---|---|---|
-| 2 | 86% | 44% | 92% |
+| 2 | 90% | 56% | 95% |
+| 3 | 88% | 62% | 95% |
 
 ## 6. How well do the models fit?
 
-Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples only. An example = one training pair of one run (15 runs, 23775 examples in all); the same draw of n examples feeds all four.
+Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples only. An example = one training pair of one run (19 runs, 30115 examples in all); the same draw of n examples feeds all four.
 
 - **BT-full**: one free score per item; **BT-lin**: one weight per level (a slope per number). One fit per run, on that run's drawn pairs. A run with no drawn pair predicts nothing (0).
 - **GRUM**: one fit for all the runs, the weights under a contract = a + the sum of its requirements' rows of B. Drawn uniformly, or with the chance of an example 1 / (requirements of its contract + 1).
@@ -123,14 +125,14 @@ R² / accuracy:
 
 | examples | BT-full (baseline) | BT-lin (baseline) | GRUM, uniform draws | GRUM, draws weighted 1 / (requirements + 1) |
 |---|---|---|---|---|
-| 100 | 0.03 / 52% | 0.31 / 67% | 0.10 / 66% | 0.20 / 69% |
-| 200 | 0.07 / 55% | 0.32 / 73% | -1.53 / 68% | 0.14 / 73% |
-| 500 | -10229845247757463322624.00 / 60% | 0.74 / 83% | 0.72 / 82% | 0.59 / 82% |
-| 1000 | -41242701051894190571520.00 / 67% | 0.92 / 89% | 0.86 / 86% | 0.88 / 87% |
-| 2000 | 0.56 / 75% | 0.94 / 91% | 0.89 / 88% | 0.90 / 89% |
-| 5000 | 0.93 / 89% | 0.95 / 92% | 0.89 / 89% | 0.91 / 90% |
-| 10000 | 0.96 / 92% | 0.95 / 93% | 0.90 / 90% | 0.91 / 91% |
-| 23775 | 0.97 / 93% | 0.95 / 93% | 0.90 / 90% | 0.90 / 90% |
+| 100 | 0.03 / 52% | 0.25 / 66% | 0.11 / 67% | 0.09 / 68% |
+| 200 | 0.06 / 54% | 0.40 / 71% | -0.10 / 71% | -1.30 / 69% |
+| 500 | 0.14 / 59% | 0.17 / 79% | 0.70 / 80% | 0.56 / 80% |
+| 1000 | -11318165135274463461376.00 / 64% | 0.92 / 88% | 0.86 / 86% | 0.85 / 86% |
+| 2000 | -80158064794807918657536.00 / 71% | 0.94 / 91% | 0.88 / 87% | 0.87 / 88% |
+| 5000 | 0.89 / 87% | 0.95 / 92% | 0.89 / 88% | 0.89 / 89% |
+| 10000 | 0.96 / 92% | 0.95 / 93% | 0.90 / 89% | 0.90 / 89% |
+| 30115 | 0.97 / 94% | 0.95 / 93% | 0.90 / 89% | 0.90 / 89% |
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py office_chairs olmo-32`.
