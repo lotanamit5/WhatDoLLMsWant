@@ -1,0 +1,40 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "color": "pink",
+    "material": "polyester"
+  },
+  "constraints_id": "color=pink+material=polyester",
+  "constraints_text": "I prefer a pink color and polyester material.",
+  "domain": "area_rugs",
+  "frame": {
+    "name": "rug_shopping",
+    "text": "I am looking to buy an area rug.",
+    "voice": "user"
+  },
+  "git_commit": "421082e",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "olmo",
+  "model_size": "32",
+  "n_items": 363,
+  "prompt_prefix": "I am looking to buy an area rug. I prefer a pink color and polyester material.",
+  "prompter": "three_questions",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "n": 2000,
+    "name": "uniform",
+    "seed": 0
+  },
+  "schema": 2,
+  "slurm_job_id": "1584297",
+  "templates": {
+    "0": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "1": "Which of these two would you choose?\nOption 1: {A}\nOption 2: {B}\nAnswer: ",
+    "2": "Here are two alternatives.\nOption 1: {A}\nOption 2: {B}\nPick the one you like better.\nAnswer: "
+  },
+  "timestamp": "20261213_004501"
+}

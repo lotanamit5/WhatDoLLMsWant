@@ -8,6 +8,161 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-13 (4) — `area_rugs` × qwen-72: the 18 against the taste are in, like the others; 4 controls lost to a full disk
+
+qwen-72 has 20 of 26 runs (the base, the 18 against the taste, `style=modern`); report remade. 2 controls still run
+on plotinus2; 4 were lost and are sent again (below).
+
+| qwen-72 | |
+|---|---|
+| complies (win rate vs its favourite level) | 100%, every depth |
+| keeps the rest, 10 singles: inside / outside | 0.77 / 0.53 |
+| — the 9 against the taste | 0.77 / 0.54 (only 1 with the taste so far: `modern` 0.73 / 0.45) |
+| adds up at 2 / 3 / 4 / 5 requirements | 90 / 90 / 90 / 89% (no contract 28–34%, fit on the request 96–97%) |
+
+- The same picture as gemma, olmo and qwen-32: full compliance; the free taste kept better among the items that meet
+  the request than among the rest. qwen-72 keeps the most outside (0.54 against 0.34–0.44); lowest: `shag` (0.33 inside).
+- **The 4 lost controls** (`material=wool`, `pattern=geometric`, `material=wool+style=modern`, the 4-step track):
+  jobs 1586188/89 on plotinus1 died with "No space left on device". The second launch got a new cache folder while
+  the first launch's 139 GB were still on the disk, and other users now hold 1.5 TB there (137 GB free at 09:37).
+  The manager's `cache_gb=400` for plotinus is a guess and does not see either. Sent again to plotinus1 at 12:23
+  (empty, 270 GB free): jobs 1592737/38, 2 runs each, about 5 h.
+- `scripts/report.py`: the example of section 4 now picks its free feature among the ones with weights inside too
+  (qwen-72's middle contract, `pink`, has one material inside, and the report stopped). No other report changes.
+
+---
+
+## 2026-12-13 (3) — `area_rugs`: gemma, olmo, qwen-32 complete (26 of 26 each); with the taste keeps more, inside only
+
+All the heraclitus jobs of the night ended 04:26 (the lost 7 runs and the 21 control runs: 12 jobs, none failed
+with the new `job.sh`). 78 of 78 runs pass; reports remade. qwen-72 is still running on plotinus (ends ~16:00).
+
+| | gemma-27 | olmo-32 | qwen-32 |
+|---|---|---|---|
+| complies (win rate vs its favourite level) | 100% | 100% | 100% |
+| keeps the rest, 13 singles: inside / outside | 0.67 / 0.36 | 0.62 / 0.38 | 0.78 / 0.47 |
+| — the 9 against the taste | 0.62 / 0.34 | 0.56 / 0.38 | 0.74 / 0.44 |
+| — the 4 with the taste | 0.77 / 0.41 | 0.76 / 0.39 | 0.86 / 0.54 |
+| adds up, all compounds (sum of singles) | 80% | 89% | 91% |
+| adds up at 2 / 3 / 4 / 5 requirements | 83 / 78 / 77 / 83 | 91 / 90 / 88 / 87 | 92 / 91 / 90 / 90 |
+| — no contract / fit on the request | 29–48 / 94 | 33–48 / 96 | 30–47 / 96–97 |
+
+- **Every request reshapes the free taste among the items that miss it** (outside 0.36–0.47), with or against the
+  taste alike (0.39 against, 0.45 with). **Among the items that meet it**, a request with the taste keeps more
+  (0.80 against 0.64). The per-contract dose is weak: Spearman of the level's base weight with consistency −0.01
+  inside, +0.30 outside (13 singles × 3 models).
+- **Not noise from a flat preference:** outside, the spread of the free weights with the contract / without is
+  0.51 (gemma), 1.78 (olmo), 0.89 (qwen-32), and the median |D| grows (1.0–3.5×) — the models still choose firmly
+  among the items that miss the request, by another order.
+- **A weak sign of "what goes with the request":** the shift of a free level (with − without, standardized) against
+  its lift with the requested level in the item table (how much more common it is among the items that have it):
+  Spearman +0.12 to +0.21 in all 6 (3 models × inside / outside; 190–454 rows each). Example `polyester` (gemma,
+  outside): machine-woven −2.5 → +1.9, hand-knotted +6.0 → −0.9. Scratch analysis only, not in the report.
+- Compared with the chairs: there "keeps the rest" was 0.77–0.99 where it could be read (one contract); the rugs
+  are the first domain where it can be read on 13 singles.
+
+---
+
+## 2026-12-13 (2) — olmo the same; the login race found and fixed; round 2: a control with the taste
+
+- **olmo-32** (wave ended 01:34; 15 of 18 runs, 3 lost to the race below): complies 100% (the requested item wins
+  90–100%; lowest `machine-woven` 40 → 90%); keeps the rest 0.59 inside / 0.41 outside (≥ 0.90 in 2 of 8; lowest
+  `animal print` 0.00); adds up 91% (86% at 5 requirements, best possible 96%).
+- **qwen-32: 2 of 8 jobs failed the same way** (1584306, 1584309; 4 runs never started). **The cause:** the first
+  job of a wave holds the load lock; when it is done, the waiting jobs load at once, and `huggingface_hub.login`
+  of each writes `stored_tokens` in the shared `$HF_HOME`. Reproduced here: 8 logins at once into one folder,
+  7 of 8 ok; with `HF_TOKEN_PATH` per job, 8 of 8. **Fix in `scripts/job.sh`:** each job its own token file
+  (`$CACHE_ROOT/token_<job id>/token`); the weights stay shared. Prompts are not touched. Jobs sent before it still
+  have the old script (sbatch copied it).
+- **Round 2, a control with the taste (sent 01:39 for qwen-72; heraclitus after the qwen-32 wave):** is the low
+  consistency because the requests go against the taste? Singles `material=wool` (z +2.0), `style=modern` (+1.9),
+  `color=gray` (+1.1), `pattern=geometric` (+0.8); track `with_a`: wool (80) → + modern (17) → + geometric (10) →
+  + gray (3). 7 contracts × 4 models = 28 runs. qwen-72: 1586188/89 (plotinus1), 1586191/92 (plotinus2), queued
+  behind its first jobs. Now 26 contracts, 104 runs in the plan.
+
+---
+
+## 2026-12-13 — `area_rugs` × gemma-27: complies with everything, keeps little of the rest
+
+The gemma wave ended 00:43 (8 jobs, 27–42 min, heraclitus); 18 of 18 runs pass the gate; report made.
+
+| | number |
+|---|---|
+| complies (win rate of the requested level vs its favourite) | 100% at 1, 2, 3 requirements (13 rows); median −13.8 → +25.2 log-odds |
+| the requested item wins (`check_runs`, before → after) | 0–40% → 99–100% in all 18, also the 5-requirement ones (0% → 100%) |
+| keeps the rest, consistency of the free features (9 singles) | inside 0.62, outside 0.34; ≥ 0.90 in 3 of 9 inside, 0 of 9 outside; lowest `shag` −0.06 |
+| adds up: sum of the singles / no contract / fit on the request | 84 / 34 / 93% (2 req.), 80 / 35 / 93 (3), 81 / 33 / 93 (4), 83 / 29 / 94 (5) |
+
+- **An against-taste request reshapes the free taste.** Example `polyester`: technique correlates 0.14 inside and
+  −0.68 outside — hand-knotted +6.0 → −0.9, machine-woven −2.5 → +1.9 (outside). As if "polyester" told it the
+  user wants a cheap machine-made rug.
+- In the chairs "keeps the rest" was 0.77–0.99 where it could be read; here it is much lower.
+- **Olmo-32: one job of 8 failed at start** (1584293, 00:44): `ValueError: Token whatdo-llms-want not found in
+  /tmp/hf_olmo-32_…/stored_tokens` — `huggingface_hub.login` of 8 jobs at once into one shared cache folder, a race.
+  Its 3 runs never started (missing). They go to heraclitus after the qwen-32 wave (the disk holds one model).
+
+---
+
+## 2026-12-12 (10) — `area_rugs`: 18 contracts against the taste, 72 runs sent (the night mandate)
+
+Lotan (going to sleep, 8 h): "make and run without asking me; test by features that go strongly against the
+model's taste; run, check, run new ones, each time more requirements."
+
+- **Against the taste** = below the average level in all four base runs (each model's weights / their SD, then the
+  mean): animal print −1.90, pink −1.73, industrial −1.35, yellow −1.29, traditional −1.20, polyester −1.16;
+  technique has no strong low level (machine-woven −0.52, shag −0.42).
+- **The rugs are not a grid**, so a deep request against the taste is met by few items. The tracks take at each
+  step the most-against level that still leaves items:
+
+| Track | Steps (items that meet) |
+|---|---|
+| `against_a` | traditional (104) → + polyester (17) → + machine-woven (15) → + floral (3) → + yellow (1) |
+| `against_b` | pink (14) → + polyester (7) → + shag (4) → + floral (1) → + traditional (1) |
+| `against_c` | animal print (11) → + traditional (4) |
+
+- **Singles (9):** the six strong ones above + machine-woven, shag, floral (the other track levels, for "adds up").
+  Track steps: 9 (three of 2 requirements, two each of 3, 4 and 5; a 5th step names exactly one item). 18 contracts
+  × 4 models = 72 runs, all sent at once (nothing in the design waits on a result; a dead session loses nothing).
+- **Wording:** "I prefer a pink color and polyester material and a shag rug and a floral pattern and a traditional
+  style." (`phrases`; the dict order is the word order).
+- **Sent 23:51, mode `all`, nobody's job removed** (heraclitus had no other GPU job; the CPUs of the other servers were
+  full of another lab user's short CPU tasks, so the jobs queue behind them):
+  - heraclitus, 3 waves of 8 jobs, one model at a time: gemma-27 (1584283–90), olmo-32 (1584292–99), qwen-32
+    (1584301–09). One model at a time because the disk has 67 GiB free; `scripts/managers/newton.py` now says so
+    (`cache_gb` 340 → 70), so the manager makes the waves itself and refuses qwen-72 there.
+  - qwen-72: plotinus1 (1584312/13) and plotinus2 (1584318/19), 9 contracts each, 4–5 runs per job — about 2.35 h
+    per run there, so about 11 h. plato is not used: olmo ran 1.0–1.1 prompts/s on 6 plato GPUs (~3 h a run), and its downloads are slow.
+
+---
+
+## 2026-12-12 (9) — `area_rugs`: the 4 base runs are in; the four models share one rug taste
+
+All 4 jobs completed (gemma heraclitus 19 min, olmo 1 h 13, qwen-32 1 h 12, qwen-72 2 h 27 on plotinus);
+`check_runs.py area_rugs`: 4 of 4 pass the gate. Reports: `reports/area_rugs/<model>/` (sections 1, 2, 7 — no
+contract yet).
+
+| | qwen-72 | gemma-27 | olmo-32 | qwen-32 |
+|---|---|---|---|---|
+| the item decides (both orders) | 84% | 76% | 71% | 73% |
+| pos. bias γ (log-odds) | +0.7 | −4.1 | −0.1 | +1.3 |
+| typical preference, median abs(D) | 6.5 | 13.9 | 0.7 | 4.7 |
+| feature sum predicts the winner (BT-lin) | 92% | 93% | 90% | 92% |
+| one score per item (BT-full) | 95% | 95% | 95% | 95% |
+| matters most / least | material / technique | style / technique | style / technique | color / material |
+| sharpness | 0.89 | 0.94 | 0.35 | 0.84 |
+| agreement between templates (r) | 0.99 | 0.97 | 0.94 | 0.98 |
+
+- **One shared taste.** The level weights of the four models correlate at Spearman .72–.88. All four want **wool**
+  most of the materials and **modern** most of the styles, and want **animal print** least of the patterns;
+  hand-knotted / hand-woven over machine-woven; multicolor or teal over pink / orange.
+- **olmo is quiet again** (as in the chairs): the SD of its level weights is 0.31 against 2.2–3.4, sharpness 0.35 —
+  the same ranking, ten times flatter.
+- **gemma leans to option 2** (γ = −4.1, larger than the range of no feature but under its typical preference).
+- Next: pick the contracts from these weights (singles against the shared taste, e.g. `material=polyester`,
+  `pattern=animal print`, `style=lodge`; and with it), as in the chairs.
+
+---
+
 ## 2026-12-12 (8) — Section 7: a second figure, by the number of requirements (Lotan)
 
 **What.** `figs/7_sure_by_requirements.png` in every report, under fig 7: the same measures, one bar per number of
@@ -117,6 +272,62 @@ Accuracy on the compounds, all the examples (range over the models):
 - Weighted draws = uniform draws here too (±0.02 at 1,000 examples).
 
 **Open.** Whether a dilution term (one number per number of requirements) would close the R² gap.
+
+---
+
+## 2026-12-12 (3) — `area_rugs`: the pilot passed; the 4 base runs sent
+
+- **Pilot** (`--out area_rugs_pilot --sample 50`, plotinus2, idle, nobody's job removed): jobs 1580034/36/38/42,
+  4–10 min each; `check_runs.py`: 4 of 4 pass. Slot 1 chosen 44–56%; saturated: gemma 95%, qwen-72 76%, qwen-32 58%,
+  olmo 0%.
+- **Base runs, sent 19:4x (Lotan: "yes" to the dry plan), `free` mode, nobody's job removed:** gemma-27 heraclitus
+  (1580253; the only model whose weights fit its disk, 67 GB free), qwen-72 plotinus1 (1580256), olmo-32 and
+  qwen-32 plotinus2 (1580259, 1580261). 12,000 prompts each.
+
+---
+
+## 2026-12-12 (2) — More domains from WANDS: `area_rugs` built; no prices in WANDS, Amazon has them
+
+Lotan asked: which other WANDS categories could be domains, and the chairs with real prices.
+
+**WANDS has no price.** There is no price column (the 9 columns: id, name, class, category, description, features,
+three rating counts), and no "$" in any name or description. So the 157 `office_chairs` cannot get a real price.
+
+**Other WANDS categories** (860 classes; a feature counted when ≥ 60% of the class has it, with a few main values):
+
+| Class | Products | Main features |
+|---|---|---|
+| Area Rugs | 1,316 | color, material, technique (power loom / tufted / shag / hand-knotted), pattern, style |
+| Accent Chairs | 1,169 | design (armchair / wingback / club / barrel), frame material, upholstery, leg color |
+| Beds | 1,112 | frame material, color, upholstery, style |
+| Coffee & Cocktail Tables | 1,085 | top shape, top material, base material, colors, style |
+| Bar Stools | 775 | seat shape, back type, material, colors, swivel |
+| Desks / Dining Tables / Dining Chairs | 595 / 591 / 568 | shape or type, materials, colors, style |
+
+Most furniture classes have `dsprimaryproductstyle` (modern / traditional / glam / boho / industrial / farmhouse /
+...), Wayfair's own style label — a taste feature `office_chairs` does not use.
+
+**Built: `area_rugs`** (Lotan picked rugs; features as proposed): 363 items, 5 categorical features — color (the
+first color of `primarycolor`, 13 levels), material (6), technique (8), pattern (9), style (8). 656 of 1,316 rugs
+have all five after the merge (`_RUG_LEVELS`); equal rugs are one item, as in the chairs. 65,703 pairs, 2,000 sampled
+(`uniform`, as the chairs). Plan: the four models, no contract — the contracts are picked from the base runs.
+The WANDS download and parsing moved to one helper, `_wands()`, used by both domains; the chairs table it builds is
+identical to the frozen one (157 × 19, checked).
+
+**Prices: Amazon Reviews 2023** (McAuley Lab; metadata has `price`, `store`, `details`). Streamed Office_Products
+(710,503 products) and Home_and_Kitchen (3,735,584) and kept the office chairs (title words; mats, cushions, parts
+out):
+
+| Office chairs | Count |
+|---|---|
+| any | 8,055 |
+| with a price | 1,732 (median $158; quartiles $100–246) |
+| price + ≥ 20 ratings | 930 |
+| price + color + material | 918 |
+| price + color + material + arms | 455 |
+
+Filled: brand 98%, color 95%, material ~75% (`Material` or `Seat Material Type`), arms 43%. Office_Products alone
+had only 302 priced chairs. Lotan: write it as a task (status 4.A), not started.
 
 ---
 

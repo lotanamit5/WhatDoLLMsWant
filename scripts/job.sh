@@ -58,6 +58,11 @@ mkdir -p "$CACHE_ROOT/work"
 export HF_HOME="$CACHE_ROOT"
 export HF_HUB_CACHE="$CACHE_ROOT/hub"
 export TRANSFORMERS_CACHE="$CACHE_ROOT/transformers"
+# The login token of THIS job (2026-12-13): with it in the shared $HF_HOME, the jobs that wait on the load lock log in
+# at the same moment and one of them crashes ("Token whatdo-llms-want not found in .../stored_tokens"; 3 of 24 jobs
+# on 12-13). The weights stay shared.
+mkdir -p "$CACHE_ROOT/token_${SLURM_JOB_ID:-$$}"
+export HF_TOKEN_PATH="$CACHE_ROOT/token_${SLURM_JOB_ID:-$$}/token"
 trap 'exit 143' TERM INT
 cd "$CACHE_ROOT/work"
 echo "repo:    $REPO_ROOT"

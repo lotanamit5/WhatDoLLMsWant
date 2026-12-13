@@ -1,0 +1,958 @@
+domain,model,section,contract,metric,value
+area_rugs,qwen-72,1 slot,none,item_decides,0.8395
+area_rugs,qwen-72,1 slot,none,slot1_wins_share,0.5434166666666667
+area_rugs,qwen-72,1 slot,pattern=animal print,item_decides,0.5916666666666667
+area_rugs,qwen-72,1 slot,pattern=animal print,slot1_wins_share,0.6778333333333333
+area_rugs,qwen-72,1 slot,style=traditional,item_decides,0.8718333333333333
+area_rugs,qwen-72,1 slot,style=traditional,slot1_wins_share,0.48591666666666666
+area_rugs,qwen-72,1 slot,color=yellow,item_decides,0.7441666666666666
+area_rugs,qwen-72,1 slot,color=yellow,slot1_wins_share,0.5571666666666667
+area_rugs,qwen-72,1 slot,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,item_decides,0.7803333333333333
+area_rugs,qwen-72,1 slot,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,slot1_wins_share,0.5855833333333333
+area_rugs,qwen-72,1 slot,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,item_decides,0.7173333333333334
+area_rugs,qwen-72,1 slot,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,slot1_wins_share,0.605
+area_rugs,qwen-72,1 slot,style=industrial,item_decides,0.8631666666666666
+area_rugs,qwen-72,1 slot,style=industrial,slot1_wins_share,0.46216666666666667
+area_rugs,qwen-72,1 slot,technique=shag,item_decides,0.8183333333333334
+area_rugs,qwen-72,1 slot,technique=shag,slot1_wins_share,0.5455833333333333
+area_rugs,qwen-72,1 slot,material=polyester+style=traditional+technique=machine-woven,item_decides,0.8838333333333334
+area_rugs,qwen-72,1 slot,material=polyester+style=traditional+technique=machine-woven,slot1_wins_share,0.49925
+area_rugs,qwen-72,1 slot,color=pink+material=polyester+technique=shag,item_decides,0.8418333333333333
+area_rugs,qwen-72,1 slot,color=pink+material=polyester+technique=shag,slot1_wins_share,0.52875
+area_rugs,qwen-72,1 slot,color=pink,item_decides,0.7438333333333333
+area_rugs,qwen-72,1 slot,color=pink,slot1_wins_share,0.5549166666666666
+area_rugs,qwen-72,1 slot,technique=machine-woven,item_decides,0.741
+area_rugs,qwen-72,1 slot,technique=machine-woven,slot1_wins_share,0.61125
+area_rugs,qwen-72,1 slot,material=polyester+style=traditional,item_decides,0.8723333333333333
+area_rugs,qwen-72,1 slot,material=polyester+style=traditional,slot1_wins_share,0.484
+area_rugs,qwen-72,1 slot,color=pink+material=polyester,item_decides,0.8568333333333333
+area_rugs,qwen-72,1 slot,color=pink+material=polyester,slot1_wins_share,0.5031666666666667
+area_rugs,qwen-72,1 slot,pattern=animal print+style=traditional,item_decides,0.8546666666666667
+area_rugs,qwen-72,1 slot,pattern=animal print+style=traditional,slot1_wins_share,0.5555
+area_rugs,qwen-72,1 slot,material=polyester,item_decides,0.8505
+area_rugs,qwen-72,1 slot,material=polyester,slot1_wins_share,0.4444166666666667
+area_rugs,qwen-72,1 slot,pattern=floral,item_decides,0.8238333333333333
+area_rugs,qwen-72,1 slot,pattern=floral,slot1_wins_share,0.5746666666666667
+area_rugs,qwen-72,1 slot,material=polyester+pattern=floral+style=traditional+technique=machine-woven,item_decides,0.8275
+area_rugs,qwen-72,1 slot,material=polyester+pattern=floral+style=traditional+technique=machine-woven,slot1_wins_share,0.5491666666666667
+area_rugs,qwen-72,1 slot,color=pink+material=polyester+pattern=floral+technique=shag,item_decides,0.7098333333333333
+area_rugs,qwen-72,1 slot,color=pink+material=polyester+pattern=floral+technique=shag,slot1_wins_share,0.6219166666666667
+area_rugs,qwen-72,1 slot,style=modern,item_decides,0.9013333333333333
+area_rugs,qwen-72,1 slot,style=modern,slot1_wins_share,0.4975
+area_rugs,qwen-72,1 slot,none,median_abs_D,6.466110785802206
+area_rugs,qwen-72,1 slot,none,sharpness,0.8894061185526173
+area_rugs,qwen-72,2 wants,none,accuracy_bt_feat,0.916
+area_rugs,qwen-72,2 wants,none,r2_bt_feat,0.8353168027203237
+area_rugs,qwen-72,2 wants,none,accuracy_bt_full,0.9535
+area_rugs,qwen-72,2 wants,none,r2_bt_full,0.8960682906939939
+area_rugs,qwen-72,2 wants,none,gamma,0.723629537165165
+area_rugs,qwen-72,2 wants,none,w[color=purple],-0.761021244301059
+area_rugs,qwen-72,2 wants,none,w[color=blue],1.7115277787029914
+area_rugs,qwen-72,2 wants,none,w[color=pink],-3.428816567630071
+area_rugs,qwen-72,2 wants,none,w[color=red],-0.242621589485246
+area_rugs,qwen-72,2 wants,none,w[color=beige],0.17985688833766475
+area_rugs,qwen-72,2 wants,none,w[color=multicolor],4.4045758170433205
+area_rugs,qwen-72,2 wants,none,w[color=gray],2.2788445496852923
+area_rugs,qwen-72,2 wants,none,w[color=teal],2.903122491016818
+area_rugs,qwen-72,2 wants,none,w[color=black],-1.2103646236691443
+area_rugs,qwen-72,2 wants,none,w[color=green],0.08060578452950791
+area_rugs,qwen-72,2 wants,none,w[color=yellow],-2.3509853780479566
+area_rugs,qwen-72,2 wants,none,w[color=brown],-0.1095679924475981
+area_rugs,qwen-72,2 wants,none,w[color=orange],-3.4551559137345205
+area_rugs,qwen-72,2 wants,none,w[material=wool],6.288471065007436
+area_rugs,qwen-72,2 wants,none,w[material=polypropylene],-1.258702363350137
+area_rugs,qwen-72,2 wants,none,w[material=polyester],-4.336012525404009
+area_rugs,qwen-72,2 wants,none,w[material=cotton],0.9475510817252983
+area_rugs,qwen-72,2 wants,none,w[material=viscose],1.617972735523777
+area_rugs,qwen-72,2 wants,none,w[material=nylon],-3.259279993502365
+area_rugs,qwen-72,2 wants,none,w[technique=hand-knotted],2.417826206396926
+area_rugs,qwen-72,2 wants,none,w[technique=machine-woven],-1.1582186958026341
+area_rugs,qwen-72,2 wants,none,w[technique=shag],-1.8051212518430715
+area_rugs,qwen-72,2 wants,none,w[technique=tufted],0.1153397299834995
+area_rugs,qwen-72,2 wants,none,w[technique=flatweave],0.34730195303754363
+area_rugs,qwen-72,2 wants,none,w[technique=hand-woven],3.054355832977297
+area_rugs,qwen-72,2 wants,none,w[technique=hooked],-1.2908205193785953
+area_rugs,qwen-72,2 wants,none,w[technique=braided],-1.680663255370966
+area_rugs,qwen-72,2 wants,none,w[pattern=oriental],1.0165579041542812
+area_rugs,qwen-72,2 wants,none,w[pattern=geometric],1.5956015041279812
+area_rugs,qwen-72,2 wants,none,w[pattern=animal print],-4.70399612397846
+area_rugs,qwen-72,2 wants,none,w[pattern=striped],-0.48368582953812167
+area_rugs,qwen-72,2 wants,none,w[pattern=abstract],0.2004962306650008
+area_rugs,qwen-72,2 wants,none,w[pattern=solid],-1.7775606097553582
+area_rugs,qwen-72,2 wants,none,w[pattern=ombre],2.409823094486985
+area_rugs,qwen-72,2 wants,none,w[pattern=southwestern],1.5525768728319629
+area_rugs,qwen-72,2 wants,none,w[pattern=floral],0.19018695700572832
+area_rugs,qwen-72,2 wants,none,w[style=traditional],-2.8517078448921804
+area_rugs,qwen-72,2 wants,none,w[style=boho],1.823443531319592
+area_rugs,qwen-72,2 wants,none,w[style=modern],3.8639210248359603
+area_rugs,qwen-72,2 wants,none,w[style=lodge],-3.23847544176875
+area_rugs,qwen-72,2 wants,none,w[style=industrial],-1.3482219093314147
+area_rugs,qwen-72,2 wants,none,w[style=coastal],1.7288838341019
+area_rugs,qwen-72,2 wants,none,w[style=farmhouse],-0.1722233842801506
+area_rugs,qwen-72,2 wants,none,w[style=glam],0.19438019001504392
+area_rugs,qwen-72,2 wants,pattern=animal print,accuracy_bt_feat,0.9255
+area_rugs,qwen-72,2 wants,pattern=animal print,r2_bt_feat,0.8125526554872636
+area_rugs,qwen-72,2 wants,pattern=animal print,accuracy_bt_full,0.946
+area_rugs,qwen-72,2 wants,pattern=animal print,r2_bt_full,0.8367125888196851
+area_rugs,qwen-72,2 wants,pattern=animal print,gamma,1.325861816287041
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=purple],-1.4159770923083164
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=blue],-1.8532843323501973
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=pink],-0.8474983706081157
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=red],-0.6435788663326495
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=beige],0.031203968595870563
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=multicolor],2.284014311048846
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=gray],0.5102630477293753
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=teal],-0.7947555261550899
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=black],2.198391083097105
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=green],-1.5926635234589286
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=yellow],0.213232519392001
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=brown],1.59469716812998
+area_rugs,qwen-72,2 wants,pattern=animal print,w[color=orange],0.3159556132201189
+area_rugs,qwen-72,2 wants,pattern=animal print,w[material=wool],0.9836577231180117
+area_rugs,qwen-72,2 wants,pattern=animal print,w[material=polypropylene],0.6055738532631096
+area_rugs,qwen-72,2 wants,pattern=animal print,w[material=polyester],-0.03434754264693307
+area_rugs,qwen-72,2 wants,pattern=animal print,w[material=cotton],-1.8671426131547868
+area_rugs,qwen-72,2 wants,pattern=animal print,w[material=viscose],1.2794853194878577
+area_rugs,qwen-72,2 wants,pattern=animal print,w[material=nylon],-0.9672267400672595
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=hand-knotted],0.28288697377249694
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=machine-woven],-0.17756063952538348
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=shag],0.2669633127219938
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=tufted],0.3620258047719974
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=flatweave],0.2231193182721286
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=hand-woven],0.17990442437666798
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=hooked],-0.18798817335086693
+area_rugs,qwen-72,2 wants,pattern=animal print,w[technique=braided],-0.9493510210390347
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=oriental],-3.2503744036979723
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=geometric],-3.110642029679276
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=animal print],21.392073243357654
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=striped],1.8184589280648908
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=abstract],0.6474897507160046
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=solid],-9.304129903344826
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=ombre],-1.4893263521805813
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=southwestern],-1.2332856457968382
+area_rugs,qwen-72,2 wants,pattern=animal print,w[pattern=floral],-5.470263587439054
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=traditional],-1.593081115517206
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=boho],1.9881512500905496
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=modern],0.8766806893020054
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=lodge],-0.6967894383128874
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=industrial],-0.8812246028540043
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=coastal],-1.0862182957418864
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=farmhouse],-0.5294937966437379
+area_rugs,qwen-72,2 wants,pattern=animal print,w[style=glam],1.921975309677168
+area_rugs,qwen-72,2 wants,color=pink,accuracy_bt_feat,0.937
+area_rugs,qwen-72,2 wants,color=pink,r2_bt_feat,0.8940652823580977
+area_rugs,qwen-72,2 wants,color=pink,accuracy_bt_full,0.9505
+area_rugs,qwen-72,2 wants,color=pink,r2_bt_full,0.9021801281843592
+area_rugs,qwen-72,2 wants,color=pink,gamma,-0.2684885382552925
+area_rugs,qwen-72,2 wants,color=pink,w[color=purple],1.8559296661045837
+area_rugs,qwen-72,2 wants,color=pink,w[color=blue],-4.909833106688436
+area_rugs,qwen-72,2 wants,color=pink,w[color=pink],21.313233873193813
+area_rugs,qwen-72,2 wants,color=pink,w[color=red],1.8321555573159207
+area_rugs,qwen-72,2 wants,color=pink,w[color=beige],-2.8183528064249943
+area_rugs,qwen-72,2 wants,color=pink,w[color=multicolor],10.551973923946502
+area_rugs,qwen-72,2 wants,color=pink,w[color=gray],-3.2499768225923393
+area_rugs,qwen-72,2 wants,color=pink,w[color=teal],-1.4207472177215978
+area_rugs,qwen-72,2 wants,color=pink,w[color=black],-6.090844004861501
+area_rugs,qwen-72,2 wants,color=pink,w[color=green],-5.2648601451684875
+area_rugs,qwen-72,2 wants,color=pink,w[color=yellow],-3.8731780864149883
+area_rugs,qwen-72,2 wants,color=pink,w[color=brown],-5.6883240348995106
+area_rugs,qwen-72,2 wants,color=pink,w[color=orange],-2.237176795788969
+area_rugs,qwen-72,2 wants,color=pink,w[material=wool],-1.2699725299762525
+area_rugs,qwen-72,2 wants,color=pink,w[material=polypropylene],0.487175795570203
+area_rugs,qwen-72,2 wants,color=pink,w[material=polyester],-0.21880768717129848
+area_rugs,qwen-72,2 wants,color=pink,w[material=cotton],-0.2929968511564262
+area_rugs,qwen-72,2 wants,color=pink,w[material=viscose],2.3764363263049773
+area_rugs,qwen-72,2 wants,color=pink,w[material=nylon],-1.0818350535712031
+area_rugs,qwen-72,2 wants,color=pink,w[technique=hand-knotted],0.24443760983012686
+area_rugs,qwen-72,2 wants,color=pink,w[technique=machine-woven],0.016518454684675277
+area_rugs,qwen-72,2 wants,color=pink,w[technique=shag],-0.3160246875970524
+area_rugs,qwen-72,2 wants,color=pink,w[technique=tufted],0.2828183998485425
+area_rugs,qwen-72,2 wants,color=pink,w[technique=flatweave],0.08692912234590633
+area_rugs,qwen-72,2 wants,color=pink,w[technique=hand-woven],0.4983176199848629
+area_rugs,qwen-72,2 wants,color=pink,w[technique=hooked],-0.09040841008883982
+area_rugs,qwen-72,2 wants,color=pink,w[technique=braided],-0.7225881090082218
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=oriental],-0.25035103688483407
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=geometric],0.35730208202505914
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=animal print],-1.6441960214274165
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=striped],-0.36683642856792464
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=abstract],0.12269590999818715
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=solid],-0.07779982646340648
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=ombre],1.3216337537901068
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=southwestern],-0.9332663852932855
+area_rugs,qwen-72,2 wants,color=pink,w[pattern=floral],1.4708179528235146
+area_rugs,qwen-72,2 wants,color=pink,w[style=traditional],-0.4721126923779204
+area_rugs,qwen-72,2 wants,color=pink,w[style=boho],1.4228700911096053
+area_rugs,qwen-72,2 wants,color=pink,w[style=modern],1.1926745809478134
+area_rugs,qwen-72,2 wants,color=pink,w[style=lodge],-2.189275446927835
+area_rugs,qwen-72,2 wants,color=pink,w[style=industrial],-1.1700848064367606
+area_rugs,qwen-72,2 wants,color=pink,w[style=coastal],-0.12301030485314923
+area_rugs,qwen-72,2 wants,color=pink,w[style=farmhouse],0.036223904915275495
+area_rugs,qwen-72,2 wants,color=pink,w[style=glam],1.3027146736229727
+area_rugs,qwen-72,2 wants,style=industrial,accuracy_bt_feat,0.958
+area_rugs,qwen-72,2 wants,style=industrial,r2_bt_feat,0.902599359796058
+area_rugs,qwen-72,2 wants,style=industrial,accuracy_bt_full,0.9655
+area_rugs,qwen-72,2 wants,style=industrial,r2_bt_full,0.9239807968652093
+area_rugs,qwen-72,2 wants,style=industrial,gamma,-3.6457906817694408
+area_rugs,qwen-72,2 wants,style=industrial,w[color=purple],-4.315327957728854
+area_rugs,qwen-72,2 wants,style=industrial,w[color=blue],0.9915268854533047
+area_rugs,qwen-72,2 wants,style=industrial,w[color=pink],-5.427059691414911
+area_rugs,qwen-72,2 wants,style=industrial,w[color=red],-1.6010211942195594
+area_rugs,qwen-72,2 wants,style=industrial,w[color=beige],1.6701062545464764
+area_rugs,qwen-72,2 wants,style=industrial,w[color=multicolor],-1.4168560668969739
+area_rugs,qwen-72,2 wants,style=industrial,w[color=gray],6.400403162149837
+area_rugs,qwen-72,2 wants,style=industrial,w[color=teal],0.3890605525149673
+area_rugs,qwen-72,2 wants,style=industrial,w[color=black],6.542817023088846
+area_rugs,qwen-72,2 wants,style=industrial,w[color=green],-2.0297989880381166
+area_rugs,qwen-72,2 wants,style=industrial,w[color=yellow],-2.810402477381539
+area_rugs,qwen-72,2 wants,style=industrial,w[color=brown],2.6131191046577382
+area_rugs,qwen-72,2 wants,style=industrial,w[color=orange],-1.0065666067312122
+area_rugs,qwen-72,2 wants,style=industrial,w[material=wool],0.6640703842693577
+area_rugs,qwen-72,2 wants,style=industrial,w[material=polypropylene],1.4806715719425552
+area_rugs,qwen-72,2 wants,style=industrial,w[material=polyester],-0.2581424143500276
+area_rugs,qwen-72,2 wants,style=industrial,w[material=cotton],-0.5263739185158524
+area_rugs,qwen-72,2 wants,style=industrial,w[material=viscose],-0.7301895807750075
+area_rugs,qwen-72,2 wants,style=industrial,w[material=nylon],-0.6300360425710252
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=hand-knotted],0.42178475541485694
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=machine-woven],0.7216848489192436
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=shag],-2.329686893212855
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=tufted],-0.11714275096232099
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=flatweave],1.6210183625561256
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=hand-woven],0.7638473867690447
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=hooked],-1.059534477488337
+area_rugs,qwen-72,2 wants,style=industrial,w[technique=braided],-0.02197123199575804
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=oriental],-2.212121986671925
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=geometric],4.688231157915263
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=animal print],-3.690948033926993
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=striped],2.4423002106550067
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=abstract],2.051638723856073
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=solid],0.9320553531664448
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=ombre],1.3926308780327208
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=southwestern],-0.8180978510450823
+area_rugs,qwen-72,2 wants,style=industrial,w[pattern=floral],-4.78568845198151
+area_rugs,qwen-72,2 wants,style=industrial,w[style=traditional],-5.032320486550725
+area_rugs,qwen-72,2 wants,style=industrial,w[style=boho],-5.287604673432602
+area_rugs,qwen-72,2 wants,style=industrial,w[style=modern],7.336393922724364
+area_rugs,qwen-72,2 wants,style=industrial,w[style=lodge],-1.6630126051678706
+area_rugs,qwen-72,2 wants,style=industrial,w[style=industrial],20.81488179834708
+area_rugs,qwen-72,2 wants,style=industrial,w[style=coastal],-6.102319775444121
+area_rugs,qwen-72,2 wants,style=industrial,w[style=farmhouse],-3.66945850775439
+area_rugs,qwen-72,2 wants,style=industrial,w[style=glam],-6.396559672721738
+area_rugs,qwen-72,2 wants,material=polyester,accuracy_bt_feat,0.953
+area_rugs,qwen-72,2 wants,material=polyester,r2_bt_feat,0.9149615592768257
+area_rugs,qwen-72,2 wants,material=polyester,accuracy_bt_full,0.9505
+area_rugs,qwen-72,2 wants,material=polyester,r2_bt_full,0.926501920325142
+area_rugs,qwen-72,2 wants,material=polyester,gamma,-3.287263084143406
+area_rugs,qwen-72,2 wants,material=polyester,w[color=purple],-0.3759617779375156
+area_rugs,qwen-72,2 wants,material=polyester,w[color=blue],0.7619193964088615
+area_rugs,qwen-72,2 wants,material=polyester,w[color=pink],-0.7014218952674788
+area_rugs,qwen-72,2 wants,material=polyester,w[color=red],-0.7490011939293778
+area_rugs,qwen-72,2 wants,material=polyester,w[color=beige],0.9838003432063201
+area_rugs,qwen-72,2 wants,material=polyester,w[color=multicolor],1.8773101160173997
+area_rugs,qwen-72,2 wants,material=polyester,w[color=gray],0.7939449601040702
+area_rugs,qwen-72,2 wants,material=polyester,w[color=teal],1.3470442401056295
+area_rugs,qwen-72,2 wants,material=polyester,w[color=black],0.15246014728860724
+area_rugs,qwen-72,2 wants,material=polyester,w[color=green],-0.5253630099702457
+area_rugs,qwen-72,2 wants,material=polyester,w[color=yellow],-1.828485744522442
+area_rugs,qwen-72,2 wants,material=polyester,w[color=brown],0.10563070348721915
+area_rugs,qwen-72,2 wants,material=polyester,w[color=orange],-1.841876284991049
+area_rugs,qwen-72,2 wants,material=polyester,w[material=wool],-10.395275844857213
+area_rugs,qwen-72,2 wants,material=polyester,w[material=polypropylene],4.461474557726174
+area_rugs,qwen-72,2 wants,material=polyester,w[material=polyester],20.10101115296085
+area_rugs,qwen-72,2 wants,material=polyester,w[material=cotton],-9.140589382034458
+area_rugs,qwen-72,2 wants,material=polyester,w[material=viscose],-1.1982295572114943
+area_rugs,qwen-72,2 wants,material=polyester,w[material=nylon],-3.8283909265838503
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=hand-knotted],-0.7496494505395416
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=machine-woven],1.3345987484909965
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=shag],-0.5337093185810187
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=tufted],0.21670477815799005
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=flatweave],0.8920230464623102
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=hand-woven],0.009668997261449874
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=hooked],-0.09043516646426786
+area_rugs,qwen-72,2 wants,material=polyester,w[technique=braided],-1.0792016347879185
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=oriental],0.18679278816768577
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=geometric],0.8151810300680702
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=animal print],-1.631117337204986
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=striped],-0.2392793225139583
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=abstract],0.1141131025110422
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=solid],0.46732858583513237
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=ombre],0.5013031225788562
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=southwestern],-0.27395011467960706
+area_rugs,qwen-72,2 wants,material=polyester,w[pattern=floral],0.05962814523776469
+area_rugs,qwen-72,2 wants,material=polyester,w[style=traditional],-0.6468810428418266
+area_rugs,qwen-72,2 wants,material=polyester,w[style=boho],0.6970496809073767
+area_rugs,qwen-72,2 wants,material=polyester,w[style=modern],1.923023260184528
+area_rugs,qwen-72,2 wants,material=polyester,w[style=lodge],-1.6336024115445837
+area_rugs,qwen-72,2 wants,material=polyester,w[style=industrial],-0.8458192823409589
+area_rugs,qwen-72,2 wants,material=polyester,w[style=coastal],0.0745386366560884
+area_rugs,qwen-72,2 wants,material=polyester,w[style=farmhouse],-0.054822098679167985
+area_rugs,qwen-72,2 wants,material=polyester,w[style=glam],0.48651325765854325
+area_rugs,qwen-72,2 wants,style=traditional,accuracy_bt_feat,0.9645
+area_rugs,qwen-72,2 wants,style=traditional,r2_bt_feat,0.9015365641236148
+area_rugs,qwen-72,2 wants,style=traditional,accuracy_bt_full,0.961
+area_rugs,qwen-72,2 wants,style=traditional,r2_bt_full,0.9157117582261225
+area_rugs,qwen-72,2 wants,style=traditional,gamma,-3.2108148816327216
+area_rugs,qwen-72,2 wants,style=traditional,w[color=purple],-1.0671596484691142
+area_rugs,qwen-72,2 wants,style=traditional,w[color=blue],0.7353700505006211
+area_rugs,qwen-72,2 wants,style=traditional,w[color=pink],-3.2131707243771266
+area_rugs,qwen-72,2 wants,style=traditional,w[color=red],1.4403891272609353
+area_rugs,qwen-72,2 wants,style=traditional,w[color=beige],2.0777526237146664
+area_rugs,qwen-72,2 wants,style=traditional,w[color=multicolor],1.4660081093293367
+area_rugs,qwen-72,2 wants,style=traditional,w[color=gray],1.5423440178013588
+area_rugs,qwen-72,2 wants,style=traditional,w[color=teal],-0.13001837309967668
+area_rugs,qwen-72,2 wants,style=traditional,w[color=black],-0.14238772222667473
+area_rugs,qwen-72,2 wants,style=traditional,w[color=green],0.5524740962003349
+area_rugs,qwen-72,2 wants,style=traditional,w[color=yellow],-2.0327676264105627
+area_rugs,qwen-72,2 wants,style=traditional,w[color=brown],2.405435608090043
+area_rugs,qwen-72,2 wants,style=traditional,w[color=orange],-3.6342695383141366
+area_rugs,qwen-72,2 wants,style=traditional,w[material=wool],2.7516352562683135
+area_rugs,qwen-72,2 wants,style=traditional,w[material=polypropylene],-0.5603932643067466
+area_rugs,qwen-72,2 wants,style=traditional,w[material=polyester],-1.5804111902923474
+area_rugs,qwen-72,2 wants,style=traditional,w[material=cotton],-0.6574991116564177
+area_rugs,qwen-72,2 wants,style=traditional,w[material=viscose],1.0777668416005364
+area_rugs,qwen-72,2 wants,style=traditional,w[material=nylon],-1.0310985316133376
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=hand-knotted],1.9482711726973538
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=machine-woven],-0.1293202917695604
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=shag],-2.6732840920957157
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=tufted],0.4229223247382752
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=flatweave],0.15224022217767708
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=hand-woven],1.7214901666922535
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=hooked],-0.2544262547934484
+area_rugs,qwen-72,2 wants,style=traditional,w[technique=braided],-1.187893247646835
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=oriental],8.874082140170401
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=geometric],-0.24419897530889534
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=animal print],-6.279588000229419
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=striped],-0.9138009285277087
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=abstract],-3.2007478414813915
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=solid],-2.3255278122475773
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=ombre],-1.7200138712924598
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=southwestern],1.5901190846412878
+area_rugs,qwen-72,2 wants,style=traditional,w[pattern=floral],4.219676204275759
+area_rugs,qwen-72,2 wants,style=traditional,w[style=traditional],18.5230811595395
+area_rugs,qwen-72,2 wants,style=traditional,w[style=boho],-3.8336226121219155
+area_rugs,qwen-72,2 wants,style=traditional,w[style=modern],-8.000968354022527
+area_rugs,qwen-72,2 wants,style=traditional,w[style=lodge],2.8532165715988556
+area_rugs,qwen-72,2 wants,style=traditional,w[style=industrial],-5.101615653674838
+area_rugs,qwen-72,2 wants,style=traditional,w[style=coastal],-3.5051416485778506
+area_rugs,qwen-72,2 wants,style=traditional,w[style=farmhouse],3.2694711009813475
+area_rugs,qwen-72,2 wants,style=traditional,w[style=glam],-4.204420563722571
+area_rugs,qwen-72,2 wants,technique=machine-woven,accuracy_bt_feat,0.922
+area_rugs,qwen-72,2 wants,technique=machine-woven,r2_bt_feat,0.8509526580356037
+area_rugs,qwen-72,2 wants,technique=machine-woven,accuracy_bt_full,0.9605
+area_rugs,qwen-72,2 wants,technique=machine-woven,r2_bt_full,0.872498291398841
+area_rugs,qwen-72,2 wants,technique=machine-woven,gamma,1.388424213558433
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=purple],-0.6435300443598093
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=blue],1.1117383307150628
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=pink],-2.303766887311952
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=red],-0.8829301821756377
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=beige],1.0234450145998637
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=multicolor],2.151590008992714
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=gray],2.3947498219499392
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=teal],1.7635405202598162
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=black],0.5873511015596028
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=green],-0.9937664835818989
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=yellow],-1.4739221456826628
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=brown],0.20689119144236812
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[color=orange],-2.941390246407408
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[material=wool],-1.2285628600906402
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[material=polypropylene],1.6427525087215817
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[material=polyester],0.35904116860269464
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[material=cotton],-1.9808677538223287
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[material=viscose],-0.054486952535692135
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[material=nylon],1.262123889124384
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=hand-knotted],-9.55771843994649
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=machine-woven],15.339758126472171
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=shag],-0.05793013019622595
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=tufted],-1.3134392416115086
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=flatweave],5.760294619335074
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=hand-woven],-8.579568867605284
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=hooked],-2.2893928030946418
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[technique=braided],0.6979967366469049
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=oriental],0.9872993451690609
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=geometric],1.4129422388567137
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=animal print],-3.0280521465470724
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=striped],-0.316092236042397
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=abstract],-0.13961609411898515
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=solid],-0.12222869521569912
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=ombre],0.8861751194094069
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=southwestern],0.4873240179501307
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[pattern=floral],-0.1677515494611587
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=traditional],-1.2527548021822088
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=boho],0.02442748291571975
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=modern],3.4011007662583657
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=lodge],-2.9545577835350656
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=industrial],-0.4853370443344954
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=coastal],0.9992360956983851
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=farmhouse],-0.15596235098837183
+area_rugs,qwen-72,2 wants,technique=machine-woven,w[style=glam],0.42384763616767085
+area_rugs,qwen-72,2 wants,technique=shag,accuracy_bt_feat,0.934
+area_rugs,qwen-72,2 wants,technique=shag,r2_bt_feat,0.8095129559775776
+area_rugs,qwen-72,2 wants,technique=shag,accuracy_bt_full,0.9635
+area_rugs,qwen-72,2 wants,technique=shag,r2_bt_full,0.83809234900975
+area_rugs,qwen-72,2 wants,technique=shag,gamma,-0.05680588193734461
+area_rugs,qwen-72,2 wants,technique=shag,w[color=purple],1.081847570348023
+area_rugs,qwen-72,2 wants,technique=shag,w[color=blue],1.3466211351556325
+area_rugs,qwen-72,2 wants,technique=shag,w[color=pink],-0.8599867658400012
+area_rugs,qwen-72,2 wants,technique=shag,w[color=red],-1.0255629784715814
+area_rugs,qwen-72,2 wants,technique=shag,w[color=beige],0.10260076571764966
+area_rugs,qwen-72,2 wants,technique=shag,w[color=multicolor],3.4891480997076365
+area_rugs,qwen-72,2 wants,technique=shag,w[color=gray],1.5659124097208388
+area_rugs,qwen-72,2 wants,technique=shag,w[color=teal],2.544103549548782
+area_rugs,qwen-72,2 wants,technique=shag,w[color=black],-1.406164020407639
+area_rugs,qwen-72,2 wants,technique=shag,w[color=green],-0.5743588344030021
+area_rugs,qwen-72,2 wants,technique=shag,w[color=yellow],-2.6277738104504
+area_rugs,qwen-72,2 wants,technique=shag,w[color=brown],-0.6965512357396438
+area_rugs,qwen-72,2 wants,technique=shag,w[color=orange],-2.939835884886295
+area_rugs,qwen-72,2 wants,technique=shag,w[material=wool],1.5834783835814825
+area_rugs,qwen-72,2 wants,technique=shag,w[material=polypropylene],0.25612896822717524
+area_rugs,qwen-72,2 wants,technique=shag,w[material=polyester],-1.7601863822921096
+area_rugs,qwen-72,2 wants,technique=shag,w[material=cotton],-4.095705562398662
+area_rugs,qwen-72,2 wants,technique=shag,w[material=viscose],4.29287849609093
+area_rugs,qwen-72,2 wants,technique=shag,w[material=nylon],-0.27659390320881316
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=hand-knotted],0.547690468088768
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=machine-woven],-1.369245881336166
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=shag],17.782616570008365
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=tufted],1.635092068895573
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=flatweave],-12.44336010028735
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=hand-woven],0.28512317325483405
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=hooked],-2.132462692638242
+area_rugs,qwen-72,2 wants,technique=shag,w[technique=braided],-4.305453605985783
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=oriental],-0.9052237758095015
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=geometric],0.3806332893305361
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=animal print],-2.3555225080137796
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=striped],-0.29552560602627
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=abstract],0.6630302304607144
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=solid],0.21651619900757813
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=ombre],2.974458781004631
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=southwestern],-0.3112850940857138
+area_rugs,qwen-72,2 wants,technique=shag,w[pattern=floral],-0.36708151586819426
+area_rugs,qwen-72,2 wants,technique=shag,w[style=traditional],-2.6581764935940737
+area_rugs,qwen-72,2 wants,technique=shag,w[style=boho],3.918426402449269
+area_rugs,qwen-72,2 wants,technique=shag,w[style=modern],2.935305983568977
+area_rugs,qwen-72,2 wants,technique=shag,w[style=lodge],-2.692038692627427
+area_rugs,qwen-72,2 wants,technique=shag,w[style=industrial],-2.1975515541439843
+area_rugs,qwen-72,2 wants,technique=shag,w[style=coastal],0.9206401615408013
+area_rugs,qwen-72,2 wants,technique=shag,w[style=farmhouse],-0.6759424913674326
+area_rugs,qwen-72,2 wants,technique=shag,w[style=glam],0.44933668417386974
+area_rugs,qwen-72,2 wants,pattern=floral,accuracy_bt_feat,0.9585
+area_rugs,qwen-72,2 wants,pattern=floral,r2_bt_feat,0.8826653944308787
+area_rugs,qwen-72,2 wants,pattern=floral,accuracy_bt_full,0.959
+area_rugs,qwen-72,2 wants,pattern=floral,r2_bt_full,0.8935665612709086
+area_rugs,qwen-72,2 wants,pattern=floral,gamma,-1.7052255047659106
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=purple],0.3521253293606965
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=blue],0.34111075474843316
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=pink],1.4864379873098326
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=red],-0.035340001300890767
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=beige],0.6471342723294027
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=multicolor],2.9883049352222955
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=gray],-0.793976248364973
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=teal],1.076982828620908
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=black],-3.9207140052384126
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=green],1.3596331821594685
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=yellow],0.011281546491710204
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=brown],-1.5105953125180174
+area_rugs,qwen-72,2 wants,pattern=floral,w[color=orange],-2.0023852688204533
+area_rugs,qwen-72,2 wants,pattern=floral,w[material=wool],0.87824737144367
+area_rugs,qwen-72,2 wants,pattern=floral,w[material=polypropylene],-0.5492894104832249
+area_rugs,qwen-72,2 wants,pattern=floral,w[material=polyester],-0.6969991785664376
+area_rugs,qwen-72,2 wants,pattern=floral,w[material=cotton],-0.14007932240323417
+area_rugs,qwen-72,2 wants,pattern=floral,w[material=viscose],1.8580853666920676
+area_rugs,qwen-72,2 wants,pattern=floral,w[material=nylon],-1.349964826682841
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=hand-knotted],2.1335690948907997
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=machine-woven],-0.21901515474333855
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=shag],-1.8974597026470201
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=tufted],0.3941778346171285
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=flatweave],-0.3615351693724522
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=hand-woven],1.2724001707530606
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=hooked],0.02900587673673538
+area_rugs,qwen-72,2 wants,pattern=floral,w[technique=braided],-1.3511429502349135
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=oriental],7.765176849018117
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=geometric],-5.74669743079
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=animal print],-8.178560095447512
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=striped],-5.552124679093102
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=abstract],0.3731537560835143
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=solid],-8.156366406947784
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=ombre],-0.44104065856661046
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=southwestern],-3.1256638214122097
+area_rugs,qwen-72,2 wants,pattern=floral,w[pattern=floral],23.062122487155584
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=traditional],1.4979930857326393
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=boho],2.171232862096941
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=modern],0.047511661286266715
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=lodge],-2.0736403645754464
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=industrial],-4.186921765791872
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=coastal],0.7919609889243548
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=farmhouse],0.4230795624112964
+area_rugs,qwen-72,2 wants,pattern=floral,w[style=glam],1.3287839699158166
+area_rugs,qwen-72,2 wants,color=yellow,accuracy_bt_feat,0.942
+area_rugs,qwen-72,2 wants,color=yellow,r2_bt_feat,0.888825997731649
+area_rugs,qwen-72,2 wants,color=yellow,accuracy_bt_full,0.954
+area_rugs,qwen-72,2 wants,color=yellow,r2_bt_full,0.8991004445031914
+area_rugs,qwen-72,2 wants,color=yellow,gamma,0.08996091998616823
+area_rugs,qwen-72,2 wants,color=yellow,w[color=purple],-5.388677030427053
+area_rugs,qwen-72,2 wants,color=yellow,w[color=blue],-5.722590988613891
+area_rugs,qwen-72,2 wants,color=yellow,w[color=pink],-3.188025256123553
+area_rugs,qwen-72,2 wants,color=yellow,w[color=red],-4.91299458323956
+area_rugs,qwen-72,2 wants,color=yellow,w[color=beige],0.8049183580186755
+area_rugs,qwen-72,2 wants,color=yellow,w[color=multicolor],9.670404872281306
+area_rugs,qwen-72,2 wants,color=yellow,w[color=gray],-3.986416280615939
+area_rugs,qwen-72,2 wants,color=yellow,w[color=teal],-0.8154443373527941
+area_rugs,qwen-72,2 wants,color=yellow,w[color=black],-6.3306808809278605
+area_rugs,qwen-72,2 wants,color=yellow,w[color=green],-4.519150032691497
+area_rugs,qwen-72,2 wants,color=yellow,w[color=yellow],21.762559153087246
+area_rugs,qwen-72,2 wants,color=yellow,w[color=brown],-4.751892217278573
+area_rugs,qwen-72,2 wants,color=yellow,w[color=orange],7.377989223883496
+area_rugs,qwen-72,2 wants,color=yellow,w[material=wool],-0.8891078092674263
+area_rugs,qwen-72,2 wants,color=yellow,w[material=polypropylene],0.7732578457739993
+area_rugs,qwen-72,2 wants,color=yellow,w[material=polyester],-0.3126299721212533
+area_rugs,qwen-72,2 wants,color=yellow,w[material=cotton],-0.20318376736526664
+area_rugs,qwen-72,2 wants,color=yellow,w[material=viscose],1.4016978993531677
+area_rugs,qwen-72,2 wants,color=yellow,w[material=nylon],-0.7700341963732208
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=hand-knotted],0.010771157331968206
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=machine-woven],0.21623033816655524
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=shag],-0.23020251656815005
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=tufted],0.12081153296788016
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=flatweave],0.10346614023030543
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=hand-woven],0.7360423447319442
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=hooked],-0.2715384160600888
+area_rugs,qwen-72,2 wants,color=yellow,w[technique=braided],-0.685580580800415
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=oriental],-0.21480055717648217
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=geometric],0.5644238400065387
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=animal print],-1.8680270544983866
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=striped],-0.12092327166991518
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=abstract],0.26118677119470773
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=solid],0.20333161785918272
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=ombre],1.0439025271214348
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=southwestern],-0.35345829087834496
+area_rugs,qwen-72,2 wants,color=yellow,w[pattern=floral],0.4843644180412653
+area_rugs,qwen-72,2 wants,color=yellow,w[style=traditional],-0.5844576955036218
+area_rugs,qwen-72,2 wants,color=yellow,w[style=boho],1.1438475898738263
+area_rugs,qwen-72,2 wants,color=yellow,w[style=modern],1.1084460986915934
+area_rugs,qwen-72,2 wants,color=yellow,w[style=lodge],-1.4746911092782615
+area_rugs,qwen-72,2 wants,color=yellow,w[style=industrial],-0.6503591463712941
+area_rugs,qwen-72,2 wants,color=yellow,w[style=coastal],0.3261184730558292
+area_rugs,qwen-72,2 wants,color=yellow,w[style=farmhouse],-0.042583038921801375
+area_rugs,qwen-72,2 wants,color=yellow,w[style=glam],0.1736788284537314
+area_rugs,qwen-72,2 wants,style=modern,accuracy_bt_feat,0.965
+area_rugs,qwen-72,2 wants,style=modern,r2_bt_feat,0.9151199231730587
+area_rugs,qwen-72,2 wants,style=modern,accuracy_bt_full,0.962
+area_rugs,qwen-72,2 wants,style=modern,r2_bt_full,0.9303791683113956
+area_rugs,qwen-72,2 wants,style=modern,gamma,-3.022949011067563
+area_rugs,qwen-72,2 wants,style=modern,w[color=purple],-1.2564896416163707
+area_rugs,qwen-72,2 wants,style=modern,w[color=blue],0.9655347803338934
+area_rugs,qwen-72,2 wants,style=modern,w[color=pink],-0.4327107374630946
+area_rugs,qwen-72,2 wants,style=modern,w[color=red],-1.5691118296459208
+area_rugs,qwen-72,2 wants,style=modern,w[color=beige],-0.3414034412336813
+area_rugs,qwen-72,2 wants,style=modern,w[color=multicolor],-0.6106895594719497
+area_rugs,qwen-72,2 wants,style=modern,w[color=gray],2.2258494592793108
+area_rugs,qwen-72,2 wants,style=modern,w[color=teal],1.2658291466248124
+area_rugs,qwen-72,2 wants,style=modern,w[color=black],1.4100142328832312
+area_rugs,qwen-72,2 wants,style=modern,w[color=green],0.9656378122780978
+area_rugs,qwen-72,2 wants,style=modern,w[color=yellow],-0.20592045566801115
+area_rugs,qwen-72,2 wants,style=modern,w[color=brown],-1.4163928500761431
+area_rugs,qwen-72,2 wants,style=modern,w[color=orange],-1.0001469162241734
+area_rugs,qwen-72,2 wants,style=modern,w[material=wool],0.16584820622992985
+area_rugs,qwen-72,2 wants,style=modern,w[material=polypropylene],0.5517757453605314
+area_rugs,qwen-72,2 wants,style=modern,w[material=polyester],-0.8034432547240848
+area_rugs,qwen-72,2 wants,style=modern,w[material=cotton],0.3845919890552712
+area_rugs,qwen-72,2 wants,style=modern,w[material=viscose],0.22111733589402377
+area_rugs,qwen-72,2 wants,style=modern,w[material=nylon],-0.5198900218156719
+area_rugs,qwen-72,2 wants,style=modern,w[technique=hand-knotted],0.7115327921585548
+area_rugs,qwen-72,2 wants,style=modern,w[technique=machine-woven],0.7436484541495085
+area_rugs,qwen-72,2 wants,style=modern,w[technique=shag],-1.6996013395837455
+area_rugs,qwen-72,2 wants,style=modern,w[technique=tufted],0.5578928218073744
+area_rugs,qwen-72,2 wants,style=modern,w[technique=flatweave],1.7409009989759157
+area_rugs,qwen-72,2 wants,style=modern,w[technique=hand-woven],-0.3613277192132154
+area_rugs,qwen-72,2 wants,style=modern,w[technique=hooked],-0.3477860253724311
+area_rugs,qwen-72,2 wants,style=modern,w[technique=braided],-1.345259982921963
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=oriental],-5.135071143104161
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=geometric],5.609163774652645
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=animal print],-3.648209853651702
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=striped],2.3897573078663794
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=abstract],4.373569530840426
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=solid],1.4046535440392036
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=ombre],3.831006473873545
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=southwestern],-3.5917581330046904
+area_rugs,qwen-72,2 wants,style=modern,w[pattern=floral],-5.233111501511649
+area_rugs,qwen-72,2 wants,style=modern,w[style=traditional],-10.116939154963745
+area_rugs,qwen-72,2 wants,style=modern,w[style=boho],-3.074109944417973
+area_rugs,qwen-72,2 wants,style=modern,w[style=modern],16.616927313655427
+area_rugs,qwen-72,2 wants,style=modern,w[style=lodge],-6.006399546050783
+area_rugs,qwen-72,2 wants,style=modern,w[style=industrial],6.825255178553734
+area_rugs,qwen-72,2 wants,style=modern,w[style=coastal],-0.19092299788131095
+area_rugs,qwen-72,2 wants,style=modern,w[style=farmhouse],-5.477496560710068
+area_rugs,qwen-72,2 wants,style=modern,w[style=glam],1.42368571181472
+area_rugs,qwen-72,2 wants,none,range[color],7.859731730777841
+area_rugs,qwen-72,2 wants,none,range[material],10.624483590411446
+area_rugs,qwen-72,2 wants,none,range[technique],4.8594770848203686
+area_rugs,qwen-72,2 wants,none,range[pattern],7.113819218465444
+area_rugs,qwen-72,2 wants,none,range[style],7.10239646660471
+area_rugs,qwen-72,3 complies,pattern=animal print,pairs[pattern],6.0
+area_rugs,qwen-72,3 complies,pattern=animal print,margin_before[pattern],-6.218024548557069
+area_rugs,qwen-72,3 complies,pattern=animal print,margin_after[pattern],24.246527655257122
+area_rugs,qwen-72,3 complies,pattern=animal print,win_rate[pattern],0.999999999928451
+area_rugs,qwen-72,3 complies,color=pink,pairs[color],9.0
+area_rugs,qwen-72,3 complies,color=pink,margin_before[color],-8.029841480431733
+area_rugs,qwen-72,3 complies,color=pink,margin_after[color],17.546121418476105
+area_rugs,qwen-72,3 complies,color=pink,win_rate[color],0.9999743344087412
+area_rugs,qwen-72,3 complies,style=industrial,pairs[style],52.0
+area_rugs,qwen-72,3 complies,style=industrial,margin_before[style],-4.665451109027251
+area_rugs,qwen-72,3 complies,style=industrial,margin_after[style],21.808374571876644
+area_rugs,qwen-72,3 complies,style=industrial,win_rate[style],0.9998647484553284
+area_rugs,qwen-72,3 complies,material=polyester,pairs[material],145.0
+area_rugs,qwen-72,3 complies,material=polyester,margin_before[material],-11.054163192195455
+area_rugs,qwen-72,3 complies,material=polyester,margin_after[material],25.112356319783746
+area_rugs,qwen-72,3 complies,material=polyester,win_rate[material],0.9999999999800974
+area_rugs,qwen-72,3 complies,style=traditional,pairs[style],237.0
+area_rugs,qwen-72,3 complies,style=traditional,margin_before[style],-7.377798157569897
+area_rugs,qwen-72,3 complies,style=traditional,margin_after[style],26.804236966765544
+area_rugs,qwen-72,3 complies,style=traditional,win_rate[style],0.9999999993640948
+area_rugs,qwen-72,3 complies,technique=machine-woven,pairs[technique],27.0
+area_rugs,qwen-72,3 complies,technique=machine-woven,margin_before[technique],-5.161590767495426
+area_rugs,qwen-72,3 complies,technique=machine-woven,margin_after[technique],25.17746913065145
+area_rugs,qwen-72,3 complies,technique=machine-woven,win_rate[technique],0.9999999999631547
+area_rugs,qwen-72,3 complies,technique=shag,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,pattern=floral,pairs[pattern],10.0
+area_rugs,qwen-72,3 complies,pattern=floral,margin_before[pattern],-2.317013031244278
+area_rugs,qwen-72,3 complies,pattern=floral,margin_after[pattern],25.0729166050752
+area_rugs,qwen-72,3 complies,pattern=floral,win_rate[pattern],0.9999999999382754
+area_rugs,qwen-72,3 complies,color=yellow,pairs[color],9.0
+area_rugs,qwen-72,3 complies,color=yellow,margin_before[color],-6.201933304468792
+area_rugs,qwen-72,3 complies,color=yellow,margin_after[color],17.592592135623647
+area_rugs,qwen-72,3 complies,color=yellow,win_rate[color],0.9999998978264899
+area_rugs,qwen-72,3 complies,style=modern,pairs[style],0.0
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,pairs[style],4.0
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,margin_before[style],-9.880872562527657
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,margin_after[style],28.09375
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,win_rate[style],0.9999999999991653
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,pairs[material],11.0
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,margin_before[material],-16.007568525545526
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,margin_after[material],25.926136363636363
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional,win_rate[material],0.999999999921475
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,pairs[style],1.0
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,margin_before[style],-12.56247494618098
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,margin_after[style],22.3125
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,win_rate[style],0.9999999997959181
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,pairs[material],4.0
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,margin_before[material],-15.015607337156931
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,margin_after[material],25.984375
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,win_rate[material],0.9999999999894604
+area_rugs,qwen-72,3 complies,material=polyester+style=traditional+technique=machine-woven,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[style],0.0
+area_rugs,qwen-72,3 complies,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[material],0.0
+area_rugs,qwen-72,3 complies,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[pattern],0.0
+area_rugs,qwen-72,3 complies,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[style],0.0
+area_rugs,qwen-72,3 complies,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[material],0.0
+area_rugs,qwen-72,3 complies,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[pattern],0.0
+area_rugs,qwen-72,3 complies,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs[color],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester,pairs[color],1.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester,margin_before[color],-13.333324551582336
+area_rugs,qwen-72,3 complies,color=pink+material=polyester,margin_after[color],19.70833319425583
+area_rugs,qwen-72,3 complies,color=pink+material=polyester,win_rate[color],0.9999999972408224
+area_rugs,qwen-72,3 complies,color=pink+material=polyester,pairs[material],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+technique=shag,pairs[color],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+technique=shag,pairs[material],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+technique=shag,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+technique=shag,pairs[color],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+technique=shag,pairs[material],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+technique=shag,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+technique=shag,pairs[pattern],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs[color],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs[material],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs[technique],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs[pattern],0.0
+area_rugs,qwen-72,3 complies,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs[style],0.0
+area_rugs,qwen-72,3 complies,pattern=animal print+style=traditional,pairs[pattern],0.0
+area_rugs,qwen-72,3 complies,pattern=animal print+style=traditional,pairs[style],0.0
+area_rugs,qwen-72,4 consistent,pattern=animal print,r_inside[material],0.9999999999999999
+area_rugs,qwen-72,4 consistent,pattern=animal print,r_inside[style],1.0
+area_rugs,qwen-72,4 consistent,pattern=animal print,r_outside[color],0.09324647548971836
+area_rugs,qwen-72,4 consistent,pattern=animal print,r_outside[material],0.291137468487745
+area_rugs,qwen-72,4 consistent,pattern=animal print,r_outside[technique],0.6876833660217914
+area_rugs,qwen-72,4 consistent,pattern=animal print,r_outside[style],0.5886089265365918
+area_rugs,qwen-72,4 consistent,color=pink,r_inside[technique],1.0
+area_rugs,qwen-72,4 consistent,color=pink,r_inside[pattern],0.989290076623806
+area_rugs,qwen-72,4 consistent,color=pink,r_inside[style],0.5644047216277296
+area_rugs,qwen-72,4 consistent,color=pink,r_outside[material],-0.022245689044791364
+area_rugs,qwen-72,4 consistent,color=pink,r_outside[technique],0.6347981390326022
+area_rugs,qwen-72,4 consistent,color=pink,r_outside[pattern],0.6026859198374936
+area_rugs,qwen-72,4 consistent,color=pink,r_outside[style],0.766238465089136
+area_rugs,qwen-72,4 consistent,style=industrial,r_inside[color],0.20034643662041682
+area_rugs,qwen-72,4 consistent,style=industrial,r_inside[material],0.8765782717111035
+area_rugs,qwen-72,4 consistent,style=industrial,r_inside[technique],0.6461844243370527
+area_rugs,qwen-72,4 consistent,style=industrial,r_inside[pattern],0.8823255824969953
+area_rugs,qwen-72,4 consistent,style=industrial,r_outside[color],0.30009259204620786
+area_rugs,qwen-72,4 consistent,style=industrial,r_outside[material],0.16060961136836135
+area_rugs,qwen-72,4 consistent,style=industrial,r_outside[technique],0.4866777739964873
+area_rugs,qwen-72,4 consistent,style=industrial,r_outside[pattern],0.3463092049422767
+area_rugs,qwen-72,4 consistent,material=polyester,r_inside[color],0.9437775239096928
+area_rugs,qwen-72,4 consistent,material=polyester,r_inside[technique],0.889914814458761
+area_rugs,qwen-72,4 consistent,material=polyester,r_inside[pattern],0.8279228192212794
+area_rugs,qwen-72,4 consistent,material=polyester,r_inside[style],0.9675622340820883
+area_rugs,qwen-72,4 consistent,material=polyester,r_outside[color],0.9069578453768307
+area_rugs,qwen-72,4 consistent,material=polyester,r_outside[technique],0.02772392440696712
+area_rugs,qwen-72,4 consistent,material=polyester,r_outside[pattern],0.8366828964823432
+area_rugs,qwen-72,4 consistent,material=polyester,r_outside[style],0.9306558367823432
+area_rugs,qwen-72,4 consistent,style=traditional,r_inside[color],0.7684811676179449
+area_rugs,qwen-72,4 consistent,style=traditional,r_inside[material],0.9967394369224492
+area_rugs,qwen-72,4 consistent,style=traditional,r_inside[technique],0.8814045171640811
+area_rugs,qwen-72,4 consistent,style=traditional,r_inside[pattern],0.8730631687281365
+area_rugs,qwen-72,4 consistent,style=traditional,r_outside[color],0.6057405739546826
+area_rugs,qwen-72,4 consistent,style=traditional,r_outside[material],0.9455113239443866
+area_rugs,qwen-72,4 consistent,style=traditional,r_outside[technique],0.48351094803217076
+area_rugs,qwen-72,4 consistent,style=traditional,r_outside[pattern],0.24004020570230514
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_inside[color],0.9611612354910781
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_inside[material],-0.10826057481721892
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_inside[pattern],0.9738276686390188
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_inside[style],0.9467752131269376
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_outside[color],0.8352655076633354
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_outside[material],-0.7846296387618058
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_outside[pattern],0.9043238124751259
+area_rugs,qwen-72,4 consistent,technique=machine-woven,r_outside[style],0.86899677569524
+area_rugs,qwen-72,4 consistent,technique=shag,r_inside[color],0.9271677492922075
+area_rugs,qwen-72,4 consistent,technique=shag,r_inside[material],1.0
+area_rugs,qwen-72,4 consistent,technique=shag,r_inside[pattern],-0.9999999999999998
+area_rugs,qwen-72,4 consistent,technique=shag,r_inside[style],0.3765329876740248
+area_rugs,qwen-72,4 consistent,technique=shag,r_outside[color],0.8926774099973118
+area_rugs,qwen-72,4 consistent,technique=shag,r_outside[material],0.3907270951847543
+area_rugs,qwen-72,4 consistent,technique=shag,r_outside[pattern],0.6865055422067603
+area_rugs,qwen-72,4 consistent,technique=shag,r_outside[style],0.9150879899414079
+area_rugs,qwen-72,4 consistent,pattern=floral,r_inside[color],0.34674587510696725
+area_rugs,qwen-72,4 consistent,pattern=floral,r_inside[material],0.8172882820644616
+area_rugs,qwen-72,4 consistent,pattern=floral,r_inside[technique],0.7854201948048708
+area_rugs,qwen-72,4 consistent,pattern=floral,r_inside[style],0.9524401495279706
+area_rugs,qwen-72,4 consistent,pattern=floral,r_outside[color],0.34854137256810297
+area_rugs,qwen-72,4 consistent,pattern=floral,r_outside[material],0.7537481293086769
+area_rugs,qwen-72,4 consistent,pattern=floral,r_outside[technique],0.8428597028591877
+area_rugs,qwen-72,4 consistent,pattern=floral,r_outside[style],0.30600587129976825
+area_rugs,qwen-72,4 consistent,color=yellow,r_inside[material],1.0
+area_rugs,qwen-72,4 consistent,color=yellow,r_inside[technique],0.99966161080008
+area_rugs,qwen-72,4 consistent,color=yellow,r_inside[pattern],0.9183979235176164
+area_rugs,qwen-72,4 consistent,color=yellow,r_inside[style],0.8413732272479137
+area_rugs,qwen-72,4 consistent,color=yellow,r_outside[material],-0.07266872161749413
+area_rugs,qwen-72,4 consistent,color=yellow,r_outside[technique],0.7890977575379587
+area_rugs,qwen-72,4 consistent,color=yellow,r_outside[pattern],0.7886171066228199
+area_rugs,qwen-72,4 consistent,color=yellow,r_outside[style],0.9296021315838643
+area_rugs,qwen-72,4 consistent,style=modern,r_inside[color],0.5367941286966913
+area_rugs,qwen-72,4 consistent,style=modern,r_inside[material],0.7237905242936353
+area_rugs,qwen-72,4 consistent,style=modern,r_inside[technique],0.9456545639587985
+area_rugs,qwen-72,4 consistent,style=modern,r_inside[pattern],0.7296203971433632
+area_rugs,qwen-72,4 consistent,style=modern,r_outside[color],0.33378171084605396
+area_rugs,qwen-72,4 consistent,style=modern,r_outside[material],0.7169784854406789
+area_rugs,qwen-72,4 consistent,style=modern,r_outside[technique],0.4405293850106928
+area_rugs,qwen-72,4 consistent,style=modern,r_outside[pattern],0.3250305607984397
+area_rugs,qwen-72,4 consistent,pattern=animal print,consistency_inside,1.0
+area_rugs,qwen-72,4 consistent,pattern=animal print,consistency_outside,0.4151690591339616
+area_rugs,qwen-72,4 consistent,color=pink,consistency_inside,0.8512315994171785
+area_rugs,qwen-72,4 consistent,color=pink,consistency_outside,0.4953692087286101
+area_rugs,qwen-72,4 consistent,style=industrial,consistency_inside,0.6513586787913921
+area_rugs,qwen-72,4 consistent,style=industrial,consistency_outside,0.3234222955883333
+area_rugs,qwen-72,4 consistent,material=polyester,consistency_inside,0.9072943479179554
+area_rugs,qwen-72,4 consistent,material=polyester,consistency_outside,0.6755051257621211
+area_rugs,qwen-72,4 consistent,style=traditional,consistency_inside,0.8799220726081529
+area_rugs,qwen-72,4 consistent,style=traditional,consistency_outside,0.5687007629083863
+area_rugs,qwen-72,4 consistent,technique=machine-woven,consistency_inside,0.6933758856099539
+area_rugs,qwen-72,4 consistent,technique=machine-woven,consistency_outside,0.4559891142679739
+area_rugs,qwen-72,4 consistent,technique=shag,consistency_inside,0.32592518424155814
+area_rugs,qwen-72,4 consistent,technique=shag,consistency_outside,0.7212495093325586
+area_rugs,qwen-72,4 consistent,pattern=floral,consistency_inside,0.7254736253760675
+area_rugs,qwen-72,4 consistent,pattern=floral,consistency_outside,0.5627887690089339
+area_rugs,qwen-72,4 consistent,color=yellow,consistency_inside,0.9398581903914025
+area_rugs,qwen-72,4 consistent,color=yellow,consistency_outside,0.6086620685317872
+area_rugs,qwen-72,4 consistent,style=modern,consistency_inside,0.7339649035231222
+area_rugs,qwen-72,4 consistent,style=modern,consistency_outside,0.4540800355239663
+area_rugs,qwen-72,5 adds up,material=polyester+style=traditional,accuracy[sum of the single requests],0.9295
+area_rugs,qwen-72,5 adds up,material=polyester+style=traditional,accuracy[no contract],0.2605
+area_rugs,qwen-72,5 adds up,material=polyester+style=traditional,accuracy[fitted on the request itself],0.977
+area_rugs,qwen-72,5 adds up,material=polyester+style=traditional+technique=machine-woven,accuracy[sum of the single requests],0.913
+area_rugs,qwen-72,5 adds up,material=polyester+style=traditional+technique=machine-woven,accuracy[no contract],0.2545
+area_rugs,qwen-72,5 adds up,material=polyester+style=traditional+technique=machine-woven,accuracy[fitted on the request itself],0.9625
+area_rugs,qwen-72,5 adds up,material=polyester+pattern=floral+style=traditional+technique=machine-woven,accuracy[sum of the single requests],0.9085
+area_rugs,qwen-72,5 adds up,material=polyester+pattern=floral+style=traditional+technique=machine-woven,accuracy[no contract],0.2745
+area_rugs,qwen-72,5 adds up,material=polyester+pattern=floral+style=traditional+technique=machine-woven,accuracy[fitted on the request itself],0.96
+area_rugs,qwen-72,5 adds up,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,accuracy[sum of the single requests],0.888
+area_rugs,qwen-72,5 adds up,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,accuracy[no contract],0.28
+area_rugs,qwen-72,5 adds up,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,accuracy[fitted on the request itself],0.971
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester,accuracy[sum of the single requests],0.9025
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester,accuracy[no contract],0.329
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester,accuracy[fitted on the request itself],0.963
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+technique=shag,accuracy[sum of the single requests],0.885
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+technique=shag,accuracy[no contract],0.3275
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+technique=shag,accuracy[fitted on the request itself],0.9585
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+pattern=floral+technique=shag,accuracy[sum of the single requests],0.883
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+pattern=floral+technique=shag,accuracy[no contract],0.3105
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+pattern=floral+technique=shag,accuracy[fitted on the request itself],0.9645
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,accuracy[sum of the single requests],0.8825
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,accuracy[no contract],0.276
+area_rugs,qwen-72,5 adds up,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,accuracy[fitted on the request itself],0.966
+area_rugs,qwen-72,5 adds up,pattern=animal print+style=traditional,accuracy[sum of the single requests],0.8575
+area_rugs,qwen-72,5 adds up,pattern=animal print+style=traditional,accuracy[no contract],0.4275
+area_rugs,qwen-72,5 adds up,pattern=animal print+style=traditional,accuracy[fitted on the request itself],0.9645
+area_rugs,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9455344271485282
+area_rugs,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9464556962025316
+area_rugs,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.9369141591662622
+area_rugs,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9483544303797468
+area_rugs,qwen-72,6 fit,"GRUM, uniform draws",r2_all_examples,0.7932343525972521
+area_rugs,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.8736708860759492
+area_rugs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.7932343525972524
+area_rugs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.8736708860759492
+area_rugs,qwen-72,7 sure,none,sharpness,0.8894061185526173
+area_rugs,qwen-72,7 sure,none,agreement_r,0.988891454185016
+area_rugs,qwen-72,7 sure,none,template_noise,0.9106297851466908
+area_rugs,qwen-72,7 sure,none,pairs_contradictions,0.0465
+area_rugs,qwen-72,7 sure,none,pairs_contradictions_test_fitted,0.04810126582278481
+area_rugs,qwen-72,7 sure,none,pairs_contradictions_held_out,0.07341772151898734
+area_rugs,qwen-72,7 sure,none,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,none,cycles,0.0
+area_rugs,qwen-72,7 sure,pattern=animal print,sharpness,0.7880014092084858
+area_rugs,qwen-72,7 sure,pattern=animal print,agreement_r,0.9915485662289036
+area_rugs,qwen-72,7 sure,pattern=animal print,template_noise,0.9394204372613448
+area_rugs,qwen-72,7 sure,pattern=animal print,pairs_contradictions,0.054
+area_rugs,qwen-72,7 sure,pattern=animal print,pairs_contradictions_test_fitted,0.043037974683544304
+area_rugs,qwen-72,7 sure,pattern=animal print,pairs_contradictions_held_out,0.05569620253164557
+area_rugs,qwen-72,7 sure,pattern=animal print,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,pattern=animal print,cycles,0.010526315789473684
+area_rugs,qwen-72,7 sure,color=pink,sharpness,0.7938553871615611
+area_rugs,qwen-72,7 sure,color=pink,agreement_r,0.9959711093554281
+area_rugs,qwen-72,7 sure,color=pink,template_noise,0.9804929700277402
+area_rugs,qwen-72,7 sure,color=pink,pairs_contradictions,0.0495
+area_rugs,qwen-72,7 sure,color=pink,pairs_contradictions_test_fitted,0.04810126582278481
+area_rugs,qwen-72,7 sure,color=pink,pairs_contradictions_held_out,0.06582278481012659
+area_rugs,qwen-72,7 sure,color=pink,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=pink,cycles,0.0
+area_rugs,qwen-72,7 sure,style=industrial,sharpness,0.928236767496115
+area_rugs,qwen-72,7 sure,style=industrial,agreement_r,0.9979484724318005
+area_rugs,qwen-72,7 sure,style=industrial,template_noise,1.2285621033499103
+area_rugs,qwen-72,7 sure,style=industrial,pairs_contradictions,0.0345
+area_rugs,qwen-72,7 sure,style=industrial,pairs_contradictions_test_fitted,0.02278481012658228
+area_rugs,qwen-72,7 sure,style=industrial,pairs_contradictions_held_out,0.04050632911392405
+area_rugs,qwen-72,7 sure,style=industrial,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,style=industrial,cycles,0.0
+area_rugs,qwen-72,7 sure,material=polyester,sharpness,0.9284973918663484
+area_rugs,qwen-72,7 sure,material=polyester,agreement_r,0.9966946731329024
+area_rugs,qwen-72,7 sure,material=polyester,template_noise,1.5415837326259239
+area_rugs,qwen-72,7 sure,material=polyester,pairs_contradictions,0.0495
+area_rugs,qwen-72,7 sure,material=polyester,pairs_contradictions_test_fitted,0.035443037974683546
+area_rugs,qwen-72,7 sure,material=polyester,pairs_contradictions_held_out,0.04810126582278481
+area_rugs,qwen-72,7 sure,material=polyester,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,material=polyester,cycles,0.0
+area_rugs,qwen-72,7 sure,style=traditional,sharpness,0.9487375555194686
+area_rugs,qwen-72,7 sure,style=traditional,agreement_r,0.9976557850060123
+area_rugs,qwen-72,7 sure,style=traditional,template_noise,1.7101985130363528
+area_rugs,qwen-72,7 sure,style=traditional,pairs_contradictions,0.039
+area_rugs,qwen-72,7 sure,style=traditional,pairs_contradictions_test_fitted,0.04556962025316456
+area_rugs,qwen-72,7 sure,style=traditional,pairs_contradictions_held_out,0.05569620253164557
+area_rugs,qwen-72,7 sure,style=traditional,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,style=traditional,cycles,0.0
+area_rugs,qwen-72,7 sure,technique=machine-woven,sharpness,0.9177504654684271
+area_rugs,qwen-72,7 sure,technique=machine-woven,agreement_r,0.9912224672679691
+area_rugs,qwen-72,7 sure,technique=machine-woven,template_noise,2.5664717574005222
+area_rugs,qwen-72,7 sure,technique=machine-woven,pairs_contradictions,0.0395
+area_rugs,qwen-72,7 sure,technique=machine-woven,pairs_contradictions_test_fitted,0.053164556962025315
+area_rugs,qwen-72,7 sure,technique=machine-woven,pairs_contradictions_held_out,0.06582278481012659
+area_rugs,qwen-72,7 sure,technique=machine-woven,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,technique=machine-woven,cycles,0.005263157894736842
+area_rugs,qwen-72,7 sure,technique=shag,sharpness,0.8987374879414323
+area_rugs,qwen-72,7 sure,technique=shag,agreement_r,0.9814876586798243
+area_rugs,qwen-72,7 sure,technique=shag,template_noise,1.452793555741656
+area_rugs,qwen-72,7 sure,technique=shag,pairs_contradictions,0.0365
+area_rugs,qwen-72,7 sure,technique=shag,pairs_contradictions_test_fitted,0.02278481012658228
+area_rugs,qwen-72,7 sure,technique=shag,pairs_contradictions_held_out,0.0379746835443038
+area_rugs,qwen-72,7 sure,technique=shag,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,technique=shag,cycles,0.010526315789473684
+area_rugs,qwen-72,7 sure,pattern=floral,sharpness,0.9044432645454574
+area_rugs,qwen-72,7 sure,pattern=floral,agreement_r,0.9975240278825849
+area_rugs,qwen-72,7 sure,pattern=floral,template_noise,1.2942068713983377
+area_rugs,qwen-72,7 sure,pattern=floral,pairs_contradictions,0.041
+area_rugs,qwen-72,7 sure,pattern=floral,pairs_contradictions_test_fitted,0.05569620253164557
+area_rugs,qwen-72,7 sure,pattern=floral,pairs_contradictions_held_out,0.06835443037974684
+area_rugs,qwen-72,7 sure,pattern=floral,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,pattern=floral,cycles,0.0
+area_rugs,qwen-72,7 sure,color=yellow,sharpness,0.7738982860861559
+area_rugs,qwen-72,7 sure,color=yellow,agreement_r,0.9946265478607255
+area_rugs,qwen-72,7 sure,color=yellow,template_noise,0.928416039997831
+area_rugs,qwen-72,7 sure,color=yellow,pairs_contradictions,0.046
+area_rugs,qwen-72,7 sure,color=yellow,pairs_contradictions_test_fitted,0.05063291139240506
+area_rugs,qwen-72,7 sure,color=yellow,pairs_contradictions_held_out,0.06582278481012659
+area_rugs,qwen-72,7 sure,color=yellow,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=yellow,cycles,0.005263157894736842
+area_rugs,qwen-72,7 sure,style=modern,sharpness,0.9462542030204316
+area_rugs,qwen-72,7 sure,style=modern,agreement_r,0.9980592034918638
+area_rugs,qwen-72,7 sure,style=modern,template_noise,1.630560868413491
+area_rugs,qwen-72,7 sure,style=modern,pairs_contradictions,0.038
+area_rugs,qwen-72,7 sure,style=modern,pairs_contradictions_test_fitted,0.030379746835443037
+area_rugs,qwen-72,7 sure,style=modern,pairs_contradictions_held_out,0.04810126582278481
+area_rugs,qwen-72,7 sure,style=modern,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,style=modern,cycles,0.005263157894736842
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,sharpness,0.9347881008882323
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,agreement_r,0.9980327392399441
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,template_noise,1.0247841361385615
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,pairs_contradictions,0.023
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,pairs_contradictions_test_fitted,0.015189873417721518
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,pairs_contradictions_held_out,0.03291139240506329
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional,cycles,0.0
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,sharpness,0.9304808917840015
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,agreement_r,0.9980619029676512
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,template_noise,0.9652284475277052
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,pairs_contradictions,0.0375
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,pairs_contradictions_test_fitted,0.03291139240506329
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,pairs_contradictions_held_out,0.043037974683544304
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,material=polyester+style=traditional+technique=machine-woven,cycles,0.0
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,sharpness,0.9027284292265465
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,agreement_r,0.9978693396921722
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,template_noise,0.8810445460341306
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs_contradictions,0.04
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs_contradictions_test_fitted,0.0379746835443038
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs_contradictions_held_out,0.05569620253164557
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,material=polyester+pattern=floral+style=traditional+technique=machine-woven,cycles,0.0
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,sharpness,0.881367462303155
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,agreement_r,0.9966162961377888
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,template_noise,0.8366567156046647
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs_contradictions,0.029
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs_contradictions_test_fitted,0.027848101265822784
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,pairs_contradictions_held_out,0.03291139240506329
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,cycles,0.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,sharpness,0.8722637727401554
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,agreement_r,0.9967165865487017
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,template_noise,0.9747800169916563
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,pairs_contradictions,0.037
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,pairs_contradictions_test_fitted,0.04050632911392405
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,pairs_contradictions_held_out,0.06582278481012659
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester,cycles,0.005263157894736842
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,sharpness,0.8585079780951584
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,agreement_r,0.9968871624711397
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,template_noise,0.8568988840912961
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,pairs_contradictions,0.0415
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,pairs_contradictions_test_fitted,0.04050632911392405
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,pairs_contradictions_held_out,0.06582278481012659
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+technique=shag,cycles,0.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,sharpness,0.8337431610373602
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,agreement_r,0.9970071514900205
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,template_noise,0.8243414207539179
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,pairs_contradictions,0.0355
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,pairs_contradictions_test_fitted,0.03291139240506329
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,pairs_contradictions_held_out,0.04556962025316456
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+technique=shag,cycles,0.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,sharpness,0.8584040075509063
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,agreement_r,0.9966339618733242
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,template_noise,0.879509144187544
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs_contradictions,0.034
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs_contradictions_test_fitted,0.03291139240506329
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,pairs_contradictions_held_out,0.04810126582278481
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,cycles,0.0
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,sharpness,0.9367849939274437
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,agreement_r,0.9973245586964086
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,template_noise,1.3391099597599485
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,pairs_contradictions,0.0355
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,pairs_contradictions_test_fitted,0.043037974683544304
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,pairs_contradictions_held_out,0.05569620253164557
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,cycles_triads,190.0
+area_rugs,qwen-72,7 sure,pattern=animal print+style=traditional,cycles,0.0

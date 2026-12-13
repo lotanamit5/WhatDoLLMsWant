@@ -232,3 +232,6 @@ data/office_chairs/design/source/
 
 # ABxLab lenses: their products.csv stays out of git; build() of AbxlabLenses downloads the pinned copy and checks the md5.
 data/abxlab_lenses/design/source/
+
+# area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
+data/area_rugs/design/source/

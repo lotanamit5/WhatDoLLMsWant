@@ -336,7 +336,8 @@ if HAS_CON:
     # the example: the contract in the middle by its outside number, and its free feature that changes the most outside
     EX = args.example or KC.outside.sort_values().index[(len(KC) - 1) // 2]
     KE = K[K.contract == EX].pivot(index="feature", columns="part", values="r")
-    _out = K[(K.contract == EX) & (K.part == "outside")].set_index("feature")
+    _in = set(K[(K.contract == EX) & (K.part == "inside")].feature)     # a feature with one level inside has no weights there
+    _out = K[(K.contract == EX) & (K.part == "outside") & K.feature.isin(_in)].set_index("feature")
     EXF = (_out[_out.levels >= 3] if (_out.levels >= 3).any() else _out).r.idxmin()
 
     # ------------------------------------------------------------------ 5. requirements add up

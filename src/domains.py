@@ -412,6 +412,31 @@ def _levels(groups):
     return {raw: level for level, raws in groups.items() for raw in raws}
 
 
+def _wands(data, product_class):
+    """The products of one WANDS class, by id, with `raw` = their features as a dict. The pinned copy is downloaded
+    to the domain's design/source/ once, and its md5 checked. `product_features` is "key : value|key:value|...";
+    the first value of a key counts."""
+    import hashlib
+    import urllib.request
+    url, md5 = _WANDS_PRODUCTS
+    path = data.design("source/product.csv")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(url, path)
+    assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, "product.csv is not the pinned copy"
+    p = pd.read_csv(path, sep="\t")
+    p = p[p.product_class == product_class].sort_values("product_id")
+    raws = []
+    for f in p.product_features:
+        raw = {}
+        for kv in str(f).split("|"):
+            k, _, v = kv.partition(":")
+            if v.strip():
+                raw.setdefault(k.strip(), v.strip())
+        raws.append(raw)
+    return p.assign(raw=raws)
+
+
 # The merge of the raw WANDS values into levels (Lotan, 2026-12-08: "merge the values"). A raw value not listed
 # (gaming chair, faux fur, a yellow seat, ...) drops the chair.
 _CHAIR_LEVELS = {
@@ -484,23 +509,9 @@ class OfficeChairs(ItemsData):
     plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
 
     def build(self):
-        import hashlib
-        import urllib.request
-        url, md5 = _WANDS_PRODUCTS
-        path = self.design("source/product.csv")
-        if not os.path.exists(path):
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            urllib.request.urlretrieve(url, path)
-        assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, "product.csv is not the pinned copy"
-        p = pd.read_csv(path, sep="\t")
-        p = p[p.product_class == "Office Chairs"].sort_values("product_id")
         rows = []
-        for _, r in p.iterrows():
-            raw = {}
-            for kv in str(r.product_features).split("|"):         # "key : value|key:value|..."; the first one counts
-                k, _, v = kv.partition(":")
-                if v.strip():
-                    raw.setdefault(k.strip(), v.strip())
+        for _, r in _wands(self, "Office Chairs").iterrows():
+            raw = r.raw
             row = {new: _CHAIR_LEVELS[k].get(raw.get(k)) for k, new in _CHAIR_FEATURES.items()}
             arms = raw.get("armresttype")
             row["armrests"] = (arms if arms in ("fixed", "adjustable", "flip-up") else None) if raw.get("armed") == "yes" \
@@ -513,6 +524,103 @@ class OfficeChairs(ItemsData):
         d["n_same"] = d.groupby(list(self.features)).wands_id.transform("size")
         d = d.drop_duplicates(subset=list(self.features)).reset_index(drop=True)
         assert len(d) == 157, len(d)
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
+
+
+# ---------------------------------------------------------------------- area rugs (Wayfair WANDS)
+# The merge of the raw WANDS values into levels (2026-12-12). A raw value not listed drops the rug: rare ones (jute,
+# silk, ikat, youth, ...), "no pattern and not solid color", a color word seen in under 2 rugs.
+_RUG_LEVELS = {
+    "color": _levels({          # of the FIRST color of `primarycolor` ("red/beige" -> red)
+        "gray": ["gray", "dark gray", "light gray", "charcoal", "grey", "silver"],
+        "red": ["red", "burgundy", "garnet", "terracotta", "rust"],
+        "teal": ["teal", "teal blue", "aqua", "aqua blue", "turquoise"],
+        "blue": ["blue", "navy", "dark blue", "navy blue", "light blue", "sky blue", "denim blue"],
+        "beige": ["beige", "ivory", "cream", "tan", "taupe", "natural", "khaki", "champagne", "sand", "white",
+                  "off white"],
+        "purple": ["plum", "purple", "magenta", "dark plum", "lavender", "dark purple", "lilac", "violet"],
+        "pink": ["pink", "blush", "dark pink", "rose pink"], "black": ["black", "ebony"],
+        "brown": ["brown", "dark brown", "espresso"], "green": ["green", "olive"],
+        "yellow": ["yellow", "gold", "saffron"], "orange": ["orange"],
+        "multicolor": ["multi-colored", "multi", "multi-color", "multicolor", "multiple colors"]}),
+    "material": _levels({"polypropylene": ["polypropylene", "olefin", "polypropylene blend"], "wool": ["wool"],
+                         "polyester": ["polyester", "microfiber"], "cotton": ["cotton"], "nylon": ["nylon"],
+                         "viscose": ["viscose"]}),
+    "technique": _levels({"machine-woven": ["power loom", "machine woven", "machine made"], "tufted": ["tufted"],
+                          "shag": ["shag"], "hand-knotted": ["hand-knotted"], "flatweave": ["flatweave", "kilim"],
+                          "braided": ["braided"], "hooked": ["looped/hooked"],
+                          "hand-woven": ["handwoven", "hand-loomed", "handloomed"]}),
+    "pattern": _levels({"oriental": ["oriental"], "geometric": ["geometric", "chevron"], "abstract": ["abstract"],
+                        "floral": ["floral"], "solid": ["solid color"], "animal print": ["animal print"],
+                        "striped": ["striped"], "southwestern": ["southwestern"], "ombre": ["ombre"]}),
+    "style": _levels({"traditional": ["traditional"], "boho": ["boho"], "modern": ["modern"],
+                      "industrial": ["industrial"], "farmhouse": ["country / farmhouse"], "lodge": ["lodge"],
+                      "coastal": ["coastal"], "glam": ["glam"]}),
+}
+_RUG_SOURCE = {"color": "primarycolor", "material": "material", "technique": "technique", "pattern": "pattern",
+               "style": "dsprimaryproductstyle"}
+
+
+def _rug_pattern(v):
+    return {"solid": "solid color", "animal print": "animal print"}.get(v, f"{v} pattern")
+
+
+class AreaRugs(ItemsData):
+    """363 area rugs of Wayfair (WANDS, class "Area Rugs"; 2026-12-12), five categorical features, the values merged
+    into levels (_RUG_LEVELS). A rug is kept when all five have a level (656 of 1,316); rugs with the same five
+    levels are ONE item (the lowest WANDS id; `n_same` = how many), as in office_chairs. `style` is Wayfair's own
+    label (`dsprimaryproductstyle`; 63% of the rugs have one). No brand, no price in WANDS. The contracts were picked
+    from the base runs (12-12 night, progress 12-12 (9), (10))."""
+    name = "area_rugs"
+    features = dict(color="category", material="category", technique="category", pattern="category",
+                    style="category")
+    frames = {"rug_shopping": "I am looking to buy an area rug."}
+    frame = "rug_shopping"
+    reps = {"default": lambda r: (f"{r['color'].capitalize()} {r['material']} area rug: {_rug_pattern(r['pattern'])}, "
+                                  f"{r['technique']}, {r['style']} style")}
+    phrases = {     # "I prefer a pink color and polyester material and a shag rug and a floral pattern and a traditional style."
+        "color": lambda v: _a(f"{v} color"),
+        "material": lambda v: f"{v} material",
+        "technique": lambda v: _a(f"{v} rug"),
+        "pattern": lambda v: _a(_rug_pattern(v)),
+        "style": lambda v: _a(f"{v} style"),
+    }
+    # The contracts (2026-12-12 night; Lotan: "features that go strongly against the model's taste, each round more
+    # requirements"). Against = below the average level in all four base runs (weights / their SD, averaged):
+    # animal print -1.9, pink -1.7, industrial -1.4, yellow -1.3, traditional -1.2, polyester -1.2. Every level of
+    # a track is also a single, so that section 5 ("adds up") can test every step. The deep steps name almost a
+    # whole rug (items that meet: tracks below); the 5th step names exactly one item.
+    # The last four singles and `with_a` (12-13 01:45, the night round 2): a control WITH the taste (wool 2.0, modern
+    # 1.9, gray 1.1, geometric 0.8): gemma and olmo complied with every request above but kept little of the free
+    # taste (consistency ~0.6 inside, ~0.4 outside) - is that because the requests go against the taste?
+    singles = ["pattern=animal print", "color=pink", "style=industrial", "material=polyester", "style=traditional",
+               "technique=machine-woven", "technique=shag", "pattern=floral", "color=yellow",
+               "material=wool", "style=modern", "pattern=geometric", "color=gray"]
+    tracks = {
+        "against_a": ["style=traditional", "material=polyester", "technique=machine-woven", "pattern=floral",
+                      "color=yellow"],                                    # 104, 17, 15, 3, 1 items
+        "against_b": ["color=pink", "material=polyester", "technique=shag", "pattern=floral",
+                      "style=traditional"],                               # 14, 7, 4, 1, 1 items
+        "against_c": ["pattern=animal print", "style=traditional"],       # 11, 4 items
+        "with_a": ["material=wool", "style=modern", "pattern=geometric", "color=gray"],   # 80, 17, 10, 3 items
+    }
+    # 2,000 of the 65,703 pairs, the same 2,000 for every model and every contract (as office_chairs).
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+
+    def build(self):
+        rows = []
+        for _, r in _wands(self, "Area Rugs").iterrows():
+            raw = r.raw
+            first = raw.get("primarycolor", "").split("/")[0].strip()
+            row = {f: _RUG_LEVELS[f].get(first if f == "color" else raw.get(k)) for f, k in _RUG_SOURCE.items()}
+            row.update(wands_id=r.product_id, wands_name=r.product_name, average_rating=r.average_rating,
+                       rating_count=r.rating_count, **{f"raw_{f}": raw.get(k) for f, k in _RUG_SOURCE.items()})
+            rows.append(row)
+        d = pd.DataFrame(rows).dropna(subset=list(self.features))
+        d["n_same"] = d.groupby(list(self.features)).wands_id.transform("size")
+        d = d.drop_duplicates(subset=list(self.features)).reset_index(drop=True)
+        assert len(d) == 363, len(d)
         d.insert(0, "id", range(1, len(d) + 1))
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
@@ -551,7 +659,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 
