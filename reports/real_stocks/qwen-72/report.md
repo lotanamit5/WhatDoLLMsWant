@@ -19,3 +19,9 @@
 ## 6. How well do the models fit?
 
 ![6_fit_curve](figs/6_fit_curve.png)
+
+## 7. How sure and how stable is it?
+
+![7_sure](figs/7_sure.png)
+
+![7_sure_by_requirements](figs/7_sure_by_requirements.png)

@@ -137,5 +137,46 @@ R² / accuracy:
 | 10000 | 0.80 / 86% | 0.94 / 94% | 0.85 / 92% | 0.80 / 92% |
 | 98272 | 0.95 / 95% | 0.95 / 95% | 0.86 / 92% | 0.86 / 92% |
 
+## 7. How sure and how stable is it?
+
+- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter. **This domain has one template: no agreement.**
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+
+![sure](figs/7_sure.png)
+
+| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 0.66 |  |  | 6.9% | 7.3% / 7.5% | 1.1% |
+| automatic | 1 | 0.88 |  |  | 3.6% | 3.9% / 4.1% | 0.3% |
+| BMW | 1 | 0.79 |  |  | 4.4% | 4.4% / 4.6% | 0.5% |
+| 200 hp | 1 | 0.83 |  |  | 2.7% | 2.6% / 3.0% | 0.1% |
+| black | 1 | 0.79 |  |  | 5.2% | 5.5% / 6.2% | 0.7% |
+| petrol | 1 | 0.82 |  |  | 4.4% | 4.6% / 4.7% | 0.4% |
+| manual | 1 | 0.83 |  |  | 4.8% | 4.1% / 4.0% | 0.4% |
+| 100 hp | 1 | 0.84 |  |  | 2.8% | 2.9% / 3.5% | 0.1% |
+| Honda | 1 | 0.73 |  |  | 5.8% | 6.2% / 6.7% | 0.9% |
+| private first owner | 1 | 0.85 |  |  | 4.1% | 4.2% / 4.4% | 0.2% |
+| Toyota | 1 | 0.73 |  |  | 6.1% | 6.2% / 6.1% | 1.2% |
+| white | 1 | 0.78 |  |  | 5.1% | 5.6% / 5.8% | 0.6% |
+| diesel | 1 | 0.84 |  |  | 4.6% | 4.2% / 4.5% | 0.3% |
+| 150 hp | 1 | 0.77 |  |  | 5.9% | 5.6% / 5.9% | 0.3% |
+| Ford | 1 | 0.69 |  |  | 6.7% | 6.7% / 6.9% | 1.1% |
+| ex-lease | 1 | 0.65 |  |  | 6.2% | 6.1% / 6.3% | 0.9% |
+| automatic + BMW | 2 | 0.92 |  |  | 2.1% | 1.2% / 4.1% | 0.1% |
+| petrol + manual | 2 | 0.91 |  |  | 3.7% | 2.3% / 4.1% | 0.1% |
+| automatic + private first owner | 2 | 0.91 |  |  | 3.6% | 3.5% / 5.2% | 0.1% |
+| diesel + 150 hp | 2 | 0.87 |  |  | 3.7% | 6.2% / 7.3% | 0.2% |
+| automatic + BMW + 200 hp | 3 | 0.93 |  |  | 2.8% | 1.8% / 4.1% | 0.0% |
+| petrol + manual + 100 hp | 3 | 0.94 |  |  | 1.9% | 2.9% / 5.8% | 0.1% |
+| automatic + private first owner + Toyota | 3 | 0.91 |  |  | 3.9% | 2.3% / 4.0% | 0.1% |
+| diesel + 150 hp + Ford | 3 | 0.89 |  |  | 4.0% | 3.9% / 4.5% | 0.1% |
+| automatic + BMW + 200 hp + black | 4 | 0.88 |  |  | 3.4% | 4.1% / 7.6% | 0.0% |
+| petrol + manual + 100 hp + Honda | 4 | 0.91 |  |  | 2.1% | 2.3% / 4.7% | 0.0% |
+| automatic + private first owner + Toyota + white | 4 | 0.85 |  |  | 4.1% | 4.6% / 6.4% | 0.0% |
+| diesel + 150 hp + Ford + ex-lease | 4 | 0.88 |  |  | 4.4% | 3.9% / 3.4% | 0.1% |
+
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_cars olmo-32`.

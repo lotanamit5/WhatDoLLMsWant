@@ -865,9 +865,177 @@ synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+owne
 synthetic_cars,olmo-32,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[fitted on the request itself],0.932
 synthetic_cars,olmo-32,6 fit,BT-full (baseline),r2_all_examples,0.9501895318049168
 synthetic_cars,olmo-32,6 fit,BT-full (baseline),acc_all_examples,0.9481565347560188
-synthetic_cars,olmo-32,6 fit,BT-lin (baseline),r2_all_examples,0.9493052980795559
+synthetic_cars,olmo-32,6 fit,BT-lin (baseline),r2_all_examples,0.949305298079556
 synthetic_cars,olmo-32,6 fit,BT-lin (baseline),acc_all_examples,0.9487970062987262
 synthetic_cars,olmo-32,6 fit,"GRUM, uniform draws",r2_all_examples,0.8566899227782494
 synthetic_cars,olmo-32,6 fit,"GRUM, uniform draws",acc_all_examples,0.919685339157588
 synthetic_cars,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8566899227782488
 synthetic_cars,olmo-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.919685339157588
+synthetic_cars,olmo-32,7 sure,none,sharpness,0.6616923349774333
+synthetic_cars,olmo-32,7 sure,none,pairs_contradictions,0.06904761904761905
+synthetic_cars,olmo-32,7 sure,none,pairs_contradictions_test_fitted,0.07330195023537324
+synthetic_cars,olmo-32,7 sure,none,pairs_contradictions_held_out,0.07464694014794888
+synthetic_cars,olmo-32,7 sure,none,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,none,cycles,0.01061814556331007
+synthetic_cars,olmo-32,7 sure,transmission=automatic,sharpness,0.8811151324348985
+synthetic_cars,olmo-32,7 sure,transmission=automatic,pairs_contradictions,0.03613445378151261
+synthetic_cars,olmo-32,7 sure,transmission=automatic,pairs_contradictions_test_fitted,0.03900470746469401
+synthetic_cars,olmo-32,7 sure,transmission=automatic,pairs_contradictions_held_out,0.0410221923335575
+synthetic_cars,olmo-32,7 sure,transmission=automatic,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,transmission=automatic,cycles,0.002567298105682951
+synthetic_cars,olmo-32,7 sure,company=BMW,sharpness,0.7870191986242827
+synthetic_cars,olmo-32,7 sure,company=BMW,pairs_contradictions,0.043697478991596636
+synthetic_cars,olmo-32,7 sure,company=BMW,pairs_contradictions_test_fitted,0.04371217215870881
+synthetic_cars,olmo-32,7 sure,company=BMW,pairs_contradictions_held_out,0.04572965702757229
+synthetic_cars,olmo-32,7 sure,company=BMW,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,company=BMW,cycles,0.005095428001709158
+synthetic_cars,olmo-32,7 sure,horsepower=200 hp,sharpness,0.8326527545519193
+synthetic_cars,olmo-32,7 sure,horsepower=200 hp,pairs_contradictions,0.0273109243697479
+synthetic_cars,olmo-32,7 sure,horsepower=200 hp,pairs_contradictions_test_fitted,0.026227303295225286
+synthetic_cars,olmo-32,7 sure,horsepower=200 hp,pairs_contradictions_held_out,0.029589778076664425
+synthetic_cars,olmo-32,7 sure,horsepower=200 hp,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,horsepower=200 hp,cycles,0.0010468594217347956
+synthetic_cars,olmo-32,7 sure,color=black,sharpness,0.7928913883544023
+synthetic_cars,olmo-32,7 sure,color=black,pairs_contradictions,0.05224089635854342
+synthetic_cars,olmo-32,7 sure,color=black,pairs_contradictions_test_fitted,0.05514458641560188
+synthetic_cars,olmo-32,7 sure,color=black,pairs_contradictions_held_out,0.06186953597848016
+synthetic_cars,olmo-32,7 sure,color=black,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,color=black,cycles,0.007028913260219342
+synthetic_cars,olmo-32,7 sure,fuel=petrol,sharpness,0.8205715594962965
+synthetic_cars,olmo-32,7 sure,fuel=petrol,pairs_contradictions,0.04439775910364146
+synthetic_cars,olmo-32,7 sure,fuel=petrol,pairs_contradictions_test_fitted,0.04572965702757229
+synthetic_cars,olmo-32,7 sure,fuel=petrol,pairs_contradictions_held_out,0.04707464694014795
+synthetic_cars,olmo-32,7 sure,fuel=petrol,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,fuel=petrol,cycles,0.0038776527560176613
+synthetic_cars,olmo-32,7 sure,transmission=manual,sharpness,0.8274541334618584
+synthetic_cars,olmo-32,7 sure,transmission=manual,pairs_contradictions,0.0484593837535014
+synthetic_cars,olmo-32,7 sure,transmission=manual,pairs_contradictions_test_fitted,0.0410221923335575
+synthetic_cars,olmo-32,7 sure,transmission=manual,pairs_contradictions_held_out,0.03967720242098184
+synthetic_cars,olmo-32,7 sure,transmission=manual,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,transmission=manual,cycles,0.004354792764563452
+synthetic_cars,olmo-32,7 sure,horsepower=100 hp,sharpness,0.8352429530277057
+synthetic_cars,olmo-32,7 sure,horsepower=100 hp,pairs_contradictions,0.028431372549019607
+synthetic_cars,olmo-32,7 sure,horsepower=100 hp,pairs_contradictions_test_fitted,0.028917283120376596
+synthetic_cars,olmo-32,7 sure,horsepower=100 hp,pairs_contradictions_held_out,0.03496973772696705
+synthetic_cars,olmo-32,7 sure,horsepower=100 hp,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,horsepower=100 hp,cycles,0.0006195698618430423
+synthetic_cars,olmo-32,7 sure,company=Honda,sharpness,0.7304013194474711
+synthetic_cars,olmo-32,7 sure,company=Honda,pairs_contradictions,0.05784313725490196
+synthetic_cars,olmo-32,7 sure,company=Honda,pairs_contradictions_test_fitted,0.06186953597848016
+synthetic_cars,olmo-32,7 sure,company=Honda,pairs_contradictions_held_out,0.06657700067249496
+synthetic_cars,olmo-32,7 sure,company=Honda,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,company=Honda,cycles,0.009485828229596923
+synthetic_cars,olmo-32,7 sure,ownership=private first owner,sharpness,0.8453699256094147
+synthetic_cars,olmo-32,7 sure,ownership=private first owner,pairs_contradictions,0.04131652661064426
+synthetic_cars,olmo-32,7 sure,ownership=private first owner,pairs_contradictions_test_fitted,0.04236718224613315
+synthetic_cars,olmo-32,7 sure,ownership=private first owner,pairs_contradictions_held_out,0.04438466711499664
+synthetic_cars,olmo-32,7 sure,ownership=private first owner,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,ownership=private first owner,cycles,0.0016628685372454067
+synthetic_cars,olmo-32,7 sure,company=Toyota,sharpness,0.7332780467691387
+synthetic_cars,olmo-32,7 sure,company=Toyota,pairs_contradictions,0.06134453781512605
+synthetic_cars,olmo-32,7 sure,company=Toyota,pairs_contradictions_test_fitted,0.06186953597848016
+synthetic_cars,olmo-32,7 sure,company=Toyota,pairs_contradictions_held_out,0.06119704102219233
+synthetic_cars,olmo-32,7 sure,company=Toyota,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,company=Toyota,cycles,0.011543939609742202
+synthetic_cars,olmo-32,7 sure,color=white,sharpness,0.7814777986175354
+synthetic_cars,olmo-32,7 sure,color=white,pairs_contradictions,0.05112044817927171
+synthetic_cars,olmo-32,7 sure,color=white,pairs_contradictions_test_fitted,0.05648957632817754
+synthetic_cars,olmo-32,7 sure,color=white,pairs_contradictions_held_out,0.05783456624075319
+synthetic_cars,olmo-32,7 sure,color=white,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,color=white,cycles,0.005989175331149409
+synthetic_cars,olmo-32,7 sure,fuel=diesel,sharpness,0.8436364599169421
+synthetic_cars,olmo-32,7 sure,fuel=diesel,pairs_contradictions,0.045658263305322126
+synthetic_cars,olmo-32,7 sure,fuel=diesel,pairs_contradictions_test_fitted,0.04236718224613315
+synthetic_cars,olmo-32,7 sure,fuel=diesel,pairs_contradictions_held_out,0.04505716207128446
+synthetic_cars,olmo-32,7 sure,fuel=diesel,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,fuel=diesel,cycles,0.002951858709585529
+synthetic_cars,olmo-32,7 sure,horsepower=150 hp,sharpness,0.7712615087986882
+synthetic_cars,olmo-32,7 sure,horsepower=150 hp,pairs_contradictions,0.05896358543417367
+synthetic_cars,olmo-32,7 sure,horsepower=150 hp,pairs_contradictions_test_fitted,0.05581708137188971
+synthetic_cars,olmo-32,7 sure,horsepower=150 hp,pairs_contradictions_held_out,0.05917955615332885
+synthetic_cars,olmo-32,7 sure,horsepower=150 hp,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,horsepower=150 hp,cycles,0.0032260361771827375
+synthetic_cars,olmo-32,7 sure,company=Ford,sharpness,0.6891273863527962
+synthetic_cars,olmo-32,7 sure,company=Ford,pairs_contradictions,0.06736694677871148
+synthetic_cars,olmo-32,7 sure,company=Ford,pairs_contradictions_test_fitted,0.06724949562878278
+synthetic_cars,olmo-32,7 sure,company=Ford,pairs_contradictions_held_out,0.06926698049764626
+synthetic_cars,olmo-32,7 sure,company=Ford,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,company=Ford,cycles,0.011273322888477424
+synthetic_cars,olmo-32,7 sure,ownership=ex-lease,sharpness,0.6497845540201223
+synthetic_cars,olmo-32,7 sure,ownership=ex-lease,pairs_contradictions,0.06162464985994398
+synthetic_cars,olmo-32,7 sure,ownership=ex-lease,pairs_contradictions_test_fitted,0.06119704102219233
+synthetic_cars,olmo-32,7 sure,ownership=ex-lease,pairs_contradictions_held_out,0.06254203093476798
+synthetic_cars,olmo-32,7 sure,ownership=ex-lease,cycles_triads,280840.0
+synthetic_cars,olmo-32,7 sure,ownership=ex-lease,cycles,0.009322033898305085
+synthetic_cars,olmo-32,7 sure,company=BMW+transmission=automatic,sharpness,0.9179617986049936
+synthetic_cars,olmo-32,7 sure,company=BMW+transmission=automatic,pairs_contradictions,0.020606060606060607
+synthetic_cars,olmo-32,7 sure,company=BMW+transmission=automatic,pairs_contradictions_test_fitted,0.011695906432748537
+synthetic_cars,olmo-32,7 sure,company=BMW+transmission=automatic,pairs_contradictions_held_out,0.04093567251461988
+synthetic_cars,olmo-32,7 sure,company=BMW+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,olmo-32,7 sure,company=BMW+transmission=automatic,cycles,0.0005402485143165856
+synthetic_cars,olmo-32,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,sharpness,0.9340475611407034
+synthetic_cars,olmo-32,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions,0.027878787878787878
+synthetic_cars,olmo-32,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_test_fitted,0.017543859649122806
+synthetic_cars,olmo-32,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_held_out,0.04093567251461988
+synthetic_cars,olmo-32,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,olmo-32,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,cycles,0.0
+synthetic_cars,olmo-32,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,sharpness,0.8843518899638755
+synthetic_cars,olmo-32,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions,0.03393939393939394
+synthetic_cars,olmo-32,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_test_fitted,0.04093567251461988
+synthetic_cars,olmo-32,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_held_out,0.07602339181286549
+synthetic_cars,olmo-32,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,olmo-32,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,cycles,0.0
+synthetic_cars,olmo-32,7 sure,fuel=petrol+transmission=manual,sharpness,0.9084217169720774
+synthetic_cars,olmo-32,7 sure,fuel=petrol+transmission=manual,pairs_contradictions,0.03743961352657005
+synthetic_cars,olmo-32,7 sure,fuel=petrol+transmission=manual,pairs_contradictions_test_fitted,0.023255813953488372
+synthetic_cars,olmo-32,7 sure,fuel=petrol+transmission=manual,pairs_contradictions_held_out,0.040697674418604654
+synthetic_cars,olmo-32,7 sure,fuel=petrol+transmission=manual,cycles_triads,1866.0
+synthetic_cars,olmo-32,7 sure,fuel=petrol+transmission=manual,cycles,0.0010718113612004287
+synthetic_cars,olmo-32,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,sharpness,0.9397912562241905
+synthetic_cars,olmo-32,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions,0.01932367149758454
+synthetic_cars,olmo-32,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_test_fitted,0.029069767441860465
+synthetic_cars,olmo-32,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_held_out,0.05813953488372093
+synthetic_cars,olmo-32,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,cycles_triads,1866.0
+synthetic_cars,olmo-32,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,cycles,0.0005359056806002144
+synthetic_cars,olmo-32,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,sharpness,0.9084754768526653
+synthetic_cars,olmo-32,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions,0.020531400966183576
+synthetic_cars,olmo-32,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_test_fitted,0.023255813953488372
+synthetic_cars,olmo-32,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_held_out,0.046511627906976744
+synthetic_cars,olmo-32,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,cycles_triads,1866.0
+synthetic_cars,olmo-32,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,cycles,0.0
+synthetic_cars,olmo-32,7 sure,ownership=private first owner+transmission=automatic,sharpness,0.9086211335587522
+synthetic_cars,olmo-32,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions,0.036231884057971016
+synthetic_cars,olmo-32,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.03468208092485549
+synthetic_cars,olmo-32,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.05202312138728324
+synthetic_cars,olmo-32,7 sure,ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,olmo-32,7 sure,ownership=private first owner+transmission=automatic,cycles,0.0010695187165775401
+synthetic_cars,olmo-32,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,sharpness,0.905580499310532
+synthetic_cars,olmo-32,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions,0.03864734299516908
+synthetic_cars,olmo-32,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.023121387283236993
+synthetic_cars,olmo-32,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.04046242774566474
+synthetic_cars,olmo-32,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,olmo-32,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,cycles,0.0005347593582887701
+synthetic_cars,olmo-32,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,sharpness,0.8547664726212957
+synthetic_cars,olmo-32,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions,0.04106280193236715
+synthetic_cars,olmo-32,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.046242774566473986
+synthetic_cars,olmo-32,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.06358381502890173
+synthetic_cars,olmo-32,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,olmo-32,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,cycles,0.0
+synthetic_cars,olmo-32,7 sure,fuel=diesel+horsepower=150 hp,sharpness,0.8746335312533144
+synthetic_cars,olmo-32,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions,0.03654080389768575
+synthetic_cars,olmo-32,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions_test_fitted,0.06179775280898876
+synthetic_cars,olmo-32,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions_held_out,0.07303370786516854
+synthetic_cars,olmo-32,7 sure,fuel=diesel+horsepower=150 hp,cycles_triads,1847.0
+synthetic_cars,olmo-32,7 sure,fuel=diesel+horsepower=150 hp,cycles,0.002165674066053059
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,sharpness,0.8948923930301921
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions,0.040194884287454324
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions_test_fitted,0.03932584269662921
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions_held_out,0.0449438202247191
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,cycles_triads,1847.0
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,cycles,0.0005414185165132648
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,sharpness,0.8786904707242381
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions,0.0438489646772229
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions_test_fitted,0.03932584269662921
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions_held_out,0.033707865168539325
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,cycles_triads,1847.0
+synthetic_cars,olmo-32,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,cycles,0.0005414185165132648

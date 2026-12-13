@@ -48,6 +48,13 @@
   contract only qwen-72 prefers the cheaper laptop (gemma +1.29, olmo ≈ 0), so only it has a WTP (MSI ×4.3 Dell,
   16GB ×3 8GB); under contracts the price slope is below 0 in 73 of 78 runs. **Under a contract (GRUM, 12-10 (3)):**
   the anchor holds in 69 of 78 contracts; a request for 15.6-inch removes it (gemma, olmo), one for 4GB steepens it.
+  **Side check 12-12 (not in the report; progress 12-12 (4)):** the GRUM learned from the base and the single
+  requests only predicts the compounds' winners well (median 79% of the floor-to-ceiling gap) but not their size
+  (a compound is 1.4–3× weaker than the sum of its singles). Open: a dilution term.
+  **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
+  held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
+  91–95%, about 1 point below the fitted pairs.
+  Next on the list of what the report is missing: one point at a time, with Lotan.
   Open: fewer storage / processor levels in real_laptops_45; the other columns of real_laptops (CPU, GPU, storage);
   the figures for gemma-27 / olmo-32.
   Checked on BIG3 (progress 12-08 (11)): the direction of the preferences is alike in synthetic and real_45; sizes

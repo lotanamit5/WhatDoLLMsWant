@@ -128,5 +128,28 @@ R² / accuracy:
 | 5000 | 0.95 / 94% | 0.94 / 94% | 0.93 / 92% | 0.93 / 92% |
 | 8000 | 0.95 / 95% | 0.94 / 94% | 0.93 / 93% | 0.93 / 93% |
 
+## 7. How sure and how stable is it?
+
+- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+
+![sure](figs/7_sure.png)
+
+| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 0.74 | 1.00 | 0.32 | 8.5% | 7.4% / 6.8% | 0.3% |
+| 13-inch | 1 | 0.83 | 0.99 | 0.64 | 2.0% | 1.1% / 2.1% | 0.0% |
+| 14-inch | 1 | 0.80 | 0.99 | 0.66 | 5.6% | 6.3% / 6.8% | 0.0% |
+| 16-inch | 1 | 0.84 | 0.98 | 0.82 | 1.9% | 2.6% / 4.2% | 0.0% |
+| 4GB | 1 | 0.75 | 0.99 | 0.48 | 4.8% | 7.9% / 6.3% | 0.2% |
+| 8GB | 1 | 0.76 | 0.99 | 0.49 | 3.6% | 5.3% / 4.7% | 0.1% |
+| 16GB | 1 | 0.78 | 1.00 | 0.48 | 2.9% | 3.2% / 3.7% | 0.1% |
+| Apple | 1 | 0.71 | 0.99 | 0.50 | 5.7% | 5.3% / 6.3% | 0.2% |
+| Dell | 1 | 0.77 | 0.98 | 0.66 | 4.3% | 4.2% / 5.3% | 0.3% |
+| 8GB + 14-inch | 2 | 0.79 | 0.99 | 0.56 | 3.4% | 3.2% / 3.2% | 0.1% |
+
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_laptops olmo-32`.

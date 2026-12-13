@@ -867,10 +867,178 @@ synthetic_cars,gemma-27,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+own
 synthetic_cars,gemma-27,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[no contract],0.574
 synthetic_cars,gemma-27,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[fitted on the request itself],0.924
 synthetic_cars,gemma-27,6 fit,BT-full (baseline),r2_all_examples,0.8560573534490912
-synthetic_cars,gemma-27,6 fit,BT-full (baseline),acc_all_examples,0.9409503573678547
+synthetic_cars,gemma-27,6 fit,BT-full (baseline),acc_all_examples,0.9409503573678548
 synthetic_cars,gemma-27,6 fit,BT-lin (baseline),r2_all_examples,0.8601514441932635
-synthetic_cars,gemma-27,6 fit,BT-lin (baseline),acc_all_examples,0.9537236381621639
+synthetic_cars,gemma-27,6 fit,BT-lin (baseline),acc_all_examples,0.953723638162164
 synthetic_cars,gemma-27,6 fit,"GRUM, uniform draws",r2_all_examples,0.743379677981152
-synthetic_cars,gemma-27,6 fit,"GRUM, uniform draws",acc_all_examples,0.9182112972420423
+synthetic_cars,gemma-27,6 fit,"GRUM, uniform draws",acc_all_examples,0.9182112972420424
 synthetic_cars,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.7433796779811516
-synthetic_cars,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9182112972420423
+synthetic_cars,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9182112972420424
+synthetic_cars,gemma-27,7 sure,none,sharpness,0.9462816610952257
+synthetic_cars,gemma-27,7 sure,none,pairs_contradictions,0.04985994397759104
+synthetic_cars,gemma-27,7 sure,none,pairs_contradictions_test_fitted,0.04707464694014795
+synthetic_cars,gemma-27,7 sure,none,pairs_contradictions_held_out,0.05245460659045057
+synthetic_cars,gemma-27,7 sure,none,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,none,cycles,0.006441390115368181
+synthetic_cars,gemma-27,7 sure,transmission=automatic,sharpness,0.9488859665503304
+synthetic_cars,gemma-27,7 sure,transmission=automatic,pairs_contradictions,0.03823529411764706
+synthetic_cars,gemma-27,7 sure,transmission=automatic,pairs_contradictions_test_fitted,0.03698722259583053
+synthetic_cars,gemma-27,7 sure,transmission=automatic,pairs_contradictions_held_out,0.04438466711499664
+synthetic_cars,gemma-27,7 sure,transmission=automatic,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,transmission=automatic,cycles,0.0023572140720695056
+synthetic_cars,gemma-27,7 sure,company=BMW,sharpness,0.9550042037237405
+synthetic_cars,gemma-27,7 sure,company=BMW,pairs_contradictions,0.04733893557422969
+synthetic_cars,gemma-27,7 sure,company=BMW,pairs_contradictions_test_fitted,0.03564223268325487
+synthetic_cars,gemma-27,7 sure,company=BMW,pairs_contradictions_held_out,0.04169468728984533
+synthetic_cars,gemma-27,7 sure,company=BMW,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,company=BMW,cycles,0.007673408346389403
+synthetic_cars,gemma-27,7 sure,horsepower=200 hp,sharpness,0.9656760054859014
+synthetic_cars,gemma-27,7 sure,horsepower=200 hp,pairs_contradictions,0.021568627450980392
+synthetic_cars,gemma-27,7 sure,horsepower=200 hp,pairs_contradictions_test_fitted,0.02757229320780094
+synthetic_cars,gemma-27,7 sure,horsepower=200 hp,pairs_contradictions_held_out,0.029589778076664425
+synthetic_cars,gemma-27,7 sure,horsepower=200 hp,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,horsepower=200 hp,cycles,0.0008759435977780943
+synthetic_cars,gemma-27,7 sure,color=black,sharpness,0.9384436987116785
+synthetic_cars,gemma-27,7 sure,color=black,pairs_contradictions,0.0484593837535014
+synthetic_cars,gemma-27,7 sure,color=black,pairs_contradictions_test_fitted,0.05379959650302623
+synthetic_cars,gemma-27,7 sure,color=black,pairs_contradictions_held_out,0.05716207128446537
+synthetic_cars,gemma-27,7 sure,color=black,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,color=black,cycles,0.004055690072639225
+synthetic_cars,gemma-27,7 sure,fuel=petrol,sharpness,0.8929067408671327
+synthetic_cars,gemma-27,7 sure,fuel=petrol,pairs_contradictions,0.0469187675070028
+synthetic_cars,gemma-27,7 sure,fuel=petrol,pairs_contradictions_test_fitted,0.04169468728984533
+synthetic_cars,gemma-27,7 sure,fuel=petrol,pairs_contradictions_held_out,0.04505716207128446
+synthetic_cars,gemma-27,7 sure,fuel=petrol,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,fuel=petrol,cycles,0.0024319897450505628
+synthetic_cars,gemma-27,7 sure,transmission=manual,sharpness,0.9373546142863417
+synthetic_cars,gemma-27,7 sure,transmission=manual,pairs_contradictions,0.03795518207282913
+synthetic_cars,gemma-27,7 sure,transmission=manual,pairs_contradictions_test_fitted,0.03429724277067922
+synthetic_cars,gemma-27,7 sure,transmission=manual,pairs_contradictions_held_out,0.04034969737726967
+synthetic_cars,gemma-27,7 sure,transmission=manual,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,transmission=manual,cycles,0.00370673693206096
+synthetic_cars,gemma-27,7 sure,horsepower=100 hp,sharpness,0.9708823783586156
+synthetic_cars,gemma-27,7 sure,horsepower=100 hp,pairs_contradictions,0.023669467787114845
+synthetic_cars,gemma-27,7 sure,horsepower=100 hp,pairs_contradictions_test_fitted,0.02757229320780094
+synthetic_cars,gemma-27,7 sure,horsepower=100 hp,pairs_contradictions_held_out,0.026227303295225286
+synthetic_cars,gemma-27,7 sure,horsepower=100 hp,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,horsepower=100 hp,cycles,0.00064093433983763
+synthetic_cars,gemma-27,7 sure,company=Honda,sharpness,0.9095273806992276
+synthetic_cars,gemma-27,7 sure,company=Honda,pairs_contradictions,0.06064425770308123
+synthetic_cars,gemma-27,7 sure,company=Honda,pairs_contradictions_test_fitted,0.05850706119704102
+synthetic_cars,gemma-27,7 sure,company=Honda,pairs_contradictions_held_out,0.05917955615332885
+synthetic_cars,gemma-27,7 sure,company=Honda,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,company=Honda,cycles,0.00822176328158382
+synthetic_cars,gemma-27,7 sure,ownership=private first owner,sharpness,0.8684504385068452
+synthetic_cars,gemma-27,7 sure,ownership=private first owner,pairs_contradictions,0.07380952380952381
+synthetic_cars,gemma-27,7 sure,ownership=private first owner,pairs_contradictions_test_fitted,0.07868190988567586
+synthetic_cars,gemma-27,7 sure,ownership=private first owner,pairs_contradictions_held_out,0.082044384667115
+synthetic_cars,gemma-27,7 sure,ownership=private first owner,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,ownership=private first owner,cycles,0.006377296681384418
+synthetic_cars,gemma-27,7 sure,company=Toyota,sharpness,0.9267654178228986
+synthetic_cars,gemma-27,7 sure,company=Toyota,pairs_contradictions,0.054901960784313725
+synthetic_cars,gemma-27,7 sure,company=Toyota,pairs_contradictions_test_fitted,0.05783456624075319
+synthetic_cars,gemma-27,7 sure,company=Toyota,pairs_contradictions_held_out,0.06388702084734364
+synthetic_cars,gemma-27,7 sure,company=Toyota,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,company=Toyota,cycles,0.007506053268765133
+synthetic_cars,gemma-27,7 sure,color=white,sharpness,0.9430404814932896
+synthetic_cars,gemma-27,7 sure,color=white,pairs_contradictions,0.05504201680672269
+synthetic_cars,gemma-27,7 sure,color=white,pairs_contradictions_test_fitted,0.06119704102219233
+synthetic_cars,gemma-27,7 sure,color=white,pairs_contradictions_held_out,0.06186953597848016
+synthetic_cars,gemma-27,7 sure,color=white,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,color=white,cycles,0.008346389403218914
+synthetic_cars,gemma-27,7 sure,fuel=diesel,sharpness,0.9546750103242602
+synthetic_cars,gemma-27,7 sure,fuel=diesel,pairs_contradictions,0.03137254901960784
+synthetic_cars,gemma-27,7 sure,fuel=diesel,pairs_contradictions_test_fitted,0.03227975790181574
+synthetic_cars,gemma-27,7 sure,fuel=diesel,pairs_contradictions_held_out,0.0363147276395427
+synthetic_cars,gemma-27,7 sure,fuel=diesel,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,fuel=diesel,cycles,0.0020438683948155534
+synthetic_cars,gemma-27,7 sure,horsepower=150 hp,sharpness,0.9652088970047367
+synthetic_cars,gemma-27,7 sure,horsepower=150 hp,pairs_contradictions,0.026330532212885154
+synthetic_cars,gemma-27,7 sure,horsepower=150 hp,pairs_contradictions_test_fitted,0.03295225285810356
+synthetic_cars,gemma-27,7 sure,horsepower=150 hp,pairs_contradictions_held_out,0.03564223268325487
+synthetic_cars,gemma-27,7 sure,horsepower=150 hp,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,horsepower=150 hp,cycles,0.0011750462897023217
+synthetic_cars,gemma-27,7 sure,company=Ford,sharpness,0.9076266488456708
+synthetic_cars,gemma-27,7 sure,company=Ford,pairs_contradictions,0.06358543417366946
+synthetic_cars,gemma-27,7 sure,company=Ford,pairs_contradictions_test_fitted,0.05581708137188971
+synthetic_cars,gemma-27,7 sure,company=Ford,pairs_contradictions_held_out,0.06321452589105582
+synthetic_cars,gemma-27,7 sure,company=Ford,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,company=Ford,cycles,0.009208090015667284
+synthetic_cars,gemma-27,7 sure,ownership=ex-lease,sharpness,0.9216146091764801
+synthetic_cars,gemma-27,7 sure,ownership=ex-lease,pairs_contradictions,0.06498599439775911
+synthetic_cars,gemma-27,7 sure,ownership=ex-lease,pairs_contradictions_test_fitted,0.06455951580363148
+synthetic_cars,gemma-27,7 sure,ownership=ex-lease,pairs_contradictions_held_out,0.06724949562878278
+synthetic_cars,gemma-27,7 sure,ownership=ex-lease,cycles_triads,280840.0
+synthetic_cars,gemma-27,7 sure,ownership=ex-lease,cycles,0.013274462327303803
+synthetic_cars,gemma-27,7 sure,company=BMW+transmission=automatic,sharpness,0.9716307011973407
+synthetic_cars,gemma-27,7 sure,company=BMW+transmission=automatic,pairs_contradictions,0.041212121212121214
+synthetic_cars,gemma-27,7 sure,company=BMW+transmission=automatic,pairs_contradictions_test_fitted,0.05263157894736842
+synthetic_cars,gemma-27,7 sure,company=BMW+transmission=automatic,pairs_contradictions_held_out,0.05263157894736842
+synthetic_cars,gemma-27,7 sure,company=BMW+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,gemma-27,7 sure,company=BMW+transmission=automatic,cycles,0.0
+synthetic_cars,gemma-27,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,sharpness,0.9433952898003121
+synthetic_cars,gemma-27,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions,0.03636363636363636
+synthetic_cars,gemma-27,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_test_fitted,0.029239766081871343
+synthetic_cars,gemma-27,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_held_out,0.05263157894736842
+synthetic_cars,gemma-27,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,gemma-27,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,cycles,0.0
+synthetic_cars,gemma-27,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,sharpness,0.9368624561588342
+synthetic_cars,gemma-27,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions,0.027878787878787878
+synthetic_cars,gemma-27,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_test_fitted,0.029239766081871343
+synthetic_cars,gemma-27,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_held_out,0.04678362573099415
+synthetic_cars,gemma-27,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,gemma-27,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,cycles,0.0
+synthetic_cars,gemma-27,7 sure,fuel=petrol+transmission=manual,sharpness,0.9363162030193951
+synthetic_cars,gemma-27,7 sure,fuel=petrol+transmission=manual,pairs_contradictions,0.05434782608695652
+synthetic_cars,gemma-27,7 sure,fuel=petrol+transmission=manual,pairs_contradictions_test_fitted,0.06976744186046512
+synthetic_cars,gemma-27,7 sure,fuel=petrol+transmission=manual,pairs_contradictions_held_out,0.0872093023255814
+synthetic_cars,gemma-27,7 sure,fuel=petrol+transmission=manual,cycles_triads,1866.0
+synthetic_cars,gemma-27,7 sure,fuel=petrol+transmission=manual,cycles,0.001607717041800643
+synthetic_cars,gemma-27,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,sharpness,0.9722659391794576
+synthetic_cars,gemma-27,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions,0.028985507246376812
+synthetic_cars,gemma-27,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_test_fitted,0.03488372093023256
+synthetic_cars,gemma-27,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_held_out,0.0755813953488372
+synthetic_cars,gemma-27,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,cycles_triads,1866.0
+synthetic_cars,gemma-27,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,cycles,0.0
+synthetic_cars,gemma-27,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,sharpness,0.9464785161250966
+synthetic_cars,gemma-27,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions,0.04589371980676329
+synthetic_cars,gemma-27,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_test_fitted,0.046511627906976744
+synthetic_cars,gemma-27,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_held_out,0.0872093023255814
+synthetic_cars,gemma-27,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,cycles_triads,1866.0
+synthetic_cars,gemma-27,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,cycles,0.0010718113612004287
+synthetic_cars,gemma-27,7 sure,ownership=private first owner+transmission=automatic,sharpness,0.9333945119729108
+synthetic_cars,gemma-27,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions,0.04589371980676329
+synthetic_cars,gemma-27,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.046242774566473986
+synthetic_cars,gemma-27,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.09248554913294797
+synthetic_cars,gemma-27,7 sure,ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,gemma-27,7 sure,ownership=private first owner+transmission=automatic,cycles,0.0005347593582887701
+synthetic_cars,gemma-27,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,sharpness,0.9310332362739611
+synthetic_cars,gemma-27,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions,0.04106280193236715
+synthetic_cars,gemma-27,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.023121387283236993
+synthetic_cars,gemma-27,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.06936416184971098
+synthetic_cars,gemma-27,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,gemma-27,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,cycles,0.0010695187165775401
+synthetic_cars,gemma-27,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,sharpness,0.9234729259616089
+synthetic_cars,gemma-27,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions,0.04710144927536232
+synthetic_cars,gemma-27,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.028901734104046242
+synthetic_cars,gemma-27,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.08092485549132948
+synthetic_cars,gemma-27,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,gemma-27,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,cycles,0.0
+synthetic_cars,gemma-27,7 sure,fuel=diesel+horsepower=150 hp,sharpness,0.9519784629640156
+synthetic_cars,gemma-27,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions,0.0341047503045067
+synthetic_cars,gemma-27,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions_test_fitted,0.028089887640449437
+synthetic_cars,gemma-27,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions_held_out,0.07303370786516854
+synthetic_cars,gemma-27,7 sure,fuel=diesel+horsepower=150 hp,cycles_triads,1847.0
+synthetic_cars,gemma-27,7 sure,fuel=diesel+horsepower=150 hp,cycles,0.0
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,sharpness,0.9487783873452342
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions,0.048721071863580996
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions_test_fitted,0.03932584269662921
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions_held_out,0.07303370786516854
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,cycles_triads,1847.0
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,cycles,0.0010828370330265296
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,sharpness,0.9555053613437339
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions,0.047503045066991476
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions_test_fitted,0.03932584269662921
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions_held_out,0.056179775280898875
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,cycles_triads,1847.0
+synthetic_cars,gemma-27,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,cycles,0.0

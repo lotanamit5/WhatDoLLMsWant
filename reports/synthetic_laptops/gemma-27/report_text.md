@@ -131,5 +131,31 @@ R² / accuracy:
 | 10000 | 0.85 / 95% | 0.85 / 95% | 0.80 / 93% | 0.81 / 93% |
 | 10400 | 0.85 / 95% | 0.85 / 95% | 0.80 / 93% | 0.80 / 93% |
 
+## 7. How sure and how stable is it?
+
+- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+
+![sure](figs/7_sure.png)
+
+| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 0.98 | 1.00 | 1.29 | 0.4% | 0.5% / 2.1% | 0.0% |
+| 13-inch | 1 | 0.98 | 0.99 | 1.60 | 2.4% | 1.1% / 1.6% | 0.3% |
+| 14-inch | 1 | 0.97 | 0.99 | 1.67 | 6.5% | 6.3% / 7.4% | 0.4% |
+| 16-inch | 1 | 0.97 | 0.98 | 2.53 | 3.0% | 4.2% / 4.7% | 0.2% |
+| 4GB | 1 | 0.89 | 0.94 | 3.23 | 6.7% | 8.4% / 10.0% | 0.5% |
+| 8GB | 1 | 0.92 | 0.99 | 1.80 | 5.3% | 6.3% / 9.5% | 0.3% |
+| 16GB | 1 | 0.95 | 1.00 | 1.21 | 1.7% | 1.6% / 3.2% | 0.1% |
+| Apple | 1 | 0.93 | 0.97 | 2.85 | 3.3% | 3.7% / 6.3% | 0.3% |
+| Dell | 1 | 0.96 | 0.98 | 2.48 | 3.1% | 1.1% / 2.1% | 0.3% |
+| 8GB + 14-inch | 2 | 0.97 | 0.98 | 2.29 | 4.0% | 3.2% / 4.2% | 0.3% |
+| Dell + 8GB + 14-inch | 3 | 0.94 | 0.98 | 2.25 | 5.1% | 5.8% / 6.8% | 0.8% |
+| Dell + 4GB + 14-inch | 3 | 0.92 | 0.98 | 2.27 | 5.8% | 5.8% / 6.3% | 0.8% |
+| Apple + 8GB + 14-inch | 3 | 0.95 | 0.98 | 2.19 | 6.5% | 5.8% / 5.3% | 0.6% |
+
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_laptops gemma-27`.

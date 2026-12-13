@@ -870,10 +870,178 @@ synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+owne
 synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[no contract],0.508
 synthetic_cars,qwen-72,5 adds up,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,accuracy[fitted on the request itself],0.948
 synthetic_cars,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9471555676276536
-synthetic_cars,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9521461163002797
+synthetic_cars,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9521461163002796
 synthetic_cars,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.9340908129059768
 synthetic_cars,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9504794645440782
 synthetic_cars,qwen-72,6 fit,"GRUM, uniform draws",r2_all_examples,0.811167605255523
 synthetic_cars,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.9242020212035048
 synthetic_cars,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8111676052555223
 synthetic_cars,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9242020212035048
+synthetic_cars,qwen-72,7 sure,none,sharpness,0.9241363495850943
+synthetic_cars,qwen-72,7 sure,none,pairs_contradictions,0.057282913165266104
+synthetic_cars,qwen-72,7 sure,none,pairs_contradictions_test_fitted,0.05783456624075319
+synthetic_cars,qwen-72,7 sure,none,pairs_contradictions_held_out,0.05783456624075319
+synthetic_cars,qwen-72,7 sure,none,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,none,cycles,0.007142857142857143
+synthetic_cars,qwen-72,7 sure,transmission=automatic,sharpness,0.9358958782175697
+synthetic_cars,qwen-72,7 sure,transmission=automatic,pairs_contradictions,0.030392156862745098
+synthetic_cars,qwen-72,7 sure,transmission=automatic,pairs_contradictions_test_fitted,0.03026227303295225
+synthetic_cars,qwen-72,7 sure,transmission=automatic,pairs_contradictions_held_out,0.03429724277067922
+synthetic_cars,qwen-72,7 sure,transmission=automatic,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,transmission=automatic,cycles,0.0013958125623130609
+synthetic_cars,qwen-72,7 sure,company=BMW,sharpness,0.8905120858692924
+synthetic_cars,qwen-72,7 sure,company=BMW,pairs_contradictions,0.047058823529411764
+synthetic_cars,qwen-72,7 sure,company=BMW,pairs_contradictions_test_fitted,0.05110961667787491
+synthetic_cars,qwen-72,7 sure,company=BMW,pairs_contradictions_held_out,0.05581708137188971
+synthetic_cars,qwen-72,7 sure,company=BMW,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,company=BMW,cycles,0.004034325594644637
+synthetic_cars,qwen-72,7 sure,horsepower=200 hp,sharpness,0.9584064992715974
+synthetic_cars,qwen-72,7 sure,horsepower=200 hp,pairs_contradictions,0.02535014005602241
+synthetic_cars,qwen-72,7 sure,horsepower=200 hp,pairs_contradictions_test_fitted,0.025554808338937456
+synthetic_cars,qwen-72,7 sure,horsepower=200 hp,pairs_contradictions_held_out,0.026899798251513115
+synthetic_cars,qwen-72,7 sure,horsepower=200 hp,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,horsepower=200 hp,cycles,0.0009329155390969948
+synthetic_cars,qwen-72,7 sure,color=black,sharpness,0.8980602725913983
+synthetic_cars,qwen-72,7 sure,color=black,pairs_contradictions,0.04915966386554622
+synthetic_cars,qwen-72,7 sure,color=black,pairs_contradictions_test_fitted,0.05379959650302623
+synthetic_cars,qwen-72,7 sure,color=black,pairs_contradictions_held_out,0.05917955615332885
+synthetic_cars,qwen-72,7 sure,color=black,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,color=black,cycles,0.006288278023073636
+synthetic_cars,qwen-72,7 sure,fuel=petrol,sharpness,0.9223875842105195
+synthetic_cars,qwen-72,7 sure,fuel=petrol,pairs_contradictions,0.04089635854341737
+synthetic_cars,qwen-72,7 sure,fuel=petrol,pairs_contradictions_test_fitted,0.03698722259583053
+synthetic_cars,qwen-72,7 sure,fuel=petrol,pairs_contradictions_held_out,0.03900470746469401
+synthetic_cars,qwen-72,7 sure,fuel=petrol,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,fuel=petrol,cycles,0.002421307506053269
+synthetic_cars,qwen-72,7 sure,transmission=manual,sharpness,0.9147506155017392
+synthetic_cars,qwen-72,7 sure,transmission=manual,pairs_contradictions,0.03571428571428571
+synthetic_cars,qwen-72,7 sure,transmission=manual,pairs_contradictions_test_fitted,0.03295225285810356
+synthetic_cars,qwen-72,7 sure,transmission=manual,pairs_contradictions_held_out,0.03429724277067922
+synthetic_cars,qwen-72,7 sure,transmission=manual,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,transmission=manual,cycles,0.0015239994302805868
+synthetic_cars,qwen-72,7 sure,horsepower=100 hp,sharpness,0.9611275140105067
+synthetic_cars,qwen-72,7 sure,horsepower=100 hp,pairs_contradictions,0.029831932773109245
+synthetic_cars,qwen-72,7 sure,horsepower=100 hp,pairs_contradictions_test_fitted,0.02757229320780094
+synthetic_cars,qwen-72,7 sure,horsepower=100 hp,pairs_contradictions_held_out,0.026899798251513115
+synthetic_cars,qwen-72,7 sure,horsepower=100 hp,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,horsepower=100 hp,cycles,0.0009435977780942886
+synthetic_cars,qwen-72,7 sure,company=Honda,sharpness,0.8164531180722631
+synthetic_cars,qwen-72,7 sure,company=Honda,pairs_contradictions,0.06876750700280113
+synthetic_cars,qwen-72,7 sure,company=Honda,pairs_contradictions_test_fitted,0.06657700067249496
+synthetic_cars,qwen-72,7 sure,company=Honda,pairs_contradictions_held_out,0.0652320107599193
+synthetic_cars,qwen-72,7 sure,company=Honda,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,company=Honda,cycles,0.008848454636091725
+synthetic_cars,qwen-72,7 sure,ownership=private first owner,sharpness,0.8958436139390706
+synthetic_cars,qwen-72,7 sure,ownership=private first owner,pairs_contradictions,0.04649859943977591
+synthetic_cars,qwen-72,7 sure,ownership=private first owner,pairs_contradictions_test_fitted,0.05245460659045057
+synthetic_cars,qwen-72,7 sure,ownership=private first owner,pairs_contradictions_held_out,0.05447209145931405
+synthetic_cars,qwen-72,7 sure,ownership=private first owner,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,ownership=private first owner,cycles,0.0029803446802449795
+synthetic_cars,qwen-72,7 sure,company=Toyota,sharpness,0.7847226504165601
+synthetic_cars,qwen-72,7 sure,company=Toyota,pairs_contradictions,0.0742296918767507
+synthetic_cars,qwen-72,7 sure,company=Toyota,pairs_contradictions_test_fitted,0.07666442501681238
+synthetic_cars,qwen-72,7 sure,company=Toyota,pairs_contradictions_held_out,0.08137188971082716
+synthetic_cars,qwen-72,7 sure,company=Toyota,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,company=Toyota,cycles,0.010265631676399373
+synthetic_cars,qwen-72,7 sure,color=white,sharpness,0.8980445510792043
+synthetic_cars,qwen-72,7 sure,color=white,pairs_contradictions,0.054481792717086835
+synthetic_cars,qwen-72,7 sure,color=white,pairs_contradictions_test_fitted,0.04640215198386012
+synthetic_cars,qwen-72,7 sure,color=white,pairs_contradictions_held_out,0.04572965702757229
+synthetic_cars,qwen-72,7 sure,color=white,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,color=white,cycles,0.006195698618430423
+synthetic_cars,qwen-72,7 sure,fuel=diesel,sharpness,0.9311838738264705
+synthetic_cars,qwen-72,7 sure,fuel=diesel,pairs_contradictions,0.03319327731092437
+synthetic_cars,qwen-72,7 sure,fuel=diesel,pairs_contradictions_test_fitted,0.028917283120376596
+synthetic_cars,qwen-72,7 sure,fuel=diesel,pairs_contradictions_held_out,0.026899798251513115
+synthetic_cars,qwen-72,7 sure,fuel=diesel,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,fuel=diesel,cycles,0.0020687936191425725
+synthetic_cars,qwen-72,7 sure,horsepower=150 hp,sharpness,0.9611954977812351
+synthetic_cars,qwen-72,7 sure,horsepower=150 hp,pairs_contradictions,0.023109243697478993
+synthetic_cars,qwen-72,7 sure,horsepower=150 hp,pairs_contradictions_test_fitted,0.02488231338264963
+synthetic_cars,qwen-72,7 sure,horsepower=150 hp,pairs_contradictions_held_out,0.025554808338937456
+synthetic_cars,qwen-72,7 sure,horsepower=150 hp,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,horsepower=150 hp,cycles,0.0008225324027916251
+synthetic_cars,qwen-72,7 sure,company=Ford,sharpness,0.7609828452791788
+synthetic_cars,qwen-72,7 sure,company=Ford,pairs_contradictions,0.07759103641456583
+synthetic_cars,qwen-72,7 sure,company=Ford,pairs_contradictions_test_fitted,0.0773369199731002
+synthetic_cars,qwen-72,7 sure,company=Ford,pairs_contradictions_held_out,0.082044384667115
+synthetic_cars,qwen-72,7 sure,company=Ford,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,company=Ford,cycles,0.01337772397094431
+synthetic_cars,qwen-72,7 sure,ownership=ex-lease,sharpness,0.910073546426746
+synthetic_cars,qwen-72,7 sure,ownership=ex-lease,pairs_contradictions,0.05420168067226891
+synthetic_cars,qwen-72,7 sure,ownership=ex-lease,pairs_contradictions_test_fitted,0.04774714189643578
+synthetic_cars,qwen-72,7 sure,ownership=ex-lease,pairs_contradictions_held_out,0.05178211163416274
+synthetic_cars,qwen-72,7 sure,ownership=ex-lease,cycles_triads,280840.0
+synthetic_cars,qwen-72,7 sure,ownership=ex-lease,cycles,0.005287708303660447
+synthetic_cars,qwen-72,7 sure,company=BMW+transmission=automatic,sharpness,0.9557295969222511
+synthetic_cars,qwen-72,7 sure,company=BMW+transmission=automatic,pairs_contradictions,0.030303030303030304
+synthetic_cars,qwen-72,7 sure,company=BMW+transmission=automatic,pairs_contradictions_test_fitted,0.04678362573099415
+synthetic_cars,qwen-72,7 sure,company=BMW+transmission=automatic,pairs_contradictions_held_out,0.04093567251461988
+synthetic_cars,qwen-72,7 sure,company=BMW+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,qwen-72,7 sure,company=BMW+transmission=automatic,cycles,0.0
+synthetic_cars,qwen-72,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,sharpness,0.9417375133863879
+synthetic_cars,qwen-72,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions,0.03515151515151515
+synthetic_cars,qwen-72,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_test_fitted,0.03508771929824561
+synthetic_cars,qwen-72,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_held_out,0.06432748538011696
+synthetic_cars,qwen-72,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,qwen-72,7 sure,company=BMW+horsepower=200 hp+transmission=automatic,cycles,0.0005402485143165856
+synthetic_cars,qwen-72,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,sharpness,0.943684277548556
+synthetic_cars,qwen-72,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions,0.03151515151515152
+synthetic_cars,qwen-72,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_test_fitted,0.04093567251461988
+synthetic_cars,qwen-72,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,pairs_contradictions_held_out,0.07017543859649122
+synthetic_cars,qwen-72,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,cycles_triads,1851.0
+synthetic_cars,qwen-72,7 sure,color=black+company=BMW+horsepower=200 hp+transmission=automatic,cycles,0.0
+synthetic_cars,qwen-72,7 sure,fuel=petrol+transmission=manual,sharpness,0.9518391252263281
+synthetic_cars,qwen-72,7 sure,fuel=petrol+transmission=manual,pairs_contradictions,0.035024154589371984
+synthetic_cars,qwen-72,7 sure,fuel=petrol+transmission=manual,pairs_contradictions_test_fitted,0.01744186046511628
+synthetic_cars,qwen-72,7 sure,fuel=petrol+transmission=manual,pairs_contradictions_held_out,0.046511627906976744
+synthetic_cars,qwen-72,7 sure,fuel=petrol+transmission=manual,cycles_triads,1866.0
+synthetic_cars,qwen-72,7 sure,fuel=petrol+transmission=manual,cycles,0.0010718113612004287
+synthetic_cars,qwen-72,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,sharpness,0.9598271518288887
+synthetic_cars,qwen-72,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions,0.033816425120772944
+synthetic_cars,qwen-72,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_test_fitted,0.01744186046511628
+synthetic_cars,qwen-72,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_held_out,0.046511627906976744
+synthetic_cars,qwen-72,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,cycles_triads,1866.0
+synthetic_cars,qwen-72,7 sure,fuel=petrol+horsepower=100 hp+transmission=manual,cycles,0.0
+synthetic_cars,qwen-72,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,sharpness,0.9394060656677041
+synthetic_cars,qwen-72,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions,0.033816425120772944
+synthetic_cars,qwen-72,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_test_fitted,0.029069767441860465
+synthetic_cars,qwen-72,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,pairs_contradictions_held_out,0.06395348837209303
+synthetic_cars,qwen-72,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,cycles_triads,1866.0
+synthetic_cars,qwen-72,7 sure,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,cycles,0.0
+synthetic_cars,qwen-72,7 sure,ownership=private first owner+transmission=automatic,sharpness,0.9686578443922208
+synthetic_cars,qwen-72,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions,0.016908212560386472
+synthetic_cars,qwen-72,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.017341040462427744
+synthetic_cars,qwen-72,7 sure,ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.046242774566473986
+synthetic_cars,qwen-72,7 sure,ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,qwen-72,7 sure,ownership=private first owner+transmission=automatic,cycles,0.0
+synthetic_cars,qwen-72,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,sharpness,0.9287224110332325
+synthetic_cars,qwen-72,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions,0.03260869565217391
+synthetic_cars,qwen-72,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.011560693641618497
+synthetic_cars,qwen-72,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.057803468208092484
+synthetic_cars,qwen-72,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,qwen-72,7 sure,company=Toyota+ownership=private first owner+transmission=automatic,cycles,0.0005347593582887701
+synthetic_cars,qwen-72,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,sharpness,0.9162309307504342
+synthetic_cars,qwen-72,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions,0.03864734299516908
+synthetic_cars,qwen-72,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_test_fitted,0.011560693641618497
+synthetic_cars,qwen-72,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,pairs_contradictions_held_out,0.046242774566473986
+synthetic_cars,qwen-72,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,cycles_triads,1870.0
+synthetic_cars,qwen-72,7 sure,color=white+company=Toyota+ownership=private first owner+transmission=automatic,cycles,0.0010695187165775401
+synthetic_cars,qwen-72,7 sure,fuel=diesel+horsepower=150 hp,sharpness,0.9678830954608091
+synthetic_cars,qwen-72,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions,0.023142509135200974
+synthetic_cars,qwen-72,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions_test_fitted,0.033707865168539325
+synthetic_cars,qwen-72,7 sure,fuel=diesel+horsepower=150 hp,pairs_contradictions_held_out,0.033707865168539325
+synthetic_cars,qwen-72,7 sure,fuel=diesel+horsepower=150 hp,cycles_triads,1847.0
+synthetic_cars,qwen-72,7 sure,fuel=diesel+horsepower=150 hp,cycles,0.0
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,sharpness,0.9555190885062762
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions,0.037758830694275276
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions_test_fitted,0.033707865168539325
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,pairs_contradictions_held_out,0.03932584269662921
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,cycles_triads,1847.0
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp,cycles,0.0
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,sharpness,0.9587936123913386
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions,0.031668696711327646
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions_test_fitted,0.011235955056179775
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,pairs_contradictions_held_out,0.016853932584269662
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,cycles_triads,1847.0
+synthetic_cars,qwen-72,7 sure,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,cycles,0.0

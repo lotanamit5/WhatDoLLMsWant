@@ -133,5 +133,37 @@ R² / accuracy:
 | 10000 | 0.95 / 93% | 0.95 / 94% | 0.89 / 91% | 0.88 / 91% |
 | 30115 | 0.96 / 95% | 0.95 / 94% | 0.89 / 91% | 0.89 / 91% |
 
+## 7. How sure and how stable is it?
+
+- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+
+![sure](figs/7_sure.png)
+
+| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 0.93 | 0.99 | 1.75 | 4.5% | 5.1% / 6.7% | 0.3% |
+| none | 1 | 0.82 | 1.00 | 1.75 | 4.5% | 5.1% / 5.3% | 0.5% |
+| fixed | 1 | 0.90 | 1.00 | 2.20 | 3.4% | 4.3% / 5.3% | 0.1% |
+| plastic | 1 | 0.89 | 0.99 | 1.60 | 3.9% | 5.1% / 4.6% | 0.2% |
+| wood | 1 | 0.83 | 0.99 | 1.59 | 4.5% | 5.8% / 6.5% | 0.4% |
+| velvet | 1 | 0.87 | 1.00 | 1.03 | 4.7% | 6.3% / 7.5% | 0.3% |
+| mesh | 1 | 0.82 | 1.00 | 0.88 | 4.7% | 5.3% / 4.8% | 0.2% |
+| pink | 1 | 0.81 | 1.00 | 0.90 | 3.6% | 2.4% / 2.4% | 0.0% |
+| conference | 1 | 0.93 | 0.99 | 1.15 | 3.7% | 3.6% / 4.8% | 0.0% |
+| gold | 1 | 0.88 | 1.00 | 0.90 | 4.9% | 3.1% / 4.1% | 0.4% |
+| adjustable | 1 | 0.86 | 1.00 | 1.88 | 4.8% | 3.6% / 5.1% | 0.2% |
+| metal | 1 | 0.96 | 1.00 | 1.58 | 3.3% | 3.6% / 4.1% | 0.1% |
+| black | 1 | 0.94 | 1.00 | 1.23 | 3.1% | 3.6% / 4.1% | 0.1% |
+| fabric | 1 | 0.92 | 1.00 | 1.41 | 3.2% | 3.4% / 3.9% | 0.0% |
+| adjustable + metal | 2 | 0.93 | 1.00 | 1.55 | 4.8% | 5.5% / 7.5% | 0.2% |
+| fixed + fabric | 2 | 0.91 | 1.00 | 1.92 | 5.0% | 6.5% / 7.2% | 0.4% |
+| none + velvet | 2 | 0.82 | 1.00 | 1.17 | 7.2% | 6.0% / 6.7% | 0.3% |
+| adjustable + metal + black | 3 | 0.92 | 1.00 | 1.17 | 3.0% | 2.2% / 3.1% | 0.3% |
+| fixed + fabric + plastic | 3 | 0.89 | 1.00 | 1.16 | 4.7% | 5.3% / 6.0% | 0.2% |
+
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py office_chairs qwen-72`.

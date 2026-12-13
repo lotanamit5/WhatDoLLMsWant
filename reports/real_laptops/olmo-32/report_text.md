@@ -140,5 +140,45 @@ R² / accuracy:
 | 10000 | 0.93 / 94% | 0.85 / 88% | 0.81 / 87% | 0.80 / 87% |
 | 17751 | 0.94 / 95% | 0.86 / 88% | 0.81 / 87% | 0.81 / 87% |
 
+## 7. How sure and how stable is it?
+
+- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter. **This domain has one template: no agreement.**
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+
+![sure](figs/7_sure.png)
+
+| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 0.76 |  |  | 6.3% | 7.0% / 7.0% | 0.5% |
+| Dell | 1 | 0.80 |  |  | 4.5% | 3.1% / 3.4% | 0.4% |
+| HP | 1 | 0.74 |  |  | 7.6% | 9.0% / 9.2% | 1.4% |
+| 4GB | 1 | 0.89 |  |  | 5.3% | 6.2% / 6.7% | 0.5% |
+| 8GB | 1 | 0.83 |  |  | 7.3% | 7.0% / 7.6% | 0.8% |
+| 14-inch | 1 | 0.84 |  |  | 5.1% | 3.1% / 4.2% | 0.6% |
+| 15.6-inch | 1 | 0.86 |  |  | 4.8% | 4.8% / 4.8% | 0.3% |
+| Dell + 4GB | 2 | 0.81 |  |  | 6.0% | 6.5% / 5.6% | 0.7% |
+| Dell + 8GB | 2 | 0.85 |  |  | 5.8% | 4.7% / 4.7% | 0.4% |
+| Dell + 14-inch | 2 | 0.87 |  |  | 3.2% | 1.9% / 0.0% | 0.0% |
+| Dell + 15.6-inch | 2 | 0.88 |  |  | 3.2% | 2.8% / 3.7% | 0.4% |
+| HP + 4GB | 2 | 0.81 |  |  | 7.2% | 8.4% / 9.3% | 0.5% |
+| HP + 8GB | 2 | 0.81 |  |  | 5.0% | 3.7% / 4.7% | 0.4% |
+| HP + 14-inch | 2 | 0.82 |  |  | 4.8% | 4.7% / 7.5% | 0.9% |
+| HP + 15.6-inch | 2 | 0.85 |  |  | 4.2% | 2.8% / 5.6% | 0.4% |
+| 14-inch + 4GB | 2 | 0.85 |  |  | 5.6% | 1.9% / 1.9% | 0.7% |
+| 15.6-inch + 4GB | 2 | 0.85 |  |  | 4.0% | 3.7% / 2.8% | 0.5% |
+| 14-inch + 8GB | 2 | 0.86 |  |  | 7.2% | 5.6% / 7.5% | 0.9% |
+| 15.6-inch + 8GB | 2 | 0.88 |  |  | 2.6% | 1.9% / 2.8% | 0.3% |
+| Dell + 14-inch + 4GB | 3 | 0.81 |  |  | 6.4% | 6.5% / 7.5% | 0.5% |
+| Dell + 15.6-inch + 4GB | 3 | 0.82 |  |  | 3.0% | 0.9% / 2.8% | 0.4% |
+| Dell + 14-inch + 8GB | 3 | 0.86 |  |  | 4.0% | 3.7% / 4.7% | 0.4% |
+| Dell + 15.6-inch + 8GB | 3 | 0.87 |  |  | 4.2% | 3.7% / 3.7% | 0.1% |
+| HP + 14-inch + 4GB | 3 | 0.81 |  |  | 6.4% | 3.7% / 3.7% | 1.4% |
+| HP + 15.6-inch + 4GB | 3 | 0.84 |  |  | 4.8% | 5.6% / 6.5% | 0.7% |
+| HP + 14-inch + 8GB | 3 | 0.82 |  |  | 4.4% | 2.8% / 1.9% | 0.1% |
+| HP + 15.6-inch + 8GB | 3 | 0.86 |  |  | 4.4% | 1.9% / 2.8% | 0.5% |
+
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py real_laptops olmo-32`.

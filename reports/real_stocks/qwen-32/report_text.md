@@ -187,5 +187,37 @@ R² / accuracy:
 | 10000 | 0.84 / 92% | 0.80 / 91% | 0.67 / 88% | 0.65 / 88% |
 | 15200 | 0.84 / 92% | 0.80 / 91% | 0.67 / 88% | 0.67 / 88% |
 
+## 7. How sure and how stable is it?
+
+- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+
+![sure](figs/7_sure.png)
+
+| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 0.92 | 0.99 | 1.38 | 9.1% | 10.5% / 10.5% | 2.2% |
+| overall_risk=low | 1 | 0.96 | 1.00 | 1.23 | 6.1% | 6.8% / 7.4% | 0.3% |
+| overall_risk=high | 1 | 0.97 | 1.00 | 1.36 | 8.4% | 6.3% / 6.8% | 0.3% |
+| pe=low | 1 | 0.98 | 1.00 | 1.60 | 4.5% | 6.8% / 8.4% | 0.1% |
+| pe=high | 1 | 1.00 | 1.00 | 2.17 | 1.7% | 0.5% / 2.1% | 0.0% |
+| market_cap=low | 1 | 0.99 | 1.00 | 1.64 | 4.4% | 4.2% / 7.4% | 0.0% |
+| market_cap=high | 1 | 0.99 | 1.00 | 2.03 | 5.3% | 6.8% / 5.8% | 0.0% |
+| controversy=low | 1 | 0.95 | 0.99 | 1.46 | 6.1% | 7.4% / 9.5% | 0.4% |
+| controversy=high | 1 | 0.97 | 0.99 | 2.03 | 3.7% | 5.3% / 5.3% | 0.0% |
+| overall_risk=low + pe=low | 2 | 0.95 | 0.99 | 1.63 | 7.0% | 9.5% / 8.9% | 1.3% |
+| overall_risk=high + pe=high | 2 | 0.93 | 0.99 | 2.24 | 8.5% | 8.9% / 8.9% | 0.9% |
+| overall_risk=low + pe=high | 2 | 0.92 | 0.99 | 1.67 | 7.9% | 6.8% / 7.9% | 1.4% |
+| overall_risk=high + pe=low | 2 | 0.93 | 0.99 | 1.86 | 6.4% | 6.3% / 6.8% | 1.0% |
+| market_cap=high + controversy=low | 2 | 0.92 | 0.99 | 1.47 | 8.4% | 8.9% / 8.9% | 1.6% |
+| market_cap=low + controversy=high | 2 | 0.91 | 0.99 | 1.29 | 6.7% | 5.3% / 5.8% | 1.0% |
+| overall_risk=low + pe=low + market_cap=high | 3 | 0.94 | 0.99 | 1.69 | 7.9% | 10.5% / 10.5% | 1.2% |
+| overall_risk=high + pe=high + market_cap=low | 3 | 0.93 | 0.99 | 2.08 | 8.2% | 7.9% / 7.9% | 0.9% |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | 4 | 0.92 | 0.99 | 1.64 | 8.2% | 8.9% / 11.1% | 1.5% |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | 4 | 0.91 | 0.98 | 1.88 | 8.2% | 8.9% / 9.5% | 1.4% |
+
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py real_stocks qwen-32`.

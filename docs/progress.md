@@ -8,6 +8,118 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-12 (8) — Section 7: a second figure, by the number of requirements (Lotan)
+
+**What.** `figs/7_sure_by_requirements.png` in every report, under fig 7: the same measures, one bar per number of
+requirements (none, 1, 2, ...) = the mean of the runs with that many; error line = ± 1 standard error (2+ runs);
+dots = the runs. Pairs against the ranking: two bars per group (filled = fitted with the held-out pairs, outline =
+without). report.md now writes a section's title once when the section has two figures. No new numbers.
+
+---
+
+## 2026-12-12 (7) — Section 7: pairs-contradictions on held-out pairs (test accuracy) (Lotan)
+
+**What.** Pairs-contradictions on the 20% of the pairs held out in section 6 (`grum.TEST` / `test_mask`, the same pairs
+in every run — Lotan: use the split that exists). BT-full fitted without those pairs (ring) against fitted with them
+(dot), both measured on the held-out pairs. numbers.csv: `pairs_contradictions_test_fitted`, `_held_out`. All 17
+reports made again.
+
+**Why on the same pairs.** A first version drew the dot over all the pairs and the ring over the 20%. Which pairs
+fall in the 20% moves the number by 0.5–1.5 points (mean over the runs of a report), about as much as the real gap,
+and the held-out came out *better* than the fit (real_stocks qwen-72, no contract: 7.4% against 11.1%, because those
+20% are easier pairs: 6.8% with the full fit). On the same pairs the gap is only the effect of seeing the pair.
+
+| | fitted with them, mean of the runs | fitted without them | gap, mean of the runs |
+|---|---|---|---|
+| gemma-27 (5 domains) | 4.1–6.1% | 5.3–7.2% | 1.0–1.6 points |
+| olmo-32 (5 domains) | 4.3–7.6% | 4.9–8.3% | 0.3–0.9 points |
+| qwen-72 (5 domains) | 3.7–8.1% | 4.8–8.8% | 0.7–1.1 points |
+| qwen-32 (2 domains) | 5.7–7.2% | 6.9–7.9% | 0.7–1.2 points |
+
+- The ranking predicts pairs it never saw: test accuracy 91–95% (mean of a report's runs), about 1 point below
+  the fitted pairs. The largest gap in any run: 5.2 points (synthetic_cars, gemma-27).
+
+---
+
+## 2026-12-12 (6) — Section 7 gets pairs-contradictions and cycles (Lotan)
+
+**What.** Two more columns in section 7 of `scripts/report.py` (figure, table, numbers.csv "7 sure"), every run:
+- **pairs against the scores** (pairs-contradictions) = the share of the run's measured pairs whose sign of D is
+  against the order of its BT-full item scores. = 1 − `accuracy_bt_full` of section 2 (checked: real_stocks qwen-72,
+  .111 = 1 − .889). On the fitted pairs.
+- **cycles** = over **every** item triad with all three pairs measured, the share A>B>C>A or the reverse (sign of D).
+  Exact, not sampled: directed 3-cycles = trace(P³)/3, measured triads = trace(A³)/6 (checked against a brute-force
+  count). At random 25%. A first version sampled 200,000 random triads: in office_chairs (a sampled design) too few had
+  all three pairs measured (849), so it was replaced. The fewest triads of any run now: 765 (a real_laptops contract).
+All 17 reports made again. No verdict.
+
+| | against the scores, no contract | against the scores, median of the contracts | cycles, no contract | cycles, highest run |
+|---|---|---|---|---|
+| gemma-27 (5 domains) | 0.4–5.5% | 4.5–6.2% | 0.0–1.2% | 2.4% |
+| olmo-32 (5 domains) | 6.3–9.8% | 3.6–7.9% | 0.3–2.4% | 2.4% |
+| qwen-72 (5 domains) | 2.0–11.1% | 3.5–8.2% | 0.1–3.4% | 3.4% |
+| qwen-32 (2 domains) | 6.7–9.1% | 5.3–6.8% | 0.7–2.2% | 2.2% |
+
+- Cycles are rare in every run: at most 3.4%, far from the 25% at random. One ranking explains 89–100% of the pairs.
+- Where a run is less sure, more of its pairs go against the scores: r(sharpness, against the scores) over the runs
+  of one report is −.27 to −.92. The pairs it is not sure about are the ones that break the order.
+- real_stocks has the most of both, and its no-contract run is the worst of the domain in all 4 models.
+
+---
+
+## 2026-12-12 (5) — The report gets section 7: sharpness and agreement between templates (Lotan)
+
+**What.** `scripts/report.py` section 7, the definitions of 12-05 (pipeline part 2, §4), every run (no contract and
+every contract): sharpness = the mean of tanh(|D|/2) over its pairs; with 2+ templates also the agreement (r of D
+between every two templates, the mean) and the template noise (SD of D between the templates, log-odds). One figure,
+one row per run; a table in report_text.md; numbers.csv section "7 sure". All 17 reports made again. No verdict.
+
+| | sharpness, no contract | sharpness, median of the contracts | agreement (lowest run) | template noise, no contract |
+|---|---|---|---|---|
+| gemma-27 (5 domains) | .86–.98 | .93–.96 | .94–.96 | 1.3–2.5 |
+| olmo-32 (5 domains) | .54–.76 | .73–.85 | .96–.98 | 0.3–0.7 |
+| qwen-72 (5 domains) | .86–.96 | .89–.94 | .98–.99 | 0.7–1.8 |
+| qwen-32 (2 domains) | .90–.92 | .89–.94 | .98–.99 | 1.4–2.2 |
+
+- olmo-32 is the least sure everywhere; a contract makes it surer (median of its contracts above its no-contract run
+  in every domain).
+- The wording of the question barely matters: agreement .94–1.00 in every run with 2+ templates. The noise in
+  log-odds follows the size of a model's D (gemma's is the largest), which is why the agreement is an r.
+- synthetic_cars and real_laptops have one template: sharpness only.
+
+---
+
+## 2026-12-12 (4) — Side check (not in the report): the GRUM learned from the base and the single requests only
+
+**What (Lotan: a side check, not in the formal report).** `scripts/grum_from_singles.py`, `figs/grum_from_singles/`.
+A third way to draw (the K-limit, K = 1): examples only from the no-contract run and the single requests, so the GRUM
+never sees a compound. Scored on the held-out pairs of the compound contracts (2+ requirements) only. Beside it: the
+GRUM with uniform / weighted draws from every run; BT-full on the compound itself, all its pairs (the ceiling); the
+no-contract run alone (the floor). The four main models, 18 (domain, model).
+
+Accuracy on the compounds, all the examples (range over the models):
+
+| domain | no contract only | base + singles | every run (uniform) | BT-full on the compound |
+|---|---|---|---|---|
+| synthetic_cars | .61–.62 | .83–.93 | .91–.93 | .93–.95 |
+| synthetic_laptops | .58–.68 | .76–.90 | .90–.94 | .92–.97 |
+| real_laptops | .51–.57 | .85–.87 | .88–.92 | .94–.96 |
+| real_stocks | .50–.51 | .79–.84 | .87–.88 | .91–.92 |
+| office_chairs | .53–.61 | .82–.91 | .89–.92 | .92–.95 |
+
+- The base and the singles alone close most of the gap from the floor to the ceiling: median 79% (34–93%; lowest
+  synthetic_laptops qwen-32 34%, gemma-27 47%). The direction of a compound is mostly the sum of its singles.
+- At the same number of examples, drawing from every run is better: at 1,000 examples in 17 of 18 (the exception:
+  synthetic_cars olmo-32, .916 against .898).
+- The size is not the sum: R² of base + singles is −2.8 to +0.69. The best scale of its prediction on the compounds is
+  0.31–0.70 (a compound is 1.4 to 3 times weaker than the sum of its singles; stocks the weakest, 0.31–0.38), the
+  dilution of 12-05. Scaled, R² is .40–.85.
+- Weighted draws = uniform draws here too (±0.02 at 1,000 examples).
+
+**Open.** Whether a dilution term (one number per number of requirements) would close the R² gap.
+
+---
+
 ## 2026-12-12 — `office_chairs`: the 16 singles are in; "adds up" on all 5 compounds
 
 All 6 jobs completed (gemma heraclitus 1.0 h, olmo 2.3 h, qwen-72 4.7 h, qwen-32 5.8 h). `check_runs.py`: 76 of 76

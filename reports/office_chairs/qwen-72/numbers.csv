@@ -757,11 +757,163 @@ office_chairs,qwen-72,5 adds up,armrests=fixed+frame=plastic+upholstery=fabric,a
 office_chairs,qwen-72,5 adds up,armrests=none+upholstery=velvet,accuracy[sum of the single requests],0.8815
 office_chairs,qwen-72,5 adds up,armrests=none+upholstery=velvet,accuracy[no contract],0.2885
 office_chairs,qwen-72,5 adds up,armrests=none+upholstery=velvet,accuracy[fitted on the request itself],0.9275
-office_chairs,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9624041436151757
+office_chairs,qwen-72,6 fit,BT-full (baseline),r2_all_examples,0.9624041436151756
 office_chairs,qwen-72,6 fit,BT-full (baseline),acc_all_examples,0.9474952441344324
-office_chairs,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.9499382332948981
-office_chairs,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9426759670259987
+office_chairs,qwen-72,6 fit,BT-lin (baseline),r2_all_examples,0.949938233294898
+office_chairs,qwen-72,6 fit,BT-lin (baseline),acc_all_examples,0.9426759670259988
 office_chairs,qwen-72,6 fit,"GRUM, uniform draws",r2_all_examples,0.8916773814968595
-office_chairs,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.9081800887761573
+office_chairs,qwen-72,6 fit,"GRUM, uniform draws",acc_all_examples,0.9081800887761572
 office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8916773814968597
-office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9081800887761573
+office_chairs,qwen-72,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9081800887761572
+office_chairs,qwen-72,7 sure,none,sharpness,0.9300107044552566
+office_chairs,qwen-72,7 sure,none,agreement_r,0.9914736363553546
+office_chairs,qwen-72,7 sure,none,template_noise,1.7487355489465104
+office_chairs,qwen-72,7 sure,none,pairs_contradictions,0.0445
+office_chairs,qwen-72,7 sure,none,pairs_contradictions_test_fitted,0.05060240963855422
+office_chairs,qwen-72,7 sure,none,pairs_contradictions_held_out,0.06746987951807229
+office_chairs,qwen-72,7 sure,none,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,none,cycles,0.002521613832853026
+office_chairs,qwen-72,7 sure,armrests=none,sharpness,0.8238489295579067
+office_chairs,qwen-72,7 sure,armrests=none,agreement_r,0.9976160813623526
+office_chairs,qwen-72,7 sure,armrests=none,template_noise,1.7537181187925268
+office_chairs,qwen-72,7 sure,armrests=none,pairs_contradictions,0.0455
+office_chairs,qwen-72,7 sure,armrests=none,pairs_contradictions_test_fitted,0.05060240963855422
+office_chairs,qwen-72,7 sure,armrests=none,pairs_contradictions_held_out,0.05301204819277108
+office_chairs,qwen-72,7 sure,armrests=none,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=none,cycles,0.005403458213256484
+office_chairs,qwen-72,7 sure,armrests=fixed,sharpness,0.9040760098983629
+office_chairs,qwen-72,7 sure,armrests=fixed,agreement_r,0.9981313458942437
+office_chairs,qwen-72,7 sure,armrests=fixed,template_noise,2.1982784824439445
+office_chairs,qwen-72,7 sure,armrests=fixed,pairs_contradictions,0.034
+office_chairs,qwen-72,7 sure,armrests=fixed,pairs_contradictions_test_fitted,0.043373493975903614
+office_chairs,qwen-72,7 sure,armrests=fixed,pairs_contradictions_held_out,0.05301204819277108
+office_chairs,qwen-72,7 sure,armrests=fixed,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=fixed,cycles,0.001080691642651297
+office_chairs,qwen-72,7 sure,frame=plastic,sharpness,0.8913587776761399
+office_chairs,qwen-72,7 sure,frame=plastic,agreement_r,0.9946530846279146
+office_chairs,qwen-72,7 sure,frame=plastic,template_noise,1.5983745847077584
+office_chairs,qwen-72,7 sure,frame=plastic,pairs_contradictions,0.039
+office_chairs,qwen-72,7 sure,frame=plastic,pairs_contradictions_test_fitted,0.05060240963855422
+office_chairs,qwen-72,7 sure,frame=plastic,pairs_contradictions_held_out,0.04578313253012048
+office_chairs,qwen-72,7 sure,frame=plastic,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,frame=plastic,cycles,0.0018011527377521613
+office_chairs,qwen-72,7 sure,frame=wood,sharpness,0.8335649357570781
+office_chairs,qwen-72,7 sure,frame=wood,agreement_r,0.9892785582421925
+office_chairs,qwen-72,7 sure,frame=wood,template_noise,1.593787481774522
+office_chairs,qwen-72,7 sure,frame=wood,pairs_contradictions,0.0455
+office_chairs,qwen-72,7 sure,frame=wood,pairs_contradictions_test_fitted,0.05783132530120482
+office_chairs,qwen-72,7 sure,frame=wood,pairs_contradictions_held_out,0.06506024096385542
+office_chairs,qwen-72,7 sure,frame=wood,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,frame=wood,cycles,0.004322766570605188
+office_chairs,qwen-72,7 sure,upholstery=velvet,sharpness,0.8697203219559835
+office_chairs,qwen-72,7 sure,upholstery=velvet,agreement_r,0.9974411988852379
+office_chairs,qwen-72,7 sure,upholstery=velvet,template_noise,1.0308578781156637
+office_chairs,qwen-72,7 sure,upholstery=velvet,pairs_contradictions,0.0465
+office_chairs,qwen-72,7 sure,upholstery=velvet,pairs_contradictions_test_fitted,0.06265060240963856
+office_chairs,qwen-72,7 sure,upholstery=velvet,pairs_contradictions_held_out,0.0746987951807229
+office_chairs,qwen-72,7 sure,upholstery=velvet,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,upholstery=velvet,cycles,0.0032420749279538905
+office_chairs,qwen-72,7 sure,upholstery=mesh,sharpness,0.8240898944124508
+office_chairs,qwen-72,7 sure,upholstery=mesh,agreement_r,0.9961815905684239
+office_chairs,qwen-72,7 sure,upholstery=mesh,template_noise,0.8816907419689056
+office_chairs,qwen-72,7 sure,upholstery=mesh,pairs_contradictions,0.047
+office_chairs,qwen-72,7 sure,upholstery=mesh,pairs_contradictions_test_fitted,0.05301204819277108
+office_chairs,qwen-72,7 sure,upholstery=mesh,pairs_contradictions_held_out,0.04819277108433735
+office_chairs,qwen-72,7 sure,upholstery=mesh,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,upholstery=mesh,cycles,0.002161383285302594
+office_chairs,qwen-72,7 sure,seat_color=pink,sharpness,0.8136322135315958
+office_chairs,qwen-72,7 sure,seat_color=pink,agreement_r,0.997209058753346
+office_chairs,qwen-72,7 sure,seat_color=pink,template_noise,0.8984382659375791
+office_chairs,qwen-72,7 sure,seat_color=pink,pairs_contradictions,0.036
+office_chairs,qwen-72,7 sure,seat_color=pink,pairs_contradictions_test_fitted,0.024096385542168676
+office_chairs,qwen-72,7 sure,seat_color=pink,pairs_contradictions_held_out,0.024096385542168676
+office_chairs,qwen-72,7 sure,seat_color=pink,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,seat_color=pink,cycles,0.00036023054755043225
+office_chairs,qwen-72,7 sure,chair_type=conference,sharpness,0.9309900799459265
+office_chairs,qwen-72,7 sure,chair_type=conference,agreement_r,0.993458593718211
+office_chairs,qwen-72,7 sure,chair_type=conference,template_noise,1.1459244456261442
+office_chairs,qwen-72,7 sure,chair_type=conference,pairs_contradictions,0.037
+office_chairs,qwen-72,7 sure,chair_type=conference,pairs_contradictions_test_fitted,0.03614457831325301
+office_chairs,qwen-72,7 sure,chair_type=conference,pairs_contradictions_held_out,0.04819277108433735
+office_chairs,qwen-72,7 sure,chair_type=conference,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,chair_type=conference,cycles,0.00036023054755043225
+office_chairs,qwen-72,7 sure,frame_color=gold,sharpness,0.8763364127909177
+office_chairs,qwen-72,7 sure,frame_color=gold,agreement_r,0.997132008653065
+office_chairs,qwen-72,7 sure,frame_color=gold,template_noise,0.8995976797313658
+office_chairs,qwen-72,7 sure,frame_color=gold,pairs_contradictions,0.0485
+office_chairs,qwen-72,7 sure,frame_color=gold,pairs_contradictions_test_fitted,0.03132530120481928
+office_chairs,qwen-72,7 sure,frame_color=gold,pairs_contradictions_held_out,0.04096385542168675
+office_chairs,qwen-72,7 sure,frame_color=gold,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,frame_color=gold,cycles,0.0036023054755043226
+office_chairs,qwen-72,7 sure,armrests=adjustable,sharpness,0.8567894820784003
+office_chairs,qwen-72,7 sure,armrests=adjustable,agreement_r,0.9972398055477069
+office_chairs,qwen-72,7 sure,armrests=adjustable,template_noise,1.877918636031034
+office_chairs,qwen-72,7 sure,armrests=adjustable,pairs_contradictions,0.0475
+office_chairs,qwen-72,7 sure,armrests=adjustable,pairs_contradictions_test_fitted,0.03614457831325301
+office_chairs,qwen-72,7 sure,armrests=adjustable,pairs_contradictions_held_out,0.05060240963855422
+office_chairs,qwen-72,7 sure,armrests=adjustable,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=adjustable,cycles,0.0018011527377521613
+office_chairs,qwen-72,7 sure,frame=metal,sharpness,0.9562993889826751
+office_chairs,qwen-72,7 sure,frame=metal,agreement_r,0.9985188093199984
+office_chairs,qwen-72,7 sure,frame=metal,template_noise,1.5797158488909562
+office_chairs,qwen-72,7 sure,frame=metal,pairs_contradictions,0.033
+office_chairs,qwen-72,7 sure,frame=metal,pairs_contradictions_test_fitted,0.03614457831325301
+office_chairs,qwen-72,7 sure,frame=metal,pairs_contradictions_held_out,0.04096385542168675
+office_chairs,qwen-72,7 sure,frame=metal,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,frame=metal,cycles,0.0007204610951008645
+office_chairs,qwen-72,7 sure,seat_color=black,sharpness,0.9390640361824277
+office_chairs,qwen-72,7 sure,seat_color=black,agreement_r,0.998955989778588
+office_chairs,qwen-72,7 sure,seat_color=black,template_noise,1.2310272369312123
+office_chairs,qwen-72,7 sure,seat_color=black,pairs_contradictions,0.031
+office_chairs,qwen-72,7 sure,seat_color=black,pairs_contradictions_test_fitted,0.03614457831325301
+office_chairs,qwen-72,7 sure,seat_color=black,pairs_contradictions_held_out,0.04096385542168675
+office_chairs,qwen-72,7 sure,seat_color=black,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,seat_color=black,cycles,0.0007204610951008645
+office_chairs,qwen-72,7 sure,upholstery=fabric,sharpness,0.9232876284522287
+office_chairs,qwen-72,7 sure,upholstery=fabric,agreement_r,0.9963881752357358
+office_chairs,qwen-72,7 sure,upholstery=fabric,template_noise,1.4091880787605544
+office_chairs,qwen-72,7 sure,upholstery=fabric,pairs_contradictions,0.0325
+office_chairs,qwen-72,7 sure,upholstery=fabric,pairs_contradictions_test_fitted,0.033734939759036145
+office_chairs,qwen-72,7 sure,upholstery=fabric,pairs_contradictions_held_out,0.03855421686746988
+office_chairs,qwen-72,7 sure,upholstery=fabric,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,upholstery=fabric,cycles,0.0
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,sharpness,0.925373408797987
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,agreement_r,0.9964129823187896
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,template_noise,1.5533817450846454
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,pairs_contradictions,0.0475
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,pairs_contradictions_test_fitted,0.05542168674698795
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,pairs_contradictions_held_out,0.0746987951807229
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal,cycles,0.002161383285302594
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,sharpness,0.9248246645375805
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,agreement_r,0.9973866552766107
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,template_noise,1.1735673821514663
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,pairs_contradictions,0.03
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,pairs_contradictions_test_fitted,0.021686746987951807
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,pairs_contradictions_held_out,0.03132530120481928
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=adjustable+frame=metal+seat_color=black,cycles,0.002521613832853026
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,sharpness,0.9050736685818835
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,agreement_r,0.9958283640261998
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,template_noise,1.9185633315072108
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,pairs_contradictions,0.05
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,pairs_contradictions_test_fitted,0.06506024096385542
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,pairs_contradictions_held_out,0.07228915662650602
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=fixed+upholstery=fabric,cycles,0.0036023054755043226
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,sharpness,0.8882000891122479
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,agreement_r,0.9958785826066899
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,template_noise,1.1553330238778312
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,pairs_contradictions,0.0465
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,pairs_contradictions_test_fitted,0.05301204819277108
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,pairs_contradictions_held_out,0.060240963855421686
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=fixed+frame=plastic+upholstery=fabric,cycles,0.002161383285302594
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,sharpness,0.8151304514459577
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,agreement_r,0.9957717090858091
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,template_noise,1.1738199094148467
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,pairs_contradictions,0.0725
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,pairs_contradictions_test_fitted,0.060240963855421686
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,pairs_contradictions_held_out,0.06746987951807229
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,cycles_triads,2776.0
+office_chairs,qwen-72,7 sure,armrests=none+upholstery=velvet,cycles,0.002881844380403458

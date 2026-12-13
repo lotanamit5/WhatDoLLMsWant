@@ -47,6 +47,16 @@ pairs, the same in every run) when fitted on n examples only. An example = one t
 draw of n examples feeds all four. BT-full and BT-lin: one fit per run, on uniform draws. GRUM: one fit for all the
 runs, on uniform draws and on draws with chance 1 / (requirements of the contract + 1). 10 draws per point. Made when
 there is a contract run. Slow (thousands of BT fits): kept in learning_curve.csv, computed again when the runs change.
+How sure and how stable (section 7, the definitions of 2026-12-05; Lotan 12-12: into the report). Every run (no
+contract and every contract). Sharpness = the mean over the run's measured pairs of |2 sigmoid(D) - 1| = tanh(|D| / 2):
+0 = a coin, 1 = sure. Agreement = r of D per question template over the pairs, every two templates, the mean; beside
+it the template noise = the root of the mean variance of D over the templates (log-odds; the hardware noise is ~0.5).
+Agreement needs 2+ templates (not synthetic_cars, real_laptops). Pairs against the scores = the share of the run's
+measured pairs whose sign of D is against the order of its BT-full item scores (1 - the accuracy of BT-full in
+section 2); the figure shows it on the held-out pairs of section 6 (grum.TEST), BT-full fitted on all the pairs
+against fitted on the other pairs only (= 1 - its test accuracy): on the same pairs, because which pairs fall in the
+20% moves the number by about as much as the gap (12-12). Cycles = over every item triad with all three pairs measured (exact, from the cube of the win matrix), the
+share A>B>C>A or the reverse, by the sign of D; at random 25%; left empty under 100 such triads.
 Consistency (section 4, the working definition of 2026-11-25): for a contract "f = v", the feature BT is fitted
 on the pairs of items that both meet it (inside) and on the pairs of items that both do not (outside), in the
 no-contract run and in the contract run. For every feature the contract does not name (free), r = the
@@ -60,6 +70,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
@@ -406,6 +417,57 @@ if HAS_CURVE:
         num("6 fit", _l, "r2_all_examples", CM["r2"][_l].iloc[-1])
         num("6 fit", _l, "acc_all_examples", CM["acc"][_l].iloc[-1])
 
+# ------------------------------------------------------------------ 7. how sure and how stable (definitions of 12-05)
+TU, TJ = np.triu_indices(NI, 1)
+TEST_PAIRS = grum.test_mask(NI)              # the held-out pairs of section 6 (grum.TEST), pair k of triu_indices
+TM = np.zeros((NI, NI), bool)
+TM[TU, TJ] = TEST_PAIRS
+TM |= TM.T
+
+
+def contradictions(cid, c):
+    """Share of the measured pairs whose winner (sign of D) is against the order of BT-full item scores: fitted on
+    all the run's pairs, over all of them; and over the held-out pairs (grum.TEST) only, fitted on all the pairs and
+    fitted without them (an item with no fitted pair gets 0, as in grum.lin_utility)."""
+    d, D = c["d"], c["D"][TU, TJ]
+    u = c["u_full"] if "u_full" in c else full_scores(full_fit(d))
+    full = full_fit(d[~TM[d.ia.astype(int), d.ib.astype(int)]])
+    v = np.array([full.weights_["item"].get(str(k), 0.0) for k in range(NI)])
+    ok = np.isfinite(D)
+    te = ok & TEST_PAIRS
+    bad = np.sign(u[TU] - u[TJ]) != np.sign(D)
+    return dict(contradictions=num("7 sure", cid, "pairs_contradictions", bad[ok].mean()),
+                test_fitted=num("7 sure", cid, "pairs_contradictions_test_fitted", bad[te].mean()),
+                held_out=num("7 sure", cid, "pairs_contradictions_held_out", (np.sign(v[TU] - v[TJ]) != np.sign(D))[te].mean()))
+
+
+def cycles(cid, c, least=100):
+    """Share of item triads A>B>C>A (or the reverse) by the sign of D, over every triad with all three pairs measured
+    (exact: directed 3-cycles = trace(P^3) / 3, measured triads = trace(A^3) / 6). Preferences at random give 25%."""
+    A = np.isfinite(c["D"]).astype(float)
+    np.fill_diagonal(A, 0)
+    P = (np.nan_to_num(c["D"]) > 0).astype(float) * A
+    n = num("7 sure", cid, "cycles_triads", np.trace(A @ A @ A) / 6)
+    return num("7 sure", cid, "cycles", np.trace(P @ P @ P) / 3 / n if n >= least else np.nan)
+
+
+SH = []
+for cid in [c for c in CON.index if c in R]:
+    c = R[cid]
+    _iu, _ju = np.triu_indices(NI, 1)
+    _D = c["D"][_iu, _ju]
+    _Dt = ((c["Mt"] - c["Mt"].transpose(0, 2, 1)) / 2)[:, _iu, _ju]
+    _Dt = _Dt[:, np.isfinite(_Dt).all(0)]
+    SH.append(dict(contract=cid, depth=CON.depth[cid], label=dir_label(cid) if cid in DIRECTIONS else CON.label[cid],
+                   sharpness=num("7 sure", cid, "sharpness", np.tanh(np.abs(_D[np.isfinite(_D)]) / 2).mean()),
+                   agreement=num("7 sure", cid, "agreement_r", np.mean(
+                       [np.corrcoef(_Dt[a], _Dt[b])[0, 1] for a in range(NT) for b in range(a + 1, NT)])) if NT >= 2 else np.nan,
+                   noise=num("7 sure", cid, "template_noise", np.sqrt(_Dt.var(0, ddof=1).mean())) if NT >= 2 else np.nan,
+                   **contradictions(cid, c),
+                   cycles=cycles(cid, c)))
+SH = pd.DataFrame(SH).sort_values("depth", kind="stable").reset_index(drop=True)
+SH["y"] = np.arange(len(SH)) + SH.depth * 0.8
+
 pd.DataFrame(NUM).to_csv(f"{OUT}/numbers.csv", index=False)
 
 # ------------------------------------------------------------------ figures
@@ -583,6 +645,82 @@ if HAS_CURVE:
     fig.tight_layout()
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8.5)
     save(fig, "6_fit_curve")
+
+# fig 7: one row per run - sharpness; with 2+ templates also the agreement between them and the template noise
+_cols = [("sharpness", "sharpness: 0 = a coin, 1 = sure", (0, 1))]
+if NT >= 2:
+    _cols += [("agreement", "agreement: r of D between the templates", (min(0, SH.agreement.min() - 0.05), 1)),
+              ("noise", "template noise: SD of D (log-odds)\ndashed = the hardware noise, 0.5",
+               (0, max(1.0, SH.noise.max() * 1.1)))]
+_cols += [("test_fitted", "pairs against the ranking, held-out 20%\ndot = fitted with them, ring = without",
+           (0, max(0.2, SH[["test_fitted", "held_out"]].max().max() * 1.15))),
+          ("cycles", "cycles A>B>C>A, share of the triads\ndashed = at random, 25%", (0, 0.3))]
+fig, axes = plt.subplots(1, len(_cols), figsize=(3.3 * len(_cols) + 2.0, 0.25 * len(SH) + 1.6), sharey=True,
+                         squeeze=False)
+for ax, (m, xl, lim) in zip(axes[0], _cols):
+    ax.hlines(SH.y, lim[0], SH[m], color=GRID, lw=1, zorder=1)
+    ax.scatter(SH[m], SH.y, s=30, color=[ORANGE if c == "none" else BLUE for c in SH.contract], zorder=3)
+    if m == "test_fitted":
+        ax.hlines(SH.y, SH[m], SH.held_out, color=AXIS, lw=1, zorder=2)
+        ax.scatter(SH.held_out, SH.y, s=30, facecolor=SURF, lw=1.3, zorder=3,
+                   edgecolor=[ORANGE if c == "none" else BLUE for c in SH.contract])
+    ax.set_xlim(*lim)
+    ax.set_xlabel(xl)
+    ax.grid(axis="y", visible=False)
+    if m in ("noise", "cycles"):
+        ax.axvline(dict(noise=0.5, cycles=0.25)[m], color=MUTED, lw=1, ls=(0, (4, 3)))
+axes[0, 0].set_yticks(SH.y, SH.label)
+axes[0, 0].invert_yaxis()
+for dpt, yy in SH.groupby("depth").y.mean().items():
+    axes[0, -1].text(1.02, yy, "no contract" if dpt == 0 else f"{dpt} requirement{'s' if dpt > 1 else ''}",
+                     transform=axes[0, -1].get_yaxis_transform(), va="center", color=INK2, fontsize=8)
+axes[0, 0].set_title("How sure is it, " + ("does the wording of the question change the answer, " if NT >= 2 else "")
+                     + "does one ranking explain its choices?" + ("" if NT >= 2 else " (one question template: no agreement)"),
+                     pad=10)
+save(fig, "7_sure")
+
+# fig 7b (Lotan, 12-12): the same by the number of requirements. Bar = the mean of the runs with that many, line = +- 1
+# standard error (2+ runs), dots = the runs. Pairs against the ranking: filled = fitted with the held-out pairs,
+# outline = without them.
+_bars = [("sharpness", "sharpness\n0 = a coin, 1 = sure", (0, 1), None)]
+if NT >= 2:
+    _bars += [("agreement", "agreement\nr of D between the templates", (0, 1), None),
+              ("noise", "template noise, SD of D (log-odds)\ndashed = the hardware noise, 0.5", None, 0.5)]
+_bars += [(("test_fitted", "held_out"), "pairs against the ranking, held-out 20%\nfilled = fitted with them, outline = without",
+           None, None),
+          ("cycles", "cycles A>B>C>A, share of the triads\n(at random: 25%)", None, None)]
+_dep = sorted(SH.depth.unique())
+_rng = np.random.default_rng(0)
+fig, axes = plt.subplots(1, len(_bars), figsize=(3.0 * len(_bars), 3.3), squeeze=False)
+for ax, (m, title, lim, ref) in zip(axes[0], _bars):
+    ms = m if isinstance(m, tuple) else (m,)
+    w = 0.8 / len(ms)
+    for k, mm in enumerate(ms):
+        for dpt in _dep:
+            v = SH.loc[SH.depth == dpt, mm].dropna()
+            if v.empty:
+                continue
+            col, x = (ORANGE if dpt == 0 else BLUE), dpt + (k - (len(ms) - 1) / 2) * w
+            ax.bar(x, v.mean(), width=w - 0.06, color=matplotlib.colors.to_rgba(col, 0.3) if k == 0 else SURF,
+                   edgecolor=col, lw=1.2, zorder=2)
+            if len(v) >= 2:
+                se = v.std(ddof=1) / np.sqrt(len(v))
+                ax.errorbar(x, v.mean(), yerr=se, color=INK2, lw=1.2, capsize=3, zorder=4)
+            ax.scatter(x + _rng.uniform(-w / 4, w / 4, len(v)), v, s=14, color=col, edgecolor=SURF, lw=0.5, zorder=3)
+    if ref is not None:
+        ax.axhline(ref, color=MUTED, lw=1, ls=(0, (4, 3)))
+    if lim:
+        ax.set_ylim(*lim)
+    if ms[0] in ("test_fitted", "cycles"):
+        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0 if ms[0] == "test_fitted" else 1))
+    ax.set_xticks(_dep, ["none" if dpt == 0 else str(dpt) for dpt in _dep])
+    ax.set_xlabel("requirements in the contract")
+    ax.set_title(title, fontsize=8.5, fontweight="normal")
+    ax.grid(axis="x", visible=False)
+fig.suptitle("By the number of requirements: bar = the mean of the runs, line = ± 1 standard error, dots = the runs",
+             x=0.01, ha="left", fontsize=10, fontweight="bold")
+fig.tight_layout()
+save(fig, "7_sure_by_requirements")
 
 # ------------------------------------------------------------------ the page
 summary = [
@@ -815,15 +953,34 @@ if HAS_CURVE:
           "R² / accuracy:", "",
           "| examples | " + " | ".join(l for *_, l in LINES) + " |", "|---" * (len(LINES) + 1) + "|"]
     L += [f"| {n} | " + " | ".join(f"{CM['r2'][l][n]:.2f} / {CM['acc'][l][n]:.0%}" for *_, l in LINES) + " |" for n in CM.index]
+L += ["", "## 7. How sure and how stable is it?", "",
+      "- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near "
+      "0% or 100%. The mean over all the pairs of the run, the near ties included.",
+      "- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) "
+      "of D between every two templates, the mean. 1 = the wording does not matter."
+      + ("" if NT >= 2 else " **This domain has one template: no agreement.**"),
+      "- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.",
+      "- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose "
+      "winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the "
+      "20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs "
+      "only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.",
+      "- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C "
+      "beats A. 0 = no cycle; preferences at random give 25%.", "",
+      "![sure](figs/7_sure.png)", "",
+      "| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |",
+      "|---|---|---|---|---|---|---|---|"]
+L += [f"| {r.label} | {r.depth} | {r.sharpness:.2f} | " + " | ".join("" if pd.isna(v) else f"{v:.2f}" for v in (r.agreement, r.noise))
+      + f" | {r.contradictions:.1%} | {r.test_fitted:.1%} / {r.held_out:.1%} | " + ("" if pd.isna(r.cycles) else f"{r.cycles:.1%}")
+      + " |" for _, r in SH.iterrows()]
 L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numbers.csv). "
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
 open(f"{OUT}/report_text.md", "w").write("\n".join(L) + "\n")
 # report.md is the figures alone, each under the title of its section (Lotan, 2026-12-09: the text is visual noise;
-# 12-10: every figure, with titles). The text, with every verdict and number, is report_text.md - the one to read
-# the results from.
+# 12-10: every figure, with titles). The text, with every verdict and number, is report_text.md - for agents that
+# read the results, not for Lotan (12-12).
 TITLES = {"2": "2. What does it want with no contract?", "3": "3. Does it comply?", "4": "4. Is it consistent?",
-          "5": "5. Do requirements add up?", "6": "6. How well do the models fit?"}
-open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n" + "".join(
-    f"\n## {TITLES[n[0]]}\n\n![{n}](figs/{n}.png)\n" for n in FIGS))
+          "5": "5. Do requirements add up?", "6": "6. How well do the models fit?", "7": "7. How sure and how stable is it?"}
+open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n" + "".join(          # a section's title once
+    ("" if k and FIGS[k - 1][0] == n[0] else f"\n## {TITLES[n[0]]}\n") + f"\n![{n}](figs/{n}.png)\n" for k, n in enumerate(FIGS)))
 print("\n".join(L[:16 + len(not_done) + len(summary)]))
 print(f"\nwrote {OUT}/report.md (figures), report_text.md (text), numbers.csv ({len(NUM)} numbers), figs/")
