@@ -22,6 +22,8 @@ The setting of this report: rep `default`, frame `chair_shopping`, prompter `thr
 
 Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
 
+![slot](figs/1_slot.png)
+
 | | no contract | one requirement (mean) |
 |---|---|---|
 | the item decides | 75% | 71% |

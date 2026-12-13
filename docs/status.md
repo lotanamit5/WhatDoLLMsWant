@@ -55,7 +55,8 @@ progress 12-13 (4)); 2 controls run on plotinus2, 4 lost to a full disk were sen
   (a compound is 1.4–3× weaker than the sum of its singles). Open: a dilution term.
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
-  91–95%, about 1 point below the fitted pairs.
+  91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
+  mostly goes (option 1 chosen 34–56%).
   Next on the list of what the report is missing: one point at a time, with Lotan.
   Open: fewer storage / processor levels in real_laptops_45; the other columns of real_laptops (CPU, GPU, storage);
   the figures for gemma-27 / olmo-32.

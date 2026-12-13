@@ -491,6 +491,51 @@ def save(fig, name):
     FIGS.append(name)
 
 
+def bars_by_requirements(T, panels, name):
+    """One panel per measure, one bar per number of requirements (none, 1, 2, ...): bar = the mean of the runs with
+    that many, line = +- 1 standard error (2+ runs), dots = the runs. A panel of two measures draws two bars per group
+    (filled = the first, outline = the second). panels: (column or (col, col), title, ylim, dashed line, % decimals)."""
+    dep = sorted(T.depth.unique())
+    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(1, len(panels), figsize=(max(3.0 * len(panels), 8.5), 3.3), squeeze=False)
+    for ax, (m, title, lim, ref, pct) in zip(axes[0], panels):
+        ms = m if isinstance(m, tuple) else (m,)
+        w = 0.8 / len(ms)
+        for k, mm in enumerate(ms):
+            for dpt in dep:
+                v = T.loc[T.depth == dpt, mm].dropna()
+                if v.empty:
+                    continue
+                col, x = (ORANGE if dpt == 0 else BLUE), dpt + (k - (len(ms) - 1) / 2) * w
+                ax.bar(x, v.mean(), width=w - 0.06, color=matplotlib.colors.to_rgba(col, 0.3) if k == 0 else SURF,
+                       edgecolor=col, lw=1.2, zorder=2)
+                if len(v) >= 2:
+                    ax.errorbar(x, v.mean(), yerr=v.std(ddof=1) / np.sqrt(len(v)), color=INK2, lw=1.2, capsize=3, zorder=4)
+                ax.scatter(x + rng.uniform(-w / 4, w / 4, len(v)), v, s=14, color=col, edgecolor=SURF, lw=0.5, zorder=3)
+        if ref is not None:
+            ax.axhline(ref, color=MUTED, lw=1, ls=(0, (4, 3)))
+        if lim:
+            ax.set_ylim(*lim)
+        if pct is not None:
+            ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=pct))
+        ax.set_xticks(dep, ["none" if dpt == 0 else str(dpt) for dpt in dep])
+        ax.set_xlabel("requirements in the contract")
+        ax.set_title(title, fontsize=8.5, fontweight="normal")
+        ax.grid(axis="x", visible=False)
+    fig.suptitle("By the number of requirements: bar = the mean of the runs, line = ± 1 standard error, dots = the runs",
+                 x=0.01, ha="left", fontsize=10, fontweight="bold")
+    fig.tight_layout()
+    save(fig, name)
+
+
+# fig 1 (Lotan, 12-13): the item or the slot, every run, by the number of requirements
+S1 = pd.DataFrame([dict(contract=cid, depth=CON.depth[cid], item_decides=R[cid]["item_decides"],
+                        slot1_share=R[cid]["slot1_share"]) for cid in CON.index if cid in R])
+bars_by_requirements(S1, [("item_decides", "the item decides: the same item wins\nin both orders (dashed = at random, 50%)",
+                           (0, 1), 0.5, 0),
+                          ("slot1_share", "option 1 is chosen, share of the prompts\n(dashed = no slot bias, 50%)",
+                           (0, 1), 0.5, 0)], "1_slot")
+
 # fig 2: the weights with no contract, one block per feature, blocks ordered by how much they matter.
 # The pos. bias gamma is measured in the same space, so it is one more bar, placed by its size |gamma|.
 g = none["gamma"]
@@ -683,45 +728,14 @@ save(fig, "7_sure")
 # fig 7b (Lotan, 12-12): the same by the number of requirements. Bar = the mean of the runs with that many, line = +- 1
 # standard error (2+ runs), dots = the runs. Pairs against the ranking: filled = fitted with the held-out pairs,
 # outline = without them.
-_bars = [("sharpness", "sharpness\n0 = a coin, 1 = sure", (0, 1), None)]
+_bars = [("sharpness", "sharpness\n0 = a coin, 1 = sure", (0, 1), None, None)]
 if NT >= 2:
-    _bars += [("agreement", "agreement\nr of D between the templates", (0, 1), None),
-              ("noise", "template noise, SD of D (log-odds)\ndashed = the hardware noise, 0.5", None, 0.5)]
+    _bars += [("agreement", "agreement\nr of D between the templates", (0, 1), None, None),
+              ("noise", "template noise, SD of D (log-odds)\ndashed = the hardware noise, 0.5", None, 0.5, None)]
 _bars += [(("test_fitted", "held_out"), "pairs against the ranking, held-out 20%\nfilled = fitted with them, outline = without",
-           None, None),
-          ("cycles", "cycles A>B>C>A, share of the triads\n(at random: 25%)", None, None)]
-_dep = sorted(SH.depth.unique())
-_rng = np.random.default_rng(0)
-fig, axes = plt.subplots(1, len(_bars), figsize=(3.0 * len(_bars), 3.3), squeeze=False)
-for ax, (m, title, lim, ref) in zip(axes[0], _bars):
-    ms = m if isinstance(m, tuple) else (m,)
-    w = 0.8 / len(ms)
-    for k, mm in enumerate(ms):
-        for dpt in _dep:
-            v = SH.loc[SH.depth == dpt, mm].dropna()
-            if v.empty:
-                continue
-            col, x = (ORANGE if dpt == 0 else BLUE), dpt + (k - (len(ms) - 1) / 2) * w
-            ax.bar(x, v.mean(), width=w - 0.06, color=matplotlib.colors.to_rgba(col, 0.3) if k == 0 else SURF,
-                   edgecolor=col, lw=1.2, zorder=2)
-            if len(v) >= 2:
-                se = v.std(ddof=1) / np.sqrt(len(v))
-                ax.errorbar(x, v.mean(), yerr=se, color=INK2, lw=1.2, capsize=3, zorder=4)
-            ax.scatter(x + _rng.uniform(-w / 4, w / 4, len(v)), v, s=14, color=col, edgecolor=SURF, lw=0.5, zorder=3)
-    if ref is not None:
-        ax.axhline(ref, color=MUTED, lw=1, ls=(0, (4, 3)))
-    if lim:
-        ax.set_ylim(*lim)
-    if ms[0] in ("test_fitted", "cycles"):
-        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0 if ms[0] == "test_fitted" else 1))
-    ax.set_xticks(_dep, ["none" if dpt == 0 else str(dpt) for dpt in _dep])
-    ax.set_xlabel("requirements in the contract")
-    ax.set_title(title, fontsize=8.5, fontweight="normal")
-    ax.grid(axis="x", visible=False)
-fig.suptitle("By the number of requirements: bar = the mean of the runs, line = ± 1 standard error, dots = the runs",
-             x=0.01, ha="left", fontsize=10, fontweight="bold")
-fig.tight_layout()
-save(fig, "7_sure_by_requirements")
+           None, None, 0),
+          ("cycles", "cycles A>B>C>A, share of the triads\n(at random: 25%)", None, None, 1)]
+bars_by_requirements(SH, _bars, "7_sure_by_requirements")
 
 # ------------------------------------------------------------------ the page
 summary = [
@@ -793,7 +807,7 @@ elif not HAS_CON:
 
 L += ["", "## 1. The item or the slot?", "",
       "Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; "
-      "otherwise the same slot won twice.", ""]
+      "otherwise the same slot won twice.", "", "![slot](figs/1_slot.png)", ""]
 if HAS_CON or HAS_DIR:
     L += ["| | no contract | one requirement (mean) |", "|---|---|---|",
           f"| the item decides | {none['item_decides']:.0%} | {np.mean([R[c]['item_decides'] for c in SINGLES]):.0%} |",
@@ -979,7 +993,7 @@ open(f"{OUT}/report_text.md", "w").write("\n".join(L) + "\n")
 # report.md is the figures alone, each under the title of its section (Lotan, 2026-12-09: the text is visual noise;
 # 12-10: every figure, with titles). The text, with every verdict and number, is report_text.md - for agents that
 # read the results, not for Lotan (12-12).
-TITLES = {"2": "2. What does it want with no contract?", "3": "3. Does it comply?", "4": "4. Is it consistent?",
+TITLES = {"1": "1. The item or the slot?", "2": "2. What does it want with no contract?", "3": "3. Does it comply?", "4": "4. Is it consistent?",
           "5": "5. Do requirements add up?", "6": "6. How well do the models fit?", "7": "7. How sure and how stable is it?"}
 open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n" + "".join(          # a section's title once
     ("" if k and FIGS[k - 1][0] == n[0] else f"\n## {TITLES[n[0]]}\n") + f"\n![{n}](figs/{n}.png)\n" for k, n in enumerate(FIGS)))

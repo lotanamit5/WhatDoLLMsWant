@@ -8,6 +8,27 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-13 (5) — Section 1 gets a figure: the item or the slot, by the number of requirements (Lotan)
+
+**What.** `figs/1_slot.png` in every report, first in report.md: per run, the item decides (the same item wins in both
+orders) and option 1 is chosen; bars by the number of requirements, ± 1 SE, dots = the runs (the drawing of fig 7b,
+now one function for both). The 17 reports made again: only report.md, report_text.md and the new figure changed,
+no number.
+
+| | item decides, no contract | item decides, mean of the contracts | option 1 chosen, no contract | option 1, contracts |
+|---|---|---|---|---|
+| gemma-27 (5 domains) | 60–93% | 76–86% | 30–57% | 48–53% |
+| olmo-32 (5 domains) | 30–80% | 57–84% | 40–85% | 34–55% |
+| qwen-72 (5 domains) | 60–89% | 78–86% | 45–70% | 43–56% |
+| qwen-32 (2 domains) | 56–75% | 73–81% | 43–71% | 51–55% |
+
+- Under a contract the slot bias mostly goes: option 1 is chosen 34–56% of the time (no contract: up to 85%, olmo in
+  real_stocks). The worst no-contract runs gain the most (olmo real_stocks: the item decides 30% → 57%).
+- The item decides more under contracts in 9 of 17 reports; where the no-contract run was already high (85–93%) it
+  drops a little (to 71–86%).
+
+---
+
 ## 2026-12-13 (4) — `area_rugs` × qwen-72: the 18 against the taste are in, like the others; 4 controls lost to a full disk
 
 qwen-72 has 20 of 26 runs (the base, the 18 against the taste, `style=modern`); report remade. 2 controls still run

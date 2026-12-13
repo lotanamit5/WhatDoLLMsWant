@@ -1,5 +1,9 @@
 # synthetic_cars × olmo-32
 
+## 1. The item or the slot?
+
+![1_slot](figs/1_slot.png)
+
 ## 2. What does it want with no contract?
 
 ![2_weights](figs/2_weights.png)

@@ -24,6 +24,8 @@ The contracts name a direction on a number ("I prefer a low P/E ratio"), 18 of t
 
 Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
 
+![slot](figs/1_slot.png)
+
 | | no contract | one requirement (mean) |
 |---|---|---|
 | the item decides | 30% | 73% |
