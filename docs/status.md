@@ -19,7 +19,7 @@
   sign of the weight flips). **The tracks (night of 12-02, 33 runs):** up to 4 requirements at once, all followed;
   each keeps less as more are named; a contract against the taste flips the numbers it does not name (progress
   12-03). The plan is complete: 76 of 76 stock runs pass the gate (the last 7 done 12-03 16:21; progress 12-03 (3)). **Next (12-05/06): the open points of the report, one by one** —
-  sharpness and agreement are defined; the verdict rule waits for the list of sections. The GRUM first look is closed
+  sharpness and agreement are defined; no verdict rule (dropped 12-13, Lotan). The GRUM first look is closed
   for now (12-06, Lotan): one level (free), the level with no leakage dropped; the stocks leak half, the cars little;
   the GRUM misses the no-contract run because a contract shrinks the free taste among the items that miss it, not
   among those that meet it (progress 12-06 (2)–(5)); a term for it, what the forms are compared by and what of the
@@ -56,7 +56,7 @@ inside 0.81, outside 0.56, add up 87–89%. In all four models a request with th
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
   91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
-  mostly goes (option 1 chosen 34–56%).
+  mostly goes (option 1 chosen 34–56%). No verdicts any more; report.md opens with the dataset in 3 lines (12-13 (7)).
   Next on the list of what the report is missing: one point at a time, with Lotan.
   Open: fewer storage / processor levels in real_laptops_45; the other columns of real_laptops (CPU, GPU, storage);
   the figures for gemma-27 / olmo-32.

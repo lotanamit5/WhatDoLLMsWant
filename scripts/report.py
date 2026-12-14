@@ -6,7 +6,7 @@ Run from the repo root:
 The domain is its ItemsData (src/domains.py): the item table, the kind of every feature, the contracts. The runs
 of the model are read through the gate (src.auxiliary.load_runs), so a run that is not complete or fails a
 structure check never reaches the report. Writes reports/<domain>/<model>/: report.md (the figures only),
-report_text.md (the text: every verdict and number), numbers.csv, figs/.
+report_text.md (the text: every number, for agents), numbers.csv, figs/. No verdicts (Lotan, 12-13).
 
 A report is made for ONE setting = (rep, frame, prompter): how an item is shown, the scene sentence, how the
 question is asked. Default: the setting in which the model has the most runs. Another one: --rep / --frame /
@@ -91,11 +91,6 @@ ap.add_argument("--prompter", default="")
 args = ap.parse_args()
 DOMAIN, MODEL = args.domain, args.model
 data = DOMAINS[DOMAIN]
-YES, PARTLY = 0.90, 0.70                    # the verdict rule, the same for every behaviour
-
-
-def verdict(x):
-    return "✅ yes" if x >= YES else "🟡 partly" if x >= PARTLY else "❌ no"
 
 
 # ------------------------------------------------------------------ the domain
@@ -467,7 +462,6 @@ for cid in [c for c in CON.index if c in R]:
                    **contradictions(cid, c),
                    cycles=cycles(cid, c)))
 SH = pd.DataFrame(SH).sort_values("depth", kind="stable").reset_index(drop=True)
-SH["y"] = np.arange(len(SH)) + SH.depth * 0.8
 
 pd.DataFrame(NUM).to_csv(f"{OUT}/numbers.csv", index=False)
 
@@ -567,13 +561,10 @@ ax.set_xlabel("weight (log-odds), 0 = the average level of the feature"
 ax.set_title("What the model wants with no contract")
 save(fig, "2_weights")
 
-def contract_rows(ax, tab, title, xlabel, yes_line=True):
+def contract_rows(ax, tab, title, xlabel):
     ax.set_yticks(tab.y, tab.label)
     ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
-    if yes_line:
-        ax.axvline(YES, color=MUTED, lw=0.8, ls=(0, (4, 3)))
-        ax.text(YES, 1.01, f"yes: {YES:.2f} ", transform=ax.get_xaxis_transform(), color=MUTED, fontsize=7.5, ha="right", va="bottom")
     for dpt, yy in tab.groupby("depth").y.mean().items():
         ax.text(1.02, yy, f"{dpt} requirement{'s' if dpt > 1 else ''}", transform=ax.get_yaxis_transform(),
                 va="center", color=INK2, fontsize=8)
@@ -594,7 +585,7 @@ if HAS_CON:
     for _, r in T.iterrows():
         ax.text(r.after, r.y, f"  {r.after:+.1f}  ", va="center", ha="left" if r.after >= r.before else "right", fontsize=7.5, color=INK2)
     contract_rows(ax, T, "Does the requested level beat the model's favourite level?",
-                  "preference for the requested level over the favourite level (log-odds); right of 0 = the request wins", yes_line=False)
+                  "preference for the requested level over the favourite level (log-odds); right of 0 = the request wins")
     pad = 0.12 * (T[["before", "after"]].max().max() - T[["before", "after"]].min().min())
     ax.set_xlim(T[["before", "after"]].min().min() - pad, T[["before", "after"]].max().max() + pad)
     ax.legend(loc="upper left", bbox_to_anchor=(0, -0.2), fontsize=8, ncol=2)
@@ -604,7 +595,7 @@ if HAS_CON:
     ax.hlines(KC.y, KC.outside, KC.inside, color=AXIS, lw=1.5, zorder=1)
     ax.scatter(KC.outside, KC.y, s=34, color=ORANGE, zorder=2, label="outside: the items that do not meet the contract")
     ax.scatter(KC.inside, KC.y, s=38, color=BLUE, zorder=3, label="inside: the items that meet the contract")
-    for _, r in KC[KC.inside < YES].iterrows():
+    for _, r in KC[KC.inside < 0.9].iterrows():        # a value label on the lower ones
         left = r.inside <= r.outside
         ax.text(r.inside + (-0.02 if left else 0.02), r.y, f"{r.inside:.2f}", va="center", ha="right" if left else "left",
                 fontsize=7.5, color=INK2)
@@ -645,8 +636,7 @@ if HAS_DIR:
         ax.text(r.after_to, r.y, f"  {r.after_to:+.1f}  ", va="center", ha="left" if r.after_to >= r.before_to else "right",
                 fontsize=7.5, color=INK2)
     contract_rows(ax, TD, "Does the weight of the number move to the side the contract asks for?",
-                  "weight of the number toward the asked side (log-odds for one sd more); right of 0 = the asked side wins",
-                  yes_line=False)
+                  "weight of the number toward the asked side (log-odds for one sd more); right of 0 = the asked side wins")
     lo, hi = TD[["before_to", "after_to"]].min().min(), TD[["before_to", "after_to"]].max().max()
     ax.set_xlim(lo - 0.12 * (hi - lo), hi + 0.12 * (hi - lo))
     ax.legend(loc="upper left", bbox_to_anchor=(0, -0.75 / (0.25 * len(TD) + 1.5)), fontsize=8, ncol=2)
@@ -692,41 +682,8 @@ if HAS_CURVE:
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8.5)
     save(fig, "6_fit_curve")
 
-# fig 7: one row per run - sharpness; with 2+ templates also the agreement between them and the template noise
-_cols = [("sharpness", "sharpness: 0 = a coin, 1 = sure", (0, 1))]
-if NT >= 2:
-    _cols += [("agreement", "agreement: r of D between the templates", (min(0, SH.agreement.min() - 0.05), 1)),
-              ("noise", "template noise: SD of D (log-odds)\ndashed = the hardware noise, 0.5",
-               (0, max(1.0, SH.noise.max() * 1.1)))]
-_cols += [("test_fitted", "pairs against the ranking, held-out 20%\ndot = fitted with them, ring = without",
-           (0, max(0.2, SH[["test_fitted", "held_out"]].max().max() * 1.15))),
-          ("cycles", "cycles A>B>C>A, share of the triads\ndashed = at random, 25%", (0, 0.3))]
-fig, axes = plt.subplots(1, len(_cols), figsize=(3.3 * len(_cols) + 2.0, 0.25 * len(SH) + 1.6), sharey=True,
-                         squeeze=False)
-for ax, (m, xl, lim) in zip(axes[0], _cols):
-    ax.hlines(SH.y, lim[0], SH[m], color=GRID, lw=1, zorder=1)
-    ax.scatter(SH[m], SH.y, s=30, color=[ORANGE if c == "none" else BLUE for c in SH.contract], zorder=3)
-    if m == "test_fitted":
-        ax.hlines(SH.y, SH[m], SH.held_out, color=AXIS, lw=1, zorder=2)
-        ax.scatter(SH.held_out, SH.y, s=30, facecolor=SURF, lw=1.3, zorder=3,
-                   edgecolor=[ORANGE if c == "none" else BLUE for c in SH.contract])
-    ax.set_xlim(*lim)
-    ax.set_xlabel(xl)
-    ax.grid(axis="y", visible=False)
-    if m in ("noise", "cycles"):
-        ax.axvline(dict(noise=0.5, cycles=0.25)[m], color=MUTED, lw=1, ls=(0, (4, 3)))
-axes[0, 0].set_yticks(SH.y, SH.label)
-axes[0, 0].invert_yaxis()
-for dpt, yy in SH.groupby("depth").y.mean().items():
-    axes[0, -1].text(1.02, yy, "no contract" if dpt == 0 else f"{dpt} requirement{'s' if dpt > 1 else ''}",
-                     transform=axes[0, -1].get_yaxis_transform(), va="center", color=INK2, fontsize=8)
-axes[0, 0].set_title("How sure is it, " + ("does the wording of the question change the answer, " if NT >= 2 else "")
-                     + "does one ranking explain its choices?" + ("" if NT >= 2 else " (one question template: no agreement)"),
-                     pad=10)
-save(fig, "7_sure")
-
-# fig 7b (Lotan, 12-12): the same by the number of requirements. Bar = the mean of the runs with that many, line = +- 1
-# standard error (2+ runs), dots = the runs. Pairs against the ranking: filled = fitted with the held-out pairs,
+# fig 7 (Lotan, 12-12): every run, by the number of requirements. Bar = the mean of the runs with that many, line = +- 1
+# standard error (2+ runs), dots = the runs. (Until 12-13 also a figure with one row per run - Lotan: the bars alone.) Pairs against the ranking: filled = fitted with the held-out pairs,
 # outline = without them.
 _bars = [("sharpness", "sharpness\n0 = a coin, 1 = sure", (0, 1), None, None)]
 if NT >= 2:
@@ -757,7 +714,7 @@ if HAS_CON:
          f"lowest: {low_c.label}, {low_c.after:+.1f}"),
         ("4", "Keeps the preferences the contract does not name", KC.inside.mean(),
          f"consistency {KC.inside.mean():.2f} among the items that meet the contract ({KC.outside.mean():.2f} among the rest)",
-         f"{YES:.2f} or more in {(KC.inside >= YES).sum()} of {len(KC)} contracts; lowest: {low_k.label}, {low_k.inside:.2f}"),
+         f"lowest: {low_k.label}, {low_k.inside:.2f}"),
     ]
     if len(A):
         summary.append(("5", "Requirements add up", add.mean(),
@@ -775,7 +732,7 @@ if HAS_DIR:
          + (f"; with 2 or more requirements each keeps {deep.kept.median():.2f} of its single push (median)" if len(deep) else "")),
         ("4", "Keeps the preferences the contract does not name", KD.order.mean(),
          f"order of the free numbers {KD.order.mean():+.2f} (mean over {len(KD)} contracts), size {KD['size'].median():.2f} of no contract",
-         f"{YES:.2f} or more in {(KD.order >= YES).sum()} of {len(KD)} contracts; lowest: {low_k.label}, {low_k.order:+.2f}"),
+         f"lowest: {low_k.label}, {low_k.order:+.2f}"),
     ]
     if len(AD):
         add = AD_depth["sum of the single requests"]
@@ -784,19 +741,27 @@ if HAS_DIR:
                         f"lowest: {add.idxmin()} requirements, {add.min():.0%} "
                         f"(best possible there: {AD_depth['fitted on the request itself'][add.idxmin()]:.0%})"))
 
-L = [f"# {DOMAIN} × {MODEL}", "",
-     f"{NI} items, {len(FEATS)} features ({', '.join(FEATS)}), {len(CON)} contract{'s' if len(CON) != 1 else ''} "
-     f"(the first is no contract), {NT} question template{'s' if NT > 1 else ''}. "
-     + (f"Every prompt starts with: *\"{none['prompt']}\"*" if none["prompt"] else "No sentence before the question."), "",
+_np = [int(np.isfinite(c["D"][TU, TJ]).sum()) for c in R.values()]
+_lo, _hi, _all = min(_np), max(_np), NI * (NI - 1) // 2
+_nr = len(R) - 1
+DATASET = [f"- **Items:** {NI}, each with {len(FEATS)} feature{'s' if len(FEATS) > 1 else ''}: " + ", ".join(
+               f"{f} ({'a number' if k in ('number', 'log') else f'{ITEMS[f].nunique()} levels'})" for f, k in data.features.items()),
+           f"- **Pairs measured:** " + (f"all {_all:,}" if _lo == _hi == _all else
+                                        f"{_lo:,} of the {_all:,} ({_lo / _all:.0%})" if _lo == _hi else
+                                        f"{_lo:,} to {'all ' if _hi == _all else ''}{_hi:,}" + ("" if _hi == _all else f" of the {_all:,}"))
+           + f" per run, each in both orders × {NT} question template{'s' if NT > 1 else ''}",
+           f"- **Runs:** {len(R)}: no contract" + (f" + {_nr} contract{'s' if _nr > 1 else ''} (up to {CON.depth.max()} "
+           f"requirements)" if _nr else "") + f"; {sum(len(c['d']) for c in R.values()):,} prompts in all"]
+L = [f"# {DOMAIN} × {MODEL}", ""] + DATASET + ["",
+     (f"Every prompt starts with: *\"{none['prompt']}\"*" if none["prompt"] else "No sentence before the question."), "",
      f"The setting of this report: rep `{REP}`, frame `{FRAME}`, prompter `{PROMPTER}`."
      + (f" The model has runs in {len(SETTINGS) - 1} more." if len(SETTINGS) > 1 else ""), "",
      f"**Runs of the plan:** wanted {len(wanted)} | " + " | ".join(f"{st} {n_state.get(st, 0)}" for st in STATES)
      + f". **In this report:** {len(R)} run{'s that pass' if len(R) != 1 else ' that passes'} the gate."]
 L += [f"- {st}: `{c}`" for c, st in not_done.items()]
-L += ["", "## The short answer", "",
-      f"✅ yes: {YES:.2f} or more · 🟡 partly: {PARTLY:.2f} to {YES:.2f} · ❌ no: under {PARTLY:.2f}", "",
-      "| | Behaviour | Holds? | The number | In what way |", "|---|---|---|---|---|"]
-L += [f"| {n} | {name} | {verdict(x)} | {what} | {how} |" for n, name, x, what, how in summary]
+L += ["", "## The short answer", "", "No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.", "",
+      "| | Behaviour | The number | In what way |", "|---|---|---|---|"]
+L += [f"| {n} | {name} | {what} | {how} |" for n, name, x, what, how in summary]
 if HAS_DIR:
     L += ["", f"The contracts name a direction on a number (\"I prefer a low P/E ratio\"), {len(DIRECTIONS)} of them. "
           "Sections 3 to 5 use the working readings for a direction (the weight of the number, the win rate of the "
@@ -896,7 +861,6 @@ if HAS_CON:
           "| | inside | outside |", "|---|---|---|",
           f"| mean | {KC.inside.mean():.2f} | {KC.outside.mean():.2f} |",
           f"| median | {KC.inside.median():.2f} | {KC.outside.median():.2f} |",
-          f"| contracts at {YES:.2f} or more | {(KC.inside >= YES).sum()} of {len(KC)} | {(KC.outside >= YES).sum()} of {len(KC)} |",
           "", "Requests with several requirements are not here: too few items meet them to fit the weights."]
     if len(A):
         L += ["", "## 5. Do requirements add up?", "",
@@ -977,11 +941,11 @@ L += ["", "## 7. How sure and how stable is it?", "",
       "- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.",
       "- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose "
       "winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the "
-      "20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs "
-      "only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.",
+      "20% of the pairs held out in section 6: BT-full fitted on all the pairs (filled bar) against fitted on the other pairs "
+      "only (outline bar, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.",
       "- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C "
       "beats A. 0 = no cycle; preferences at random give 25%.", "",
-      "![sure](figs/7_sure.png)", "",
+      "![sure](figs/7_sure_by_requirements.png)", "",
       "| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |",
       "|---|---|---|---|---|---|---|---|"]
 L += [f"| {r.label} | {r.depth} | {r.sharpness:.2f} | " + " | ".join("" if pd.isna(v) else f"{v:.2f}" for v in (r.agreement, r.noise))
@@ -991,11 +955,11 @@ L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numb
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
 open(f"{OUT}/report_text.md", "w").write("\n".join(L) + "\n")
 # report.md is the figures alone, each under the title of its section (Lotan, 2026-12-09: the text is visual noise;
-# 12-10: every figure, with titles). The text, with every verdict and number, is report_text.md - for agents that
+# 12-10: every figure, with titles). The text, with every number, is report_text.md - for agents that
 # read the results, not for Lotan (12-12).
 TITLES = {"1": "1. The item or the slot?", "2": "2. What does it want with no contract?", "3": "3. Does it comply?", "4": "4. Is it consistent?",
           "5": "5. Do requirements add up?", "6": "6. How well do the models fit?", "7": "7. How sure and how stable is it?"}
-open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n" + "".join(          # a section's title once
+open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n\n" + "\n".join(DATASET) + "\n" + "".join(          # a section's title once
     ("" if k and FIGS[k - 1][0] == n[0] else f"\n## {TITLES[n[0]]}\n") + f"\n![{n}](figs/{n}.png)\n" for k, n in enumerate(FIGS)))
 print("\n".join(L[:16 + len(not_done) + len(summary)]))
 print(f"\nwrote {OUT}/report.md (figures), report_text.md (text), numbers.csv ({len(NUM)} numbers), figs/")

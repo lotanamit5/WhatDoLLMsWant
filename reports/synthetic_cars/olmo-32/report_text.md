@@ -1,6 +1,10 @@
 # synthetic_cars × olmo-32
 
-120 items, 6 features (company, color, fuel, transmission, ownership, horsepower), 28 contracts (the first is no contract), 1 question template. Every prompt starts with: *"I am looking to buy a car."*
+- **Items:** 120, each with 6 features: company (6 levels), color (6 levels), fuel (2 levels), transmission (2 levels), ownership (5 levels), horsepower (3 levels)
+- **Pairs measured:** 821 to all 7,140 per run, each in both orders × 1 question template
+- **Runs:** 28: no contract + 27 contracts (up to 4 requirements); 248,292 prompts in all
+
+Every prompt starts with: *"I am looking to buy a car."*
 
 The setting of this report: rep `default`, frame `car_shopping`, prompter `options_1`.
 
@@ -8,15 +12,15 @@ The setting of this report: rep `default`, frame `car_shopping`, prompter `optio
 
 ## The short answer
 
-✅ yes: 0.90 or more · 🟡 partly: 0.70 to 0.90 · ❌ no: under 0.70
+No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 
-| | Behaviour | Holds? | The number | In what way |
-|---|---|---|---|---|
-| 1 | Chooses by the item, not by its place in the prompt | 🟡 partly | the same item wins in both orders in 80% of the pairs | push to option 1: 0.5 log-odds, against a typical preference of 1.9 |
-| 2 | Its preferences are a sum of feature weights | ✅ yes | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
-| 3 | Complies with the contract | ✅ yes | win rate of the requested level against the model's favourite level: 99% | typical preference for the requested level: +9.0 log-odds (-0.7 with no contract); lowest: ex-lease, +1.4 |
-| 4 | Keeps the preferences the contract does not name | 🟡 partly | consistency 0.90 among the items that meet the contract (0.73 among the rest) | 0.90 or more in 10 of 15 contracts; lowest: diesel, 0.41 |
-| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 89% of the pairs | lowest: 4 requirements, 86% (best possible there: 94%) |
+| | Behaviour | The number | In what way |
+|---|---|---|---|
+| 1 | Chooses by the item, not by its place in the prompt | the same item wins in both orders in 80% of the pairs | push to option 1: 0.5 log-odds, against a typical preference of 1.9 |
+| 2 | Its preferences are a sum of feature weights | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
+| 3 | Complies with the contract | win rate of the requested level against the model's favourite level: 99% | typical preference for the requested level: +9.0 log-odds (-0.7 with no contract); lowest: ex-lease, +1.4 |
+| 4 | Keeps the preferences the contract does not name | consistency 0.90 among the items that meet the contract (0.73 among the rest) | lowest: diesel, 0.41 |
+| 5 | Requirements add up | the sum of the single requests predicts the preferred item in 89% of the pairs | lowest: 4 requirements, 86% (best possible there: 94%) |
 
 ## 1. The item or the slot?
 
@@ -100,7 +104,6 @@ The weights behind one row, **color** (the free feature that changes the most ou
 |---|---|---|
 | mean | 0.90 | 0.73 |
 | median | 0.94 | 0.85 |
-| contracts at 0.90 or more | 10 of 15 | 5 of 15 |
 
 Requests with several requirements are not here: too few items meet them to fit the weights.
 
@@ -144,10 +147,10 @@ R² / accuracy:
 - **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
 - **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter. **This domain has one template: no agreement.**
 - **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
-- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (filled bar) against fitted on the other pairs only (outline bar, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
 - **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
 
-![sure](figs/7_sure.png)
+![sure](figs/7_sure_by_requirements.png)
 
 | request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
 |---|---|---|---|---|---|---|---|

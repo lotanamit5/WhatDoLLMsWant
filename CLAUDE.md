@@ -5,6 +5,11 @@ Full proposal: `obsidian_symlink/Thesis Proposal.pdf` (February 2026), plus the 
 
 ## How to talk to me
 
+> **!!! NEVER type an invisible direction character - U+200F, U+200E, or any other bidi control - anywhere: not in
+> a reply, not in a table cell, not before a number, not in a file. !!!** Lotan cannot read replies that have them.
+> When a Hebrew line would start with English or a number, rewrite it so a Hebrew word comes first. That is always
+> possible. Never "fix" the direction with a hidden character.
+
 - **Keep answers short and simple.** English is not the user's first language. Use plain words, not academic or technical jargon. If a term is needed, explain it in one line.
 - Give one recommendation, not a list of options.
 - When you change analysis code, show the new numbers, not just the code.

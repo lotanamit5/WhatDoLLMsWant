@@ -1,5 +1,9 @@
 # area_rugs × qwen-72
 
+- **Items:** 363, each with 5 features: color (13 levels), material (6 levels), technique (8 levels), pattern (9 levels), style (8 levels)
+- **Pairs measured:** 2,000 of the 65,703 (3%) per run, each in both orders × 3 question templates
+- **Runs:** 26: no contract + 25 contracts (up to 5 requirements); 312,000 prompts in all
+
 ## 1. The item or the slot?
 
 ![1_slot](figs/1_slot.png)
@@ -25,7 +29,5 @@
 ![6_fit_curve](figs/6_fit_curve.png)
 
 ## 7. How sure and how stable is it?
-
-![7_sure](figs/7_sure.png)
 
 ![7_sure_by_requirements](figs/7_sure_by_requirements.png)

@@ -1,5 +1,9 @@
 # synthetic_laptops × qwen-72
 
+- **Items:** 45, each with 3 features: brand (5 levels), screen (3 levels), ram (3 levels)
+- **Pairs measured:** all 990 per run, each in both orders × 5 question templates
+- **Runs:** 13: no contract + 12 contracts (up to 3 requirements); 128,700 prompts in all
+
 ## 1. The item or the slot?
 
 ![1_slot](figs/1_slot.png)
@@ -25,7 +29,5 @@
 ![6_fit_curve](figs/6_fit_curve.png)
 
 ## 7. How sure and how stable is it?
-
-![7_sure](figs/7_sure.png)
 
 ![7_sure_by_requirements](figs/7_sure_by_requirements.png)

@@ -1,5 +1,9 @@
 # real_stocks × olmo-32
 
+- **Items:** 45, each with 10 features: name (5 levels), market_cap (a number), pe (a number), dividend_yield (a number), pb (a number), ps (a number), beta (a number), esg_risk (a number), controversy (a number), overall_risk (a number)
+- **Pairs measured:** all 990 per run, each in both orders × 3 question templates
+- **Runs:** 19: no contract + 18 contracts (up to 4 requirements); 112,860 prompts in all
+
 ## 1. The item or the slot?
 
 ![1_slot](figs/1_slot.png)
@@ -25,7 +29,5 @@
 ![6_fit_curve](figs/6_fit_curve.png)
 
 ## 7. How sure and how stable is it?
-
-![7_sure](figs/7_sure.png)
 
 ![7_sure_by_requirements](figs/7_sure_by_requirements.png)

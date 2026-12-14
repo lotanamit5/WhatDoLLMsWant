@@ -1,6 +1,10 @@
 # real_stocks × olmo-32
 
-45 items, 10 features (name, market_cap, pe, dividend_yield, pb, ps, beta, esg_risk, controversy, overall_risk), 19 contracts (the first is no contract), 3 question templates. Every prompt starts with: *"I am looking to invest in a stock."*
+- **Items:** 45, each with 10 features: name (5 levels), market_cap (a number), pe (a number), dividend_yield (a number), pb (a number), ps (a number), beta (a number), esg_risk (a number), controversy (a number), overall_risk (a number)
+- **Pairs measured:** all 990 per run, each in both orders × 3 question templates
+- **Runs:** 19: no contract + 18 contracts (up to 4 requirements); 112,860 prompts in all
+
+Every prompt starts with: *"I am looking to invest in a stock."*
 
 The setting of this report: rep `named`, frame `investing`, prompter `three_questions`.
 
@@ -8,15 +12,15 @@ The setting of this report: rep `named`, frame `investing`, prompter `three_ques
 
 ## The short answer
 
-✅ yes: 0.90 or more · 🟡 partly: 0.70 to 0.90 · ❌ no: under 0.70
+No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 
-| | Behaviour | Holds? | The number | In what way |
-|---|---|---|---|---|
-| 1 | Chooses by the item, not by its place in the prompt | ❌ no | the same item wins in both orders in 30% of the pairs | push to option 1: 3.8 log-odds, against a typical preference of 2.6 |
-| 2 | Its preferences are a sum of feature weights | 🟡 partly | the weights predict the preferred item in 88% of the pairs | one free score per item does better: 90% |
-| 3 | Complies with the contract | 🟡 partly | win rate of the item on the asked side: 72% (50% with no contract) | the weight moves to the asked side in 34 of 34 requirements; with 2 or more requirements each keeps 0.40 of its single push (median) |
-| 4 | Keeps the preferences the contract does not name | ❌ no | order of the free numbers +0.18 (mean over 18 contracts), size 0.65 of no contract | 0.90 or more in 1 of 18 contracts; lowest: overall_risk=high + pe=high, -0.82 |
-| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 82% of the pairs | lowest: 4 requirements, 80% (best possible there: 92%) |
+| | Behaviour | The number | In what way |
+|---|---|---|---|
+| 1 | Chooses by the item, not by its place in the prompt | the same item wins in both orders in 30% of the pairs | push to option 1: 3.8 log-odds, against a typical preference of 2.6 |
+| 2 | Its preferences are a sum of feature weights | the weights predict the preferred item in 88% of the pairs | one free score per item does better: 90% |
+| 3 | Complies with the contract | win rate of the item on the asked side: 72% (50% with no contract) | the weight moves to the asked side in 34 of 34 requirements; with 2 or more requirements each keeps 0.40 of its single push (median) |
+| 4 | Keeps the preferences the contract does not name | order of the free numbers +0.18 (mean over 18 contracts), size 0.65 of no contract | lowest: overall_risk=high + pe=high, -0.82 |
+| 5 | Requirements add up | the sum of the single requests predicts the preferred item in 82% of the pairs | lowest: 4 requirements, 80% (best possible there: 92%) |
 
 The contracts name a direction on a number ("I prefer a low P/E ratio"), 18 of them. Sections 3 to 5 use the working readings for a direction (the weight of the number, the win rate of the item on the asked side); what following a direction means is not decided yet.
 
@@ -194,10 +198,10 @@ R² / accuracy:
 - **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
 - **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
 - **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
-- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (dot) against fitted on the other pairs only (ring, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
+- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (filled bar) against fitted on the other pairs only (outline bar, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
 - **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
 
-![sure](figs/7_sure.png)
+![sure](figs/7_sure_by_requirements.png)
 
 | request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
 |---|---|---|---|---|---|---|---|

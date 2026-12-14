@@ -33,6 +33,33 @@ Keeps the rest, the 9 against the taste vs the 4 with it (inside / outside):
 
 ---
 
+## 2026-12-13 (8) — Section 7 shows the bars only (Lotan)
+
+The figure with one row per run (`7_sure.png`) is no longer made; section 7 is the bars by the number of requirements
+(`7_sure_by_requirements.png`). The old png is deleted from the 17 reports. No number changed.
+
+---
+
+## 2026-12-13 (7) — The report: no verdict rule; report.md opens with the dataset in three lines (Lotan)
+
+**Decided (Lotan):** the verdict rule is not needed. Gone from `scripts/report.py`: the ✅ / 🟡 / ❌ column of "the
+short answer" (the table stays in report_text.md, with the main number of each section, for agents), the "yes: 0.90"
+line in fig 4, the "contracts at 0.90 or more" row. The open item "verdict rule" of pipeline part 2 is closed.
+
+**Added:** the top of report.md, three lines: items and their features (levels, or "a number"), pairs measured per
+run (both orders × templates), runs and prompts in all. E.g. real_stocks × qwen-72: 45 items, 10 features; all 990
+pairs × 3 templates; 19 runs, 112,860 prompts. office_chairs: 2,000 of 12,246 pairs (16%) per run.
+The 17 reports made again (report.md, report_text.md, fig 4).
+
+---
+
+## 2026-12-13 (6) — Decided: no item-score r between templates in the report (Lotan)
+
+The last item of the 12-07 list "into the report, step by step" is dropped. The agreement (r of D between templates)
+is already .94–1.00 in every run with 2+ templates (12-12 (5)), so the r of the item scores would be ~1 too.
+
+---
+
 ## 2026-12-13 (5) — Section 1 gets a figure: the item or the slot, by the number of requirements (Lotan)
 
 **What.** `figs/1_slot.png` in every report, first in report.md: per run, the item decides (the same item wins in both

@@ -33,9 +33,9 @@ How to use this file: it is the reference for "what did we decide". Rewrite it i
 | Unit | one report per (domain, model): `python scripts/report.py <domain> <model>` |
 | Setting (12-02) | a report is for one (rep, frame, prompter). Default: the one with the most runs of the model; another one with `--rep / --frame / --prompter`, written to `reports/<domain>/<model>__<rep>__<frame>__<prompter>/`. The page names its setting. |
 | Base first (12-02) | sections 1 and 2 need the no-contract run only and are made for every domain. Sections 3 to 5 are made only when the model has contract runs in the setting. |
-| Output | `reports/<domain>/<model>/`: `report.md` (the figures only — Lotan, 12-09; every figure the report made, each under the title of its section — Lotan, 12-10), `report_text.md` (the text, every verdict and number — **for agents, not for Lotan**, 12-12; he reads the figures), `numbers.csv`, `learning_curve.csv` (the cache of section 6), `figs/` |
+| Output | `reports/<domain>/<model>/`: `report.md` (the figures only — Lotan, 12-09; every figure the report made, each under the title of its section — Lotan, 12-10), `report_text.md` (the text, every number — **for agents, not for Lotan**, 12-12; he reads the figures). report.md starts with the dataset in three lines (items and features, pairs measured, runs and prompts; Lotan, 12-13), `numbers.csv`, `learning_curve.csv` (the cache of section 6), `figs/` |
 | Section 1, the item or the slot: a figure (12-13) | until 12-13 the section had numbers only, so report.md did not show it. Now `figs/1_slot.png`, every run, bars by the number of requirements (the same drawing as the second figure of section 7, one function `bars_by_requirements`): the item decides (share of the pairs where the same item wins in both orders, dashed at 50% = at random) and option 1 is chosen (share of the prompts, dashed at 50% = no slot bias). |
-| Section 7, sure and stable (12-12) | every run: sharpness (the mean of tanh(\|D\|/2) over its pairs); with 2+ templates also the agreement (r of D between every two templates, the mean) and the template noise (the root of the mean variance of D over the templates, log-odds; dashed line at the hardware noise 0.5). Definitions of 12-05, §4. Also (12-12 (6)) **pairs against the scores** (pairs-contradictions, 1 − section 2's BT-full accuracy; the figure shows it on the held-out 20% of section 6, BT-full fitted with and without them — the test accuracy, 12-12 (7)) and **cycles** (exact, over every triad with three measured pairs; dashed line at 25%, the random level). A second figure (12-12 (8)) shows the same by the number of requirements: bar = mean of the runs, ± 1 SE, dots = the runs. No verdict yet. |
+| Section 7, sure and stable (12-12) | every run: sharpness (the mean of tanh(\|D\|/2) over its pairs); with 2+ templates also the agreement (r of D between every two templates, the mean) and the template noise (the root of the mean variance of D over the templates, log-odds; dashed line at the hardware noise 0.5). Definitions of 12-05, §4. Also (12-12 (6)) **pairs against the scores** (pairs-contradictions, 1 − section 2's BT-full accuracy; the figure shows it on the held-out 20% of section 6, BT-full fitted with and without them — the test accuracy, 12-12 (7)) and **cycles** (exact, over every triad with three measured pairs; dashed line at 25%, the random level). The figure (12-12 (8); since 12-13 the only one — Lotan: the bars alone) shows them by the number of requirements: bar = mean of the runs, ± 1 SE, dots = the runs. |
 | Section 6, the fit (12-09) | made when the model has a contract run. R² and accuracy on D of the held-out pairs against the number of examples, four lines: BT-full and BT-lin (baselines, one fit per run, uniform draws), GRUM with uniform draws, GRUM with draws weighted 1 / (requirements + 1). An example = one training pair of one run; one draw feeds all four; 10 draws per point. Kept in `learning_curve.csv`, computed again only when the runs or the features change. The template is fig 9 of `scripts/laptops_compare.py`. The features are the domain's own. A feature the runs did not write (real_laptops: price, added 12-10) is taken from the item table by id. |
 | `numbers.csv` | long table: domain, model, section, contract, metric, value. The base of the cross-analysis. |
 | First page | one table, one row per behaviour, with a yes / partly / no mark. Then one short section per behaviour. |
@@ -230,17 +230,18 @@ Gone over one by one. Stopped at issue 5 on 2026-12-01 to build part 1; taken up
 - **The metric list.** Compliance, consistency, **sharpness** and **agreement** (both 12-05) are defined (section 4);
   coherence was defined on 11-28. **Sharpness and agreement are in the report since 12-12** (Lotan): section 7, one
   row per run, with the template noise beside the agreement; **pairs-contradictions and cycles** joined it the same
-  day, then the test accuracy (pairs-contradictions on the held-out pairs of `grum.TEST`). Not built yet: the
-  item-score r between templates (the list "into the report, step by step" of 12-07).
+  day, then the test accuracy (pairs-contradictions on the held-out pairs of `grum.TEST`). The item-score r
+  between templates (the last of the list "into the report, step by step" of 12-07) is **dropped** (Lotan, 12-13):
+  the agreement is already .94–1.00 in every run with 2+ templates, so it would add nothing.
 - **The list of sections** (Lotan, 12-05): chosen **after** all the metrics and figures are decided, not before. The
   five "behaviours" of the first draft stay until then.
 - **Compliance:** a request for the model's favourite level gets no number (the cars: about half of the rows);
   real laptops lose 63 of 162 cells for lack of pairs. Is it well defined for tags (books)? (whiteboard question)
 - **Consistency:** equal weight per free feature, or weight by its size? Weak two-level features flip on noise.
   Only contracts with one requirement have a number. Books have none.
-- **The verdict rule** (0.90 / 0.70), and which number carries it in each section. **Waits for the list of sections**
-  (Lotan, 12-05): it is set on the numbers of the first page; then each number gets a line by its meaning (as 50% for
-  compliance: the request beats the model's own preference), not one 0.90 for all.
+- **The verdict rule: dropped** (Lotan, 12-13: not needed). No ✅ / 🟡 / ❌ anywhere; the 0.90 line of fig 4 is gone.
+  report_text.md keeps "the short answer" table with the main number of each section, no verdict. (Until then: 0.90 /
+  0.70 for every section, waiting for the list of sections, 12-05.)
 - **Sections 1, 2 and 5 of the report** are the first draft: "the item or the slot", "what it wants", "requirements add up".
 - **Left out of the first report on purpose:** the shift table (which other features move), the target cars along
   the tracks, the efficiency curve, the F tests / goodness of fit, γ per contract.
