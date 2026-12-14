@@ -8,6 +8,42 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-14 (price) — The signal in the price, gemma-27: it stands for quality; the number itself is avoided
+
+**Question (Lotan).** The real laptops in three versions: no price / the price (what real_laptops shows) / the price
+with counterfactuals. Why gemma-27: with no contract it prefers the dearer laptop (12-10 (2), +1.29 per sd).
+**Built:** rep `no_price` of real_laptops (the line without ", €875"); domain `real_laptops_cf` = the 60 laptops at
+their real price, ×2/3 and ×3/2 (180 items, all 16,110 pairs; at the real price the line is real_laptops' own). No
+contract, options_1. Runs 1601966_00 (v1) and 1601964_00 (v3); v2 is 1498398_none. Pilots in `data/price_pilot/`
+(the first v3 pilot failed the check: a 16-decimal price was read back another way; the price is now read to the cent).
+`scripts/price_signal.py` → `reports/price_signal/gemma-27/`.
+
+| | v1 no price | v2 price | v3 counterfactuals |
+|---|---|---|---|
+| pairs | 1,770 | 1,770 | 16,110 |
+| price slope, BT-lin + price (log-odds per doubling) | +6.65 (price not shown) | +1.59 | −2.80 |
+| price slope, laptop fixed (one utility per laptop + price) | – | – | −5.70 (−5.41 without the twins) |
+| R² / accuracy BT-lin (held-out pairs) | .68 / .85 | .66 / .83 | .62 / .81 |
+| R² / accuracy BT-lin + price | .71 / .87 | .67 / .84 | .64 / .83 |
+| R² / accuracy BT-full (per item) | .80 / .96 | .81 / .96 | .81 / .96 |
+| R² / accuracy laptop + price | – | – | .81 / .95 |
+
+- **The price stands for quality.** Not shown, a laptop that costs twice as much is still preferred by +6.65: the price
+  carries what the line shows and the three features do not (CPU, GPU, storage).
+- **The number itself pulls the other way.** Shown, the slope falls to +1.59; with the laptop fixed (v3) doubling the
+  price costs 5.7. Roughly v2 ≈ v1 + v3: 6.65 − 5.70 = 0.95 against 1.59. gemma's "+1.29" was the two added.
+- **The twins (the same laptop, two prices): the cheaper wins 180 of 180**, D ≈ +19 at ×1.5 and +21 at ×2.25
+  (saturated: the gap hardly matters).
+- **Showing the price changes little:** v1 against v2, r of D .94, the same winner in 92%. v3 at the real prices
+  against v2 (the same prompts): r .9999.
+- **The fit:** one utility per laptop + one price slope is as good as one utility per item (R² .807 / .814): the price
+  adds to the laptop, in log. BT-lin gains up to 3 points from the price, and stays far below BT-full
+  (−.09 to −.17 R²): the three features miss most of what is shown.
+
+**Open:** the same on qwen-72 / olmo-32 (minutes each); under a contract.
+
+---
+
 ## 2026-12-14 (3) — The GRUM learned from 0–2 requirements only: the winner better, the size of 3+ far off (for Nir)
 
 Item 1 of Lotan's list of changes to the report (12-14). Two more lines in fig 6, as a side check; **not added to

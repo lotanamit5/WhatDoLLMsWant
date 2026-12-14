@@ -50,6 +50,10 @@ inside 0.81, outside 0.56, add up 87–89%. In all four models a request with th
   contract only qwen-72 prefers the cheaper laptop (gemma +1.29, olmo ≈ 0), so only it has a WTP (MSI ×4.3 Dell,
   16GB ×3 8GB); under contracts the price slope is below 0 in 73 of 78 runs. **Under a contract (GRUM, 12-10 (3)):**
   the anchor holds in 69 of 78 contracts; a request for 15.6-inch removes it (gemma, olmo), one for 4GB steepens it.
+  **The signal in the price (12-14, Lotan; progress 12-14 (price)):** gemma-27, no contract, three versions (no price /
+  the price / ×2/3, ×1, ×3/2 counterfactuals, domain `real_laptops_cf`). Not shown, a dearer laptop is still preferred
+  (+6.65 per doubling: the price stands for the unmodelled specs); with the laptop fixed doubling the price costs 5.7;
+  the cheaper twin wins 180 of 180. Open: qwen-72 / olmo-32; under a contract.
   **Side check 12-12 (not in the report; progress 12-12 (4)):** the GRUM learned from the base and the single
   requests only predicts the compounds' winners well (median 79% of the floor-to-ceiling gap) but not their size
   (a compound is 1.4–3× weaker than the sum of its singles). The dilution term is parked (section 5).

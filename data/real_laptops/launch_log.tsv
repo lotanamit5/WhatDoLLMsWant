@@ -1,0 +1,1 @@
+2026-12-14 20:28:46	1601966	gemma-27-1214202846-1	sbatch -p bml -A bml -w plotinus2 --gres=gpu:3 -c 8 -J gemma-27-1214202846-1 scripts/job.sh -m gemma-27 -r /home/lotan.amit/WhatDoLLMsWant/out/jobs/gemma-27-1214202846-1.json -l real_laptops -c /tmp/hf_gemma-27_1214202846
