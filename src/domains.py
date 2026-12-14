@@ -86,7 +86,11 @@ class RealLaptops(ItemsData):
     features = dict(brand="category", screen="ordered", ram="ordered", price="log")
     frame = "shopping"
     phrases = _LAPTOP_PHRASES
-    plan = [dict(models=BIG3, prompters=["options_1"], contracts="all")]
+    # no_price (2026-12-14, Lotan): the same line without ", €875" at its end - version 1 of the price test
+    # (no price / the price / the price with counterfactuals: real_laptops_cf). scripts/price_signal.py.
+    reps = {"default": lambda r: r["text"], "no_price": lambda r: r["text"].rsplit(", €", 1)[0]}
+    plan = [dict(models=BIG3, prompters=["options_1"], contracts="all"),
+            dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"])]
     old = {"real_laptops": "default"}
 
     @property
@@ -103,6 +107,44 @@ class RealLaptops(ItemsData):
         if len(contract) < 2:
             return None
         return list(pd.read_csv(self.design("compound_pairs.csv")).itertuples(index=False, name=None))
+
+
+_CF_FACTORS = {"low": 2 / 3, "real": 1.0, "high": 3 / 2}
+
+
+class RealLaptopsCF(ItemsData):
+    """The 60 laptops of real_laptops, each at three prices: its real one, x2/3 and x3/2 (2026-12-14, Lotan) - 180
+    items. The price no longer goes with the specs (in real_laptops brand + screen + ram explain 77% of log price),
+    and every laptop has two twins that differ in the price only. The line is real_laptops' with the price changed;
+    at the real price it is the same line, character for character. `laptop` = its id in real_laptops."""
+    name = "real_laptops_cf"
+    features = dict(brand="category", screen="ordered", ram="ordered", price="log")
+    frame = "shopping"
+    phrases = _LAPTOP_PHRASES
+    plan = [dict(models=["gemma-27"], prompters=["options_1"], contracts=["none"])]
+
+    @property
+    def order(self):
+        return {f: _by_number(self.items()[f].unique()) for f in ("screen", "ram")}
+
+    def read_items(self):
+        it = super().read_items()
+        it["price"] = it.price.astype(float)
+        return it
+
+    def build(self):
+        src_items = RealLaptops().items()
+        rows = []
+        for _, r in src_items.iterrows():
+            for level, f in _CF_FACTORS.items():
+                p = r.price * f
+                text = r.text if level == "real" else f"{r.text.rsplit(', €', 1)[0]}, €{round(p):d}"
+                rows.append(dict(brand=r.brand, screen=r.screen, ram=r.ram, price=p, laptop=r.id, level=level,
+                                 factor=f, text=text))
+        d = pd.DataFrame(rows)
+        assert len(d) == 180 and d.text.is_unique
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d, self.design("items.csv"))
 
 
 class RealLaptops45(ItemsData):
@@ -659,7 +701,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 
