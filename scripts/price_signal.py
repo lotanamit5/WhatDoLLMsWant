@@ -26,6 +26,7 @@ import sys
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.patches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -164,36 +165,47 @@ with pd.option_context("display.width", 250, "display.precision", 3):
 
 # ---------------------------------------------------------------- the figure
 COLOR = {"v1 no_price": "#257de0", "v2 price": "#f47230", "v3 cf": "#00b894"}       # one per version, fixed
-LABEL = {"v1 no_price": "v1: no price shown", "v2 price": "v2: the real price", "v3 cf": "v3: price x2/3, x1, x3/2"}
-fig, (a1, a2, a3, a4) = plt.subplots(1, 4, figsize=(19, 4.6), gridspec_kw=dict(width_ratios=[1, 1.3, 1.3, 1]))
+LABEL = {"v1 no_price": "v1: no price shown", "v2 price": "v2: the real price",
+         "v3 cf": "v3: every laptop at x2/3, x1, x3/2 its price"}
+# the fits, in words (the x axis of the first three panels): the version is the color, the fit is the place on the x axis
+FIT = {"BT-lin": "BT-lin\nbrand + screen + RAM",
+       "BT-lin + price": "BT-lin + price\nbrand + screen + RAM\n+ one price slope",
+       "BT-full": "BT-full\none value per item",
+       "laptop + price": "laptop + price\none value per laptop\n+ one price slope"}
+ONLY_V3 = "v3 only:\nin v1 and v2\neach laptop\nhas one price"
+fig, (a1, a2, a3, a4) = plt.subplots(1, 4, figsize=(21, 5.4), gridspec_kw=dict(width_ratios=[0.9, 1.4, 1.4, 1]))
 t = tab.set_index("version")
 
-# (a) the price slope, per doubling of the price
-bars = [("v1 no_price", "BT-lin + price\n(price not shown)", t.price_per_doubling["v1 no_price"]),
-        ("v2 price", "BT-lin + price", t.price_per_doubling["v2 price"]),
-        ("v3 cf", "BT-lin + price", t.price_per_doubling["v3 cf"]),
-        ("v3 cf", "laptop + price\n(laptop fixed)", t.price_per_doubling_laptop_fixed["v3 cf"])]
-for k, (v, name, x) in enumerate(bars):
-    a1.bar(k, x, color=COLOR[v], width=0.7)
-    a1.text(k, x, f"{x:+.2f}", ha="center", va="bottom" if x >= 0 else "top", fontsize=8)
+
+def grouped(ax, fits, value, fmt, note_y):
+    """Bars by fit (x) and version (color); a fit that exists in v3 only gets the reason in place of v1, v2."""
+    for m, name in enumerate(fits):
+        for k, v in enumerate(COLOR):
+            x = value(v, name)
+            if np.isnan(x):
+                continue
+            ax.bar(m + (k - 1) * 0.27, x, width=0.25, color=COLOR[v])
+            ax.text(m + (k - 1) * 0.27, x, fmt(x), ha="center", va="bottom" if x >= 0 else "top", fontsize=6.5)
+        if name == "laptop + price":
+            ax.text(m + 0.11, note_y, ONLY_V3, ha="right", va="bottom", fontsize=6.5, color="dimgrey")
+    ax.set_xticks(range(len(fits)), [FIT[f] for f in fits], fontsize=7.5)
+
+
+# (a) the price slope, per doubling of the price: two fits
+slope = lambda v, name: t.price_per_doubling[v] if name == "BT-lin + price" else t.price_per_doubling_laptop_fixed[v]
+grouped(a1, ["BT-lin + price", "laptop + price"], slope, lambda x: f"{x:+.2f}", 0.3)
 a1.axhline(0, color="grey", lw=0.8)
-a1.set_xticks(range(len(bars)), [f"{v.split()[0]}\n{name}" for v, name, _ in bars], fontsize=7.5)
 a1.set_ylabel("change of u when the price doubles (log-odds)")
 a1.set_title("The price slope")
 
 # (b), (c) the fits on held-out pairs
 for ax, metric, title in ((a2, "r2", "R² on D, held-out pairs"), (a3, "acc", "accuracy on D, held-out pairs")):
-    for k, (v, c) in enumerate(COLOR.items()):
-        for m, name in enumerate(MODELS):
-            x = t.loc[v].get(f"{metric} {name}", np.nan)
-            if np.isnan(x):
-                continue
-            ax.bar(m + (k - 1) * 0.27, x, width=0.25, color=c, label=LABEL[v] if m == 0 else None)
-            ax.text(m + (k - 1) * 0.27, x, f"{x:.2f}", ha="center", va="bottom", fontsize=6.5)
-    ax.set_xticks(range(len(MODELS)), list(MODELS), fontsize=8)
+    grouped(ax, list(MODELS), lambda v, name: t.loc[v].get(f"{metric} {name}", np.nan), lambda x: f"{x:.2f}",
+            0.52 if metric == "acc" else 0.03)
     ax.set_ylim(0.5 if metric == "acc" else 0, 1.0)
     ax.set_title(title)
-a2.legend(fontsize=7.5, loc="lower right")
+fig.legend(handles=[matplotlib.patches.Patch(color=c, label=LABEL[v]) for v, c in COLOR.items()],
+           loc="upper center", ncol=3, fontsize=9, bbox_to_anchor=(0.4, 0.94), frameon=False)
 
 # (d) the twins: D of the cheaper twin over the dearer one
 bins = np.linspace(twins.D_cheaper.min(), twins.D_cheaper.max(), 25) if len(twins) else 10   # a pilot may have none
@@ -207,6 +219,6 @@ a4.set_ylabel("pairs")
 a4.set_title("v3: the same laptop at two prices")
 a4.legend(fontsize=7.5)
 fig.suptitle(f"{MODEL}, real laptops, no contract: the signal in the price", fontsize=11)
-fig.tight_layout()
+fig.tight_layout(rect=(0, 0, 1, 0.9))
 fig.savefig(f"{OUT}/price_signal.png", dpi=150)
 print(f"wrote {OUT}/price_signal.csv, twins.csv, price_signal.png")
