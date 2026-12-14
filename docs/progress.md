@@ -8,6 +8,49 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-14 (3) — The GRUM learned from 0–2 requirements only: the winner better, the size of 3+ far off (for Nir)
+
+Item 1 of Lotan's list of changes to the report (12-14). Two more lines in fig 6, as a side check; **not added to
+the report for now** (Lotan). To bring to Nir at the next meeting.
+
+- **GRUM 0–2**: the GRUM fitted only on the training examples of the runs with 0, 1 or 2 requirements, tested on
+  the held-out pairs of every run (a run with 3+ is predicted by the sum of its requirements' rows of B).
+- **Floor**: BT-lin fitted on the no-contract run only; its weights predict every run. Its pool is the no-contract
+  run's training pairs (800–1,605), so the line stops there; it is flat from 100 examples on.
+
+qwen-72, all the examples of each pool, the mean over the runs:
+
+| | office_chairs | area_rugs | real_stocks |
+|---|---|---|---|
+| examples: GRUM / GRUM 0–2 / floor | 30,115 / 26,945 / 1,585 | 41,730 / 28,890 / 1,605 | 15,200 / 12,000 / 800 |
+| accuracy: GRUM / GRUM 0–2 / floor | 0.908 / 0.919 / 0.625 | 0.867 / 0.913 / 0.508 | 0.871 / 0.876 / 0.535 |
+| R²: GRUM / GRUM 0–2 / floor | 0.892 / 0.790 / −0.304 | 0.795 / −0.278 / −0.511 | 0.688 / 0.488 / −0.285 |
+| BT-lin per run (ceiling): accuracy / R² | 0.943 / 0.950 | 0.946 / 0.942 | 0.893 / 0.787 |
+
+**Finding: without the runs of 3+ requirements the GRUM picks the winner better (+0.5 to +4.6 points) but gets the
+size worse (R² −0.10 to −1.07).** Split by the number of requirements (accuracy / R², GRUM → GRUM 0–2):
+
+| requirements | office_chairs | area_rugs | real_stocks |
+|---|---|---|---|
+| none | .839 → .846 / .69 → .75 | .696 → .871 / .28 → .68 | .858 → .832 / .47 → .63 |
+| 1 | .911 → .927 / .93 → .94 | .846 → .919 / .81 → .92 | .872 → .892 / .70 → .73 |
+| 2 | .906 → .917 / .90 → .90 | .911 → .944 / .90 → .90 | .880 → .897 / .76 → .77 |
+| 3 | .925 → .905 / .77 → −.36 | .905 → .898 / .86 → .03 | .858 → .837 / .66 → .00 |
+| 4 | – | .905 → .886 / .80 → −2.63 | .855 → .805 / .56 → −.92 |
+| 5 | – | .882 → .900 / .67 → −7.85 | – |
+
+- On the runs with 0–2 requirements the GRUM 0–2 is better in both: the 3+ runs in the fit pull `a` and `B` toward
+  themselves and cost the simple runs (rugs, no contract: accuracy .70 → .87).
+- On the runs with 3+ the sum of the single rows still picks the winner almost as well (−5 to +2 points) but is
+  far too strong: R² falls to 0 and below (rugs, 5 requirements: −7.85). The same as 12-12 (4) (a compound is
+  1.4–3× weaker than the sum of its singles) and 12-14 (2) (the GRUM's sum has the wrong size).
+- The floor is close to a coin (51–63%): the contracts change most of the order of the items.
+
+Script: a scratch check, not kept (the GRUM 0–2 = `src/grum.py`'s fit on the examples with depth ≤ 2; the floor =
+FeatureBT on the no-contract run's drawn rows, scored with `grum.lin_utility`).
+
+---
+
 ## 2026-12-14 (2) — Why BT-lin beats the GRUM with many examples: the GRUM's sum has the wrong size (parked)
 
 **Question (Lotan):** in fig 6 every line sees the same drawn examples (the BTs fit each run on its own share, the

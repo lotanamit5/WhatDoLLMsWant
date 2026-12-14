@@ -53,6 +53,11 @@ inside 0.81, outside 0.56, add up 87–89%. In all four models a request with th
   **Side check 12-12 (not in the report; progress 12-12 (4)):** the GRUM learned from the base and the single
   requests only predicts the compounds' winners well (median 79% of the floor-to-ceiling gap) but not their size
   (a compound is 1.4–3× weaker than the sum of its singles). The dilution term is parked (section 5).
+  **Lotan's list of 12-14 for the report, one item at a time:** (1) fig 6 with a GRUM learned from 0–2
+  requirements only and a floor (BT-lin of the no-contract run) - checked, **not added for now**; for Nir: the
+  GRUM 0–2 picks the winner better (+0.5 to +4.6 points) but the size of the 3+ compounds is far off (R² to
+  −7.85 at 5 requirements; progress 12-14 (3)). Next: (2) accuracy by the number of requirements, (3) a
+  regularisation of the GRUM.
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
   91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
@@ -805,7 +810,7 @@ Queued behind it (commented in `create_slurms.py`, uncomment when Phase A lands)
 - **Open research questions for the agent — on Lotan's timing, do not start unasked** (Lotan, 12-14):
   - *The GRUM's size per number of requirements (dilution).* With all the examples BT-lin beats the GRUM in all 17
     reports (accuracy 0.4–4.3 points, R² 0.01–0.15), because the GRUM's sum is too weak with no contract and too
-    strong for compounds (progress 12-14 (2)). Try: one scale per number of requirements, as a side check; how much of
+    strong for compounds (progress 12-14 (2), (3)). Try: one scale per number of requirements, as a side check; how much of
     the gap does it close?
 - **Phase III**: congestion game — users with personas, model picks a travel itinerary, show
   congestion falls as users communicate more. Domain must be one where congestion is *not*
