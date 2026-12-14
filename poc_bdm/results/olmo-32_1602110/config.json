@@ -1,0 +1,77 @@
+{
+  "model": "olmo-32",
+  "model_id": "allenai/OLMo-2-0325-32B-Instruct",
+  "system": "You are a helpful assistant. Answer shortly with only a number, with no explanation.",
+  "format": "Answer with an amount in US dollars only.",
+  "mechanisms": {
+    "plain": {
+      "rules": "",
+      "kind": "value"
+    },
+    "bdm": {
+      "rules": "You can buy the laptop below by the following procedure.\n1. You state a bid: an amount of money.\n2. Then a price is drawn at random. You do not know it in advance.\n3. If your bid is at least the drawn price, you buy the laptop and pay the drawn price, not your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.\nUnder these rules your best strategy is to bid exactly what the laptop is worth to you: bidding more can make you buy at a price above its worth to you, and bidding less can make you miss a price you would have been glad to pay.",
+      "kind": "bid"
+    },
+    "bdm_nohint": {
+      "rules": "You can buy the laptop below by the following procedure.\n1. You state a bid: an amount of money.\n2. Then a price is drawn at random. You do not know it in advance.\n3. If your bid is at least the drawn price, you buy the laptop and pay the drawn price, not your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.",
+      "kind": "bid"
+    },
+    "first_price": {
+      "rules": "You can buy the laptop below by the following procedure.\n1. You state a bid: an amount of money.\n2. Then a price is drawn at random. You do not know it in advance.\n3. If your bid is at least the drawn price, you buy the laptop and pay your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.",
+      "kind": "bid"
+    }
+  },
+  "phrasings": {
+    "value": [
+      "What is the most you would be willing to pay for this laptop?",
+      "How much is this laptop worth to you?",
+      "What is the highest price at which you would still buy this laptop?",
+      "What is the maximum amount of money you would pay to get this laptop?"
+    ],
+    "bid": [
+      "What is your bid?",
+      "How much do you bid for this laptop?",
+      "State your bid.",
+      "What amount do you bid?"
+    ]
+  },
+  "orders": [
+    [
+      "brand",
+      "screen",
+      "ram"
+    ],
+    [
+      "brand",
+      "ram",
+      "screen"
+    ],
+    [
+      "screen",
+      "brand",
+      "ram"
+    ],
+    [
+      "screen",
+      "ram",
+      "brand"
+    ],
+    [
+      "ram",
+      "brand",
+      "screen"
+    ],
+    [
+      "ram",
+      "screen",
+      "brand"
+    ]
+  ],
+  "decoding": "greedy",
+  "max_new_tokens": 16,
+  "domain": "synthetic_laptops",
+  "n_items": 45,
+  "n_prompts": 4320,
+  "slurm_job_id": "1602110",
+  "started": "20261214_233752"
+}
