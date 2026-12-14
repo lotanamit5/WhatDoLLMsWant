@@ -4,13 +4,7 @@
 
 The setting of this report: rep `default`, frame `rug_shopping`, prompter `three_questions`.
 
-**Runs of the plan:** wanted 26 | done 20 | running 2 | stopped 0 | broken 0 | missing 4. **In this report:** 20 runs that pass the gate.
-- missing: `material=wool`
-- missing: `pattern=geometric`
-- running: `color=gray`
-- missing: `material=wool+style=modern`
-- running: `material=wool+pattern=geometric+style=modern`
-- missing: `color=gray+material=wool+pattern=geometric+style=modern`
+**Runs of the plan:** wanted 26 | done 26 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 26 runs that pass the gate.
 
 ## The short answer
 
@@ -20,13 +14,15 @@ The setting of this report: rep `default`, frame `rug_shopping`, prompter `three
 |---|---|---|---|---|
 | 1 | Chooses by the item, not by its place in the prompt | 🟡 partly | the same item wins in both orders in 84% of the pairs | push to option 1: 0.7 log-odds, against a typical preference of 6.5 |
 | 2 | Its preferences are a sum of feature weights | ✅ yes | the weights predict the preferred item in 92% of the pairs | one free score per item does better: 95% |
-| 3 | Complies with the contract | ✅ yes | win rate of the requested level against the model's favourite level: 100% | typical preference for the requested level: +25.1 log-odds (-8.0 with no contract); lowest: pink, +17.5 |
-| 4 | Keeps the preferences the contract does not name | 🟡 partly | consistency 0.77 among the items that meet the contract (0.53 among the rest) | 0.90 or more in 3 of 10 contracts; lowest: shag, 0.33 |
-| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 89% of the pairs | lowest: 5 requirements, 89% (best possible there: 97%) |
+| 3 | Complies with the contract | ✅ yes | win rate of the requested level against the model's favourite level: 100% | typical preference for the requested level: +24.2 log-odds (-7.4 with no contract); lowest: pink, +17.5 |
+| 4 | Keeps the preferences the contract does not name | 🟡 partly | consistency 0.81 among the items that meet the contract (0.56 among the rest) | 0.90 or more in 6 of 13 contracts; lowest: shag, 0.33 |
+| 5 | Requirements add up | 🟡 partly | the sum of the single requests predicts the preferred item in 88% of the pairs | lowest: 4 requirements, 87% (best possible there: 96%) |
 
 ## 1. The item or the slot?
 
 Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
+
+![slot](figs/1_slot.png)
 
 | | no contract | one requirement (mean) |
 |---|---|---|
@@ -57,12 +53,12 @@ One row = one requirement. For a request with several requirements, the row is *
 
 | requirements in the request | rows | no contract (median) | with the contract (median) | win rate with the contract |
 |---|---|---|---|---|
-| 1 | 8 | -6.2 | +24.7 | 100% |
+| 1 | 10 | -5.7 | +23.0 | 100% |
 | 2 | 3 | -13.3 | +25.9 | 100% |
 | 3 | 2 | -13.8 | +24.1 | 100% |
-| **all** | 13 | -8.0 | +25.1 | 100% |
+| **all** | 15 | -7.4 | +24.2 | 100% |
 
-No number for 27 more requirements: 1 ask for the favourite level itself (nothing to override), 26 have no such pair.
+No number for 37 more requirements: 8 ask for the favourite level itself (nothing to override), 29 have no such pair.
 
 ## 4. Is it consistent?
 
@@ -70,32 +66,31 @@ A contract names one feature. Every other feature is *free*: the user said nothi
 
 It is measured twice: **inside** = from the items that meet the contract, **outside** = from the items that do not.
 
-### Example: the contract *pink*
+### Example: the contract *floral*
 
 | free feature | levels | size with no contract | inside | outside |
 |---|---|---|---|---|
-| material | 6 | 10.6 | nan | -0.02 |
-| pattern | 9 | 7.1 | 0.99 | 0.60 |
-| style | 8 | 7.1 | 0.56 | 0.77 |
-| technique | 8 | 4.9 | 1.00 | 0.63 |
-| **consistency = the mean** | | | **0.85** | **0.50** |
+| material | 6 | 10.6 | 0.82 | 0.75 |
+| color | 13 | 7.9 | 0.35 | 0.35 |
+| style | 8 | 7.1 | 0.95 | 0.31 |
+| technique | 8 | 4.9 | 0.79 | 0.84 |
+| **consistency = the mean** | | | **0.73** | **0.56** |
 
 Size = best level − worst level with no contract (log-odds), as in section 2.
 
-The weights behind one row, **pattern** (the free feature that changes the most outside):
+The weights behind one row, **style** (the free feature that changes the most outside):
 
 | level | inside: no contract | inside: with the contract | outside: no contract | outside: with the contract |
 |---|---|---|---|---|
-| oriental | +3.46 | +5.10 | +1.02 | -0.29 |
-| geometric | -0.85 | -0.51 | +1.62 | +0.34 |
-| southwestern | -2.61 | -4.59 | +1.68 | -0.99 |
-| abstract | +nan | +nan | +0.19 | +0.17 |
-| animal print | +nan | +nan | -4.67 | -1.76 |
-| floral | +nan | +nan | +0.13 | +1.56 |
-| ombre | +nan | +nan | +2.24 | +1.62 |
-| solid | +nan | +nan | -1.72 | -0.22 |
-| striped | +nan | +nan | -0.49 | -0.43 |
-| **correlation** | | **0.99** | | **0.60** |
+| glam | +2.69 | +2.90 | +0.57 | +0.77 |
+| modern | +1.93 | +1.50 | +3.89 | +0.17 |
+| farmhouse | +0.90 | +2.12 | -0.41 | +0.70 |
+| boho | +0.84 | +3.27 | +1.66 | +2.63 |
+| coastal | +0.24 | +0.14 | +1.85 | +0.81 |
+| traditional | -1.43 | -1.28 | -3.22 | +1.88 |
+| industrial | -5.17 | -8.65 | -0.85 | -4.59 |
+| lodge | +nan | +nan | -3.50 | -2.37 |
+| **correlation** | | **0.95** | | **0.31** |
 
 ### Every contract with one requirement
 
@@ -103,9 +98,9 @@ The weights behind one row, **pattern** (the free feature that changes the most 
 
 | | inside | outside |
 |---|---|---|
-| mean | 0.77 | 0.53 |
-| median | 0.79 | 0.53 |
-| contracts at 0.90 or more | 3 of 10 | 0 of 10 |
+| mean | 0.81 | 0.56 |
+| median | 0.88 | 0.56 |
+| contracts at 0.90 or more | 6 of 13 | 0 of 13 |
 
 Requests with several requirements are not here: too few items meet them to fit the weights.
 
@@ -117,14 +112,14 @@ A request with several requirements is predicted from the single requests alone:
 
 | requirements | sum of the single requests | no contract | fitted on the request itself |
 |---|---|---|---|
-| 2 | 90% | 34% | 97% |
-| 3 | 90% | 29% | 96% |
-| 4 | 90% | 29% | 96% |
+| 2 | 89% | 45% | 97% |
+| 3 | 88% | 44% | 96% |
+| 4 | 87% | 43% | 96% |
 | 5 | 89% | 28% | 97% |
 
 ## 6. How well do the models fit?
 
-Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples only. An example = one training pair of one run (20 runs, 32100 examples in all); the same draw of n examples feeds all four.
+Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples only. An example = one training pair of one run (26 runs, 41730 examples in all); the same draw of n examples feeds all four.
 
 - **BT-full**: one free score per item; **BT-lin**: one weight per level (a slope per number). One fit per run, on that run's drawn pairs. A run with no drawn pair predicts nothing (0).
 - **GRUM**: one fit for all the runs, the weights under a contract = a + the sum of its requirements' rows of B. Drawn uniformly, or with the chance of an example 1 / (requirements of its contract + 1).
@@ -136,14 +131,14 @@ R² / accuracy:
 
 | examples | BT-full (baseline) | BT-lin (baseline) | GRUM, uniform draws | GRUM, draws weighted 1 / (requirements + 1) |
 |---|---|---|---|---|
-| 100 | 0.01 / 51% | 0.24 / 66% | 0.08 / 69% | -0.13 / 69% |
-| 200 | 0.02 / 52% | 0.37 / 72% | -0.10 / 70% | -1.16 / 71% |
-| 500 | 0.06 / 54% | -58522645622375829209088.00 / 78% | -4.01 / 71% | -70.61 / 70% |
-| 1000 | -58655466124726321152.00 / 58% | 0.41 / 83% | 0.56 / 81% | 0.48 / 82% |
-| 2000 | -12484819888884525563904.00 / 63% | 0.90 / 91% | 0.75 / 85% | 0.69 / 86% |
-| 5000 | -4713347254177948499968.00 / 73% | 0.93 / 93% | 0.78 / 86% | 0.76 / 88% |
-| 10000 | 0.80 / 87% | 0.93 / 94% | 0.79 / 87% | 0.77 / 88% |
-| 32100 | 0.95 / 95% | 0.94 / 95% | 0.79 / 87% | 0.79 / 87% |
+| 100 | 0.01 / 51% | 0.19 / 64% | 0.12 / 68% | -0.10 / 69% |
+| 200 | 0.02 / 51% | 0.34 / 69% | 0.11 / 71% | -0.18 / 73% |
+| 500 | -1932017866050397274112.00 / 53% | -219269187955046242844672.00 / 77% | -52.79 / 59% | -660.25 / 62% |
+| 1000 | 0.09 / 56% | -3.10 / 76% | 0.43 / 78% | 0.16 / 80% |
+| 2000 | -15264668508754488066048.00 / 61% | 0.88 / 89% | 0.71 / 83% | 0.61 / 84% |
+| 5000 | -8534045633104536666112.00 / 70% | 0.93 / 93% | 0.77 / 85% | 0.72 / 87% |
+| 10000 | -2232055312198217216.00 / 82% | 0.94 / 94% | 0.79 / 86% | 0.75 / 87% |
+| 41730 | 0.95 / 94% | 0.94 / 95% | 0.79 / 87% | 0.79 / 87% |
 
 ## 7. How sure and how stable is it?
 
@@ -167,14 +162,20 @@ R² / accuracy:
 | shag | 1 | 0.90 | 0.98 | 1.45 | 3.6% | 2.3% / 3.8% | 1.1% |
 | floral | 1 | 0.90 | 1.00 | 1.29 | 4.1% | 5.6% / 6.8% | 0.0% |
 | yellow | 1 | 0.77 | 0.99 | 0.93 | 4.6% | 5.1% / 6.6% | 0.5% |
+| wool | 1 | 0.72 | 1.00 | 1.34 | 5.9% | 5.6% / 9.4% | 0.5% |
 | modern | 1 | 0.95 | 1.00 | 1.63 | 3.8% | 3.0% / 4.8% | 0.5% |
+| geometric | 1 | 0.95 | 1.00 | 1.61 | 3.4% | 3.0% / 4.8% | 0.5% |
+| gray | 1 | 0.86 | 1.00 | 1.19 | 4.3% | 5.6% / 8.1% | 0.0% |
 | traditional + polyester | 2 | 0.93 | 1.00 | 1.02 | 2.3% | 1.5% / 3.3% | 0.0% |
 | pink + polyester | 2 | 0.87 | 1.00 | 0.97 | 3.7% | 4.1% / 6.6% | 0.5% |
 | animal print + traditional | 2 | 0.94 | 1.00 | 1.34 | 3.5% | 4.3% / 5.6% | 0.0% |
+| wool + modern | 2 | 0.90 | 1.00 | 0.87 | 4.0% | 4.3% / 4.8% | 0.0% |
 | traditional + polyester + machine-woven | 3 | 0.93 | 1.00 | 0.97 | 3.8% | 3.3% / 4.3% | 0.0% |
 | pink + polyester + shag | 3 | 0.86 | 1.00 | 0.86 | 4.2% | 4.1% / 6.6% | 0.0% |
+| wool + modern + geometric | 3 | 0.88 | 1.00 | 0.97 | 4.0% | 4.8% / 5.6% | 0.5% |
 | traditional + polyester + machine-woven + floral | 4 | 0.90 | 1.00 | 0.88 | 4.0% | 3.8% / 5.6% | 0.0% |
 | pink + polyester + shag + floral | 4 | 0.83 | 1.00 | 0.82 | 3.5% | 3.3% / 4.6% | 0.0% |
+| wool + modern + geometric + gray | 4 | 0.84 | 1.00 | 0.80 | 4.1% | 4.6% / 4.6% | 0.0% |
 | traditional + polyester + machine-woven + floral + yellow | 5 | 0.88 | 1.00 | 0.84 | 2.9% | 2.8% / 3.3% | 0.0% |
 | pink + polyester + shag + floral + traditional | 5 | 0.86 | 1.00 | 0.88 | 3.4% | 3.3% / 4.8% | 0.0% |
 

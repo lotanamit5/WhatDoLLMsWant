@@ -8,6 +8,31 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-14 — `area_rugs` complete: 104 of 104; with the taste keeps more inside, in all four models
+
+The last 6 qwen-72 runs are in (2 controls on plotinus2, the 4 sent again to plotinus1 ended 12-13 ~17:30).
+104 of 104 runs pass the gate. The qwen-72 report remade (with the report script of b7e6f22).
+
+| qwen-72, 26 of 26 | |
+|---|---|
+| complies (win rate vs its favourite level) | 100%, every depth |
+| keeps the rest, 13 singles: inside / outside | 0.81 / 0.56 |
+| adds up at 2 / 3 / 4 / 5 requirements | 89 / 88 / 87 / 89% (no contract 28–45%, fit on the request 96–97%) |
+
+Keeps the rest, the 9 against the taste vs the 4 with it (inside / outside):
+
+| | gemma-27 | olmo-32 | qwen-32 | qwen-72 | mean |
+|---|---|---|---|---|---|
+| against | 0.62 / 0.34 | 0.56 / 0.38 | 0.74 / 0.44 | 0.77 / 0.54 | 0.67 / 0.43 |
+| with | 0.77 / 0.41 | 0.76 / 0.39 | 0.86 / 0.54 | 0.87 / 0.61 | 0.82 / 0.49 |
+
+- The same in all four models: **a request with the taste keeps more of the free taste among the items that meet
+  it** (+0.10 to +0.20); among the items that miss it the gap is small (+0.01 to +0.10). qwen-72 keeps the most.
+- The per-contract dose stays weak in qwen-72 too: Spearman of the level's base weight with consistency −0.10
+  inside, +0.15 outside.
+
+---
+
 ## 2026-12-13 (5) — Section 1 gets a figure: the item or the slot, by the number of requirements (Lotan)
 
 **What.** `figs/1_slot.png` in every report, first in report.md: per run, the item decides (the same item wins in both
