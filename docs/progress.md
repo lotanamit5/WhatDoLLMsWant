@@ -8,6 +8,31 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-14 (2) — Why BT-lin beats the GRUM with many examples: the GRUM's sum has the wrong size (parked)
+
+**Question (Lotan):** in fig 6 every line sees the same drawn examples (the BTs fit each run on its own share, the
+GRUM one fit on all), so why does BT-lin often lead? **Answer:** with few examples the GRUM's structure helps (at
+500 BT-lin leads in accuracy in 18% of the reports); with many it costs: BT-lin leads from 5,000 examples in 88%,
+with all the examples in 17 of 17 (accuracy +0.4 to +4.3 points, R² +0.01 to +0.15).
+
+**Where the structure fails.** qwen-72, GRUM fitted on all the training pairs, per run on the held-out pairs: the
+best scale of the GRUM's prediction (Σ D·p / Σ p²; above 1 = the GRUM is too weak), mean of the runs.
+
+| requirements | real_stocks | office_chairs | synthetic_cars |
+|---|---|---|---|
+| none | 2.12 | 1.37 | 1.25 |
+| 1 | 1.37 | 1.07 | 1.08 |
+| 2 | 0.91 | 0.92 | 0.92 |
+| 3 | 0.77 | 0.74 | 0.74 |
+| 4 | 0.69 | – | 0.60 |
+
+Two known effects: any contract weakens the free taste, so `a` is a compromise too weak for the no-contract run
+(12-06); requirements do not add up fully (12-12 (4)). The gap is larger in R² than in accuracy: the sign is mostly
+right, the size is wrong. Script: a scratch check, not kept. **Parked by Lotan as an open research question, on his
+timing:** a scale per number of requirements (status, section 5).
+
+---
+
 ## 2026-12-14 — `area_rugs` complete: 104 of 104; with the taste keeps more inside, in all four models
 
 The last 6 qwen-72 runs are in (2 controls on plotinus2, the 4 sent again to plotinus1 ended 12-13 ~17:30).

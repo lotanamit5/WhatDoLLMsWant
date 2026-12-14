@@ -52,7 +52,7 @@ inside 0.81, outside 0.56, add up 87–89%. In all four models a request with th
   the anchor holds in 69 of 78 contracts; a request for 15.6-inch removes it (gemma, olmo), one for 4GB steepens it.
   **Side check 12-12 (not in the report; progress 12-12 (4)):** the GRUM learned from the base and the single
   requests only predicts the compounds' winners well (median 79% of the floor-to-ceiling gap) but not their size
-  (a compound is 1.4–3× weaker than the sum of its singles). Open: a dilution term.
+  (a compound is 1.4–3× weaker than the sum of its singles). The dilution term is parked (section 5).
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
   91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
@@ -802,6 +802,11 @@ Queued behind it (commented in `create_slurms.py`, uncomment when Phase A lands)
 
 ## 5. Parked
 
+- **Open research questions for the agent — on Lotan's timing, do not start unasked** (Lotan, 12-14):
+  - *The GRUM's size per number of requirements (dilution).* With all the examples BT-lin beats the GRUM in all 17
+    reports (accuracy 0.4–4.3 points, R² 0.01–0.15), because the GRUM's sum is too weak with no contract and too
+    strong for compounds (progress 12-14 (2)). Try: one scale per number of requirements, as a side check; how much of
+    the gap does it close?
 - **Phase III**: congestion game — users with personas, model picks a travel itinerary, show
   congestion falls as users communicate more. Domain must be one where congestion is *not*
   already present in real life.
