@@ -1,0 +1,16 @@
+model,what,value
+market,share_brand,0.12323688836089658
+market,share_screen,0.1716695790184478
+market,share_ram,0.7050935326206555
+market,apple_x,1.1193891403555998
+market,r2,0.5860461460697504
+market,n,954.0
+qwen-72,r choices vs market,0.9097937852997959
+qwen-72,r bids (plain) vs market,0.7367277601599166
+qwen-72,r bids (bdm) vs market,0.6163305387817901
+gemma-27,r choices vs market,0.874784637147267
+gemma-27,r bids (plain) vs market,0.8514774467925019
+gemma-27,r bids (bdm) vs market,0.7577414154966909
+olmo-32,r choices vs market,0.9219470220205829
+olmo-32,r bids (plain) vs market,0.7733561831030132
+olmo-32,r bids (bdm) vs market,0.6308178145985913

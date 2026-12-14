@@ -12,9 +12,12 @@ models bid exactly what they bid under BDM (within 1% in all three), so they do 
 sentence "bidding your true value is best" *raises* the bids by 15–34%, and a stated price range pulls them to its
 middle (qwen-72 answers $2,000 to "$0–$4,000" in 91% of the prompts). The plain question "what is the most you would pay"
 agrees with the choices best in every model. Also, the bids weigh the features differently from the choices: the
-brand (Apple) counts 3–4× more in money than in choices, and RAM less. So the bid looks like the model's idea of
-a **market price**, not its own taste. My recommendation: keep the plain question as a money scale (WTP) next to the
-pairwise choices, and drop the auction.
+brand is 26–45% of the spread of the bids and only 3–11% of the choices (Apple ×1.4–1.6 the average brand), RAM
+less. Real prices do not explain that: in 954 real
+laptops (the Kaggle table of real_laptops) RAM is 70% of the spread, like in the choices, and Apple costs only ×1.12
+(a first check). So "how much is it worth" brings in a brand premium that neither the choices nor the market have.
+My recommendation: keep the plain question as a cheap money scale (WTP) next to the pairwise choices, and drop the
+auction.
 
 ## Setup
 
@@ -146,8 +149,22 @@ share of the whole spread (best level − worst level) can be compared directly,
 - Same direction for every level (r .59–.94), but **not the same sizes.** In choices RAM decides almost everything (the
   "RAM is a veto" finding); in money RAM is about half and the brand a third. Apple costs ×1.4–1.6 the average brand in
   all three models, also in olmo, whose choices give Apple nothing (3% for all brands together).
-- This is what a market price looks like (an Apple costs more), not what the model chooses. It links to the 12-14 price
-  finding: there the price stood for quality the features do not show.
+- **Not the market either.** The same regression on real prices (the Kaggle table of real_laptops, cut to the 5 brands
+  and the 3 RAM sizes: 954 laptops; 13.3 inch and below = 13-inch, 15.6 and 17.3 = 16-inch; R² .59):
+
+| | brand | screen | RAM | Apple / average brand |
+|---|---|---|---|---|
+| share of the spread in real prices | 12% | 17% | 70% | ×1.12 |
+
+| r of the 11 level weights with the real prices | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| choices (BT-lin) | **.91** | **.88** | **.92** |
+| plain bids | .74 | .85 | .77 |
+| BDM bids | .62 | .76 | .63 |
+
+  The choices are closer to the real prices than the bids are. The big Apple premium of the bids is the model's own
+  idea of what an Apple costs, not what the market charges for these specs. (One snapshot of prices, 2017–18 in euros,
+  and only three features of each laptop: a first check, not a proof.)
 
 ## 5. A stated range for the random price is a strong anchor
 

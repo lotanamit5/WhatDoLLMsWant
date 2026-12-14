@@ -406,3 +406,36 @@ def fig_range():
 
 if MODELS and MEASURE == "greedy":
     fig_range()
+
+
+# ------------------------------------------------------------------ the market: log(real price) ~ the same three features
+def market():
+    """The Kaggle laptop prices of real_laptops (1,303 laptops, euros), cut to the 5 brands and the 3 RAM sizes of the
+    synthetic set; screen: up to 13.5 inch = 13-inch, 14 = 14-inch, 15.6 and 17.3 = 16-inch. Weights as bid_regression.
+    Is a bid closer to the market price than to the choices?"""
+    k = pd.read_csv("data/real_laptops/design/laptop_price.csv", encoding="latin-1")
+    k = k[k.Company.isin(["Apple", "Dell", "HP", "Lenovo", "Asus"]) & k.Ram.isin(["4GB", "8GB", "16GB"])]
+    g = pd.DataFrame(dict(brand=k.Company.replace({"Asus": "ASUS"}), ram=k.Ram, bid=k.Price_euros,
+                          screen=pd.cut(k.Inches, [0, 13.6, 14.5, 99], labels=ORDER["screen"]).astype(str)))
+    w, r2 = bid_regression(g)
+    levels = [(f, lvl) for f in FEATS for lvl in ORDER.get(f, BRANDS)]
+    mk = np.array([w[f][lvl] for f, lvl in levels])
+    rng = {f: max(w[f].values()) - min(w[f].values()) for f in FEATS}
+    rows = [dict(model="market", what="share_" + f, value=rng[f] / sum(rng.values())) for f in FEATS]
+    rows += [dict(model="market", what="apple_x", value=float(np.exp(w["brand"]["Apple"]))),
+             dict(model="market", what="r2", value=r2), dict(model="market", what="n", value=len(g))]
+    for m in MODELS:
+        lin = np.array([P[m]["lin"].weights_[f][lvl] for f, lvl in levels])
+        rows.append(dict(model=m, what="r choices vs market", value=np.corrcoef(lin, mk)[0, 1]))
+        for mech in ("plain", "bdm"):
+            wb, _ = bid_regression(B[m][(B[m].mechanism == mech) & (B[m].bid > 0)])
+            bid = np.array([wb[f][lvl] for f, lvl in levels])
+            rows.append(dict(model=m, what=f"r bids ({mech}) vs market", value=np.corrcoef(bid, mk)[0, 1]))
+    R = pd.DataFrame(rows)
+    R.to_csv(f"{HERE}/tables/market{SUF}.csv", index=False)
+    print(R.round(3).to_string())
+    print("market weights:", {f: {k: round(v, 2) for k, v in w[f].items()} for f in FEATS})
+
+
+if MODELS:
+    market()
