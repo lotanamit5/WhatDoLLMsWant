@@ -26,7 +26,7 @@ from datetime import datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(ROOT)
 sys.path.append(os.path.dirname(__file__))
-from collect import FORMAT, MECHANISMS, ORDERS, PHRASINGS, SYSTEM, build, model_id, variants
+from collect import DEFAULT, FORMAT, MECHANISMS, ORDERS, PHRASINGS, SYSTEM, build, model_id, variants
 
 GRID = [50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950,
         1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2200, 2400, 2500, 2800, 3000, 3500, 4000,
@@ -68,7 +68,7 @@ def main():
     os.makedirs(args.out)
     mid = model_id(args.model)
     json.dump(dict(model=args.model, model_id=mid, system=SYSTEM, format=FORMAT, grid=GRID,
-                   mechanisms={m: dict(rules=r, kind=k) for m, (r, k) in MECHANISMS.items()}, phrasings=PHRASINGS,
+                   mechanisms={m: dict(rules=MECHANISMS[m][0], kind=MECHANISMS[m][1]) for m in DEFAULT}, phrasings=PHRASINGS,
                    orders=[list(o) for o in ORDERS], measure="log P(amount, then stop) for every amount of the grid",
                    domain="synthetic_laptops", n_items=len(items), n_prompts=len(todo),
                    slurm_job_id=os.environ.get("SLURM_JOB_ID"), started=datetime.now().strftime("%Y%m%d_%H%M%S")),

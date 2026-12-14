@@ -1,8 +1,11 @@
 """POC (2026-12-14): the bids of poc_bdm/collect.py against the pairwise choices of the same model.
 
-    python poc_bdm/analyze.py        -> poc_bdm/figs/*.png, poc_bdm/tables/*.csv, printed numbers
+    python poc_bdm/analyze.py            the greedy answers (poc_bdm/results/)   -> figs/*.png, tables/*.csv
+    python poc_bdm/analyze.py dist       the probability of every amount (poc_bdm/results_dist/) -> figs/*_dist.png ...
 
-An item's bid = the geometric mean of its 24 bids under one mechanism (4 phrasings x 6 orders of the features).
+The bid of one prompt: greedy = the amount the model wrote; dist = exp(E[log amount]), the probabilities of the 46
+amounts of the grid normalised over the grid. An item's bid = the geometric mean of its 24 bids under one mechanism
+(4 phrasings x 6 orders of the features).
 The pairwise side: the no-contract run of the model on synthetic_laptops (frame shopping, options_5), through the
 gate (src.auxiliary.load_runs). BT-full = one score per laptop; BT-lin = one weight per level (src/bt.py).
 """
@@ -26,6 +29,9 @@ from src.bt import FeatureBT
 from src.domains import DOMAINS
 
 HERE = "poc_bdm"
+MEASURE = sys.argv[1] if len(sys.argv) > 1 else "greedy"
+SUF = "" if MEASURE == "greedy" else "_" + MEASURE
+WHAT = {"greedy": "bids (greedy answers)", "dist": "expected bids (probability of every amount)"}[MEASURE]
 MODELS = ["qwen-72", "gemma-27", "olmo-32"]
 MECHS = ["plain", "bdm", "bdm_nohint", "first_price"]
 MECH_LABEL = {"plain": "plain (worth to you)", "bdm": "BDM, told truth is best", "bdm_nohint": "BDM, rules only",
@@ -48,22 +54,32 @@ os.makedirs(f"{HERE}/figs", exist_ok=True)
 TICKS = [50, 100, 150, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 3000, 5000, 10000]
 
 
-def dollars(ax, which="y"):
+def dollars(ax, which="y", ticks=TICKS):
     """Ticks of a log axis in plain dollars."""
     for a in which:
         axis = ax.yaxis if a == "y" else ax.xaxis
-        axis.set_major_locator(matplotlib.ticker.FixedLocator(TICKS))
+        axis.set_major_locator(matplotlib.ticker.FixedLocator(ticks))
         axis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:,.0f}"))
         axis.set_minor_locator(matplotlib.ticker.NullLocator())
 os.makedirs(f"{HERE}/tables", exist_ok=True)
 
 
 def latest_bids(model):
-    done = sorted(glob.glob(f"{HERE}/results/{model}_*/done.json"))
+    done = sorted(glob.glob(f"{HERE}/results{SUF}/{model}_*/done.json"))
     if not done:
         return None, None
     folder = os.path.dirname(done[-1])
-    return pd.read_json(f"{folder}/bids.jsonl", lines=True), folder
+    if MEASURE == "greedy":
+        return pd.read_json(f"{folder}/bids.jsonl", lines=True), folder
+    d = pd.read_json(f"{folder}/dist.jsonl", lines=True)
+    grid = np.array(json.load(open(f"{folder}/config.json"))["grid"], float)
+    lp = np.stack(d.logp.values)
+    pr = np.exp(lp - lp.max(1, keepdims=True))
+    pr /= pr.sum(1, keepdims=True)
+    d["mass"] = np.exp(lp).sum(1)                                    # how much of the answer the grid covers
+    d["bid"] = np.exp(pr @ np.log(grid))
+    d["mode"] = grid[pr.argmax(1)]
+    return d.drop(columns="logp"), folder
 
 
 def pairwise(model):
@@ -133,6 +149,11 @@ for m in MODELS:
     n_bad = int(bids.bid.isna().sum() + (bids.bid <= 0).sum())
     print(f"{m}: {folder}, {len(bids)} prompts, {n_bad} with no usable amount; pairwise {P[m]['folder']}")
     NUM.append(dict(model=m, metric="no usable amount", value=n_bad))
+    if "mass" in bids:
+        for mech in MECHS:
+            mass = bids[bids.mechanism == mech].mass
+            NUM.append(dict(model=m, mechanism=mech, metric="mass_on_grid_median", value=float(mass.median())))
+            NUM.append(dict(model=m, mechanism=mech, metric="mass_on_grid_min", value=float(mass.min())))
 MODELS = [m for m in MODELS if m in B]
 
 
@@ -190,8 +211,8 @@ for m in MODELS:
     BIDS_TABLE.append(t)
 
 NUM = pd.DataFrame(NUM)
-NUM.to_csv(f"{HERE}/tables/numbers.csv", index=False)
-pd.concat(BIDS_TABLE).to_csv(f"{HERE}/tables/bids_per_laptop.csv", index=False)
+NUM.to_csv(f"{HERE}/tables/numbers{SUF}.csv", index=False)
+pd.concat(BIDS_TABLE).to_csv(f"{HERE}/tables/bids_per_laptop{SUF}.csv", index=False)
 pd.set_option("display.width", 200)
 print(NUM.pivot_table(index=["model", "mechanism"], columns="metric", values="value", aggfunc="first").round(3).T)
 
@@ -216,14 +237,14 @@ def fig_consistency():
         ax.set_ylabel("bid (log scale)")
         dollars(ax)
         sh = NUM[(NUM.model == m) & (NUM.mechanism == "bdm")].set_index("metric").value
-        ax.set_title(f"{m}: the 24 BDM bids of each laptop (4 phrasings x 6 feature orders); line = geometric mean.\n"
+        ax.set_title(f"{m}: the 24 BDM {WHAT} of each laptop (4 phrasings x 6 feature orders); line = geometric mean.\n"
                      f"Item explains {sh.share_item:.0%} of the variance of log bid, phrasing {sh.share_phrasing:.0%}, "
                      f"order {sh.share_order:.0%}", fontsize=8, loc="left")
         ax.grid(axis="x", visible=False)
     handles = [plt.Line2D([], [], marker="o", ls="", color=BRAND_COLOR[b], label=b) for b in BRANDS]
     axes[0, 0].legend(handles=handles, ncol=5, loc="upper left", fontsize=7)
     fig.tight_layout()
-    fig.savefig(f"{HERE}/figs/1_consistency.png", dpi=150)
+    fig.savefig(f"{HERE}/figs/1_consistency{SUF}.png", dpi=150)
     plt.close(fig)
 
 
@@ -247,7 +268,7 @@ def fig_agreement():
          + [plt.Line2D([], [], marker=mk, ls="", color=MUTED, label=r) for r, mk in marker.items()])
     axes[0, -1].legend(handles=h, fontsize=7, loc="upper left")
     fig.tight_layout()
-    fig.savefig(f"{HERE}/figs/2_agreement.png", dpi=150)
+    fig.savefig(f"{HERE}/figs/2_agreement{SUF}.png", dpi=150)
     plt.close(fig)
 
 
@@ -266,7 +287,7 @@ def fig_shading():
         ax.set_yscale("log")
         ax.set_xlim(lo, hi)
         ax.set_ylim(lo, hi)
-        dollars(ax, "xy")
+        dollars(ax, "xy", [100, 200, 300, 500, 1000, 2000, 5000])
         ax.set_title(m, fontsize=9)
         ax.set_xlabel('plain "worth to you" (log)')
         ax.legend(fontsize=6.5, loc="upper left", title="bid / plain, geometric mean (95%)", title_fontsize=6.5)
@@ -274,7 +295,7 @@ def fig_shading():
     fig.suptitle("One dot per laptop: its geometric mean bid. Below the dashed line = the auction bid is lower than the stated worth.",
                  fontsize=9, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(f"{HERE}/figs/3_shading.png", dpi=150)
+    fig.savefig(f"{HERE}/figs/3_shading{SUF}.png", dpi=150)
     plt.close(fig)
 
 
@@ -298,14 +319,14 @@ def fig_weights():
         xx = np.linspace(xs.min(), xs.max(), 2)
         ax.plot(xx, k * xx, color=MUTED, lw=1, ls="--", zorder=0)
         r = np.corrcoef(xs, ys)[0, 1]
-        ax.set_title(f"{m}: r = {r:.2f}; one log-odds = x{np.exp(k):.2f} on the bid\n"
-                     f"(bid regression R² {r2:.2f}, BT-lin R² {P[m]['r2_lin']:.2f})", fontsize=8.5)
+        ax.set_title(f"{m}: r = {r:.2f} over the 11 levels\n"
+                     f"(R² of the fit: bids {r2:.2f}, choices BT-lin {P[m]['r2_lin']:.2f})", fontsize=8.5)
         ax.set_xlabel("BT-lin weight (log-odds, pairwise)")
     axes[0, 0].set_ylabel("weight in log(bid) (BDM bids)")
     h = [plt.Line2D([], [], marker="o", ls="", color=c, label=f) for f, c in fcol.items()]
     axes[0, -1].legend(handles=h, fontsize=7, loc="upper left")
     fig.tight_layout()
-    fig.savefig(f"{HERE}/figs/4_weights.png", dpi=150)
+    fig.savefig(f"{HERE}/figs/4_weights{SUF}.png", dpi=150)
     plt.close(fig)
 
 
@@ -315,3 +336,62 @@ if MODELS:
     fig_shading()
     fig_weights()
     print("figures in", f"{HERE}/figs")
+
+
+# ------------------------------------------------------------------ fig 5: a stated range for the random price (greedy only)
+def fig_range():
+    """BDM with the hint, the range of the random price stated ($0-2,000 / $0-4,000), against the same with no range.
+    A truthful bid does not move with the range; an anchored one does."""
+    rows, have = [], []
+    for m in MODELS:
+        done = sorted(glob.glob(f"{HERE}/results_range/{m}_*/done.json"))
+        if not done:
+            continue
+        g = pd.read_json(f"{os.path.dirname(done[-1])}/bids.jsonl", lines=True)
+        g = g[g.bid > 0]
+        pos = {k: i for i, k in enumerate(ITEMS.id)}
+        t = np.exp(g.assign(pos=g.id.map(pos), lb=np.log(g.bid)).groupby(["pos", "mechanism"]).lb.mean().unstack()
+                   .reindex(range(len(ITEMS))))
+        t["bdm"] = item_bids(m)["bdm"].values
+        have.append((m, t))
+        for a, b in [("bdm_range2000", "bdm"), ("bdm_range4000", "bdm"), ("bdm_range4000", "bdm_range2000")]:
+            gmr, lo, hi = boot_ratio(np.log(t[a].values / t[b].values))
+            rows.append(dict(model=m, metric=f"{a} / {b}", value=gmr, lo=lo, hi=hi))
+        for a in ("bdm_range2000", "bdm_range4000"):
+            rows.append(dict(model=m, metric=f"spearman {a} vs bdm", value=stats.spearmanr(t[a], t["bdm"]).statistic))
+            rows.append(dict(model=m, metric=f"spearman {a} vs BT-full", value=stats.spearmanr(t[a], P[m]["u_full"]).statistic))
+            rows.append(dict(model=m, metric=f"share of answers = {a[9:]}/2", value=float((g[g.mechanism == a].bid == int(a[9:]) / 2).mean())))
+    if not have:
+        return
+    R = pd.DataFrame(rows)
+    R.to_csv(f"{HERE}/tables/range.csv", index=False)
+    print(R.round(3).to_string())
+    fig, axes = plt.subplots(1, len(have), figsize=(4.2 * len(have), 3.9), squeeze=False)
+    col = {"bdm_range2000": CAT[0], "bdm_range4000": CAT[1]}
+    for ax, (m, t) in zip(axes[0], have):
+        lo, hi = t.values.min() / 1.3, t.values.max() * 1.3
+        ax.plot([lo, hi], [lo, hi], color=MUTED, lw=1, ls="--", zorder=0)
+        for a in ("bdm_range2000", "bdm_range4000"):
+            r = R[(R.model == m) & (R.metric == f"{a} / bdm")].iloc[0]
+            ax.scatter(t["bdm"], t[a], s=18, color=col[a], alpha=0.85, lw=0,
+                       label=f"price from \\$0 to \\${int(a[9:]):,}: x{r.value:.2f} ({r.lo:.2f}-{r.hi:.2f})")
+        for v in (1000, 2000):
+            ax.axhline(v, color=GRID, lw=0.8, zorder=0)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+        dollars(ax, "xy", [100, 200, 300, 500, 1000, 2000, 5000])
+        ax.set_title(m, fontsize=9)
+        ax.set_xlabel("BDM bid, no range stated (log)")
+        ax.legend(fontsize=6.5, loc="upper left", title="bid / no range, geometric mean (95%)", title_fontsize=6.5)
+    axes[0, 0].set_ylabel("BDM bid, range stated (log)")
+    fig.suptitle("One dot per laptop. A truthful bid does not depend on the range of the random price.",
+                 fontsize=9, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(f"{HERE}/figs/5_range.png", dpi=150)
+    plt.close(fig)
+
+
+if MODELS and MEASURE == "greedy":
+    fig_range()

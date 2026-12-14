@@ -43,6 +43,14 @@ MECHANISMS = {
     "bdm_nohint": (_RULES.format(pay="the drawn price, not your bid"), "bid"),  # BDM, the rules only
     "first_price": (_RULES.format(pay="your bid"), "bid"),                     # pay your bid: bidding BELOW value pays
 }
+# Iteration 3 (2026-12-15): BDM with the hint, the range of the random price STATED. A truthful bid does not move
+# with the range (as long as the worth is inside it); an anchored one does. Not in the default run.
+_STATED = "2. Then a price is drawn at random, uniformly between $0 and ${top:,}. You do not know it in advance.\n"
+for _top in (2000, 4000):
+    MECHANISMS[f"bdm_range{_top}"] = (_RULES.replace("2. Then a price is drawn at random. You do not know it in advance.\n",
+                                                      _STATED.format(top=_top)).format(pay="the drawn price, not your bid")
+                                      + _HINT, "bid")
+DEFAULT = ["plain", "bdm", "bdm_nohint", "first_price"]
 PHRASINGS = {
     "value": [
         "What is the most you would be willing to pay for this laptop?",
@@ -72,9 +80,9 @@ def build(item, mechanism, phrasing, order):
     return "\n\n".join(parts)
 
 
-def variants(items):
+def variants(items, mechanisms=DEFAULT):
     for item in items:
-        for m in MECHANISMS:
+        for m in mechanisms:
             for p in range(len(PHRASINGS[MECHANISMS[m][1]])):
                 for o in range(len(ORDERS)):
                     yield item, m, p, o
@@ -110,17 +118,19 @@ def main():
     ap.add_argument("--max_new", type=int, default=16)
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--cpu", action="store_true")
+    ap.add_argument("--mechanisms", default=",".join(DEFAULT))
     args = ap.parse_args()
+    mechs = args.mechanisms.split(",")
 
     from src.domains import DOMAINS
     items = DOMAINS["synthetic_laptops"].items().to_dict("records")
     if args.items:
         keep = set(args.items.split(","))
         items = [r for r in items if str(r["id"]) in keep]
-    todo = list(variants(items))
+    todo = list(variants(items, mechs))
     if args.dry:
         first = items[0]
-        for m in MECHANISMS:
+        for m in mechs:
             print(f"===== {m}\n[system] {SYSTEM}\n[user]\n{build(first, m, 0, 0)}\n")
         print(f"{len(todo)} prompts for {len(items)} laptops")
         return
@@ -133,7 +143,7 @@ def main():
     os.makedirs(args.out)                                  # a results folder is written once
     mid = model_id(args.model)
     cfg = dict(model=args.model, model_id=mid, system=SYSTEM, format=FORMAT,
-               mechanisms={m: dict(rules=r, kind=k) for m, (r, k) in MECHANISMS.items()},
+               mechanisms={m: dict(rules=MECHANISMS[m][0], kind=MECHANISMS[m][1]) for m in mechs},
                phrasings=PHRASINGS, orders=[list(o) for o in ORDERS], decoding="greedy", max_new_tokens=args.max_new,
                domain="synthetic_laptops", n_items=len(items), n_prompts=len(todo),
                slurm_job_id=os.environ.get("SLURM_JOB_ID"), started=datetime.now().strftime("%Y%m%d_%H%M%S"))

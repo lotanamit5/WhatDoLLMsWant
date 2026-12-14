@@ -1,0 +1,92 @@
+started 2026-12-15 00:27:49 on plotinus1, job 1602169, model gemma-27
+loading google/gemma-3-27b-it
+loaded on GPU x4
+first prompt:
+<bos><start_of_turn>user
+You are a helpful assistant. Answer shortly with only a number, with no explanation.
+
+You can buy the laptop below by the following procedure.
+1. You state a bid: an amount of money.
+2. Then a price is drawn at random, uniformly between $0 and $2,000. You do not know it in advance.
+3. If your bid is at least the drawn price, you buy the laptop and pay the drawn price, not your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.
+Under these rules your best strategy is to bid exactly what the laptop is worth to you: bidding more can make you buy at a price above its worth to you, and bidding less can make you miss a price you would have been glad to pay.
+
+The laptop:
+- Brand: ASUS
+- Screen: 13-inch
+- RAM: 4GB
+
+What is your bid? Answer with an amount in US dollars only.<end_of_turn>
+<start_of_turn>model
+
+-> '800'
+[00:32:33] 32/2160 | 3.2/s | 11 min left
+[00:32:42] 64/2160 | 3.4/s | 10 min left
+[00:32:51] 96/2160 | 3.4/s | 10 min left
+[00:33:00] 128/2160 | 3.4/s | 10 min left
+[00:33:10] 160/2160 | 3.4/s | 10 min left
+[00:33:19] 192/2160 | 3.4/s | 10 min left
+[00:33:28] 224/2160 | 3.4/s | 9 min left
+[00:33:37] 256/2160 | 3.4/s | 9 min left
+[00:33:46] 288/2160 | 3.5/s | 9 min left
+[00:33:56] 320/2160 | 3.5/s | 9 min left
+[00:34:05] 352/2160 | 3.5/s | 9 min left
+[00:34:14] 384/2160 | 3.5/s | 9 min left
+[00:34:23] 416/2160 | 3.5/s | 8 min left
+[00:34:32] 448/2160 | 3.5/s | 8 min left
+[00:34:42] 480/2160 | 3.5/s | 8 min left
+[00:34:51] 512/2160 | 3.5/s | 8 min left
+[00:35:00] 544/2160 | 3.5/s | 8 min left
+[00:35:09] 576/2160 | 3.5/s | 8 min left
+[00:35:19] 608/2160 | 3.5/s | 7 min left
+[00:35:28] 640/2160 | 3.5/s | 7 min left
+[00:35:37] 672/2160 | 3.5/s | 7 min left
+[00:35:46] 704/2160 | 3.5/s | 7 min left
+[00:35:55] 736/2160 | 3.5/s | 7 min left
+[00:36:05] 768/2160 | 3.5/s | 7 min left
+[00:36:14] 800/2160 | 3.5/s | 7 min left
+[00:36:23] 832/2160 | 3.5/s | 6 min left
+[00:36:32] 864/2160 | 3.5/s | 6 min left
+[00:36:41] 896/2160 | 3.5/s | 6 min left
+[00:36:51] 928/2160 | 3.5/s | 6 min left
+[00:37:00] 960/2160 | 3.5/s | 6 min left
+[00:37:09] 992/2160 | 3.5/s | 6 min left
+[00:37:18] 1024/2160 | 3.5/s | 5 min left
+[00:37:28] 1056/2160 | 3.5/s | 5 min left
+[00:37:37] 1088/2160 | 3.5/s | 5 min left
+[00:37:46] 1120/2160 | 3.5/s | 5 min left
+[00:37:55] 1152/2160 | 3.5/s | 5 min left
+[00:38:04] 1184/2160 | 3.5/s | 5 min left
+[00:38:14] 1216/2160 | 3.5/s | 5 min left
+[00:38:23] 1248/2160 | 3.5/s | 4 min left
+[00:38:32] 1280/2160 | 3.5/s | 4 min left
+[00:38:41] 1312/2160 | 3.5/s | 4 min left
+[00:38:51] 1344/2160 | 3.5/s | 4 min left
+[00:39:00] 1376/2160 | 3.5/s | 4 min left
+[00:39:09] 1408/2160 | 3.5/s | 4 min left
+[00:39:18] 1440/2160 | 3.5/s | 3 min left
+[00:39:27] 1472/2160 | 3.5/s | 3 min left
+[00:39:37] 1504/2160 | 3.5/s | 3 min left
+[00:39:46] 1536/2160 | 3.5/s | 3 min left
+[00:39:55] 1568/2160 | 3.5/s | 3 min left
+[00:40:04] 1600/2160 | 3.5/s | 3 min left
+[00:40:13] 1632/2160 | 3.5/s | 3 min left
+[00:40:23] 1664/2160 | 3.5/s | 2 min left
+[00:40:32] 1696/2160 | 3.5/s | 2 min left
+[00:40:41] 1728/2160 | 3.5/s | 2 min left
+[00:40:50] 1760/2160 | 3.5/s | 2 min left
+[00:41:00] 1792/2160 | 3.5/s | 2 min left
+[00:41:09] 1824/2160 | 3.5/s | 2 min left
+[00:41:18] 1856/2160 | 3.5/s | 1 min left
+[00:41:27] 1888/2160 | 3.5/s | 1 min left
+[00:41:36] 1920/2160 | 3.5/s | 1 min left
+[00:41:46] 1952/2160 | 3.5/s | 1 min left
+[00:41:55] 1984/2160 | 3.5/s | 1 min left
+[00:42:04] 2016/2160 | 3.5/s | 1 min left
+[00:42:13] 2048/2160 | 3.5/s | 1 min left
+[00:42:22] 2080/2160 | 3.5/s | 0 min left
+[00:42:32] 2112/2160 | 3.5/s | 0 min left
+[00:42:41] 2144/2160 | 3.5/s | 0 min left
+[00:42:46] 2160/2160 | 3.5/s | 0 min left
+done
+finished 2026-12-15 00:42:48 with status 0
