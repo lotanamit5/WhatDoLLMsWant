@@ -129,7 +129,9 @@ class RealLaptopsCF(ItemsData):
 
     def read_items(self):
         it = super().read_items()
-        it["price"] = it.price.astype(float)
+        # to the cent: a price with 16 decimals (583.3333333333333) is not always read back from scores.csv as the
+        # same number, and the run check compares the two (the pilot of 12-14 failed on 10 of the 180)
+        it["price"] = it.price.astype(float).round(2)
         return it
 
     def build(self):
