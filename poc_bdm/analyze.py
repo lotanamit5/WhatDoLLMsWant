@@ -79,6 +79,7 @@ def latest_bids(model):
     d["mass"] = np.exp(lp).sum(1)                                    # how much of the answer the grid covers
     d["bid"] = np.exp(pr @ np.log(grid))
     d["mode"] = grid[pr.argmax(1)]
+    d["top"] = pr.max(1)                                              # the probability of the most likely amount
     return d.drop(columns="logp"), folder
 
 
@@ -146,6 +147,7 @@ for m in MODELS:
         print(f"{m}: no complete bids yet")
         continue
     B[m], P[m] = bids, pairwise(m)
+    NUM.append(dict(model=m, metric="pairs_same_winner_of_btfull_itself", value=pair_agreement(P[m]["u_full"], P[m]["D"])[0]))
     n_bad = int(bids.bid.isna().sum() + (bids.bid <= 0).sum())
     print(f"{m}: {folder}, {len(bids)} prompts, {n_bad} with no usable amount; pairwise {P[m]['folder']}")
     NUM.append(dict(model=m, metric="no usable amount", value=n_bad))
@@ -154,6 +156,8 @@ for m in MODELS:
             mass = bids[bids.mechanism == mech].mass
             NUM.append(dict(model=m, mechanism=mech, metric="mass_on_grid_median", value=float(mass.median())))
             NUM.append(dict(model=m, mechanism=mech, metric="mass_on_grid_min", value=float(mass.min())))
+            NUM.append(dict(model=m, mechanism=mech, metric="top_amount_prob_median",
+                            value=float(bids[bids.mechanism == mech].top.median())))
 MODELS = [m for m in MODELS if m in B]
 
 
@@ -186,6 +190,13 @@ for m in MODELS:
         w, r2 = bid_regression(gm)
         wl = [(w[f][lvl], P[m]["lin"].weights_[f][lvl]) for f in FEATS for lvl in w[f]]
         r_w = np.corrcoef(*zip(*wl))[0, 1]
+        # each feature's share of the whole spread (best level - worst level), bids against choices: scale-free
+        rng_b = {f: max(w[f].values()) - min(w[f].values()) for f in FEATS}
+        rng_c = {f: P[m]["lin"].range(f) for f in FEATS}
+        for f in FEATS:
+            NUM.append(dict(model=m, mechanism=mech, metric=f"spread_share_{f}_bids", value=rng_b[f] / sum(rng_b.values())))
+            NUM.append(dict(model=m, mechanism=mech, metric=f"spread_share_{f}_choices", value=rng_c[f] / sum(rng_c.values())))
+        NUM.append(dict(model=m, mechanism=mech, metric="apple_over_mean_brand_bid_x", value=float(np.exp(w["brand"]["Apple"]))))
         for k, val in dict(median_cv=cv.median(), median_max_over_min=spread.median(), share_item=vs["id"],
                            share_phrasing=vs["phrasing"], share_order=vs["order"], share_rest=vs["rest"],
                            spearman_bt_full=rho_full, spearman_bt_lin=rho_lin, spearman_in_ram=rho_in_ram,

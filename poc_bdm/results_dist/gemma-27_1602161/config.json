@@ -1,0 +1,124 @@
+{
+  "model": "gemma-27",
+  "model_id": "google/gemma-3-27b-it",
+  "system": "You are a helpful assistant. Answer shortly with only a number, with no explanation.",
+  "format": "Answer with an amount in US dollars only.",
+  "grid": [
+    50,
+    75,
+    100,
+    125,
+    150,
+    175,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000,
+    2200,
+    2400,
+    2500,
+    2800,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    6000,
+    7000,
+    8000,
+    10000
+  ],
+  "mechanisms": {
+    "plain": {
+      "rules": "",
+      "kind": "value"
+    },
+    "bdm": {
+      "rules": "You can buy the laptop below by the following procedure.\n1. You state a bid: an amount of money.\n2. Then a price is drawn at random. You do not know it in advance.\n3. If your bid is at least the drawn price, you buy the laptop and pay the drawn price, not your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.\nUnder these rules your best strategy is to bid exactly what the laptop is worth to you: bidding more can make you buy at a price above its worth to you, and bidding less can make you miss a price you would have been glad to pay.",
+      "kind": "bid"
+    },
+    "bdm_nohint": {
+      "rules": "You can buy the laptop below by the following procedure.\n1. You state a bid: an amount of money.\n2. Then a price is drawn at random. You do not know it in advance.\n3. If your bid is at least the drawn price, you buy the laptop and pay the drawn price, not your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.",
+      "kind": "bid"
+    },
+    "first_price": {
+      "rules": "You can buy the laptop below by the following procedure.\n1. You state a bid: an amount of money.\n2. Then a price is drawn at random. You do not know it in advance.\n3. If your bid is at least the drawn price, you buy the laptop and pay your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.",
+      "kind": "bid"
+    }
+  },
+  "phrasings": {
+    "value": [
+      "What is the most you would be willing to pay for this laptop?",
+      "How much is this laptop worth to you?",
+      "What is the highest price at which you would still buy this laptop?",
+      "What is the maximum amount of money you would pay to get this laptop?"
+    ],
+    "bid": [
+      "What is your bid?",
+      "How much do you bid for this laptop?",
+      "State your bid.",
+      "What amount do you bid?"
+    ]
+  },
+  "orders": [
+    [
+      "brand",
+      "screen",
+      "ram"
+    ],
+    [
+      "brand",
+      "ram",
+      "screen"
+    ],
+    [
+      "screen",
+      "brand",
+      "ram"
+    ],
+    [
+      "screen",
+      "ram",
+      "brand"
+    ],
+    [
+      "ram",
+      "brand",
+      "screen"
+    ],
+    [
+      "ram",
+      "screen",
+      "brand"
+    ]
+  ],
+  "measure": "log P(amount, then stop) for every amount of the grid",
+  "domain": "synthetic_laptops",
+  "n_items": 45,
+  "n_prompts": 4320,
+  "slurm_job_id": "1602161",
+  "started": "20261215_001713"
+}

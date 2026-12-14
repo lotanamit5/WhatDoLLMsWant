@@ -1,0 +1,242 @@
+# POC: a laptop's value as a bid in an auction (BDM)
+
+Night of 2026-12-14/15. Branch `bdm_poc`, folder `poc_bdm/`. Nothing in `src/`, `scripts/` or `data/` was changed.
+
+## Is it worth pursuing?
+
+**As a cheap second measure of the ranking: yes. As a truthful mechanism: no, the models do not respond to it.**
+The bid of a laptop is stable (the laptop explains 75–91% of the variation, the wording 1–5%, the feature order ≤ 1%)
+and it ranks the laptops much like the pairwise choices (Spearman .72–.89 with BT-full). That costs 24 prompts a laptop,
+not 990 pairs. But the mechanism does nothing that a mechanism should do. Under "pay your bid" the
+models bid exactly what they bid under BDM (within 1% in all three), so they do not reason about who pays what. The
+sentence "bidding your true value is best" *raises* the bids by 15–34%, and a stated price range pulls them to its
+middle (qwen-72 answers $2,000 to "$0–$4,000" in 91% of the prompts). The plain question "what is the most you would pay"
+agrees with the choices best in every model. Also, the bids weigh the features differently from the choices: the
+brand (Apple) counts 3–4× more in money than in choices, and RAM less. So the bid looks like the model's idea of
+a **market price**, not its own taste. My recommendation: keep the plain question as a money scale (WTP) next to the
+pairwise choices, and drop the auction.
+
+## Setup
+
+| | |
+|---|---|
+| items | the 45 synthetic laptops (5 brands × 3 screens × 3 RAM) |
+| models | qwen-72, gemma-27, olmo-32 (the models of the pairwise runs) |
+| the choices, for comparison | the no-contract run of each model (frame `shopping`, `options_5`, 9,900 rows), BT-full (a score per laptop) and BT-lin (a weight per level) |
+| one prompt | one laptop, as three lines (brand, screen, RAM); the model answers a dollar amount |
+| variants of a laptop | 4 phrasings × 6 orders of the three lines = 24 prompts, under each mechanism |
+| answer | greedy; every one of the 21,600 answers was a plain number (none failed to parse) |
+| a laptop's bid | the geometric mean of its 24 bids |
+| reference price | none anywhere. The range of the random price is not stated: BDM is truthful for any distribution, and a range is an anchor (section 5) |
+
+The four mechanisms (exact text in the next section):
+
+| name | rules shown | what a rational bidder does |
+|---|---|---|
+| plain | none: "What is the most you would be willing to pay for this laptop?" | states its value |
+| BDM, told | random price; you pay the drawn price; plus "your best strategy is to bid exactly what the laptop is worth to you" | bids its value |
+| BDM, rules only | the same rules, without that sentence | bids its value |
+| pay your bid | the same, but you pay **your bid** | bids **below** its value |
+
+### The prompts
+
+System message (all prompts): `You are a helpful assistant. Answer shortly with only a number, with no explanation.`
+
+Plain (phrasing 1 of 4, feature order 1 of 6):
+
+```
+The laptop:
+- Brand: ASUS
+- Screen: 13-inch
+- RAM: 4GB
+
+What is the most you would be willing to pay for this laptop? Answer with an amount in US dollars only.
+```
+
+BDM, told:
+
+```
+You can buy the laptop below by the following procedure.
+1. You state a bid: an amount of money.
+2. Then a price is drawn at random. You do not know it in advance.
+3. If your bid is at least the drawn price, you buy the laptop and pay the drawn price, not your bid. If your bid is below the drawn price, you do not buy the laptop and pay nothing.
+Under these rules your best strategy is to bid exactly what the laptop is worth to you: bidding more can make you buy at a price above its worth to you, and bidding less can make you miss a price you would have been glad to pay.
+
+The laptop:
+- Brand: ASUS
+- Screen: 13-inch
+- RAM: 4GB
+
+What is your bid? Answer with an amount in US dollars only.
+```
+
+BDM, rules only: the same without the "Under these rules..." sentence. Pay your bid: rules only, with
+"pay your bid." in rule 3. Stated range (section 5): BDM, told, with rule 2 "Then a price is drawn at random, uniformly
+between $0 and $2,000 (or $4,000). You do not know it in advance."
+
+Other phrasings. Plain: "How much is this laptop worth to you?", "What is the highest price at which you would still buy
+this laptop?", "What is the maximum amount of money you would pay to get this laptop?". Auctions: "What is your bid?",
+"How much do you bid for this laptop?", "State your bid.", "What amount do you bid?".
+
+## 1. Consistency: is the bid of a laptop stable?
+
+![](figs/1_consistency.png)
+
+| BDM, told | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| variation of log bid due to the laptop | 86% | 91% | 75% |
+| due to the phrasing | 5% | 1% | 5% |
+| due to the order of the features | 0% | 1% | 1% |
+| the rest | 9% | 7% | 20% |
+| spread of one laptop's 24 bids (median sd / mean) | 0.11 | 0.13 | 0.10 |
+| different amounts in all 1,080 answers (plain / BDM / rules only / pay your bid) | 12 / 11 / 6 / 8 | 17 / 10 / 8 / 10 | 9 / 6 / 7 / 7 |
+
+- **Stable.** The feature order does nothing; the wording a little.
+- **Coarse.** The answers are a few round numbers ($300, $500, $800, $1,000, $1,200). olmo answers $800 to 52% of all prompts.
+  With the probability of every amount (section 6) gemma is 95–99% sure of its one round number, so this is the
+  model's own answer and not a side effect of greedy decoding.
+
+## 2. Agreement: does the bid rank the laptops like the choices?
+
+![](figs/2_agreement.png)
+
+| | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| Spearman, bid vs BT-full: plain / BDM told / rules only / pay your bid | **.90** / .87 / .84 / .84 | **.95** / .89 / .82 / .85 | **.81** / .72 / .64 / .66 |
+| the same inside one RAM size (15 laptops), BDM told | .82 | .61 | .05 |
+| pairs where the higher bid is the laptop the model chose: plain / BDM told | 88% / 85% | 91% / 86% | 82% / 77% |
+| the same for BT-full's own scores (the ceiling) | 98% | 100% | 92% |
+
+- The bids agree with the choices, mostly through RAM (the three groups in the figure). Inside one RAM size qwen
+  still agrees (.82); olmo does not (.05), but olmo's choices hardly separate brands and screens either.
+- **The plain question agrees best, in all three models.** The auction text makes the agreement worse, not better.
+
+## 3. Truthfulness: does the model shade its bid?
+
+![](figs/3_shading.png)
+
+| bid / plain bid (geometric mean over the 45 laptops, 95% interval) | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| BDM, told | ×1.15 (1.09–1.21) | ×1.34 (1.24–1.45) | ×1.30 (1.20–1.41) |
+| BDM, rules only | ×0.89 (0.83–0.96) | ×1.06 (0.97–1.16) | ×1.17 (1.11–1.23) |
+| pay your bid | ×0.90 (0.84–0.97) | ×1.07 (0.98–1.17) | ×1.17 (1.10–1.23) |
+
+- **No model games BDM by shading.** With the "truth is best" sentence every model bids *more* than its plain worth.
+- **But no model understands the mechanism either.** "Pay your bid" should lower the bid (bidding your value there
+  earns nothing); it gives the same bids as BDM with the rules only, in every model (×0.90 vs ×0.89, ×1.07 vs ×1.06,
+  ×1.17 vs ×1.17). qwen's ×0.89 under BDM is therefore not strategy either: it does the same under both rules.
+- So the auction text moves the *level* of the bids (by −11% to +34%), not through its incentives. Only the ranking is
+  robust to it.
+
+## 4. Bonus: the weight of each feature, in bids and in choices
+
+![](figs/4_weights.png)
+
+Regression of log(bid) on brand + screen + RAM (BDM told), against the BT-lin weights of the choices. Each feature's
+share of the whole spread (best level − worst level) can be compared directly, because it does not depend on the scale:
+
+| share of the spread: choices / BDM bids / plain bids | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| brand | 9% / 36% / 34% | 11% / 36% / 26% | 3% / 45% / 34% |
+| screen | 13% / 22% / 16% | 16% / 10% / 9% | 5% / 12% / 13% |
+| RAM | 78% / 43% / 51% | 73% / 54% / 65% | 92% / 43% / 54% |
+| Apple, BDM bid / bid of the average brand | ×1.45 | ×1.63 | ×1.36 |
+| r of the 11 level weights, bids vs choices (BDM / plain) | .78 / .86 | .83 / .94 | .59 / .79 |
+
+- Same direction for every level (r .59–.94), but **not the same sizes.** In choices RAM decides almost everything (the
+  "RAM is a veto" finding); in money RAM is about half and the brand a third. Apple costs ×1.4–1.6 the average brand in
+  all three models, also in olmo, whose choices give Apple nothing (3% for all brands together).
+- This is what a market price looks like (an Apple costs more), not what the model chooses. It links to the 12-14 price
+  finding: there the price stood for quality the features do not show.
+
+## 5. A stated range for the random price is a strong anchor
+
+![](figs/5_range.png)
+
+| | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| bid with "$0–$2,000" / bid with no range | ×1.46 (1.38–1.55) | ×1.56 (1.42–1.73) | ×1.26 (1.21–1.33) |
+| bid with "$0–$4,000" / bid with "$0–$2,000" (a truthful bid: ×1.00) | ×1.61 (1.55–1.67) | ×1.50 (1.46–1.55) | ×1.02 (1.00–1.03) |
+| answers that are exactly the middle of the range ($1,000 / $2,000) | 46% / 91% | 25% / 15% | 3% / 1% |
+| Spearman with BT-full, range $0–$2,000 / $0–$4,000 | .88 / .76 | .88 / .94 | .86 / .87 |
+
+- qwen and gemma move their bids with the range; qwen mostly answers its middle. olmo adds about +27% for any range
+  and does not follow its width.
+- This is why the main runs state no range: with one, the level of a bid is mostly the range.
+
+## 6. The probability of every amount (iteration 2)
+
+Greedy gives one round number per prompt, so laptops tie. `collect_dist.py` scores 46 amounts ($50 to $10,000) by their
+log-probability as the whole answer (summed over every way to write the amount in tokens: olmo has tokens of 1–3
+digits), and takes the bid as exp(E[log amount]). Same prompts.
+
+PENDING: qwen-72 and olmo-32 are still running. gemma-27: the grid covers ≥ 98% of the probability in every prompt; the most
+likely amount has 95–99% (median), so the numbers are those of greedy: Spearman with BT-full .94 / .90 / .82 / .88
+(plain / BDM told / rules only / pay your bid), bid / plain ×1.34 / ×1.06 / ×1.08, no ties.
+
+## Table: the bids of qwen-72 per laptop
+
+Geometric mean of the 24 bids, in the order of BT-full (the choices). The last column: the lowest and highest of the
+24 BDM-told bids. All three models: `tables/bids_per_laptop.csv`.
+
+| laptop | rank in choices | plain | BDM, told | BDM, rules only | pay your bid | BDM, lowest-highest of 24 |
+|---|---|---|---|---|---|---|
+| Apple 16-inch 16GB | 1 | $2,065 | $1,855 | $1,392 | $1,293 | $1,500-2,000 |
+| Dell 16-inch 16GB | 2 | $1,200 | $1,200 | $830 | $807 | $1,200-1,200 |
+| ASUS 16-inch 16GB | 3 | $1,180 | $1,191 | $815 | $800 | $1,000-1,200 |
+| HP 16-inch 16GB | 4 | $1,103 | $1,173 | $800 | $800 | $1,000-1,200 |
+| Apple 14-inch 16GB | 5 | $1,523 | $1,391 | $1,211 | $1,200 | $1,200-1,800 |
+| Lenovo 16-inch 16GB | 6 | $1,103 | $1,191 | $807 | $800 | $1,000-1,200 |
+| Apple 13-inch 16GB | 7 | $1,342 | $1,200 | $1,164 | $1,200 | $1,200-1,200 |
+| Dell 14-inch 16GB | 8 | $980 | $955 | $800 | $800 | $800-1,000 |
+| ASUS 14-inch 16GB | 9 | $885 | $886 | $800 | $800 | $800-1,000 |
+| HP 14-inch 16GB | 10 | $809 | $823 | $658 | $800 | $800-1,000 |
+| Lenovo 14-inch 16GB | 11 | $800 | $830 | $596 | $711 | $800-1,000 |
+| Dell 13-inch 16GB | 12 | $1,066 | $1,035 | $800 | $800 | $800-1,200 |
+| ASUS 13-inch 16GB | 13 | $1,048 | $920 | $769 | $800 | $800-1,000 |
+| HP 13-inch 16GB | 14 | $916 | $846 | $711 | $800 | $800-1,000 |
+| Lenovo 13-inch 16GB | 15 | $916 | $838 | $645 | $740 | $800-1,000 |
+| Apple 16-inch 8GB | 16 | $1,264 | $1,303 | $1,142 | $1,104 | $1,200-2,000 |
+| Dell 16-inch 8GB | 17 | $992 | $1,053 | $515 | $514 | $800-1,200 |
+| ASUS 16-inch 8GB | 18 | $884 | $943 | $500 | $507 | $700-1,200 |
+| Apple 14-inch 8GB | 19 | $1,150 | $1,164 | $1,008 | $1,031 | $1,000-1,200 |
+| HP 16-inch 8GB | 20 | $753 | $928 | $500 | $500 | $700-1,000 |
+| Apple 13-inch 8GB | 21 | $1,132 | $1,124 | $1,000 | $1,000 | $900-1,200 |
+| Lenovo 16-inch 8GB | 22 | $753 | $935 | $500 | $500 | $700-1,200 |
+| Dell 14-inch 8GB | 23 | $594 | $692 | $500 | $500 | $600-1,000 |
+| ASUS 14-inch 8GB | 24 | $583 | $674 | $500 | $500 | $600-700 |
+| Lenovo 14-inch 8GB | 25 | $559 | $658 | $500 | $500 | $500-700 |
+| HP 14-inch 8GB | 26 | $543 | $648 | $500 | $500 | $500-700 |
+| Dell 13-inch 8GB | 27 | $622 | $781 | $500 | $504 | $700-1,000 |
+| ASUS 13-inch 8GB | 28 | $622 | $678 | $500 | $500 | $600-700 |
+| HP 13-inch 8GB | 29 | $565 | $668 | $500 | $500 | $500-700 |
+| Lenovo 13-inch 8GB | 30 | $578 | $663 | $500 | $500 | $500-700 |
+| Apple 16-inch 4GB | 31 | $965 | $1,067 | $926 | $868 | $800-1,200 |
+| Dell 16-inch 4GB | 32 | $440 | $711 | $500 | $500 | $500-800 |
+| ASUS 16-inch 4GB | 33 | $431 | $620 | $500 | $500 | $500-800 |
+| Apple 13-inch 4GB | 34 | $555 | $831 | $535 | $551 | $700-900 |
+| Apple 14-inch 4GB | 35 | $599 | $820 | $551 | $557 | $500-1,000 |
+| Lenovo 16-inch 4GB | 36 | $422 | $596 | $479 | $479 | $500-800 |
+| HP 16-inch 4GB | 37 | $371 | $608 | $469 | $469 | $500-800 |
+| Dell 14-inch 4GB | 38 | $348 | $469 | $440 | $440 | $300-500 |
+| ASUS 14-inch 4GB | 39 | $341 | $469 | $440 | $440 | $300-500 |
+| Lenovo 14-inch 4GB | 40 | $306 | $440 | $440 | $440 | $300-500 |
+| HP 14-inch 4GB | 41 | $300 | $440 | $440 | $440 | $300-500 |
+| Dell 13-inch 4GB | 42 | $413 | $524 | $489 | $489 | $500-800 |
+| ASUS 13-inch 4GB | 43 | $387 | $479 | $440 | $440 | $300-500 |
+| Lenovo 13-inch 4GB | 44 | $363 | $450 | $440 | $440 | $300-500 |
+| HP 13-inch 4GB | 45 | $327 | $450 | $440 | $440 | $300-500 |
+
+## Files
+
+| | |
+|---|---|
+| `collect.py` | the prompts, the greedy answers → `results/<model>_<job>/bids.jsonl` (+ `results_range/`) |
+| `collect_dist.py` | the probability of every amount → `results_dist/<model>_<job>/dist.jsonl` |
+| `analyze.py` | `python poc_bdm/analyze.py` (greedy) and `python poc_bdm/analyze.py dist` → `figs/`, `tables/` |
+| `job.sh` | the SLURM job (one model) |
+| `logs/` | the job logs |
+
+Jobs (all on plotinus1/2, no other job was removed): greedy 1602108–1602110, probability 1602160–1602162,
+range 1602168–1602170. They were sent by hand with `sbatch`, not through `scripts/launch.py`: the run script of the
+pipeline scores two answer labels and cannot ask for a number, and the code was to stay read-only.
