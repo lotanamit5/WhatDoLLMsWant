@@ -4,20 +4,21 @@ Night of 2026-12-14/15. Branch `bdm_poc`, folder `poc_bdm/`. Nothing in `src/`, 
 
 ## Is it worth pursuing?
 
-**As a cheap second measure of the ranking: yes. As a truthful mechanism: no, the models do not respond to it.**
-The bid of a laptop is stable (the laptop explains 75–91% of the variation, the wording 1–5%, the feature order ≤ 1%)
-and it ranks the laptops much like the pairwise choices (Spearman .72–.89 with BT-full). That costs 24 prompts a laptop,
-not 990 pairs. But the mechanism does nothing that a mechanism should do. Under "pay your bid" the
-models bid exactly what they bid under BDM (within 1% in all three), so they do not reason about who pays what. The
-sentence "bidding your true value is best" *raises* the bids by 15–34%, and a stated price range pulls them to its
-middle (qwen-72 answers $2,000 to "$0–$4,000" in 91% of the prompts). The plain question "what is the most you would pay"
-agrees with the choices best in every model. Also, the bids weigh the features differently from the choices: the
-brand is 26–45% of the spread of the bids and only 3–11% of the choices (Apple ×1.4–1.6 the average brand), RAM
-less. Real prices do not explain that: in 954 real
-laptops (the Kaggle table of real_laptops) RAM is 70% of the spread, like in the choices, and Apple costs only ×1.12
-(a first check). So "how much is it worth" brings in a brand premium that neither the choices nor the market have.
-My recommendation: keep the plain question as a cheap money scale (WTP) next to the pairwise choices, and drop the
-auction.
+**As a cheap money scale next to the choices: yes. As a truthful mechanism: no, the models do not respond to it.**
+
+- **Stable and in line with the choices.** The laptop explains 75–91% of the variation of its bid, the wording 1–5%,
+  the order of the features ≤ 1%. The plain and BDM bids rank the laptops like BT-full (Spearman .72–.95).
+- **The mechanism is ignored.** Under "pay your bid" the models bid what they bid under BDM (within 1%, all three), so
+  they do not reason about who pays what. The sentence "bidding your true value is best" *raises* the bids by 15–34%.
+  A stated price range pulls the bids to its middle (qwen-72 answers $2,000 to "$0–$4,000" in 91% of the prompts).
+- **The plain question is best.** "What is the most you would pay for this laptop?", with the laptop worded as in the
+  choices, gives Spearman .94 / .98 / .87 with BT-full (qwen / gemma / olmo). The higher bid is the chosen laptop in
+  92% / 95% / 87% of the pairs; BT-full itself reaches 98% / 100% / 92%. That takes 180 prompts a model, not 9,900.
+- **The open problem: a brand premium.** In money the brand is 18–45% of the spread; in choices it is 3–11%. Apple
+  costs ×1.4–1.6 the average brand. Neither the item's wording nor real prices explain this: in 954 real laptops RAM
+  is 70% of the price spread and Apple ×1.12.
+
+**My recommendation:** keep the plain question as a WTP scale next to the pairwise choices, and drop the auction.
 
 ## Setup
 
@@ -174,6 +175,8 @@ share of the whole spread (best level − worst level) can be compared directly,
 | brand, share of the spread (choices: 9% / 11% / 3%) | 29% / 42% | 18% / 31% | 26% / 37% |
 | Apple / average brand | ×1.50 / ×1.58 | ×1.43 / ×1.62 | ×1.46 / ×1.32 |
 | Spearman with BT-full | .94 / .79 | .98 / .88 | .87 / .69 |
+| the same inside one RAM size | .80 / .82 | .86 / .70 | .22 / .06 |
+| pairs where the higher bid is the laptop the model chose (ceiling: 98% / 100% / 92%) | 92% / 84% | 95% / 89% | 87% / 80% |
 | Spearman with the same bids shown as three lines | .96 / .97 | .98 / .96 | .98 / .94 |
 
   The brand premium stays. With the sentence the plain bids agree with the choices even better (.87–.98), and the

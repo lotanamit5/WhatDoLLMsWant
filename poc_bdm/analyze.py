@@ -468,6 +468,9 @@ def sentence():
                              screen_share=rng["screen"] / sum(rng.values()), ram_share=rng["ram"] / sum(rng.values()),
                              apple_x=np.exp(w["brand"]["Apple"]), r_btlin=r_w,
                              spearman_bt_full=stats.spearmanr(np.log(t[mech]), P[m]["u_full"]).statistic,
+                             spearman_in_ram=np.mean([stats.spearmanr(t[mech].values[ITEMS.ram == r], P[m]["u_full"][ITEMS.ram == r]).statistic
+                                                      for r in ORDER["ram"]]),
+                             pairs_same_winner=pair_agreement(np.log(t[mech].values), P[m]["D"])[0],
                              spearman_vs_block=stats.spearmanr(t[mech], block[mech]).statistic,
                              ratio_to_block=gmr, lo=lo, hi=hi))
         if "bdm" in t:
