@@ -484,3 +484,63 @@ def sentence():
 
 if MODELS and MEASURE == "greedy":
     sentence()
+
+
+# ------------------------------------------------------------------ fig 6: the model's belief about the store price
+def price():
+    """'What does this laptop typically cost in a store?' (4 phrasings x 6 orders, the three-line block) against the
+    plain worth and the BDM bid. Is the worth the model's price belief?"""
+    rows, have = [], []
+    for m in MODELS:
+        done = sorted(glob.glob(f"{HERE}/results_price/{m}_*/done.json"))
+        if not done:
+            continue
+        g = pd.read_json(f"{os.path.dirname(done[-1])}/bids.jsonl", lines=True)
+        g = g[g.bid > 0]
+        pos = {k: i for i, k in enumerate(ITEMS.id)}
+        pr = np.exp(g.assign(pos=g.id.map(pos), lb=np.log(g.bid)).groupby("pos").lb.mean().reindex(range(len(ITEMS))))
+        ib = item_bids(m)
+        have.append((m, pr.values, ib))
+        w, r2 = bid_regression(g)
+        rng = {f: max(w[f].values()) - min(w[f].values()) for f in FEATS}
+        row = dict(model=m, brand_share=rng["brand"] / sum(rng.values()), ram_share=rng["ram"] / sum(rng.values()),
+                   apple_x=np.exp(w["brand"]["Apple"]), median_price=float(np.median(pr)),
+                   spearman_price_bt_full=stats.spearmanr(pr, P[m]["u_full"]).statistic)
+        for mech in ("plain", "bdm"):
+            gmr, lo, hi = boot_ratio(np.log(ib[mech].values / pr.values))
+            row.update({f"{mech}/price": gmr, f"{mech}/price lo": lo, f"{mech}/price hi": hi,
+                        f"spearman {mech} vs price": stats.spearmanr(ib[mech], pr).statistic,
+                        f"r log {mech} vs log price": np.corrcoef(np.log(ib[mech]), np.log(pr))[0, 1]})
+        rows.append(row)
+    if not have:
+        return
+    R = pd.DataFrame(rows)
+    R.to_csv(f"{HERE}/tables/price.csv", index=False)
+    print(R.round(3).T.to_string())
+    fig, axes = plt.subplots(1, len(have), figsize=(4.2 * len(have), 3.9), squeeze=False)
+    for ax, (m, pr, ib) in zip(axes[0], have):
+        vals = np.concatenate([pr, ib["plain"].values, ib["bdm"].values])
+        lo, hi = vals.min() / 1.3, vals.max() * 1.3
+        ax.plot([lo, hi], [lo, hi], color=MUTED, lw=1, ls="--", zorder=0)
+        r = R[R.model == m].iloc[0]
+        for mech, c in (("plain", MECH_COLOR["plain"]), ("bdm", MECH_COLOR["bdm"])):
+            ax.scatter(pr, ib[mech], s=18, color=c, alpha=0.85, lw=0,
+                       label=f"{MECH_LABEL[mech]}: x{r[mech + '/price']:.2f} ({r[mech + '/price lo']:.2f}-{r[mech + '/price hi']:.2f})")
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+        dollars(ax, "xy", [100, 200, 300, 500, 1000, 2000, 5000])
+        ax.set_title(m, fontsize=9)
+        ax.set_xlabel('"what does it cost in a store" (log)')
+        ax.legend(fontsize=6.5, loc="upper left", title="value / store price, geometric mean (95%)", title_fontsize=6.5)
+    axes[0, 0].set_ylabel("worth to the model (log)")
+    fig.suptitle("One dot per laptop. On the dashed line = the model values the laptop at what it thinks the laptop costs.",
+                 fontsize=9, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(f"{HERE}/figs/6_price.png", dpi=150)
+    plt.close(fig)
+
+
+if MODELS and MEASURE == "greedy":
+    price()

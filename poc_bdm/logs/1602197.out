@@ -1,0 +1,52 @@
+started 2026-12-15 02:26:35 on plotinus1, job 1602197, model gemma-27
+loading google/gemma-3-27b-it
+loaded on GPU x4
+first prompt:
+<bos><start_of_turn>user
+You are a helpful assistant. Answer shortly with only a number, with no explanation.
+
+The laptop:
+- Brand: ASUS
+- Screen: 13-inch
+- RAM: 4GB
+
+What does this laptop typically cost in a store? Answer with an amount in US dollars only.<end_of_turn>
+<start_of_turn>model
+
+-> '300'
+[02:31:09] 32/1080 | 8.6/s | 2 min left
+[02:31:13] 64/1080 | 9.2/s | 2 min left
+[02:31:16] 96/1080 | 9.5/s | 2 min left
+[02:31:19] 128/1080 | 9.6/s | 2 min left
+[02:31:22] 160/1080 | 9.7/s | 2 min left
+[02:31:25] 192/1080 | 9.7/s | 2 min left
+[02:31:29] 224/1080 | 9.7/s | 1 min left
+[02:31:32] 256/1080 | 9.7/s | 1 min left
+[02:31:35] 288/1080 | 9.7/s | 1 min left
+[02:31:38] 320/1080 | 9.8/s | 1 min left
+[02:31:42] 352/1080 | 9.8/s | 1 min left
+[02:31:45] 384/1080 | 9.8/s | 1 min left
+[02:31:48] 416/1080 | 9.8/s | 1 min left
+[02:31:52] 448/1080 | 9.7/s | 1 min left
+[02:31:55] 480/1080 | 9.8/s | 1 min left
+[02:31:58] 512/1080 | 9.8/s | 1 min left
+[02:32:01] 544/1080 | 9.8/s | 1 min left
+[02:32:04] 576/1080 | 9.8/s | 1 min left
+[02:32:08] 608/1080 | 9.8/s | 1 min left
+[02:32:11] 640/1080 | 9.8/s | 1 min left
+[02:32:15] 672/1080 | 9.8/s | 1 min left
+[02:32:18] 704/1080 | 9.8/s | 1 min left
+[02:32:21] 736/1080 | 9.8/s | 1 min left
+[02:32:24] 768/1080 | 9.8/s | 1 min left
+[02:32:27] 800/1080 | 9.8/s | 0 min left
+[02:32:30] 832/1080 | 9.8/s | 0 min left
+[02:32:34] 864/1080 | 9.8/s | 0 min left
+[02:32:37] 896/1080 | 9.8/s | 0 min left
+[02:32:41] 928/1080 | 9.7/s | 0 min left
+[02:32:44] 960/1080 | 9.7/s | 0 min left
+[02:32:48] 992/1080 | 9.7/s | 0 min left
+[02:32:51] 1024/1080 | 9.7/s | 0 min left
+[02:32:55] 1056/1080 | 9.7/s | 0 min left
+[02:32:58] 1080/1080 | 9.6/s | 0 min left
+done
+finished 2026-12-15 02:33:00 with status 0

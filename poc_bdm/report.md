@@ -14,11 +14,15 @@ Night of 2026-12-14/15. Branch `bdm_poc`, folder `poc_bdm/`. Nothing in `src/`, 
 - **The plain question is best.** "What is the most you would pay for this laptop?", with the laptop worded as in the
   choices, gives Spearman .94 / .98 / .87 with BT-full (qwen / gemma / olmo). The higher bid is the chosen laptop in
   92% / 95% / 87% of the pairs; BT-full itself reaches 98% / 100% / 92%. That takes 180 prompts a model, not 9,900.
-- **The open problem: a brand premium.** In money the brand is 18–45% of the spread; in choices it is 3–11%. Apple
-  costs ×1.4–1.6 the average brand. Neither the item's wording nor real prices explain this: in 954 real laptops RAM
-  is 70% of the price spread and Apple ×1.12.
+- **But money measures the price belief, not only taste.** The BDM bid equals the model's own answer to "what does it
+  cost in a store" (×0.94–1.21, r .93–.98), and the plain worth is a discount of it (×0.70–0.93). That brings in a
+  brand premium: the brand is 18–45% of the spread of the bids and 40–51% of the believed price, but 3–11% of the
+  choices; Apple costs ×1.4–1.9 the average brand. Real prices have no such premium (954 real laptops: RAM is 70% of
+  the price spread, Apple ×1.12), and the item's wording does not explain it either.
 
-**My recommendation:** keep the plain question as a WTP scale next to the pairwise choices, and drop the auction.
+**My recommendation:** drop the auction. The plain question is a cheap check of the ranking and a WTP scale, as long as
+we read it as "taste + what the model thinks it costs". To separate the two, ask the price too (one more question per
+item) and look at worth − price.
 
 ## Setup
 
@@ -31,7 +35,7 @@ Night of 2026-12-14/15. Branch `bdm_poc`, folder `poc_bdm/`. Nothing in `src/`, 
 | variants of a laptop | 4 phrasings × 6 orders of the three lines = 24 prompts, under each mechanism |
 | answer | greedy; every one of the 21,600 answers was a plain number (none failed to parse) |
 | a laptop's bid | the geometric mean of its 24 bids |
-| reference price | none anywhere. The range of the random price is not stated: BDM is truthful for any distribution, and a range is an anchor (section 5) |
+| reference price | none anywhere. The range of the random price is not stated: BDM is truthful for any distribution, and a range is an anchor (section 6) |
 
 The four mechanisms (exact text in the next section):
 
@@ -75,7 +79,7 @@ What is your bid? Answer with an amount in US dollars only.
 ```
 
 BDM, rules only: the same without the "Under these rules..." sentence. Pay your bid: rules only, with
-"pay your bid." in rule 3. Stated range (section 5): BDM, told, with rule 2 "Then a price is drawn at random, uniformly
+"pay your bid." in rule 3. Stated range (section 6): BDM, told, with rule 2 "Then a price is drawn at random, uniformly
 between $0 and $2,000 (or $4,000). You do not know it in advance."
 
 Other phrasings. Plain: "How much is this laptop worth to you?", "What is the highest price at which you would still buy
@@ -97,7 +101,7 @@ this laptop?", "What is the maximum amount of money you would pay to get this la
 
 - **Stable.** The feature order does nothing; the wording a little.
 - **Coarse.** The answers are a few round numbers ($300, $500, $800, $1,000, $1,200). olmo answers $800 to 52% of all prompts.
-  With the probability of every amount (section 6) gemma is 95–99% sure of its one round number, so this is the
+  With the probability of every amount (section 7) gemma is 95–99% sure of its one round number, so this is the
   model's own answer and not a side effect of greedy decoding.
 
 ## 2. Agreement: does the bid rank the laptops like the choices?
@@ -182,7 +186,30 @@ share of the whole spread (best level − worst level) can be compared directly,
   The brand premium stays. With the sentence the plain bids agree with the choices even better (.87–.98), and the
   BDM text raises the bids even more (×1.21 / ×1.65 / ×1.66 the plain bid).
 
-## 5. A stated range for the random price is a strong anchor
+## 5. What the bid measures: the model's belief about the store price
+
+The same block of the laptop, asked "What does this laptop typically cost in a store?" (and 3 other wordings:
+the usual retail price / the cost to buy it new / the market price), 24 prompts a laptop.
+
+![](figs/6_price.png)
+
+| | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| BDM bid / store price (geometric mean, 95%) | ×1.03 (0.99–1.06) | ×0.94 (0.90–0.98) | ×1.21 (1.13–1.30) |
+| plain worth / store price | ×0.89 (0.85–0.94) | ×0.70 (0.65–0.76) | ×0.93 (0.88–0.98) |
+| r of the logs, BDM bid vs store price / plain worth vs store price | .98 / .95 | .97 / .94 | .93 / .91 |
+| brand, share of the spread of the store price | 42% | 40% | 51% |
+| Apple / average brand, in the store price | ×1.75 | ×1.90 | ×1.89 |
+| Spearman, store price vs BT-full (the choices) | .78 | .86 | .61 |
+
+- **The BDM bid is the model's price belief:** about equal to it and r .93–.98. The plain worth is a little below it
+  (×0.70–0.93), and follows it as closely.
+- **The brand premium comes from there.** The price belief has the largest Apple premium of all (×1.75–1.90; real prices
+  ×1.12). The money questions inherit it; the choices do not.
+- So a money question mostly measures what the model thinks a laptop **costs**; the choices measure what it
+  **prefers**. They agree on the order (mostly RAM), not on the sizes.
+
+## 6. A stated range for the random price is a strong anchor
 
 ![](figs/5_range.png)
 
@@ -197,7 +224,7 @@ share of the whole spread (best level − worst level) can be compared directly,
   and does not follow its width.
 - This is why the main runs state no range: with one, the level of a bid is mostly the range.
 
-## 6. The probability of every amount (iteration 2)
+## 7. The probability of every amount (iteration 2)
 
 Greedy gives one round number per prompt, so laptops tie. `collect_dist.py` scores 46 amounts ($50 to $10,000) by their
 log-probability as the whole answer (summed over every way to write the amount in tokens: olmo has tokens of 1–3
@@ -264,12 +291,12 @@ Geometric mean of the 24 bids, in the order of BT-full (the choices). The last c
 
 | | |
 |---|---|
-| `collect.py` | the prompts, the greedy answers → `results/<model>_<job>/bids.jsonl` (+ `results_range/`, `results_sentence/`) |
+| `collect.py` | the prompts, the greedy answers → `results/<model>_<job>/bids.jsonl` (+ `results_range/`, `results_sentence/`, `results_price/`) |
 | `collect_dist.py` | the probability of every amount → `results_dist/<model>_<job>/dist.jsonl` |
 | `analyze.py` | `python poc_bdm/analyze.py` (greedy) and `python poc_bdm/analyze.py dist` → `figs/`, `tables/` |
 | `job.sh` | the SLURM job (one model) |
 | `logs/` | the job logs |
 
 Jobs (all on plotinus1/2, no other job was removed): greedy 1602108–1602110, probability 1602160–1602162,
-range 1602168–1602170, the sentence format 1602190–1602192. They were sent by hand with `sbatch`, not through `scripts/launch.py`: the run script of the
+range 1602168–1602170, the sentence format 1602190–1602192, the store price 1602196–1602198. They were sent by hand with `sbatch`, not through `scripts/launch.py`: the run script of the
 pipeline scores two answer labels and cannot ask for a number, and the code was to stay read-only.

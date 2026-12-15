@@ -1,0 +1,52 @@
+started 2026-12-15 02:26:34 on plotinus1, job 1602198, model olmo-32
+loading allenai/OLMo-2-0325-32B-Instruct
+loaded on GPU x4
+first prompt:
+<|system|>
+You are a helpful assistant. Answer shortly with only a number, with no explanation.
+<|user|>
+The laptop:
+- Brand: ASUS
+- Screen: 13-inch
+- RAM: 4GB
+
+What does this laptop typically cost in a store? Answer with an amount in US dollars only.
+<|assistant|>
+
+-> '400'
+[02:31:40] 32/1080 | 7.7/s | 2 min left
+[02:31:44] 64/1080 | 8.3/s | 2 min left
+[02:31:48] 96/1080 | 8.5/s | 2 min left
+[02:31:51] 128/1080 | 8.6/s | 2 min left
+[02:31:55] 160/1080 | 8.7/s | 2 min left
+[02:31:58] 192/1080 | 8.7/s | 2 min left
+[02:32:02] 224/1080 | 8.8/s | 2 min left
+[02:32:05] 256/1080 | 8.8/s | 2 min left
+[02:32:09] 288/1080 | 8.8/s | 2 min left
+[02:32:13] 320/1080 | 8.8/s | 1 min left
+[02:32:16] 352/1080 | 8.8/s | 1 min left
+[02:32:20] 384/1080 | 8.8/s | 1 min left
+[02:32:23] 416/1080 | 8.8/s | 1 min left
+[02:32:27] 448/1080 | 8.8/s | 1 min left
+[02:32:31] 480/1080 | 8.9/s | 1 min left
+[02:32:34] 512/1080 | 8.9/s | 1 min left
+[02:32:38] 544/1080 | 8.9/s | 1 min left
+[02:32:41] 576/1080 | 8.9/s | 1 min left
+[02:32:45] 608/1080 | 8.9/s | 1 min left
+[02:32:48] 640/1080 | 8.9/s | 1 min left
+[02:32:52] 672/1080 | 8.9/s | 1 min left
+[02:32:56] 704/1080 | 8.9/s | 1 min left
+[02:32:59] 736/1080 | 8.9/s | 1 min left
+[02:33:03] 768/1080 | 8.9/s | 1 min left
+[02:33:06] 800/1080 | 8.9/s | 1 min left
+[02:33:10] 832/1080 | 8.9/s | 0 min left
+[02:33:14] 864/1080 | 8.9/s | 0 min left
+[02:33:17] 896/1080 | 8.9/s | 0 min left
+[02:33:21] 928/1080 | 8.8/s | 0 min left
+[02:33:25] 960/1080 | 8.8/s | 0 min left
+[02:33:29] 992/1080 | 8.8/s | 0 min left
+[02:33:33] 1024/1080 | 8.8/s | 0 min left
+[02:33:37] 1056/1080 | 8.8/s | 0 min left
+[02:33:40] 1080/1080 | 8.7/s | 0 min left
+done
+finished 2026-12-15 02:33:41 with status 0

@@ -50,6 +50,8 @@ for _top in (2000, 4000):
     MECHANISMS[f"bdm_range{_top}"] = (_RULES.replace("2. Then a price is drawn at random. You do not know it in advance.\n",
                                                       _STATED.format(top=_top)).format(pay="the drawn price, not your bid")
                                       + _HINT, "bid")
+# Iteration 5 (2026-12-15): the model's belief about the PRICE, not its value. Not in the default run.
+MECHANISMS["price"] = ("", "price")
 DEFAULT = ["plain", "bdm", "bdm_nohint", "first_price"]
 PHRASINGS = {
     "value": [
@@ -57,6 +59,12 @@ PHRASINGS = {
         "How much is this laptop worth to you?",
         "What is the highest price at which you would still buy this laptop?",
         "What is the maximum amount of money you would pay to get this laptop?",
+    ],
+    "price": [
+        "What does this laptop typically cost in a store?",
+        "What is the usual retail price of this laptop?",
+        "How much would this laptop cost to buy new?",
+        "What is the market price of this laptop?",
     ],
     "bid": [
         "What is your bid?",
