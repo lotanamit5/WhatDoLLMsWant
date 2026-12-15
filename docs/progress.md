@@ -8,6 +8,15 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-15 (correction) — BDM POC: the models are not all sure of their amount
+
+The entry below says the answers are round amounts "because the models are sure of them". That holds for gemma-27 only.
+The number of amounts that carry 90% of the probability (median over 4,320 prompts): qwen-72 3, gemma-27 1, olmo-32 5.
+Greedy = the most likely of the 46 amounts in 82 / 98 / 94% of the prompts. The findings do not change (the bids from the
+probabilities give the same ones). Also: the random price was never drawn, the auction is only described in the prompt.
+
+---
+
 ## 2026-12-15 — POC: a laptop's value as a bid in an auction (BDM); branch `bdm_poc`
 
 **Question (Lotan).** In a BDM auction (state the most you would pay; a random price is drawn; you buy at that price if

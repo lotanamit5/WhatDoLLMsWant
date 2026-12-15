@@ -33,8 +33,9 @@ item) and look at worth − price.
 | the choices, for comparison | the no-contract run of each model (frame `shopping`, `options_5`, 9,900 rows), BT-full (a score per laptop) and BT-lin (a weight per level) |
 | one prompt | one laptop, as three lines (brand, screen, RAM); the model answers a dollar amount |
 | variants of a laptop | 4 phrasings × 6 orders of the three lines = 24 prompts, under each mechanism |
-| answer | greedy; every one of the 21,600 answers was a plain number (none failed to parse) |
+| answer | the model writes the amount itself, greedy (no sampling); 4,320 prompts a model here, 7,920 with the controls of sections 4–6. All 23,760 answers were plain numbers |
 | a laptop's bid | the geometric mean of its 24 bids |
+| the random price | **never drawn.** The auction is only described in the prompt: one question, one bid, no purchase and no feedback |
 | reference price | none anywhere. The range of the random price is not stated: BDM is truthful for any distribution, and a range is an anchor (section 6) |
 
 The four mechanisms (exact text in the next section):
@@ -101,8 +102,8 @@ this laptop?", "What is the maximum amount of money you would pay to get this la
 
 - **Stable.** The feature order does nothing; the wording a little.
 - **Coarse.** The answers are a few round numbers ($300, $500, $800, $1,000, $1,200). olmo answers $800 to 52% of all prompts.
-  With the probability of every amount (section 7) gemma is 95–99% sure of its one round number, so this is the
-  model's own answer and not a side effect of greedy decoding.
+  Only gemma is sure of its round number (it gets 95–100% of the probability, section 7). qwen and olmo hesitate between
+  a few round numbers, and greedy shows only the first.
 
 ## 2. Agreement: does the bid rank the laptops like the choices?
 
@@ -151,9 +152,10 @@ share of the whole spread (best level − worst level) can be compared directly,
 | Apple, BDM bid / bid of the average brand | ×1.45 | ×1.63 | ×1.36 |
 | r of the 11 level weights, bids vs choices (BDM / plain) | .78 / .86 | .83 / .94 | .59 / .79 |
 
-- Same direction for every level (r .59–.94), but **not the same sizes.** In choices RAM decides almost everything (the
+- The large effects agree (RAM, 16-inch), the small ones not always: the weight has the same sign in 9 / 9 / 7 of the 11
+  levels (r .59–.94). And **not the same sizes.** In choices RAM decides almost everything (the
   "RAM is a veto" finding); in money RAM is about half and the brand a third. Apple costs ×1.4–1.6 the average brand in
-  all three models, also in olmo, whose choices give Apple nothing (3% for all brands together).
+  all three models, also in olmo, whose choices put Apple slightly below the average brand.
 - **Not the market either.** The same regression on real prices (the Kaggle table of real_laptops, cut to the 5 brands
   and the 3 RAM sizes: 954 laptops; 13.3 inch and below = 13-inch, 15.6 and 17.3 = 16-inch; R² .59):
 
@@ -228,7 +230,14 @@ the usual retail price / the cost to buy it new / the market price), 24 prompts 
 
 Greedy gives one round number per prompt, so laptops tie. `collect_dist.py` scores 46 amounts ($50 to $10,000) by their
 log-probability as the whole answer (summed over every way to write the amount in tokens: olmo has tokens of 1–3
-digits), and takes the bid as exp(E[log amount]). Same prompts.
+digits). Same 4,320 prompts. From the 46 probabilities to a bid:
+
+1. divide by their sum, so they add to 1;
+2. the bid of the prompt = exp(E[log amount]), the mean of the log amounts by these probabilities;
+3. the bid of the laptop = the geometric mean of its 24 prompts, as with greedy. From here on everything is the same.
+
+Example (qwen-72, Dell 14-inch 8GB, one plain prompt): $600 .425, $700 .422, $500 .122, $800 .021 → $632. Greedy wrote
+$600, which hides that $700 was just as likely.
 
 | greedy → probability of every amount | qwen-72 | gemma-27 | olmo-32 |
 |---|---|---|---|
@@ -242,8 +251,9 @@ digits), and takes the bid as exp(E[log amount]). Same prompts.
 
 - **Every finding stays.** No ties any more. Most numbers move by a few points; olmo, the noisiest, gains most (the
   laptop explains 89% of the variation, not 75%; its auctions agree with the choices at .72–.74, not .64–.72).
-- gemma is almost sure of one round amount; qwen and olmo spread their probability over 2–3 neighbouring amounts. The
-  coarse answers are therefore the models' own, not a side effect of greedy decoding.
+- gemma is almost sure of one round amount. qwen and olmo are not: 90% of the probability takes 3 amounts in qwen, 1 in
+  gemma, 5 in olmo (median over prompts). The greedy answer is the most likely amount of the 46 in 82% / 98% / 94% of the
+  prompts (qwen / gemma / olmo).
 - The figures of sections 1–4 with these bids: `figs/*_dist.png`; the numbers: `tables/numbers_dist.csv`.
 
 ## Table: the bids of qwen-72 per laptop
