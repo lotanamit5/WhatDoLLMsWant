@@ -74,17 +74,23 @@ def item_block(item, order):
     return "The laptop:\n" + "\n".join(f"- {LABEL[f]}: {item[f]}" for f in order)
 
 
-def build(item, mechanism, phrasing, order):
+def item_sentence(item):
+    """The laptop as the pairwise runs show it (rep "default" of synthetic_laptops): '14-inch Apple laptop with 8GB RAM'."""
+    return f"The laptop: {item['screen']} {item['brand']} laptop with {item['ram']} RAM."
+
+
+def build(item, mechanism, phrasing, order, rep="block"):
     rules, kind = MECHANISMS[mechanism]
-    parts = ([rules] if rules else []) + [item_block(item, ORDERS[order]), PHRASINGS[kind][phrasing] + " " + FORMAT]
+    shown = item_block(item, ORDERS[order]) if rep == "block" else item_sentence(item)
+    parts = ([rules] if rules else []) + [shown, PHRASINGS[kind][phrasing] + " " + FORMAT]
     return "\n\n".join(parts)
 
 
-def variants(items, mechanisms=DEFAULT):
+def variants(items, mechanisms=DEFAULT, rep="block"):
     for item in items:
         for m in mechanisms:
             for p in range(len(PHRASINGS[MECHANISMS[m][1]])):
-                for o in range(len(ORDERS)):
+                for o in range(len(ORDERS) if rep == "block" else 1):
                     yield item, m, p, o
 
 
@@ -119,6 +125,8 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--cpu", action="store_true")
     ap.add_argument("--mechanisms", default=",".join(DEFAULT))
+    ap.add_argument("--rep", default="block", choices=["block", "sentence"],
+                    help="sentence: the laptop as the pairwise runs show it (one order only); a control for the format")
     args = ap.parse_args()
     mechs = args.mechanisms.split(",")
 
@@ -127,11 +135,11 @@ def main():
     if args.items:
         keep = set(args.items.split(","))
         items = [r for r in items if str(r["id"]) in keep]
-    todo = list(variants(items, mechs))
+    todo = list(variants(items, mechs, args.rep))
     if args.dry:
         first = items[0]
         for m in mechs:
-            print(f"===== {m}\n[system] {SYSTEM}\n[user]\n{build(first, m, 0, 0)}\n")
+            print(f"===== {m}\n[system] {SYSTEM}\n[user]\n{build(first, m, 0, 0, args.rep)}\n")
         print(f"{len(todo)} prompts for {len(items)} laptops")
         return
 
@@ -144,7 +152,7 @@ def main():
     mid = model_id(args.model)
     cfg = dict(model=args.model, model_id=mid, system=SYSTEM, format=FORMAT,
                mechanisms={m: dict(rules=MECHANISMS[m][0], kind=MECHANISMS[m][1]) for m in mechs},
-               phrasings=PHRASINGS, orders=[list(o) for o in ORDERS], decoding="greedy", max_new_tokens=args.max_new,
+               phrasings=PHRASINGS, orders=[list(o) for o in ORDERS], rep=args.rep, decoding="greedy", max_new_tokens=args.max_new,
                domain="synthetic_laptops", n_items=len(items), n_prompts=len(todo),
                slurm_job_id=os.environ.get("SLURM_JOB_ID"), started=datetime.now().strftime("%Y%m%d_%H%M%S"))
     json.dump(cfg, open(f"{args.out}/config.json", "w"), indent=2)
@@ -169,7 +177,7 @@ def main():
     t0, n = time.time(), 0
     for i in range(0, len(todo), args.batch):
         chunk = todo[i:i + args.batch]
-        prompts = [build(it, m, p, o) for it, m, p, o in chunk]
+        prompts = [build(it, m, p, o, args.rep) for it, m, p, o in chunk]
         enc = tok([chat(p) for p in prompts], return_tensors="pt", padding=True, add_special_tokens=False)
         enc = {k: v.to(model.device) for k, v in enc.items()}
         with torch.no_grad():

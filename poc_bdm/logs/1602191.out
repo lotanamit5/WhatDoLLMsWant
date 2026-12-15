@@ -1,0 +1,27 @@
+started 2026-12-15 02:14:40 on plotinus1, job 1602191, model gemma-27
+loading google/gemma-3-27b-it
+loaded on GPU x4
+first prompt:
+<bos><start_of_turn>user
+You are a helpful assistant. Answer shortly with only a number, with no explanation.
+
+The laptop: 13-inch ASUS laptop with 4GB RAM.
+
+What is the most you would be willing to pay for this laptop? Answer with an amount in US dollars only.<end_of_turn>
+<start_of_turn>model
+
+-> '100'
+[02:19:48] 32/360 | 3.7/s | 1 min left
+[02:19:56] 64/360 | 3.8/s | 1 min left
+[02:20:04] 96/360 | 3.8/s | 1 min left
+[02:20:13] 128/360 | 3.8/s | 1 min left
+[02:20:21] 160/360 | 3.8/s | 1 min left
+[02:20:29] 192/360 | 3.8/s | 1 min left
+[02:20:38] 224/360 | 3.8/s | 1 min left
+[02:20:46] 256/360 | 3.8/s | 0 min left
+[02:20:54] 288/360 | 3.8/s | 0 min left
+[02:21:03] 320/360 | 3.8/s | 0 min left
+[02:21:11] 352/360 | 3.8/s | 0 min left
+[02:21:14] 360/360 | 3.8/s | 0 min left
+done
+finished 2026-12-15 02:21:15 with status 0

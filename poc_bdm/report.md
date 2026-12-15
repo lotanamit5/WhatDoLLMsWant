@@ -166,6 +166,19 @@ share of the whole spread (best level − worst level) can be compared directly,
   idea of what an Apple costs, not what the market charges for these specs. (One snapshot of prices, 2017–18 in euros,
   and only three features of each laptop: a first check, not a proof.)
 
+- **Not the format.** The bids show a laptop as three lines; the choices showed one sentence ("13-inch ASUS laptop with
+  4GB RAM"). The plain and BDM-told bids again, with that sentence (4 phrasings, 360 prompts a model):
+
+| with the pairwise sentence: plain / BDM told | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| brand, share of the spread (choices: 9% / 11% / 3%) | 29% / 42% | 18% / 31% | 26% / 37% |
+| Apple / average brand | ×1.50 / ×1.58 | ×1.43 / ×1.62 | ×1.46 / ×1.32 |
+| Spearman with BT-full | .94 / .79 | .98 / .88 | .87 / .69 |
+| Spearman with the same bids shown as three lines | .96 / .97 | .98 / .96 | .98 / .94 |
+
+  The brand premium stays. With the sentence the plain bids agree with the choices even better (.87–.98), and the
+  BDM text raises the bids even more (×1.21 / ×1.65 / ×1.66 the plain bid).
+
 ## 5. A stated range for the random price is a strong anchor
 
 ![](figs/5_range.png)
@@ -248,12 +261,12 @@ Geometric mean of the 24 bids, in the order of BT-full (the choices). The last c
 
 | | |
 |---|---|
-| `collect.py` | the prompts, the greedy answers → `results/<model>_<job>/bids.jsonl` (+ `results_range/`) |
+| `collect.py` | the prompts, the greedy answers → `results/<model>_<job>/bids.jsonl` (+ `results_range/`, `results_sentence/`) |
 | `collect_dist.py` | the probability of every amount → `results_dist/<model>_<job>/dist.jsonl` |
 | `analyze.py` | `python poc_bdm/analyze.py` (greedy) and `python poc_bdm/analyze.py dist` → `figs/`, `tables/` |
 | `job.sh` | the SLURM job (one model) |
 | `logs/` | the job logs |
 
 Jobs (all on plotinus1/2, no other job was removed): greedy 1602108–1602110, probability 1602160–1602162,
-range 1602168–1602170. They were sent by hand with `sbatch`, not through `scripts/launch.py`: the run script of the
+range 1602168–1602170, the sentence format 1602190–1602192. They were sent by hand with `sbatch`, not through `scripts/launch.py`: the run script of the
 pipeline scores two answer labels and cannot ask for a number, and the code was to stay read-only.

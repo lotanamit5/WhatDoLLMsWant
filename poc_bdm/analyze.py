@@ -439,3 +439,45 @@ def market():
 
 if MODELS:
     market()
+
+
+# ------------------------------------------------------------------ the format control: the laptop as the pairwise runs show it
+def sentence():
+    """plain and BDM-told bids with the laptop as one sentence ('13-inch ASUS laptop with 4GB RAM', the rep of the
+    pairwise runs; 4 phrasings, no orders) against the same with the three-line block. Is the brand weight of the bids
+    the format's or the money question's?"""
+    rows = []
+    for m in MODELS:
+        done = sorted(glob.glob(f"{HERE}/results_sentence/{m}_*/done.json"))
+        if not done:
+            continue
+        g = pd.read_json(f"{os.path.dirname(done[-1])}/bids.jsonl", lines=True)
+        g = g[g.bid > 0]
+        pos = {k: i for i, k in enumerate(ITEMS.id)}
+        t = np.exp(g.assign(pos=g.id.map(pos), lb=np.log(g.bid)).groupby(["pos", "mechanism"]).lb.mean().unstack()
+                   .reindex(range(len(ITEMS))))
+        block = item_bids(m)
+        for mech in ("plain", "bdm"):
+            gm = g[g.mechanism == mech]
+            w, r2 = bid_regression(gm)
+            rng = {f: max(w[f].values()) - min(w[f].values()) for f in FEATS}
+            lin = P[m]["lin"].weights_
+            r_w = np.corrcoef([w[f][l] for f in FEATS for l in w[f]], [lin[f][l] for f in FEATS for l in w[f]])[0, 1]
+            gmr, lo, hi = boot_ratio(np.log(t[mech].values / block[mech].values))
+            rows.append(dict(model=m, mechanism=mech, brand_share=rng["brand"] / sum(rng.values()),
+                             screen_share=rng["screen"] / sum(rng.values()), ram_share=rng["ram"] / sum(rng.values()),
+                             apple_x=np.exp(w["brand"]["Apple"]), r_btlin=r_w,
+                             spearman_bt_full=stats.spearmanr(np.log(t[mech]), P[m]["u_full"]).statistic,
+                             spearman_vs_block=stats.spearmanr(t[mech], block[mech]).statistic,
+                             ratio_to_block=gmr, lo=lo, hi=hi))
+        if "bdm" in t:
+            gmr, lo, hi = boot_ratio(np.log(t["bdm"].values / t["plain"].values))
+            rows.append(dict(model=m, mechanism="bdm / plain, sentence", ratio_to_block=gmr, lo=lo, hi=hi))
+    if rows:
+        R = pd.DataFrame(rows)
+        R.to_csv(f"{HERE}/tables/sentence.csv", index=False)
+        print(R.round(3).to_string())
+
+
+if MODELS and MEASURE == "greedy":
+    sentence()

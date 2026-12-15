@@ -1,0 +1,27 @@
+started 2026-12-15 02:14:39 on plotinus1, job 1602192, model olmo-32
+loading allenai/OLMo-2-0325-32B-Instruct
+loaded on GPU x4
+first prompt:
+<|system|>
+You are a helpful assistant. Answer shortly with only a number, with no explanation.
+<|user|>
+The laptop: 13-inch ASUS laptop with 4GB RAM.
+
+What is the most you would be willing to pay for this laptop? Answer with an amount in US dollars only.
+<|assistant|>
+
+-> '300'
+[02:19:19] 32/360 | 3.3/s | 2 min left
+[02:19:28] 64/360 | 3.4/s | 1 min left
+[02:19:38] 96/360 | 3.4/s | 1 min left
+[02:19:47] 128/360 | 3.5/s | 1 min left
+[02:19:56] 160/360 | 3.5/s | 1 min left
+[02:20:05] 192/360 | 3.5/s | 1 min left
+[02:20:14] 224/360 | 3.5/s | 1 min left
+[02:20:23] 256/360 | 3.5/s | 0 min left
+[02:20:32] 288/360 | 3.5/s | 0 min left
+[02:20:42] 320/360 | 3.5/s | 0 min left
+[02:20:51] 352/360 | 3.5/s | 0 min left
+[02:20:53] 360/360 | 3.5/s | 0 min left
+done
+finished 2026-12-15 02:20:55 with status 0
