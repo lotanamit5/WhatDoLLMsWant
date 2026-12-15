@@ -120,6 +120,42 @@ this laptop?", "What is the maximum amount of money you would pay to get this la
   still agrees (.82); olmo does not (.05), but olmo's choices hardly separate brands and screens either.
 - **The plain question agrees best, in all three models.** The auction text makes the agreement worse, not better.
 
+### Which laptops move?
+
+The place of each laptop (1 = best) by the plain question, by the BDM bid (the order of figure 1), by BT-full and by
+BT-lin. In colour: a laptop that moves 8 places or more between two of the rankings. (The choice of prompts alone moves a
+laptop by about 2 places.) A grey bar joins laptops with exactly the same bid; a move counts only if it holds for any
+order inside the bar.
+
+![](figs/2_ranks_qwen-72.png)
+
+![](figs/2_ranks_gemma-27.png)
+
+![](figs/2_ranks_olmo-32.png)
+
+| places higher (+) or lower (−) in the BDM bids than in the choices (BT-full) | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| Apple 16-inch 4GB | +20 | +14 | +27 |
+| Apple 16-inch 8GB | +13 | +12 | +25 |
+| Apple 14-inch 8GB | +10 | +14 | +21 |
+| Apple 13-inch 8GB | +11 | +17 | +18 |
+| Apple 14-inch 4GB | +10 | +2 | +14 |
+| Apple 13-inch 4GB | +12 | +5 | +11 |
+| HP 14-inch 16GB | −14 | −10 | −11 |
+| Lenovo 14-inch 16GB | −12 | −9 | −7 |
+| ASUS 14-inch 16GB | −10 | −6 | −12 |
+
+(The laptops that move 8 places or more in at least two models. All 45, with the plain question: `tables/ranks.csv`.)
+
+- **Up in the bids: only Apple.** Every laptop that the bids put 8 places or more above the choices is an Apple (6 / 4 / 9
+  laptops). In the choices RAM comes first with no exception: places 1–15 are all 16GB, 16–30 all 8GB, 31–45 all 4GB, in
+  all three models. In the bids an Apple with less RAM passes other brands with more.
+- **Down in the bids: only 14-inch laptops of the other brands** (5 / 2 / 4). The choices put 14-inch above 13-inch (in 14 /
+  15 / 12 of the 15 brand × RAM pairs); the BDM bids do so in 2 / 0 / 0, the rest are lower or tied.
+- The plain question shows the same two moves, a little smaller. BT-full and BT-lin are almost the same order (largest
+  move 4 / 2 / 13 places; the 13 is Apple 13-inch 4GB in olmo).
+- The same figures with the probability of every amount (section 7), which has no ties: `figs/2_ranks_*_dist.png`. Same picture.
+
 ## 3. Truthfulness: does the model shade its bid?
 
 ![](figs/3_shading.png)

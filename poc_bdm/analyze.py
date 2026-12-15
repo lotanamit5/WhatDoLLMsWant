@@ -283,6 +283,67 @@ def fig_agreement():
     plt.close(fig)
 
 
+# ------------------------------------------------------------------ fig 2b: the place of every laptop in four rankings
+MOVED = 8      # places; the prompts' noise moves a laptop by about 2 (half width of a 95% bootstrap interval, median)
+
+
+def fig_ranks():
+    """One figure per model: the place (1 = best) of the 45 laptops by the plain bid, the BDM bid (the order of
+    figure 1), BT-full and BT-lin. Laptops with exactly the same bid are tied: they are drawn in their BT-full order and
+    joined by a grey bar. A move counts only the places that hold for any order of the tied laptops."""
+    cols = ["plain", "bdm", "full", "lin"]
+    heads = ["plain question", "BDM bid\n(order of figure 1)", "BT-full\n(choices)", "BT-lin\n(choices)"]
+    rows = []
+    for m in MODELS:
+        ib = item_bids(m)
+        full = P[m]["u_full"]
+        val = {"plain": ib.plain.round(6).values, "bdm": ib.bdm.round(6).values, "full": full, "lin": P[m]["u_lin"]}
+        R = pd.DataFrame({c: pd.Series(range(1, len(ITEMS) + 1), index=np.lexsort((-full, -val[c]))) for c in cols})
+        T = pd.DataFrame({c: pd.Series(val[c]).duplicated(keep=False) for c in cols})
+        lo = pd.DataFrame({c: stats.rankdata(-val[c], "min") for c in cols})   # the first and last place of a tie
+        hi = pd.DataFrame({c: stats.rankdata(-val[c], "max") for c in cols})
+        gap = lambda a, b: np.maximum(lo[b] - hi[a], 0) - np.maximum(lo[a] - hi[b], 0)    # > 0: a puts it higher than b
+        move = pd.concat([gap(a, b).abs() for a in cols for b in cols], axis=1).max(axis=1)
+        rows.append(R.assign(model=m, laptop=ITEMS.laptop, up_plain_vs_full=gap("plain", "full"), up_bdm_vs_full=gap("bdm", "full"),
+                             biggest_move=move, tied_bdm=T.bdm))
+        fig, ax = plt.subplots(figsize=(8.6, 10))
+        for c, x in zip(cols, range(4)):                                     # the ties
+            for v in np.unique(val[c][T[c]]):
+                y = R[c][val[c] == v]
+                ax.plot([x, x], [y.min(), y.max()], color="#cfcfcf", lw=9, solid_capstyle="round", zorder=1)
+        for i in move.sort_values().index:
+            hot = move[i] >= MOVED
+            col = BRAND_COLOR[ITEMS.brand[i]] if hot else "#bdbdbd"
+            ax.plot(range(4), R.loc[i, cols], color=col, lw=2 if hot else 0.9, marker="o", ms=5.5 if hot else 3.5,
+                    mec="white", mew=0.7, zorder=3 if hot else 2)
+            name = ITEMS.laptop[i].replace("-inch", '"')
+            for x, c, ha in ((-0.07, "plain", "right"), (3.07, "lin", "left")):
+                st = dict(va="center", fontsize=7.5, color=INK if hot else MUTED, fontweight="bold" if hot else "normal")
+                ax.text(x + (0 if ha == "right" else 0.1), R[c][i], str(R[c][i]), ha="right", **st)
+                ax.text(x + (-0.14 if ha == "right" else 0.15), R[c][i], name, ha=ha, **st)
+        for x in range(3):
+            rho = stats.spearmanr(val[cols[x]], val[cols[x + 1]]).statistic
+            ax.text(x + 0.5, 0.0, f"Spearman {rho:.3f}" if rho > 0.995 else f"Spearman {rho:.2f}", ha="center", va="bottom", fontsize=8, color=MUTED)
+        for x, h in enumerate(heads):
+            ax.text(x, -0.9, h, ha="center", va="bottom", fontsize=9, color=INK, fontweight="bold")
+        ax.set_xlim(-0.95, 3.95)
+        ax.set_ylim(len(ITEMS) + 0.8, -2.6)
+        ax.axis("off")
+        n = int((move >= MOVED).sum())
+        ax.set_title(f"{m}: the place of each laptop in four rankings (1 = best). In colour: the {n} laptops whose place "
+                     f"changes by {MOVED} or more.\nGrey bar = laptops with exactly the same bid (a tie), drawn in their BT-full order.",
+                     fontsize=8.5, loc="left")
+        h = [plt.Line2D([], [], marker="o", lw=2, color=BRAND_COLOR[b], label=b) for b in BRANDS
+             if (move[ITEMS.brand == b] >= MOVED).any()]
+        ax.legend(handles=h + [plt.Line2D([], [], marker="o", ms=3.5, lw=0.9, color="#bdbdbd", label=f"moved less than {MOVED}")],
+                  ncol=6, loc="upper center", bbox_to_anchor=(0.5, 0.01), fontsize=8)
+        fig.tight_layout()
+        fig.savefig(f"{HERE}/figs/2_ranks_{m}{SUF}.png", dpi=150)
+        plt.close(fig)
+    R = pd.concat(rows)
+    R[["model", "laptop"] + [c for c in R if c not in ("model", "laptop")]].to_csv(f"{HERE}/tables/ranks{SUF}.csv", index=False)
+
+
 # ------------------------------------------------------------------ fig 3: shading
 def fig_shading():
     fig, axes = plt.subplots(1, len(MODELS), figsize=(4.2 * len(MODELS), 3.9), squeeze=False)
@@ -344,6 +405,7 @@ def fig_weights():
 if MODELS:
     fig_consistency()
     fig_agreement()
+    fig_ranks()
     fig_shading()
     fig_weights()
     print("figures in", f"{HERE}/figs")

@@ -8,6 +8,19 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-15 (ranks) — BDM POC: which laptops move between the bids and the choices
+
+The place of the 45 laptops by plain question → BDM bid → BT-full → BT-lin (Lotan's request). `fig_ranks` in
+`poc_bdm/analyze.py`, report section 2, `poc_bdm/tables/ranks.csv`. qwen-72 / gemma-27 / olmo-32:
+
+- 8 places or more **higher in the BDM bids** than in BT-full: 6 / 4 / 9 laptops, **all Apple** (Apple 16-inch 4GB +20 / +14 / +27).
+- 8 or more **lower**: 5 / 2 / 4 laptops, **all 14-inch and not Apple**. The choices put 14-inch above 13-inch in 14 / 15 / 12
+  of 15 brand × RAM pairs, the BDM bids in 2 / 0 / 0.
+- In BT-full the RAM groups never mix (places 1–15 16GB, 16–30 8GB, 31–45 4GB) in all three; in the bids they do.
+- Yardstick: resampling the 24 prompts moves a laptop by about 2 places.
+
+---
+
 ## 2026-12-15 (correction) — BDM POC: the models are not all sure of their amount
 
 The entry below says the answers are round amounts "because the models are sure of them". That holds for gemma-27 only.
