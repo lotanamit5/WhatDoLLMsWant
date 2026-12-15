@@ -191,7 +191,7 @@ share of the whole spread (best level − worst level) can be compared directly,
 The same block of the laptop, asked "What does this laptop typically cost in a store?" (and 3 other wordings:
 the usual retail price / the cost to buy it new / the market price), 24 prompts a laptop.
 
-![](figs/6_price.png)
+![](figs/5_price.png)
 
 | | qwen-72 | gemma-27 | olmo-32 |
 |---|---|---|---|
@@ -203,7 +203,7 @@ the usual retail price / the cost to buy it new / the market price), 24 prompts 
 | Spearman, store price vs BT-full (the choices) | .78 | .86 | .61 |
 
 - **The BDM bid is the model's price belief:** about equal to it and r .93–.98. The plain worth is a little below it
-  (×0.70–0.93), and follows it as closely.
+  (×0.70–0.93), and follows it almost as closely (r .91–.95).
 - **The brand premium comes from there.** The price belief has the largest Apple premium of all (×1.75–1.90; real prices
   ×1.12). The money questions inherit it; the choices do not.
 - So a money question mostly measures what the model thinks a laptop **costs**; the choices measure what it
@@ -211,7 +211,7 @@ the usual retail price / the cost to buy it new / the market price), 24 prompts 
 
 ## 6. A stated range for the random price is a strong anchor
 
-![](figs/5_range.png)
+![](figs/6_range.png)
 
 | | qwen-72 | gemma-27 | olmo-32 |
 |---|---|---|---|
@@ -230,9 +230,21 @@ Greedy gives one round number per prompt, so laptops tie. `collect_dist.py` scor
 log-probability as the whole answer (summed over every way to write the amount in tokens: olmo has tokens of 1–3
 digits), and takes the bid as exp(E[log amount]). Same prompts.
 
-PENDING: qwen-72 and olmo-32 are still running. gemma-27: the grid covers ≥ 98% of the probability in every prompt; the most
-likely amount has 95–99% (median), so the numbers are those of greedy: Spearman with BT-full .94 / .90 / .82 / .88
-(plain / BDM told / rules only / pay your bid), bid / plain ×1.34 / ×1.06 / ×1.08, no ties.
+| greedy → probability of every amount | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| Spearman with BT-full, plain | .90 → .90 | .95 → .94 | .81 → .81 |
+| Spearman with BT-full, BDM told / rules only / pay your bid | .87 / .84 / .84 → .87 / .85 / .86 | .89 / .82 / .85 → .90 / .82 / .88 | .72 / .64 / .66 → .74 / .72 / .72 |
+| bid / plain: BDM told / rules only / pay your bid | ×1.15 / 0.89 / 0.90 → ×1.18 / 0.92 / 0.90 | ×1.34 / 1.06 / 1.07 → ×1.34 / 1.06 / 1.08 | ×1.30 / 1.17 / 1.17 → ×1.32 / 1.18 / 1.17 |
+| variation due to the laptop (BDM) | 86% → 89% | 91% → 93% | 75% → 89% |
+| brand, share of the spread (BDM) | 36% → 34% | 36% → 36% | 45% → 39% |
+| probability of the most likely amount (median over prompts) | 52–66% | 95–100% | 39–44% |
+| probability on the 46 amounts (median; lowest prompt) | 100%; 68% | 100%; 98% | 92–96%; 80% |
+
+- **Every finding stays.** No ties any more. Most numbers move by a few points; olmo, the noisiest, gains most (the
+  laptop explains 89% of the variation, not 75%; its auctions agree with the choices at .72–.74, not .64–.72).
+- gemma is almost sure of one round amount; qwen and olmo spread their probability over 2–3 neighbouring amounts. The
+  coarse answers are therefore the models' own, not a side effect of greedy decoding.
+- The figures of sections 1–4 with these bids: `figs/*_dist.png`; the numbers: `tables/numbers_dist.csv`.
 
 ## Table: the bids of qwen-72 per laptop
 

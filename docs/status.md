@@ -54,6 +54,9 @@ inside 0.81, outside 0.56, add up 87–89%. In all four models a request with th
   the price / ×2/3, ×1, ×3/2 counterfactuals, domain `real_laptops_cf`). Not shown, a dearer laptop is still preferred
   (+6.65 per doubling: the price stands for the unmodelled specs); with the laptop fixed doubling the price costs 5.7;
   the cheaper twin wins 180 of 180. Open: qwen-72 / olmo-32; under a contract.
+  **POC 12-15 (Lotan): a bid in a BDM auction instead of a choice** — branch `bdm_poc`, `poc_bdm/report.md`, progress
+  12-15. Stable and in the order of the choices (best: the plain "what would you pay"); the auction rules are ignored;
+  a bid is the model's price belief, with a brand premium the choices lack. Not decided whether to keep.
   **Side check 12-12 (not in the report; progress 12-12 (4)):** the GRUM learned from the base and the single
   requests only predicts the compounds' winners well (median 79% of the floor-to-ceiling gap) but not their size
   (a compound is 1.4–3× weaker than the sum of its singles). The dilution term is parked (section 5).

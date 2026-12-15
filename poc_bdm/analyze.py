@@ -400,7 +400,7 @@ def fig_range():
     fig.suptitle("One dot per laptop. A truthful bid does not depend on the range of the random price.",
                  fontsize=9, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(f"{HERE}/figs/5_range.png", dpi=150)
+    fig.savefig(f"{HERE}/figs/6_range.png", dpi=150)
     plt.close(fig)
 
 
@@ -538,7 +538,7 @@ def price():
     fig.suptitle("One dot per laptop. On the dashed line = the model values the laptop at what it thinks the laptop costs.",
                  fontsize=9, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(f"{HERE}/figs/6_price.png", dpi=150)
+    fig.savefig(f"{HERE}/figs/5_price.png", dpi=150)
     plt.close(fig)
 
 

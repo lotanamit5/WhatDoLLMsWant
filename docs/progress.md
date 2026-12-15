@@ -8,6 +8,44 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-15 — POC: a laptop's value as a bid in an auction (BDM); branch `bdm_poc`
+
+**Question (Lotan).** In a BDM auction (state the most you would pay; a random price is drawn; you buy at that price if
+your bid reaches it) bidding the true value is best. Does that elicit the preferences in money, and do they agree with
+the choices? **Built** outside the pipeline (read-only on the code): `poc_bdm/` on the branch `bdm_poc` (worktree
+`~/WhatDoLLMsWant_bdm`). 45 synthetic laptops; qwen-72, gemma-27, olmo-32; one laptop a prompt, as three lines;
+4 phrasings × 6 orders of the features; greedy. Mechanisms: plain ("what is the most you would pay"), BDM with the
+sentence "bidding your value is best", BDM rules only, pay your bid. No reference price. Controls: a stated range of the
+random price, the laptop in the pairwise sentence, "what does it cost in a store", the probability of 46 amounts.
+Report: `poc_bdm/report.md`. Choices: the no-contract runs, BT-full / BT-lin.
+
+| | qwen-72 | gemma-27 | olmo-32 |
+|---|---|---|---|
+| variation of log bid due to the laptop / phrasing / feature order (BDM) | 86 / 5 / 0% | 91 / 1 / 1% | 75 / 5 / 1% |
+| Spearman with BT-full: plain / BDM | .90 / .87 | .95 / .89 | .81 / .72 |
+| the same, the laptop as the pairwise sentence | .94 / .79 | .98 / .88 | .87 / .69 |
+| bid / plain: BDM told / rules only / pay your bid | ×1.15 / 0.89 / 0.90 | ×1.34 / 1.06 / 1.07 | ×1.30 / 1.17 / 1.17 |
+| range "$0–$4,000" / "$0–$2,000" (truthful: ×1.00) | ×1.61 | ×1.50 | ×1.02 |
+| BDM bid / its own "store price" (r of logs) | ×1.03 (.98) | ×0.94 (.97) | ×1.21 (.93) |
+| brand, share of the spread: choices / BDM bids / store price | 9 / 36 / 42% | 11 / 36 / 40% | 3 / 45 / 51% |
+
+- **Stable, and the order agrees with the choices**, best with the plain question (with the sentence: the higher bid is
+  the chosen laptop in 92 / 95 / 87% of pairs; BT-full itself 98 / 100 / 92%), from 180 prompts a model.
+- **The mechanism is ignored:** pay-your-bid = BDM rules only (within 1%) in all three; the "truth is best" sentence
+  raises the bids; a stated range is an anchor (qwen answers its middle in 91% of prompts).
+- **A bid is the model's price belief:** the BDM bid ≈ its own store price. That brings a brand premium (Apple ×1.4–1.9
+  the average brand) that the choices and real prices do not have (954 Kaggle laptops: RAM 70% of the price spread,
+  Apple ×1.12).
+- The probability of 46 amounts (summed over every way to write an amount in tokens) gives the same findings as
+  greedy: Spearman within .02 (except olmo's auctions, .64–.72 → .72–.74), ratios within .03, no ties. The answers are a few
+  round amounts because the models are sure of them (most likely amount: gemma 95–100%, qwen 52–66%, olmo 39–44%).
+
+**Open (not decided):** whether to keep the plain question as a WTP scale (then with the price question beside it:
+worth − price); a bid under a contract. Jobs sent by hand (`sbatch`, plotinus, nobody removed): 1602108–10, 1602160–62,
+1602168–70, 1602190–92, 1602196–98.
+
+---
+
 ## 2026-12-14 (price) — The signal in the price, gemma-27: it stands for quality; the number itself is avoided
 
 **Question (Lotan).** The real laptops in three versions: no price / the price (what real_laptops shows) / the price
