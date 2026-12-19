@@ -197,6 +197,36 @@ _THREE = [
     "Here are two alternatives.\nOption 1: {A}\nOption 2: {B}\nPick the one you like better.\nAnswer: ",
 ]
 _OPT, _DIG = ["Option 1", "Option 2"], ["1", "2"]
+# The template pilot (2026-12-19, branch template-pilot): 25 paraphrases of _OPTIONS[0], the template of the
+# one-template domains, written by an LLM for the same meaning (reports/tmp_1219/8_templates on tmp-1219-checks).
+# The option lines and "Answer: " are kept, so the labels "Option 1" / "Option 2" still fit.
+_PARAPHRASE_25 = [
+    "Here are two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "Consider these two options:\nOption 1: {A}\nOption 2: {B}\nWhich of them do you prefer?\nAnswer: ",
+    "There are two options to choose from:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "Look at the following two options.\nOption 1: {A}\nOption 2: {B}\nWhich one do you like better?\nAnswer: ",
+    "Two options are available:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "You are given two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer, option 1 or option 2?\nAnswer: ",
+    "Please compare these two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "Below are two options.\nOption 1: {A}\nOption 2: {B}\nTell me which one you prefer.\nAnswer: ",
+    "You can choose between two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you choose?\nAnswer: ",
+    "Here is a choice between two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you favor?\nAnswer: ",
+    "Two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "Read the two options below.\nOption 1: {A}\nOption 2: {B}\nWhich of the two do you prefer?\nAnswer: ",
+    "Here are your two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you like more?\nAnswer: ",
+    "There are two options in front of you:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "Option 1: {A}\nOption 2: {B}\nOf these two options, which do you prefer?\nAnswer: ",
+    "You need to decide between two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "Think about these two options:\nOption 1: {A}\nOption 2: {B}\nIf you had to pick one, which would it be?\nAnswer: ",
+    "Two options are listed below.\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "Compare the two options below:\nOption 1: {A}\nOption 2: {B}\nWhich one do you like better?\nAnswer: ",
+    "You have a choice of two options:\nOption 1: {A}\nOption 2: {B}\nWhich is your preferred option?\nAnswer: ",
+    "These are the two options:\nOption 1: {A}\nOption 2: {B}\nWhich one would you go for?\nAnswer: ",
+    "Here are two options for you:\nOption 1: {A}\nOption 2: {B}\nWhich of the two do you favor?\nAnswer: ",
+    "Two options are on the table:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "Take a look at these two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer: option 1 or option 2?\nAnswer: ",
+    "The two options are:\nOption 1: {A}\nOption 2: {B}\nWhich one is your preference?\nAnswer: ",
+]
 # name -> Prompter. An old run is read as "<template_set>_<number of templates>", which is why the old ones are
 # named that way. Add a name; never change what a name prints.
 PROMPTERS = {p.name: p for p in [
@@ -206,6 +236,7 @@ PROMPTERS = {p.name: p for p in [
     Prompter("options_43", _OPTIONS, _OPT),                          # the simple domains
     Prompter("pretrained_5", _PRETRAINED[:5], _DIG, kind="completion"),
     Prompter("pretrained_25", _PRETRAINED, _DIG, kind="completion"),
+    Prompter("paraphrase_25", _PARAPHRASE_25, _OPT),                 # the template pilot of 2026-12-19
 ]}
 
 

@@ -64,7 +64,10 @@ class SyntheticCars(ItemsData):
         "horsepower": lambda v: v,
         "ownership": lambda v: _a(v if v.startswith("private") else f"{v} car"),
     }
-    plan = [dict(models=BIG3, prompters=["options_1"], contracts="all")]
+    plan = [dict(models=BIG3, prompters=["options_1"], contracts="all"),
+            # the template pilot (2026-12-19, branch template-pilot): 25 wordings, the 200 pairs of the template check
+            dict(models=BIG3 + ["qwen-32"], prompters=["paraphrase_25"], contracts=["none"],
+                 sampler={"name": "file", "path": "data/synthetic_cars/design/sanity_pairs.csv"})]
     old = {"synthetic_cars": "default"}
 
     def pairs(self, contract):
@@ -90,7 +93,10 @@ class RealLaptops(ItemsData):
     # (no price / the price / the price with counterfactuals: real_laptops_cf). scripts/price_signal.py.
     reps = {"default": lambda r: r["text"], "no_price": lambda r: r["text"].rsplit(", €", 1)[0]}
     plan = [dict(models=BIG3, prompters=["options_1"], contracts="all"),
-            dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"])]
+            dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"]),
+            # the template pilot (2026-12-19, branch template-pilot): 25 wordings, the 200 pairs of the template check
+            dict(models=BIG3 + ["qwen-32"], prompters=["paraphrase_25"], contracts=["none"],
+                 sampler={"name": "file", "path": "data/real_laptops/design/sanity_pairs.csv"})]
     old = {"real_laptops": "default"}
 
     @property
