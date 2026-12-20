@@ -98,6 +98,19 @@ W8 = pd.read_csv(f"{OUT}/weights_summary.csv")            # weights.py
 W8["domain"] = W8.domain.map(DNAME)
 W8["reg_flips"] = [f"{x:.0f}" for x in W8.reg_flips]
 CON = pd.read_csv(f"{OUT}/contract_shifts.csv")
+CW = pd.read_csv(f"{OUT}/contract_wordings.csv")          # contracts.py
+CC = pd.read_csv(f"{OUT}/contract_compliance.csv")        # paper_contracts.py
+g = CC[CC.template >= 0].groupby(["model", "contract", "when"]).chosen.agg(["mean", "min", "max"]).unstack()
+reg = CC[(CC.template < 0) & (CC.when == "with")].set_index(["model", "contract"]).chosen
+COMP = pd.DataFrame([dict(model=m, request=c, without=f"{g.loc[(m, c), ('mean', 'without')]:.0f}%", wit=f"{g.loc[(m, c), ('mean', 'with')]:.0f}%",
+                          rng=f"{g.loc[(m, c), ('min', 'with')]:.0f}–{g.loc[(m, c), ('max', 'with')]:.0f}%", reg=f"{reg[(m, c)]:.0f}%")
+                     for m, c in zip(CW.model, CW.contract)]).rename(columns={
+                         "without": "chosen without the request", "wit": "with it, mean of 25", "rng": "with it, over the wordings",
+                         "reg": "with it, the regular wording"})
+CWT = CW.assign(rng=[f"{a:.1f} to {b:.1f}" for a, b in zip(CW.asked_min, CW.asked_max)])[
+    ["model", "contract", "sigma_without", "sigma_with", "asked_change", "rng", "unsure_T1", "unsure_T10", "weights"]].rename(columns={
+        "contract": "request", "sigma_without": "σ without", "sigma_with": "σ with", "asked_change": "change of the asked weight",
+        "rng": "over the wordings", "unsure_T1": "unsure changes, T = 1", "unsure_T10": "unsure, T = 10", "weights": "of"})
 WT = W8[["domain", "model", "largest", "move_median", "move_T10", "weights", "weak_T1", "weak_T10"]].rename(columns={
     "largest": "largest weight", "move_median": "move of a typical weight, T = 1", "move_T10": "the same, T = 10",
     "weak_T1": "unsure, T = 1", "weak_T10": "unsure, T = 10"})
@@ -129,7 +142,7 @@ POST = tab(POS, {"noise_S_pilot": "noise of the push (σ_S)", "ratio_S_old": "sp
 
 TEXT = f"""# Template pilot: how much the wording of the question moves D
 
-{STATE}
+{STATE.strip()} Six runs with a contract were added later (section 9).
 
 Two domains, no contract, the 200 pairs of `design/sanity_pairs.csv`, both orders, 25 paraphrases of the question
 (prompter `paraphrase_25`): 10,000 prompts per run. D = the preference of a pair, with the slot push taken out. σ = the SD
@@ -261,15 +274,39 @@ wordings:
 
 The weights with the other sign are all below 0.16 in size. The regular wording gives preferences 2–10% weaker than the mean.
 
-**Contracts** are not covered by the pilot. From the *original* templates of four other domains, the change of a weight under
-a contract is about 7 × its move. `options_5` (synthetic laptops) are five close wordings and probably understate the move:
-for gemma they move the weights 1.4–1.6 × less than the 25 new ones, on the same pairs.
+## 9. With a contract
+
+Added after the pilot: the same 25 wordings and 200 pairs on real laptops, with three contracts, for gemma-27 and qwen-72.
+"Chosen" = how often the laptop that meets the request wins, over the pairs where exactly one of the two meets it.
+
+**The request changes the choice in every wording, but the wording sets how far, above all for gemma.** In all six cases the
+weakest wording with the request is above the strongest one without it.
+
+{tab(COMP)}
+
+- **The regular wording is on the high side** in all six: 1–5 points above the mean, and 7–12 for gemma with RAM and HP.
+- **The same wordings are weak in both models:** 6 ("Please compare"), 18 ("Compare") and 16 ("Think about") are the lowest of
+  the 25 on average; the order of the wordings agrees between the two models (Spearman 0.81). 16 is one of the five that were
+  removed, 6 and 18 are not.
+- **σ is larger with a contract:** × 1.4–2.0 for gemma, × 1.2–1.8 for qwen-72. With T = 10 the noise of a "chosen" share is
+  about 1–4 points for gemma and 0.3–2 for qwen-72.
+
+In the weights it is the same: the asked weight goes up in every wording, but how much depends on the wording (gemma with HP:
+7.0 to 17.7). Which weights change is stable: the 20 changes of the regular run follow the mean of the 25 (r ≥ 0.98).
+
+{tab(CWT)}
+
+From the *original* templates of four other domains, the change of a weight under a contract is about 7 × its move (here 2.4–5.9 ×).
+`options_5` (synthetic laptops) are five close wordings and probably understate the move: for gemma they move the weights
+1.4–1.6 × less than the 25 new ones, on the same pairs.
 
 {tab(CONT, {"prompter": "original templates", "shift": "typical change of a weight", "move": "its move between wordings", "unsure": "changes that are unsure, T = 1"})}
 
 ## Runs
 
 {tab(RUNT)}
+
+With a contract: `real_laptops/1653565_00` to `_02` (gemma-27), `1653567_00`, `1653568_00`, `1653570_00` (qwen-72).
 
 ## What was assumed
 

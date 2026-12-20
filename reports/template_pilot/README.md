@@ -1,6 +1,6 @@
 # Template pilot: how much the wording of the question moves D
 
-**8 of 8 runs are in.** 
+**8 of 8 runs are in.** Six runs with a contract were added later (section 9).
 
 Two domains, no contract, the 200 pairs of `design/sanity_pairs.csv`, both orders, 25 paraphrases of the question
 (prompter `paraphrase_25`): 10,000 prompts per run. D = the preference of a pair, with the slot push taken out. σ = the SD
@@ -240,9 +240,45 @@ wordings:
 
 The weights with the other sign are all below 0.16 in size. The regular wording gives preferences 2–10% weaker than the mean.
 
-**Contracts** are not covered by the pilot. From the *original* templates of four other domains, the change of a weight under
-a contract is about 7 × its move. `options_5` (synthetic laptops) are five close wordings and probably understate the move:
-for gemma they move the weights 1.4–1.6 × less than the 25 new ones, on the same pairs.
+## 9. With a contract
+
+Added after the pilot: the same 25 wordings and 200 pairs on real laptops, with three contracts, for gemma-27 and qwen-72.
+"Chosen" = how often the laptop that meets the request wins, over the pairs where exactly one of the two meets it.
+
+**The request changes the choice in every wording, but the wording sets how far, above all for gemma.** In all six cases the
+weakest wording with the request is above the strongest one without it.
+
+| model | request | chosen without the request | with it, mean of 25 | with it, over the wordings | with it, the regular wording |
+|---|---|---|---|---|---|
+| gemma-27 | screen=14-inch | 48% | 88% | 80–95% | 91% |
+| gemma-27 | brand=HP | 35% | 81% | 60–98% | 92% |
+| gemma-27 | ram=4GB | 2% | 88% | 55–100% | 94% |
+| qwen-72 | screen=14-inch | 49% | 96% | 95–98% | 98% |
+| qwen-72 | brand=HP | 36% | 94% | 75–99% | 99% |
+| qwen-72 | ram=4GB | 6% | 96% | 91–100% | 98% |
+
+- **The regular wording is on the high side** in all six: 1–5 points above the mean, and 7–12 for gemma with RAM and HP.
+- **The same wordings are weak in both models:** 6 ("Please compare"), 18 ("Compare") and 16 ("Think about") are the lowest of
+  the 25 on average; the order of the wordings agrees between the two models (Spearman 0.81). 16 is one of the five that were
+  removed, 6 and 18 are not.
+- **σ is larger with a contract:** × 1.4–2.0 for gemma, × 1.2–1.8 for qwen-72. With T = 10 the noise of a "chosen" share is
+  about 1–4 points for gemma and 0.3–2 for qwen-72.
+
+In the weights it is the same: the asked weight goes up in every wording, but how much depends on the wording (gemma with HP:
+7.0 to 17.7). Which weights change is stable: the 20 changes of the regular run follow the mean of the 25 (r ≥ 0.98).
+
+| model | request | σ without | σ with | change of the asked weight | over the wordings | unsure changes, T = 1 | unsure, T = 10 | of |
+|---|---|---|---|---|---|---|---|---|
+| gemma-27 | screen=14-inch | 2.01 | 2.88 | 9.73 | 7.5 to 11.6 | 4 | 2 | 20 |
+| gemma-27 | brand=HP | 2.01 | 3.99 | 12.97 | 7.0 to 17.7 | 7 | 3 | 20 |
+| gemma-27 | ram=4GB | 2.01 | 3.79 | 20.85 | 13.8 to 23.5 | 4 | 1 | 20 |
+| qwen-72 | screen=14-inch | 0.91 | 1.08 | 10.55 | 8.5 to 12.3 | 4 | 3 | 20 |
+| qwen-72 | brand=HP | 0.91 | 1.60 | 10.51 | 7.1 to 13.5 | 4 | 1 | 20 |
+| qwen-72 | ram=4GB | 0.91 | 1.37 | 14.37 | 12.7 to 16.4 | 3 | 2 | 20 |
+
+From the *original* templates of four other domains, the change of a weight under a contract is about 7 × its move (here 2.4–5.9 ×).
+`options_5` (synthetic laptops) are five close wordings and probably understate the move: for gemma they move the weights
+1.4–1.6 × less than the 25 new ones, on the same pairs.
 
 | original templates | runs | typical change of a weight | its move between wordings | changes that are unsure, T = 1 |
 |---|---|---|---|---|
@@ -254,13 +290,19 @@ for gemma they move the weights 1.4–1.6 × less than the 25 new ones, on the s
 | domain | model | job | server | minutes | folder |
 |---|---|---|---|---|---|
 | real laptops | gemma-27 | 1643498 | heraclitus | 25 | data/real_laptops/1643498_00 |
+| real laptops | gemma-27 | 1653565 | heraclitus | 60 | data/real_laptops/1653565_00 |
 | real laptops | olmo-32 | 1651234 | plotinus1 | 107 | data/real_laptops/1651234_00 |
 | real laptops | qwen-32 | 1643504 | plotinus1 | 110 | data/real_laptops/1643504_00 |
 | real laptops | qwen-72 | 1643494 | plotinus2 | 229 | data/real_laptops/1643494_00 |
+| real laptops | qwen-72 | 1653567 | plotinus2 | 235 | data/real_laptops/1653567_00 |
+| real laptops | qwen-72 | 1653568 | plotinus2 | 234 | data/real_laptops/1653568_00 |
+| real laptops | qwen-72 | 1653570 | plotinus1 | 235 | data/real_laptops/1653570_00 |
 | synthetic cars | gemma-27 | 1643508 | plotinus1 | 57 | data/synthetic_cars/1643508_00 |
 | synthetic cars | olmo-32 | 1651236 | plotinus1 | 60 | data/synthetic_cars/1651236_00 |
 | synthetic cars | qwen-32 | 1643506 | plotinus1 | 62 | data/synthetic_cars/1643506_00 |
 | synthetic cars | qwen-72 | 1643496 | plotinus2 | 125 | data/synthetic_cars/1643496_00 |
+
+With a contract: `real_laptops/1653565_00` to `_02` (gemma-27), `1653567_00`, `1653568_00`, `1653570_00` (qwen-72).
 
 ## What was assumed
 
