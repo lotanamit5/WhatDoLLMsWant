@@ -8,6 +8,35 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-20 — Why GRUM_1 beats GRUM_L in accuracy: one sum cannot fit every order; the unbalanced test explains part
+
+Lotan (12-15): the mean over the runs leans to the runs with one requirement; is that why GRUM_1 has the higher accuracy?
+Figures C and D of [grum_orders_for_nir.ipynb](../Notebooks/grum_orders_for_nir.ipynb): the lines of figure A on the runs with
+one requirement (C) and with the most requirements (D), on the **training** pairs (the 80%). qwen-72, all the examples,
+accuracy / R², GRUM_1 → GRUM_L (L = the most requirements):
+
+| training pairs | area_rugs (L 5) | office_chairs (3) | real_stocks (4) | synthetic_laptops (3) |
+|---|---|---|---|---|
+| 1 requirement | .945 / .95 → .855 / .81 | .951 / .96 → .908 / .93 | .922 / .79 → .892 / .71 | .944 / .92 → .933 / .88 |
+| the most | .883 / −21.5 → .896 / .68 | .844 / −2.07 → .926 / .77 | .752 / −7.86 → .852 / .51 | .828 / −0.62 → .958 / .88 |
+
+Test accuracy, the mean over the runs against a balanced mean (first inside each order, then over the orders):
+
+| GRUM_1 → GRUM_L | area_rugs | office_chairs | real_stocks | synthetic_laptops |
+|---|---|---|---|---|
+| over the runs (figure A) | .911 → .867 | .925 → .908 | .869 → .871 | .919 → .923 |
+| over the orders (balanced) | .897 → .858 | .901 → .895 | .846 → .865 | .913 → .922 |
+
+- **On one requirement GRUM_L is below GRUM_1 in all four, on the pairs both were trained on.** Training and test are within
+  about 2 points, so it is not overfitting: the same a and B have to serve every order, and the higher orders pull them. GRUM_1 has a
+  free row per single request, so there it is BT-lin itself and cannot be beaten by another GRUM.
+- **On the most requirements GRUM_L wins clearly** in chairs, stocks and laptops (+8 to +13 points), hardly in rugs (+1.3);
+  the R² always. Only 1 or 2 runs there.
+- **The balance matters in part:** with it GRUM_L is ahead in stocks (+1.9) and laptops, about level in chairs (−0.6), and
+  still behind in rugs (−3.9), mostly by the no-contract run (.914 → .696) and the single requests (.939 → .846).
+
+---
+
 ## 2026-12-15 (price 2) — BT-lin with more of the shown features: the price slope goes to the one of the fixed laptop
 
 **Question (Lotan).** The price slope of BT-lin mixes the price with the quality the three features miss (12-14

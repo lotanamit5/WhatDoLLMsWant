@@ -70,6 +70,8 @@ more" is not established** (5 of the 9 requests against the taste have only 2–
   [grumish_for_nir.ipynb](../Notebooks/grumish_for_nir.ipynb), figures in `figs/grumish_for_nir/`.
   Also the two figures over four domains, the GRUM by the orders it sees and by how it is trained (progress 12-15),
   [grum_orders_for_nir.ipynb](../Notebooks/grum_orders_for_nir.ipynb), `figs/grum_orders_for_nir/`.
+  Figures C and D there, by order on the training pairs (progress 12-20): GRUM_1 beats GRUM_L on the single requests also in
+  training, so one sum cannot fit every order; the unbalanced test explains only part.
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
   91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
