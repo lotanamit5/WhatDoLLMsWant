@@ -37,6 +37,44 @@ Test accuracy, the mean over the runs against a balanced mean (first inside each
 
 ---
 
+## 2026-12-20 (2) — The GRUM in two stages (the base first, then B): the base is repaired, the contracts pay more
+
+**Idea (Lotan).** The GRUM misses the no-contract run because one `a` serves every run. So: (1) fit `a` on the no-contract
+run only, (2) freeze it and fit `B` on the runs with a contract. Compared on the held-out pairs, all 21 (domain, model)
+pairs, all the training examples; mean over the runs, then over the 21. GRUM, BT-lin, BT-full give the numbers of the
+reports exactly. [grum_two_stage.ipynb](../Notebooks/grum_two_stage.ipynb), `figs/grum_two_stage/`
+(for Nir: `3_three_models.png`, `4_three_models_scatter.png`).
+
+| accuracy / R² | BT-lin | GRUM | two-stage | GRUM_1 | GRUM_2 | two-stage above GRUM (acc, R²) |
+|---|---|---|---|---|---|---|
+| no contract | .902 / .83 | .808 / .54 | .902 / .83 | .902 / .83 | .858 / .70 | 20, 21 of 21 |
+| contracts only | .929 / .89 | .899 / .81 | .886 / .77 | .896 / −.21 | .908 / .53 | 3, 0 of 21 |
+| all the runs | .928 / .89 | .896 / .80 | .887 / .77 | .896 / −.17 | .906 / .54 | 6, 2 of 21 |
+
+| requirements, accuracy / R² | GRUM | two-stage |
+|---|---|---|
+| 1 | .892 / .82 | .869 / .76 |
+| 2 | .909 / .85 | .904 / .84 |
+| 3 | .903 / .78 | .895 / .75 |
+| 4 (rugs, stocks, cars) | .894 / .63 | .879 / .48 |
+| 5 (rugs) | .895 / .72 | .911 / .57 |
+
+- **The base is now BT-lin by construction (+9.4 points), and every contract run but one group pays:** most at 1 requirement
+  (−2.3 points) and in the size of 4–5 (R² −.15). Largest gain of the base: rugs.
+- **The gap to the GRUM of the same (domain, model), mean ± SE over the 21:** no contract +.094 ± .018 / +.30 ± .06, with a
+  contract −.014 ± .003 / −.048 ± .008. The spread (SD) of R²: no contract .28 → .08, with a contract .07 → .10 (the stocks and
+  gemma-27 on rugs and cars fall the most).
+- **The base was not the problem, the sum is.** GRUM_1 fits the runs with 0 and 1 requirement exactly like BT-lin, so one
+  `a` and `B` can serve them all; it breaks only when the compounds join the fit. Freezing `a` moves the misfit from the base
+  to the single requests: `B` has to serve the singles and the compounds, and `a` can no longer take a part.
+- Best by domain: no gain in accuracy over all the runs in stocks (−2.4 to −3.9 points) and gemma-27 (below the GRUM in all
+  6 domains); a small gain in olmo-32 and qwen-32 on rugs and chairs (+.6 to +1.0).
+- **With fewer examples** (qwen-72; rugs, chairs, stocks; the draws of the report) it is at or below the GRUM from 1,000
+  examples on and does not remove the dip; the ridge on B stays the best from 500 on among the GRUMs. Giving the base half of the examples
+  does not help.
+
+---
+
 ## 2026-12-15 (price 2) — BT-lin with more of the shown features: the price slope goes to the one of the fixed laptop
 
 **Question (Lotan).** The price slope of BT-lin mixes the price with the quality the three features miss (12-14

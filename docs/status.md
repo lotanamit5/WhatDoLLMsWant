@@ -72,6 +72,9 @@ more" is not established** (5 of the 9 requests against the taste have only 2–
   [grum_orders_for_nir.ipynb](../Notebooks/grum_orders_for_nir.ipynb), `figs/grum_orders_for_nir/`.
   Figures C and D there, by order on the training pairs (progress 12-20): GRUM_1 beats GRUM_L on the single requests also in
   training, so one sum cannot fit every order; the unbalanced test explains only part.
+  **The GRUM in two stages (12-20, Lotan's idea; progress 12-20 (2)):** `a` from the no-contract run, frozen, then `B`. The base
+  is repaired (accuracy .81 → .90) but the contracts fit worse (.899 → .886, R² .81 → .77): the misfit is the sum of the
+  requirements, not the base. Not in the report; [grum_two_stage.ipynb](../Notebooks/grum_two_stage.ipynb).
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
   91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
