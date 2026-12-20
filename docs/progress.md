@@ -8,6 +8,37 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-20 (3) — A distance between the items in the GRUM: a better fit, and part of the leakage is not leakage
+
+**Question (Lotan).** Is leakage partly an artefact? If items that are further apart are harder to compare, a strong request makes every
+other feature count for less, and the GRUM reads that as leakage. So: D = t / (1 + κ·d), t = the utility gap, one κ per (domain, model), with
+d = Σ_f |gap in utility on f| (Shubatt & Yang 2024) or Tversky's (the weights of the levels that differ, the worst level = 0). The "1 +" is ours.
+Exploratory, existing data only, on the branch `tmp-1219-links` (not merged): `reports/tmp_1219_links/distance/README.md`.
+
+Held-out pairs, accuracy / R², the mean over the runs and then over the 21 (domain, model) pairs (`models_vs_btfull.png`):
+
+| | GRUM | + Tversky | + Shubatt & Yang | BT-full |
+|---|---|---|---|---|
+| all the runs | .896 / .80 | .917 / .88 | .925 / .89 | .937 / .91 |
+| no contract | .808 / .54 | .846 / .68 | .863 / .74 | .932 / .88 |
+| contracts only | .899 / .81 | .920 / .88 | .928 / .90 | .938 / .91 |
+| above BT-full (acc, R²), of 21 | 0, 0 | 2, 5 | 7, 7 | |
+
+- **It helps the base and the contracts together,** unlike the two stages of (2). The no-contract run is still the worst.
+- **BT-full is no ceiling for a distance:** it is the best model of the form D = u(a) − u(b), and a distance is not of that form.
+- **Part of the leakage is false.** Data made by Shubatt & Yang fitted WITHOUT leakage: the plain GRUM still finds 39% (median, R²) of the
+  leakage it finds in the real data; cars 71–81%, real laptops 9–47%. A simple cap on D does nearly the same (35%).
+- **Part is not.** Leakage still cuts the held-out error by 29% inside Shubatt & Yang (30% in the plain GRUM). The common dilution stays: a
+  request makes the other features count 40% less (median; plain GRUM 37%).
+- **Single coefficients depend on the model.** Of the leakage coefficients that are clear in the plain GRUM (95% interval off 0; 17 pairs, no
+  stocks), 63% keep their sign and stay clear, 19% are no longer clear, 18% turn around (one common factor per request taken out; without that
+  58 / 19 / 23%). No requested coefficient changes sign (0 of 190).
+- **Caution:** the size of one coefficient means little under a distance (the scale of the utilities is loosely pinned down).
+
+**Open:** whether the GRUM of the reports should get a distance. Not decided; nothing in `src/` or the reports was changed.
+
+---
+
 ## 2026-12-20 — Why GRUM_1 beats GRUM_L in accuracy: one sum cannot fit every order; the unbalanced test explains part
 
 Lotan (12-15): the mean over the runs leans to the runs with one requirement; is that why GRUM_1 has the higher accuracy?
