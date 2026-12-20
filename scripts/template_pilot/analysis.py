@@ -27,6 +27,7 @@ import subprocess  # noqa: E402
 import sys  # noqa: E402
 import warnings  # noqa: E402
 import zlib  # noqa: E402
+os.environ["NUMPY_MADVISE_HUGEPAGE"] = "0"                 # with it the redo spent 98% of its time in the kernel (12-20)
 from multiprocessing import Pool  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -200,12 +201,13 @@ if __name__ == "__main__":
             ax.plot(TS, r.sigma / np.sqrt(TS), color=COLORS[r.model], lw=2, label=f"{r.model} (sigma {r.sigma:.2f})")
         for lvl, ls in ((0.5, "--"), (0.25, ":")):
             ax.axhline(lvl, color="#52514e", ls=ls, lw=1)
-            ax.text(1, lvl * 0.97, f"{lvl}", va="top", ha="left", color="#52514e", fontsize=8)
+            ax.text(25.4, lvl * 1.02, f"{lvl}", va="bottom", ha="left", color="#52514e", fontsize=8)
         ax.axhline(HW_NOISE / np.sqrt(2), color="#c0392b", lw=1, alpha=0.6)
-        ax.text(1, HW_NOISE / np.sqrt(2) * 0.97, "0.35, assumed before", color="#c0392b", fontsize=8, va="top")
+        ax.text(25.4, HW_NOISE / np.sqrt(2) * 1.02, "0.35", color="#c0392b", fontsize=8, va="bottom")
         ax.set_yscale("log")
         ax.set_yticks([0.2, 0.5, 1, 2], ["0.2", "0.5", "1", "2"])
         ax.minorticks_off()
+        ax.set_xlim(0, 27.5)
         ax.set_xlabel("templates T")
         ax.set_title(DNAME[dom])
         ax.legend(loc="upper right", fontsize=8)

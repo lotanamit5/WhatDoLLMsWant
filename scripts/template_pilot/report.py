@@ -94,6 +94,21 @@ REG = E.dropna(subset=["reg_rms"])[["domain", "model", "sigma", "reg_rms", "reg_
     "reg_same_winner": "same winner"})
 
 
+W8 = pd.read_csv(f"{OUT}/weights_summary.csv")            # weights.py
+W8["domain"] = W8.domain.map(DNAME)
+W8["reg_flips"] = [f"{x:.0f}" for x in W8.reg_flips]
+CON = pd.read_csv(f"{OUT}/contract_shifts.csv")
+WT = W8[["domain", "model", "largest", "move_median", "move_T10", "weights", "weak_T1", "weak_T10"]].rename(columns={
+    "largest": "largest weight", "move_median": "move of a typical weight, T = 1", "move_T10": "the same, T = 10",
+    "weak_T1": "unsure, T = 1", "weak_T10": "unsure, T = 10"})
+BASE = W8.dropna(subset=["reg_r_weights"])[["domain", "model", "reg_same_winner", "reg_r_weights", "reg_diff_median",
+                                            "reg_scale", "reg_flips", "weights"]].rename(columns={
+    "reg_same_winner": "same winner", "reg_r_weights": "r of the weights", "reg_diff_median": "typical difference of a weight",
+    "reg_scale": "strength of D against the mean", "reg_flips": "weights with the other sign", "weights": "of"})
+CONT = CON.groupby("prompter").agg(runs=("shift_median", "size"), shift=("shift_median", "median"),
+                                   move=("move_median", "median"), unsure=("unsure_T1", "median")).reset_index()
+CONT["unsure"] = [f"{100 * x:.0f}%" for x in CONT.unsure]
+
 
 def tab(df, names=None, fmt="{:.2f}"):
     return md_table(df.rename(columns=names or {}), fmt)
@@ -123,9 +138,9 @@ of D over the wordings. Templates are numbered from 0. Scripts: `scripts/templat
 ## Recommendation
 
 **T = 10, the same 10 wordings for every model, drawn once from the 20 that are left after removing five:** 5 and 23 (they
-repeat "option 1 or option 2" in the question) and the choice-framed 8, 16, 20. The noise of the mean D is then 0.24–0.56,
-about 3% of a typical preference. Only gemma on real laptops stays above 0.5 (it needs 13). The 0.25 level is not worth its
-price: 10–51 templates with these wordings.
+repeat "option 1 or option 2" in the question) and the choice-framed 8, 16, 20. The noise of the mean D is then 0.16–0.56,
+2–3% of a typical preference (olmo-32: 6–8%). Only gemma on real laptops stays above 0.5 (it needs 13). The 0.25 level is not worth its
+price: for gemma 31–51 templates, also with these wordings.
 
 If only the winner of a pair matters, T = 5 is enough: the median draw agrees with all 25 on 99% of the pairs.
 
@@ -137,23 +152,25 @@ If only the winner of a pair matters, T = 5 is enough: the median draw agrees wi
 
 ![sigma over sqrt T](sigma_over_sqrtT.png)
 
-The red line is the noise that was assumed until now for a one-template run (0.5 per prompt, 0.35 on D).
+The red line (0.35) is the noise that was assumed until now for a one-template run (0.5 per prompt, 0.35 on D).
 
 ## 1. Template noise
 
-σ is 0.9–2.4 log-odds, so there is no one σ for all models: gemma 1.8–2.0, qwen-72 0.9–1.2, and qwen-32 is different in the
-two domains (1.4 and 2.4). Relative to the size of D it is much more alike: 10–12% of the median |D|, and 17% for qwen-32 on cars.
+σ is 0.5–2.4 log-odds (1 = the odds change by a factor of 2.7), so there is no one σ for all models: gemma 1.8–2.0, qwen-72
+0.9–1.2, olmo-32 0.5–0.6, and qwen-32 is different in the two domains (1.4 and 2.4). Relative to the size of D the order
+turns around: olmo has the smallest σ but also the smallest preferences, so its noise is 18–26% of the median abs(D), against
+10–17% in the other models. So for olmo the fixed levels 0.5 and 0.25 are too easy: 0.5 is a quarter of its typical preference on cars.
 
 ## 2. Agreement
 
-The wordings agree almost fully: mean r = 0.99 in every run, and the worst pair of wordings has r = 0.94. One wording picks
+The wordings agree almost fully: mean r = 0.98–0.99 in every run, and the worst pair of wordings has r = 0.94. One wording picks
 the same winner as the mean of all 25 in 98% of the pairs. The wording changes how strong a preference is, hardly which one it is.
 
 ## 3. Templates far from the rest
 
 **5 and 23** are the two wordings that name the options in the question ("Which do you prefer, option 1 or option 2?").
-They are among the furthest in all six runs, up to 4.8 × the median shift (qwen-32, cars), and they make preferences stronger. The earlier check
-found the same for its template "Do you prefer option 1 or option 2?". Without the two, σ of qwen-32 on cars falls from 2.36
+They are among the furthest in the six gemma and qwen runs (not in olmo), up to 4.8 × the median shift (qwen-32, cars), and
+they make preferences stronger. The earlier check found the same for its template "Do you prefer option 1 or option 2?". Without the two, σ of qwen-32 on cars falls from 2.36
 to 1.38 and its T from 23 to 8. On real laptops, gemma has other far ones too: 18, 19 and 8. A flag = a shift above 2 × the
 median shift of the run.
 
@@ -164,7 +181,7 @@ median shift of the run.
 
 ## 4. How many templates
 
-With all 25 wordings, σ/√T ≤ 0.5 needs 4–23 templates and ≤ 0.25 needs 14–90. Which wordings are used matters as much as how
+With all 25 wordings, σ/√T ≤ 0.5 needs 2–23 templates and ≤ 0.25 needs 5–90. Which wordings are used matters as much as how
 many. *The 20 left* = without 5, 23 and the choice-framed 8, 16, 20.
 
 {tab(NAMED)}
@@ -172,7 +189,7 @@ many. *The 20 left* = without 5, 23 and the choice-framed 8, 16, 20.
 ## 5. Subsampling
 
 200 random draws of T templates. The distance of their mean D from the 25-template mean is what σ/√T predicts (with the
-correction for drawing from 25), so the formula can be trusted. At T = 5 the typical distance is 0.3–0.8. σ itself is
+correction for drawing from 25), so the formula can be trusted. At T = 5 the typical distance is 0.2–0.8. σ itself is
 poorly measured with few templates: with 5, gemma's 2.01 comes out anywhere from 1.1 to 2.7. So keep the σ of this pilot,
 and do not re-estimate it from a 5-template run.
 
@@ -185,8 +202,7 @@ and do not re-estimate it from a 5-template run.
 Templates 8 "Which one do you choose?", 16 "If you had to pick one, which would it be?" and 20 "Which one would you go for?".
 They give the same order (r = 0.99–1.00). The size moves in gemma: choosing gives **weaker** preferences than preferring (by
 1.35 on laptops, 0.77 on cars), and its distance is larger than in 97% (cars) and 99.8% (laptops) of random groups of three
-preference wordings. qwen-32 on laptops is just
-outside the random range too (96%), but with no change in strength on average. The other three runs are inside it.
+preference wordings. qwen-32 on laptops is just outside the random range too (96%), but with no change in strength on average. The other five runs are inside it.
 
 {tab(CHT, {"mean_abs_diff": "distance of D", "base_median": "random groups: median", "base_q95": "random groups: 95%",
            "base_pct": "share of random groups below", "sharper": "change of abs(D), choice − preference", "same_winner": "same winner",
@@ -194,21 +210,23 @@ outside the random range too (96%), but with no change in strength on average. T
 
 ## 7. Tasks 1, 2 and 9 again: which noise for the one-template domains
 
-**The measured σ of each model is the right noise; 0.35 is 2.6–6.7 × too small.** Direct evidence: the regular run of each
+**The measured σ of each model is the right noise; 0.35 is 1.5–6.7 × too small.** Direct evidence: the regular run of each
 domain asks one wording that is not among the 25. On the same 200 pairs its D is this far from the 25-wording mean:
 
 {tab(REG)}
 
-That is σ itself on real laptops and about 0.6 σ on cars; never close to 0.35. And gemma's σ must not be used for the other
-models: it is twice the σ of qwen-72 on laptops.
+That is 0.8–1.1 σ on real laptops and 0.6–0.7 σ on cars. Only for olmo is it near 0.35. And gemma's σ must not be used for
+the other models: on laptops it is 2.2 × the σ of qwen-72 and 3.4 × that of olmo.
 
 **What changes in the tasks of 12-19** (all contracts; σ from the no-contract pilot; qwen-32 has no regular runs here):
 
-- **Cycles (task 1).** Most of the "too many cycles" goes away. On cars the observed share is now at or below what BT + noise
-  gives. On real laptops it is still 1.7–2 × the expected share, with 14 of 54 runs above the 95% interval (50 of 54 with 0.35).
-- **Triangle (task 2).** The misfit stays. The residual is 3–4 × noise instead of 9–20 ×, and 53–66% of the triads are still
+- **Cycles (task 1).** Most of the "too many cycles" goes away. On cars the observed share is now below what BT + noise
+  gives, in all three models. On real laptops it is still 1.6–2 × the expected share, with 20 of 81 runs above the 95%
+  interval (68 of 81 with 0.35).
+- **Triangle (task 2).** The misfit stays. The residual is 2–4 × noise instead of 3–20 ×, and 34–66% of the triads are still
   not exact BT beyond noise. So BT really is not exact, but the old numbers made it look much worse than it is.
-- **Position (task 9).** The slot push still varies between pairs 3–5 × more than noise, instead of 9–16 ×.
+- **Position (task 9).** The slot push still varies between pairs 3–5 × more than noise, instead of 3–16 ×. For olmo nothing
+  changes: its σ_S is 0.33–0.36.
 
 {CYCT}
 
@@ -218,9 +236,36 @@ models: it is twice the σ of qwen-72 on laptops.
 
 {POST}
 
-The test treats the noise of every pair as independent. In fact 12–49% of σ² is one factor per wording (all preferences a bit
-stronger or weaker together), which cannot make a cycle. So the noise that matters for cycles is a little smaller than σ, and
-the real excess of cycles may be a little larger than shown.
+The test treats the noise of every pair as independent. In fact 12–58% of σ² is one factor per wording (all preferences a bit
+stronger or weaker together), which cannot make a cycle. So the noise that matters for cycles is 6–35% smaller than σ (most
+for olmo), and the real excess of cycles may be larger than shown.
+
+## 8. What the wording does to the learned model
+
+The weights of BT are in the units of D, so they can be compared with the noise. BT-lin was fitted once per wording; the
+*move* of a weight is its SD over the wordings, and a weight is *unsure* when it is smaller than twice its move.
+
+**One wording is enough for the large picture; 10 are for the small weights.** The most important feature is the same in all
+25 wordings of all eight runs (RAM; horsepower, for olmo ownership), and none of the 69 weights above 2 ever changes sign.
+With one wording 33 of 176 weights are unsure, with ten 8.
+
+{tab(WT)}
+
+**More pairs do not help.** 35–78% of σ² goes into the weights themselves; with noise that is independent between pairs it
+would be 8–9%. So another wording gives a slightly different model, and only more wordings average it out.
+
+**The existing one-wording runs are valid.** On the same 200 pairs, the regular run (without a contract) against the 25 new
+wordings:
+
+{tab(BASE, fmt="{:.3f}")}
+
+The weights with the other sign are all below 0.16 in size. The regular wording gives preferences 2–10% weaker than the mean.
+
+**Contracts** are not covered by the pilot. From the *original* templates of four other domains, the change of a weight under
+a contract is about 7 × its move. `options_5` (synthetic laptops) are five close wordings and probably understate the move:
+for gemma they move the weights 1.4–1.6 × less than the 25 new ones, on the same pairs.
+
+{tab(CONT, {"prompter": "original templates", "shift": "typical change of a weight", "move": "its move between wordings", "unsure": "changes that are unsure, T = 1"})}
 
 ## Runs
 
