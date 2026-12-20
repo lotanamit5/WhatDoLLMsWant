@@ -41,6 +41,31 @@ gives the same numbers). **Open (Lotan):** make the four a part of the domain re
 
 ---
 
+## 2026-12-15 (2) — Correction: "with the taste keeps more" in `area_rugs` rests partly on requests with 2–10 pairs
+
+Corrects 12-13 (3) and 12-14. "Inside" = the measured pairs whose two items both meet the request. With 2,000 of 65,703
+pairs, 5 of the 13 rug singles have almost none: animal print 2, pink 2, yellow 3, shag 3, industrial 10. All 5 are
+on the "against the taste" side, so their consistency numbers (0.00 to 1.00) are noise and they bias the comparison.
+
+Means over the four models. Fit = section 4 of the report; direct = r of D with and without the request, same pairs:
+
+| area_rugs, inside | against | with |
+|---|---|---|
+| all 13 singles, fit (as reported before) | 0.68 | 0.82 |
+| the 8 singles with 33+ pairs, fit | 0.72 | 0.82 |
+| the same 8, direct | 0.76 | 0.81 (no gap in qwen-32) |
+
+- **The gap is not established:** 4 requests against 4, and it shrinks when measured directly. Polyester (strongly
+  against) keeps the most on the "against" side (0.91 direct), modern (strongly with) the least of all 8 (0.65).
+- **Inside above outside holds:** the 8 singles 0.77 / 0.48 (fit), outside lower in 31 of 32 cells.
+- The chairs by the same bar (33+ pairs, 8 singles): 0.79 / 0.49, so the two domains look the same.
+- The report headline of section 4 is the mean of all singles, also the ones with 2 pairs. Scratch analysis.
+
+**Open.** Show the number of pairs in section 4 of the report, or leave out the singles with too few; more pairs inside
+the small requests, if "with / against" matters.
+
+---
+
 ## 2026-12-15 — The GRUM by the contracts it is trained on, and by how it is trained, four domains in one figure (for Nir)
 
 Two figures (Lotan), rows = accuracy and R², columns = area_rugs, office_chairs, real_stocks, synthetic_laptops; qwen-72,
