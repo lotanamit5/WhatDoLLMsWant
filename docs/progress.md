@@ -8,6 +8,42 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-15 — The GRUM by the contracts it is trained on, and by how it is trained, four domains in one figure (for Nir)
+
+Two figures (Lotan), rows = accuracy and R², columns = area_rugs, office_chairs, real_stocks, synthetic_laptops; qwen-72,
+tested on every run, x = training examples. [grum_orders_for_nir.ipynb](../Notebooks/grum_orders_for_nir.ipynb),
+`figs/grum_orders_for_nir/`. **A:** GRUM_k = fitted only on the runs with at most k requirements. **B:** all the runs, with
+uniform draws / weighted draws / uniform draws and the ridge on B. Dashed: BT-full, BT-lin, BT-base (BT-lin of the
+no-contract run, used for every run). Lotan asked for laptops_45: `real_laptops_45` has no contract runs, so the column is
+`synthetic_laptops` (also 45 laptops); `real_laptops` (60) is computed too.
+
+A, with all the examples each one can see, accuracy / R²:
+
+| | area_rugs | office_chairs | real_stocks | synthetic_laptops | real_laptops |
+|---|---|---|---|---|---|
+| GRUM_0 (= BT-base) | .508 / −0.51 | .625 / −0.30 | .535 / −0.28 | .647 / −0.57 | .575 / −0.25 |
+| GRUM_1 | .911 / −2.43 | .925 / 0.52 | .869 / −0.48 | .919 / 0.67 | .876 / 0.47 |
+| GRUM_2 | .913 / −0.28 | .919 / 0.79 | .876 / 0.49 | .931 / 0.87 | .901 / 0.79 |
+| GRUM_3 | .894 / 0.18 | .908 / 0.89 | .869 / 0.62 | .923 / 0.87 | .908 / 0.84 |
+| GRUM_4 | .880 / 0.71 | – | .871 / 0.69 | – | – |
+| GRUM_5 | .867 / 0.79 | – | – | – | – |
+| BT-lin | .946 / 0.94 | .943 / 0.95 | .893 / 0.79 | .953 / 0.91 | .912 / 0.88 |
+
+- **The single requests teach who wins, the compounds teach by how much.** Nearly all the accuracy is there at GRUM_1;
+  higher orders lower it in rugs and chairs, change it by about a point in stocks and synthetic laptops, and raise it
+  only in real_laptops (.876 → .908). From GRUM_1 on, R² rises with every order (synthetic_laptops: flat from GRUM_2).
+  In rugs and stocks the R² of GRUM_1 is even below GRUM_0: the sum of the singles is far too strong for the compounds.
+- **B: the ridge has no drop at any point, in accuracy or in R², in all five domains.** Without it the accuracy drops only in
+  rugs (200 → 500 examples: uniform .71 → .59, weighted .73 → .62, ridge .71 → .80); the R² collapses with few examples in
+  every domain. The weighted draws do not prevent it. At 100 examples in rugs the ridge is the lowest (.63 against .68).
+- BT-full is an upper bound only with all the examples; before that BT-lin and the GRUM are above it.
+- **The test:** 20% of the item pairs, the same pairs in every run (no pair is in both training and test), all the runs,
+  the plain mean over the runs. It is not balanced: 42–68% of the runs have one requirement and one run has none, so the
+  mean may favour GRUM_1 (Lotan). Next: figures C and D of the notebook, the same lines on the runs with one requirement
+  and on those with the most, on the training pairs; not drawn yet (the rugs are still being computed).
+
+---
+
 ## 2026-12-14 (price) — The signal in the price, gemma-27: it stands for quality; the number itself is avoided
 
 **Question (Lotan).** The real laptops in three versions: no price / the price (what real_laptops shows) / the price
@@ -41,6 +77,95 @@ contract, options_1. Runs 1601966_00 (v1) and 1601964_00 (v3); v2 is 1498398_non
   (−.09 to −.17 R²): the three features miss most of what is shown.
 
 **Open:** the same on qwen-72 / olmo-32 (minutes each); under a contract.
+
+---
+
+## 2026-12-14 (6) — No fit of the project has a regularisation; a ridge on B removes the GRUM's dip
+
+Item 3 of Lotan's list (12-14). **None has one:** the GRUM is `np.linalg.lstsq` (with fewer examples than
+parameters, the min-norm solution, nothing more), BT-lin / BT-full are statsmodels OLS, the GRUMish (12-14 (5))
+only stops at 200 steps. The GRUM's dip sits where the examples ≈ its parameters (rugs 546 → 500 examples, chairs
+308 → 200, stocks 135 → 100): the min-norm fit through the noise (double descent). Options weighed: ridge on a and B;
+**ridge on B only (Lotan: try it)**; group lasso on the blocks of B; B shrunk toward the GRUMish.
+
+Tried: ridge on B only (a free), its size α per draw by 5-fold cross-validation on the drawn training examples
+(squared error, α from 0.01 to 10⁵), refitted on all of them; the same uniform draws as the GRUM. Code and figures:
+[grumish_for_nir.ipynb](../Notebooks/grumish_for_nir.ipynb), `figs/grumish_for_nir/` (with the GRUMish, for Nir).
+qwen-72, the mean over the runs, accuracy (R²), GRUM → GRUM with ridge:
+
+| examples | office_chairs | area_rugs | real_stocks |
+|---|---|---|---|
+| 100 | .68 → .67 (0.06 → 0.10) | .68 → .63 (0.12 → −0.35) | .64 → .73 (−3.08 → 0.30) |
+| 200 | .72 → .76 (−0.38 → 0.49) | .71 → .71 (0.11 → 0.27) | .72 → .80 (−0.41 → 0.51) |
+| 500 | .82 → .84 (0.39 → 0.75) | .59 → .80 (−52.8 → 0.56) | .82 → .83 (0.55 → 0.61) |
+| 1,000 | .87 → .88 (0.85 → 0.85) | .78 → .82 (0.43 → 0.67) | .84 → .85 (0.63 → 0.64) |
+| 2,000 | .89 → .90 (0.88 → 0.88) | .83 → .84 (0.71 → 0.73) | .86 → .86 (0.67 → 0.67) |
+| 5,000 and up | the same (±.001) | the same (±.003) | the same (±.001) |
+
+- The dip is gone in all three; the gain is up to 21 points of accuracy (rugs, 500) and R² −52.8 → 0.56.
+- With many examples the chosen α (0.3–3) is tiny against the data: the same fit as without. So the gap to BT-lin
+  with all the examples (12-14 (2)) is the structure, not overfitting.
+- With 100 examples it is not always better (rugs .68 → .63): 5 folds of 20 examples choose α badly.
+- Against the GRUMish: about the same up to 500 examples, better from 1,000.
+
+---
+
+## 2026-12-14 (5) — The GRUMish of 11-02 back, for any domain: best with few examples, plateaus low
+
+Lotan: bring back the structured GRUM of 11-02 (GRUMish, `Notebooks/GRUMish/`, laptops only) as a class and add it
+to the figures of 12-14 (4). Ported to any domain and fitted on D in one step like the GRUM (11-02 fitted it in two
+steps, on per-run weights). Per feature (shared by its levels): σ (its own old taste flattened), ρ (the push to the
+asked level; a number: ±1 on its slope), κ per (named, other) feature (leakage as shrinkage, multiplied across
+requests), and one λ (the push diluted by λ^(q−1)). 60–70 parameters against 135–546 of the GRUM. Not in it: the
+ideal point (no ordered categories here), the meets-all bonus. Least squares with the exact Jacobian, at most 200
+steps; the same uniform draws as the GRUM. The class and the figures, against the GRUM with and without ridge:
+[grumish_for_nir.ipynb](../Notebooks/grumish_for_nir.ipynb), `figs/grumish_for_nir/` (Lotan: kept to show Nir; not
+in the report). Not in `src/` (read-only).
+
+qwen-72, accuracy, the mean over the runs (BT-lin / GRUM / GRUMish):
+
+| examples | office_chairs | area_rugs | real_stocks |
+|---|---|---|---|
+| 100 | .66 / .68 / **.71** | .64 / .68 / .64 | .69 / .64 / **.72** |
+| 200 | .72 / .72 / **.79** | .70 / .71 / .71 | .71 / .72 / **.78** |
+| 500 | .80 / .82 / **.84** | .77 / .59 / .76 | .79 / .82 / **.83** |
+| 1,000 | **.90** / .87 / .86 | .76 / .78 / **.79** | .85 / .84 / .84 |
+| all | **.94** / .91 / .87 | **.95** / .87 / .81 | **.89** / .87 / .85 |
+
+- With few examples (≤ 500) the GRUMish leads, and it has no dip where the examples ≈ the GRUM's parameters
+  (rugs, 500: .76 against .59).
+- From ~1,000 examples it stops learning: one σ / ρ / κ per feature is too rigid. Worst on the single requests
+  (rugs, all examples: .77 against .85), best on the most requirements (rugs, 5: .90 against .88; λ 0.62–0.71,
+  close to the 0.70 of the laptops of 11-03).
+- Some parameters go wild (κ −92, σ 258) where a feature has almost no base taste (a product with a ≈ 0).
+
+---
+
+## 2026-12-14 (4) — Fig 6 split by the number of requirements: each GRUM is good on the orders it saw
+
+Item 2 of Lotan's list (12-14): the accuracy of fig 6 kept per run, one panel per number of requirements (the mean
+over the panels' runs = the report's numbers exactly). Lines: the four of fig 6, and the GRUM fitted only on the
+runs with 0–1 / 0–2 requirements (Lotan). Side check, scratch scripts; not in the report yet.
+qwen-72, accuracy with all the examples (of each pool), GRUM 0–1 / GRUM 0–2 / GRUM all / BT-lin:
+
+| requirements | office_chairs | area_rugs | real_stocks |
+|---|---|---|---|
+| none | .94 / .85 / .84 / .94 | .91 / .87 / .70 / .91 | .87 / .83 / .86 / .87 |
+| 1 | .95 / .93 / .91 / .95 | .94 / .92 / .85 / .94 | .90 / .89 / .87 / .90 |
+| 2 | .87 / .92 / .91 / .92 | .89 / .94 / .91 / .95 | .87 / .90 / .88 / .90 |
+| 3 | .85 / .91 / .93 / .95 | .87 / .90 / .91 / .95 | .83 / .84 / .86 / .90 |
+| 4 | – | .87 / .89 / .91 / .95 | .75 / .81 / .86 / .85 |
+| 5 | – | .90 / .90 / .88 / .97 | – |
+
+- The GRUM 0–1 is BT-lin itself on the runs with 0–1 requirements (with all the examples): every single request
+  has its own row of B, so nothing is shared. With few examples it is better (rugs, 1 requirement, 1,000
+  examples: .87 against .76): the shared `a` helps.
+- Each GRUM is best on the orders it saw; adding the higher orders to the fit costs the lower ones (rugs, no
+  contract: .91 → .87 → .70). The full GRUM is the best GRUM only on 3+.
+- One order beyond what it saw, by the sum of the rows: 2–7 points below BT-lin of the run itself (0–1 on 2
+  requirements: −4.5 / −6.5 / −2.2; 0–2 on 3: −4.2 / −5.5 / −6.0).
+- In rugs the GRUM falls at ~500 examples (546 parameters; chairs at ~200, 308): the min-norm fit at examples ≈
+  parameters. Item 3 (a regularisation of the GRUM) is next.
 
 ---
 

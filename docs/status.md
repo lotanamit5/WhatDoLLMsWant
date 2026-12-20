@@ -60,8 +60,15 @@ inside 0.81, outside 0.56, add up 87–89%. In all four models a request with th
   **Lotan's list of 12-14 for the report, one item at a time:** (1) fig 6 with a GRUM learned from 0–2
   requirements only and a floor (BT-lin of the no-contract run) - checked, **not added for now**; for Nir: the
   GRUM 0–2 picks the winner better (+0.5 to +4.6 points) but the size of the 3+ compounds is far off (R² to
-  −7.85 at 5 requirements; progress 12-14 (3)). Next: (2) accuracy by the number of requirements, (3) a
-  regularisation of the GRUM.
+  −7.85 at 5 requirements; progress 12-14 (3)). (2) fig 6 split by the number of requirements, with GRUMs learned
+  from 0–1 / 0–2 only (progress 12-14 (4)) - checked, not added yet. (3) no fit has a regularisation; a ridge on B
+  (α by cross-validation) removes the GRUM's dip and is the same fit with many examples (progress 12-14 (6)) -
+  **open: Lotan to decide whether it replaces the GRUM in fig 6.** The GRUMish of 11-02 is back as a class for any
+  domain (12-14 (5)): best with ≤ 200 examples, plateaus 2–6 points lower.
+  **For the next meeting with Nir:** the GRUM 0–2 (12-14 (3)) and the GRUM / ridge / GRUMish comparison,
+  [grumish_for_nir.ipynb](../Notebooks/grumish_for_nir.ipynb), figures in `figs/grumish_for_nir/`.
+  Also the two figures over four domains, the GRUM by the orders it sees and by how it is trained (progress 12-15),
+  [grum_orders_for_nir.ipynb](../Notebooks/grum_orders_for_nir.ipynb), `figs/grum_orders_for_nir/`.
   **Report section 7 (12-12, Lotan): sharpness, agreement between templates, pairs-contradictions (fitted and on
   held-out pairs), cycles** in all 17 reports (progress 12-12 (5)–(7)). Cycles at most 3.4% in any run; test accuracy
   91–95%, about 1 point below the fitted pairs. Section 1 got a figure (12-13 (5)): under a contract the slot bias
