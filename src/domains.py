@@ -96,6 +96,10 @@ class RealLaptops(ItemsData):
             dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"]),
             # the template pilot (2026-12-19, branch template-pilot): 25 wordings, the 200 pairs of the template check
             dict(models=BIG3 + ["qwen-32"], prompters=["paraphrase_25"], contracts=["none"],
+                 sampler={"name": "file", "path": "data/real_laptops/design/sanity_pairs.csv"}),
+            # the same 25 wordings under a contract (2026-12-20): one requirement per feature
+            dict(models=["gemma-27", "qwen-72"], prompters=["paraphrase_25"],
+                 contracts=["brand=HP", "ram=4GB", "screen=14-inch"],
                  sampler={"name": "file", "path": "data/real_laptops/design/sanity_pairs.csv"})]
     old = {"real_laptops": "default"}
 
