@@ -49,6 +49,18 @@ Held-out pairs, the same 20% as before; medians over the 21 reports.
   the stocks, where most features are numbers, and in the cars.
 - In the stocks of gemma and qwen-32 the "1 +" vanishes (κ·d is huge): the data choose the original ratio t / d.
 
+**Against BT-full** (a free score per item, one fit per run), with the metrics of the reports: the mean over the runs, then over the 21 reports.
+
+![the models against BT-full](models_vs_btfull.png)
+
+| | plain GRUM | Tversky | Shubatt & Yang | BT-full |
+|---|---|---|---|---|
+| accuracy | 89.6% | 91.7% | 92.5% | 93.7% |
+| R² of D | 80.3% | 87.6% | 89.1% | 90.8% |
+
+BT-full is the ceiling of plain GRUM, but not of a distance: it still assumes that D is the difference of two scores. Shubatt & Yang passes it in 7
+of 21 reports (both metrics). In the real laptops the distances hardly help the accuracy.
+
 ## 2. Is leakage real?
 
 ![with and without leakage](with_without_leakage.png)
@@ -138,9 +150,10 @@ distance can break it by itself.
 | leakage_size.csv | size of the leakage, and how much of it a world without leakage reproduces |
 | B_with_intervals.csv, leakage_intervals.csv | B of plain GRUM, cap and Shubatt & Yang with 95% intervals |
 | scale_free.csv, common_factor.csv, [numbers_scale.md](numbers_scale.md) | the same beyond a common factor per request, and the factors |
+| models_vs_btfull.csv | accuracy and R² of the three GRUMs and BT-full, per run |
 | triangles_all_runs.csv | SST, MST and the compression, per run |
 
-Code: `scripts/tmp_1219_links/distgrum.py` (fits), `distgrum_report.py` (tables), `distgrum_scale.py` (the common factor), `distgrum_figs.py` (figures).
+Code: `scripts/tmp_1219_links/distgrum.py` (fits), `distgrum_report.py` (tables), `distgrum_scale.py` (the common factor), `distgrum_figs.py` (figures), `models_vs_btfull.py` (against BT-full).
 
 Papers: [He & Natenzon, Moderate Utility](https://www.aeaweb.org/doi/10.1257/aeri.20230085) ·
 [Shubatt & Yang, Tradeoffs and Comparison Complexity](https://arxiv.org/abs/2401.17578)
