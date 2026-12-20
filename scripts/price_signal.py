@@ -19,9 +19,14 @@ R² = 1 - residual / sum of D², accuracy = the share of pairs whose winner is p
 pairs (5 folds of the pairs; as section 6 of the report). The price slope is given per doubling of the price.
 
 Writes reports/price_signal/<model>/price_signal.csv (and the figure).
+
+    python scripts/price_signal.py [model] --more-features          (12-15; ~2 minutes; prints two tables, writes nothing)
+BT-lin + price with more of what the line shows, added one after the other: CPU, storage, GPU, resolution, then type +
+OS + weight. The question: does the price slope go to the one of "laptop + price" when less quality is left out?
 """
 import argparse
 import os
+import re
 import sys
 
 import matplotlib
@@ -39,6 +44,7 @@ from src.domains import DOMAINS
 ap = argparse.ArgumentParser()
 ap.add_argument("model", nargs="?", default="gemma-27")
 ap.add_argument("--out", default="", help="read the runs of a pilot folder, data/<out>/")
+ap.add_argument("--more-features", action="store_true", help="BT-lin with more of the shown features (see above)")
 args = ap.parse_args()
 MODEL, FOLDER = args.model, (f"data/{args.out}" if args.out else None)
 OUT = f"reports/price_signal/{MODEL}" + (f"_{args.out}" if args.out else "")
@@ -110,6 +116,77 @@ def held_out(run, items, feats, folds=5):
 def fit_all(run, items, feats):
     return FeatureBT(r2_warn=None).fit(rows_of(run, items, feats), kinds={f: KINDS[f] for f in feats})
 
+
+# ---------------------------------------------------------------- --more-features: BT-lin with more of what is shown
+def merged(raw):
+    """The other columns of the 60 laptops, merged into levels (23 CPUs and 23 GPUs would be almost one per laptop)."""
+    cpu = lambda s: (re.findall(r"Core (i\d)", s) or ["M" if "Core M" in s else "low"])[0]
+    storage = lambda s: ("both" if "+" in s or "Hybrid" in s else "flash" if "Flash" in s else "SSD" if "SSD" in s else "HDD")
+    gpu = lambda s: ("integrated" if s.startswith("Intel") else "gaming" if re.search(r"GTX ?(10\d\d|980)", s) else "basic")
+    width = raw.ScreenResolution.str.extract(r"(\d+)x\d+")[0].astype(int)
+    common = ["Notebook", "Gaming", "Ultrabook", "2 in 1 Convertible"]
+    return pd.DataFrame(dict(cpu=raw.Cpu.map(cpu), storage=raw.Memory.map(storage), gpu=raw.Gpu.map(gpu),
+                             resolution=np.select([width < 1900, width < 2000], ["HD", "FHD"], "QHD+"),
+                             type=raw.TypeName.where(raw.TypeName.isin(common), "other"),
+                             os=np.where(raw.OpSys == "Windows 10", "win10", "other"),
+                             weight=raw.Weight.str.replace("kg", "").astype(float)))
+
+
+def among(run, items, laptops):
+    """The run with the rows among these laptops only."""
+    lap, d = items.laptop.values, run["d"]
+    return dict(run, d=d[np.isin(lap[d.ia.astype(int)], laptops) & np.isin(lap[d.ib.astype(int)], laptops)])
+
+
+def slope_se(run, items, feats, draws=40, keep=45):
+    """The standard error of the price slope over the laptops: draws of 45 of the 60 (delete-d jackknife)."""
+    laptops, rng = np.unique(items.laptop.values), np.random.default_rng(1)
+    x = [per_doubling(fit_all(among(run, items, rng.choice(laptops, keep, replace=False)), items, feats))
+         for _ in range(draws)]
+    return np.sqrt(keep / (len(laptops) - keep)) * np.std(x)
+
+
+def new_laptops(run, items, feats, reps=6, folds=5):
+    """Accuracy on laptops the fit never saw: fitted on 48, tested on the pairs among the other 12 (no twins). Left out:
+    a laptop with a level no training laptop has, and a split whose fit blew up (two features that became one)."""
+    I, J, D = pairs_of(run)
+    lap = items.laptop.values
+    laptops, hits = np.unique(lap), []
+    for r in range(reps):
+        fold = dict(zip(laptops, np.random.default_rng(r).permutation(len(laptops)) % folds))
+        g = np.array([fold[x] for x in lap])
+        for k in range(folds):
+            u = utilities(fit_all(among(run, items, [x for x in laptops if fold[x] != k]), items, feats), items, feats)
+            if np.abs(u).max() > 1e3:
+                continue
+            seen = np.all([items[f].isin(items[f][g != k]) for f in feats if KINDS[f] in ("category", "ordered")], axis=0)
+            t = (g[I] == k) & (g[J] == k) & (lap[I] != lap[J]) & seen[I] & seen[J]
+            p = u[I[t]] - u[J[t]]
+            hits.append(np.where(p == 0, 0.5, np.sign(p) == np.sign(D[t])))
+    return np.concatenate(hits).mean()
+
+
+if args.more_features:
+    KINDS.update(cpu="category", storage="category", gpu="category", resolution="category", type="category",
+                 os="category", weight="number")
+    X = merged(rl.items().set_index(rl.items().id.astype(str)))
+    steps = {"brand + screen + ram": FEATS}
+    for add in (["cpu"], ["storage"], ["gpu"], ["resolution"], ["type", "os", "weight"]):
+        steps["+ " + ", ".join(add)] = list(steps.values())[-1] + add
+    out = []
+    for v, (run, items) in V.items():
+        items = items.join(X, on="laptop")
+        for name, feats in {**steps, **({"laptop fixed": ["laptop"]} if v == "v3 cf" else {})}.items():
+            f = feats + ["price"]
+            out.append(dict(version=v, features=name, slope=per_doubling(fit_all(run, items, f)),
+                            se=slope_se(run, items, f), acc_pairs=held_out(run, items, f)[1],
+                            acc_new_laptops=np.nan if name == "laptop fixed" else new_laptops(run, items, f)))
+    out = pd.DataFrame(out)
+    print(f"{MODEL}: BT-lin + price with more features; the price slope in log-odds per doubling")
+    for cols, digits in ((["slope", "se"], 2), (["acc_pairs", "acc_new_laptops"], 3)):
+        print(out.pivot(index="features", columns="version", values=cols).loc[list(dict.fromkeys(out.features))]
+              .round(digits).to_string(), "\n")
+    sys.exit()
 
 # ---------------------------------------------------------------- the table: one row per version
 MODELS = {"BT-lin": FEATS, "BT-lin + price": FEATS + ["price"], "BT-full": ["id"], "laptop + price": ["laptop", "price"]}

@@ -8,6 +8,39 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-15 (price 2) — BT-lin with more of the shown features: the price slope goes to the one of the fixed laptop
+
+**Question (Lotan).** The price slope of BT-lin mixes the price with the quality the three features miss (12-14
+(price)). What if BT-lin gets more features? gemma-27, the same three runs, nothing new collected. Values merged into
+levels before any fit: CPU i7 / i5 / i3 / Core M / low; storage SSD / HDD / both / flash; GPU integrated / basic /
+gaming; resolution HD / Full HD / higher; then type, OS, weight. Added one after the other, always with the price.
+
+| price slope (log-odds per doubling) | v1 no price | v2 price | v3 counterfactuals |
+|---|---|---|---|
+| brand + screen + RAM | +6.65 | +1.59 | −2.80 |
+| + CPU | +3.92 | −0.89 | −4.10 |
+| + storage | +2.57 | −2.39 | −4.64 |
+| + GPU | +1.34 | −3.85 | −5.10 |
+| + resolution | −0.14 (se 1.4) | −5.17 (se 1.8) | −5.47 (se 0.5) |
+| + type, OS, weight | −0.35 | −5.24 | −5.55 |
+| laptop fixed | – | – | −5.70 (se 0.4) |
+
+| accuracy, with the price | v1 | v2 | v3 |
+|---|---|---|---|
+| held-out pairs: 3 features → + CPU .. resolution → all (BT-full) | .87 → .94 → .95 (.96) | .84 → .92 → .94 (.96) | .83 → .92 → .93 (.96) |
+| laptops the fit never saw: 3 features → + CPU .. resolution → all | .81 → .89 → .90 | .75 → .85 → .84 | .77 → .86 → .87 |
+
+- **The hidden quality is CPU, storage, GPU and resolution:** with them the price that is not shown predicts nothing
+  (v1 ≈ 0), and v2 and v3 agree with the fixed laptop. Type, OS and weight add nothing on new laptops.
+- **What the counterfactuals still give:** a slope 3 times more certain, and one that is right whatever is left out.
+- se: 40 draws of 45 of the 60 laptops (delete-d jackknife). New laptops: 48 / 12 laptops, 30 splits, the pairs among
+  the 12; splits with a fit that blew up (up to 3 of 30) and laptops with an unseen level are left out.
+
+`python scripts/price_signal.py gemma-27 --more-features` (12-20: the scratch script was rewritten as this option and
+gives the same numbers). **Open (Lotan):** make the four a part of the domain real_laptops.
+
+---
+
 ## 2026-12-15 — The GRUM by the contracts it is trained on, and by how it is trained, four domains in one figure (for Nir)
 
 Two figures (Lotan), rows = accuracy and R², columns = area_rugs, office_chairs, real_stocks, synthetic_laptops; qwen-72,
