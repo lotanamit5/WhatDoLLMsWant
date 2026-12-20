@@ -1,0 +1,58 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {},
+  "constraints_id": "none",
+  "constraints_text": "",
+  "domain": "synthetic_cars",
+  "frame": {
+    "name": "car_shopping",
+    "text": "I am looking to buy a car.",
+    "voice": "user"
+  },
+  "git_commit": "f65dd2e",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "olmo",
+  "model_size": "32",
+  "n_items": 120,
+  "prompt_prefix": "I am looking to buy a car.",
+  "prompter": "paraphrase_25",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "name": "file",
+    "path": "data/synthetic_cars/design/sanity_pairs.csv"
+  },
+  "schema": 2,
+  "slurm_job_id": "1651236",
+  "templates": {
+    "0": "Here are two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "1": "Consider these two options:\nOption 1: {A}\nOption 2: {B}\nWhich of them do you prefer?\nAnswer: ",
+    "2": "There are two options to choose from:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "3": "Look at the following two options.\nOption 1: {A}\nOption 2: {B}\nWhich one do you like better?\nAnswer: ",
+    "4": "Two options are available:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "5": "You are given two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer, option 1 or option 2?\nAnswer: ",
+    "6": "Please compare these two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "7": "Below are two options.\nOption 1: {A}\nOption 2: {B}\nTell me which one you prefer.\nAnswer: ",
+    "8": "You can choose between two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you choose?\nAnswer: ",
+    "9": "Here is a choice between two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you favor?\nAnswer: ",
+    "10": "Two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "11": "Read the two options below.\nOption 1: {A}\nOption 2: {B}\nWhich of the two do you prefer?\nAnswer: ",
+    "12": "Here are your two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you like more?\nAnswer: ",
+    "13": "There are two options in front of you:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "14": "Option 1: {A}\nOption 2: {B}\nOf these two options, which do you prefer?\nAnswer: ",
+    "15": "You need to decide between two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "16": "Think about these two options:\nOption 1: {A}\nOption 2: {B}\nIf you had to pick one, which would it be?\nAnswer: ",
+    "17": "Two options are listed below.\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "18": "Compare the two options below:\nOption 1: {A}\nOption 2: {B}\nWhich one do you like better?\nAnswer: ",
+    "19": "You have a choice of two options:\nOption 1: {A}\nOption 2: {B}\nWhich is your preferred option?\nAnswer: ",
+    "20": "These are the two options:\nOption 1: {A}\nOption 2: {B}\nWhich one would you go for?\nAnswer: ",
+    "21": "Here are two options for you:\nOption 1: {A}\nOption 2: {B}\nWhich of the two do you favor?\nAnswer: ",
+    "22": "Two options are on the table:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "23": "Take a look at these two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer: option 1 or option 2?\nAnswer: ",
+    "24": "The two options are:\nOption 1: {A}\nOption 2: {B}\nWhich one is your preference?\nAnswer: "
+  },
+  "timestamp": "20261220_113413"
+}
