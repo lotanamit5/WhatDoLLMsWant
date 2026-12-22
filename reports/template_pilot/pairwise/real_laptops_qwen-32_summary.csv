@@ -1,0 +1,4 @@
+domain,model,measure,mean,min,farthest_pair,pairs,weights,left_out_mean,left_out_max
+real_laptops,qwen-32,"same direction, %",98.65401388446955,94.73684210526315,8 and 18,200,20,8.016666666666667,16.0
+real_laptops,qwen-32,Pearson of the weights,0.9981745687062873,0.9919149684810926,11 and 23,200,20,,
+real_laptops,qwen-32,Spearman of the weights,0.9913383458646615,0.9714285714285714,5 and 18,200,20,,

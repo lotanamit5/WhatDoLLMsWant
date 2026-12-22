@@ -1,0 +1,4 @@
+domain,model,measure,mean,min,farthest_pair,pairs,weights,left_out_mean,left_out_max
+synthetic_cars,olmo-32,"same direction, %",99.80023734326429,96.73202614379085,6 and 14,200,24,34.91,55.0
+synthetic_cars,olmo-32,Pearson of the weights,0.9886468160755362,0.9554009414732448,8 and 18,200,24,,
+synthetic_cars,olmo-32,Spearman of the weights,0.9828028985507248,0.9382608695652173,6 and 14,200,24,,

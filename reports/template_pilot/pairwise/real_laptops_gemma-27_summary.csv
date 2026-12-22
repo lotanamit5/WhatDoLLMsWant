@@ -1,0 +1,4 @@
+domain,model,measure,mean,min,farthest_pair,pairs,weights,left_out_mean,left_out_max
+real_laptops,gemma-27,"same direction, %",98.66255922565297,94.47236180904522,18 and 19,200,20,2.953333333333333,9.0
+real_laptops,gemma-27,Pearson of the weights,0.9958158104197359,0.9781062381472632,16 and 18,200,20,,
+real_laptops,gemma-27,Spearman of the weights,0.9940150375939847,0.9759398496240601,14 and 18,200,20,,

@@ -1,0 +1,4 @@
+domain,model,measure,mean,min,farthest_pair,pairs,weights,left_out_mean,left_out_max
+synthetic_cars,gemma-27,"same direction, %",98.88655223696885,93.84615384615384,5 and 14,200,24,5.993333333333333,9.0
+synthetic_cars,gemma-27,Pearson of the weights,0.9944200020384598,0.9629203331001597,5 and 14,200,24,,
+synthetic_cars,gemma-27,Spearman of the weights,0.960295652173913,0.8086956521739129,5 and 14,200,24,,

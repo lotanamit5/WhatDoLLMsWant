@@ -1,0 +1,4 @@
+domain,model,measure,mean,min,farthest_pair,pairs,weights,left_out_mean,left_out_max
+real_laptops,olmo-32,"same direction, %",99.80516364728729,98.27586206896551,8 and 23,200,20,18.766666666666666,31.0
+real_laptops,olmo-32,Pearson of the weights,0.9975721866412588,0.989410448646501,15 and 18,200,20,,
+real_laptops,olmo-32,Spearman of the weights,0.9836842105263156,0.9383458646616539,15 and 18,200,20,,

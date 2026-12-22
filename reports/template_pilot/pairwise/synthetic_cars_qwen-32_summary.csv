@@ -1,0 +1,4 @@
+domain,model,measure,mean,min,farthest_pair,pairs,weights,left_out_mean,left_out_max
+synthetic_cars,qwen-32,"same direction, %",98.59409547037666,93.43434343434343,1 and 5,200,24,3.46,8.0
+synthetic_cars,qwen-32,Pearson of the weights,0.9917733507805641,0.9556870022838837,22 and 23,200,24,,
+synthetic_cars,qwen-32,Spearman of the weights,0.9577246376811592,0.8391304347826085,11 and 14,200,24,,
