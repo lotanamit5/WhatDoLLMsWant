@@ -318,6 +318,10 @@ class SyntheticLaptops(ItemsData):
         dict(models=["qwen-32"], prompters=["options_5"], contracts="all"),
         dict(models=QWEN + GEMMA, frames=["bare"], prompters=["options_5"], contracts=["none"]),   # the frame comparison
         dict(models=BASE, prompters=["pretrained_5"], contracts=["none", "screen=14-inch", "ram=8GB", "ram=8GB,screen=14-inch"]),
+        # 12-23, the text-sampling POC (branch text-sampling, --out text_sampling_poc): the logits estimated from text answers
+        dict(models=["olmo-text-32"], prompters=["options_5"], contracts=["none", "screen=14-inch", "ram=8GB", "ram=8GB,screen=14-inch"]),
+        dict(models=["olmo-text-t2-32"], prompters=["options_5"], contracts=["none", "ram=8GB,screen=14-inch"], sampler={"name": "uniform", "n": 100}),
+        dict(models=["qwen-text-0.5"], prompters=["options_5"], contracts=["none"]),      # the pilot
     ]
     old = {"laptops_robustness": "default"}
     old_folders = ["data/laptops_robustness", "data/laptops_robustness_gemma", "data/laptops_olmo",

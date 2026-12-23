@@ -1,12 +1,15 @@
 import os
+import re
+import math
 import torch
 import huggingface_hub
 import torch.nn.functional as F
 
 from dotenv import load_dotenv
+from collections import Counter
 from typing import List
 from abc import ABC, abstractmethod
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 
 class Agent(ABC):
@@ -181,6 +184,134 @@ class PretrainedHFAgent(HFAgent):
         return prompt_scores.tolist()    
 
 
+class TextAgent(Agent):
+    """A model that only gives TEXT, no logits: a closed model. The logits of a pair are ESTIMATED: the same prompt is
+    answered n_samples times, the answers are counted, and
+
+        score_a - score_b = temperature * log( (n_a + 1/2) / (n_b + 1/2) )
+
+    The 1/2 keeps an answer that never came finite; so the difference is never above temperature * log(2 n + 1).
+    With temperature T the model answers with its logits divided by T, which is why T multiplies back.
+    A new closed model writes one method, sample(). scripts/run.py calls query_batch() with many prompts at once,
+    so that an API can answer them in parallel. Every row also keeps the counts: n_a, n_b, n_other (no clear answer)."""
+    n_samples, temperature = 1000, 1.0
+    extra_columns = ["n_a", "n_b", "n_other"]
+
+    def sample(self, prompts: List[str], system: str) -> List[Counter]:
+        """n_samples answers to every prompt, as {text: how many times}."""
+        raise NotImplementedError
+
+    @staticmethod
+    def parse(text, labels):
+        """Which label the answer names: 0, 1 or None. The first "1" / "2" (the last word of a label) that stands
+        alone - "Option 1", "1.", not the 1 of "13-inch" or "16GB"."""
+        keys = [l.split()[-1] for l in labels]
+        m = re.search(rf"(?<![\w.])({'|'.join(map(re.escape, keys))})(?![\w-]|\.\d)", text)
+        return keys.index(m.group(1)) if m else None
+
+    def spec(self):
+        return {"from": "text samples", "n_samples": self.n_samples, "temperature": self.temperature}
+
+    def scores(self, n_a, n_b):
+        a, b = (self.temperature * math.log(n + 0.5) for n in (n_a, n_b))
+        both = max(a, b) + math.log1p(math.exp(-abs(a - b)))
+        return a - both, b - both
+
+    def query_batch(self, prompts, labels, system):
+        """-> one row per prompt: score_a, score_b, and the extra columns."""
+        rows = []
+        for texts in self.sample(prompts, system):
+            n = Counter()
+            for text, k in texts.items():
+                n[self.parse(text, labels)] += k
+            rows.append([*self.scores(n[0], n[1]), n[0], n[1], n[None]])
+        return rows
+
+
+class HFTextAgent(TextAgent, InstructedHFAgent):
+    """An open model asked as if it were closed, to test the estimate against the exact logits (2026-12-23). Each row
+    also has the exact scores of the same prompt (exact_a, exact_b = what InstructedHFAgent.query gives).
+
+    The samples are real, independent samples, made fast: a prompt is read once, all its n next tokens are drawn from
+    that one distribution, and the model goes on only once for every DIFFERENT beginning ("Option", "1", ...)."""
+    extra_columns = TextAgent.extra_columns + ["exact_a", "exact_b"]
+    batch, max_tokens, seed = 64, 12, 0
+
+    def __init__(self, model_id, temperature=1.0):
+        super().__init__(model_id, normalize_pmi=False)
+        self.temperature = temperature
+        if temperature != 1:                   # many different texts: slow, and a side look only
+            self.n_samples = 200
+        self.rng = torch.Generator(device=self.model.device).manual_seed(self.seed)
+        eos = self.model.generation_config.eos_token_id
+        self.eos = set(eos if isinstance(eos, list) else [eos]) | {self.tokenizer.eos_token_id}
+        self.answers = Counter()               # every text of the run so far, for its done.json
+
+    def _ids(self, prompts):
+        return [self.tokenizer(p, add_special_tokens=False)["input_ids"] for p in prompts]
+
+    def _batches(self, ids):
+        """Prompts of the same length go together: no padding, so a batch gives what one prompt at a time gives."""
+        by_len = {}
+        for i, x in enumerate(ids):
+            by_len.setdefault(len(x), []).append(i)
+        for idx in by_len.values():
+            for k in range(0, len(idx), self.batch):
+                part = idx[k:k + self.batch]
+                yield part, torch.tensor([ids[i] for i in part], device=self.model.device)
+
+    def _chat(self, prompts, system):
+        self.system_prompt = system
+        return [self._convert_to_chat_template(p) for p in prompts]
+
+    @torch.no_grad()
+    def exact(self, prompts, labels, system):
+        full = [self._ids([p + l for p in self._chat(prompts, system)]) for l in labels]
+        assert all(x[:-1] == y[:-1] for x, y in zip(*full)), "the labels differ in more than their last token"
+        out = [None] * len(prompts)
+        for part, ids in self._batches([x[:-1] for x in full[0]]):
+            lp = F.log_softmax(self.model(input_ids=ids, use_cache=False, logits_to_keep=1).logits[:, -1].float(), -1)
+            for row, i in enumerate(part):
+                out[i] = [lp[row, full[0][i][-1]].item(), lp[row, full[1][i][-1]].item()]
+        return out
+
+    @torch.no_grad()
+    def sample(self, prompts, system):
+        found = [Counter() for _ in prompts]
+        for part, ids in self._batches(self._ids(self._chat(prompts, system))):
+            out = self.model(input_ids=ids, use_cache=True, logits_to_keep=1)
+            self._grow(out.past_key_values, out.logits[:, -1], [(i, [], self.n_samples) for i in part], found)
+        for texts in found:
+            self.answers.update(texts)
+        return found
+
+    def _grow(self, cache, logits, nodes, found):
+        """nodes: (prompt, the tokens so far, how many samples begin like this). Draw the next token of every sample."""
+        draws = torch.multinomial(torch.softmax(logits.float() / self.temperature, -1), max(n for *_, n in nodes),
+                                  replacement=True, generator=self.rng).tolist()
+        alive = []
+        for row, (i, toks, n) in enumerate(nodes):
+            for tok, k in Counter(draws[row][:n]).items():
+                text = self.tokenizer.decode(toks + ([] if tok in self.eos else [tok]))
+                clear = re.search(r"(?<![\w.])[12]\s*[^\w\s.-]|(?<![\w.])[12]\s*\n", text)     # "Option 1:" - decided
+                if tok in self.eos or clear or len(toks) + 1 == self.max_tokens:
+                    found[i][text] += k
+                else:
+                    alive.append((row, (i, toks + [tok], k)))
+        for j in range(0, len(alive), self.batch):
+            rows, nxt = zip(*alive[j:j + self.batch])
+            at = torch.tensor(rows, device=logits.device)
+            sub = DynamicCache(config=self.model.config)
+            for l, layer in enumerate(cache.layers):
+                sub.update(layer.keys[at], layer.values[at], l)
+            out = self.model(input_ids=torch.tensor([[t[1][-1]] for t in nxt], device=logits.device),
+                             past_key_values=sub, use_cache=True, logits_to_keep=1)
+            self._grow(out.past_key_values, out.logits[:, -1], list(nxt), found)
+
+    def query_batch(self, prompts, labels, system):
+        return [row + ex for row, ex in zip(super().query_batch(prompts, labels, system), self.exact(prompts, labels, system))]
+
+
 qwen2_5_sizes = ['0.5', '7', '32', '72']
 gemma3_sizes = ['1', '4', '12', '27']
 olmo2_sizes = ['1', '7', '13', '32']
@@ -255,6 +386,11 @@ def load_olmo2_pt_agent(model_size: str, labels: list = None):
 # both - so the template set decides them (see PROMPTERS in src/parts.py) rather
 # than being a separate free-floating flag. None keeps each agent class's own default.
 def agent_factory(model_family: str, model_size: str, labels: list = None):
+    if '-text' in model_family:                # "olmo-text-32": olmo-32 answers in text; "olmo-text-t2-32": at temperature 2
+        base, _, t = model_family.partition('-text')
+        model_id = {'qwen': f"Qwen/Qwen2.5-{model_size}B-instruct", 'gemma': f"google/gemma-3-{model_size}b-it",
+                    'olmo': OLMO2_BASE_IDS.get(model_size, '') + "-Instruct"}[base]
+        return HFTextAgent(model_id, temperature=float(t[2:] or 1))
     if model_family == 'qwen':
         return load_qwen2_5_agent(model_size, labels)
     elif model_family == 'gemma':

@@ -68,11 +68,14 @@ class Progress:
     def __init__(self, total, every=60):
         self.total, self.every, self.done, self.t0, self.last = total, every, 0, None, None
 
+    def start(self):
+        if self.t0 is None:
+            self.t0 = self.last = time.time()
+
     def tick(self):
         self.done += 1
+        self.start()
         now = time.time()
-        if self.t0 is None:
-            self.t0 = self.last = now
         if now - self.last >= self.every or self.done == self.total:
             rate = self.done / max(now - self.t0, 1e-9)
             left = f"{(self.total - self.done) / rate / 60:.0f} min left" if self.total else "no end known"
@@ -86,7 +89,7 @@ def n_prompts(run):
     return (sampler.count(data, run["contract"]) or 0) * len(PROMPTERS[run["prompter"]].variants())
 
 
-def write_config(model, run, out_dir):
+def write_config(model, run, out_dir, agent=None):
     """Make the folder of a run and its config.json. A job does this for ALL its runs before it scores the first:
     a run that waits its turn inside a running job is then seen in data/ (as running), and is not sent twice."""
     data, prompter, sampler = DOMAINS[run["domain"]], PROMPTERS[run["prompter"]], make_sampler(run["sampler"])
@@ -105,6 +108,8 @@ def write_config(model, run, out_dir):
         # since 12-22, only when the prompter sets it; missing = the agent's own (HFAgent.SYSTEM_MESSAGE)
         **({"system_messages": {i: prompter.system((i, 0)) for i in range(len(prompter.templates))}}
            if prompter.system((0, 0)) is not None else {}),
+        # since 12-23, only when the scores are estimated from text answers (src/agent.py, TextAgent)
+        **({"answers": agent.spec()} if hasattr(agent, "query_batch") else {}),
         "sampler": sampler.spec(), "n_items": len(data.items()),
         "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
@@ -125,14 +130,17 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
 
     if not dry:
         if not os.path.isdir(out_dir):         # a caller that did not go through run_job
-            write_config(model, run, out_dir)
+            write_config(model, run, out_dir, agent)
         out = open(f"{out_dir}/scores.csv", "w", newline="", encoding="utf-8")
         writer = csv.writer(out)
         writer.writerow(["template_idx", "score_a", "score_b", "label_a", "label_b", "a_id", "b_id"]
-                        + [f"a_{f}" for f in feats] + [f"b_{f}" for f in feats])
+                        + [f"a_{f}" for f in feats] + [f"b_{f}" for f in feats] + getattr(agent, "extra_columns", []))
+        if hasattr(agent, "answers"):
+            agent.answers.clear()
 
     measured, asked, n_rows, flushed = set(), [], 0, time.time()
     while (batch := sampler.next(data, contract, measured)):
+        waiting = {}                           # an agent with query_batch gets the prompts of a batch together
         for x, y in batch:
             for variant in prompter.variants():
                 prompt, labels, a, b = prompter.build(data, rep, frame, contract, items[x], items[y], variant)
@@ -141,6 +149,8 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
                 if dry:
                     if not measured and variant[1] == 0:       # the first pair, once in every template
                         print((f"[system] {system}\n" if system else "") + prompt + "<END>   labels: " + " / ".join(labels) + "\n")
+                elif hasattr(agent, "query_batch"):
+                    waiting.setdefault((system or agent.SYSTEM_MESSAGE, tuple(labels)), []).append((prompt, variant[0], a, b))
                 else:
                     agent.system_prompt = system or agent.SYSTEM_MESSAGE
                     if n_rows == 0:            # the first prompt of a run goes to the log, the rest are muted
@@ -156,6 +166,12 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
                         flushed = time.time()
                 n_rows += 1
             measured.add((x, y))
+        for (system, labels), asks in waiting.items():
+            progress.start()                   # the answers come all at once: the clock starts before them
+            for (_, t, a, b), (score_a, score_b, *extra) in zip(asks, agent.query_batch([q[0] for q in asks], list(labels), system)):
+                writer.writerow([t, repr(score_a), repr(score_b), labels[0], labels[1], a["id"], b["id"]]
+                                + [a[f] for f in feats] + [b[f] for f in feats] + extra)
+                progress.tick()
         if not dry:
             out.flush()
 
@@ -165,6 +181,7 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
     out.close()
     with open(f"{out_dir}/done.json", "w") as f:                      # the end marker
         json.dump({"rows": n_rows, "pairs": len(measured), "prompts_sha256": prompts_hash(asked),
+                   **({"answers": dict(agent.answers.most_common(200))} if hasattr(agent, "answers") else {}),
                    "finished": datetime.now().strftime("%Y%m%d_%H%M%S")}, f, indent=2)
     print(f"Finished: {n_rows} rows on {len(measured)} pairs -> {out_dir}", flush=True)
 
@@ -189,7 +206,7 @@ def run_job(model, runs, out=None, dry=False, agent=None, lock=None):
             for k, run in enumerate(runs)]
     if not dry:
         for run, out_dir in zip(runs, dirs):   # every run of the job is in data/ from now: nobody sends it again
-            write_config(model, run, out_dir)
+            write_config(model, run, out_dir, agent)
     for run, out_dir in zip(runs, dirs):
         run_one(agent, model, run, out_dir, progress, dry)
 

@@ -113,6 +113,11 @@ The frame sentence and the contract sentence are one line before the template, t
   between jobs — only runs inside one job share a loaded model.
   **Not tested yet: it needs two overlapping jobs on one cache before it is trusted.**
 - Job facts (server, speed, exit code, why a job died) belong to the manager, not to the run check.
+- **A second manager since 12-23: `diogenes.py`**, the lab workstation (1 GPU of 96 GB, no SLURM). Run it there:
+  `python scripts/launch.py <domain> dry --server diogenes`, then without `dry`. One model at a time, the longest first,
+  in a background script that goes on after the terminal closes; a second launch waits for the first, and a busy GPU
+  is waited for - nobody's program is stopped. Models up to 32B fit; qwen-72 is refused. `launch.py` picks the manager by
+  `--server`. There is no git on diogenes, so `git_commit` is null in the runs made there.
 
 Server facts the manager has to know (2026-11-13):
 
@@ -171,6 +176,8 @@ Stages 1–4 exist as code, and the pilot launch passed on 2026-12-01 (section 1
 | `scripts/check_runs.py` | the run check, for every domain |
 | `scripts/launch.py` | the plan minus what exists → the run manager |
 | `scripts/managers/newton.py` | the run manager: `launch(runs, mode)` |
+| `scripts/managers/diogenes.py` | the run manager of the lab workstation, the same function (12-23) |
+| `src/agent.py`, `TextAgent` | 12-23, POC on the branch `text-sampling`: a model that gives only text (a closed model). It asks a prompt n times and estimates the logits from the counts. A new closed model writes one method, `sample()`. `HFTextAgent` = an open model asked the same way, with the exact logits beside (`olmo-text-32`; `olmo-text-t2-32` = at temperature 2) |
 | `scripts/job.sh` | the SLURM job the manager sends (environment, logs, model cache) → `scripts/run.py` |
 
 The domains defined, and their old runs as the new code reads them (all prompts rebuilt and compared):
