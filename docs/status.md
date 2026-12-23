@@ -14,6 +14,8 @@
   weights at r ≥ .985; the size of the weights is not recovered (.54–.64). On the way: a run manager for the workstation
   (`launch.py --server diogenes`). Downstream (12-23 (6)): the held-out accuracy of BT / GRUM is as with
   the exact logits (.94) even at 1 answer, the R² is not (.80 at 50 answers, against .94), and the R² seen on the text hides it (.91).
+  **All domains and models, simulated (12-23 (7)):** the same
+  trend; accuracy needs more than 1–10 answers only for the models that hardly choose (qwen-0.5, olmo-1); R² is worse for every gemma and qwen above that size.
   Next: a closed model. Open for Lotan: a fit on the counts, for the size.
 - **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,

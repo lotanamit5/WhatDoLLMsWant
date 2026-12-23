@@ -8,6 +8,30 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-23 (7) — Text against logits on every domain and model (simulated): the trend holds; the outliers are the models that hardly choose (branch `text-sampling`)
+
+Figure 6 of the POC (BT-lin from text against BT-lin from the logits, both tested on the exact logits of the held-out 20%) for 10 settings of 9
+domains and 3–12 instruct models: 61 lines. **The answers are simulated** from the stored logits, every answer clear. Checked in real text only for
+olmo-32 (agrees) and qwen-0.5 (a pilot of 500 prompts: error .084 against .059 expected, 13% unclear answers).
+[text_sampling_all_domains.ipynb](../Notebooks/text_sampling_all_domains.ipynb), `figs/text_sampling_all_domains/` (one figure per domain, and `0_overview`).
+
+- **Accuracy: the trend holds.** Median gap from the logits −0.4 points at 1 answer, −0.1 at 50. Without the two small models, 45 of 55 lines are within 2 points
+  with 1 answer (46 with 50).
+- **R²: the trend holds, but olmo-32 was the easy big model.** Share of the baseline R² at 50 / 1,000 answers: olmo-7/13/32 .71–.85 / .91–.98; every gemma and
+  qwen from 1B up (median |logit| 9–22) .32–.55 / .50–.78. The firmer the model, the lower the share (Spearman −.89).
+
+| outlier | what happens | why |
+|---|---|---|
+| qwen-0.5, olmo-1 | accuracy −18 to −20 (real_laptops_54) and −10 to −18 (cars) at 1 answer, −1 to −3 at 50; R² is easy (.98+ of the baseline at 50) | median \|logit\| 0.4–0.9: almost a coin, one answer says little |
+| gemma-27 on area_rugs | −2.0 at any n (26 contracts, t = −4.6; wool −8.3, yellow −7.5) | a real, small loss that more answers do not repair: the clipped logits change the weights |
+| gemma-1, gemma-27, qwen-72 on the cars; olmo-32, qwen-7, gemma-1 on real_laptops_54 | −3 to −5 at any n; olmo-13 on the cars +3.4 | few test pairs (160–184, one pair = 0.6 points), so mostly not established; on the cars with 28 contracts qwen-72 is +0.8 and gemma-27 −0.4. gemma-27 on the 4 cars contracts is the same in all 4 (−2.3 to −3.3) |
+
+The low accuracy on the books (.76–.78) is there with the logits too: BT-lin, not the text.
+
+**Not in:** the single-item domains (2–13 test pairs), real_laptops_cf (one run), pretrained models, abxlab_lenses (no runs).
+
+---
+
 ## 2026-12-23 (6) — Text samples, downstream: the accuracy of the preference models survives even 1 answer; the R² does not (branch `text-sampling`)
 
 Lotan's question: what the sampling does to the accuracy and the R² of section 6 of the report. BT-lin, BT-full and a GRUM on the 4
