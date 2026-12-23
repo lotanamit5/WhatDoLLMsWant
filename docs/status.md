@@ -9,6 +9,10 @@
   the same winner as the old runs in 500 of 500 pairs). The old collection scripts are deleted.
   Not tried yet: a launch on heraclitus, the default mode that removes `public` jobs.
   Everything about it: [pipeline_part1_collection.md](pipeline_part1_collection.md).
+- **Closed models, a first test (12-23, Lotan; branch `text-sampling`; progress 12-23 (5)):** the logit of a pair estimated from text
+  answers. olmo-32 on the synthetic laptops: 50 answers per prompt give the same winner in 97–98% of the pairs and the brand
+  weights at r ≥ .985; the size of the weights is not recovered (.54–.64). On the way: a run manager for the workstation
+  (`launch.py --server diogenes`). Next: a closed model. Open for Lotan: a fit on the counts, for the size.
 - **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
   the base preferences (no contract), is made for every domain; the first ones are the four models on `real_stocks`.

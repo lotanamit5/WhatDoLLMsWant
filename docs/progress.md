@@ -8,6 +8,45 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-23 (5) — Text samples in place of logits: 50 answers per prompt reproduce olmo-32 on the synthetic laptops (branch `text-sampling`)
+
+**Why:** a closed model gives text, not logits. `TextAgent` (src/agent.py) asks every prompt n times and estimates the
+logit as log((n_1 + ½) / (n_2 + ½)). The test: olmo-32, 4 contracts, 9,900 prompts each, 1,000 answers per prompt, the exact
+logits read in the same run. Collected on the workstation `diogenes` with a new run manager (`--server diogenes`);
+6 of 6 runs pass the gate. Notebook: [text_sampling_poc.ipynb](../Notebooks/text_sampling_poc.ipynb), `figs/text_sampling_poc/`.
+
+**1. The text says what the logits say.** For |logit| < 5 the error is 0.115–0.128; drawing the answers from the exact
+probabilities gives 0.107–0.121. No bias (≤ 0.005). Unclear answers: 0.1–0.6%, and 2.6% under 8GB ("Neither").
+
+**2. How many answers.** Worst and best of the 4 contracts:
+
+| answers per prompt | same winner of a pair | brand weights r, no contract | brand weights r, 3 contracts | size of the weights (1 = exact) | largest error in the win rate of the contract |
+|---|---|---|---|---|---|
+| 1 | .903–.925 | .80 | .987–.998 | .14–.16 | −.26 |
+| 10 | .955–.969 | .91 | .997–1.00 | .37–.44 | −.06 |
+| 20 | .964–.974 | .955 | .996–1.00 | .45–.53 | −.04 |
+| **50** | **.974–.983** | **.985** | **.997–1.00** | .54–.64 | −.02 |
+| 200 | .982–.991 | .991 | .998–1.00 | .67–.79 | −.01 |
+| 1000 | .989–.994 | .994 | .999–1.00 | .80–.92 | −.00 |
+| a second exact run | .994–.997 | 1.00 | 1.00 | 1.00 | |
+
+- 50 is enough for directions, order and compliance. A full run of 990 pairs is then 495,000 answers.
+- What sets the number is the weakest feature: with no contract the brand is 3% of the total range (RAM 92%).
+- **The size of the weights is not recovered**, even at 1,000: 21–27% of the prompts never show the weak option.
+
+**3. A small budget goes to more pairs, not to more answers.** 9,900 answers, no contract, brand r: 990 pairs × 1 template × 5
+answers .92; 990 × 5 × 1 .79; 198 × 5 × 5 .61; 99 × 5 × 10 .33 (20 repeats; the spread is large).
+
+**4. The other big models (simulated from the stored logits, no contract):** the winners are easier (.96–.98 with 1 answer, brand r
+≥ .994), the size is worse (.29–.40 at 1,000 answers), because their logits are 3–5× larger.
+
+**5. Temperature 2 (100 pairs, 200 answers):** size .80 → .92 (no contract) and .75 → .95 (both), but 55–59% of the answers are unclear.
+
+**Open:** one model and one domain only; no closed model was asked yet. A fit on the counts themselves (a logistic BT) may recover the size;
+it would be a second BT fit, so it is Lotan's decision.
+
+---
+
 ## 2026-12-23 (4) — "Must have X" means "at least X": the test confirms it; the chairs repeat the picture
 
 **The test** (`MUST6` × `_MUST_TEST` in src/domains.py: prefer / need / must at question 1, on the middle and the top

@@ -1,0 +1,2 @@
+2026-12-23 16:28:36	dg1223162836-1	olmo-text-32 on diogenes	bash scripts/job.sh -m olmo-text-32 -r /home/lotan.amit/WhatDoLLMsWant_text_sampling/out/jobs/dg1223162836-1.json -l text_sampling_poc -c /tmp/hf_olmo-32_1223162836 -o text_sampling_poc
+2026-12-23 16:28:36	dg1223162836-2	olmo-text-t2-32 on diogenes	bash scripts/job.sh -m olmo-text-t2-32 -r /home/lotan.amit/WhatDoLLMsWant_text_sampling/out/jobs/dg1223162836-2.json -l text_sampling_poc -c /tmp/hf_olmo-32_1223162836 -o text_sampling_poc
