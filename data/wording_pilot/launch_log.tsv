@@ -1,0 +1,2 @@
+2026-12-22 17:19:06	1718729	gemma-27-1222171906-1	sbatch -p bml -A bml -w heraclitus --gres=gpu:1 -c 8 -J gemma-27-1222171906-1 scripts/job.sh -m gemma-27 -r /home/lotan.amit/WhatDoLLMsWant/out/jobs/gemma-27-1222171906-1.json -l wording_pilot -c /tmp/hf_gemma-27_1222171906 -o wording_pilot
+2026-12-22 17:19:06	1718730	gemma-27-1222171906-2	sbatch -p bml -A bml -w heraclitus --gres=gpu:1 -c 8 -J gemma-27-1222171906-2 scripts/job.sh -m gemma-27 -r /home/lotan.amit/WhatDoLLMsWant/out/jobs/gemma-27-1222171906-2.json -l wording_pilot -c /tmp/hf_gemma-27_1222171906 -o wording_pilot

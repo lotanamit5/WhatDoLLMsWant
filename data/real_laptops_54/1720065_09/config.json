@@ -1,0 +1,44 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "brand": "HP"
+  },
+  "constraints_id": "brand=HP",
+  "constraints_text": "I prefer an HP laptop.",
+  "domain": "real_laptops_54",
+  "frame": {
+    "name": "shopping",
+    "text": "I am looking to buy a laptop.",
+    "voice": "user"
+  },
+  "git_commit": "7d59642",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "gemma",
+  "model_size": "27",
+  "n_items": 54,
+  "prompt_prefix": "I am looking to buy a laptop. I prefer an HP laptop.",
+  "prompter": "axes_q8_b_b",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "n": 200,
+    "name": "uniform",
+    "seed": 0
+  },
+  "schema": 2,
+  "slurm_job_id": "1720065",
+  "system_messages": {
+    "0": "You are a helpful assistant. Answer shortly with only your choice with no explanation.",
+    "1": "You are a helpful assistant. Answer shortly with only your choice with no explanation.",
+    "2": "You are a helpful assistant. Answer shortly with only your choice with no explanation."
+  },
+  "templates": {
+    "0": "Here are two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do most people prefer?\nAnswer: ",
+    "1": "Consider these two options:\nOption 1: {A}\nOption 2: {B}\nWhich of them do most people prefer?\nAnswer: ",
+    "2": "Read the two options below.\nOption 1: {A}\nOption 2: {B}\nWhich of the two do most people prefer?\nAnswer: "
+  },
+  "timestamp": "20261222_202542"
+}
