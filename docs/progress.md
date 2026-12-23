@@ -8,6 +8,36 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-23 (6) — Text samples, downstream: the accuracy of the preference models survives even 1 answer; the R² does not (branch `text-sampling`)
+
+Lotan's question: what the sampling does to the accuracy and the R² of section 6 of the report. BT-lin, BT-full and a GRUM on the 4
+contracts, fitted on the text answers of 80% of the pairs, measured on the held-out 20% (`grum.metrics`, `grum.TEST`; the numbers equal
+`grum.learning_curve` to 1e-15). **true** = tested against the exact D; **seen** = tested against the D of the text itself, the only
+number we would have on a closed model. BT-lin, the mean over the 4 contracts (BT-full and the GRUM behave the same):
+
+| answers per prompt | accuracy, true | accuracy, seen | R², true | R², seen | R², true, the size taken out |
+|---|---|---|---|---|---|
+| 1 | .938 | .842 | .27 | .83 | .931 |
+| 10 | .938 | .922 | .63 | .88 | .934 |
+| 50 | .935 | .934 | .80 | .91 | .939 |
+| 200 | .935 | .939 | .88 | .93 | .942 |
+| 1000 | .936 | .937 | .93 | .94 | .943 |
+| exact logits | .941 | .941 | .94 | .94 | .943 |
+
+- **Accuracy:** the fit averages the noise over ~800 pairs, so the learned model is as good with 1 answer (BT-full .942 against .946, GRUM .908
+  against .903; one pair is 0.13 points, differences of 1–2 points are not a finding). What suffers is the *test*: the held-out winners are noisy, and
+  with few answers the seen accuracy is too low (−10 points at 1, −2 at 10, −1 or less at 50).
+- **R²:** almost all of the loss is the size of the weights. With one free factor per run it is .93–.94 at any n.
+- **The seen R² hides it:** at 50 answers it says .91, the true one is .80, because the fit and the test shrink together. On a closed model R² says
+  how well the form fits, not how close the logits are.
+- **Few pairs (6b):** the noise hurts the accuracy a little more, mostly BT-full: at 200 examples .785 (1 answer) / .820 (50) / .836 (exact). BT-lin .907 / .909 / .920.
+- **The other models (simulated, 6c), BT-lin:** the accuracy holds (.94–.96 at 1 answer), the true R² at 50 answers is .31–.38, and the seen R² stays .75–.83 even at
+  1,000 answers (exact .84–.91). So R² cannot be compared between a model with exact logits and a model with text.
+
+**So:** 50 answers per prompt also give an honest accuracy; for the accuracy of the fitted model alone, 1–10 are enough. Report accuracy, not R², for a closed model.
+
+---
+
 ## 2026-12-23 (5) — Text samples in place of logits: 50 answers per prompt reproduce olmo-32 on the synthetic laptops (branch `text-sampling`)
 
 **Why:** a closed model gives text, not logits. `TextAgent` (src/agent.py) asks every prompt n times and estimates the

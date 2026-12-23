@@ -12,7 +12,9 @@
 - **Closed models, a first test (12-23, Lotan; branch `text-sampling`; progress 12-23 (5)):** the logit of a pair estimated from text
   answers. olmo-32 on the synthetic laptops: 50 answers per prompt give the same winner in 97–98% of the pairs and the brand
   weights at r ≥ .985; the size of the weights is not recovered (.54–.64). On the way: a run manager for the workstation
-  (`launch.py --server diogenes`). Next: a closed model. Open for Lotan: a fit on the counts, for the size.
+  (`launch.py --server diogenes`). Downstream (12-23 (6)): the held-out accuracy of BT / GRUM is as with
+  the exact logits (.94) even at 1 answer, the R² is not (.80 at 50 answers, against .94), and the R² seen on the text hides it (.91).
+  Next: a closed model. Open for Lotan: a fit on the counts, for the size.
 - **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
   the base preferences (no contract), is made for every domain; the first ones are the four models on `real_stocks`.
