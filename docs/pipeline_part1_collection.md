@@ -164,7 +164,7 @@ Stages 1–4 exist as code, and the pilot launch passed on 2026-12-01 (section 1
 
 | File | What it is |
 |---|---|
-| `src/parts.py` | `ItemsData` (base), `Prompter` and the named prompters (`PROMPTERS`), the frames (`FRAMES`), the samplers (`DesignPairs`, `PairsFile`, `Uniform`) |
+| `src/parts.py` | `ItemsData` (base), `Prompter` and the named prompters (`PROMPTERS`), the frames (`FRAMES`), the samplers (`DesignPairs`, `PairsFile`, `Uniform`). Since 12-22 a prompter may set the system message per template (`Prompter.system`; None = the agent's own); `AxesPrompter` (`axes_q<q>_<s>_<x>`) is the wording axes (progress 12-22) |
 | `src/domains.py` | one `ItemsData` per domain, with its `plan`; `DOMAINS`; `expand()` (plan → wanted runs); `key_of()` (the run key) |
 | `scripts/run.py` | **the run script**: one model load, a list of runs. `--dry` prints the prompts and loads nothing |
 | `src/auxiliary.py` (new part) | `find_runs` (what is in `data/`), `run_status` (the plan against it), `load_run`, `check_run`, **`load_runs` = the gate** |
@@ -180,6 +180,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `synthetic_cars` | 120 | 28 | 84 | 84 |
 | `real_laptops` | 60 | 27 | 81 | 81 |
 | `real_laptops_45` (reps `named`, `hidden`) | 45 | 1 | 6 | 6 |
+| `real_laptops_54` (added 12-22 for the wording axes: the line shows exactly the 7 fitted features, as families; progress 12-22) | 54 | 3 | — | — |
 | `real_stocks` (rep `named`; added 12-01, its runs are new ones) | 45 | 1 | 4 | 4 |
 | `synthetic_laptops` | 45 | 19 | 195 | 191 (4 are not complete). On 12-01 the nine qwen-0.5 runs with the PMI constant were collected again (`data/synthetic_laptops/`) and the old ones deleted. |
 | `books` | 48 | 5 | 20 | 20 |

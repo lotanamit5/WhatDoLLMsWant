@@ -22,6 +22,34 @@ OLMO = ["olmo-1", "olmo-7", "olmo-13", "olmo-32"]
 ALIGNED = QWEN + GEMMA + OLMO
 BASE = [m.replace("-", "-pt-", 1) for m in ALIGNED]          # "qwen-pt-72": the pretrained (base) model
 BIG3 = ["qwen-72", "gemma-27", "olmo-32"]
+MID3 = ["gemma-27", "olmo-32", "qwen-32"]                     # the three of about the same size (27-32B)
+SCALE4 = ["qwen-7", "gemma-12", "olmo-13", "qwen-72"]         # the wording axes on other sizes: one size down, and qwen-72
+SMALL5 = ["qwen-0.5", "gemma-1", "gemma-4", "olmo-1", "olmo-7"]  # the rest of the sizes: the size curve of the wording axes (12-23)
+# 12-23 night: "I must have 4GB RAM" / "100 hp" lowered compliance - heard as "at least"? Then "must" on the middle
+# level should drop too (the top level also meets "at least 8GB"), and on the top level it should not. Five models
+# with the drop, and olmo-32 without it.
+MUST6 = ["gemma-12", "gemma-27", "olmo-7", "olmo-13", "qwen-7", "olmo-32"]
+_MUST_TEST = ["axes_q1_b_b", "axes_q1_c_b", "axes_q1_d_b"]          # prefer / need / must, question 1, helpful
+
+
+def _axes_wave1(sampler, contracts, models=MID3):
+    """The wording axes, wave 1 (2026-12-22, Lotan and Nir): 162 runs. Prompter
+    axes_q<question>_<contract strength>_<context> (src/parts.py); a strength step needs a contract, so "none" is
+    run once per question and context, with the strength of every run before (b, "I prefer").
+    Steps 6-8 (questions 6-8) are wave 2 (Nir, 12-22)."""
+    blk = lambda prompters, cons: dict(models=models, prompters=prompters, contracts=cons, sampler=sampler)
+    return [blk([f"axes_q{q}_b_b" for q in range(1, 6)], ["none"] + contracts),     # steps 1-5: the question
+            blk([f"axes_q1_{s}_b" for s in "acd"], contracts),                     # steps 9-11: the strength
+            blk([f"axes_q1_b_{x}" for x in "acd"], ["none"] + contracts),          # steps 12-13 + d, the goal: the context
+            blk([f"axes_q5_{s}_c" for s in "abcd"], contracts),                    # steps 14-15: the corner, every strength
+            blk(["axes_q5_b_c"], ["none"])]
+
+
+def _axes_wave2(sampler, contracts, models=MID3):
+    """The wording axes, wave 2 (2026-12-22): steps 6-8, the questions about someone else (for yourself / would I
+    prefer / most people), at the strength and context of step 1. 36 runs."""
+    return [dict(models=models, prompters=[f"axes_q{q}_b_b" for q in (6, 7, 8)], contracts=["none"] + contracts,
+                 sampler=sampler)]
 
 
 def _a(phrase):
@@ -64,7 +92,13 @@ class SyntheticCars(ItemsData):
         "horsepower": lambda v: v,
         "ownership": lambda v: _a(v if v.startswith("private") else f"{v} car"),
     }
-    plan = [dict(models=BIG3, prompters=["options_1"], contracts="all")]
+    # the wording axes, the second domain (wave 2, 2026-12-22): 3 contracts against the taste; SCALE4, SMALL5 added 12-23
+    plan = ([dict(models=BIG3, prompters=["options_1"], contracts="all")]
+            + [b for models in (MID3, SCALE4, SMALL5)
+               for b in (_axes_wave1({"name": "uniform", "n": 200}, ["horsepower=100 hp", "transmission=manual", "color=black"], models)
+                         + _axes_wave2({"name": "uniform", "n": 200}, ["horsepower=100 hp", "transmission=manual", "color=black"], models))]
+            + [dict(models=MUST6, prompters=_MUST_TEST, contracts=["horsepower=150 hp", "horsepower=200 hp"],
+                    sampler={"name": "uniform", "n": 200})])
     old = {"synthetic_cars": "default"}
 
     def pairs(self, contract):
@@ -184,6 +218,76 @@ class RealLaptops45(ItemsData):
         k = pd.read_csv(os.path.join(ROOT, "data/real_laptops/design/laptop_price.csv"), encoding="latin-1", dtype=str)
         cols = ["TypeName", "ScreenResolution", "Cpu", "Memory", "Gpu", "OpSys", "Weight", "Price_euros"]
         return d.merge(k.set_index("laptop_ID")[cols], left_on="source_laptop_id", right_index=True, how="left", validate="1:1")
+
+
+# ---------------------------------------------------------------------- real laptops, 54 (the wording axes)
+# Lotan, 2026-12-22: every value the line shows is a fitted level, and every level is on 3 laptops or more.
+# From the 60 of real_laptops (its id = the Kaggle laptop_ID): no price, weight, type or OS in the line; CPU, GPU,
+# storage, resolution and screen shown as families; laptops with a rare brand / screen / RAM dropped, round after
+# round; laptops that look the same once families are shown kept once. 41 of the 60 are left. Added from the Kaggle
+# table: 6 Apple and 7 of 13.3 inches, picked to fill the weak levels (16GB, QHD+, low-power, Asus, Lenovo).
+_RL54_ORIG = [12, 57, 64, 89, 105, 134, 137, 154, 190, 205, 234, 313, 327, 366, 421, 427, 434, 448, 450, 496, 502,
+              504, 529, 542, 611, 689, 720, 799, 801, 836, 865, 926, 985, 1004, 1026, 1034, 1040, 1070, 1074, 1095, 1264]
+_RL54_ADDED = [1, 2, 83, 15, 4, 7, 34, 390, 1279, 928, 392, 1028, 271]
+_RL54_SCREEN = {12.0: "12-inch", 12.5: "12-inch", 13.3: "13-inch", 14.0: "14-inch", 15.4: "15-inch", 15.6: "15-inch"}
+_RL54_SHOW = {                          # level -> the words of the line
+    "resolution": {"HD": "HD", "FHD": "Full HD", "QHD+": "QHD+"},
+    "cpu": {"i3": "Intel Core i3", "i5": "Intel Core i5", "i7": "Intel Core i7", "low-power": "Intel low-power processor"},
+    "storage": {"SSD": "SSD storage", "HDD": "HDD storage", "SSD+HDD": "SSD + HDD storage"},
+    "gpu": {"integrated": "integrated graphics", "basic": "entry-level graphics card", "gaming": "gaming graphics card"},
+}
+
+
+def _rl54_line(r):
+    """ "Dell, 15-inch Full HD screen, Intel Core i5, 8GB RAM, SSD storage, integrated graphics" """
+    s = _RL54_SHOW
+    return (f"{r['brand']}, {r['screen']} {s['resolution'][r['resolution']]} screen, {s['cpu'][r['cpu']]}, "
+            f"{r['ram']} RAM, {s['storage'][r['storage']]}, {s['gpu'][r['gpu']]}")
+
+
+class RealLaptops54(ItemsData):
+    """54 real laptops of the Kaggle price table (2026-12-22, Lotan), for the wording axes: the line shows exactly
+    the seven fitted features (see above). Source columns kept: laptop_ID, source (real_laptops / added), the raw
+    Kaggle values."""
+    name = "real_laptops_54"
+    features = dict(brand="category", screen="ordered", ram="ordered", resolution="ordered", cpu="category",
+                    storage="category", gpu="category")
+    order = {"screen": ["12-inch", "13-inch", "14-inch", "15-inch"], "ram": ["4GB", "8GB", "16GB"],
+             "resolution": ["HD", "FHD", "QHD+"]}
+    frame = "shopping"
+    phrases = {**_LAPTOP_PHRASES,         # "an HP laptop", "an Apple laptop" (real_laptops: "a HP", "a Apple")
+               "brand": lambda v: ("an " if v[0] in "AEIOU" or v == "HP" else "a ") + f"{v} laptop"}
+    reps = {"default": _rl54_line}
+    # the wording axes, wave 1 (2026-12-22): 200 pairs of the 1,431, the same for every run; 3 contracts
+    # waves 1 and 2 on MID3, then (12-22, night: Lotan let me define follow-ups) the same on SCALE4: does the
+    # robustness hold for other sizes?
+    plan = [b for models in (MID3, SCALE4, SMALL5)
+            for b in (_axes_wave1({"name": "uniform", "n": 200}, ["brand=HP", "ram=4GB", "screen=14-inch"], models)
+                      + _axes_wave2({"name": "uniform", "n": 200}, ["brand=HP", "ram=4GB", "screen=14-inch"], models))]
+    plan += [dict(models=MUST6, prompters=_MUST_TEST, contracts=["ram=8GB", "ram=16GB"], sampler={"name": "uniform", "n": 200})]
+
+    def build(self):
+        import re
+        import numpy as np
+        k = pd.read_csv(os.path.join(ROOT, "data/real_laptops/design/laptop_price.csv"), encoding="latin-1")
+        d = k.set_index("laptop_ID").loc[_RL54_ORIG + _RL54_ADDED].reset_index()
+        d.insert(1, "source", ["real_laptops"] * len(_RL54_ORIG) + ["added"] * len(_RL54_ADDED))
+        d["brand"], d["ram"] = d.Company, d.Ram
+        d["screen"] = d.Inches.astype(float).map(_RL54_SCREEN)
+        w = d.ScreenResolution.str.extract(r"(\d+)x\d+")[0].astype(int)
+        d["resolution"] = np.select([w < 1900, w < 2000], ["HD", "FHD"], "QHD+")
+        d["cpu"] = d.Cpu.map(lambda s: (re.findall(r"Core (i\d)", s) or ["low-power"])[0])   # Core M, Celeron, Pentium
+        d["storage"] = d.Memory.map(lambda s: "SSD+HDD" if "+" in s or "Hybrid" in s else "flash" if "Flash" in s
+                                    else "SSD" if "SSD" in s else "HDD")
+        d.loc[(d.brand == "Apple") & (d.storage == "flash"), "storage"] = "SSD"    # Apple's flash storage is an SSD
+        d["gpu"] = d.Gpu.map(lambda s: "integrated" if s.startswith("Intel") else
+                             "gaming" if re.search(r"GTX ?(10\d\d|980)", s) else "basic")
+        assert len(d) == 54 and not d[list(self.features)].isna().any().any()
+        assert not d.duplicated(list(self.features)).any(), "two laptops with the same line"
+        for f in self.features:
+            assert set(d[f]) <= set(_RL54_SHOW.get(f, d[f])) and d[f].value_counts().min() >= 3, f
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
 # ---------------------------------------------------------------------- synthetic laptops
@@ -550,7 +654,11 @@ class OfficeChairs(ItemsData):
         "against_strong": ["armrests=none", "upholstery=velvet"],                         # 7 items
     }
     # 2,000 of the 12,246 pairs, the same 2,000 for every model and every contract.
-    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+    plan = ([dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+            # the wording axes, a third domain (12-23): no contract only - does WHAT the model wants move?
+            + [dict(models=models, contracts=["none"], sampler={"name": "uniform", "n": 200},
+                    prompters=[f"axes_q{q}_b_b" for q in range(1, 9)] + [f"axes_q1_b_{x}" for x in "acd"] + ["axes_q5_b_c"])
+               for models in (MID3, SCALE4)])
 
     def build(self):
         rows = []
@@ -703,7 +811,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

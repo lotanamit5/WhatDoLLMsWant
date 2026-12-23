@@ -102,6 +102,9 @@ def write_config(model, run, out_dir):
         "prompt_prefix": prompter.prefix(data, frame, contract),
         "prompter": prompter.name, "prompter_kind": prompter.kind, "labels": prompter.labels,
         "templates": {i: t for i, t in enumerate(prompter.templates)},
+        # since 12-22, only when the prompter sets it; missing = the agent's own (HFAgent.SYSTEM_MESSAGE)
+        **({"system_messages": {i: prompter.system((i, 0)) for i in range(len(prompter.templates))}}
+           if prompter.system((0, 0)) is not None else {}),
         "sampler": sampler.spec(), "n_items": len(data.items()),
         "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
@@ -134,10 +137,12 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
             for variant in prompter.variants():
                 prompt, labels, a, b = prompter.build(data, rep, frame, contract, items[x], items[y], variant)
                 asked.append(prompt)
+                system = prompter.system(variant)
                 if dry:
                     if not measured and variant[1] == 0:       # the first pair, once in every template
-                        print(prompt + "<END>   labels: " + " / ".join(labels) + "\n")
+                        print((f"[system] {system}\n" if system else "") + prompt + "<END>   labels: " + " / ".join(labels) + "\n")
                 else:
+                    agent.system_prompt = system or agent.SYSTEM_MESSAGE
                     if n_rows == 0:            # the first prompt of a run goes to the log, the rest are muted
                         score_a, score_b = agent.query(prompt, labels)
                     else:

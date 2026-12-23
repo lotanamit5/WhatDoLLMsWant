@@ -108,6 +108,7 @@ old run (schema 1) and is read with the defaults in the last column — **no old
 | `prompter_kind` | `question` (aligned model) or `completion` (base model) | — |
 | `sampler` | `{"name": "design"}`, `{"name": "uniform", "n": 100, "seed": 0}`, `{"name": "file", "path": ...}` | — (`pairs` said it) |
 | `n_items` | the number of items of the domain | — |
+| `system_messages` | **added 2026-12-22.** `{template index: the system message}`, written only when the prompter sets one (`Prompter.system`; the wording axes, context axis) | missing = the agent's own (`src/agent.py`, "You are a helpful assistant. Answer shortly ...") |
 
 Gone from a new run: `alternatives`, `template_set`, `pairs`, `n_rows`. Still there, unchanged: `model_family`,
 `model_size`, `frame`, `constraints`, `constraints_id`, `constraints_text`, `prompt_prefix`, `labels`, `templates`,

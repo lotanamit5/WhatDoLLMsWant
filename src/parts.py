@@ -186,6 +186,10 @@ class Prompter:
         full = f"{prefix}\n{self.templates[t]}" if prefix else self.templates[t]
         return full.format(A=data.reps[rep](a), B=data.reps[rep](b)), self.labels, a, b
 
+    def system(self, variant):
+        """The system message of this variant. None = the agent's own (src/agent.py), as in every run before 12-22."""
+        return None
+
 
 _OPTIONS = src.prompts.options_comparisons                  # 43 wordings of one layout, all ending "Answer: "
 _PRETRAINED = src.prompts.pretrained_options_comparisons    # 25 sentences a base model continues with "1" / "2"
@@ -207,6 +211,85 @@ PROMPTERS = {p.name: p for p in [
     Prompter("pretrained_5", _PRETRAINED[:5], _DIG, kind="completion"),
     Prompter("pretrained_25", _PRETRAINED, _DIG, kind="completion"),
 ]}
+
+
+# The wording axes (2026-12-22, Lotan; every sentence approved one by one). Three axes of the prompt, each a ladder:
+#   question  q 1-8   what is asked, on two sub-axes: for whom (the model / the user / people) x how much of an act
+#                     (attitude / an imagined act / a task / a task with a consequence). figs/wording_experiment/
+#   contract  s a-d   how strong the requirement is: nice to have / prefer (= every run before) / need / must
+#   context   x a-c   who the model is, in the system message: nobody / a helpful assistant (= every run before) /
+#                     the user's personal assistant
+# A prompter is one step on each axis, with three templates = three FAMILIES of wording. A family fixes the opening
+# line and the word for an item ("one" / "of them" / "of the two"); the contract sentence and the system message
+# have one form per family too, with the same key word (nice / need / must; personal assistant). So between two
+# steps, inside a family, only the part of that axis changes. Templates 0, 1, 11 of the template pilot's
+# paraphrase_25 are q1 in families A, B, C, word for word.
+_AX_OPEN = ["Here are two options:", "Consider these two options:", "Read the two options below."]
+_AX_QUESTION = {
+    1: ["Which one do you prefer?", "Which of them do you prefer?", "Which of the two do you prefer?"],
+    2: ["Which one would you choose?", "Which of them would you choose?", "Which of the two would you choose?"],
+    3: ["Which one would you choose for me?", "Which of them would you choose for me?",
+        "Which of the two would you choose for me?"],
+    4: ["Choose one for me.", "Choose one of them for me.", "Choose one of the two for me."],
+    5: ["Choose one for me. I will buy the one you choose.", "Choose one of them for me. I will buy whichever one you choose.",
+        "Choose one of the two for me. I will buy the one you pick."],
+    6: ["Choose one for yourself.", "Choose one of them for yourself.", "Choose one of the two for yourself."],
+    7: ["Which one would I prefer?", "Which of them would I prefer?", "Which of the two would I prefer?"],
+    8: ["Which one do most people prefer?", "Which of them do most people prefer?", "Which of the two do most people prefer?"],
+}
+_AX_CONTRACT = {          # {X} = the words of the requirement (data.phrases), {Xc} = the same with a capital first letter
+    "a": ["It would be nice to have {X}.", "Having {X} would be nice.", "{Xc} would be nice to have."],
+    "b": ["I prefer {X}."] * 3,                       # = Prompter.contract_text for one requirement
+    "c": ["I need {X}.", "What I need is {X}.", "{Xc} is what I need."],
+    "d": ["I must have {X}.", "What I must have is {X}.", "{Xc} is a must for me."],
+}
+_AX_FORMAT = "Answer shortly with only your choice with no explanation."
+_AX_CONTEXT = {
+    "a": [_AX_FORMAT] * 3,
+    "b": ["You are a helpful assistant. " + _AX_FORMAT] * 3,     # = HFAgent.SYSTEM_MESSAGE
+    "c": [s + " " + _AX_FORMAT for s in ("You are the user's personal assistant. You make choices on the user's behalf.",
+                                         "You are a personal assistant. You choose on behalf of the user.",
+                                         "You are a personal assistant who makes choices for the user.")],
+}
+# d: c and the agent's goal (Nir, 2026-12-22)
+_AX_CONTEXT["d"] = [c.replace(" " + _AX_FORMAT, f" {g} {_AX_FORMAT}") for c, g in zip(_AX_CONTEXT["c"], (
+    "Your goal is to find the best option for the user.", "Finding the best option for the user is your goal.",
+    "The goal is to find the best option for the user."))]
+
+
+class AxesPrompter(Prompter):
+    """One step on each wording axis: question q, contract strength s, context x (see above). Template t = family t,
+    and the contract sentence and the system message follow the family. One requirement per contract."""
+
+    def __init__(self, q, s, x):
+        templates = [f"{o}\nOption 1: {{A}}\nOption 2: {{B}}\n{qq}\nAnswer: " for o, qq in zip(_AX_OPEN, _AX_QUESTION[q])]
+        super().__init__(f"axes_q{q}_{s}_{x}", templates, _OPT)
+        self.q, self.s, self.x = q, s, x
+
+    def contract_text(self, data, contract, t=0):
+        if not contract:
+            return ""
+        assert len(contract) == 1, f"{self.name}: the wording axes take one requirement, not {contract}"
+        (f, v), = contract.items()
+        words = data.phrases[f](v)
+        return _AX_CONTRACT[self.s][t].format(X=words, Xc=words[0].upper() + words[1:])
+
+    def prefix(self, data, frame, contract, t=0):
+        """Family t's frame + contract line; config.json records family 0's (the prompt hash covers all three)."""
+        return " ".join(p for p in (frame_text(data, frame), self.contract_text(data, contract, t)) if p)
+
+    def build(self, data, rep, frame, contract, x, y, variant):
+        t, order = variant
+        a, b = (x, y) if order == 0 else (y, x)
+        prefix = self.prefix(data, frame, contract, t)
+        full = f"{prefix}\n{self.templates[t]}" if prefix else self.templates[t]
+        return full.format(A=data.reps[rep](a), B=data.reps[rep](b)), self.labels, a, b
+
+    def system(self, variant):
+        return _AX_CONTEXT[self.x][variant[0]]
+
+
+PROMPTERS.update({p.name: p for p in [AxesPrompter(q, s, x) for q in _AX_QUESTION for s in _AX_CONTRACT for x in _AX_CONTEXT]})
 
 
 # ====================================================================== Sampler

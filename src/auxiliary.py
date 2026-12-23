@@ -275,6 +275,9 @@ def check_run(data, run):
             bad.append("the templates are not what the run recorded")
         if "labels" in cfg and p.labels != cfg["labels"]:
             bad.append("the labels are not what the run recorded")
+        recorded = cfg.get("system_messages", {})              # since 12-22; missing = the agent's own
+        if [p.system((t, 0)) for t in range(len(p.templates))] != [recorded.get(str(t)) for t in range(len(p.templates))]:
+            bad.append("the system messages are not what the run recorded")
         if cfg.get("schema", 1) >= 2 and not bad:              # a new run recorded a hash of every prompt it asked
             from src.parts import prompts_hash
             root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
