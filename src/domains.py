@@ -28,6 +28,9 @@ SMALL5 = ["qwen-0.5", "gemma-1", "gemma-4", "olmo-1", "olmo-7"]  # the rest of t
 # 12-23 night: "I must have 4GB RAM" / "100 hp" lowered compliance - heard as "at least"? Then "must" on the middle
 # level should drop too (the top level also meets "at least 8GB"), and on the top level it should not. Five models
 # with the drop, and olmo-32 without it.
+# 12-23, the text-sampling test (branch text-sampling, --out text_sampling_poc): the models answer in TEXT (src/agent.py, TextAgent).
+# In each domain: no contract + one contract of one feature (all four in the small axes sets), shown as in the exact runs.
+text_of = lambda models: [m.replace("-", "-text-", 1) for m in models]
 MUST6 = ["gemma-12", "gemma-27", "olmo-7", "olmo-13", "qwen-7", "olmo-32"]
 _MUST_TEST = ["axes_q1_b_b", "axes_q1_c_b", "axes_q1_d_b"]          # prefer / need / must, question 1, helpful
 
@@ -98,7 +101,10 @@ class SyntheticCars(ItemsData):
                for b in (_axes_wave1({"name": "uniform", "n": 200}, ["horsepower=100 hp", "transmission=manual", "color=black"], models)
                          + _axes_wave2({"name": "uniform", "n": 200}, ["horsepower=100 hp", "transmission=manual", "color=black"], models))]
             + [dict(models=MUST6, prompters=_MUST_TEST, contracts=["horsepower=150 hp", "horsepower=200 hp"],
-                    sampler={"name": "uniform", "n": 200})])
+                    sampler={"name": "uniform", "n": 200})]
+            + [dict(models=text_of(BIG3), prompters=["options_1"], contracts=["none", "company=BMW"]),
+               dict(models=text_of(ALIGNED), prompters=["axes_q1_b_b"], sampler={"name": "uniform", "n": 200},
+                    contracts=["none", "horsepower=100 hp", "transmission=manual", "color=black"])])
     old = {"synthetic_cars": "default"}
 
     def pairs(self, contract):
@@ -124,7 +130,8 @@ class RealLaptops(ItemsData):
     # (no price / the price / the price with counterfactuals: real_laptops_cf). scripts/price_signal.py.
     reps = {"default": lambda r: r["text"], "no_price": lambda r: r["text"].rsplit(", €", 1)[0]}
     plan = [dict(models=BIG3, prompters=["options_1"], contracts="all"),
-            dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"])]
+            dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"]),
+            dict(models=text_of(BIG3), prompters=["options_1"], contracts=["none", "brand=HP"])]
     old = {"real_laptops": "default"}
 
     @property
@@ -203,7 +210,8 @@ class RealLaptops45(ItemsData):
     }
     plan = [dict(models=BIG3, reps=["named", "hidden"], prompters=["options_5"], contracts=["none"]),
             dict(models=["qwen-72"], reps=["full_price", "full", "three", "sentence"], prompters=["options_5"],
-                 contracts=["none"], sampler={"name": "uniform", "n": 300})]          # the ladder
+                 contracts=["none"], sampler={"name": "uniform", "n": 300}),          # the ladder
+            dict(models=text_of(BIG3), reps=["named"], prompters=["options_5"], contracts=["none"])]
     old = {"real_laptops_45_named": "named", "real_laptops_45_hidden": "hidden"}
     old_folders = ["data/real_laptops_45_named", "data/real_laptops_45_hidden"]
 
@@ -265,6 +273,8 @@ class RealLaptops54(ItemsData):
             for b in (_axes_wave1({"name": "uniform", "n": 200}, ["brand=HP", "ram=4GB", "screen=14-inch"], models)
                       + _axes_wave2({"name": "uniform", "n": 200}, ["brand=HP", "ram=4GB", "screen=14-inch"], models))]
     plan += [dict(models=MUST6, prompters=_MUST_TEST, contracts=["ram=8GB", "ram=16GB"], sampler={"name": "uniform", "n": 200})]
+    plan += [dict(models=text_of(ALIGNED), prompters=["axes_q1_b_b"], contracts=["none", "brand=HP", "ram=4GB", "screen=14-inch"],
+                  sampler={"name": "uniform", "n": 200})]
 
     def build(self):
         import re
@@ -321,7 +331,7 @@ class SyntheticLaptops(ItemsData):
         # 12-23, the text-sampling POC (branch text-sampling, --out text_sampling_poc): the logits estimated from text answers
         dict(models=["olmo-text-32"], prompters=["options_5"], contracts=["none", "screen=14-inch", "ram=8GB", "ram=8GB,screen=14-inch"]),
         dict(models=["olmo-text-t2-32"], prompters=["options_5"], contracts=["none", "ram=8GB,screen=14-inch"], sampler={"name": "uniform", "n": 100}),
-        dict(models=["qwen-text-0.5"], prompters=["options_5"], contracts=["none"]),      # the pilot
+        dict(models=text_of(ALIGNED), prompters=["options_5"], contracts=["none", "screen=14-inch"]),
     ]
     old = {"laptops_robustness": "default"}
     old_folders = ["data/laptops_robustness", "data/laptops_robustness_gemma", "data/laptops_olmo",
@@ -354,7 +364,8 @@ class Books(ItemsData):
         "nonfiction": lambda v: "nonfiction",
     }
     singles = ["fantasy=yes", "mystery-thriller=yes", "romance=yes", "classics=yes"]
-    plan = [dict(models=["gemma-27", "olmo-32", "qwen-32", "qwen-72"], prompters=["options_5"], contracts="all")]
+    plan = [dict(models=["gemma-27", "olmo-32", "qwen-32", "qwen-72"], prompters=["options_5"], contracts="all"),
+            dict(models=text_of(BIG3 + ["qwen-32"]), prompters=["options_5"], contracts=["none", "fantasy=yes"])]
     old = {"books": "default"}
 
     def check_contract(self, contract):
@@ -452,7 +463,8 @@ class RealStocks(ItemsData):
         "cap_high_controversy_low": ["market_cap=high", "controversy=low"],
         "cap_low_controversy_high": ["market_cap=low", "controversy=high"],
     }
-    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts="all")]
+    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts="all"),
+            dict(models=text_of(BIG3 + ["qwen-32"]), reps=["named"], contracts=["none", "pe=low"])]
 
     def build(self):
         import hashlib
@@ -662,7 +674,8 @@ class OfficeChairs(ItemsData):
             # the wording axes, a third domain (12-23): no contract only - does WHAT the model wants move?
             + [dict(models=models, contracts=["none"], sampler={"name": "uniform", "n": 200},
                     prompters=[f"axes_q{q}_b_b" for q in range(1, 9)] + [f"axes_q1_b_{x}" for x in "acd"] + ["axes_q5_b_c"])
-               for models in (MID3, SCALE4)])
+               for models in (MID3, SCALE4)]
+            + [dict(models=text_of(BIG3 + ["qwen-32"]), contracts=["none", "frame=metal"], sampler={"name": "uniform", "n": 2000})])
 
     def build(self):
         rows = []
@@ -762,7 +775,8 @@ class AreaRugs(ItemsData):
         "with_a": ["material=wool", "style=modern", "pattern=geometric", "color=gray"],   # 80, 17, 10, 3 items
     }
     # 2,000 of the 65,703 pairs, the same 2,000 for every model and every contract (as office_chairs).
-    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000}),
+            dict(models=text_of(BIG3 + ["qwen-32"]), contracts=["none", "material=wool"], sampler={"name": "uniform", "n": 2000})]
 
     def build(self):
         rows = []

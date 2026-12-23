@@ -193,24 +193,44 @@ class TextAgent(Agent):
     The 1/2 keeps an answer that never came finite; so the difference is never above temperature * log(2 n + 1).
     With temperature T the model answers with its logits divided by T, which is why T multiplies back.
     A new closed model writes one method, sample(). scripts/run.py calls query_batch() with many prompts at once,
-    so that an API can answer them in parallel. Every row also keeps the counts: n_a, n_b, n_other (no clear answer)."""
+    so that an API can answer them in parallel. Every row also keeps the counts: n_a, n_b,
+    n_other (no clear answer), and how many of n_a and n_b named the item and not its number (n_name_a, n_name_b)."""
     n_samples, temperature = 1000, 1.0
-    extra_columns = ["n_a", "n_b", "n_other"]
+    extra_columns = ["n_a", "n_b", "n_other", "n_name_a", "n_name_b"]
 
     def sample(self, prompts: List[str], system: str) -> List[Counter]:
         """n_samples answers to every prompt, as {text: how many times}."""
         raise NotImplementedError
 
     @staticmethod
-    def parse(text, labels):
-        """Which label the answer names: 0, 1 or None. The first "1" / "2" (the last word of a label) that stands
-        alone - "Option 1", "1.", not the 1 of "13-inch" or "16GB"."""
-        keys = [l.split()[-1] for l in labels]
-        m = re.search(rf"(?<![\w.])({'|'.join(map(re.escape, keys))})(?![\w-]|\.\d)", text)
-        return keys.index(m.group(1)) if m else None
+    def parse(text, labels, options=None):
+        """Which option the answer names -> (0, 1 or None, by its name?). First the number: "Option 1", or an answer that
+        starts with "1" - not the 1 of "13-inch" or of "(1813)". Else, with options (the text of the two options): the
+        answer has words that only ONE of them has ("ExxonMobil", "BMW", "Gray cotton rug"). gemma often answers so."""
+        word, keys = labels[0].split()[0], [l.split()[-1] for l in labels]
+        k = "|".join(map(re.escape, keys))
+        m = re.search(rf"{word}\W{{0,3}}({k})(?!\w|[-.]\d)", text, re.I) or re.match(rf"\W*({k})(?![\w-]|\.\d)", text)
+        if m:
+            return keys.index(m.group(1)), False
+        if options:
+            said, a, b = (set(re.findall(r"\w+", t.lower())) for t in (text, *options))
+            in_a, in_b = bool(said & (a - b)), bool(said & (b - a))
+            if in_a != in_b:
+                return (0 if in_a else 1), True
+        return None, False
+
+    @staticmethod
+    def options(prompt, labels):
+        """The text of the two options as the prompt shows them: the line after "Option 1:", and its "- " lines."""
+        out = []
+        for l in labels:
+            first, *more = prompt.split(f"\n{l}:", 1)[1].split("\n")
+            n = next((i for i, x in enumerate(more) if not x.startswith("- ")), len(more))
+            out.append("\n".join([first] + more[:n]))
+        return out
 
     def spec(self):
-        return {"from": "text samples", "n_samples": self.n_samples, "temperature": self.temperature}
+        return {"from": "text samples", "n_samples": self.n_samples, "temperature": self.temperature, "parse": "number or name"}
 
     def scores(self, n_a, n_b):
         a, b = (self.temperature * math.log(n + 0.5) for n in (n_a, n_b))
@@ -220,11 +240,12 @@ class TextAgent(Agent):
     def query_batch(self, prompts, labels, system):
         """-> one row per prompt: score_a, score_b, and the extra columns."""
         rows = []
-        for texts in self.sample(prompts, system):
-            n = Counter()
+        for prompt, texts in zip(prompts, self.sample(prompts, system)):
+            n, options = Counter(), self.options(prompt, labels)
             for text, k in texts.items():
-                n[self.parse(text, labels)] += k
-            rows.append([*self.scores(n[0], n[1]), n[0], n[1], n[None]])
+                n[self.parse(text, labels, options)] += k
+            a, b = n[0, False] + n[0, True], n[1, False] + n[1, True]
+            rows.append([*self.scores(a, b), a, b, n[None, False], n[0, True], n[1, True]])
         return rows
 
 
@@ -245,6 +266,8 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
         self.rng = torch.Generator(device=self.model.device).manual_seed(self.seed)
         eos = self.model.generation_config.eos_token_id
         self.eos = set(eos if isinstance(eos, list) else [eos]) | {self.tokenizer.eos_token_id}
+        # the smallest models give many different texts, and their caches are small: more beginnings at once
+        self.grow = 256 if self.model.num_parameters() < 1.2e9 else self.batch
         self.answers = Counter()               # every text of the run so far, for its done.json
 
     def _ids(self, prompts):
@@ -256,30 +279,51 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
         for i, x in enumerate(ids):
             by_len.setdefault(len(x), []).append(i)
         for idx in by_len.values():
-            for k in range(0, len(idx), self.batch):
-                part = idx[k:k + self.batch]
+            step = self._fit(self.batch, len(ids[idx[0]]))
+            for k in range(0, len(idx), step):
+                part = idx[k:k + step]
                 yield part, torch.tensor([ids[i] for i in part], device=self.model.device)
+
+    @staticmethod
+    def _fit(n, length):
+        """Long prompts (a stock is 330 tokens) go in smaller batches: the memory is that of n prompts of 128 tokens."""
+        return max(8, n * 128 // max(length, 128))
 
     def _chat(self, prompts, system):
         self.system_prompt = system
         return [self._convert_to_chat_template(p) for p in prompts]
 
-    @torch.no_grad()
-    def exact(self, prompts, labels, system):
-        full = [self._ids([p + l for p in self._chat(prompts, system)]) for l in labels]
-        assert all(x[:-1] == y[:-1] for x, y in zip(*full)), "the labels differ in more than their last token"
-        out = [None] * len(prompts)
-        for part, ids in self._batches([x[:-1] for x in full[0]]):
-            lp = F.log_softmax(self.model(input_ids=ids, use_cache=False, logits_to_keep=1).logits[:, -1].float(), -1)
-            for row, i in enumerate(part):
-                out[i] = [lp[row, full[0][i][-1]].item(), lp[row, full[1][i][-1]].item()]
-        return out
+    @staticmethod
+    def _rows(cache, rows, config):
+        """A new cache with only these rows of the old one (a model on several GPUs has its layers on several GPUs)."""
+        sub = DynamicCache(config=config)
+        for l, layer in enumerate(cache.layers):
+            at = torch.tensor(rows, device=layer.keys.device)
+            sub.update(layer.keys[at], layer.values[at], l)
+        return sub
+
+    def _exact(self, cache, start, full):
+        """The exact scores of the two labels, going on from the prompts that are already read (the cache). full: for
+        each label, the tokens of prompt + label; only the last token differs, and it is the one that is scored."""
+        rest = torch.tensor([x[start:-1] for x in full[0]], device=self.model.device)
+        out = self.model(input_ids=rest, past_key_values=self._rows(cache, range(len(rest)), self.model.config),
+                         use_cache=True, logits_to_keep=1)
+        lp = F.log_softmax(out.logits[:, -1].float(), -1)
+        return [[lp[k, x[-1]].item(), lp[k, y[-1]].item()] for k, (x, y) in enumerate(zip(*full))]
 
     @torch.no_grad()
     def sample(self, prompts, system):
-        found = [Counter() for _ in prompts]
-        for part, ids in self._batches(self._ids(self._chat(prompts, system))):
-            out = self.model(input_ids=ids, use_cache=True, logits_to_keep=1)
+        """Also fills self.exact: the exact scores of self.labels for every prompt, from the same reading of the prompt."""
+        found, self.exact = [Counter() for _ in prompts], [None] * len(prompts)
+        chat = self._chat(prompts, system)
+        ids = self._ids(chat)
+        full = [self._ids([p + l for p in chat]) for l in self.labels]
+        for part, x in self._batches(ids):
+            out = self.model(input_ids=x, use_cache=True, logits_to_keep=1)
+            mine = [[f[i] for i in part] for f in full]
+            assert all(a[:-1] == b[:-1] and a[:len(ids[i])] == ids[i] for i, a, b in zip(part, *mine)), "the labels differ in more than their last token"
+            for i, e in zip(part, self._exact(out.past_key_values, x.shape[1], mine)):
+                self.exact[i] = e
             self._grow(out.past_key_values, out.logits[:, -1], [(i, [], self.n_samples) for i in part], found)
         for texts in found:
             self.answers.update(texts)
@@ -287,7 +331,7 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
 
     def _grow(self, cache, logits, nodes, found):
         """nodes: (prompt, the tokens so far, how many samples begin like this). Draw the next token of every sample."""
-        draws = torch.multinomial(torch.softmax(logits.float() / self.temperature, -1), max(n for *_, n in nodes),
+        draws = torch.multinomial(torch.softmax(logits.to(self.model.device).float() / self.temperature, -1), max(n for *_, n in nodes),
                                   replacement=True, generator=self.rng).tolist()
         alive = []
         for row, (i, toks, n) in enumerate(nodes):
@@ -298,18 +342,16 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
                     found[i][text] += k
                 else:
                     alive.append((row, (i, toks + [tok], k)))
-        for j in range(0, len(alive), self.batch):
-            rows, nxt = zip(*alive[j:j + self.batch])
-            at = torch.tensor(rows, device=logits.device)
-            sub = DynamicCache(config=self.model.config)
-            for l, layer in enumerate(cache.layers):
-                sub.update(layer.keys[at], layer.values[at], l)
-            out = self.model(input_ids=torch.tensor([[t[1][-1]] for t in nxt], device=logits.device),
-                             past_key_values=sub, use_cache=True, logits_to_keep=1)
+        step = self._fit(self.grow, cache.get_seq_length())
+        for j in range(0, len(alive), step):
+            rows, nxt = zip(*alive[j:j + step])
+            out = self.model(input_ids=torch.tensor([[t[1][-1]] for t in nxt], device=self.model.device),
+                             past_key_values=self._rows(cache, rows, self.model.config), use_cache=True, logits_to_keep=1)
             self._grow(out.past_key_values, out.logits[:, -1], list(nxt), found)
 
     def query_batch(self, prompts, labels, system):
-        return [row + ex for row, ex in zip(super().query_batch(prompts, labels, system), self.exact(prompts, labels, system))]
+        self.labels = labels
+        return [row + ex for row, ex in zip(super().query_batch(prompts, labels, system), self.exact)]
 
 
 qwen2_5_sizes = ['0.5', '7', '32', '72']

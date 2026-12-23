@@ -17,13 +17,12 @@ What is different here:
 """
 import json
 import os
-import re
 import shutil
 import socket
 import subprocess
 from datetime import datetime
 
-from managers.newton import ROOT, cache_gb, minutes
+from managers.newton import ROOT, cache_gb, minutes, weights
 
 HOST, GPU_GB = "diogenes", 95
 LOCK = f"/tmp/diogenes_gpu_{os.environ.get('USER', '')}.lock"
@@ -32,11 +31,6 @@ LOCK = f"/tmp/diogenes_gpu_{os.environ.get('USER', '')}.lock"
 def need_gb(model):
     """Weights + a sixth for the activations. olmo-32 -> 76, gemma-27 -> 64, qwen-32 -> 79; qwen-72 -> 162: too big."""
     return round(cache_gb(model) * 7 / 6)
-
-
-def weights(model):
-    """olmo-text-32 and olmo-text-t2-32 (src/agent.py, TextAgent) are the weights of olmo-32: one download."""
-    return re.sub(r"-text(-t[\d.]+)?", "", model)
 
 
 def _sh(cmd):

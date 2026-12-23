@@ -15,7 +15,7 @@ file next to this one with the same function, and nothing else changes.
 What it decides (docs/pipeline_part1_collection.md, stage 3):
 - One job = one model load = `scripts/job.sh` -> `scripts/run.py --model M --runs <file>`.
 - All the jobs of a model sit on ONE server and share ONE copy of the weights on its disk
-  (/tmp/hf_<model>_<launch>), deleted by a last small job when they have all ended.
+  (/tmp/hf_<model>_<launch>, or the `cache` folder of the server), deleted by a last small job when they have all ended.
 - A model's runs are split into parallel jobs as far as the GPUs allow, but a job keeps at least `min_minutes`
   of scoring, so that loading the model does not eat the gain.
 - Models that do not fit together (GPUs, or the disk for their weights) wait for the ones before them.
@@ -33,10 +33,9 @@ SBATCH = "sbatch -p bml -A bml"
 CPUS = 8                                   # per job. CPUs count too: a job that does not fit in them removes others
 # GPUs, GB per GPU, and how many GB of model weights may sit in /tmp at once.
 SERVERS = {
-    "heraclitus": dict(gpus=8, gpu_gb=96, cache_gb=70),       # /tmp is the root disk, 444 GB, but since 12-02 only
-                                                              # 65-70 GB of it are free (the rest is not ours; 67 GiB
-                                                              # on 12-12): one model of ~65 GB at a time, no qwen-72.
-                                                              # `df -h /tmp` there before a launch. The fast server.
+    "heraclitus": dict(gpus=8, gpu_gb=96, cache_gb=400,       # The fast server. Its /tmp (444 GB) is full since
+                       cache=f"{ROOT}/out/hf"),               # 12-23, so the weights go to the shared home (41 TB
+                                                              # free), and are deleted from there in the same way
     "plato1": dict(gpus=16, gpu_gb=16, cache_gb=400),         # the cache limits of plato / plotinus are a guess:
     "plato2": dict(gpus=16, gpu_gb=16, cache_gb=400),         # check `df /tmp` there before a big launch
     "plotinus1": dict(gpus=16, gpu_gb=24, cache_gb=400),
@@ -45,10 +44,17 @@ SERVERS = {
 CACHE_GB = {"qwen-72": 139, "olmo-32": 65, "gemma-27": 55}    # measured 2026-11-13; the rest: 2.1 GB per billion parameters
 SPEED = {"qwen-72": 7.0, "gemma-27": 14.8, "olmo-32": 13.3}   # prompts per second on heraclitus; the rest: a guess
 SPEED_GUESS = 15.0
+TEXT_SPEED = {"olmo-1": 2.0, "qwen-0.5": 5.0, "qwen-72": 4.0}  # the text agents (olmo-text-1): many short generations. A guess
+TEXT_GUESS = 8.0                                               # measured: olmo-text-32, 8-9.5 prompts per second on diogenes
+
+
+def weights(model):
+    """olmo-text-32 and olmo-text-t2-32 (src/agent.py, TextAgent) are the weights of olmo-32."""
+    return re.sub(r"-text(-t[\d.]+)?", "", model)
 
 
 def cache_gb(model):
-    family, size = model.replace("-pt", "").rsplit("-", 1)
+    family, size = weights(model).replace("-pt", "").rsplit("-", 1)
     return CACHE_GB.get(f"{family}-{size}", round(2.1 * float(size) + 1))
 
 
@@ -58,6 +64,8 @@ def gpus_for(model, server):
 
 
 def minutes(model, prompts):
+    if "-text" in model:
+        return prompts / TEXT_SPEED.get(weights(model), TEXT_GUESS) / 60
     return prompts / SPEED.get(model.replace("-pt", ""), SPEED_GUESS) / 60
 
 
@@ -136,7 +144,7 @@ def launch(runs, mode="all", server="heraclitus", min_minutes=30, out=""):
         for j in jobs:
             n += 1
             model, prompts = j["model"], sum(r["prompts"] for r in j["runs"])
-            name, cache = f"{model}-{stamp}-{n}", f"/tmp/hf_{model}_{stamp}"
+            name, cache = f"{model}-{stamp}-{n}", f"{S.get('cache', '/tmp')}/hf_{model}_{stamp}"
             folder = j["runs"][0]["folder"]
             runs_file = f"out/jobs/{name}.json"
             cmd = (f"{SBATCH} -w {server} --gres=gpu:{j['gpus']} -c {CPUS} -J {name}"
@@ -167,7 +175,7 @@ def launch(runs, mode="all", server="heraclitus", min_minutes=30, out=""):
             for model in {j["model"] for j in jobs}:
                 mine = [i for i, j in zip(ids, jobs) if j["model"] == model]
                 res = _sh(f"{SBATCH} -w {server} -c 1 -J clean-{model}-{stamp} --dependency=afterany:{':'.join(mine)} "
-                          f"--output=out/%j.txt --wrap 'rm -rf /tmp/hf_{model}_{stamp}'")
+                          f"--output=out/%j.txt --wrap 'rm -rf {S.get('cache', '/tmp')}/hf_{model}_{stamp}'")
                 print(f"      the weights of {model} are deleted by job {res.stdout.split()[-1] if res.returncode == 0 else '?? ' + res.stderr}")
         prev = ids or prev or ["wave"]
     if mode == "dry":
