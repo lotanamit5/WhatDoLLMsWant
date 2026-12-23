@@ -14,11 +14,11 @@ written by hand and nothing that is done is sent again: run the same line twice 
                        model on two servers: half of its contracts in each call
     --out <name>       a pilot: write to data/<name>/ and count only what is there (the domain's own runs are not touched)
     --sample <n>       measure n pairs per run, not the design's pairs (a pilot)
-    --server <name>    default heraclitus
+    --server <name>    default heraclitus. `diogenes` = the lab workstation (managers/diogenes.py): run it there
     --min-minutes <n>  a model's runs are split into parallel jobs only while each keeps n minutes of scoring (30)
 
 This file is the border: above it the pipeline knows domains and runs, below it (scripts/managers/) only servers.
-Run it on the newton login node. Then:  python scripts/check_runs.py <domain>
+Run it on the newton login node (--server diogenes: on diogenes). Then:  python scripts/check_runs.py <domain>
 """
 import argparse
 import os
@@ -26,7 +26,7 @@ import sys
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 sys.path.append(os.path.dirname(__file__))
-from managers import newton
+from managers import diogenes, newton
 from run import n_prompts
 from src.auxiliary import run_status
 from src.domains import DOMAINS
@@ -70,4 +70,5 @@ for r in send.run:
                      run={k: v for k, v in r.items() if k != "model"}))
 print(f"to send: {len(runs)} runs, {sum(r['prompts'] for r in runs):,} prompts, "
       f"{len({r['model'] for r in runs})} models: {', '.join(sorted({r['model'] for r in runs}))}\n")
-newton.launch(runs, args.mode, server=args.server, min_minutes=args.min_minutes, out=args.out)
+manager = diogenes if args.server == diogenes.HOST else newton
+manager.launch(runs, args.mode, server=args.server, min_minutes=args.min_minutes, out=args.out)

@@ -1,0 +1,2 @@
+2026-12-23 16:27:15	dg1223162715-1	qwen-0.5 on diogenes	bash scripts/job.sh -m qwen-0.5 -r /home/lotan.amit/WhatDoLLMsWant_text_sampling/out/jobs/dg1223162715-1.json -l diogenes_pilot -c /tmp/hf_qwen-0.5_1223162715 -o diogenes_pilot
+2026-12-23 16:27:15	dg1223162715-2	qwen-text-0.5 on diogenes	bash scripts/job.sh -m qwen-text-0.5 -r /home/lotan.amit/WhatDoLLMsWant_text_sampling/out/jobs/dg1223162715-2.json -l diogenes_pilot -c /tmp/hf_qwen-0.5_1223162715 -o diogenes_pilot
