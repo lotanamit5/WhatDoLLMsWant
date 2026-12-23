@@ -266,6 +266,9 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
         self.rng = torch.Generator(device=self.model.device).manual_seed(self.seed)
         eos = self.model.generation_config.eos_token_id
         self.eos = set(eos if isinstance(eos, list) else [eos]) | {self.tokenizer.eos_token_id}
+        c = self.model.config.get_text_config()  # the size of the cache of one token (bfloat16: 2 bytes; keys and values)
+        self.token_bytes = 4 * c.num_hidden_layers * c.num_key_value_heads * (getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads)
+        self.free = .8 * sum(torch.cuda.mem_get_info(g)[0] for g in range(torch.cuda.device_count())) if torch.cuda.is_available() else 8e9
         # the smallest models give many different texts, and their caches are small: more beginnings at once
         self.grow = 256 if self.model.num_parameters() < 1.2e9 else self.batch
         self.answers = Counter()               # every text of the run so far, for its done.json
@@ -284,10 +287,10 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
                 part = idx[k:k + step]
                 yield part, torch.tensor([ids[i] for i in part], device=self.model.device)
 
-    @staticmethod
-    def _fit(n, length):
-        """Long prompts (a stock is 330 tokens) go in smaller batches: the memory is that of n prompts of 128 tokens."""
-        return max(8, n * 128 // max(length, 128))
+    def _fit(self, n, length):
+        """n prompts at once, or fewer if the memory is short: every token of an answer keeps the cache of its batch, so
+        max_tokens caches of this length must fit in what was free after the model was loaded."""
+        return max(2, min(n, int(self.free / self.max_tokens / (self.token_bytes * length))))
 
     def _chat(self, prompts, system):
         self.system_prompt = system

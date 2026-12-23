@@ -44,7 +44,8 @@ SERVERS = {
 CACHE_GB = {"qwen-72": 139, "olmo-32": 65, "gemma-27": 55}    # measured 2026-11-13; the rest: 2.1 GB per billion parameters
 SPEED = {"qwen-72": 7.0, "gemma-27": 14.8, "olmo-32": 13.3}   # prompts per second on heraclitus; the rest: a guess
 SPEED_GUESS = 15.0
-TEXT_SPEED = {"olmo-1": 2.0, "qwen-0.5": 5.0, "qwen-72": 4.0}  # the text agents (olmo-text-1): many short generations. A guess
+# the text agents (olmo-text-1): many short generations; measured in the pilot of 12-23 (plotinus1), the rest: a guess
+TEXT_SPEED = {"olmo-1": 1.1, "qwen-0.5": 7.0, "qwen-7": 17.0, "gemma-1": 60.0, "gemma-4": 35.0, "gemma-12": 14.0, "qwen-72": 4.0}
 TEXT_GUESS = 8.0                                               # measured: olmo-text-32, 8-9.5 prompts per second on diogenes
 
 
