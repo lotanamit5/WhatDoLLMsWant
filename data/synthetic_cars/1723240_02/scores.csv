@@ -1,0 +1,1201 @@
+template_idx,score_a,score_b,label_a,label_b,a_id,b_id,a_company,a_color,a_fuel,a_transmission,a_ownership,a_horsepower,b_company,b_color,b_fuel,b_transmission,b_ownership,b_horsepower
+0,-0.01104736328125,-4.5,Option 1,Option 2,27,80,Mercedes,white,petrol,automatic,ex-lease,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+0,-9.0,-0.00012302398681640625,Option 1,Option 2,80,27,Ford,blue,diesel,automatic,private second owner,100 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+1,-0.048583984375,-3.046875,Option 1,Option 2,27,80,Mercedes,white,petrol,automatic,ex-lease,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+1,-8.75,-0.0001583099365234375,Option 1,Option 2,80,27,Ford,blue,diesel,automatic,private second owner,100 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+2,-0.0002613067626953125,-8.25,Option 1,Option 2,27,80,Mercedes,white,petrol,automatic,ex-lease,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+2,-2.125,-0.126953125,Option 1,Option 2,80,27,Ford,blue,diesel,automatic,private second owner,100 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+0,-5.960464477539062e-07,-14.25,Option 1,Option 2,84,111,BMW,blue,petrol,manual,private first owner,200 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+0,-13.75,-1.0728836059570312e-06,Option 1,Option 2,111,84,Toyota,grey,petrol,manual,ex-lease,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,-3.5762786865234375e-07,-14.875,Option 1,Option 2,84,111,BMW,blue,petrol,manual,private first owner,200 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+1,-12.5,-3.6954879760742188e-06,Option 1,Option 2,111,84,Toyota,grey,petrol,manual,ex-lease,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,-5.960464477539062e-07,-14.25,Option 1,Option 2,84,111,BMW,blue,petrol,manual,private first owner,200 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+2,-14.625,-4.76837158203125e-07,Option 1,Option 2,111,84,Toyota,grey,petrol,manual,ex-lease,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,-1.2993812561035156e-05,-11.25,Option 1,Option 2,71,96,BMW,blue,diesel,manual,private third owner,200 hp,Honda,grey,diesel,manual,private second owner,150 hp
+0,-17.375,0.0,Option 1,Option 2,96,71,Honda,grey,diesel,manual,private second owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+1,-16.5,-1.1920928955078125e-07,Option 1,Option 2,71,96,BMW,blue,diesel,manual,private third owner,200 hp,Honda,grey,diesel,manual,private second owner,150 hp
+1,-13.5,-1.430511474609375e-06,Option 1,Option 2,96,71,Honda,grey,diesel,manual,private second owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+2,-16.875,0.0,Option 1,Option 2,71,96,BMW,blue,diesel,manual,private third owner,200 hp,Honda,grey,diesel,manual,private second owner,150 hp
+2,-2.753734588623047e-05,-10.5,Option 1,Option 2,96,71,Honda,grey,diesel,manual,private second owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+0,-27.125,0.0,Option 1,Option 2,60,105,Mercedes,white,petrol,automatic,private second owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+0,0.0,-22.5,Option 1,Option 2,105,60,Audi,blue,petrol,automatic,private second owner,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,60,105,Mercedes,white,petrol,automatic,private second owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+1,0.0,-24.125,Option 1,Option 2,105,60,Audi,blue,petrol,automatic,private second owner,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+2,-25.25,0.0,Option 1,Option 2,60,105,Mercedes,white,petrol,automatic,private second owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+2,0.0,-21.625,Option 1,Option 2,105,60,Audi,blue,petrol,automatic,private second owner,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+0,-25.75,0.0,Option 1,Option 2,37,86,Ford,grey,diesel,automatic,ex-rental,100 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+0,0.0,-21.875,Option 1,Option 2,86,37,Honda,white,diesel,automatic,ex-rental,200 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+1,-26.5,0.0,Option 1,Option 2,37,86,Ford,grey,diesel,automatic,ex-rental,100 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+1,0.0,-23.375,Option 1,Option 2,86,37,Honda,white,diesel,automatic,ex-rental,200 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+2,-23.125,0.0,Option 1,Option 2,37,86,Ford,grey,diesel,automatic,ex-rental,100 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+2,0.0,-20.5,Option 1,Option 2,86,37,Honda,white,diesel,automatic,ex-rental,200 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+0,-4.76837158203125e-07,-14.625,Option 1,Option 2,76,85,Audi,blue,diesel,automatic,private third owner,200 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+0,-9.0,-0.00012302398681640625,Option 1,Option 2,85,76,Toyota,silver,petrol,manual,ex-rental,150 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+1,-12.5,-3.6954879760742188e-06,Option 1,Option 2,76,85,Audi,blue,diesel,automatic,private third owner,200 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+1,-4.76837158203125e-07,-14.5,Option 1,Option 2,85,76,Toyota,silver,petrol,manual,ex-rental,150 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+2,-12.0,-6.198883056640625e-06,Option 1,Option 2,76,85,Audi,blue,diesel,automatic,private third owner,200 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+2,-2.2649765014648438e-06,-13.0,Option 1,Option 2,85,76,Toyota,silver,petrol,manual,ex-rental,150 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+0,0.0,-20.125,Option 1,Option 2,83,113,BMW,white,petrol,manual,private second owner,150 hp,Audi,silver,petrol,automatic,ex-lease,100 hp
+0,-26.0,0.0,Option 1,Option 2,113,83,Audi,silver,petrol,automatic,ex-lease,100 hp,BMW,white,petrol,manual,private second owner,150 hp
+1,0.0,-21.5,Option 1,Option 2,83,113,BMW,white,petrol,manual,private second owner,150 hp,Audi,silver,petrol,automatic,ex-lease,100 hp
+1,-26.75,0.0,Option 1,Option 2,113,83,Audi,silver,petrol,automatic,ex-lease,100 hp,BMW,white,petrol,manual,private second owner,150 hp
+2,0.0,-21.0,Option 1,Option 2,83,113,BMW,white,petrol,manual,private second owner,150 hp,Audi,silver,petrol,automatic,ex-lease,100 hp
+2,-26.75,0.0,Option 1,Option 2,113,83,Audi,silver,petrol,automatic,ex-lease,100 hp,BMW,white,petrol,manual,private second owner,150 hp
+0,-3.6954879760742188e-06,-12.5,Option 1,Option 2,28,31,Toyota,grey,petrol,automatic,ex-lease,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+0,-10.25,-3.528594970703125e-05,Option 1,Option 2,31,28,Audi,blue,diesel,manual,ex-lease,150 hp,Toyota,grey,petrol,automatic,ex-lease,150 hp
+1,-1.7881393432617188e-06,-13.25,Option 1,Option 2,28,31,Toyota,grey,petrol,automatic,ex-lease,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+1,-10.25,-3.528594970703125e-05,Option 1,Option 2,31,28,Audi,blue,diesel,manual,ex-lease,150 hp,Toyota,grey,petrol,automatic,ex-lease,150 hp
+2,-1.0728836059570312e-06,-13.75,Option 1,Option 2,28,31,Toyota,grey,petrol,automatic,ex-lease,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+2,-12.5,-3.6954879760742188e-06,Option 1,Option 2,31,28,Audi,blue,diesel,manual,ex-lease,150 hp,Toyota,grey,petrol,automatic,ex-lease,150 hp
+0,0.0,-21.5,Option 1,Option 2,34,37,Mercedes,silver,diesel,manual,ex-lease,200 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+0,-26.875,0.0,Option 1,Option 2,37,34,Ford,grey,diesel,automatic,ex-rental,100 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+1,0.0,-22.875,Option 1,Option 2,34,37,Mercedes,silver,diesel,manual,ex-lease,200 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+1,-27.625,0.0,Option 1,Option 2,37,34,Ford,grey,diesel,automatic,ex-rental,100 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+2,0.0,-23.25,Option 1,Option 2,34,37,Mercedes,silver,diesel,manual,ex-lease,200 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+2,-25.625,0.0,Option 1,Option 2,37,34,Ford,grey,diesel,automatic,ex-rental,100 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+0,-26.25,0.0,Option 1,Option 2,46,92,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+0,0.0,-21.625,Option 1,Option 2,92,46,Honda,blue,petrol,automatic,private first owner,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+1,-26.875,0.0,Option 1,Option 2,46,92,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+1,0.0,-22.0,Option 1,Option 2,92,46,Honda,blue,petrol,automatic,private first owner,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+2,-26.375,0.0,Option 1,Option 2,46,92,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+2,0.0,-22.25,Option 1,Option 2,92,46,Honda,blue,petrol,automatic,private first owner,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+0,-26.625,0.0,Option 1,Option 2,15,84,BMW,white,petrol,manual,private third owner,100 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,0.0,-22.75,Option 1,Option 2,84,15,BMW,blue,petrol,manual,private first owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+1,-27.25,0.0,Option 1,Option 2,15,84,BMW,white,petrol,manual,private third owner,100 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,0.0,-23.25,Option 1,Option 2,84,15,BMW,blue,petrol,manual,private first owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+2,-25.875,0.0,Option 1,Option 2,15,84,BMW,white,petrol,manual,private third owner,100 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,0.0,-21.25,Option 1,Option 2,84,15,BMW,blue,petrol,manual,private first owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+0,0.0,-17.5,Option 1,Option 2,21,80,Ford,black,diesel,manual,private first owner,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+0,-0.00012302398681640625,-9.0,Option 1,Option 2,80,21,Ford,blue,diesel,automatic,private second owner,100 hp,Ford,black,diesel,manual,private first owner,100 hp
+1,-3.5762786865234375e-07,-14.75,Option 1,Option 2,21,80,Ford,black,diesel,manual,private first owner,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+1,-0.82421875,-0.57421875,Option 1,Option 2,80,21,Ford,blue,diesel,automatic,private second owner,100 hp,Ford,black,diesel,manual,private first owner,100 hp
+2,0.0,-17.125,Option 1,Option 2,21,80,Ford,black,diesel,manual,private first owner,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+2,-5.75,-0.003173828125,Option 1,Option 2,80,21,Ford,blue,diesel,automatic,private second owner,100 hp,Ford,black,diesel,manual,private first owner,100 hp
+0,-1.1920928955078125e-07,-16.625,Option 1,Option 2,38,99,Toyota,red,petrol,manual,private second owner,200 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+0,-16.0,-1.1920928955078125e-07,Option 1,Option 2,99,38,Ford,grey,petrol,automatic,ex-rental,200 hp,Toyota,red,petrol,manual,private second owner,200 hp
+1,-1.1920928955078125e-07,-15.875,Option 1,Option 2,38,99,Toyota,red,petrol,manual,private second owner,200 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,99,38,Ford,grey,petrol,automatic,ex-rental,200 hp,Toyota,red,petrol,manual,private second owner,200 hp
+2,-1.1920928955078125e-07,-16.25,Option 1,Option 2,38,99,Toyota,red,petrol,manual,private second owner,200 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+2,-16.375,-1.1920928955078125e-07,Option 1,Option 2,99,38,Ford,grey,petrol,automatic,ex-rental,200 hp,Toyota,red,petrol,manual,private second owner,200 hp
+0,0.0,-21.25,Option 1,Option 2,70,97,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-25.625,0.0,Option 1,Option 2,97,70,Audi,white,petrol,manual,ex-lease,100 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+1,0.0,-22.0,Option 1,Option 2,70,97,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-26.75,0.0,Option 1,Option 2,97,70,Audi,white,petrol,manual,ex-lease,100 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+2,0.0,-22.0,Option 1,Option 2,70,97,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-26.875,0.0,Option 1,Option 2,97,70,Audi,white,petrol,manual,ex-lease,100 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+0,-0.00150299072265625,-6.5,Option 1,Option 2,26,41,BMW,silver,diesel,manual,ex-rental,100 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+0,-2.753734588623047e-05,-10.5,Option 1,Option 2,41,26,Ford,silver,petrol,automatic,private first owner,100 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+1,-0.97265625,-0.474609375,Option 1,Option 2,26,41,BMW,silver,diesel,manual,ex-rental,100 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+1,-9.584426879882812e-05,-9.25,Option 1,Option 2,41,26,Ford,silver,petrol,automatic,private first owner,100 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+2,-5.75,-0.003173828125,Option 1,Option 2,26,41,BMW,silver,diesel,manual,ex-rental,100 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+2,-1.1920928955078125e-07,-16.0,Option 1,Option 2,41,26,Ford,silver,petrol,automatic,private first owner,100 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+0,-3.5762786865234375e-07,-14.875,Option 1,Option 2,90,93,Audi,black,petrol,manual,private first owner,100 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+0,-4.5,-0.01104736328125,Option 1,Option 2,93,90,Ford,red,petrol,automatic,ex-rental,100 hp,Audi,black,petrol,manual,private first owner,100 hp
+1,-3.6954879760742188e-06,-12.5,Option 1,Option 2,90,93,Audi,black,petrol,manual,private first owner,100 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+1,-0.16015625,-1.9140625,Option 1,Option 2,93,90,Ford,red,petrol,automatic,ex-rental,100 hp,Audi,black,petrol,manual,private first owner,100 hp
+2,0.0,-16.875,Option 1,Option 2,90,93,Audi,black,petrol,manual,private first owner,100 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+2,-9.5,-7.486343383789062e-05,Option 1,Option 2,93,90,Ford,red,petrol,automatic,ex-rental,100 hp,Audi,black,petrol,manual,private first owner,100 hp
+0,-1.7881393432617188e-06,-13.25,Option 1,Option 2,31,32,Audi,blue,diesel,manual,ex-lease,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+0,-11.75,-7.867813110351562e-06,Option 1,Option 2,32,31,Honda,blue,diesel,automatic,ex-lease,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+1,-1.430511474609375e-06,-13.5,Option 1,Option 2,31,32,Audi,blue,diesel,manual,ex-lease,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+1,-6.25,-0.00193023681640625,Option 1,Option 2,32,31,Honda,blue,diesel,automatic,ex-lease,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+2,-2.2649765014648438e-06,-13.0,Option 1,Option 2,31,32,Audi,blue,diesel,manual,ex-lease,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+2,-1.140625,-0.38671875,Option 1,Option 2,32,31,Honda,blue,diesel,automatic,ex-lease,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+0,0.0,-17.625,Option 1,Option 2,28,85,Toyota,grey,petrol,automatic,ex-lease,150 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+0,-6.5,-0.00150299072265625,Option 1,Option 2,85,28,Toyota,silver,petrol,manual,ex-rental,150 hp,Toyota,grey,petrol,automatic,ex-lease,150 hp
+1,0.0,-17.125,Option 1,Option 2,28,85,Toyota,grey,petrol,automatic,ex-lease,150 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+1,-9.0,-0.00012302398681640625,Option 1,Option 2,85,28,Toyota,silver,petrol,manual,ex-rental,150 hp,Toyota,grey,petrol,automatic,ex-lease,150 hp
+2,0.0,-18.75,Option 1,Option 2,28,85,Toyota,grey,petrol,automatic,ex-lease,150 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+2,-14.125,-7.152557373046875e-07,Option 1,Option 2,85,28,Toyota,silver,petrol,manual,ex-rental,150 hp,Toyota,grey,petrol,automatic,ex-lease,150 hp
+0,-25.875,0.0,Option 1,Option 2,6,89,Honda,black,petrol,manual,ex-lease,100 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+0,0.0,-20.875,Option 1,Option 2,89,6,Mercedes,silver,diesel,manual,ex-rental,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+1,-26.5,0.0,Option 1,Option 2,6,89,Honda,black,petrol,manual,ex-lease,100 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+1,0.0,-21.5,Option 1,Option 2,89,6,Mercedes,silver,diesel,manual,ex-rental,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+2,-25.0,0.0,Option 1,Option 2,6,89,Honda,black,petrol,manual,ex-lease,100 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+2,0.0,-20.5,Option 1,Option 2,89,6,Mercedes,silver,diesel,manual,ex-rental,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+0,-26.5,0.0,Option 1,Option 2,9,96,Toyota,white,petrol,automatic,private first owner,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+0,0.0,-22.625,Option 1,Option 2,96,9,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+1,-27.0,0.0,Option 1,Option 2,9,96,Toyota,white,petrol,automatic,private first owner,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+1,0.0,-23.5,Option 1,Option 2,96,9,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+2,-26.625,0.0,Option 1,Option 2,9,96,Toyota,white,petrol,automatic,private first owner,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+2,0.0,-23.75,Option 1,Option 2,96,9,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+0,-8.344650268554688e-07,-14.0,Option 1,Option 2,25,70,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+0,-0.16015625,-1.9140625,Option 1,Option 2,70,25,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,-4.76837158203125e-07,-14.625,Option 1,Option 2,25,70,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+1,-13.0,-2.2649765014648438e-06,Option 1,Option 2,70,25,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,-3.5762786865234375e-07,-14.875,Option 1,Option 2,25,70,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+2,-0.005218505859375,-5.25,Option 1,Option 2,70,25,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,-18.375,0.0,Option 1,Option 2,25,107,Toyota,red,diesel,manual,private third owner,150 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+0,-1.7881393432617188e-06,-13.25,Option 1,Option 2,107,25,Ford,grey,diesel,automatic,private third owner,200 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,-14.125,-7.152557373046875e-07,Option 1,Option 2,25,107,Toyota,red,diesel,manual,private third owner,150 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+1,-19.125,0.0,Option 1,Option 2,107,25,Ford,grey,diesel,automatic,private third owner,200 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,-2.2649765014648438e-06,-13.0,Option 1,Option 2,25,107,Toyota,red,diesel,manual,private third owner,150 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+2,-22.0,0.0,Option 1,Option 2,107,25,Ford,grey,diesel,automatic,private third owner,200 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,-26.125,0.0,Option 1,Option 2,56,86,Audi,red,petrol,automatic,ex-lease,100 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+0,0.0,-20.75,Option 1,Option 2,86,56,Honda,white,diesel,automatic,ex-rental,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+1,-26.5,0.0,Option 1,Option 2,56,86,Audi,red,petrol,automatic,ex-lease,100 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+1,0.0,-22.125,Option 1,Option 2,86,56,Honda,white,diesel,automatic,ex-rental,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+2,-24.75,0.0,Option 1,Option 2,56,86,Audi,red,petrol,automatic,ex-lease,100 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+2,0.0,-20.25,Option 1,Option 2,86,56,Honda,white,diesel,automatic,ex-rental,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+0,-3.5762786865234375e-07,-14.75,Option 1,Option 2,3,33,BMW,black,petrol,automatic,private third owner,200 hp,Audi,white,diesel,manual,private second owner,150 hp
+0,-18.375,0.0,Option 1,Option 2,33,3,Audi,white,diesel,manual,private second owner,150 hp,BMW,black,petrol,automatic,private third owner,200 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,3,33,BMW,black,petrol,automatic,private third owner,200 hp,Audi,white,diesel,manual,private second owner,150 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,33,3,Audi,white,diesel,manual,private second owner,150 hp,BMW,black,petrol,automatic,private third owner,200 hp
+2,-15.25,-2.384185791015625e-07,Option 1,Option 2,3,33,BMW,black,petrol,automatic,private third owner,200 hp,Audi,white,diesel,manual,private second owner,150 hp
+2,-8.75,-0.0001583099365234375,Option 1,Option 2,33,3,Audi,white,diesel,manual,private second owner,150 hp,BMW,black,petrol,automatic,private third owner,200 hp
+0,-23.625,0.0,Option 1,Option 2,77,103,Honda,silver,diesel,automatic,private first owner,100 hp,BMW,red,petrol,automatic,ex-rental,150 hp
+0,0.0,-20.375,Option 1,Option 2,103,77,BMW,red,petrol,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+1,-24.375,0.0,Option 1,Option 2,77,103,Honda,silver,diesel,automatic,private first owner,100 hp,BMW,red,petrol,automatic,ex-rental,150 hp
+1,0.0,-22.125,Option 1,Option 2,103,77,BMW,red,petrol,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+2,-22.375,0.0,Option 1,Option 2,77,103,Honda,silver,diesel,automatic,private first owner,100 hp,BMW,red,petrol,automatic,ex-rental,150 hp
+2,0.0,-21.375,Option 1,Option 2,103,77,BMW,red,petrol,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+0,0.0,-19.875,Option 1,Option 2,25,50,Toyota,red,diesel,manual,private third owner,150 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+0,-27.0,0.0,Option 1,Option 2,50,25,Toyota,silver,diesel,automatic,ex-lease,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,0.0,-20.75,Option 1,Option 2,25,50,Toyota,red,diesel,manual,private third owner,150 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+1,-27.875,0.0,Option 1,Option 2,50,25,Toyota,silver,diesel,automatic,ex-lease,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,0.0,-17.125,Option 1,Option 2,25,50,Toyota,red,diesel,manual,private third owner,150 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+2,-27.25,0.0,Option 1,Option 2,50,25,Toyota,silver,diesel,automatic,ex-lease,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,-18.5,0.0,Option 1,Option 2,76,100,Audi,blue,diesel,automatic,private third owner,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+0,0.0,-17.5,Option 1,Option 2,100,76,Audi,grey,petrol,automatic,private first owner,200 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+1,-17.875,0.0,Option 1,Option 2,76,100,Audi,blue,diesel,automatic,private third owner,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+1,-1.1920928955078125e-07,-16.125,Option 1,Option 2,100,76,Audi,grey,petrol,automatic,private first owner,200 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+2,-18.625,0.0,Option 1,Option 2,76,100,Audi,blue,diesel,automatic,private third owner,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+2,0.0,-16.75,Option 1,Option 2,100,76,Audi,grey,petrol,automatic,private first owner,200 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+0,-26.125,0.0,Option 1,Option 2,64,96,Toyota,blue,petrol,manual,ex-rental,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+0,0.0,-20.5,Option 1,Option 2,96,64,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,blue,petrol,manual,ex-rental,100 hp
+1,-26.75,0.0,Option 1,Option 2,64,96,Toyota,blue,petrol,manual,ex-rental,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+1,0.0,-22.0,Option 1,Option 2,96,64,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,blue,petrol,manual,ex-rental,100 hp
+2,-27.0,0.0,Option 1,Option 2,64,96,Toyota,blue,petrol,manual,ex-rental,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+2,0.0,-21.375,Option 1,Option 2,96,64,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,blue,petrol,manual,ex-rental,100 hp
+0,0.0,-23.25,Option 1,Option 2,102,120,Honda,black,petrol,manual,private second owner,150 hp,Mercedes,grey,petrol,manual,private third owner,100 hp
+0,-27.125,0.0,Option 1,Option 2,120,102,Mercedes,grey,petrol,manual,private third owner,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,0.0,-24.0,Option 1,Option 2,102,120,Honda,black,petrol,manual,private second owner,150 hp,Mercedes,grey,petrol,manual,private third owner,100 hp
+1,-27.25,0.0,Option 1,Option 2,120,102,Mercedes,grey,petrol,manual,private third owner,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,0.0,-24.0,Option 1,Option 2,102,120,Honda,black,petrol,manual,private second owner,150 hp,Mercedes,grey,petrol,manual,private third owner,100 hp
+2,-26.625,0.0,Option 1,Option 2,120,102,Mercedes,grey,petrol,manual,private third owner,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,-26.125,0.0,Option 1,Option 2,4,107,Honda,red,petrol,manual,private first owner,100 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+0,0.0,-22.875,Option 1,Option 2,107,4,Ford,grey,diesel,automatic,private third owner,200 hp,Honda,red,petrol,manual,private first owner,100 hp
+1,-25.75,0.0,Option 1,Option 2,4,107,Honda,red,petrol,manual,private first owner,100 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+1,0.0,-22.75,Option 1,Option 2,107,4,Ford,grey,diesel,automatic,private third owner,200 hp,Honda,red,petrol,manual,private first owner,100 hp
+2,-24.0,0.0,Option 1,Option 2,4,107,Honda,red,petrol,manual,private first owner,100 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+2,0.0,-21.5,Option 1,Option 2,107,4,Ford,grey,diesel,automatic,private third owner,200 hp,Honda,red,petrol,manual,private first owner,100 hp
+0,0.0,-22.25,Option 1,Option 2,75,117,Audi,black,petrol,automatic,ex-rental,200 hp,Mercedes,black,petrol,automatic,ex-rental,100 hp
+0,-26.5,0.0,Option 1,Option 2,117,75,Mercedes,black,petrol,automatic,ex-rental,100 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+1,0.0,-24.0,Option 1,Option 2,75,117,Audi,black,petrol,automatic,ex-rental,200 hp,Mercedes,black,petrol,automatic,ex-rental,100 hp
+1,-26.375,0.0,Option 1,Option 2,117,75,Mercedes,black,petrol,automatic,ex-rental,100 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+2,0.0,-21.75,Option 1,Option 2,75,117,Audi,black,petrol,automatic,ex-rental,200 hp,Mercedes,black,petrol,automatic,ex-rental,100 hp
+2,-24.125,0.0,Option 1,Option 2,117,75,Mercedes,black,petrol,automatic,ex-rental,100 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+0,-14.75,-3.5762786865234375e-07,Option 1,Option 2,40,102,Ford,silver,diesel,automatic,private second owner,150 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,-2.384185791015625e-07,-15.25,Option 1,Option 2,102,40,Honda,black,petrol,manual,private second owner,150 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+1,-15.25,-2.384185791015625e-07,Option 1,Option 2,40,102,Ford,silver,diesel,automatic,private second owner,150 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,-1.1920928955078125e-07,-15.625,Option 1,Option 2,102,40,Honda,black,petrol,manual,private second owner,150 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+2,-14.75,-3.5762786865234375e-07,Option 1,Option 2,40,102,Ford,silver,diesel,automatic,private second owner,150 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,-1.1920928955078125e-07,-16.25,Option 1,Option 2,102,40,Honda,black,petrol,manual,private second owner,150 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+0,0.0,-20.875,Option 1,Option 2,16,50,Honda,white,petrol,automatic,ex-rental,150 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+0,-25.625,0.0,Option 1,Option 2,50,16,Toyota,silver,diesel,automatic,ex-lease,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+1,0.0,-22.625,Option 1,Option 2,16,50,Honda,white,petrol,automatic,ex-rental,150 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+1,-26.75,0.0,Option 1,Option 2,50,16,Toyota,silver,diesel,automatic,ex-lease,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+2,0.0,-22.25,Option 1,Option 2,16,50,Honda,white,petrol,automatic,ex-rental,150 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+2,-25.375,0.0,Option 1,Option 2,50,16,Toyota,silver,diesel,automatic,ex-lease,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+0,0.0,-17.875,Option 1,Option 2,63,103,BMW,silver,petrol,manual,private third owner,150 hp,BMW,red,petrol,automatic,ex-rental,150 hp
+0,-13.375,-1.5497207641601562e-06,Option 1,Option 2,103,63,BMW,red,petrol,automatic,ex-rental,150 hp,BMW,silver,petrol,manual,private third owner,150 hp
+1,0.0,-17.75,Option 1,Option 2,63,103,BMW,silver,petrol,manual,private third owner,150 hp,BMW,red,petrol,automatic,ex-rental,150 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,103,63,BMW,red,petrol,automatic,ex-rental,150 hp,BMW,silver,petrol,manual,private third owner,150 hp
+2,0.0,-18.125,Option 1,Option 2,63,103,BMW,silver,petrol,manual,private third owner,150 hp,BMW,red,petrol,automatic,ex-rental,150 hp
+2,-13.25,-1.7881393432617188e-06,Option 1,Option 2,103,63,BMW,red,petrol,automatic,ex-rental,150 hp,BMW,silver,petrol,manual,private third owner,150 hp
+0,-1.1920928955078125e-07,-15.625,Option 1,Option 2,1,96,BMW,black,diesel,automatic,ex-lease,200 hp,Honda,grey,diesel,manual,private second owner,150 hp
+0,-17.25,0.0,Option 1,Option 2,96,1,Honda,grey,diesel,manual,private second owner,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,-12.5,-3.6954879760742188e-06,Option 1,Option 2,1,96,BMW,black,diesel,automatic,ex-lease,200 hp,Honda,grey,diesel,manual,private second owner,150 hp
+1,-14.875,-3.5762786865234375e-07,Option 1,Option 2,96,1,Honda,grey,diesel,manual,private second owner,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,-0.00408935546875,-5.5,Option 1,Option 2,1,96,BMW,black,diesel,automatic,ex-lease,200 hp,Honda,grey,diesel,manual,private second owner,150 hp
+2,-15.0,-3.5762786865234375e-07,Option 1,Option 2,96,1,Honda,grey,diesel,manual,private second owner,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,-1.1920928955078125e-07,-16.125,Option 1,Option 2,71,81,BMW,blue,diesel,manual,private third owner,200 hp,BMW,white,diesel,manual,ex-rental,150 hp
+0,-18.125,0.0,Option 1,Option 2,81,71,BMW,white,diesel,manual,ex-rental,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+1,-0.00150299072265625,-6.5,Option 1,Option 2,71,81,BMW,blue,diesel,manual,private third owner,200 hp,BMW,white,diesel,manual,ex-rental,150 hp
+1,-16.75,0.0,Option 1,Option 2,81,71,BMW,white,diesel,manual,ex-rental,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+2,-0.38671875,-1.140625,Option 1,Option 2,71,81,BMW,blue,diesel,manual,private third owner,200 hp,BMW,white,diesel,manual,ex-rental,150 hp
+2,-16.125,-1.1920928955078125e-07,Option 1,Option 2,81,71,BMW,white,diesel,manual,ex-rental,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+0,-21.25,0.0,Option 1,Option 2,74,79,Toyota,grey,diesel,manual,private second owner,150 hp,Toyota,silver,petrol,manual,private second owner,200 hp
+0,-4.76837158203125e-07,-14.5,Option 1,Option 2,79,74,Toyota,silver,petrol,manual,private second owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+1,-15.25,-2.384185791015625e-07,Option 1,Option 2,74,79,Toyota,grey,diesel,manual,private second owner,150 hp,Toyota,silver,petrol,manual,private second owner,200 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,79,74,Toyota,silver,petrol,manual,private second owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+2,-9.584426879882812e-05,-9.25,Option 1,Option 2,74,79,Toyota,grey,diesel,manual,private second owner,150 hp,Toyota,silver,petrol,manual,private second owner,200 hp
+2,-19.375,0.0,Option 1,Option 2,79,74,Toyota,silver,petrol,manual,private second owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+0,-26.625,0.0,Option 1,Option 2,26,72,BMW,silver,diesel,manual,ex-rental,100 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+0,0.0,-21.625,Option 1,Option 2,72,26,Mercedes,blue,petrol,manual,ex-rental,200 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+1,-27.0,0.0,Option 1,Option 2,26,72,BMW,silver,diesel,manual,ex-rental,100 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+1,0.0,-22.625,Option 1,Option 2,72,26,Mercedes,blue,petrol,manual,ex-rental,200 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+2,-25.0,0.0,Option 1,Option 2,26,72,BMW,silver,diesel,manual,ex-rental,100 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+2,0.0,-22.25,Option 1,Option 2,72,26,Mercedes,blue,petrol,manual,ex-rental,200 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+0,0.0,-16.875,Option 1,Option 2,44,118,Ford,white,petrol,automatic,private third owner,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+0,-15.125,-2.384185791015625e-07,Option 1,Option 2,118,44,Audi,red,diesel,manual,ex-rental,150 hp,Ford,white,petrol,automatic,private third owner,200 hp
+1,-0.00860595703125,-4.75,Option 1,Option 2,44,118,Ford,white,petrol,automatic,private third owner,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+1,-0.82421875,-0.57421875,Option 1,Option 2,118,44,Audi,red,diesel,manual,ex-rental,150 hp,Ford,white,petrol,automatic,private third owner,200 hp
+2,-12.75,-2.86102294921875e-06,Option 1,Option 2,44,118,Ford,white,petrol,automatic,private third owner,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+2,-1.430511474609375e-06,-13.5,Option 1,Option 2,118,44,Audi,red,diesel,manual,ex-rental,150 hp,Ford,white,petrol,automatic,private third owner,200 hp
+0,-27.0,0.0,Option 1,Option 2,46,102,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,0.0,-21.125,Option 1,Option 2,102,46,Honda,black,petrol,manual,private second owner,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+1,-27.625,0.0,Option 1,Option 2,46,102,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,0.0,-22.25,Option 1,Option 2,102,46,Honda,black,petrol,manual,private second owner,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+2,-27.0,0.0,Option 1,Option 2,46,102,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,0.0,-22.125,Option 1,Option 2,102,46,Honda,black,petrol,manual,private second owner,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+0,-1.6689300537109375e-05,-11.0,Option 1,Option 2,54,70,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+0,-19.25,0.0,Option 1,Option 2,70,54,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+1,-16.125,-1.1920928955078125e-07,Option 1,Option 2,54,70,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+1,-16.375,-1.1920928955078125e-07,Option 1,Option 2,70,54,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+2,-18.125,0.0,Option 1,Option 2,54,70,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+2,-14.0,-8.344650268554688e-07,Option 1,Option 2,70,54,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+0,-0.003173828125,-5.75,Option 1,Option 2,45,80,BMW,blue,petrol,manual,ex-lease,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+0,-13.25,-1.7881393432617188e-06,Option 1,Option 2,80,45,Ford,blue,diesel,automatic,private second owner,100 hp,BMW,blue,petrol,manual,ex-lease,100 hp
+1,-0.000919342041015625,-7.0,Option 1,Option 2,45,80,BMW,blue,petrol,manual,ex-lease,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+1,-12.75,-2.86102294921875e-06,Option 1,Option 2,80,45,Ford,blue,diesel,automatic,private second owner,100 hp,BMW,blue,petrol,manual,ex-lease,100 hp
+2,-5.960464477539062e-07,-14.25,Option 1,Option 2,45,80,BMW,blue,petrol,manual,ex-lease,100 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+2,-7.5,-0.000553131103515625,Option 1,Option 2,80,45,Ford,blue,diesel,automatic,private second owner,100 hp,BMW,blue,petrol,manual,ex-lease,100 hp
+0,-9.584426879882812e-05,-9.25,Option 1,Option 2,34,67,Mercedes,silver,diesel,manual,ex-lease,200 hp,Ford,red,petrol,manual,private second owner,200 hp
+0,-1.7881393432617188e-06,-13.25,Option 1,Option 2,67,34,Ford,red,petrol,manual,private second owner,200 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+1,-7.867813110351562e-06,-11.75,Option 1,Option 2,34,67,Mercedes,silver,diesel,manual,ex-lease,200 hp,Ford,red,petrol,manual,private second owner,200 hp
+1,-5.960464477539062e-07,-14.25,Option 1,Option 2,67,34,Ford,red,petrol,manual,private second owner,200 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+2,-4.25,-0.01416015625,Option 1,Option 2,34,67,Mercedes,silver,diesel,manual,ex-lease,200 hp,Ford,red,petrol,manual,private second owner,200 hp
+2,-0.000335693359375,-8.0,Option 1,Option 2,67,34,Ford,red,petrol,manual,private second owner,200 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+0,-3.5762786865234375e-07,-14.875,Option 1,Option 2,73,114,Toyota,red,diesel,automatic,ex-lease,200 hp,Mercedes,black,diesel,automatic,private second owner,150 hp
+0,-18.125,0.0,Option 1,Option 2,114,73,Mercedes,black,diesel,automatic,private second owner,150 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,73,114,Toyota,red,diesel,automatic,ex-lease,200 hp,Mercedes,black,diesel,automatic,private second owner,150 hp
+1,-16.75,0.0,Option 1,Option 2,114,73,Mercedes,black,diesel,automatic,private second owner,150 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+2,-12.75,-2.86102294921875e-06,Option 1,Option 2,73,114,Toyota,red,diesel,automatic,ex-lease,200 hp,Mercedes,black,diesel,automatic,private second owner,150 hp
+2,-15.0,-3.5762786865234375e-07,Option 1,Option 2,114,73,Mercedes,black,diesel,automatic,private second owner,150 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+0,-27.25,0.0,Option 1,Option 2,22,94,Mercedes,red,diesel,automatic,private second owner,100 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,0.0,-22.75,Option 1,Option 2,94,22,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,red,diesel,automatic,private second owner,100 hp
+1,-27.875,0.0,Option 1,Option 2,22,94,Mercedes,red,diesel,automatic,private second owner,100 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,0.0,-23.625,Option 1,Option 2,94,22,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,red,diesel,automatic,private second owner,100 hp
+2,-25.125,0.0,Option 1,Option 2,22,94,Mercedes,red,diesel,automatic,private second owner,100 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,0.0,-21.0,Option 1,Option 2,94,22,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,red,diesel,automatic,private second owner,100 hp
+0,0.0,-22.875,Option 1,Option 2,48,60,Mercedes,silver,petrol,manual,private third owner,150 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+0,-27.625,0.0,Option 1,Option 2,60,48,Mercedes,white,petrol,automatic,private second owner,100 hp,Mercedes,silver,petrol,manual,private third owner,150 hp
+1,0.0,-22.875,Option 1,Option 2,48,60,Mercedes,silver,petrol,manual,private third owner,150 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+1,-28.25,0.0,Option 1,Option 2,60,48,Mercedes,white,petrol,automatic,private second owner,100 hp,Mercedes,silver,petrol,manual,private third owner,150 hp
+2,0.0,-21.75,Option 1,Option 2,48,60,Mercedes,silver,petrol,manual,private third owner,150 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+2,-27.5,0.0,Option 1,Option 2,60,48,Mercedes,white,petrol,automatic,private second owner,100 hp,Mercedes,silver,petrol,manual,private third owner,150 hp
+0,-0.00408935546875,-5.5,Option 1,Option 2,98,108,Ford,black,petrol,manual,private first owner,200 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+0,-0.10009765625,-2.34375,Option 1,Option 2,108,98,Toyota,blue,diesel,manual,private first owner,200 hp,Ford,black,petrol,manual,private first owner,200 hp
+1,-3.6954879760742188e-06,-12.5,Option 1,Option 2,98,108,Ford,black,petrol,manual,private first owner,200 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+1,-0.0001583099365234375,-8.75,Option 1,Option 2,108,98,Toyota,blue,diesel,manual,private first owner,200 hp,Ford,black,petrol,manual,private first owner,200 hp
+2,-3.53125,-0.02978515625,Option 1,Option 2,98,108,Ford,black,petrol,manual,private first owner,200 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+2,-0.38671875,-1.140625,Option 1,Option 2,108,98,Toyota,blue,diesel,manual,private first owner,200 hp,Ford,black,petrol,manual,private first owner,200 hp
+0,-15.25,-2.384185791015625e-07,Option 1,Option 2,76,79,Audi,blue,diesel,automatic,private third owner,200 hp,Toyota,silver,petrol,manual,private second owner,200 hp
+0,-8.344650268554688e-07,-14.0,Option 1,Option 2,79,76,Toyota,silver,petrol,manual,private second owner,200 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+1,-15.0,-3.5762786865234375e-07,Option 1,Option 2,76,79,Audi,blue,diesel,automatic,private third owner,200 hp,Toyota,silver,petrol,manual,private second owner,200 hp
+1,-5.960464477539062e-07,-14.25,Option 1,Option 2,79,76,Toyota,silver,petrol,manual,private second owner,200 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+2,-16.0,-1.1920928955078125e-07,Option 1,Option 2,76,79,Audi,blue,diesel,automatic,private third owner,200 hp,Toyota,silver,petrol,manual,private second owner,200 hp
+2,-1.7881393432617188e-06,-13.25,Option 1,Option 2,79,76,Toyota,silver,petrol,manual,private second owner,200 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+0,-14.625,-4.76837158203125e-07,Option 1,Option 2,30,107,Mercedes,grey,diesel,manual,private first owner,150 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+0,-15.75,-1.1920928955078125e-07,Option 1,Option 2,107,30,Ford,grey,diesel,automatic,private third owner,200 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+1,-0.01104736328125,-4.5,Option 1,Option 2,30,107,Mercedes,grey,diesel,manual,private first owner,150 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+1,-19.875,0.0,Option 1,Option 2,107,30,Ford,grey,diesel,automatic,private third owner,200 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,30,107,Mercedes,grey,diesel,manual,private first owner,150 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+2,-21.125,0.0,Option 1,Option 2,107,30,Ford,grey,diesel,automatic,private third owner,200 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+0,-12.25,-4.76837158203125e-06,Option 1,Option 2,102,109,Honda,black,petrol,manual,private second owner,150 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+0,-0.00012302398681640625,-9.0,Option 1,Option 2,109,102,Mercedes,black,diesel,automatic,private first owner,150 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,-12.25,-4.76837158203125e-06,Option 1,Option 2,102,109,Honda,black,petrol,manual,private second owner,150 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+1,-0.00860595703125,-4.75,Option 1,Option 2,109,102,Mercedes,black,diesel,automatic,private first owner,150 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,-14.25,-5.960464477539062e-07,Option 1,Option 2,102,109,Honda,black,petrol,manual,private second owner,150 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+2,-7.867813110351562e-06,-11.75,Option 1,Option 2,109,102,Mercedes,black,diesel,automatic,private first owner,150 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,-0.3125,-1.3125,Option 1,Option 2,20,39,Ford,silver,petrol,automatic,ex-lease,150 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,-3.6954879760742188e-06,-12.5,Option 1,Option 2,39,20,Honda,white,petrol,automatic,ex-rental,200 hp,Ford,silver,petrol,automatic,ex-lease,150 hp
+1,-1.430511474609375e-06,-13.5,Option 1,Option 2,20,39,Ford,silver,petrol,automatic,ex-lease,150 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,39,20,Honda,white,petrol,automatic,ex-rental,200 hp,Ford,silver,petrol,automatic,ex-lease,150 hp
+2,-1.1920928955078125e-07,-15.875,Option 1,Option 2,20,39,Ford,silver,petrol,automatic,ex-lease,150 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,-14.625,-4.76837158203125e-07,Option 1,Option 2,39,20,Honda,white,petrol,automatic,ex-rental,200 hp,Ford,silver,petrol,automatic,ex-lease,150 hp
+0,-19.5,0.0,Option 1,Option 2,25,58,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+0,0.0,-17.5,Option 1,Option 2,58,25,Mercedes,red,diesel,automatic,private first owner,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,-20.125,0.0,Option 1,Option 2,25,58,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+1,0.0,-18.0,Option 1,Option 2,58,25,Mercedes,red,diesel,automatic,private first owner,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,-21.0,0.0,Option 1,Option 2,25,58,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+2,0.0,-19.75,Option 1,Option 2,58,25,Mercedes,red,diesel,automatic,private first owner,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,-1.430511474609375e-06,-13.5,Option 1,Option 2,9,52,Toyota,white,petrol,automatic,private first owner,100 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+0,-0.0380859375,-3.28125,Option 1,Option 2,52,9,Mercedes,red,petrol,manual,private second owner,100 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+1,-5.960464477539062e-07,-14.25,Option 1,Option 2,9,52,Toyota,white,petrol,automatic,private first owner,100 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+1,-0.006744384765625,-5.0,Option 1,Option 2,52,9,Mercedes,red,petrol,manual,private second owner,100 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+2,0.0,-17.0,Option 1,Option 2,9,52,Toyota,white,petrol,automatic,private first owner,100 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+2,-2.1457672119140625e-05,-10.75,Option 1,Option 2,52,9,Mercedes,red,petrol,manual,private second owner,100 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+0,-7.486343383789062e-05,-9.5,Option 1,Option 2,9,29,Toyota,white,petrol,automatic,private first owner,100 hp,BMW,red,diesel,manual,ex-rental,100 hp
+0,-0.01104736328125,-4.5,Option 1,Option 2,29,9,BMW,red,diesel,manual,ex-rental,100 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+1,-7.486343383789062e-05,-9.5,Option 1,Option 2,9,29,Toyota,white,petrol,automatic,private first owner,100 hp,BMW,red,diesel,manual,ex-rental,100 hp
+1,-2.578125,-0.0791015625,Option 1,Option 2,29,9,BMW,red,diesel,manual,ex-rental,100 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+2,-1.1920928955078125e-07,-16.0,Option 1,Option 2,9,29,Toyota,white,petrol,automatic,private first owner,100 hp,BMW,red,diesel,manual,ex-rental,100 hp
+2,-7.75,-0.000431060791015625,Option 1,Option 2,29,9,BMW,red,diesel,manual,ex-rental,100 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+0,-25.875,0.0,Option 1,Option 2,36,54,Mercedes,white,diesel,manual,private third owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+0,0.0,-19.25,Option 1,Option 2,54,36,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,white,diesel,manual,private third owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,36,54,Mercedes,white,diesel,manual,private third owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+1,0.0,-21.0,Option 1,Option 2,54,36,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,white,diesel,manual,private third owner,100 hp
+2,-24.375,0.0,Option 1,Option 2,36,54,Mercedes,white,diesel,manual,private third owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+2,0.0,-19.25,Option 1,Option 2,54,36,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,white,diesel,manual,private third owner,100 hp
+0,-26.5,0.0,Option 1,Option 2,5,98,Honda,silver,petrol,manual,private second owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+0,0.0,-24.0,Option 1,Option 2,98,5,Ford,black,petrol,manual,private first owner,200 hp,Honda,silver,petrol,manual,private second owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,5,98,Honda,silver,petrol,manual,private second owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+1,0.0,-24.5,Option 1,Option 2,98,5,Ford,black,petrol,manual,private first owner,200 hp,Honda,silver,petrol,manual,private second owner,100 hp
+2,-25.0,0.0,Option 1,Option 2,5,98,Honda,silver,petrol,manual,private second owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+2,0.0,-22.5,Option 1,Option 2,98,5,Ford,black,petrol,manual,private first owner,200 hp,Honda,silver,petrol,manual,private second owner,100 hp
+0,0.0,-24.0,Option 1,Option 2,40,59,Ford,silver,diesel,automatic,private second owner,150 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+0,-26.625,0.0,Option 1,Option 2,59,40,Honda,blue,diesel,automatic,private second owner,100 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+1,0.0,-24.75,Option 1,Option 2,40,59,Ford,silver,diesel,automatic,private second owner,150 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+1,-27.0,0.0,Option 1,Option 2,59,40,Honda,blue,diesel,automatic,private second owner,100 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+2,0.0,-24.125,Option 1,Option 2,40,59,Ford,silver,diesel,automatic,private second owner,150 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+2,-26.625,0.0,Option 1,Option 2,59,40,Honda,blue,diesel,automatic,private second owner,100 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+0,-1.0728836059570312e-06,-13.75,Option 1,Option 2,86,94,Honda,white,diesel,automatic,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-5.960464477539062e-07,-14.375,Option 1,Option 2,94,86,Mercedes,red,petrol,automatic,private third owner,200 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+1,-8.344650268554688e-07,-14.0,Option 1,Option 2,86,94,Honda,white,diesel,automatic,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-3.5762786865234375e-07,-14.75,Option 1,Option 2,94,86,Mercedes,red,petrol,automatic,private third owner,200 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+2,-3.6954879760742188e-06,-12.5,Option 1,Option 2,86,94,Honda,white,diesel,automatic,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-3.5762786865234375e-07,-14.75,Option 1,Option 2,94,86,Mercedes,red,petrol,automatic,private third owner,200 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+0,-19.125,0.0,Option 1,Option 2,25,109,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+0,0.0,-17.75,Option 1,Option 2,109,25,Mercedes,black,diesel,automatic,private first owner,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,-19.75,0.0,Option 1,Option 2,25,109,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+1,0.0,-18.125,Option 1,Option 2,109,25,Mercedes,black,diesel,automatic,private first owner,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,-20.625,0.0,Option 1,Option 2,25,109,Toyota,red,diesel,manual,private third owner,150 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+2,0.0,-20.125,Option 1,Option 2,109,25,Mercedes,black,diesel,automatic,private first owner,150 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,-3.5762786865234375e-07,-15.0,Option 1,Option 2,43,74,Mercedes,grey,petrol,manual,ex-lease,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+0,-17.875,0.0,Option 1,Option 2,74,43,Toyota,grey,diesel,manual,private second owner,150 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+1,-15.5,-2.384185791015625e-07,Option 1,Option 2,43,74,Mercedes,grey,petrol,manual,ex-lease,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+1,-15.875,-1.1920928955078125e-07,Option 1,Option 2,74,43,Toyota,grey,diesel,manual,private second owner,150 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+2,-16.75,0.0,Option 1,Option 2,43,74,Mercedes,grey,petrol,manual,ex-lease,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+2,-15.875,-1.1920928955078125e-07,Option 1,Option 2,74,43,Toyota,grey,diesel,manual,private second owner,150 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+0,-26.875,0.0,Option 1,Option 2,18,57,Honda,blue,petrol,automatic,private third owner,100 hp,Honda,silver,diesel,manual,private third owner,150 hp
+0,0.0,-23.0,Option 1,Option 2,57,18,Honda,silver,diesel,manual,private third owner,150 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+1,-26.75,0.0,Option 1,Option 2,18,57,Honda,blue,petrol,automatic,private third owner,100 hp,Honda,silver,diesel,manual,private third owner,150 hp
+1,0.0,-23.75,Option 1,Option 2,57,18,Honda,silver,diesel,manual,private third owner,150 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+2,-26.5,0.0,Option 1,Option 2,18,57,Honda,blue,petrol,automatic,private third owner,100 hp,Honda,silver,diesel,manual,private third owner,150 hp
+2,0.0,-22.5,Option 1,Option 2,57,18,Honda,silver,diesel,manual,private third owner,150 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+0,0.0,-22.875,Option 1,Option 2,17,97,Honda,grey,petrol,manual,ex-lease,200 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-26.25,0.0,Option 1,Option 2,97,17,Audi,white,petrol,manual,ex-lease,100 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+1,0.0,-23.625,Option 1,Option 2,17,97,Honda,grey,petrol,manual,ex-lease,200 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-27.125,0.0,Option 1,Option 2,97,17,Audi,white,petrol,manual,ex-lease,100 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+2,0.0,-21.125,Option 1,Option 2,17,97,Honda,grey,petrol,manual,ex-lease,200 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-24.75,0.0,Option 1,Option 2,97,17,Audi,white,petrol,manual,ex-lease,100 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+0,0.0,-22.125,Option 1,Option 2,30,115,Mercedes,grey,diesel,manual,private first owner,150 hp,Ford,black,diesel,manual,private second owner,100 hp
+0,-26.75,0.0,Option 1,Option 2,115,30,Ford,black,diesel,manual,private second owner,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+1,0.0,-24.0,Option 1,Option 2,30,115,Mercedes,grey,diesel,manual,private first owner,150 hp,Ford,black,diesel,manual,private second owner,100 hp
+1,-27.0,0.0,Option 1,Option 2,115,30,Ford,black,diesel,manual,private second owner,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+2,0.0,-23.125,Option 1,Option 2,30,115,Mercedes,grey,diesel,manual,private first owner,150 hp,Ford,black,diesel,manual,private second owner,100 hp
+2,-27.375,0.0,Option 1,Option 2,115,30,Ford,black,diesel,manual,private second owner,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+0,-1.430511474609375e-06,-13.5,Option 1,Option 2,89,110,Mercedes,silver,diesel,manual,ex-rental,200 hp,Audi,red,diesel,automatic,private third owner,150 hp
+0,-18.0,0.0,Option 1,Option 2,110,89,Audi,red,diesel,automatic,private third owner,150 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+1,-14.875,-3.5762786865234375e-07,Option 1,Option 2,89,110,Mercedes,silver,diesel,manual,ex-rental,200 hp,Audi,red,diesel,automatic,private third owner,150 hp
+1,-17.5,0.0,Option 1,Option 2,110,89,Audi,red,diesel,automatic,private third owner,150 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+2,-16.25,-1.1920928955078125e-07,Option 1,Option 2,89,110,Mercedes,silver,diesel,manual,ex-rental,200 hp,Audi,red,diesel,automatic,private third owner,150 hp
+2,-15.375,-2.384185791015625e-07,Option 1,Option 2,110,89,Audi,red,diesel,automatic,private third owner,150 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+0,0.0,-21.625,Option 1,Option 2,16,46,Honda,white,petrol,automatic,ex-rental,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+0,-25.75,0.0,Option 1,Option 2,46,16,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+1,0.0,-22.625,Option 1,Option 2,16,46,Honda,white,petrol,automatic,ex-rental,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+1,-26.375,0.0,Option 1,Option 2,46,16,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+2,0.0,-23.5,Option 1,Option 2,16,46,Honda,white,petrol,automatic,ex-rental,150 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+2,-26.0,0.0,Option 1,Option 2,46,16,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+0,-7.867813110351562e-06,-11.75,Option 1,Option 2,2,92,BMW,black,diesel,automatic,private second owner,200 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+0,-11.25,-1.2993812561035156e-05,Option 1,Option 2,92,2,Honda,blue,petrol,automatic,private first owner,150 hp,BMW,black,diesel,automatic,private second owner,200 hp
+1,-14.375,-5.960464477539062e-07,Option 1,Option 2,2,92,BMW,black,diesel,automatic,private second owner,200 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+1,-1.430511474609375e-06,-13.5,Option 1,Option 2,92,2,Honda,blue,petrol,automatic,private first owner,150 hp,BMW,black,diesel,automatic,private second owner,200 hp
+2,-14.0,-8.344650268554688e-07,Option 1,Option 2,2,92,BMW,black,diesel,automatic,private second owner,200 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+2,-3.5762786865234375e-07,-14.75,Option 1,Option 2,92,2,Honda,blue,petrol,automatic,private first owner,150 hp,BMW,black,diesel,automatic,private second owner,200 hp
+0,-26.625,0.0,Option 1,Option 2,22,109,Mercedes,red,diesel,automatic,private second owner,100 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+0,0.0,-23.625,Option 1,Option 2,109,22,Mercedes,black,diesel,automatic,private first owner,150 hp,Mercedes,red,diesel,automatic,private second owner,100 hp
+1,-27.125,0.0,Option 1,Option 2,22,109,Mercedes,red,diesel,automatic,private second owner,100 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+1,0.0,-23.75,Option 1,Option 2,109,22,Mercedes,black,diesel,automatic,private first owner,150 hp,Mercedes,red,diesel,automatic,private second owner,100 hp
+2,-26.625,0.0,Option 1,Option 2,22,109,Mercedes,red,diesel,automatic,private second owner,100 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+2,0.0,-23.375,Option 1,Option 2,109,22,Mercedes,black,diesel,automatic,private first owner,150 hp,Mercedes,red,diesel,automatic,private second owner,100 hp
+0,-6.0,-0.002471923828125,Option 1,Option 2,94,111,Mercedes,red,petrol,automatic,private third owner,200 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+0,-1.1920928955078125e-07,-15.875,Option 1,Option 2,111,94,Toyota,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-0.023193359375,-3.765625,Option 1,Option 2,94,111,Mercedes,red,petrol,automatic,private third owner,200 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+1,-1.1920928955078125e-07,-15.75,Option 1,Option 2,111,94,Toyota,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-10.25,-3.528594970703125e-05,Option 1,Option 2,94,111,Mercedes,red,petrol,automatic,private third owner,200 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+2,-1.1920928955078125e-07,-16.25,Option 1,Option 2,111,94,Toyota,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-12.0,-6.198883056640625e-06,Option 1,Option 2,1,8,BMW,black,diesel,automatic,ex-lease,200 hp,Toyota,white,diesel,automatic,private first owner,200 hp
+0,-1.1920928955078125e-07,-16.125,Option 1,Option 2,8,1,Toyota,white,diesel,automatic,private first owner,200 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,-10.0,-4.5299530029296875e-05,Option 1,Option 2,1,8,BMW,black,diesel,automatic,ex-lease,200 hp,Toyota,white,diesel,automatic,private first owner,200 hp
+1,-1.1920928955078125e-07,-16.5,Option 1,Option 2,8,1,Toyota,white,diesel,automatic,private first owner,200 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,-12.0,-6.198883056640625e-06,Option 1,Option 2,1,8,BMW,black,diesel,automatic,ex-lease,200 hp,Toyota,white,diesel,automatic,private first owner,200 hp
+2,-1.1920928955078125e-07,-16.0,Option 1,Option 2,8,1,Toyota,white,diesel,automatic,private first owner,200 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,-2.86102294921875e-06,-12.75,Option 1,Option 2,4,46,Honda,red,petrol,manual,private first owner,100 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+0,-5.25,-0.0052490234375,Option 1,Option 2,46,4,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,red,petrol,manual,private first owner,100 hp
+1,-3.6954879760742188e-06,-12.5,Option 1,Option 2,4,46,Honda,red,petrol,manual,private first owner,100 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+1,-8.5,-0.0002040863037109375,Option 1,Option 2,46,4,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,red,petrol,manual,private first owner,100 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,4,46,Honda,red,petrol,manual,private first owner,100 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+2,-14.5,-4.76837158203125e-07,Option 1,Option 2,46,4,Audi,blue,diesel,manual,ex-rental,100 hp,Honda,red,petrol,manual,private first owner,100 hp
+0,0.0,-23.5,Option 1,Option 2,116,119,Ford,white,diesel,manual,private third owner,200 hp,Honda,grey,diesel,automatic,private third owner,100 hp
+0,-25.875,0.0,Option 1,Option 2,119,116,Honda,grey,diesel,automatic,private third owner,100 hp,Ford,white,diesel,manual,private third owner,200 hp
+1,0.0,-23.75,Option 1,Option 2,116,119,Ford,white,diesel,manual,private third owner,200 hp,Honda,grey,diesel,automatic,private third owner,100 hp
+1,-26.25,0.0,Option 1,Option 2,119,116,Honda,grey,diesel,automatic,private third owner,100 hp,Ford,white,diesel,manual,private third owner,200 hp
+2,0.0,-23.125,Option 1,Option 2,116,119,Ford,white,diesel,manual,private third owner,200 hp,Honda,grey,diesel,automatic,private third owner,100 hp
+2,-25.125,0.0,Option 1,Option 2,119,116,Honda,grey,diesel,automatic,private third owner,100 hp,Ford,white,diesel,manual,private third owner,200 hp
+0,0.0,-23.25,Option 1,Option 2,58,120,Mercedes,red,diesel,automatic,private first owner,150 hp,Mercedes,grey,petrol,manual,private third owner,100 hp
+0,-27.125,0.0,Option 1,Option 2,120,58,Mercedes,grey,petrol,manual,private third owner,100 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+1,0.0,-24.5,Option 1,Option 2,58,120,Mercedes,red,diesel,automatic,private first owner,150 hp,Mercedes,grey,petrol,manual,private third owner,100 hp
+1,-27.5,0.0,Option 1,Option 2,120,58,Mercedes,grey,petrol,manual,private third owner,100 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+2,0.0,-23.125,Option 1,Option 2,58,120,Mercedes,red,diesel,automatic,private first owner,150 hp,Mercedes,grey,petrol,manual,private third owner,100 hp
+2,-27.125,0.0,Option 1,Option 2,120,58,Mercedes,grey,petrol,manual,private third owner,100 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+0,-1.430511474609375e-06,-13.5,Option 1,Option 2,13,107,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+0,-16.25,-1.1920928955078125e-07,Option 1,Option 2,107,13,Ford,grey,diesel,automatic,private third owner,200 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+1,-8.344650268554688e-07,-14.0,Option 1,Option 2,13,107,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+1,-16.0,-1.1920928955078125e-07,Option 1,Option 2,107,13,Ford,grey,diesel,automatic,private third owner,200 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+2,-8.344650268554688e-07,-14.0,Option 1,Option 2,13,107,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,grey,diesel,automatic,private third owner,200 hp
+2,-16.625,-1.1920928955078125e-07,Option 1,Option 2,107,13,Ford,grey,diesel,automatic,private third owner,200 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+0,0.0,-16.875,Option 1,Option 2,19,66,Honda,black,diesel,manual,ex-lease,200 hp,Audi,black,petrol,automatic,private third owner,150 hp
+0,-19.625,0.0,Option 1,Option 2,66,19,Audi,black,petrol,automatic,private third owner,150 hp,Honda,black,diesel,manual,ex-lease,200 hp
+1,-7.75,-0.000431060791015625,Option 1,Option 2,19,66,Honda,black,diesel,manual,ex-lease,200 hp,Audi,black,petrol,automatic,private third owner,150 hp
+1,-16.5,-1.1920928955078125e-07,Option 1,Option 2,66,19,Audi,black,petrol,automatic,private third owner,150 hp,Honda,black,diesel,manual,ex-lease,200 hp
+2,-14.0,-8.344650268554688e-07,Option 1,Option 2,19,66,Honda,black,diesel,manual,ex-lease,200 hp,Audi,black,petrol,automatic,private third owner,150 hp
+2,-1.3125,-0.3125,Option 1,Option 2,66,19,Audi,black,petrol,automatic,private third owner,150 hp,Honda,black,diesel,manual,ex-lease,200 hp
+0,-16.625,-1.1920928955078125e-07,Option 1,Option 2,11,13,Ford,red,diesel,automatic,ex-lease,150 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+0,-4.76837158203125e-07,-14.625,Option 1,Option 2,13,11,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+1,-8.0,-0.000335693359375,Option 1,Option 2,11,13,Ford,red,diesel,automatic,ex-lease,150 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+1,-12.0,-6.198883056640625e-06,Option 1,Option 2,13,11,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+2,-0.10009765625,-2.34375,Option 1,Option 2,11,13,Ford,red,diesel,automatic,ex-lease,150 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+2,-13.25,-1.7881393432617188e-06,Option 1,Option 2,13,11,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+0,-17.25,0.0,Option 1,Option 2,31,53,Audi,blue,diesel,manual,ex-lease,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+0,-3.5762786865234375e-07,-14.875,Option 1,Option 2,53,31,BMW,grey,diesel,automatic,private second owner,200 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,31,53,Audi,blue,diesel,manual,ex-lease,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+1,-12.75,-2.86102294921875e-06,Option 1,Option 2,53,31,BMW,grey,diesel,automatic,private second owner,200 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+2,-10.25,-3.528594970703125e-05,Option 1,Option 2,31,53,Audi,blue,diesel,manual,ex-lease,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+2,-0.474609375,-0.97265625,Option 1,Option 2,53,31,BMW,grey,diesel,automatic,private second owner,200 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+0,-4.76837158203125e-07,-14.5,Option 1,Option 2,43,116,Mercedes,grey,petrol,manual,ex-lease,200 hp,Ford,white,diesel,manual,private third owner,200 hp
+0,-15.0,-3.5762786865234375e-07,Option 1,Option 2,116,43,Ford,white,diesel,manual,private third owner,200 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+1,-2.384185791015625e-07,-15.125,Option 1,Option 2,43,116,Mercedes,grey,petrol,manual,ex-lease,200 hp,Ford,white,diesel,manual,private third owner,200 hp
+1,-14.5,-4.76837158203125e-07,Option 1,Option 2,116,43,Ford,white,diesel,manual,private third owner,200 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+2,-3.5762786865234375e-07,-14.75,Option 1,Option 2,43,116,Mercedes,grey,petrol,manual,ex-lease,200 hp,Ford,white,diesel,manual,private third owner,200 hp
+2,-16.875,0.0,Option 1,Option 2,116,43,Ford,white,diesel,manual,private third owner,200 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+0,-26.0,0.0,Option 1,Option 2,41,74,Ford,silver,petrol,automatic,private first owner,100 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+0,0.0,-22.125,Option 1,Option 2,74,41,Toyota,grey,diesel,manual,private second owner,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+1,-26.5,0.0,Option 1,Option 2,41,74,Ford,silver,petrol,automatic,private first owner,100 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+1,0.0,-23.5,Option 1,Option 2,74,41,Toyota,grey,diesel,manual,private second owner,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+2,-26.125,0.0,Option 1,Option 2,41,74,Ford,silver,petrol,automatic,private first owner,100 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+2,0.0,-23.5,Option 1,Option 2,74,41,Toyota,grey,diesel,manual,private second owner,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+0,-25.125,0.0,Option 1,Option 2,6,38,Honda,black,petrol,manual,ex-lease,100 hp,Toyota,red,petrol,manual,private second owner,200 hp
+0,0.0,-20.0,Option 1,Option 2,38,6,Toyota,red,petrol,manual,private second owner,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+1,-26.375,0.0,Option 1,Option 2,6,38,Honda,black,petrol,manual,ex-lease,100 hp,Toyota,red,petrol,manual,private second owner,200 hp
+1,0.0,-20.375,Option 1,Option 2,38,6,Toyota,red,petrol,manual,private second owner,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+2,-24.625,0.0,Option 1,Option 2,6,38,Honda,black,petrol,manual,ex-lease,100 hp,Toyota,red,petrol,manual,private second owner,200 hp
+2,0.0,-18.625,Option 1,Option 2,38,6,Toyota,red,petrol,manual,private second owner,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+0,-27.5,0.0,Option 1,Option 2,60,98,Mercedes,white,petrol,automatic,private second owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+0,0.0,-23.875,Option 1,Option 2,98,60,Ford,black,petrol,manual,private first owner,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+1,-28.25,0.0,Option 1,Option 2,60,98,Mercedes,white,petrol,automatic,private second owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+1,0.0,-25.125,Option 1,Option 2,98,60,Ford,black,petrol,manual,private first owner,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+2,-26.625,0.0,Option 1,Option 2,60,98,Mercedes,white,petrol,automatic,private second owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+2,0.0,-23.0,Option 1,Option 2,98,60,Ford,black,petrol,manual,private first owner,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+0,-26.625,0.0,Option 1,Option 2,82,116,BMW,red,diesel,automatic,ex-lease,100 hp,Ford,white,diesel,manual,private third owner,200 hp
+0,0.0,-19.875,Option 1,Option 2,116,82,Ford,white,diesel,manual,private third owner,200 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+1,-27.0,0.0,Option 1,Option 2,82,116,BMW,red,diesel,automatic,ex-lease,100 hp,Ford,white,diesel,manual,private third owner,200 hp
+1,0.0,-20.75,Option 1,Option 2,116,82,Ford,white,diesel,manual,private third owner,200 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+2,-26.0,0.0,Option 1,Option 2,82,116,BMW,red,diesel,automatic,ex-lease,100 hp,Ford,white,diesel,manual,private third owner,200 hp
+2,0.0,-18.25,Option 1,Option 2,116,82,Ford,white,diesel,manual,private third owner,200 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+0,-1.1920928955078125e-07,-16.125,Option 1,Option 2,1,32,BMW,black,diesel,automatic,ex-lease,200 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+0,-18.625,0.0,Option 1,Option 2,32,1,Honda,blue,diesel,automatic,ex-lease,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,-10.25,-3.528594970703125e-05,Option 1,Option 2,1,32,BMW,black,diesel,automatic,ex-lease,200 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,32,1,Honda,blue,diesel,automatic,ex-lease,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,-4.76837158203125e-07,-14.5,Option 1,Option 2,1,32,BMW,black,diesel,automatic,ex-lease,200 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+2,-7.0,-0.000911712646484375,Option 1,Option 2,32,1,Honda,blue,diesel,automatic,ex-lease,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,0.0,-22.375,Option 1,Option 2,30,35,Mercedes,grey,diesel,manual,private first owner,150 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+0,-26.875,0.0,Option 1,Option 2,35,30,Toyota,black,diesel,automatic,private third owner,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+1,0.0,-23.25,Option 1,Option 2,30,35,Mercedes,grey,diesel,manual,private first owner,150 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,35,30,Toyota,black,diesel,automatic,private third owner,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+2,0.0,-23.375,Option 1,Option 2,30,35,Mercedes,grey,diesel,manual,private first owner,150 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+2,-26.75,0.0,Option 1,Option 2,35,30,Toyota,black,diesel,automatic,private third owner,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+0,-26.125,0.0,Option 1,Option 2,35,111,Toyota,black,diesel,automatic,private third owner,100 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+0,0.0,-21.5,Option 1,Option 2,111,35,Toyota,grey,petrol,manual,ex-lease,200 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+1,-26.125,0.0,Option 1,Option 2,35,111,Toyota,black,diesel,automatic,private third owner,100 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+1,0.0,-22.125,Option 1,Option 2,111,35,Toyota,grey,petrol,manual,ex-lease,200 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+2,-25.125,0.0,Option 1,Option 2,35,111,Toyota,black,diesel,automatic,private third owner,100 hp,Toyota,grey,petrol,manual,ex-lease,200 hp
+2,0.0,-18.875,Option 1,Option 2,111,35,Toyota,grey,petrol,manual,ex-lease,200 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+0,-26.75,0.0,Option 1,Option 2,21,98,Ford,black,diesel,manual,private first owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+0,0.0,-22.625,Option 1,Option 2,98,21,Ford,black,petrol,manual,private first owner,200 hp,Ford,black,diesel,manual,private first owner,100 hp
+1,-27.375,0.0,Option 1,Option 2,21,98,Ford,black,diesel,manual,private first owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+1,0.0,-24.0,Option 1,Option 2,98,21,Ford,black,petrol,manual,private first owner,200 hp,Ford,black,diesel,manual,private first owner,100 hp
+2,-25.0,0.0,Option 1,Option 2,21,98,Ford,black,diesel,manual,private first owner,100 hp,Ford,black,petrol,manual,private first owner,200 hp
+2,0.0,-21.625,Option 1,Option 2,98,21,Ford,black,petrol,manual,private first owner,200 hp,Ford,black,diesel,manual,private first owner,100 hp
+0,-16.875,0.0,Option 1,Option 2,70,99,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+0,-7.867813110351562e-06,-11.75,Option 1,Option 2,99,70,Ford,grey,petrol,automatic,ex-rental,200 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+1,-15.25,-2.384185791015625e-07,Option 1,Option 2,70,99,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+1,-13.0,-2.2649765014648438e-06,Option 1,Option 2,99,70,Ford,grey,petrol,automatic,ex-rental,200 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+2,-10.75,-2.1457672119140625e-05,Option 1,Option 2,70,99,Mercedes,blue,diesel,automatic,ex-rental,150 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+2,-14.5,-4.76837158203125e-07,Option 1,Option 2,99,70,Ford,grey,petrol,automatic,ex-rental,200 hp,Mercedes,blue,diesel,automatic,ex-rental,150 hp
+0,0.0,-21.125,Option 1,Option 2,23,29,Mercedes,white,diesel,manual,ex-lease,200 hp,BMW,red,diesel,manual,ex-rental,100 hp
+0,-26.125,0.0,Option 1,Option 2,29,23,BMW,red,diesel,manual,ex-rental,100 hp,Mercedes,white,diesel,manual,ex-lease,200 hp
+1,0.0,-22.375,Option 1,Option 2,23,29,Mercedes,white,diesel,manual,ex-lease,200 hp,BMW,red,diesel,manual,ex-rental,100 hp
+1,-27.125,0.0,Option 1,Option 2,29,23,BMW,red,diesel,manual,ex-rental,100 hp,Mercedes,white,diesel,manual,ex-lease,200 hp
+2,0.0,-21.5,Option 1,Option 2,23,29,Mercedes,white,diesel,manual,ex-lease,200 hp,BMW,red,diesel,manual,ex-rental,100 hp
+2,-24.875,0.0,Option 1,Option 2,29,23,BMW,red,diesel,manual,ex-rental,100 hp,Mercedes,white,diesel,manual,ex-lease,200 hp
+0,-25.5,0.0,Option 1,Option 2,21,39,Ford,black,diesel,manual,private first owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,0.0,-20.625,Option 1,Option 2,39,21,Honda,white,petrol,automatic,ex-rental,200 hp,Ford,black,diesel,manual,private first owner,100 hp
+1,-25.75,0.0,Option 1,Option 2,21,39,Ford,black,diesel,manual,private first owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,0.0,-21.5,Option 1,Option 2,39,21,Honda,white,petrol,automatic,ex-rental,200 hp,Ford,black,diesel,manual,private first owner,100 hp
+2,-23.375,0.0,Option 1,Option 2,21,39,Ford,black,diesel,manual,private first owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,0.0,-19.375,Option 1,Option 2,39,21,Honda,white,petrol,automatic,ex-rental,200 hp,Ford,black,diesel,manual,private first owner,100 hp
+0,-26.25,0.0,Option 1,Option 2,15,88,BMW,white,petrol,manual,private third owner,100 hp,Honda,red,diesel,manual,private third owner,200 hp
+0,0.0,-22.25,Option 1,Option 2,88,15,Honda,red,diesel,manual,private third owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,15,88,BMW,white,petrol,manual,private third owner,100 hp,Honda,red,diesel,manual,private third owner,200 hp
+1,0.0,-22.625,Option 1,Option 2,88,15,Honda,red,diesel,manual,private third owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+2,-25.0,0.0,Option 1,Option 2,15,88,BMW,white,petrol,manual,private third owner,100 hp,Honda,red,diesel,manual,private third owner,200 hp
+2,0.0,-21.375,Option 1,Option 2,88,15,Honda,red,diesel,manual,private third owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+0,-19.0,0.0,Option 1,Option 2,3,84,BMW,black,petrol,automatic,private third owner,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,0.0,-17.375,Option 1,Option 2,84,3,BMW,blue,petrol,manual,private first owner,200 hp,BMW,black,petrol,automatic,private third owner,200 hp
+1,-17.25,0.0,Option 1,Option 2,3,84,BMW,black,petrol,automatic,private third owner,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,-1.1920928955078125e-07,-16.375,Option 1,Option 2,84,3,BMW,blue,petrol,manual,private first owner,200 hp,BMW,black,petrol,automatic,private third owner,200 hp
+2,-19.5,0.0,Option 1,Option 2,3,84,BMW,black,petrol,automatic,private third owner,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,-1.1920928955078125e-07,-16.0,Option 1,Option 2,84,3,BMW,blue,petrol,manual,private first owner,200 hp,BMW,black,petrol,automatic,private third owner,200 hp
+0,-23.625,0.0,Option 1,Option 2,41,55,Ford,silver,petrol,automatic,private first owner,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+0,0.0,-20.875,Option 1,Option 2,55,41,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+1,-24.625,0.0,Option 1,Option 2,41,55,Ford,silver,petrol,automatic,private first owner,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+1,0.0,-21.375,Option 1,Option 2,55,41,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+2,-22.5,0.0,Option 1,Option 2,41,55,Ford,silver,petrol,automatic,private first owner,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+2,0.0,-20.375,Option 1,Option 2,55,41,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+0,-11.25,-1.2993812561035156e-05,Option 1,Option 2,24,88,Mercedes,blue,petrol,automatic,private first owner,150 hp,Honda,red,diesel,manual,private third owner,200 hp
+0,-16.375,-1.1920928955078125e-07,Option 1,Option 2,88,24,Honda,red,diesel,manual,private third owner,200 hp,Mercedes,blue,petrol,automatic,private first owner,150 hp
+1,-3.5762786865234375e-07,-14.75,Option 1,Option 2,24,88,Mercedes,blue,petrol,automatic,private first owner,150 hp,Honda,red,diesel,manual,private third owner,200 hp
+1,-19.75,0.0,Option 1,Option 2,88,24,Honda,red,diesel,manual,private third owner,200 hp,Mercedes,blue,petrol,automatic,private first owner,150 hp
+2,0.0,-17.25,Option 1,Option 2,24,88,Mercedes,blue,petrol,automatic,private first owner,150 hp,Honda,red,diesel,manual,private third owner,200 hp
+2,-21.625,0.0,Option 1,Option 2,88,24,Honda,red,diesel,manual,private third owner,200 hp,Mercedes,blue,petrol,automatic,private first owner,150 hp
+0,-26.0,0.0,Option 1,Option 2,6,73,Honda,black,petrol,manual,ex-lease,100 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+0,0.0,-22.25,Option 1,Option 2,73,6,Toyota,red,diesel,automatic,ex-lease,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+1,-26.125,0.0,Option 1,Option 2,6,73,Honda,black,petrol,manual,ex-lease,100 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+1,0.0,-22.375,Option 1,Option 2,73,6,Toyota,red,diesel,automatic,ex-lease,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+2,-24.625,0.0,Option 1,Option 2,6,73,Honda,black,petrol,manual,ex-lease,100 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+2,0.0,-21.0,Option 1,Option 2,73,6,Toyota,red,diesel,automatic,ex-lease,200 hp,Honda,black,petrol,manual,ex-lease,100 hp
+0,0.0,-17.25,Option 1,Option 2,1,118,BMW,black,diesel,automatic,ex-lease,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+0,-18.625,0.0,Option 1,Option 2,118,1,Audi,red,diesel,manual,ex-rental,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,0.0,-17.5,Option 1,Option 2,1,118,BMW,black,diesel,automatic,ex-lease,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+1,-16.25,-1.1920928955078125e-07,Option 1,Option 2,118,1,Audi,red,diesel,manual,ex-rental,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,0.0,-17.0,Option 1,Option 2,1,118,BMW,black,diesel,automatic,ex-lease,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+2,-16.5,-1.1920928955078125e-07,Option 1,Option 2,118,1,Audi,red,diesel,manual,ex-rental,150 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,-2.86102294921875e-06,-12.75,Option 1,Option 2,85,87,Toyota,silver,petrol,manual,ex-rental,150 hp,Audi,grey,petrol,automatic,private third owner,150 hp
+0,-4.76837158203125e-07,-14.625,Option 1,Option 2,87,85,Audi,grey,petrol,automatic,private third owner,150 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+1,-3.6954879760742188e-06,-12.5,Option 1,Option 2,85,87,Toyota,silver,petrol,manual,ex-rental,150 hp,Audi,grey,petrol,automatic,private third owner,150 hp
+1,-5.960464477539062e-07,-14.375,Option 1,Option 2,87,85,Audi,grey,petrol,automatic,private third owner,150 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+2,-1.6689300537109375e-05,-11.0,Option 1,Option 2,85,87,Toyota,silver,petrol,manual,ex-rental,150 hp,Audi,grey,petrol,automatic,private third owner,150 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,87,85,Audi,grey,petrol,automatic,private third owner,150 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+0,-19.875,0.0,Option 1,Option 2,48,71,Mercedes,silver,petrol,manual,private third owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+0,-1.7881393432617188e-06,-13.25,Option 1,Option 2,71,48,BMW,blue,diesel,manual,private third owner,200 hp,Mercedes,silver,petrol,manual,private third owner,150 hp
+1,-16.625,-1.1920928955078125e-07,Option 1,Option 2,48,71,Mercedes,silver,petrol,manual,private third owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+1,-14.375,-5.960464477539062e-07,Option 1,Option 2,71,48,BMW,blue,diesel,manual,private third owner,200 hp,Mercedes,silver,petrol,manual,private third owner,150 hp
+2,-15.0,-3.5762786865234375e-07,Option 1,Option 2,48,71,Mercedes,silver,petrol,manual,private third owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+2,-14.625,-4.76837158203125e-07,Option 1,Option 2,71,48,BMW,blue,diesel,manual,private third owner,200 hp,Mercedes,silver,petrol,manual,private third owner,150 hp
+0,-1.703125,-0.201171875,Option 1,Option 2,12,76,Ford,white,diesel,manual,ex-lease,150 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+0,-0.048583984375,-3.046875,Option 1,Option 2,76,12,Audi,blue,diesel,automatic,private third owner,200 hp,Ford,white,diesel,manual,ex-lease,150 hp
+1,-4.76837158203125e-07,-14.5,Option 1,Option 2,12,76,Ford,white,diesel,manual,ex-lease,150 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+1,-16.625,-1.1920928955078125e-07,Option 1,Option 2,76,12,Audi,blue,diesel,automatic,private third owner,200 hp,Ford,white,diesel,manual,ex-lease,150 hp
+2,-3.5762786865234375e-07,-14.75,Option 1,Option 2,12,76,Ford,white,diesel,manual,ex-lease,150 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+2,-16.5,-1.1920928955078125e-07,Option 1,Option 2,76,12,Audi,blue,diesel,automatic,private third owner,200 hp,Ford,white,diesel,manual,ex-lease,150 hp
+0,-18.125,0.0,Option 1,Option 2,75,98,Audi,black,petrol,automatic,ex-rental,200 hp,Ford,black,petrol,manual,private first owner,200 hp
+0,0.0,-19.375,Option 1,Option 2,98,75,Ford,black,petrol,manual,private first owner,200 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+1,-16.625,-1.1920928955078125e-07,Option 1,Option 2,75,98,Audi,black,petrol,automatic,ex-rental,200 hp,Ford,black,petrol,manual,private first owner,200 hp
+1,0.0,-19.0,Option 1,Option 2,98,75,Ford,black,petrol,manual,private first owner,200 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+2,-18.875,0.0,Option 1,Option 2,75,98,Audi,black,petrol,automatic,ex-rental,200 hp,Ford,black,petrol,manual,private first owner,200 hp
+2,0.0,-18.5,Option 1,Option 2,98,75,Ford,black,petrol,manual,private first owner,200 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+0,-24.0,0.0,Option 1,Option 2,21,55,Ford,black,diesel,manual,private first owner,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+0,0.0,-20.25,Option 1,Option 2,55,21,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,black,diesel,manual,private first owner,100 hp
+1,-24.75,0.0,Option 1,Option 2,21,55,Ford,black,diesel,manual,private first owner,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+1,0.0,-21.125,Option 1,Option 2,55,21,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,black,diesel,manual,private first owner,100 hp
+2,-23.125,0.0,Option 1,Option 2,21,55,Ford,black,diesel,manual,private first owner,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+2,0.0,-20.75,Option 1,Option 2,55,21,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,black,diesel,manual,private first owner,100 hp
+0,-2.384185791015625e-07,-15.25,Option 1,Option 2,84,92,BMW,blue,petrol,manual,private first owner,200 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+0,-16.125,-1.1920928955078125e-07,Option 1,Option 2,92,84,Honda,blue,petrol,automatic,private first owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,-12.5,-3.6954879760742188e-06,Option 1,Option 2,84,92,BMW,blue,petrol,manual,private first owner,200 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+1,-11.5,-1.0132789611816406e-05,Option 1,Option 2,92,84,Honda,blue,petrol,automatic,private first owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,-16.0,-1.1920928955078125e-07,Option 1,Option 2,84,92,BMW,blue,petrol,manual,private first owner,200 hp,Honda,blue,petrol,automatic,private first owner,150 hp
+2,-1.2993812561035156e-05,-11.25,Option 1,Option 2,92,84,Honda,blue,petrol,automatic,private first owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,0.0,-19.0,Option 1,Option 2,25,82,Toyota,red,diesel,manual,private third owner,150 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+0,-25.375,0.0,Option 1,Option 2,82,25,BMW,red,diesel,automatic,ex-lease,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,0.0,-19.5,Option 1,Option 2,25,82,Toyota,red,diesel,manual,private third owner,150 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+1,-26.25,0.0,Option 1,Option 2,82,25,BMW,red,diesel,automatic,ex-lease,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,0.0,-18.5,Option 1,Option 2,25,82,Toyota,red,diesel,manual,private third owner,150 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+2,-26.375,0.0,Option 1,Option 2,82,25,BMW,red,diesel,automatic,ex-lease,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,-1.1920928955078125e-07,-16.125,Option 1,Option 2,19,39,Honda,black,diesel,manual,ex-lease,200 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,-12.75,-2.86102294921875e-06,Option 1,Option 2,39,19,Honda,white,petrol,automatic,ex-rental,200 hp,Honda,black,diesel,manual,ex-lease,200 hp
+1,-2.384185791015625e-07,-15.5,Option 1,Option 2,19,39,Honda,black,diesel,manual,ex-lease,200 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,-8.0,-0.000335693359375,Option 1,Option 2,39,19,Honda,white,petrol,automatic,ex-rental,200 hp,Honda,black,diesel,manual,ex-lease,200 hp
+2,-1.1920928955078125e-07,-16.375,Option 1,Option 2,19,39,Honda,black,diesel,manual,ex-lease,200 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,-10.0,-4.5299530029296875e-05,Option 1,Option 2,39,19,Honda,white,petrol,automatic,ex-rental,200 hp,Honda,black,diesel,manual,ex-lease,200 hp
+0,0.0,-20.625,Option 1,Option 2,1,62,BMW,black,diesel,automatic,ex-lease,200 hp,Ford,blue,petrol,manual,private third owner,100 hp
+0,-25.125,0.0,Option 1,Option 2,62,1,Ford,blue,petrol,manual,private third owner,100 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,0.0,-21.75,Option 1,Option 2,1,62,BMW,black,diesel,automatic,ex-lease,200 hp,Ford,blue,petrol,manual,private third owner,100 hp
+1,-25.25,0.0,Option 1,Option 2,62,1,Ford,blue,petrol,manual,private third owner,100 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,0.0,-21.25,Option 1,Option 2,1,62,BMW,black,diesel,automatic,ex-lease,200 hp,Ford,blue,petrol,manual,private third owner,100 hp
+2,-24.0,0.0,Option 1,Option 2,62,1,Ford,blue,petrol,manual,private third owner,100 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,-21.0,0.0,Option 1,Option 2,99,100,Ford,grey,petrol,automatic,ex-rental,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+0,0.0,-19.5,Option 1,Option 2,100,99,Audi,grey,petrol,automatic,private first owner,200 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+1,-19.375,0.0,Option 1,Option 2,99,100,Ford,grey,petrol,automatic,ex-rental,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+1,0.0,-19.125,Option 1,Option 2,100,99,Audi,grey,petrol,automatic,private first owner,200 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+2,-21.0,0.0,Option 1,Option 2,99,100,Ford,grey,petrol,automatic,ex-rental,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+2,0.0,-19.0,Option 1,Option 2,100,99,Audi,grey,petrol,automatic,private first owner,200 hp,Ford,grey,petrol,automatic,ex-rental,200 hp
+0,-20.75,0.0,Option 1,Option 2,25,98,Toyota,red,diesel,manual,private third owner,150 hp,Ford,black,petrol,manual,private first owner,200 hp
+0,0.0,-18.375,Option 1,Option 2,98,25,Ford,black,petrol,manual,private first owner,200 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,-16.875,0.0,Option 1,Option 2,25,98,Toyota,red,diesel,manual,private third owner,150 hp,Ford,black,petrol,manual,private first owner,200 hp
+1,-1.1920928955078125e-07,-15.75,Option 1,Option 2,98,25,Ford,black,petrol,manual,private first owner,200 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,-12.25,-4.76837158203125e-06,Option 1,Option 2,25,98,Toyota,red,diesel,manual,private third owner,150 hp,Ford,black,petrol,manual,private first owner,200 hp
+2,-9.25,-9.584426879882812e-05,Option 1,Option 2,98,25,Ford,black,petrol,manual,private first owner,200 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,0.0,-21.0,Option 1,Option 2,1,46,BMW,black,diesel,automatic,ex-lease,200 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+0,-25.75,0.0,Option 1,Option 2,46,1,Audi,blue,diesel,manual,ex-rental,100 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,0.0,-22.5,Option 1,Option 2,1,46,BMW,black,diesel,automatic,ex-lease,200 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+1,-26.0,0.0,Option 1,Option 2,46,1,Audi,blue,diesel,manual,ex-rental,100 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,0.0,-22.0,Option 1,Option 2,1,46,BMW,black,diesel,automatic,ex-lease,200 hp,Audi,blue,diesel,manual,ex-rental,100 hp
+2,-24.625,0.0,Option 1,Option 2,46,1,Audi,blue,diesel,manual,ex-rental,100 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,0.0,-20.25,Option 1,Option 2,38,56,Toyota,red,petrol,manual,private second owner,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+0,-26.0,0.0,Option 1,Option 2,56,38,Audi,red,petrol,automatic,ex-lease,100 hp,Toyota,red,petrol,manual,private second owner,200 hp
+1,0.0,-20.5,Option 1,Option 2,38,56,Toyota,red,petrol,manual,private second owner,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+1,-26.625,0.0,Option 1,Option 2,56,38,Audi,red,petrol,automatic,ex-lease,100 hp,Toyota,red,petrol,manual,private second owner,200 hp
+2,0.0,-18.5,Option 1,Option 2,38,56,Toyota,red,petrol,manual,private second owner,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+2,-25.25,0.0,Option 1,Option 2,56,38,Audi,red,petrol,automatic,ex-lease,100 hp,Toyota,red,petrol,manual,private second owner,200 hp
+0,-26.625,0.0,Option 1,Option 2,41,102,Ford,silver,petrol,automatic,private first owner,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,0.0,-22.75,Option 1,Option 2,102,41,Honda,black,petrol,manual,private second owner,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+1,-27.25,0.0,Option 1,Option 2,41,102,Ford,silver,petrol,automatic,private first owner,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,0.0,-23.5,Option 1,Option 2,102,41,Honda,black,petrol,manual,private second owner,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+2,-27.0,0.0,Option 1,Option 2,41,102,Ford,silver,petrol,automatic,private first owner,100 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,0.0,-23.5,Option 1,Option 2,102,41,Honda,black,petrol,manual,private second owner,150 hp,Ford,silver,petrol,automatic,private first owner,100 hp
+0,-19.625,0.0,Option 1,Option 2,74,84,Toyota,grey,diesel,manual,private second owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,-1.1920928955078125e-07,-16.625,Option 1,Option 2,84,74,BMW,blue,petrol,manual,private first owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+1,-17.25,0.0,Option 1,Option 2,74,84,Toyota,grey,diesel,manual,private second owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,-0.000431060791015625,-7.75,Option 1,Option 2,84,74,BMW,blue,petrol,manual,private first owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+2,-16.125,-1.1920928955078125e-07,Option 1,Option 2,74,84,Toyota,grey,diesel,manual,private second owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,-0.16015625,-1.9140625,Option 1,Option 2,84,74,BMW,blue,petrol,manual,private first owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+0,-17.625,0.0,Option 1,Option 2,58,71,Mercedes,red,diesel,automatic,private first owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+0,-6.25,-0.00193023681640625,Option 1,Option 2,71,58,BMW,blue,diesel,manual,private third owner,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+1,-15.5,-2.384185791015625e-07,Option 1,Option 2,58,71,Mercedes,red,diesel,automatic,private first owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+1,-16.875,0.0,Option 1,Option 2,71,58,BMW,blue,diesel,manual,private third owner,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+2,-0.00116729736328125,-6.75,Option 1,Option 2,58,71,Mercedes,red,diesel,automatic,private first owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+2,-17.625,0.0,Option 1,Option 2,71,58,BMW,blue,diesel,manual,private third owner,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+0,-27.5,0.0,Option 1,Option 2,49,66,Audi,silver,diesel,manual,private first owner,100 hp,Audi,black,petrol,automatic,private third owner,150 hp
+0,0.0,-22.5,Option 1,Option 2,66,49,Audi,black,petrol,automatic,private third owner,150 hp,Audi,silver,diesel,manual,private first owner,100 hp
+1,-27.75,0.0,Option 1,Option 2,49,66,Audi,silver,diesel,manual,private first owner,100 hp,Audi,black,petrol,automatic,private third owner,150 hp
+1,0.0,-23.125,Option 1,Option 2,66,49,Audi,black,petrol,automatic,private third owner,150 hp,Audi,silver,diesel,manual,private first owner,100 hp
+2,-26.625,0.0,Option 1,Option 2,49,66,Audi,silver,diesel,manual,private first owner,100 hp,Audi,black,petrol,automatic,private third owner,150 hp
+2,0.0,-21.625,Option 1,Option 2,66,49,Audi,black,petrol,automatic,private third owner,150 hp,Audi,silver,diesel,manual,private first owner,100 hp
+0,0.0,-16.75,Option 1,Option 2,17,88,Honda,grey,petrol,manual,ex-lease,200 hp,Honda,red,diesel,manual,private third owner,200 hp
+0,-15.375,-2.384185791015625e-07,Option 1,Option 2,88,17,Honda,red,diesel,manual,private third owner,200 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+1,-1.1920928955078125e-07,-16.0,Option 1,Option 2,17,88,Honda,grey,petrol,manual,ex-lease,200 hp,Honda,red,diesel,manual,private third owner,200 hp
+1,-14.625,-4.76837158203125e-07,Option 1,Option 2,88,17,Honda,red,diesel,manual,private third owner,200 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+2,-1.1920928955078125e-07,-16.5,Option 1,Option 2,17,88,Honda,grey,petrol,manual,ex-lease,200 hp,Honda,red,diesel,manual,private third owner,200 hp
+2,-17.125,0.0,Option 1,Option 2,88,17,Honda,red,diesel,manual,private third owner,200 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+0,0.0,-21.125,Option 1,Option 2,8,64,Toyota,white,diesel,automatic,private first owner,200 hp,Toyota,blue,petrol,manual,ex-rental,100 hp
+0,-25.875,0.0,Option 1,Option 2,64,8,Toyota,blue,petrol,manual,ex-rental,100 hp,Toyota,white,diesel,automatic,private first owner,200 hp
+1,0.0,-20.625,Option 1,Option 2,8,64,Toyota,white,diesel,automatic,private first owner,200 hp,Toyota,blue,petrol,manual,ex-rental,100 hp
+1,-26.0,0.0,Option 1,Option 2,64,8,Toyota,blue,petrol,manual,ex-rental,100 hp,Toyota,white,diesel,automatic,private first owner,200 hp
+2,0.0,-19.25,Option 1,Option 2,8,64,Toyota,white,diesel,automatic,private first owner,200 hp,Toyota,blue,petrol,manual,ex-rental,100 hp
+2,-24.5,0.0,Option 1,Option 2,64,8,Toyota,blue,petrol,manual,ex-rental,100 hp,Toyota,white,diesel,automatic,private first owner,200 hp
+0,-1.2993812561035156e-05,-11.25,Option 1,Option 2,1,67,BMW,black,diesel,automatic,ex-lease,200 hp,Ford,red,petrol,manual,private second owner,200 hp
+0,-2.86102294921875e-06,-12.75,Option 1,Option 2,67,1,Ford,red,petrol,manual,private second owner,200 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+1,-1.430511474609375e-06,-13.5,Option 1,Option 2,1,67,BMW,black,diesel,automatic,ex-lease,200 hp,Ford,red,petrol,manual,private second owner,200 hp
+1,-3.5762786865234375e-07,-14.75,Option 1,Option 2,67,1,Ford,red,petrol,manual,private second owner,200 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+2,-1.430511474609375e-06,-13.5,Option 1,Option 2,1,67,BMW,black,diesel,automatic,ex-lease,200 hp,Ford,red,petrol,manual,private second owner,200 hp
+2,-4.5299530029296875e-05,-10.0,Option 1,Option 2,67,1,Ford,red,petrol,manual,private second owner,200 hp,BMW,black,diesel,automatic,ex-lease,200 hp
+0,0.0,-21.875,Option 1,Option 2,24,29,Mercedes,blue,petrol,automatic,private first owner,150 hp,BMW,red,diesel,manual,ex-rental,100 hp
+0,-26.25,0.0,Option 1,Option 2,29,24,BMW,red,diesel,manual,ex-rental,100 hp,Mercedes,blue,petrol,automatic,private first owner,150 hp
+1,0.0,-23.75,Option 1,Option 2,24,29,Mercedes,blue,petrol,automatic,private first owner,150 hp,BMW,red,diesel,manual,ex-rental,100 hp
+1,-27.0,0.0,Option 1,Option 2,29,24,BMW,red,diesel,manual,ex-rental,100 hp,Mercedes,blue,petrol,automatic,private first owner,150 hp
+2,0.0,-22.875,Option 1,Option 2,24,29,Mercedes,blue,petrol,automatic,private first owner,150 hp,BMW,red,diesel,manual,ex-rental,100 hp
+2,-27.25,0.0,Option 1,Option 2,29,24,BMW,red,diesel,manual,ex-rental,100 hp,Mercedes,blue,petrol,automatic,private first owner,150 hp
+0,0.0,-23.0,Option 1,Option 2,11,97,Ford,red,diesel,automatic,ex-lease,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-26.625,0.0,Option 1,Option 2,97,11,Audi,white,petrol,manual,ex-lease,100 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+1,0.0,-24.0,Option 1,Option 2,11,97,Ford,red,diesel,automatic,ex-lease,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-27.375,0.0,Option 1,Option 2,97,11,Audi,white,petrol,manual,ex-lease,100 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+2,0.0,-24.25,Option 1,Option 2,11,97,Ford,red,diesel,automatic,ex-lease,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-26.75,0.0,Option 1,Option 2,97,11,Audi,white,petrol,manual,ex-lease,100 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+0,-25.5,0.0,Option 1,Option 2,15,39,BMW,white,petrol,manual,private third owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,0.0,-19.75,Option 1,Option 2,39,15,Honda,white,petrol,automatic,ex-rental,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+1,-26.125,0.0,Option 1,Option 2,15,39,BMW,white,petrol,manual,private third owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,0.0,-21.0,Option 1,Option 2,39,15,Honda,white,petrol,automatic,ex-rental,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+2,-24.125,0.0,Option 1,Option 2,15,39,BMW,white,petrol,manual,private third owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,0.0,-18.5,Option 1,Option 2,39,15,Honda,white,petrol,automatic,ex-rental,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+0,-27.125,0.0,Option 1,Option 2,21,40,Ford,black,diesel,manual,private first owner,100 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+0,0.0,-22.75,Option 1,Option 2,40,21,Ford,silver,diesel,automatic,private second owner,150 hp,Ford,black,diesel,manual,private first owner,100 hp
+1,-27.5,0.0,Option 1,Option 2,21,40,Ford,black,diesel,manual,private first owner,100 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+1,0.0,-23.125,Option 1,Option 2,40,21,Ford,silver,diesel,automatic,private second owner,150 hp,Ford,black,diesel,manual,private first owner,100 hp
+2,-27.0,0.0,Option 1,Option 2,21,40,Ford,black,diesel,manual,private first owner,100 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+2,0.0,-21.875,Option 1,Option 2,40,21,Ford,silver,diesel,automatic,private second owner,150 hp,Ford,black,diesel,manual,private first owner,100 hp
+0,-5.960464477539062e-07,-14.25,Option 1,Option 2,17,74,Honda,grey,petrol,manual,ex-lease,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+0,-19.25,0.0,Option 1,Option 2,74,17,Toyota,grey,diesel,manual,private second owner,150 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+1,-15.875,-1.1920928955078125e-07,Option 1,Option 2,17,74,Honda,grey,petrol,manual,ex-lease,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+1,-16.875,0.0,Option 1,Option 2,74,17,Toyota,grey,diesel,manual,private second owner,150 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+2,-18.125,0.0,Option 1,Option 2,17,74,Honda,grey,petrol,manual,ex-lease,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+2,-14.25,-5.960464477539062e-07,Option 1,Option 2,74,17,Toyota,grey,diesel,manual,private second owner,150 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+0,0.0,-17.5,Option 1,Option 2,20,55,Ford,silver,petrol,automatic,ex-lease,150 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+0,-0.00012302398681640625,-9.0,Option 1,Option 2,55,20,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,silver,petrol,automatic,ex-lease,150 hp
+1,0.0,-17.625,Option 1,Option 2,20,55,Ford,silver,petrol,automatic,ex-lease,150 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+1,-4.5299530029296875e-05,-10.0,Option 1,Option 2,55,20,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,silver,petrol,automatic,ex-lease,150 hp
+2,0.0,-17.875,Option 1,Option 2,20,55,Ford,silver,petrol,automatic,ex-lease,150 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+2,-0.97265625,-0.474609375,Option 1,Option 2,55,20,Toyota,black,petrol,manual,ex-rental,150 hp,Ford,silver,petrol,automatic,ex-lease,150 hp
+0,0.0,-20.875,Option 1,Option 2,31,60,Audi,blue,diesel,manual,ex-lease,150 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+0,-25.375,0.0,Option 1,Option 2,60,31,Mercedes,white,petrol,automatic,private second owner,100 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+1,0.0,-23.375,Option 1,Option 2,31,60,Audi,blue,diesel,manual,ex-lease,150 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+1,-25.875,0.0,Option 1,Option 2,60,31,Mercedes,white,petrol,automatic,private second owner,100 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+2,0.0,-23.125,Option 1,Option 2,31,60,Audi,blue,diesel,manual,ex-lease,150 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+2,-24.625,0.0,Option 1,Option 2,60,31,Mercedes,white,petrol,automatic,private second owner,100 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+0,0.0,-20.0,Option 1,Option 2,53,82,BMW,grey,diesel,automatic,private second owner,200 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+0,-26.75,0.0,Option 1,Option 2,82,53,BMW,red,diesel,automatic,ex-lease,100 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+1,0.0,-21.375,Option 1,Option 2,53,82,BMW,grey,diesel,automatic,private second owner,200 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+1,-27.5,0.0,Option 1,Option 2,82,53,BMW,red,diesel,automatic,ex-lease,100 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+2,0.0,-18.5,Option 1,Option 2,53,82,BMW,grey,diesel,automatic,private second owner,200 hp,BMW,red,diesel,automatic,ex-lease,100 hp
+2,-26.25,0.0,Option 1,Option 2,82,53,BMW,red,diesel,automatic,ex-lease,100 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+0,-0.0001583099365234375,-8.75,Option 1,Option 2,47,115,Toyota,black,diesel,manual,private third owner,100 hp,Ford,black,diesel,manual,private second owner,100 hp
+0,-4.76837158203125e-07,-14.5,Option 1,Option 2,115,47,Ford,black,diesel,manual,private second owner,100 hp,Toyota,black,diesel,manual,private third owner,100 hp
+1,-0.3125,-1.3125,Option 1,Option 2,47,115,Toyota,black,diesel,manual,private third owner,100 hp,Ford,black,diesel,manual,private second owner,100 hp
+1,-2.2649765014648438e-06,-13.0,Option 1,Option 2,115,47,Ford,black,diesel,manual,private second owner,100 hp,Toyota,black,diesel,manual,private third owner,100 hp
+2,-4.75,-0.00860595703125,Option 1,Option 2,47,115,Toyota,black,diesel,manual,private third owner,100 hp,Ford,black,diesel,manual,private second owner,100 hp
+2,-1.1920928955078125e-07,-15.75,Option 1,Option 2,115,47,Ford,black,diesel,manual,private second owner,100 hp,Toyota,black,diesel,manual,private third owner,100 hp
+0,0.0,-18.0,Option 1,Option 2,43,94,Mercedes,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-0.126953125,-2.125,Option 1,Option 2,94,43,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+1,0.0,-16.875,Option 1,Option 2,43,94,Mercedes,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-3.528594970703125e-05,-10.25,Option 1,Option 2,94,43,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+2,0.0,-17.125,Option 1,Option 2,43,94,Mercedes,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-9.25,-9.584426879882812e-05,Option 1,Option 2,94,43,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+0,0.0,-20.625,Option 1,Option 2,54,60,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+0,-25.875,0.0,Option 1,Option 2,60,54,Mercedes,white,petrol,automatic,private second owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+1,0.0,-21.5,Option 1,Option 2,54,60,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+1,-26.625,0.0,Option 1,Option 2,60,54,Mercedes,white,petrol,automatic,private second owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+2,0.0,-19.75,Option 1,Option 2,54,60,Honda,silver,diesel,automatic,ex-rental,200 hp,Mercedes,white,petrol,automatic,private second owner,100 hp
+2,-24.5,0.0,Option 1,Option 2,60,54,Mercedes,white,petrol,automatic,private second owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+0,0.0,-19.875,Option 1,Option 2,54,95,Honda,silver,diesel,automatic,ex-rental,200 hp,BMW,grey,diesel,automatic,private first owner,100 hp
+0,-25.25,0.0,Option 1,Option 2,95,54,BMW,grey,diesel,automatic,private first owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+1,0.0,-21.0,Option 1,Option 2,54,95,Honda,silver,diesel,automatic,ex-rental,200 hp,BMW,grey,diesel,automatic,private first owner,100 hp
+1,-25.75,0.0,Option 1,Option 2,95,54,BMW,grey,diesel,automatic,private first owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+2,0.0,-18.0,Option 1,Option 2,54,95,Honda,silver,diesel,automatic,ex-rental,200 hp,BMW,grey,diesel,automatic,private first owner,100 hp
+2,-23.125,0.0,Option 1,Option 2,95,54,BMW,grey,diesel,automatic,private first owner,100 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+0,-22.5,0.0,Option 1,Option 2,40,51,Ford,silver,diesel,automatic,private second owner,150 hp,BMW,silver,diesel,automatic,private first owner,200 hp
+0,0.0,-18.0,Option 1,Option 2,51,40,BMW,silver,diesel,automatic,private first owner,200 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+1,-20.125,0.0,Option 1,Option 2,40,51,Ford,silver,diesel,automatic,private second owner,150 hp,BMW,silver,diesel,automatic,private first owner,200 hp
+1,-2.384185791015625e-07,-15.5,Option 1,Option 2,51,40,BMW,silver,diesel,automatic,private first owner,200 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+2,-17.875,0.0,Option 1,Option 2,40,51,Ford,silver,diesel,automatic,private second owner,150 hp,BMW,silver,diesel,automatic,private first owner,200 hp
+2,-2.2649765014648438e-06,-13.0,Option 1,Option 2,51,40,BMW,silver,diesel,automatic,private first owner,200 hp,Ford,silver,diesel,automatic,private second owner,150 hp
+0,-18.125,0.0,Option 1,Option 2,54,106,Honda,silver,diesel,automatic,ex-rental,200 hp,Audi,white,diesel,manual,private first owner,200 hp
+0,0.0,-17.625,Option 1,Option 2,106,54,Audi,white,diesel,manual,private first owner,200 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+1,-17.5,0.0,Option 1,Option 2,54,106,Honda,silver,diesel,automatic,ex-rental,200 hp,Audi,white,diesel,manual,private first owner,200 hp
+1,0.0,-17.5,Option 1,Option 2,106,54,Audi,white,diesel,manual,private first owner,200 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+2,-18.75,0.0,Option 1,Option 2,54,106,Honda,silver,diesel,automatic,ex-rental,200 hp,Audi,white,diesel,manual,private first owner,200 hp
+2,0.0,-18.125,Option 1,Option 2,106,54,Audi,white,diesel,manual,private first owner,200 hp,Honda,silver,diesel,automatic,ex-rental,200 hp
+0,-2.2649765014648438e-06,-13.0,Option 1,Option 2,42,91,Ford,grey,petrol,manual,ex-rental,150 hp,Toyota,silver,petrol,automatic,private third owner,150 hp
+0,-1.1920928955078125e-07,-15.75,Option 1,Option 2,91,42,Toyota,silver,petrol,automatic,private third owner,150 hp,Ford,grey,petrol,manual,ex-rental,150 hp
+1,-1.6689300537109375e-05,-11.0,Option 1,Option 2,42,91,Ford,grey,petrol,manual,ex-rental,150 hp,Toyota,silver,petrol,automatic,private third owner,150 hp
+1,-1.1920928955078125e-07,-15.75,Option 1,Option 2,91,42,Toyota,silver,petrol,automatic,private third owner,150 hp,Ford,grey,petrol,manual,ex-rental,150 hp
+2,-5.817413330078125e-05,-9.75,Option 1,Option 2,42,91,Ford,grey,petrol,manual,ex-rental,150 hp,Toyota,silver,petrol,automatic,private third owner,150 hp
+2,0.0,-17.5,Option 1,Option 2,91,42,Toyota,silver,petrol,automatic,private third owner,150 hp,Ford,grey,petrol,manual,ex-rental,150 hp
+0,-26.875,0.0,Option 1,Option 2,35,96,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+0,0.0,-22.5,Option 1,Option 2,96,35,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+1,-27.375,0.0,Option 1,Option 2,35,96,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+1,0.0,-23.25,Option 1,Option 2,96,35,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+2,-26.75,0.0,Option 1,Option 2,35,96,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,grey,diesel,manual,private second owner,150 hp
+2,0.0,-23.25,Option 1,Option 2,96,35,Honda,grey,diesel,manual,private second owner,150 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+0,-19.125,0.0,Option 1,Option 2,55,65,Toyota,black,petrol,manual,ex-rental,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+0,-1.1920928955078125e-07,-16.625,Option 1,Option 2,65,55,Toyota,blue,petrol,automatic,private second owner,200 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+1,-15.25,-2.384185791015625e-07,Option 1,Option 2,55,65,Toyota,black,petrol,manual,ex-rental,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+1,-8.344650268554688e-07,-14.0,Option 1,Option 2,65,55,Toyota,blue,petrol,automatic,private second owner,200 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+2,-16.5,-1.1920928955078125e-07,Option 1,Option 2,55,65,Toyota,black,petrol,manual,ex-rental,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+2,-10.25,-3.528594970703125e-05,Option 1,Option 2,65,55,Toyota,blue,petrol,automatic,private second owner,200 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+0,-2.384185791015625e-07,-15.375,Option 1,Option 2,63,118,BMW,silver,petrol,manual,private third owner,150 hp,Audi,red,diesel,manual,ex-rental,150 hp
+0,-3.765625,-0.023193359375,Option 1,Option 2,118,63,Audi,red,diesel,manual,ex-rental,150 hp,BMW,silver,petrol,manual,private third owner,150 hp
+1,-1.1920928955078125e-07,-15.75,Option 1,Option 2,63,118,BMW,silver,petrol,manual,private third owner,150 hp,Audi,red,diesel,manual,ex-rental,150 hp
+1,-10.75,-2.1457672119140625e-05,Option 1,Option 2,118,63,Audi,red,diesel,manual,ex-rental,150 hp,BMW,silver,petrol,manual,private third owner,150 hp
+2,-1.1920928955078125e-07,-16.25,Option 1,Option 2,63,118,BMW,silver,petrol,manual,private third owner,150 hp,Audi,red,diesel,manual,ex-rental,150 hp
+2,-8.25,-0.0002613067626953125,Option 1,Option 2,118,63,Audi,red,diesel,manual,ex-rental,150 hp,BMW,silver,petrol,manual,private third owner,150 hp
+0,0.0,-23.0,Option 1,Option 2,3,15,BMW,black,petrol,automatic,private third owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+0,-27.375,0.0,Option 1,Option 2,15,3,BMW,white,petrol,manual,private third owner,100 hp,BMW,black,petrol,automatic,private third owner,200 hp
+1,0.0,-23.5,Option 1,Option 2,3,15,BMW,black,petrol,automatic,private third owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+1,-27.375,0.0,Option 1,Option 2,15,3,BMW,white,petrol,manual,private third owner,100 hp,BMW,black,petrol,automatic,private third owner,200 hp
+2,0.0,-21.5,Option 1,Option 2,3,15,BMW,black,petrol,automatic,private third owner,200 hp,BMW,white,petrol,manual,private third owner,100 hp
+2,-25.625,0.0,Option 1,Option 2,15,3,BMW,white,petrol,manual,private third owner,100 hp,BMW,black,petrol,automatic,private third owner,200 hp
+0,-26.875,0.0,Option 1,Option 2,49,69,Audi,silver,diesel,manual,private first owner,100 hp,Honda,red,petrol,manual,private first owner,150 hp
+0,0.0,-22.375,Option 1,Option 2,69,49,Honda,red,petrol,manual,private first owner,150 hp,Audi,silver,diesel,manual,private first owner,100 hp
+1,-27.125,0.0,Option 1,Option 2,49,69,Audi,silver,diesel,manual,private first owner,100 hp,Honda,red,petrol,manual,private first owner,150 hp
+1,0.0,-23.75,Option 1,Option 2,69,49,Honda,red,petrol,manual,private first owner,150 hp,Audi,silver,diesel,manual,private first owner,100 hp
+2,-27.0,0.0,Option 1,Option 2,49,69,Audi,silver,diesel,manual,private first owner,100 hp,Honda,red,petrol,manual,private first owner,150 hp
+2,0.0,-24.125,Option 1,Option 2,69,49,Honda,red,petrol,manual,private first owner,150 hp,Audi,silver,diesel,manual,private first owner,100 hp
+0,-1.1920928955078125e-07,-15.75,Option 1,Option 2,4,35,Honda,red,petrol,manual,private first owner,100 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+0,-0.474609375,-0.97265625,Option 1,Option 2,35,4,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,red,petrol,manual,private first owner,100 hp
+1,-3.5762786865234375e-07,-15.0,Option 1,Option 2,4,35,Honda,red,petrol,manual,private first owner,100 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+1,-1.140625,-0.38671875,Option 1,Option 2,35,4,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,red,petrol,manual,private first owner,100 hp
+2,0.0,-17.375,Option 1,Option 2,4,35,Honda,red,petrol,manual,private first owner,100 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+2,-1.9140625,-0.16015625,Option 1,Option 2,35,4,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,red,petrol,manual,private first owner,100 hp
+0,0.0,-20.25,Option 1,Option 2,71,93,BMW,blue,diesel,manual,private third owner,200 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+0,-25.5,0.0,Option 1,Option 2,93,71,Ford,red,petrol,automatic,ex-rental,100 hp,BMW,blue,diesel,manual,private third owner,200 hp
+1,0.0,-21.25,Option 1,Option 2,71,93,BMW,blue,diesel,manual,private third owner,200 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+1,-25.5,0.0,Option 1,Option 2,93,71,Ford,red,petrol,automatic,ex-rental,100 hp,BMW,blue,diesel,manual,private third owner,200 hp
+2,0.0,-20.75,Option 1,Option 2,71,93,BMW,blue,diesel,manual,private third owner,200 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+2,-24.25,0.0,Option 1,Option 2,93,71,Ford,red,petrol,automatic,ex-rental,100 hp,BMW,blue,diesel,manual,private third owner,200 hp
+0,-24.875,0.0,Option 1,Option 2,29,108,BMW,red,diesel,manual,ex-rental,100 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+0,0.0,-20.375,Option 1,Option 2,108,29,Toyota,blue,diesel,manual,private first owner,200 hp,BMW,red,diesel,manual,ex-rental,100 hp
+1,-25.875,0.0,Option 1,Option 2,29,108,BMW,red,diesel,manual,ex-rental,100 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+1,0.0,-20.0,Option 1,Option 2,108,29,Toyota,blue,diesel,manual,private first owner,200 hp,BMW,red,diesel,manual,ex-rental,100 hp
+2,-23.625,0.0,Option 1,Option 2,29,108,BMW,red,diesel,manual,ex-rental,100 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+2,0.0,-18.5,Option 1,Option 2,108,29,Toyota,blue,diesel,manual,private first owner,200 hp,BMW,red,diesel,manual,ex-rental,100 hp
+0,-26.125,0.0,Option 1,Option 2,68,94,Toyota,grey,diesel,automatic,ex-rental,100 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,0.0,-20.375,Option 1,Option 2,94,68,Mercedes,red,petrol,automatic,private third owner,200 hp,Toyota,grey,diesel,automatic,ex-rental,100 hp
+1,-26.875,0.0,Option 1,Option 2,68,94,Toyota,grey,diesel,automatic,ex-rental,100 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,0.0,-21.5,Option 1,Option 2,94,68,Mercedes,red,petrol,automatic,private third owner,200 hp,Toyota,grey,diesel,automatic,ex-rental,100 hp
+2,-24.875,0.0,Option 1,Option 2,68,94,Toyota,grey,diesel,automatic,ex-rental,100 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,0.0,-20.375,Option 1,Option 2,94,68,Mercedes,red,petrol,automatic,private third owner,200 hp,Toyota,grey,diesel,automatic,ex-rental,100 hp
+0,-1.7881393432617188e-06,-13.25,Option 1,Option 2,34,104,Mercedes,silver,diesel,manual,ex-lease,200 hp,BMW,black,petrol,automatic,ex-lease,150 hp
+0,-17.875,0.0,Option 1,Option 2,104,34,BMW,black,petrol,automatic,ex-lease,150 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+1,-14.625,-4.76837158203125e-07,Option 1,Option 2,34,104,Mercedes,silver,diesel,manual,ex-lease,200 hp,BMW,black,petrol,automatic,ex-lease,150 hp
+1,-12.25,-4.76837158203125e-06,Option 1,Option 2,104,34,BMW,black,petrol,automatic,ex-lease,150 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+2,-17.125,0.0,Option 1,Option 2,34,104,Mercedes,silver,diesel,manual,ex-lease,200 hp,BMW,black,petrol,automatic,ex-lease,150 hp
+2,-3.6954879760742188e-06,-12.5,Option 1,Option 2,104,34,BMW,black,petrol,automatic,ex-lease,150 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+0,0.0,-21.875,Option 1,Option 2,43,52,Mercedes,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+0,-26.625,0.0,Option 1,Option 2,52,43,Mercedes,red,petrol,manual,private second owner,100 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+1,0.0,-22.125,Option 1,Option 2,43,52,Mercedes,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,52,43,Mercedes,red,petrol,manual,private second owner,100 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+2,0.0,-17.625,Option 1,Option 2,43,52,Mercedes,grey,petrol,manual,ex-lease,200 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+2,-24.5,0.0,Option 1,Option 2,52,43,Mercedes,red,petrol,manual,private second owner,100 hp,Mercedes,grey,petrol,manual,ex-lease,200 hp
+0,-2.384185791015625e-07,-15.5,Option 1,Option 2,32,87,Honda,blue,diesel,automatic,ex-lease,150 hp,Audi,grey,petrol,automatic,private third owner,150 hp
+0,-15.125,-2.384185791015625e-07,Option 1,Option 2,87,32,Audi,grey,petrol,automatic,private third owner,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+1,-2.384185791015625e-07,-15.5,Option 1,Option 2,32,87,Honda,blue,diesel,automatic,ex-lease,150 hp,Audi,grey,petrol,automatic,private third owner,150 hp
+1,-15.625,-1.1920928955078125e-07,Option 1,Option 2,87,32,Audi,grey,petrol,automatic,private third owner,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+2,-1.1920928955078125e-07,-15.875,Option 1,Option 2,32,87,Honda,blue,diesel,automatic,ex-lease,150 hp,Audi,grey,petrol,automatic,private third owner,150 hp
+2,-16.0,-1.1920928955078125e-07,Option 1,Option 2,87,32,Audi,grey,petrol,automatic,private third owner,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+0,-3.5762786865234375e-07,-14.75,Option 1,Option 2,53,102,BMW,grey,diesel,automatic,private second owner,200 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,-14.875,-3.5762786865234375e-07,Option 1,Option 2,102,53,Honda,black,petrol,manual,private second owner,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+1,-13.75,-1.0728836059570312e-06,Option 1,Option 2,53,102,BMW,grey,diesel,automatic,private second owner,200 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,-9.584426879882812e-05,-9.25,Option 1,Option 2,102,53,Honda,black,petrol,manual,private second owner,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+2,-15.375,-2.384185791015625e-07,Option 1,Option 2,53,102,BMW,grey,diesel,automatic,private second owner,200 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,-1.0728836059570312e-06,-13.75,Option 1,Option 2,102,53,Honda,black,petrol,manual,private second owner,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+0,-0.00193023681640625,-6.25,Option 1,Option 2,5,29,Honda,silver,petrol,manual,private second owner,100 hp,BMW,red,diesel,manual,ex-rental,100 hp
+0,-1.703125,-0.201171875,Option 1,Option 2,29,5,BMW,red,diesel,manual,ex-rental,100 hp,Honda,silver,petrol,manual,private second owner,100 hp
+1,-0.00070953369140625,-7.25,Option 1,Option 2,5,29,Honda,silver,petrol,manual,private second owner,100 hp,BMW,red,diesel,manual,ex-rental,100 hp
+1,-5.75,-0.0031890869140625,Option 1,Option 2,29,5,BMW,red,diesel,manual,ex-rental,100 hp,Honda,silver,petrol,manual,private second owner,100 hp
+2,-5.960464477539062e-07,-14.25,Option 1,Option 2,5,29,Honda,silver,petrol,manual,private second owner,100 hp,BMW,red,diesel,manual,ex-rental,100 hp
+2,-11.0,-1.6689300537109375e-05,Option 1,Option 2,29,5,BMW,red,diesel,manual,ex-rental,100 hp,Honda,silver,petrol,manual,private second owner,100 hp
+0,-5.817413330078125e-05,-9.75,Option 1,Option 2,3,58,BMW,black,petrol,automatic,private third owner,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+0,-16.25,-1.1920928955078125e-07,Option 1,Option 2,58,3,Mercedes,red,diesel,automatic,private first owner,150 hp,BMW,black,petrol,automatic,private third owner,200 hp
+1,-15.25,-2.384185791015625e-07,Option 1,Option 2,3,58,BMW,black,petrol,automatic,private third owner,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,58,3,Mercedes,red,diesel,automatic,private first owner,150 hp,BMW,black,petrol,automatic,private third owner,200 hp
+2,-15.75,-1.1920928955078125e-07,Option 1,Option 2,3,58,BMW,black,petrol,automatic,private third owner,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+2,-0.00020313262939453125,-8.5,Option 1,Option 2,58,3,Mercedes,red,diesel,automatic,private first owner,150 hp,BMW,black,petrol,automatic,private third owner,200 hp
+0,-13.875,-9.5367431640625e-07,Option 1,Option 2,86,89,Honda,white,diesel,automatic,ex-rental,200 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+0,-14.0,-8.344650268554688e-07,Option 1,Option 2,89,86,Mercedes,silver,diesel,manual,ex-rental,200 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,86,89,Honda,white,diesel,automatic,ex-rental,200 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+1,-14.75,-3.5762786865234375e-07,Option 1,Option 2,89,86,Mercedes,silver,diesel,manual,ex-rental,200 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+2,-13.0,-2.2649765014648438e-06,Option 1,Option 2,86,89,Honda,white,diesel,automatic,ex-rental,200 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+2,-15.0,-3.5762786865234375e-07,Option 1,Option 2,89,86,Mercedes,silver,diesel,manual,ex-rental,200 hp,Honda,white,diesel,automatic,ex-rental,200 hp
+0,-25.875,0.0,Option 1,Option 2,26,69,BMW,silver,diesel,manual,ex-rental,100 hp,Honda,red,petrol,manual,private first owner,150 hp
+0,0.0,-21.375,Option 1,Option 2,69,26,Honda,red,petrol,manual,private first owner,150 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+1,-26.875,0.0,Option 1,Option 2,26,69,BMW,silver,diesel,manual,ex-rental,100 hp,Honda,red,petrol,manual,private first owner,150 hp
+1,0.0,-23.0,Option 1,Option 2,69,26,Honda,red,petrol,manual,private first owner,150 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+2,-26.125,0.0,Option 1,Option 2,26,69,BMW,silver,diesel,manual,ex-rental,100 hp,Honda,red,petrol,manual,private first owner,150 hp
+2,0.0,-22.5,Option 1,Option 2,69,26,Honda,red,petrol,manual,private first owner,150 hp,BMW,silver,diesel,manual,ex-rental,100 hp
+0,0.0,-16.75,Option 1,Option 2,65,85,Toyota,blue,petrol,automatic,private second owner,200 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+0,-19.125,0.0,Option 1,Option 2,85,65,Toyota,silver,petrol,manual,ex-rental,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+1,-3.6954879760742188e-06,-12.5,Option 1,Option 2,65,85,Toyota,blue,petrol,automatic,private second owner,200 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+1,-16.0,-1.1920928955078125e-07,Option 1,Option 2,85,65,Toyota,silver,petrol,manual,ex-rental,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+2,-10.25,-3.528594970703125e-05,Option 1,Option 2,65,85,Toyota,blue,petrol,automatic,private second owner,200 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+2,-16.25,-1.1920928955078125e-07,Option 1,Option 2,85,65,Toyota,silver,petrol,manual,ex-rental,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+0,-15.625,-1.1920928955078125e-07,Option 1,Option 2,10,13,Ford,blue,diesel,manual,ex-lease,150 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+0,-2.384185791015625e-07,-15.125,Option 1,Option 2,13,10,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+1,-0.00150299072265625,-6.5,Option 1,Option 2,10,13,Ford,blue,diesel,manual,ex-lease,150 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,13,10,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+2,-7.486343383789062e-05,-9.5,Option 1,Option 2,10,13,Ford,blue,diesel,manual,ex-lease,150 hp,Audi,silver,petrol,automatic,private second owner,200 hp
+2,-15.0,-3.5762786865234375e-07,Option 1,Option 2,13,10,Audi,silver,petrol,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+0,-1.0728836059570312e-06,-13.75,Option 1,Option 2,89,94,Mercedes,silver,diesel,manual,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-3.5762786865234375e-07,-14.875,Option 1,Option 2,94,89,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+1,-6.198883056640625e-06,-12.0,Option 1,Option 2,89,94,Mercedes,silver,diesel,manual,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-3.5762786865234375e-07,-15.0,Option 1,Option 2,94,89,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+2,-14.25,-5.960464477539062e-07,Option 1,Option 2,89,94,Mercedes,silver,diesel,manual,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-2.384185791015625e-07,-15.25,Option 1,Option 2,94,89,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,silver,diesel,manual,ex-rental,200 hp
+0,-23.75,0.0,Option 1,Option 2,52,85,Mercedes,red,petrol,manual,private second owner,100 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+0,0.0,-21.0,Option 1,Option 2,85,52,Toyota,silver,petrol,manual,ex-rental,150 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+1,-24.25,0.0,Option 1,Option 2,52,85,Mercedes,red,petrol,manual,private second owner,100 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+1,0.0,-22.375,Option 1,Option 2,85,52,Toyota,silver,petrol,manual,ex-rental,150 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+2,-22.5,0.0,Option 1,Option 2,52,85,Mercedes,red,petrol,manual,private second owner,100 hp,Toyota,silver,petrol,manual,ex-rental,150 hp
+2,0.0,-20.125,Option 1,Option 2,85,52,Toyota,silver,petrol,manual,ex-rental,150 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+0,0.0,-21.875,Option 1,Option 2,34,97,Mercedes,silver,diesel,manual,ex-lease,200 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-27.125,0.0,Option 1,Option 2,97,34,Audi,white,petrol,manual,ex-lease,100 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+1,0.0,-22.375,Option 1,Option 2,34,97,Mercedes,silver,diesel,manual,ex-lease,200 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-27.0,0.0,Option 1,Option 2,97,34,Audi,white,petrol,manual,ex-lease,100 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+2,0.0,-22.625,Option 1,Option 2,34,97,Mercedes,silver,diesel,manual,ex-lease,200 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-26.5,0.0,Option 1,Option 2,97,34,Audi,white,petrol,manual,ex-lease,100 hp,Mercedes,silver,diesel,manual,ex-lease,200 hp
+0,-5.25,-0.0052490234375,Option 1,Option 2,49,97,Audi,silver,diesel,manual,private first owner,100 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-0.38671875,-1.140625,Option 1,Option 2,97,49,Audi,white,petrol,manual,ex-lease,100 hp,Audi,silver,diesel,manual,private first owner,100 hp
+1,-7.5,-0.000553131103515625,Option 1,Option 2,49,97,Audi,silver,diesel,manual,private first owner,100 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-0.38671875,-1.140625,Option 1,Option 2,97,49,Audi,white,petrol,manual,ex-lease,100 hp,Audi,silver,diesel,manual,private first owner,100 hp
+2,-0.000335693359375,-8.0,Option 1,Option 2,49,97,Audi,silver,diesel,manual,private first owner,100 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-0.3125,-1.3125,Option 1,Option 2,97,49,Audi,white,petrol,manual,ex-lease,100 hp,Audi,silver,diesel,manual,private first owner,100 hp
+0,0.0,-22.125,Option 1,Option 2,76,80,Audi,blue,diesel,automatic,private third owner,200 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+0,-26.5,0.0,Option 1,Option 2,80,76,Ford,blue,diesel,automatic,private second owner,100 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+1,0.0,-23.375,Option 1,Option 2,76,80,Audi,blue,diesel,automatic,private third owner,200 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+1,-26.125,0.0,Option 1,Option 2,80,76,Ford,blue,diesel,automatic,private second owner,100 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+2,0.0,-20.375,Option 1,Option 2,76,80,Audi,blue,diesel,automatic,private third owner,200 hp,Ford,blue,diesel,automatic,private second owner,100 hp
+2,-24.5,0.0,Option 1,Option 2,80,76,Ford,blue,diesel,automatic,private second owner,100 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+0,-4.76837158203125e-07,-14.625,Option 1,Option 2,2,10,BMW,black,diesel,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+0,-16.625,-1.1920928955078125e-07,Option 1,Option 2,10,2,Ford,blue,diesel,manual,ex-lease,150 hp,BMW,black,diesel,automatic,private second owner,200 hp
+1,-13.25,-1.7881393432617188e-06,Option 1,Option 2,2,10,BMW,black,diesel,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+1,-12.25,-4.76837158203125e-06,Option 1,Option 2,10,2,Ford,blue,diesel,manual,ex-lease,150 hp,BMW,black,diesel,automatic,private second owner,200 hp
+2,-4.75,-0.00860595703125,Option 1,Option 2,2,10,BMW,black,diesel,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+2,-11.75,-7.867813110351562e-06,Option 1,Option 2,10,2,Ford,blue,diesel,manual,ex-lease,150 hp,BMW,black,diesel,automatic,private second owner,200 hp
+0,-17.5,0.0,Option 1,Option 2,39,84,Honda,white,petrol,automatic,ex-rental,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,0.0,-18.125,Option 1,Option 2,84,39,BMW,blue,petrol,manual,private first owner,200 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,-16.625,-1.1920928955078125e-07,Option 1,Option 2,39,84,Honda,white,petrol,automatic,ex-rental,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,0.0,-17.625,Option 1,Option 2,84,39,BMW,blue,petrol,manual,private first owner,200 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,-18.5,0.0,Option 1,Option 2,39,84,Honda,white,petrol,automatic,ex-rental,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,0.0,-17.875,Option 1,Option 2,84,39,BMW,blue,petrol,manual,private first owner,200 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,-10.25,-3.552436828613281e-05,Option 1,Option 2,18,27,Honda,blue,petrol,automatic,private third owner,100 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+0,-0.0001583099365234375,-8.75,Option 1,Option 2,27,18,Mercedes,white,petrol,automatic,ex-lease,100 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+1,-10.0,-4.553794860839844e-05,Option 1,Option 2,18,27,Honda,blue,petrol,automatic,private third owner,100 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+1,-0.251953125,-1.5,Option 1,Option 2,27,18,Mercedes,white,petrol,automatic,ex-lease,100 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+2,-3.53125,-0.02978515625,Option 1,Option 2,18,27,Honda,blue,petrol,automatic,private third owner,100 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+2,-5.817413330078125e-05,-9.75,Option 1,Option 2,27,18,Mercedes,white,petrol,automatic,ex-lease,100 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+0,-27.125,0.0,Option 1,Option 2,9,25,Toyota,white,petrol,automatic,private first owner,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+0,0.0,-22.75,Option 1,Option 2,25,9,Toyota,red,diesel,manual,private third owner,150 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+1,-27.5,0.0,Option 1,Option 2,9,25,Toyota,white,petrol,automatic,private first owner,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+1,0.0,-23.125,Option 1,Option 2,25,9,Toyota,red,diesel,manual,private third owner,150 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+2,-26.75,0.0,Option 1,Option 2,9,25,Toyota,white,petrol,automatic,private first owner,100 hp,Toyota,red,diesel,manual,private third owner,150 hp
+2,0.0,-22.0,Option 1,Option 2,25,9,Toyota,red,diesel,manual,private third owner,150 hp,Toyota,white,petrol,automatic,private first owner,100 hp
+0,-13.25,-1.7881393432617188e-06,Option 1,Option 2,14,72,BMW,white,petrol,automatic,private second owner,150 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+0,-14.375,-5.960464477539062e-07,Option 1,Option 2,72,14,Mercedes,blue,petrol,manual,ex-rental,200 hp,BMW,white,petrol,automatic,private second owner,150 hp
+1,-0.023193359375,-3.765625,Option 1,Option 2,14,72,BMW,white,petrol,automatic,private second owner,150 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+1,-17.625,0.0,Option 1,Option 2,72,14,Mercedes,blue,petrol,manual,ex-rental,200 hp,BMW,white,petrol,automatic,private second owner,150 hp
+2,-0.000911712646484375,-7.0,Option 1,Option 2,14,72,BMW,white,petrol,automatic,private second owner,150 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+2,-19.875,0.0,Option 1,Option 2,72,14,Mercedes,blue,petrol,manual,ex-rental,200 hp,BMW,white,petrol,automatic,private second owner,150 hp
+0,-19.5,0.0,Option 1,Option 2,31,108,Audi,blue,diesel,manual,ex-lease,150 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+0,-1.1920928955078125e-07,-15.625,Option 1,Option 2,108,31,Toyota,blue,diesel,manual,private first owner,200 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+1,-16.75,0.0,Option 1,Option 2,31,108,Audi,blue,diesel,manual,ex-lease,150 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+1,-5.0,-0.0067138671875,Option 1,Option 2,108,31,Toyota,blue,diesel,manual,private first owner,200 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+2,-14.75,-3.5762786865234375e-07,Option 1,Option 2,31,108,Audi,blue,diesel,manual,ex-lease,150 hp,Toyota,blue,diesel,manual,private first owner,200 hp
+2,-12.25,-4.76837158203125e-06,Option 1,Option 2,108,31,Toyota,blue,diesel,manual,private first owner,200 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+0,-6.318092346191406e-06,-12.0,Option 1,Option 2,52,62,Mercedes,red,petrol,manual,private second owner,100 hp,Ford,blue,petrol,manual,private third owner,100 hp
+0,-0.0002613067626953125,-8.25,Option 1,Option 2,62,52,Ford,blue,petrol,manual,private third owner,100 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+1,-1.7762184143066406e-05,-11.0,Option 1,Option 2,52,62,Mercedes,red,petrol,manual,private second owner,100 hp,Ford,blue,petrol,manual,private third owner,100 hp
+1,-0.0002040863037109375,-8.5,Option 1,Option 2,62,52,Ford,blue,petrol,manual,private third owner,100 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,52,62,Mercedes,red,petrol,manual,private second owner,100 hp,Ford,blue,petrol,manual,private third owner,100 hp
+2,-1.7881393432617188e-06,-13.25,Option 1,Option 2,62,52,Ford,blue,petrol,manual,private third owner,100 hp,Mercedes,red,petrol,manual,private second owner,100 hp
+0,-1.1920928955078125e-07,-16.0,Option 1,Option 2,94,118,Mercedes,red,petrol,automatic,private third owner,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+0,-16.5,-1.1920928955078125e-07,Option 1,Option 2,118,94,Audi,red,diesel,manual,ex-rental,150 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-12.25,-4.76837158203125e-06,Option 1,Option 2,94,118,Mercedes,red,petrol,automatic,private third owner,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+1,-14.5,-4.76837158203125e-07,Option 1,Option 2,118,94,Audi,red,diesel,manual,ex-rental,150 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-12.75,-2.86102294921875e-06,Option 1,Option 2,94,118,Mercedes,red,petrol,automatic,private third owner,200 hp,Audi,red,diesel,manual,ex-rental,150 hp
+2,-13.0,-2.2649765014648438e-06,Option 1,Option 2,118,94,Audi,red,diesel,manual,ex-rental,150 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-2.86102294921875e-06,-12.75,Option 1,Option 2,49,93,Audi,silver,diesel,manual,private first owner,100 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+0,-3.53125,-0.02978515625,Option 1,Option 2,93,49,Ford,red,petrol,automatic,ex-rental,100 hp,Audi,silver,diesel,manual,private first owner,100 hp
+1,-0.00012302398681640625,-9.0,Option 1,Option 2,49,93,Audi,silver,diesel,manual,private first owner,100 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+1,-0.01416015625,-4.25,Option 1,Option 2,93,49,Ford,red,petrol,automatic,ex-rental,100 hp,Audi,silver,diesel,manual,private first owner,100 hp
+2,-1.1920928955078125e-07,-16.25,Option 1,Option 2,49,93,Audi,silver,diesel,manual,private first owner,100 hp,Ford,red,petrol,automatic,ex-rental,100 hp
+2,-4.75,-0.00860595703125,Option 1,Option 2,93,49,Ford,red,petrol,automatic,ex-rental,100 hp,Audi,silver,diesel,manual,private first owner,100 hp
+0,-25.625,0.0,Option 1,Option 2,45,118,BMW,blue,petrol,manual,ex-lease,100 hp,Audi,red,diesel,manual,ex-rental,150 hp
+0,0.0,-20.125,Option 1,Option 2,118,45,Audi,red,diesel,manual,ex-rental,150 hp,BMW,blue,petrol,manual,ex-lease,100 hp
+1,-26.25,0.0,Option 1,Option 2,45,118,BMW,blue,petrol,manual,ex-lease,100 hp,Audi,red,diesel,manual,ex-rental,150 hp
+1,0.0,-22.125,Option 1,Option 2,118,45,Audi,red,diesel,manual,ex-rental,150 hp,BMW,blue,petrol,manual,ex-lease,100 hp
+2,-26.0,0.0,Option 1,Option 2,45,118,BMW,blue,petrol,manual,ex-lease,100 hp,Audi,red,diesel,manual,ex-rental,150 hp
+2,0.0,-22.125,Option 1,Option 2,118,45,Audi,red,diesel,manual,ex-rental,150 hp,BMW,blue,petrol,manual,ex-lease,100 hp
+0,0.0,-21.75,Option 1,Option 2,10,18,Ford,blue,diesel,manual,ex-lease,150 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+0,-24.875,0.0,Option 1,Option 2,18,10,Honda,blue,petrol,automatic,private third owner,100 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+1,0.0,-23.25,Option 1,Option 2,10,18,Ford,blue,diesel,manual,ex-lease,150 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+1,-25.75,0.0,Option 1,Option 2,18,10,Honda,blue,petrol,automatic,private third owner,100 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+2,0.0,-23.25,Option 1,Option 2,10,18,Ford,blue,diesel,manual,ex-lease,150 hp,Honda,blue,petrol,automatic,private third owner,100 hp
+2,-25.25,0.0,Option 1,Option 2,18,10,Honda,blue,petrol,automatic,private third owner,100 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+0,0.0,-19.75,Option 1,Option 2,72,115,Mercedes,blue,petrol,manual,ex-rental,200 hp,Ford,black,diesel,manual,private second owner,100 hp
+0,-25.375,0.0,Option 1,Option 2,115,72,Ford,black,diesel,manual,private second owner,100 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+1,0.0,-21.125,Option 1,Option 2,72,115,Mercedes,blue,petrol,manual,ex-rental,200 hp,Ford,black,diesel,manual,private second owner,100 hp
+1,-26.625,0.0,Option 1,Option 2,115,72,Ford,black,diesel,manual,private second owner,100 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+2,0.0,-18.625,Option 1,Option 2,72,115,Mercedes,blue,petrol,manual,ex-rental,200 hp,Ford,black,diesel,manual,private second owner,100 hp
+2,-23.875,0.0,Option 1,Option 2,115,72,Ford,black,diesel,manual,private second owner,100 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+0,-21.0,0.0,Option 1,Option 2,57,84,Honda,silver,diesel,manual,private third owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,0.0,-18.125,Option 1,Option 2,84,57,BMW,blue,petrol,manual,private first owner,200 hp,Honda,silver,diesel,manual,private third owner,150 hp
+1,-18.625,0.0,Option 1,Option 2,57,84,Honda,silver,diesel,manual,private third owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,-3.5762786865234375e-07,-14.75,Option 1,Option 2,84,57,BMW,blue,petrol,manual,private first owner,200 hp,Honda,silver,diesel,manual,private third owner,150 hp
+2,-17.125,0.0,Option 1,Option 2,57,84,Honda,silver,diesel,manual,private third owner,150 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,-8.344650268554688e-07,-14.0,Option 1,Option 2,84,57,BMW,blue,petrol,manual,private first owner,200 hp,Honda,silver,diesel,manual,private third owner,150 hp
+0,-26.625,0.0,Option 1,Option 2,59,61,Honda,blue,diesel,automatic,private second owner,100 hp,Ford,red,petrol,manual,private first owner,200 hp
+0,0.0,-23.75,Option 1,Option 2,61,59,Ford,red,petrol,manual,private first owner,200 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+1,-26.875,0.0,Option 1,Option 2,59,61,Honda,blue,diesel,automatic,private second owner,100 hp,Ford,red,petrol,manual,private first owner,200 hp
+1,0.0,-25.25,Option 1,Option 2,61,59,Ford,red,petrol,manual,private first owner,200 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+2,-25.625,0.0,Option 1,Option 2,59,61,Honda,blue,diesel,automatic,private second owner,100 hp,Ford,red,petrol,manual,private first owner,200 hp
+2,0.0,-23.625,Option 1,Option 2,61,59,Ford,red,petrol,manual,private first owner,200 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+0,-26.125,0.0,Option 1,Option 2,59,65,Honda,blue,diesel,automatic,private second owner,100 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+0,0.0,-22.75,Option 1,Option 2,65,59,Toyota,blue,petrol,automatic,private second owner,200 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+1,-26.25,0.0,Option 1,Option 2,59,65,Honda,blue,diesel,automatic,private second owner,100 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+1,0.0,-23.625,Option 1,Option 2,65,59,Toyota,blue,petrol,automatic,private second owner,200 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+2,-25.0,0.0,Option 1,Option 2,59,65,Honda,blue,diesel,automatic,private second owner,100 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+2,0.0,-22.5,Option 1,Option 2,65,59,Toyota,blue,petrol,automatic,private second owner,200 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+0,-0.0380859375,-3.28125,Option 1,Option 2,50,113,Toyota,silver,diesel,automatic,ex-lease,100 hp,Audi,silver,petrol,automatic,ex-lease,100 hp
+0,-0.00150299072265625,-6.5,Option 1,Option 2,113,50,Audi,silver,petrol,automatic,ex-lease,100 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+1,-0.0011749267578125,-6.75,Option 1,Option 2,50,113,Toyota,silver,diesel,automatic,ex-lease,100 hp,Audi,silver,petrol,automatic,ex-lease,100 hp
+1,-9.870529174804688e-05,-9.25,Option 1,Option 2,113,50,Audi,silver,petrol,automatic,ex-lease,100 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+2,-1.430511474609375e-06,-13.5,Option 1,Option 2,50,113,Toyota,silver,diesel,automatic,ex-lease,100 hp,Audi,silver,petrol,automatic,ex-lease,100 hp
+2,-2.384185791015625e-07,-15.25,Option 1,Option 2,113,50,Audi,silver,petrol,automatic,ex-lease,100 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+0,-15.25,-2.384185791015625e-07,Option 1,Option 2,39,58,Honda,white,petrol,automatic,ex-rental,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+0,-0.00020313262939453125,-8.5,Option 1,Option 2,58,39,Mercedes,red,diesel,automatic,private first owner,150 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,-17.625,0.0,Option 1,Option 2,39,58,Honda,white,petrol,automatic,ex-rental,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+1,-1.0132789611816406e-05,-11.5,Option 1,Option 2,58,39,Mercedes,red,diesel,automatic,private first owner,150 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,-20.0,0.0,Option 1,Option 2,39,58,Honda,white,petrol,automatic,ex-rental,200 hp,Mercedes,red,diesel,automatic,private first owner,150 hp
+2,-4.76837158203125e-07,-14.625,Option 1,Option 2,58,39,Mercedes,red,diesel,automatic,private first owner,150 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,-0.0002613067626953125,-8.25,Option 1,Option 2,35,37,Toyota,black,diesel,automatic,private third owner,100 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+0,-5.960464477539062e-07,-14.25,Option 1,Option 2,37,35,Ford,grey,diesel,automatic,ex-rental,100 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+1,-0.3125,-1.3125,Option 1,Option 2,35,37,Toyota,black,diesel,automatic,private third owner,100 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+1,-0.000431060791015625,-7.75,Option 1,Option 2,37,35,Ford,grey,diesel,automatic,ex-rental,100 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+2,-1.430511474609375e-06,-13.5,Option 1,Option 2,35,37,Toyota,black,diesel,automatic,private third owner,100 hp,Ford,grey,diesel,automatic,ex-rental,100 hp
+2,-3.6954879760742188e-06,-12.5,Option 1,Option 2,37,35,Ford,grey,diesel,automatic,ex-rental,100 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+0,-13.0,-2.2649765014648438e-06,Option 1,Option 2,75,109,Audi,black,petrol,automatic,ex-rental,200 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+0,-1.0728836059570312e-06,-13.75,Option 1,Option 2,109,75,Mercedes,black,diesel,automatic,private first owner,150 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+1,-17.375,0.0,Option 1,Option 2,75,109,Audi,black,petrol,automatic,ex-rental,200 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+1,-8.344650268554688e-07,-14.0,Option 1,Option 2,109,75,Mercedes,black,diesel,automatic,private first owner,150 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+2,-16.0,-1.1920928955078125e-07,Option 1,Option 2,75,109,Audi,black,petrol,automatic,ex-rental,200 hp,Mercedes,black,diesel,automatic,private first owner,150 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,109,75,Mercedes,black,diesel,automatic,private first owner,150 hp,Audi,black,petrol,automatic,ex-rental,200 hp
+0,-16.625,-1.1920928955078125e-07,Option 1,Option 2,10,53,Ford,blue,diesel,manual,ex-lease,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+0,-4.76837158203125e-07,-14.5,Option 1,Option 2,53,10,BMW,grey,diesel,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+1,-12.0,-6.198883056640625e-06,Option 1,Option 2,10,53,Ford,blue,diesel,manual,ex-lease,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+1,-13.0,-2.2649765014648438e-06,Option 1,Option 2,53,10,BMW,grey,diesel,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+2,-4.25,-0.01416015625,Option 1,Option 2,10,53,Ford,blue,diesel,manual,ex-lease,150 hp,BMW,grey,diesel,automatic,private second owner,200 hp
+2,-9.75,-5.817413330078125e-05,Option 1,Option 2,53,10,BMW,grey,diesel,automatic,private second owner,200 hp,Ford,blue,diesel,manual,ex-lease,150 hp
+0,-18.0,0.0,Option 1,Option 2,15,97,BMW,white,petrol,manual,private third owner,100 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-1.430511474609375e-06,-13.5,Option 1,Option 2,97,15,Audi,white,petrol,manual,ex-lease,100 hp,BMW,white,petrol,manual,private third owner,100 hp
+1,-10.25,-3.910064697265625e-05,Option 1,Option 2,15,97,BMW,white,petrol,manual,private third owner,100 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-2.1576881408691406e-05,-10.75,Option 1,Option 2,97,15,Audi,white,petrol,manual,ex-lease,100 hp,BMW,white,petrol,manual,private third owner,100 hp
+2,-12.5,-3.6954879760742188e-06,Option 1,Option 2,15,97,BMW,white,petrol,manual,private third owner,100 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-1.1920928955078125e-07,-15.875,Option 1,Option 2,97,15,Audi,white,petrol,manual,ex-lease,100 hp,BMW,white,petrol,manual,private third owner,100 hp
+0,-7.486343383789062e-05,-9.5,Option 1,Option 2,72,94,Mercedes,blue,petrol,manual,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-1.1920928955078125e-07,-16.25,Option 1,Option 2,94,72,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+1,-0.06201171875,-2.8125,Option 1,Option 2,72,94,Mercedes,blue,petrol,manual,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-1.1920928955078125e-07,-16.25,Option 1,Option 2,94,72,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+2,-16.0,-1.1920928955078125e-07,Option 1,Option 2,72,94,Mercedes,blue,petrol,manual,ex-rental,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,94,72,Mercedes,red,petrol,automatic,private third owner,200 hp,Mercedes,blue,petrol,manual,ex-rental,200 hp
+0,-25.5,0.0,Option 1,Option 2,56,73,Audi,red,petrol,automatic,ex-lease,100 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+0,0.0,-21.75,Option 1,Option 2,73,56,Toyota,red,diesel,automatic,ex-lease,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+1,-26.375,0.0,Option 1,Option 2,56,73,Audi,red,petrol,automatic,ex-lease,100 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+1,0.0,-22.875,Option 1,Option 2,73,56,Toyota,red,diesel,automatic,ex-lease,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+2,-25.0,0.0,Option 1,Option 2,56,73,Audi,red,petrol,automatic,ex-lease,100 hp,Toyota,red,diesel,automatic,ex-lease,200 hp
+2,0.0,-21.5,Option 1,Option 2,73,56,Toyota,red,diesel,automatic,ex-lease,200 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+0,0.0,-21.625,Option 1,Option 2,76,77,Audi,blue,diesel,automatic,private third owner,200 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+0,-25.875,0.0,Option 1,Option 2,77,76,Honda,silver,diesel,automatic,private first owner,100 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+1,0.0,-22.375,Option 1,Option 2,76,77,Audi,blue,diesel,automatic,private third owner,200 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+1,-25.375,0.0,Option 1,Option 2,77,76,Honda,silver,diesel,automatic,private first owner,100 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+2,0.0,-20.125,Option 1,Option 2,76,77,Audi,blue,diesel,automatic,private third owner,200 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+2,-24.625,0.0,Option 1,Option 2,77,76,Honda,silver,diesel,automatic,private first owner,100 hp,Audi,blue,diesel,automatic,private third owner,200 hp
+0,0.0,-20.375,Option 1,Option 2,55,97,Toyota,black,petrol,manual,ex-rental,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+0,-25.125,0.0,Option 1,Option 2,97,55,Audi,white,petrol,manual,ex-lease,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+1,0.0,-21.375,Option 1,Option 2,55,97,Toyota,black,petrol,manual,ex-rental,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+1,-26.0,0.0,Option 1,Option 2,97,55,Audi,white,petrol,manual,ex-lease,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+2,0.0,-21.25,Option 1,Option 2,55,97,Toyota,black,petrol,manual,ex-rental,150 hp,Audi,white,petrol,manual,ex-lease,100 hp
+2,-26.0,0.0,Option 1,Option 2,97,55,Audi,white,petrol,manual,ex-lease,100 hp,Toyota,black,petrol,manual,ex-rental,150 hp
+0,0.0,-21.625,Option 1,Option 2,32,59,Honda,blue,diesel,automatic,ex-lease,150 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+0,-25.375,0.0,Option 1,Option 2,59,32,Honda,blue,diesel,automatic,private second owner,100 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+1,0.0,-22.875,Option 1,Option 2,32,59,Honda,blue,diesel,automatic,ex-lease,150 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+1,-26.125,0.0,Option 1,Option 2,59,32,Honda,blue,diesel,automatic,private second owner,100 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+2,0.0,-22.25,Option 1,Option 2,32,59,Honda,blue,diesel,automatic,ex-lease,150 hp,Honda,blue,diesel,automatic,private second owner,100 hp
+2,-25.75,0.0,Option 1,Option 2,59,32,Honda,blue,diesel,automatic,private second owner,100 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+0,-1.1920928955078125e-07,-16.625,Option 1,Option 2,30,31,Mercedes,grey,diesel,manual,private first owner,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+0,-16.25,-1.1920928955078125e-07,Option 1,Option 2,31,30,Audi,blue,diesel,manual,ex-lease,150 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+1,0.0,-17.0,Option 1,Option 2,30,31,Mercedes,grey,diesel,manual,private first owner,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+1,-16.625,-1.1920928955078125e-07,Option 1,Option 2,31,30,Audi,blue,diesel,manual,ex-lease,150 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+2,0.0,-17.125,Option 1,Option 2,30,31,Mercedes,grey,diesel,manual,private first owner,150 hp,Audi,blue,diesel,manual,ex-lease,150 hp
+2,-17.125,0.0,Option 1,Option 2,31,30,Audi,blue,diesel,manual,ex-lease,150 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+0,-25.125,0.0,Option 1,Option 2,35,39,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+0,0.0,-20.625,Option 1,Option 2,39,35,Honda,white,petrol,automatic,ex-rental,200 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+1,-25.5,0.0,Option 1,Option 2,35,39,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+1,0.0,-21.875,Option 1,Option 2,39,35,Honda,white,petrol,automatic,ex-rental,200 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+2,-24.125,0.0,Option 1,Option 2,35,39,Toyota,black,diesel,automatic,private third owner,100 hp,Honda,white,petrol,automatic,ex-rental,200 hp
+2,0.0,-19.25,Option 1,Option 2,39,35,Honda,white,petrol,automatic,ex-rental,200 hp,Toyota,black,diesel,automatic,private third owner,100 hp
+0,-1.1920928955078125e-07,-16.0,Option 1,Option 2,61,112,Ford,red,petrol,manual,private first owner,200 hp,BMW,grey,petrol,manual,private first owner,150 hp
+0,-17.875,0.0,Option 1,Option 2,112,61,BMW,grey,petrol,manual,private first owner,150 hp,Ford,red,petrol,manual,private first owner,200 hp
+1,-12.25,-4.76837158203125e-06,Option 1,Option 2,61,112,Ford,red,petrol,manual,private first owner,200 hp,BMW,grey,petrol,manual,private first owner,150 hp
+1,-12.75,-2.86102294921875e-06,Option 1,Option 2,112,61,BMW,grey,petrol,manual,private first owner,150 hp,Ford,red,petrol,manual,private first owner,200 hp
+2,-17.875,0.0,Option 1,Option 2,61,112,Ford,red,petrol,manual,private first owner,200 hp,BMW,grey,petrol,manual,private first owner,150 hp
+2,-2.2649765014648438e-06,-13.0,Option 1,Option 2,112,61,BMW,grey,petrol,manual,private first owner,150 hp,Ford,red,petrol,manual,private first owner,200 hp
+0,-16.125,-1.1920928955078125e-07,Option 1,Option 2,11,69,Ford,red,diesel,automatic,ex-lease,150 hp,Honda,red,petrol,manual,private first owner,150 hp
+0,-1.1920928955078125e-07,-16.25,Option 1,Option 2,69,11,Honda,red,petrol,manual,private first owner,150 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+1,-16.625,-1.1920928955078125e-07,Option 1,Option 2,11,69,Ford,red,diesel,automatic,ex-lease,150 hp,Honda,red,petrol,manual,private first owner,150 hp
+1,-1.1920928955078125e-07,-16.625,Option 1,Option 2,69,11,Honda,red,petrol,manual,private first owner,150 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+2,-17.125,0.0,Option 1,Option 2,11,69,Ford,red,diesel,automatic,ex-lease,150 hp,Honda,red,petrol,manual,private first owner,150 hp
+2,0.0,-17.75,Option 1,Option 2,69,11,Honda,red,petrol,manual,private first owner,150 hp,Ford,red,diesel,automatic,ex-lease,150 hp
+0,-1.7881393432617188e-06,-13.25,Option 1,Option 2,77,115,Honda,silver,diesel,automatic,private first owner,100 hp,Ford,black,diesel,manual,private second owner,100 hp
+0,-2.2649765014648438e-06,-13.0,Option 1,Option 2,115,77,Ford,black,diesel,manual,private second owner,100 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+1,-3.6954879760742188e-06,-12.5,Option 1,Option 2,77,115,Honda,silver,diesel,automatic,private first owner,100 hp,Ford,black,diesel,manual,private second owner,100 hp
+1,-0.000911712646484375,-7.0,Option 1,Option 2,115,77,Ford,black,diesel,manual,private second owner,100 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+2,-2.384185791015625e-07,-15.5,Option 1,Option 2,77,115,Honda,silver,diesel,automatic,private first owner,100 hp,Ford,black,diesel,manual,private second owner,100 hp
+2,-2.1457672119140625e-05,-10.75,Option 1,Option 2,115,77,Ford,black,diesel,manual,private second owner,100 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+0,0.0,-20.75,Option 1,Option 2,16,77,Honda,white,petrol,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+0,-25.0,0.0,Option 1,Option 2,77,16,Honda,silver,diesel,automatic,private first owner,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+1,0.0,-21.75,Option 1,Option 2,16,77,Honda,white,petrol,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+1,-25.75,0.0,Option 1,Option 2,77,16,Honda,silver,diesel,automatic,private first owner,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+2,0.0,-20.125,Option 1,Option 2,16,77,Honda,white,petrol,automatic,ex-rental,150 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+2,-24.375,0.0,Option 1,Option 2,77,16,Honda,silver,diesel,automatic,private first owner,100 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+0,-14.5,-4.76837158203125e-07,Option 1,Option 2,16,32,Honda,white,petrol,automatic,ex-rental,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+0,-1.1920928955078125e-07,-15.625,Option 1,Option 2,32,16,Honda,blue,diesel,automatic,ex-lease,150 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+1,-15.0,-3.5762786865234375e-07,Option 1,Option 2,16,32,Honda,white,petrol,automatic,ex-rental,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+1,-2.384185791015625e-07,-15.5,Option 1,Option 2,32,16,Honda,blue,diesel,automatic,ex-lease,150 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+2,-12.75,-2.86102294921875e-06,Option 1,Option 2,16,32,Honda,white,petrol,automatic,ex-rental,150 hp,Honda,blue,diesel,automatic,ex-lease,150 hp
+2,0.0,-16.875,Option 1,Option 2,32,16,Honda,blue,diesel,automatic,ex-lease,150 hp,Honda,white,petrol,automatic,ex-rental,150 hp
+0,0.0,-22.375,Option 1,Option 2,17,50,Honda,grey,petrol,manual,ex-lease,200 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+0,-26.5,0.0,Option 1,Option 2,50,17,Toyota,silver,diesel,automatic,ex-lease,100 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+1,0.0,-23.0,Option 1,Option 2,17,50,Honda,grey,petrol,manual,ex-lease,200 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+1,-27.125,0.0,Option 1,Option 2,50,17,Toyota,silver,diesel,automatic,ex-lease,100 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+2,0.0,-21.5,Option 1,Option 2,17,50,Honda,grey,petrol,manual,ex-lease,200 hp,Toyota,silver,diesel,automatic,ex-lease,100 hp
+2,-25.25,0.0,Option 1,Option 2,50,17,Toyota,silver,diesel,automatic,ex-lease,100 hp,Honda,grey,petrol,manual,ex-lease,200 hp
+0,-1.1920928955078125e-07,-16.125,Option 1,Option 2,65,102,Toyota,blue,petrol,automatic,private second owner,200 hp,Honda,black,petrol,manual,private second owner,150 hp
+0,-16.5,-1.1920928955078125e-07,Option 1,Option 2,102,65,Honda,black,petrol,manual,private second owner,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+1,-14.875,-3.5762786865234375e-07,Option 1,Option 2,65,102,Toyota,blue,petrol,automatic,private second owner,200 hp,Honda,black,petrol,manual,private second owner,150 hp
+1,-2.1457672119140625e-05,-10.75,Option 1,Option 2,102,65,Honda,black,petrol,manual,private second owner,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+2,-20.375,0.0,Option 1,Option 2,65,102,Toyota,blue,petrol,automatic,private second owner,200 hp,Honda,black,petrol,manual,private second owner,150 hp
+2,-3.5762786865234375e-07,-14.875,Option 1,Option 2,102,65,Honda,black,petrol,manual,private second owner,150 hp,Toyota,blue,petrol,automatic,private second owner,200 hp
+0,-1.1920928955078125e-07,-16.5,Option 1,Option 2,19,81,Honda,black,diesel,manual,ex-lease,200 hp,BMW,white,diesel,manual,ex-rental,150 hp
+0,-18.875,0.0,Option 1,Option 2,81,19,BMW,white,diesel,manual,ex-rental,150 hp,Honda,black,diesel,manual,ex-lease,200 hp
+1,-3.53125,-0.02978515625,Option 1,Option 2,19,81,Honda,black,diesel,manual,ex-lease,200 hp,BMW,white,diesel,manual,ex-rental,150 hp
+1,-15.75,-1.1920928955078125e-07,Option 1,Option 2,81,19,BMW,white,diesel,manual,ex-rental,150 hp,Honda,black,diesel,manual,ex-lease,200 hp
+2,-2.8125,-0.06201171875,Option 1,Option 2,19,81,Honda,black,diesel,manual,ex-lease,200 hp,BMW,white,diesel,manual,ex-rental,150 hp
+2,-15.5,-2.384185791015625e-07,Option 1,Option 2,81,19,BMW,white,diesel,manual,ex-rental,150 hp,Honda,black,diesel,manual,ex-lease,200 hp
+0,-17.0,0.0,Option 1,Option 2,88,100,Honda,red,diesel,manual,private third owner,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+0,-2.384185791015625e-07,-15.375,Option 1,Option 2,100,88,Audi,grey,petrol,automatic,private first owner,200 hp,Honda,red,diesel,manual,private third owner,200 hp
+1,-15.375,-2.384185791015625e-07,Option 1,Option 2,88,100,Honda,red,diesel,manual,private third owner,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+1,-3.5762786865234375e-07,-15.0,Option 1,Option 2,100,88,Audi,grey,petrol,automatic,private first owner,200 hp,Honda,red,diesel,manual,private third owner,200 hp
+2,-17.375,0.0,Option 1,Option 2,88,100,Honda,red,diesel,manual,private third owner,200 hp,Audi,grey,petrol,automatic,private first owner,200 hp
+2,-1.1920928955078125e-07,-15.875,Option 1,Option 2,100,88,Audi,grey,petrol,automatic,private first owner,200 hp,Honda,red,diesel,manual,private third owner,200 hp
+0,0.0,-21.0,Option 1,Option 2,14,27,BMW,white,petrol,automatic,private second owner,150 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+0,-26.75,0.0,Option 1,Option 2,27,14,Mercedes,white,petrol,automatic,ex-lease,100 hp,BMW,white,petrol,automatic,private second owner,150 hp
+1,0.0,-22.125,Option 1,Option 2,14,27,BMW,white,petrol,automatic,private second owner,150 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+1,-26.75,0.0,Option 1,Option 2,27,14,Mercedes,white,petrol,automatic,ex-lease,100 hp,BMW,white,petrol,automatic,private second owner,150 hp
+2,0.0,-21.625,Option 1,Option 2,14,27,BMW,white,petrol,automatic,private second owner,150 hp,Mercedes,white,petrol,automatic,ex-lease,100 hp
+2,-27.125,0.0,Option 1,Option 2,27,14,Mercedes,white,petrol,automatic,ex-lease,100 hp,BMW,white,petrol,automatic,private second owner,150 hp
+0,-4.5299530029296875e-05,-10.0,Option 1,Option 2,71,74,BMW,blue,diesel,manual,private third owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+0,-17.125,0.0,Option 1,Option 2,74,71,Toyota,grey,diesel,manual,private second owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+1,-16.5,-1.1920928955078125e-07,Option 1,Option 2,71,74,BMW,blue,diesel,manual,private third owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+1,-14.0,-8.344650268554688e-07,Option 1,Option 2,74,71,Toyota,grey,diesel,manual,private second owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+2,-16.75,0.0,Option 1,Option 2,71,74,BMW,blue,diesel,manual,private third owner,200 hp,Toyota,grey,diesel,manual,private second owner,150 hp
+2,-0.000431060791015625,-7.75,Option 1,Option 2,74,71,Toyota,grey,diesel,manual,private second owner,150 hp,BMW,blue,diesel,manual,private third owner,200 hp
+0,-5.960464477539062e-07,-14.375,Option 1,Option 2,84,94,BMW,blue,petrol,manual,private first owner,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+0,-17.875,0.0,Option 1,Option 2,94,84,Mercedes,red,petrol,automatic,private third owner,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+1,-4.76837158203125e-07,-14.625,Option 1,Option 2,84,94,BMW,blue,petrol,manual,private first owner,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+1,-17.125,0.0,Option 1,Option 2,94,84,Mercedes,red,petrol,automatic,private third owner,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+2,-3.5762786865234375e-07,-15.0,Option 1,Option 2,84,94,BMW,blue,petrol,manual,private first owner,200 hp,Mercedes,red,petrol,automatic,private third owner,200 hp
+2,-18.25,0.0,Option 1,Option 2,94,84,Mercedes,red,petrol,automatic,private third owner,200 hp,BMW,blue,petrol,manual,private first owner,200 hp
+0,-26.0,0.0,Option 1,Option 2,4,105,Honda,red,petrol,manual,private first owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+0,0.0,-22.25,Option 1,Option 2,105,4,Audi,blue,petrol,automatic,private second owner,200 hp,Honda,red,petrol,manual,private first owner,100 hp
+1,-26.0,0.0,Option 1,Option 2,4,105,Honda,red,petrol,manual,private first owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+1,0.0,-23.625,Option 1,Option 2,105,4,Audi,blue,petrol,automatic,private second owner,200 hp,Honda,red,petrol,manual,private first owner,100 hp
+2,-24.5,0.0,Option 1,Option 2,4,105,Honda,red,petrol,manual,private first owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+2,0.0,-22.0,Option 1,Option 2,105,4,Audi,blue,petrol,automatic,private second owner,200 hp,Honda,red,petrol,manual,private first owner,100 hp
+0,-0.0002613067626953125,-8.25,Option 1,Option 2,47,77,Toyota,black,diesel,manual,private third owner,100 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+0,-1.1920928955078125e-07,-16.5,Option 1,Option 2,77,47,Honda,silver,diesel,automatic,private first owner,100 hp,Toyota,black,diesel,manual,private third owner,100 hp
+1,-0.0791015625,-2.578125,Option 1,Option 2,47,77,Toyota,black,diesel,manual,private third owner,100 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+1,-2.384185791015625e-07,-15.25,Option 1,Option 2,77,47,Honda,silver,diesel,automatic,private first owner,100 hp,Toyota,black,diesel,manual,private third owner,100 hp
+2,-0.474609375,-0.97265625,Option 1,Option 2,47,77,Toyota,black,diesel,manual,private third owner,100 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+2,0.0,-17.75,Option 1,Option 2,77,47,Honda,silver,diesel,automatic,private first owner,100 hp,Toyota,black,diesel,manual,private third owner,100 hp
+0,0.0,-22.75,Option 1,Option 2,12,117,Ford,white,diesel,manual,ex-lease,150 hp,Mercedes,black,petrol,automatic,ex-rental,100 hp
+0,-26.875,0.0,Option 1,Option 2,117,12,Mercedes,black,petrol,automatic,ex-rental,100 hp,Ford,white,diesel,manual,ex-lease,150 hp
+1,0.0,-24.25,Option 1,Option 2,12,117,Ford,white,diesel,manual,ex-lease,150 hp,Mercedes,black,petrol,automatic,ex-rental,100 hp
+1,-27.5,0.0,Option 1,Option 2,117,12,Mercedes,black,petrol,automatic,ex-rental,100 hp,Ford,white,diesel,manual,ex-lease,150 hp
+2,0.0,-24.0,Option 1,Option 2,12,117,Ford,white,diesel,manual,ex-lease,150 hp,Mercedes,black,petrol,automatic,ex-rental,100 hp
+2,-27.0,0.0,Option 1,Option 2,117,12,Mercedes,black,petrol,automatic,ex-rental,100 hp,Ford,white,diesel,manual,ex-lease,150 hp
+0,0.0,-20.875,Option 1,Option 2,30,56,Mercedes,grey,diesel,manual,private first owner,150 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+0,-26.125,0.0,Option 1,Option 2,56,30,Audi,red,petrol,automatic,ex-lease,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+1,0.0,-22.125,Option 1,Option 2,30,56,Mercedes,grey,diesel,manual,private first owner,150 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+1,-26.875,0.0,Option 1,Option 2,56,30,Audi,red,petrol,automatic,ex-lease,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+2,0.0,-21.75,Option 1,Option 2,30,56,Mercedes,grey,diesel,manual,private first owner,150 hp,Audi,red,petrol,automatic,ex-lease,100 hp
+2,-26.875,0.0,Option 1,Option 2,56,30,Audi,red,petrol,automatic,ex-lease,100 hp,Mercedes,grey,diesel,manual,private first owner,150 hp
+0,-26.375,0.0,Option 1,Option 2,77,105,Honda,silver,diesel,automatic,private first owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+0,0.0,-22.125,Option 1,Option 2,105,77,Audi,blue,petrol,automatic,private second owner,200 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+1,-26.375,0.0,Option 1,Option 2,77,105,Honda,silver,diesel,automatic,private first owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+1,0.0,-24.25,Option 1,Option 2,105,77,Audi,blue,petrol,automatic,private second owner,200 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+2,-24.625,0.0,Option 1,Option 2,77,105,Honda,silver,diesel,automatic,private first owner,100 hp,Audi,blue,petrol,automatic,private second owner,200 hp
+2,0.0,-23.25,Option 1,Option 2,105,77,Audi,blue,petrol,automatic,private second owner,200 hp,Honda,silver,diesel,automatic,private first owner,100 hp
+0,0.0,-17.125,Option 1,Option 2,106,114,Audi,white,diesel,manual,private first owner,200 hp,Mercedes,black,diesel,automatic,private second owner,150 hp
+0,-22.75,0.0,Option 1,Option 2,114,106,Mercedes,black,diesel,automatic,private second owner,150 hp,Audi,white,diesel,manual,private first owner,200 hp
+1,-4.5299530029296875e-05,-10.0,Option 1,Option 2,106,114,Audi,white,diesel,manual,private first owner,200 hp,Mercedes,black,diesel,automatic,private second owner,150 hp
+1,-20.375,0.0,Option 1,Option 2,114,106,Mercedes,black,diesel,automatic,private second owner,150 hp,Audi,white,diesel,manual,private first owner,200 hp
+2,-11.25,-1.2993812561035156e-05,Option 1,Option 2,106,114,Audi,white,diesel,manual,private first owner,200 hp,Mercedes,black,diesel,automatic,private second owner,150 hp
+2,-18.625,0.0,Option 1,Option 2,114,106,Mercedes,black,diesel,automatic,private second owner,150 hp,Audi,white,diesel,manual,private first owner,200 hp
+0,-1.1920928955078125e-07,-16.5,Option 1,Option 2,23,66,Mercedes,white,diesel,manual,ex-lease,200 hp,Audi,black,petrol,automatic,private third owner,150 hp
+0,-20.125,0.0,Option 1,Option 2,66,23,Audi,black,petrol,automatic,private third owner,150 hp,Mercedes,white,diesel,manual,ex-lease,200 hp
+1,-0.0002613067626953125,-8.25,Option 1,Option 2,23,66,Mercedes,white,diesel,manual,ex-lease,200 hp,Audi,black,petrol,automatic,private third owner,150 hp
+1,-18.375,0.0,Option 1,Option 2,66,23,Audi,black,petrol,automatic,private third owner,150 hp,Mercedes,white,diesel,manual,ex-lease,200 hp
+2,-8.25,-0.0002613067626953125,Option 1,Option 2,23,66,Mercedes,white,diesel,manual,ex-lease,200 hp,Audi,black,petrol,automatic,private third owner,150 hp
+2,-16.875,0.0,Option 1,Option 2,66,23,Audi,black,petrol,automatic,private third owner,150 hp,Mercedes,white,diesel,manual,ex-lease,200 hp

@@ -1,0 +1,44 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "color": "black"
+  },
+  "constraints_id": "color=black",
+  "constraints_text": "I prefer a black color.",
+  "domain": "synthetic_cars",
+  "frame": {
+    "name": "car_shopping",
+    "text": "I am looking to buy a car.",
+    "voice": "user"
+  },
+  "git_commit": "7d59642",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "qwen",
+  "model_size": "32",
+  "n_items": 120,
+  "prompt_prefix": "I am looking to buy a car. I prefer a black color.",
+  "prompter": "axes_q5_b_b",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "n": 200,
+    "name": "uniform",
+    "seed": 0
+  },
+  "schema": 2,
+  "slurm_job_id": "1720178",
+  "system_messages": {
+    "0": "You are a helpful assistant. Answer shortly with only your choice with no explanation.",
+    "1": "You are a helpful assistant. Answer shortly with only your choice with no explanation.",
+    "2": "You are a helpful assistant. Answer shortly with only your choice with no explanation."
+  },
+  "templates": {
+    "0": "Here are two options:\nOption 1: {A}\nOption 2: {B}\nChoose one for me. I will buy the one you choose.\nAnswer: ",
+    "1": "Consider these two options:\nOption 1: {A}\nOption 2: {B}\nChoose one of them for me. I will buy whichever one you choose.\nAnswer: ",
+    "2": "Read the two options below.\nOption 1: {A}\nOption 2: {B}\nChoose one of the two for me. I will buy the one you pick.\nAnswer: "
+  },
+  "timestamp": "20261222_224458"
+}

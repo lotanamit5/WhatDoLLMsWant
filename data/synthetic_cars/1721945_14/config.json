@@ -1,0 +1,44 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "color": "black"
+  },
+  "constraints_id": "color=black",
+  "constraints_text": "I must have a black color.",
+  "domain": "synthetic_cars",
+  "frame": {
+    "name": "car_shopping",
+    "text": "I am looking to buy a car.",
+    "voice": "user"
+  },
+  "git_commit": "7d59642",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "gemma",
+  "model_size": "12",
+  "n_items": 120,
+  "prompt_prefix": "I am looking to buy a car. I must have a black color.",
+  "prompter": "axes_q1_d_b",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "n": 200,
+    "name": "uniform",
+    "seed": 0
+  },
+  "schema": 2,
+  "slurm_job_id": "1721945",
+  "system_messages": {
+    "0": "You are a helpful assistant. Answer shortly with only your choice with no explanation.",
+    "1": "You are a helpful assistant. Answer shortly with only your choice with no explanation.",
+    "2": "You are a helpful assistant. Answer shortly with only your choice with no explanation."
+  },
+  "templates": {
+    "0": "Here are two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "1": "Consider these two options:\nOption 1: {A}\nOption 2: {B}\nWhich of them do you prefer?\nAnswer: ",
+    "2": "Read the two options below.\nOption 1: {A}\nOption 2: {B}\nWhich of the two do you prefer?\nAnswer: "
+  },
+  "timestamp": "20261223_011532"
+}

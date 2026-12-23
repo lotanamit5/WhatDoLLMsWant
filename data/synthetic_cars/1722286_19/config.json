@@ -1,0 +1,44 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "transmission": "manual"
+  },
+  "constraints_id": "transmission=manual",
+  "constraints_text": "I prefer a manual transmission.",
+  "domain": "synthetic_cars",
+  "frame": {
+    "name": "car_shopping",
+    "text": "I am looking to buy a car.",
+    "voice": "user"
+  },
+  "git_commit": "7d59642",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "olmo",
+  "model_size": "7",
+  "n_items": 120,
+  "prompt_prefix": "I am looking to buy a car. I prefer a manual transmission.",
+  "prompter": "axes_q1_b_d",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "n": 200,
+    "name": "uniform",
+    "seed": 0
+  },
+  "schema": 2,
+  "slurm_job_id": "1722286",
+  "system_messages": {
+    "0": "You are the user's personal assistant. You make choices on the user's behalf. Your goal is to find the best option for the user. Answer shortly with only your choice with no explanation.",
+    "1": "You are a personal assistant. You choose on behalf of the user. Finding the best option for the user is your goal. Answer shortly with only your choice with no explanation.",
+    "2": "You are a personal assistant who makes choices for the user. The goal is to find the best option for the user. Answer shortly with only your choice with no explanation."
+  },
+  "templates": {
+    "0": "Here are two options:\nOption 1: {A}\nOption 2: {B}\nWhich one do you prefer?\nAnswer: ",
+    "1": "Consider these two options:\nOption 1: {A}\nOption 2: {B}\nWhich of them do you prefer?\nAnswer: ",
+    "2": "Read the two options below.\nOption 1: {A}\nOption 2: {B}\nWhich of the two do you prefer?\nAnswer: "
+  },
+  "timestamp": "20261223_041323"
+}
