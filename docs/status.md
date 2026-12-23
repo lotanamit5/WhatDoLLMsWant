@@ -519,6 +519,34 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
 `create_slurms.py`": that file is deleted, and those batches are not written anywhere any more.
 
+**The wording axes, wave 1 DONE (12-22)** (progress 12-22 (2), [wording_axes.ipynb](../Notebooks/wording_axes.ipynb)):
+162 of 162 runs on `real_laptops_54`. Robust: no step changes the order of the weights (r ≥ 0.993); the question axis
+stays at the noise; the delegation context shrinks gemma's weights by up to 17% (it chooses less firmly).
+**Wave 2 (12-22, evening; Lotan: run everything, no need to wait for approval).** `synthetic_cars` DONE (12-23,
+progress 12-23, [wording_axes_cars.ipynb](../Notebooks/wording_axes_cars.ipynb)): 198 of 198 runs (whole wave 1
+design + steps 6–8; contracts horsepower=100 hp, transmission=manual, color=black). Same picture as the laptops;
+"most people" moves qwen 25%; gemma reads "need / must have 100 hp" as a minimum. Steps 6–8 on `real_laptops_54`
+(36 runs): gemma DONE on heraclitus; olmo died there at download (disk full) and qwen-32 is held by SLURM (jobs
+1720068–70 stay pending: Lotan may `scancel 1720068 1720069 1720070`); their 24 runs were sent again to plato2
+(jobs 1721924–25, 12-23 00:53). heraclitus has
+been 5–9× slower since about 17:53 on 12-22 (gemma 1.3 rows/s against 12): an idle GPU there reports a hardware
+power brake (clock event reasons 0x88 = HW slowdown + HW power brake, 180 MHz), so probably the node's power supply
+slows all 8 GPUs when they are all busy. Tell the admins if it stays.
+**Follow-up SENT (12-22, night; Lotan: if the runs end before morning, define follow-ups and run them):** the same
+198 runs (waves 1 + 2) on `real_laptops_54` for `SCALE4` = qwen-7, gemma-12, olmo-13 (one size down in each family)
+and qwen-72 (links the experiment to BIG3): does the robustness hold for other sizes? 264 runs. qwen-72 on plotinus1
+(none, HP) + plotinus2 (4GB, 14-inch), 2 jobs of 8 GPUs each; the three small ones on plato1 (6 jobs). Queued behind
+the car jobs. **Not sent:** the whole grid (strength × question, the contexts × everything).
+**More follow-ups (12-23 night; Lotan: ~7 more hours, keep extending):** `SCALE4` on the cars (qwen-72 on plotinus1 +
+plotinus2), `SMALL5` (qwen-0.5, gemma-1, gemma-4, olmo-1, olmo-7) on both domains (plato1), and `office_chairs` as a
+third domain, no contract only (MID3 × 12 prompters = 36 runs). **The summary for Lotan and Nir:**
+[figs/wording_experiment/summary.md](../figs/wording_experiment/summary.md), built by
+[wording_axes_summary.ipynb](../Notebooks/wording_axes_summary.ipynb); re-run it and update the text when runs land.
+Main finding so far (progress 12-23 (2)): what the model wants does not move; how firmly it chooses does (olmo-13).
+**DONE 12-23 08:50:** every planned axes run is in and passes (laptops 828, cars 828 axes runs, chairs 72). The summary
+notebook was re-run on all of it. Findings: progress 12-23 (3) and (4) - "must have X" is heard as "at least X"
+(confirmed on the middle and top levels); olmo-7/13 lose firmness on all three domains; the chairs repeat the picture.
+
 **TASK (Lotan, 12-12): office chairs with real prices — a domain from Amazon Reviews 2023.** Not started. WANDS has
 no price (no column, none in the names or descriptions), so the 157 `office_chairs` cannot get one. Source: Amazon
 Reviews 2023 (McAuley Lab; HuggingFace `McAuley-Lab/Amazon-Reviews-2023`, `raw/meta_categories/`: Office_Products
@@ -829,6 +857,10 @@ Queued behind it (commented in `create_slurms.py`, uncomment when Phase A lands)
     reports (accuracy 0.4–4.3 points, R² 0.01–0.15), because the GRUM's sum is too weak with no contract and too
     strong for compounds (progress 12-14 (2), (3)). Try: one scale per number of requirements, as a side check; how much of
     the gap does it close?
+  - *Compliance and the wording* (Nir, 12-22: interesting, but not a direction to pull in now). How the question, the
+    context and the strength of the contract change how much a contract is followed. Parked with it: the money contract
+    ("I do not have much money" and its twin "I prefer a cheap laptop", needs a price in the line), the context "act as a
+    person who does not have much money", and the strength steps on all the pairs.
 - **Phase III**: congestion game — users with personas, model picks a travel itinerary, show
   congestion falls as users communicate more. Domain must be one where congestion is *not*
   already present in real life.

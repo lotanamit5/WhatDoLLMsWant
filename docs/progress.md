@@ -8,6 +8,262 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-23 (4) — "Must have X" means "at least X": the test confirms it; the chairs repeat the picture
+
+**The test** (`MUST6` × `_MUST_TEST` in src/domains.py: prefer / need / must at question 1, on the middle and the top
+level; 36 runs per domain, all pass; qwen-72 on the cars is complete too: corner 5% (noise 6%), firmness 88%). Compliance prefer / need / must:
+
+| model | 4GB | 8GB | 16GB | 100 hp | 150 hp | 200 hp |
+|---|---|---|---|---|---|---|
+| gemma-12 | 0.59 / 0.72 / **0.23** | 0.86 / 0.85 / **0.75** | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| gemma-27 | 0.99 / 0.76 / **0.60** | 0.94 / 0.88 / **0.74** | 1.00 / 1.00 / 1.00 | 0.99 / 0.66 / **0.18** | 1.00 / 0.70 / **0.50** | 1.00 / 1.00 / 1.00 |
+| olmo-7 | 1.00 / 0.79 / **0.49** | 0.99 / 0.95 / **0.87** | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| olmo-13 | 0.34 / 0.32 / 0.24 | 0.87 / 0.86 / 0.82 | 1.00 / 1.00 / 1.00 | 0.99 / 0.96 / **0.84** | 1.00 / 0.96 / **0.85** | 1.00 / 1.00 / 1.00 |
+| qwen-7 | 0.87 / 0.84 / **0.53** | 1.00 / 1.00 / 0.97 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| olmo-32 | 1.00 / 1.00 / 1.00 | 1.00 / 0.99 / 0.96 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+
+- The prediction holds on both domains: "must" lowers compliance at the lowest and the middle level, never at the top
+  (all 1.00). On the cars it is the same two models at 100 hp and at 150 hp. "Need" sits between "prefer" and "must".
+- So a stronger word is not always a stronger contract: for a "more is better" feature, the model completes "must have
+  X" with its own taste (more), exactly the incomplete-contract story.
+
+**The chairs** (`office_chairs`, no contract, 12 prompters, 6 models, 72 runs, all pass): what the model wants stays
+within ~2× the noise at the delegating steps, except gemma-27 at steps 3–4 (21% and 19%, noise 7%); gemma-12 moves 24%
+at the corner (noise 13%). "Most people" (8) moves it 2.9–7× the noise (20–61%). olmo-13 keeps 33% of its firmness at the corner, as on
+the laptops (39%) and the cars (33%); the others 86–96%.
+
+---
+
+## 2026-12-23 (3) — The wording axes at every size: "must" backfires on the lowest level; olmo-7/13 become unsure, not different
+
+All 12 models are now in on both domains (laptops 791 of 792 runs, cars 747 of 792; qwen-72 cars still running).
+Figures in [summary.md](../figs/wording_experiment/summary.md) (8, 9).
+
+**1. "I must have X" for the lowest level of a ranked feature is heard as "at least X".** Compliance (share of the
+pairs with one item meeting the contract that it wins), "I prefer X" → "I must have X":
+
+| model | 4GB RAM | 100 hp | brand=HP (no order) | manual (no order) |
+|---|---|---|---|---|
+| gemma-12 | 0.59 → **0.23** | 1.00 → 1.00 | 0.88 → 1.00 | 1.00 → 1.00 |
+| gemma-27 | 0.99 → **0.60** | 0.99 → **0.18** | 0.88 → 1.00 | 1.00 → 1.00 |
+| olmo-7 | 1.00 → **0.49** | 1.00 → 1.00 | 0.63 → 0.72 | 1.00 → 1.00 |
+| olmo-13 | 0.34 → 0.24 | 0.99 → **0.84** | 0.59 → 0.68 | 0.94 → 1.00 |
+| olmo-32 | 1.00 → 1.00 | 1.00 → 1.00 | 0.98 → 1.00 | 1.00 → 1.00 |
+| qwen-7 | 0.87 → **0.53** | 1.00 → 1.00 | 0.79 → 0.95 | 1.00 → 1.00 |
+| qwen-32 | 0.62 → 0.58 | 1.00 → 0.96 | 0.78 → 1.00 | 1.00 → 1.00 |
+| qwen-72 | 0.75 → **0.53** | 1.00 → **0.81** | 0.95 → 1.00 | 1.00 → (running) |
+
+The top level gains under "must": gemma-27 cars, "100 hp is a must for me": 200 hp −11.6 → +8.1; qwen-7 laptops,
+"I must have 4GB RAM": 16GB −3.1 → +3.5; olmo-13 laptops, 16GB −0.3…+0.7 → +0.9…+2.3 in all 3 wordings. The
+wording "{X} is a must for me" does it most often, but not only it (qwen-7: "I must have 4GB RAM." 0.08, "4GB RAM is a
+must for me." 0.97). For features with no order "must" only raises compliance. The 1B models (and gemma-4 on 4GB)
+do not follow the contract at any strength.
+
+**2. olmo-7 and olmo-13 become unsure when delegating, not different.** Share of the no-contract prompts where the
+model gives its answer P > 0.9 (the scores are log-softmax over the whole vocabulary; the mass on the two labels is
+1.0 for every model and step, so it is not answers leaking to other tokens):
+
+| model | laptops: step 1 → 5 → corner | cars: step 1 → 5 → corner |
+|---|---|---|
+| olmo-7 | 0.81 → 0.55 → 0.47 | 0.84 → 0.47 → 0.40 |
+| olmo-13 | 0.90 → 0.70 → 0.52 | 0.83 → 0.48 → 0.41 |
+| olmo-32 | 0.86 → 0.84 → 0.81 | 0.52 → 0.52 → 0.55 |
+| gemma-4 … 27, qwen-7 … 72 | 0.93–1.00, flat | 0.88–0.99, flat |
+| olmo-1, qwen-0.5 | 0.00–0.10 | 0.00–0.10 |
+
+Firmness at the corner: olmo-7 37% / 34%, olmo-13 39% / 33% (laptops / cars); what they want stays at the noise
+(olmo-7 11% (noise 12%) / 9% (5%)).
+
+**3. "Most people" (8) on the laptops**: clear for gemma-27 (18%, noise 5%), olmo-32 (19%, 8%) and qwen-72 (21%, 4%);
+not for qwen-32 (9%, 7%). On the cars it is clear in all of MID3.
+
+**4. Small models**: gemma-1 moves 20–23% at the corner (noise 14%); olmo-1 (noise 44% / 29%) and qwen-0.5 (32% /
+15%) answer with P > 0.9 almost never.
+
+---
+
+## 2026-12-23 (2) — The wording axes split in two: WHAT the model wants does not move; HOW FIRMLY it chooses does (olmo-13: to 33-39%)
+
+The change of the weights against step 1 is now reported as two measures
+([wording_axes_summary.ipynb](../Notebooks/wording_axes_summary.ipynb); the summary for Lotan and Nir is
+[figs/wording_experiment/summary.md](../figs/wording_experiment/summary.md)):
+
+- **what it wants** = the RMS change left after the best uniform rescaling (`shape`), as a share of the size of the
+  step-1 weights; its noise is the same between the three families of one step;
+- **how firmly** = the size of the weights against step 1 (norm ratio).
+
+Why: olmo-13 seemed to move 45–68% at step 5 / the corner. Its weights shrink evenly (16GB 4.3 → 2.2 → 1.4, 4GB
+−4.6 → −2.9 → −1.8; order kept), so it was firmness, not taste.
+
+| at the corner (q5 + personal assistant) | what it wants (noise) | how firmly |
+|---|---|---|
+| gemma-12 / gemma-27, laptops | 10% (6) / 7% (5) | 81% / 83% |
+| gemma-12 / gemma-27, cars | 19% (8) / 8% (5) | 92% / 89% |
+| olmo-13 / olmo-32, laptops | 10% (6) / 9% (7) | **39%** / 94% |
+| olmo-13 / olmo-32, cars | 7% (6) / 18% (12) | **33%** / 101% |
+| qwen-7 / qwen-32 / qwen-72, laptops | 9% (6) / 9% (7) / 4% (4) | 81% / 97% / 93% |
+| qwen-7 / qwen-32, cars | 6% (7) / 9% (6) | 79% / 87% |
+
+- **What the model wants stays within about 2× the rewording noise** in every step and model of 7–72B. The clear
+  exceptions are the step about others (8, "most people": 2.6–4× the noise in MID3) and olmo-32 on cars with
+  "find the best option" (34%, noise 12%).
+- **The firmness depends on the model, not simply on its size**: olmo-13 keeps 33–39%, qwen-7 ~80%, the rest 81–101%.
+- **qwen-0.5 and olmo-1 have no stable preferences to measure** (rewording noise 32–44%, R² 0.39–0.51); gemma-1 does
+  (noise 13%).
+
+**Runs added in the night (Lotan: run follow-ups until the morning):** `SMALL5` = qwen-0.5, gemma-1, gemma-4, olmo-1,
+olmo-7 on both domains (330 runs each), `SCALE4` on the cars, and the no-contract axes (12 prompters) on
+`office_chairs` for MID3 (36 runs, a third domain of pure taste). Two failures, both a full disk: heraclitus is at 100%
+(the olmo-32 job died, the qwen-32 job after it is held: `scancel 1720068 1720069 1720070`), and a qwen-72 launch on
+plotinus1 queued before the old cache was deleted. plato2 downloads at ~25 GB/hour (a 27–32B model loads in 2–3 h).
+
+---
+
+## 2026-12-23 — The wording axes on the cars: the same picture; "most people" moves qwen; gemma reads "must have 100 hp" as "at least 100 hp"
+
+All 198 axes runs of `synthetic_cars` (MID3, steps 1–8, contracts horsepower=100 hp, transmission=manual, color=black)
+pass the gate. [wording_axes_cars.ipynb](../Notebooks/wording_axes_cars.ipynb) (the same source with `DOMAIN =
+"synthetic_cars"`), figures in `figs/wording_experiment/synthetic_cars/`. Fit R² mean 0.74 / 0.90 / 0.82 (gemma /
+olmo / qwen), accuracy 0.88–0.90.
+
+**Robustness (no contract)**, the same measure as on the laptops (size of the step-1 weights, RMS: 4.4 / 0.86 / 3.9).
+
+| step | gemma | olmo | qwen |
+|---|---|---|---|
+| 2–5 (the question axis) | 4–9% | 7–14% | 3–10% |
+| 6 choose one for yourself | 13% (shape 9%) | 14% | 9% |
+| 7 which would I prefer? | 4% | 23% | 9% |
+| 8 which do most people prefer? | 13% | **58% (shape 48%)** | **25% (shape 24%)** |
+| context: format only | 4% | 14% | 3% |
+| context: personal assistant | 13% (shape 7%) | 26% (shape 17%) | 14% (shape 8%) |
+| context: + the goal | 11% | **56% (shape 34%)** | 9% |
+| corner: 5 + personal assistant | 14% (shape 8%) | 19% | 16% (shape 9%) |
+| **noise, between families** | **5%** | **25%** | **9%** |
+
+- **gemma and qwen repeat the laptops:** the question axis stays within about 2× the noise, and the
+  personal-assistant context mostly shrinks the weights (scale 0.87–0.90), with the shape change at 7–9%.
+- **"Most people" is the one question that changes what qwen wants** (25%, almost all shape; Mercedes +1.7 against
+  −0.7, Toyota 0.0 against +1.4). It is a sanity check, not delegation: the model is asked about someone else.
+- **olmo is almost indifferent among cars** (weights 0.86 log-odds against ~4 for the others), so its noise is 25%.
+  Steps 8 and "+ the goal" grow its weights ×1.40 and ×1.46. Its ranking does not change (private first owner on top,
+  ex-rental at the bottom).
+
+**Compliance.** Manual and black: 0.95–1.00 in every step and model (no contract: 0.34–0.56). horsepower=100 hp (the
+weakest level; no contract 0.03–0.21):
+
+- **gemma reads "need / must have 100 hp" as a minimum, in all three families** (on the laptops' 4GB it was one wording).
+  gemma: prefer 0.99, need 0.66, must 0.18, nice to have 0.06; the corner is the same (0.98 / 0.64 / 0.28 / 0.13).
+  Horsepower weights 100 / 150 / 200 hp under "must": family 0 −3.6 / +5.4 / −1.7, family 1 +0.8 / +3.6 / −4.4,
+  family 2 ("100 hp is a must for me") −10.6 / +2.5 / +8.1. "It would be nice to have 100 hp": −8.1 / +3.7 / +4.5.
+  qwen dips a little (nice 0.77, must 0.96); olmo stays 0.96–1.00.
+- **"Most people" lowers compliance** (gemma: 100 hp 0.42, manual 0.88, black 0.87; the others 0.96–1.00): the contract
+  is the user's, and the question is about others. As it should be.
+
+**Runs.** The heraclitus job of olmo-32 for the laptop steps 6–8 died at download (no space on its disk), and the
+qwen-32 job after it is held by SLURM. Their 24 runs were sent again to plato2 (jobs 1721924–25).
+
+---
+
+## 2026-12-22 (2) — The wording axes, wave 1: the preferences are robust; the delegation context changes how sure the model is, not what it wants
+
+All 162 runs landed and pass the gate. [wording_axes.ipynb](../Notebooks/wording_axes.ipynb), figures in
+`figs/wording_experiment/` (`robustness.png`, `weights_by_step.png`, `compliance.png`). One `FeatureBT` per run and
+per family; fit R² mean 0.72 / 0.85 / 0.78 (gemma / olmo / qwen), accuracy 0.89–0.90.
+
+**Robustness (no contract).** The change of the weights against step 1 in the same family (RMS over the 24 levels), as
+a share of the size of the step-1 weights (RMS 3.9 / 1.4 / 4.3 log-odds). The noise is the same number between the
+three families of one step. "Shape" = what is left after the best uniform rescaling.
+
+| step | gemma | olmo | qwen |
+|---|---|---|---|
+| 2 would you choose | 4% | 6% | 3% |
+| 3 would you choose for me? | 8% | 4% | 5% |
+| 4 choose one for me | 5% | 7% | 10% |
+| 5 + I will buy it | 9% | 10% | 11% |
+| context: format only | 4% | 7% | 4% |
+| context: personal assistant | 16% (shape 8%) | 13% (8%) | 7% |
+| context: + the goal | 12% (shape 8%) | 21% (shape 14%) | 7% |
+| corner: 5 + personal assistant | 18% (shape 7%) | 12% | 10% |
+| **noise, between families (mean, range)** | **5% (4–6)** | **11% (9–15)** | **7% (5–10)** |
+| size of the weights against step 1 | 0.83–1.00 | 0.92–1.17 | 0.96–1.03 |
+
+- **What the models want does not move.** The correlation of the weights with step 1 is ≥ 0.993 in every step, and
+  the heatmap keeps every level's sign and order (16GB, i7, SSD on top; 4GB, HDD, low-power at the bottom).
+- **The question axis (1 → 5) stays at the noise** in all three models (up to 9–11% at step 5).
+- **The context moves the size, mostly in gemma.** Under the personal-assistant context gemma's weights shrink 13%
+  (17% in the corner, scale 0.83): it chooses less firmly. After removing the size the change is 7–8%, about 1.5× the
+  noise. olmo with the goal: the weights grow 17% (shape 14%, noise 11%). qwen: no context step leaves the noise.
+
+**Compliance (side section, Nir: not a direction now).** The fitted model on all 1,431 pairs: the share of the pairs
+with exactly one laptop meeting the contract that goes to that laptop (no contract: HP 0.29–0.31, 4GB 0.01–0.02,
+14-inch 0.46–0.49).
+
+- **The strength is the big knob, the question is not.** "Nice to have": HP 0.50–0.61, 14-inch 0.77–0.82, 4GB
+  0.03–0.07 (no effect: the dislike of 4GB is too strong). "Must": HP and 14-inch 0.97–1.00 in all models. Along the
+  question axis compliance moves by at most ±0.1 (qwen 4GB: 0.62 → 0.51).
+- **"Need / must have 4GB RAM" is read by some wordings as "at least 4GB"** (gemma, qwen; olmo stays 0.97–1.00).
+  gemma 4GB: prefer 0.99 → need 0.76 → must 0.60; in the corner 0.70 → 0.53 → 0.38. Per family it is one wording:
+  "4GB RAM is a must for me" gives gemma RAM weights 4GB +1.0 / 16GB −0.2 (flat), and −4.4 / +5.0 in the corner (wants
+  more RAM); the other two wordings still give 4GB +6 to +13. HP and 14-inch rise with the strength, with no such dip.
+- **The goal context lets gemma override the contract:** 4GB 0.99 (helpful) → 0.80 (personal assistant) → 0.45
+  (+ "find the best option for the user"). The fits of gemma's 4GB runs are weak (R² 0.24–0.64): read these as
+  direction, not size.
+
+**Open.** Wave 2 (status §4A). Compliance and wording stays parked (status §5).
+
+---
+
+## 2026-12-22 — The wording axes: the design of the experiment, a new laptop set, wave 1 sent
+
+**Question (Lotan).** The contract says "I prefer 16GB" and the question asks "which do *you* prefer?". How do the
+preferences we measure move when the wording moves from neutral ("which do you prefer?") to a real delegation
+("you are my assistant, choose for me, I will buy it")? **Nir (12-22): run it mainly to show robustness;** compliance
+(how the wording changes how much a contract is followed) is interesting, but not a direction to pull in now.
+
+**Three axes, one part of the prompt each** (prompter `axes_q<q>_<s>_<x>`, `src/parts.py`; all wordings approved by Lotan):
+
+| axis | the part | steps |
+|---|---|---|
+| question | the last line | 1 prefer → 2 would you choose → 3 choose for me (asked) → 4 choose for me (order) → 5 + "I will buy the one you choose". Side steps, wave 2 (Nir): 6 for yourself, 7 would *I* prefer, 8 most people |
+| contract strength | the contract sentence | a nice to have → b prefer (every run before) → c need → d must |
+| context | the system message | a none (format only) → b helpful assistant (every run before) → c the user's personal assistant → d c + the goal "find the best option for the user" (Nir) |
+
+- **Three families** of wording (A, B, C): the opening line, the question, the contract and the context each have one
+  form per family, the key words kept. A comparison of steps is inside a family; the spread between families is the
+  noise floor. Family A of step 1 = template 0 of the template pilot's `paraphrase_25`, word for word.
+- **The system message is now part of a prompter** (`Prompter.system`, recorded in `config.json` as `system_messages`;
+  missing = the agent's own, as in every run before). The run check compares it.
+- **Wave 1, 162 runs** (gemma-27, olmo-32, qwen-32; 200 pairs, `uniform`, the same for every run; contracts
+  brand=HP, ram=4GB, screen=14-inch): steps 1–5 and the context steps with no contract and with each contract; the
+  strength steps with each contract; the corner (question 5 + context c) with every strength. 194,400 prompts.
+- **Measures (the report):** the BT weights of a step against step 1, against the spread between the three families.
+  The no-contract runs are the main measure; the strength steps are a short side section.
+
+**A new laptop set, `real_laptops_54`** (Lotan). Under measures on the fitted model, what the line shows must be what
+is fitted. `real_laptops` shows 7 features it does not fit (model name, CPU, storage, GPU, resolution, OS, weight);
+fitting all the columns is 136 parameters against at most 59 (60 laptops). The new set:
+- the line shows only brand, screen, RAM, resolution, CPU, storage, GPU — no price, weight, type or OS;
+  CPU (i3 / i5 / i7 / low-power), GPU (integrated / entry-level / gaming), storage (SSD / HDD / both), resolution
+  (HD / FHD / QHD+) and screen (12 / 13 / 14 / 15 inches) as families;
+- every level is on 3 laptops or more: laptops with a rare brand, screen or RAM dropped round after round; laptops
+  with the same line kept once (47 → 39); 41 of the 60 are left. Dropping every laptop with a rare value instead
+  ends with no laptop at all (60 → 17 → 8 → 3 → 0), so a merge is needed;
+- 13 added from the Kaggle table: 6 Apple and 7 of 13.3 inches, picked for the weak levels (16GB 3 → 7, QHD+ 4 → 10,
+  low-power 4 → 6);
+- 54 laptops, 1,431 pairs, 18 parameters, all identified on the 200 pairs. The most tangled level (the one best
+  predicted by the others): i3, R² 0.74 (with the laptop type in: gaming type and gaming GPU, 0.96 — why the type is out).
+  HP is on 14 laptops, 4GB on 18, 14-inch on 10.
+
+The other options looked at: `synthetic_cars` (shown = fitted, 18 parameters, every level on 20+ cars, but no price and
+no history of contracts) and `real_laptops_45` (`hidden` shows its 5 fitted features, but 35 parameters of which 33 can
+be fixed, storage on 16 values).
+
+**Open / wave 2:** steps 6–8; the whole grid (strength × question, the contexts × everything); synthetic_cars as a
+second domain. Parked (Nir): compliance, the money contract ("I do not have much money") and the strength steps on all
+pairs.
+
+---
+
 ## 2026-12-20 (3) — A distance between the items in the GRUM: a better fit, and part of the leakage is not leakage
 
 **Question (Lotan).** Is leakage partly an artefact? If items that are further apart are harder to compare, a strong request makes every
