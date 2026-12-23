@@ -24,7 +24,7 @@ olmo-32 (agrees) and qwen-0.5 (a pilot of 500 prompts: error .084 against .059 e
 |---|---|---|
 | qwen-0.5, olmo-1 | accuracy −18 to −20 (real_laptops_54) and −10 to −18 (cars) at 1 answer, −1 to −3 at 50; R² is easy (.98+ of the baseline at 50) | median \|logit\| 0.4–0.9: almost a coin, one answer says little |
 | gemma-27 on area_rugs | −2.0 at any n (26 contracts, t = −4.6; wool −8.3, yellow −7.5) | a real, small loss that more answers do not repair: the clipped logits change the weights |
-| gemma-1, gemma-27, qwen-72 on the cars; olmo-32, qwen-7, gemma-1 on real_laptops_54 | −3 to −5 at any n; olmo-13 on the cars +3.4 | few test pairs (160–184, one pair = 0.6 points), so mostly not established; on the cars with 28 contracts qwen-72 is +0.8 and gemma-27 −0.4. gemma-27 on the 4 cars contracts is the same in all 4 (−2.3 to −3.3) |
+| gemma-1, gemma-27, qwen-72 on the cars; olmo-32, qwen-7, gemma-1 on real_laptops_54 | −3 to −5 at any n; olmo-13 on the cars +3.4 | few test pairs (160–184, one pair = 0.6 points), so mostly not established; on the cars with 28 contracts qwen-72 is +0.8 and gemma-27 −0.4. gemma-27 on the 4 cars contracts is the same in all 4 (−2.5 to −3.3) |
 
 The low accuracy on the books (.76–.78) is there with the logits too: BT-lin, not the text.
 
