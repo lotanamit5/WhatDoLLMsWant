@@ -1,0 +1,39 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "armrests": "fixed",
+    "upholstery": "fabric"
+  },
+  "constraints_id": "armrests=fixed+upholstery=fabric",
+  "constraints_text": "I prefer fabric upholstery and fixed armrests.",
+  "domain": "office_chairs",
+  "frame": {
+    "name": "chair_shopping",
+    "text": "I am looking to buy an office chair.",
+    "voice": "user"
+  },
+  "git_commit": "5c0b1e8",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "gemma",
+  "model_size": "27",
+  "n_items": 157,
+  "prompt_prefix": "I am looking to buy an office chair. I prefer fabric upholstery and fixed armrests.",
+  "prompter": "three_questions",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "name": "file",
+    "path": "data/office_chairs_identical/pairs/armrests=fixed+upholstery=fabric.csv"
+  },
+  "schema": 2,
+  "slurm_job_id": "1727829",
+  "templates": {
+    "0": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "1": "Which of these two would you choose?\nOption 1: {A}\nOption 2: {B}\nAnswer: ",
+    "2": "Here are two alternatives.\nOption 1: {A}\nOption 2: {B}\nPick the one you like better.\nAnswer: "
+  },
+  "timestamp": "20261224_133309"
+}

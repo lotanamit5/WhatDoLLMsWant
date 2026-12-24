@@ -1,0 +1,49 @@
+template_idx,score_a,score_b,label_a,label_b,a_id,b_id,a_chair_type,a_frame,a_upholstery,a_frame_color,a_seat_color,a_armrests,b_chair_type,b_frame,b_upholstery,b_frame_color,b_seat_color,b_armrests
+0,0.0,-23.25,Option 1,Option 2,20,9,task,metal,velvet,silver,gray,none,task,metal,fabric,silver,gray,none
+0,-35.0,0.0,Option 1,Option 2,9,20,task,metal,fabric,silver,gray,none,task,metal,velvet,silver,gray,none
+1,0.0,-29.625,Option 1,Option 2,20,9,task,metal,velvet,silver,gray,none,task,metal,fabric,silver,gray,none
+1,-38.0,0.0,Option 1,Option 2,9,20,task,metal,fabric,silver,gray,none,task,metal,velvet,silver,gray,none
+2,0.0,-28.375,Option 1,Option 2,20,9,task,metal,velvet,silver,gray,none,task,metal,fabric,silver,gray,none
+2,-37.0,0.0,Option 1,Option 2,9,20,task,metal,fabric,silver,gray,none,task,metal,velvet,silver,gray,none
+0,0.0,-22.125,Option 1,Option 2,20,152,task,metal,velvet,silver,gray,none,task,metal,faux leather,silver,gray,none
+0,-36.0,0.0,Option 1,Option 2,152,20,task,metal,faux leather,silver,gray,none,task,metal,velvet,silver,gray,none
+1,0.0,-29.0,Option 1,Option 2,20,152,task,metal,velvet,silver,gray,none,task,metal,faux leather,silver,gray,none
+1,-38.5,0.0,Option 1,Option 2,152,20,task,metal,faux leather,silver,gray,none,task,metal,velvet,silver,gray,none
+2,0.0,-27.5,Option 1,Option 2,20,152,task,metal,velvet,silver,gray,none,task,metal,faux leather,silver,gray,none
+2,-37.5,0.0,Option 1,Option 2,152,20,task,metal,faux leather,silver,gray,none,task,metal,velvet,silver,gray,none
+0,0.0,-22.25,Option 1,Option 2,24,48,task,metal,velvet,silver,white,fixed,task,metal,faux leather,silver,white,fixed
+0,-37.75,0.0,Option 1,Option 2,48,24,task,metal,faux leather,silver,white,fixed,task,metal,velvet,silver,white,fixed
+1,0.0,-27.875,Option 1,Option 2,24,48,task,metal,velvet,silver,white,fixed,task,metal,faux leather,silver,white,fixed
+1,-38.75,0.0,Option 1,Option 2,48,24,task,metal,faux leather,silver,white,fixed,task,metal,velvet,silver,white,fixed
+2,0.0,-26.375,Option 1,Option 2,24,48,task,metal,velvet,silver,white,fixed,task,metal,faux leather,silver,white,fixed
+2,-38.0,0.0,Option 1,Option 2,48,24,task,metal,faux leather,silver,white,fixed,task,metal,velvet,silver,white,fixed
+0,0.0,-23.5,Option 1,Option 2,24,151,task,metal,velvet,silver,white,fixed,task,metal,fabric,silver,white,fixed
+0,-37.5,0.0,Option 1,Option 2,151,24,task,metal,fabric,silver,white,fixed,task,metal,velvet,silver,white,fixed
+1,0.0,-29.875,Option 1,Option 2,24,151,task,metal,velvet,silver,white,fixed,task,metal,fabric,silver,white,fixed
+1,-39.0,0.0,Option 1,Option 2,151,24,task,metal,fabric,silver,white,fixed,task,metal,velvet,silver,white,fixed
+2,0.0,-30.75,Option 1,Option 2,24,151,task,metal,velvet,silver,white,fixed,task,metal,fabric,silver,white,fixed
+2,-37.75,0.0,Option 1,Option 2,151,24,task,metal,fabric,silver,white,fixed,task,metal,velvet,silver,white,fixed
+0,0.0,-24.375,Option 1,Option 2,72,94,task,metal,velvet,gold,pink,fixed,task,metal,fabric,gold,pink,fixed
+0,-37.0,0.0,Option 1,Option 2,94,72,task,metal,fabric,gold,pink,fixed,task,metal,velvet,gold,pink,fixed
+1,0.0,-31.5,Option 1,Option 2,72,94,task,metal,velvet,gold,pink,fixed,task,metal,fabric,gold,pink,fixed
+1,-38.25,0.0,Option 1,Option 2,94,72,task,metal,fabric,gold,pink,fixed,task,metal,velvet,gold,pink,fixed
+2,0.0,-30.0,Option 1,Option 2,72,94,task,metal,velvet,gold,pink,fixed,task,metal,fabric,gold,pink,fixed
+2,-37.25,0.0,Option 1,Option 2,94,72,task,metal,fabric,gold,pink,fixed,task,metal,velvet,gold,pink,fixed
+0,0.0,-21.875,Option 1,Option 2,145,93,task,metal,velvet,gold,white,none,task,metal,fabric,gold,white,none
+0,-35.5,0.0,Option 1,Option 2,93,145,task,metal,fabric,gold,white,none,task,metal,velvet,gold,white,none
+1,0.0,-29.375,Option 1,Option 2,145,93,task,metal,velvet,gold,white,none,task,metal,fabric,gold,white,none
+1,-37.25,0.0,Option 1,Option 2,93,145,task,metal,fabric,gold,white,none,task,metal,velvet,gold,white,none
+2,0.0,-25.375,Option 1,Option 2,145,93,task,metal,velvet,gold,white,none,task,metal,fabric,gold,white,none
+2,-37.0,0.0,Option 1,Option 2,93,145,task,metal,fabric,gold,white,none,task,metal,velvet,gold,white,none
+0,0.0,-21.5,Option 1,Option 2,145,104,task,metal,velvet,gold,white,none,task,metal,faux leather,gold,white,none
+0,-35.75,0.0,Option 1,Option 2,104,145,task,metal,faux leather,gold,white,none,task,metal,velvet,gold,white,none
+1,0.0,-27.5,Option 1,Option 2,145,104,task,metal,velvet,gold,white,none,task,metal,faux leather,gold,white,none
+1,-38.25,0.0,Option 1,Option 2,104,145,task,metal,faux leather,gold,white,none,task,metal,velvet,gold,white,none
+2,0.0,-25.375,Option 1,Option 2,145,104,task,metal,velvet,gold,white,none,task,metal,faux leather,gold,white,none
+2,-37.5,0.0,Option 1,Option 2,104,145,task,metal,faux leather,gold,white,none,task,metal,velvet,gold,white,none
+0,0.0,-22.625,Option 1,Option 2,155,142,task,metal,velvet,silver,pink,none,task,metal,fabric,silver,pink,none
+0,-36.75,0.0,Option 1,Option 2,142,155,task,metal,fabric,silver,pink,none,task,metal,velvet,silver,pink,none
+1,0.0,-30.625,Option 1,Option 2,155,142,task,metal,velvet,silver,pink,none,task,metal,fabric,silver,pink,none
+1,-38.25,0.0,Option 1,Option 2,142,155,task,metal,fabric,silver,pink,none,task,metal,velvet,silver,pink,none
+2,0.0,-24.625,Option 1,Option 2,155,142,task,metal,velvet,silver,pink,none,task,metal,fabric,silver,pink,none
+2,-37.5,0.0,Option 1,Option 2,142,155,task,metal,fabric,silver,pink,none,task,metal,velvet,silver,pink,none
