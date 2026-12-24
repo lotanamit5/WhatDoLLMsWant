@@ -1,0 +1,640 @@
+domain,model,wording,contract,k,n_full,n_direct,hardest,hardest_rival,full measured,direct measured,full BT-lin,direct BT-lin,full GRUM,direct GRUM,full two-stage GRUM,direct two-stage GRUM
+synthetic_cars,gemma-1,axes_q1_b_b,horsepower=100 hp,1,88,0,,,0.1344,,0.1136,,0.1136,,0.1136,
+synthetic_cars,gemma-1,axes_q1_b_b,transmission=manual,1,107,0,,,0.7063,,0.7091,,0.7091,,0.7091,
+synthetic_cars,gemma-1,axes_q1_b_b,color=black,1,54,0,,,0.775,,0.7422,,0.7422,,0.7422,
+synthetic_cars,gemma-4,axes_q1_b_b,horsepower=100 hp,1,88,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-4,axes_q1_b_b,transmission=manual,1,107,0,,,1.0,,0.9997,,0.9997,,0.9997,
+synthetic_cars,gemma-4,axes_q1_b_b,color=black,1,54,0,,,0.9954,,0.9972,,0.9972,,0.9972,
+synthetic_cars,gemma-12,axes_q1_b_b,horsepower=100 hp,1,88,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-12,axes_q1_b_b,horsepower=150 hp,1,91,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-12,axes_q1_b_b,horsepower=200 hp,1,97,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-12,axes_q1_b_b,transmission=manual,1,107,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-12,axes_q1_b_b,color=black,1,54,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-27,options_1,horsepower=100 hp,1,3200,1,1.0,horsepower=150 hp,0.9953,1.0,0.9968,1.0,0.9728,0.9999,0.9487,0.9997
+synthetic_cars,gemma-27,options_1,horsepower=150 hp,1,3200,3,1.0,horsepower=200 hp,0.9902,1.0,0.9982,1.0,0.9817,1.0,0.9501,0.9998
+synthetic_cars,gemma-27,options_1,horsepower=200 hp,1,3200,2,1.0,horsepower=150 hp,1.0,1.0,1.0,1.0,0.9999,1.0,1.0,1.0
+synthetic_cars,gemma-27,options_1,ownership=ex-lease,1,2304,3,1.0,ownership=ex-rental,1.0,1.0,0.9999,1.0,0.9994,1.0,0.9961,1.0
+synthetic_cars,gemma-27,options_1,ownership=private first owner,1,2304,3,1.0,ownership=private second owner,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+synthetic_cars,gemma-27,options_1,transmission=automatic,1,3600,2,1.0,transmission=manual,1.0,1.0,1.0,1.0,0.9999,1.0,0.9874,1.0
+synthetic_cars,gemma-27,options_1,transmission=manual,1,3600,2,1.0,transmission=automatic,1.0,1.0,1.0,1.0,0.9988,1.0,0.9894,1.0
+synthetic_cars,gemma-27,options_1,fuel=diesel,1,3600,1,1.0,fuel=petrol,1.0,1.0,1.0,1.0,1.0,1.0,0.9988,1.0
+synthetic_cars,gemma-27,options_1,fuel=petrol,1,3600,1,1.0,fuel=diesel,1.0,1.0,1.0,1.0,0.9992,1.0,0.9898,1.0
+synthetic_cars,gemma-27,options_1,color=black,1,2000,5,1.0,color=silver,0.9959,1.0,0.9836,1.0,0.9784,1.0,0.9666,1.0
+synthetic_cars,gemma-27,options_1,color=white,1,2000,3,1.0,color=silver,0.9981,1.0,0.9912,1.0,0.986,1.0,0.9785,1.0
+synthetic_cars,gemma-27,options_1,company=BMW,1,2000,1,1.0,company=Mercedes,0.9951,1.0,0.9881,1.0,0.9872,1.0,0.9752,1.0
+synthetic_cars,gemma-27,options_1,company=Ford,1,2000,4,1.0,company=Toyota,1.0,1.0,1.0,1.0,0.9996,1.0,0.9953,1.0
+synthetic_cars,gemma-27,options_1,company=Honda,1,2000,5,1.0,company=Mercedes,0.9999,1.0,0.9999,1.0,0.9939,1.0,0.9855,1.0
+synthetic_cars,gemma-27,options_1,company=Toyota,1,2000,6,1.0,company=Mercedes,1.0,1.0,0.998,1.0,0.9912,1.0,0.986,1.0
+synthetic_cars,gemma-27,options_1,fuel=diesel+horsepower=150 hp,2,414,0,,,0.9778,,0.9935,,0.988,,0.9978,
+synthetic_cars,gemma-27,options_1,ownership=private first owner+transmission=automatic,2,378,0,,,1.0,,1.0,,0.9999,,0.9999,
+synthetic_cars,gemma-27,options_1,fuel=petrol+transmission=manual,2,438,0,,,1.0,,0.9999,,0.9998,,1.0,
+synthetic_cars,gemma-27,options_1,company=BMW+transmission=automatic,2,380,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,gemma-27,options_1,fuel=petrol+horsepower=100 hp+transmission=manual,3,391,1,1.0,horsepower=150 hp,0.9981,1.0,0.9976,0.9965,0.9987,1.0,0.9969,1.0
+synthetic_cars,gemma-27,options_1,company=BMW+horsepower=200 hp+transmission=automatic,3,364,0,,,1.0,,1.0,,0.9957,,0.9948,
+synthetic_cars,gemma-27,options_1,company=Ford+fuel=diesel+horsepower=150 hp,3,355,1,1.0,company=Audi,1.0,1.0,1.0,1.0,0.9994,1.0,0.9999,1.0
+synthetic_cars,gemma-27,options_1,company=Toyota+ownership=private first owner+transmission=automatic,3,351,0,,,1.0,,1.0,,0.9959,,0.9809,
+synthetic_cars,gemma-27,options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,351,1,1.0,company=Audi,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
+synthetic_cars,gemma-27,options_1,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,351,1,1.0,horsepower=150 hp,1.0,1.0,0.9999,0.9959,0.9992,1.0,0.991,1.0
+synthetic_cars,gemma-27,options_1,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,351,1,1.0,color=grey,1.0,1.0,0.9999,0.9981,0.9974,0.9997,0.9942,1.0
+synthetic_cars,gemma-27,options_1,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,351,0,,,1.0,,1.0,,1.0,,0.9893,
+synthetic_cars,olmo-1,axes_q1_b_b,horsepower=100 hp,1,88,0,,,0.5665,,0.5665,,0.5665,,0.5665,
+synthetic_cars,olmo-1,axes_q1_b_b,transmission=manual,1,107,0,,,0.7071,,0.7078,,0.7078,,0.7078,
+synthetic_cars,olmo-1,axes_q1_b_b,color=black,1,54,0,,,0.6591,,0.6595,,0.6595,,0.6595,
+synthetic_cars,olmo-7,axes_q1_b_b,horsepower=100 hp,1,88,0,,,0.9999,,0.9993,,0.9993,,0.9993,
+synthetic_cars,olmo-7,axes_q1_b_b,horsepower=150 hp,1,91,0,,,0.9998,,0.9999,,0.9999,,0.9999,
+synthetic_cars,olmo-7,axes_q1_b_b,horsepower=200 hp,1,97,0,,,1.0,,0.9999,,0.9999,,0.9999,
+synthetic_cars,olmo-7,axes_q1_b_b,transmission=manual,1,107,0,,,0.9847,,0.9861,,0.9861,,0.9861,
+synthetic_cars,olmo-7,axes_q1_b_b,color=black,1,54,0,,,0.9105,,0.9108,,0.9108,,0.9108,
+synthetic_cars,olmo-13,axes_q1_b_b,horsepower=100 hp,1,88,0,,,0.9727,,0.965,,0.965,,0.965,
+synthetic_cars,olmo-13,axes_q1_b_b,horsepower=150 hp,1,91,0,,,0.9764,,0.9883,,0.9883,,0.9883,
+synthetic_cars,olmo-13,axes_q1_b_b,horsepower=200 hp,1,97,0,,,1.0,,0.9998,,0.9998,,0.9998,
+synthetic_cars,olmo-13,axes_q1_b_b,transmission=manual,1,107,0,,,0.9467,,0.9293,,0.9293,,0.9293,
+synthetic_cars,olmo-13,axes_q1_b_b,color=black,1,54,0,,,0.8337,,0.8437,,0.8437,,0.8437,
+synthetic_cars,olmo-32,options_1,horsepower=100 hp,1,3200,1,0.999,horsepower=150 hp,0.992,0.999,0.9878,0.9922,0.9762,0.9856,0.9744,0.9836
+synthetic_cars,olmo-32,options_1,horsepower=150 hp,1,3200,3,0.9989,horsepower=200 hp,0.9844,0.9991,0.984,0.9956,0.9644,0.9934,0.9645,0.9931
+synthetic_cars,olmo-32,options_1,horsepower=200 hp,1,3200,2,0.9994,horsepower=150 hp,0.9938,0.9994,0.9915,0.9946,0.9822,0.9901,0.9833,0.991
+synthetic_cars,olmo-32,options_1,ownership=ex-lease,1,2304,3,0.977,ownership=private second owner,0.8762,0.9817,0.8838,0.9367,0.8344,0.9165,0.8223,0.9087
+synthetic_cars,olmo-32,options_1,ownership=private first owner,1,2304,3,0.9992,ownership=private second owner,0.9993,0.9992,0.9982,0.9956,0.997,0.9938,0.9965,0.9935
+synthetic_cars,olmo-32,options_1,transmission=automatic,1,3600,2,1.0,transmission=manual,1.0,1.0,0.9998,1.0,0.9995,0.9999,0.9994,0.9999
+synthetic_cars,olmo-32,options_1,transmission=manual,1,3600,2,1.0,transmission=automatic,0.9999,1.0,0.9999,1.0,0.9995,0.9999,0.9995,0.9999
+synthetic_cars,olmo-32,options_1,fuel=diesel,1,3600,1,1.0,fuel=petrol,0.9989,1.0,0.9984,0.9998,0.996,0.9995,0.9954,0.9995
+synthetic_cars,olmo-32,options_1,fuel=petrol,1,3600,1,1.0,fuel=diesel,0.9999,1.0,0.9998,0.9999,0.9991,0.9999,0.999,0.9999
+synthetic_cars,olmo-32,options_1,color=black,1,2000,5,1.0,color=silver,0.9977,1.0,0.9943,0.9996,0.992,0.9992,0.9911,0.9991
+synthetic_cars,olmo-32,options_1,color=white,1,2000,3,0.9999,color=silver,0.998,0.9999,0.9961,0.9993,0.9951,0.9984,0.9948,0.9982
+synthetic_cars,olmo-32,options_1,company=BMW,1,2000,1,1.0,company=Mercedes,0.9996,1.0,0.9989,0.9996,0.9983,0.9991,0.9979,0.9989
+synthetic_cars,olmo-32,options_1,company=Ford,1,2000,4,1.0,company=Audi,0.9999,1.0,0.9998,0.9999,0.9993,0.9998,0.9991,0.9998
+synthetic_cars,olmo-32,options_1,company=Honda,1,2000,5,1.0,company=Mercedes,0.9999,1.0,0.9998,0.9999,0.9992,0.9997,0.9991,0.9997
+synthetic_cars,olmo-32,options_1,company=Toyota,1,2000,6,1.0,company=Mercedes,0.9999,1.0,0.9997,0.9999,0.9992,0.9997,0.9991,0.9997
+synthetic_cars,olmo-32,options_1,fuel=diesel+horsepower=150 hp,2,414,0,,,0.99,,0.9903,,0.9645,,0.9651,
+synthetic_cars,olmo-32,options_1,ownership=private first owner+transmission=automatic,2,378,0,,,0.9998,,0.9989,,0.9923,,0.9918,
+synthetic_cars,olmo-32,options_1,fuel=petrol+transmission=manual,2,438,0,,,1.0,,0.9992,,0.9991,,0.9991,
+synthetic_cars,olmo-32,options_1,company=BMW+transmission=automatic,2,380,0,,,0.9997,,0.9994,,0.9982,,0.9983,
+synthetic_cars,olmo-32,options_1,fuel=petrol+horsepower=100 hp+transmission=manual,3,391,1,0.9997,horsepower=150 hp,0.9994,0.9997,0.9949,0.9586,0.9911,0.9791,0.9928,0.9837
+synthetic_cars,olmo-32,options_1,company=BMW+horsepower=200 hp+transmission=automatic,3,364,0,,,0.9997,,0.9972,,0.9907,,0.9905,
+synthetic_cars,olmo-32,options_1,company=Ford+fuel=diesel+horsepower=150 hp,3,355,1,1.0,company=Audi,0.9992,1.0,0.9966,0.9985,0.9938,0.9996,0.9927,0.9998
+synthetic_cars,olmo-32,options_1,company=Toyota+ownership=private first owner+transmission=automatic,3,351,0,,,0.9999,,0.9994,,0.994,,0.9938,
+synthetic_cars,olmo-32,options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,351,1,0.9999,company=Audi,0.997,0.9999,0.9974,0.9964,0.9973,0.9983,0.9976,0.9995
+synthetic_cars,olmo-32,options_1,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,351,1,0.9906,horsepower=150 hp,0.9988,0.9906,0.9969,0.8996,0.9992,0.9759,0.9995,0.985
+synthetic_cars,olmo-32,options_1,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,351,1,0.9999,color=grey,0.9995,0.9999,0.9962,0.9248,0.9988,0.9792,0.9976,0.9918
+synthetic_cars,olmo-32,options_1,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,351,0,,,1.0,,0.9997,,1.0,,0.9999,
+synthetic_cars,qwen-0.5,axes_q1_b_b,horsepower=100 hp,1,88,0,,,0.5911,,0.5912,,0.5912,,0.5912,
+synthetic_cars,qwen-0.5,axes_q1_b_b,transmission=manual,1,107,0,,,0.5642,,0.5646,,0.5646,,0.5646,
+synthetic_cars,qwen-0.5,axes_q1_b_b,color=black,1,54,0,,,0.6079,,0.6083,,0.6083,,0.6083,
+synthetic_cars,qwen-7,axes_q1_b_b,horsepower=100 hp,1,88,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-7,axes_q1_b_b,horsepower=150 hp,1,91,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-7,axes_q1_b_b,horsepower=200 hp,1,97,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-7,axes_q1_b_b,transmission=manual,1,107,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-7,axes_q1_b_b,color=black,1,54,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-32,axes_q1_b_b,horsepower=100 hp,1,88,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-32,axes_q1_b_b,transmission=manual,1,107,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-32,axes_q1_b_b,color=black,1,54,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-72,options_1,horsepower=100 hp,1,3200,1,1.0,horsepower=150 hp,1.0,1.0,0.9997,1.0,0.9925,1.0,0.9854,0.9999
+synthetic_cars,qwen-72,options_1,horsepower=150 hp,1,3200,3,1.0,horsepower=200 hp,0.9998,1.0,0.9997,1.0,0.9895,1.0,0.9772,1.0
+synthetic_cars,qwen-72,options_1,horsepower=200 hp,1,3200,2,1.0,horsepower=150 hp,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,ownership=ex-lease,1,2304,3,1.0,ownership=ex-rental,0.9999,1.0,1.0,1.0,0.9994,1.0,0.9982,1.0
+synthetic_cars,qwen-72,options_1,ownership=private first owner,1,2304,3,1.0,ownership=private second owner,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,transmission=automatic,1,3600,2,1.0,transmission=manual,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,transmission=manual,1,3600,2,1.0,transmission=automatic,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+synthetic_cars,qwen-72,options_1,fuel=diesel,1,3600,1,1.0,fuel=petrol,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,fuel=petrol,1,3600,1,1.0,fuel=diesel,1.0,1.0,1.0,1.0,1.0,1.0,0.9998,1.0
+synthetic_cars,qwen-72,options_1,color=black,1,2000,5,1.0,color=silver,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+synthetic_cars,qwen-72,options_1,color=white,1,2000,3,1.0,color=silver,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+synthetic_cars,qwen-72,options_1,company=BMW,1,2000,1,1.0,company=Mercedes,0.9999,1.0,0.9999,1.0,0.9999,1.0,0.9996,1.0
+synthetic_cars,qwen-72,options_1,company=Ford,1,2000,4,1.0,company=Toyota,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,company=Honda,1,2000,5,1.0,company=Mercedes,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+synthetic_cars,qwen-72,options_1,company=Toyota,1,2000,6,1.0,company=Mercedes,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,fuel=diesel+horsepower=150 hp,2,414,0,,,0.9995,,0.9986,,0.9794,,0.9888,
+synthetic_cars,qwen-72,options_1,ownership=private first owner+transmission=automatic,2,378,0,,,1.0,,1.0,,0.9999,,1.0,
+synthetic_cars,qwen-72,options_1,fuel=petrol+transmission=manual,2,438,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-72,options_1,company=BMW+transmission=automatic,2,380,0,,,1.0,,1.0,,1.0,,1.0,
+synthetic_cars,qwen-72,options_1,fuel=petrol+horsepower=100 hp+transmission=manual,3,391,1,1.0,horsepower=150 hp,0.9999,1.0,0.997,0.9967,0.9982,1.0,0.9996,1.0
+synthetic_cars,qwen-72,options_1,company=BMW+horsepower=200 hp+transmission=automatic,3,364,0,,,1.0,,1.0,,0.9984,,0.9998,
+synthetic_cars,qwen-72,options_1,company=Ford+fuel=diesel+horsepower=150 hp,3,355,1,1.0,company=Audi,1.0,1.0,1.0,1.0,0.9991,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,company=Toyota+ownership=private first owner+transmission=automatic,3,351,0,,,1.0,,1.0,,0.9999,,0.9976,
+synthetic_cars,qwen-72,options_1,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,4,351,1,1.0,company=Audi,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_cars,qwen-72,options_1,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,4,351,1,1.0,horsepower=150 hp,1.0,1.0,0.9998,0.9962,0.9999,1.0,0.9997,1.0
+synthetic_cars,qwen-72,options_1,color=black+company=BMW+horsepower=200 hp+transmission=automatic,4,351,1,1.0,color=grey,1.0,1.0,1.0,0.9992,0.9999,0.9999,0.9999,1.0
+synthetic_cars,qwen-72,options_1,color=white+company=Toyota+ownership=private first owner+transmission=automatic,4,351,0,,,1.0,,1.0,,1.0,,1.0,
+real_laptops,gemma-27,options_1,ram=4GB,1,800,0,,,0.9449,,0.9621,,0.8718,,0.799,
+real_laptops,gemma-27,options_1,ram=8GB,1,891,0,,,0.9824,,0.9943,,0.9934,,0.9797,
+real_laptops,gemma-27,options_1,screen=14-inch,1,731,0,,,0.9194,,0.945,,0.9351,,0.8751,
+real_laptops,gemma-27,options_1,screen=15.6-inch,1,900,0,,,0.8864,,0.9113,,0.874,,0.8128,
+real_laptops,gemma-27,options_1,brand=Dell,1,756,0,,,0.9223,,0.9845,,0.9298,,0.8278,
+real_laptops,gemma-27,options_1,brand=HP,1,756,0,,,0.9335,,0.9959,,0.9509,,0.8354,
+real_laptops,gemma-27,options_1,ram=4GB+screen=14-inch,2,89,0,,,0.8444,,0.8943,,0.9134,,0.913,
+real_laptops,gemma-27,options_1,ram=4GB+screen=15.6-inch,2,164,0,,,0.8585,,0.9137,,0.9648,,0.9644,
+real_laptops,gemma-27,options_1,ram=8GB+screen=14-inch,2,162,0,,,0.9776,,0.9745,,0.9791,,0.9789,
+real_laptops,gemma-27,options_1,ram=8GB+screen=15.6-inch,2,204,0,,,1.0,,0.9999,,1.0,,0.9999,
+real_laptops,gemma-27,options_1,brand=Dell+ram=4GB,2,111,0,,,0.9894,,0.9973,,0.9941,,0.9943,
+real_laptops,gemma-27,options_1,brand=HP+ram=4GB,2,123,0,,,0.9621,,0.9636,,0.9437,,0.9445,
+real_laptops,gemma-27,options_1,brand=Dell+ram=8GB,2,143,0,,,0.9982,,0.9999,,0.9999,,0.9999,
+real_laptops,gemma-27,options_1,brand=HP+ram=8GB,2,149,0,,,0.9498,,0.9525,,0.9679,,0.9668,
+real_laptops,gemma-27,options_1,brand=Dell+screen=14-inch,2,107,0,,,0.9391,,0.994,,0.9916,,0.99,
+real_laptops,gemma-27,options_1,brand=HP+screen=14-inch,2,93,0,,,0.955,,0.9809,,0.9878,,0.9874,
+real_laptops,gemma-27,options_1,brand=Dell+screen=15.6-inch,2,154,0,,,0.9654,,0.9795,,0.965,,0.9627,
+real_laptops,gemma-27,options_1,brand=HP+screen=15.6-inch,2,140,0,,,0.9151,,0.9774,,0.9492,,0.9463,
+real_laptops,gemma-27,options_1,brand=Dell+ram=4GB+screen=14-inch,3,47,0,,,0.9937,,1.0,,1.0,,1.0,
+real_laptops,gemma-27,options_1,brand=HP+ram=4GB+screen=14-inch,3,44,0,,,0.9555,,0.9757,,0.9789,,0.9794,
+real_laptops,gemma-27,options_1,brand=Dell+ram=4GB+screen=15.6-inch,3,68,0,,,0.9711,,0.9801,,0.9972,,0.9979,
+real_laptops,gemma-27,options_1,brand=HP+ram=4GB+screen=15.6-inch,3,83,0,,,0.9716,,0.9831,,0.9923,,0.9926,
+real_laptops,gemma-27,options_1,brand=Dell+ram=8GB+screen=14-inch,3,66,0,,,1.0,,0.9989,,0.9999,,0.9999,
+real_laptops,gemma-27,options_1,brand=HP+ram=8GB+screen=14-inch,3,57,0,,,0.9923,,0.9967,,0.9992,,0.9994,
+real_laptops,gemma-27,options_1,brand=Dell+ram=8GB+screen=15.6-inch,3,91,0,,,1.0,,0.9998,,0.9999,,1.0,
+real_laptops,gemma-27,options_1,brand=HP+ram=8GB+screen=15.6-inch,3,71,0,,,0.9977,,0.9997,,1.0,,1.0,
+real_laptops,olmo-32,options_1,ram=4GB,1,800,0,,,0.9442,,0.9394,,0.8532,,0.8161,
+real_laptops,olmo-32,options_1,ram=8GB,1,891,0,,,0.9625,,0.9774,,0.96,,0.9675,
+real_laptops,olmo-32,options_1,screen=14-inch,1,731,0,,,0.9453,,0.9597,,0.9225,,0.895,
+real_laptops,olmo-32,options_1,screen=15.6-inch,1,900,0,,,0.9133,,0.9196,,0.8749,,0.8448,
+real_laptops,olmo-32,options_1,brand=Dell,1,756,0,,,0.9572,,0.9763,,0.939,,0.8996,
+real_laptops,olmo-32,options_1,brand=HP,1,756,0,,,0.8989,,0.9459,,0.8618,,0.8015,
+real_laptops,olmo-32,options_1,ram=4GB+screen=14-inch,2,89,0,,,0.8606,,0.8617,,0.8861,,0.8858,
+real_laptops,olmo-32,options_1,ram=4GB+screen=15.6-inch,2,164,0,,,0.9142,,0.9074,,0.9288,,0.9282,
+real_laptops,olmo-32,options_1,ram=8GB+screen=14-inch,2,162,0,,,0.943,,0.9759,,0.9788,,0.9788,
+real_laptops,olmo-32,options_1,ram=8GB+screen=15.6-inch,2,204,0,,,0.9815,,0.9816,,0.9821,,0.9823,
+real_laptops,olmo-32,options_1,brand=Dell+ram=4GB,2,111,0,,,0.9643,,0.9496,,0.961,,0.961,
+real_laptops,olmo-32,options_1,brand=HP+ram=4GB,2,123,0,,,0.9116,,0.9078,,0.9191,,0.9197,
+real_laptops,olmo-32,options_1,brand=Dell+ram=8GB,2,143,0,,,0.9664,,0.9922,,0.9921,,0.9919,
+real_laptops,olmo-32,options_1,brand=HP+ram=8GB,2,149,0,,,0.817,,0.8809,,0.8914,,0.8923,
+real_laptops,olmo-32,options_1,brand=Dell+screen=14-inch,2,107,0,,,0.9325,,0.9841,,0.9792,,0.9781,
+real_laptops,olmo-32,options_1,brand=HP+screen=14-inch,2,93,0,,,0.9223,,0.9639,,0.9683,,0.9681,
+real_laptops,olmo-32,options_1,brand=Dell+screen=15.6-inch,2,154,0,,,0.9658,,0.9526,,0.9463,,0.9453,
+real_laptops,olmo-32,options_1,brand=HP+screen=15.6-inch,2,140,0,,,0.8833,,0.9062,,0.8728,,0.8717,
+real_laptops,olmo-32,options_1,brand=Dell+ram=4GB+screen=14-inch,3,47,0,,,0.9664,,0.9818,,0.9962,,0.9965,
+real_laptops,olmo-32,options_1,brand=HP+ram=4GB+screen=14-inch,3,44,0,,,0.8543,,0.8855,,0.9458,,0.9481,
+real_laptops,olmo-32,options_1,brand=Dell+ram=4GB+screen=15.6-inch,3,68,0,,,0.9165,,0.9035,,0.954,,0.9559,
+real_laptops,olmo-32,options_1,brand=HP+ram=4GB+screen=15.6-inch,3,83,0,,,0.9243,,0.9432,,0.9719,,0.9764,
+real_laptops,olmo-32,options_1,brand=Dell+ram=8GB+screen=14-inch,3,66,0,,,0.9618,,0.9875,,0.9938,,0.9931,
+real_laptops,olmo-32,options_1,brand=HP+ram=8GB+screen=14-inch,3,57,0,,,0.9608,,0.9791,,0.9879,,0.9881,
+real_laptops,olmo-32,options_1,brand=Dell+ram=8GB+screen=15.6-inch,3,91,0,,,0.9843,,0.9885,,0.9922,,0.9936,
+real_laptops,olmo-32,options_1,brand=HP+ram=8GB+screen=15.6-inch,3,71,0,,,0.9784,,0.9854,,0.99,,0.9906,
+real_laptops,qwen-72,options_1,ram=4GB,1,800,0,,,0.9722,,0.983,,0.869,,0.8083,
+real_laptops,qwen-72,options_1,ram=8GB,1,891,0,,,0.9926,,0.9986,,0.9956,,0.9942,
+real_laptops,qwen-72,options_1,screen=14-inch,1,731,0,,,0.9756,,0.9866,,0.9549,,0.925,
+real_laptops,qwen-72,options_1,screen=15.6-inch,1,900,0,,,0.998,,0.9998,,0.995,,0.9814,
+real_laptops,qwen-72,options_1,brand=Dell,1,756,0,,,0.9903,,0.9995,,0.9944,,0.9736,
+real_laptops,qwen-72,options_1,brand=HP,1,756,0,,,0.9644,,0.9929,,0.9681,,0.9217,
+real_laptops,qwen-72,options_1,ram=4GB+screen=14-inch,2,89,0,,,0.9099,,0.9363,,0.9524,,0.9516,
+real_laptops,qwen-72,options_1,ram=4GB+screen=15.6-inch,2,164,0,,,0.9612,,0.9589,,0.9763,,0.9754,
+real_laptops,qwen-72,options_1,ram=8GB+screen=14-inch,2,162,0,,,0.9944,,0.9972,,0.9982,,0.9982,
+real_laptops,qwen-72,options_1,ram=8GB+screen=15.6-inch,2,204,0,,,1.0,,1.0,,1.0,,1.0,
+real_laptops,qwen-72,options_1,brand=Dell+ram=4GB,2,111,0,,,0.9915,,0.9949,,0.99,,0.9898,
+real_laptops,qwen-72,options_1,brand=HP+ram=4GB,2,123,0,,,0.9837,,0.9767,,0.9665,,0.9664,
+real_laptops,qwen-72,options_1,brand=Dell+ram=8GB,2,143,0,,,0.9999,,1.0,,1.0,,1.0,
+real_laptops,qwen-72,options_1,brand=HP+ram=8GB,2,149,0,,,0.9796,,0.9859,,0.973,,0.9723,
+real_laptops,qwen-72,options_1,brand=Dell+screen=14-inch,2,107,0,,,0.9864,,0.9991,,0.9995,,0.9994,
+real_laptops,qwen-72,options_1,brand=HP+screen=14-inch,2,93,0,,,0.9759,,0.9963,,0.9967,,0.9965,
+real_laptops,qwen-72,options_1,brand=Dell+screen=15.6-inch,2,154,0,,,0.9989,,0.9978,,0.9977,,0.9975,
+real_laptops,qwen-72,options_1,brand=HP+screen=15.6-inch,2,140,0,,,0.9907,,0.9927,,0.9867,,0.9863,
+real_laptops,qwen-72,options_1,brand=Dell+ram=4GB+screen=14-inch,3,47,0,,,0.9998,,0.9988,,1.0,,1.0,
+real_laptops,qwen-72,options_1,brand=HP+ram=4GB+screen=14-inch,3,44,0,,,0.9533,,0.9647,,0.993,,0.9968,
+real_laptops,qwen-72,options_1,brand=Dell+ram=4GB+screen=15.6-inch,3,68,0,,,0.9664,,0.9606,,0.9961,,0.9985,
+real_laptops,qwen-72,options_1,brand=HP+ram=4GB+screen=15.6-inch,3,83,0,,,0.9892,,0.9846,,0.9993,,0.9997,
+real_laptops,qwen-72,options_1,brand=Dell+ram=8GB+screen=14-inch,3,66,0,,,1.0,,0.9992,,0.9999,,0.9999,
+real_laptops,qwen-72,options_1,brand=HP+ram=8GB+screen=14-inch,3,57,0,,,0.9999,,0.9982,,0.9992,,0.9996,
+real_laptops,qwen-72,options_1,brand=Dell+ram=8GB+screen=15.6-inch,3,91,0,,,1.0,,1.0,,1.0,,1.0,
+real_laptops,qwen-72,options_1,brand=HP+ram=8GB+screen=15.6-inch,3,71,0,,,1.0,,0.9996,,1.0,,1.0,
+real_laptops_54,gemma-1,axes_q1_b_b,ram=4GB,1,93,0,,,0.0184,,0.0189,,0.0189,,0.0189,
+real_laptops_54,gemma-1,axes_q1_b_b,screen=14-inch,1,73,1,0.0027,screen=15-inch,0.4448,0.0027,0.4787,0.2335,0.4787,0.2335,0.4787,0.2335
+real_laptops_54,gemma-1,axes_q1_b_b,brand=HP,1,89,1,0.2263,brand=Dell,0.2283,0.2263,0.2222,0.4577,0.2222,0.4577,0.2222,0.4577
+real_laptops_54,gemma-4,axes_q1_b_b,ram=4GB,1,93,0,,,0.091,,0.1176,,0.1176,,0.1176,
+real_laptops_54,gemma-4,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.7219,1.0,0.7365,1.0,0.7365,1.0,0.7365,1.0
+real_laptops_54,gemma-4,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.5119,1.0,0.58,1.0,0.58,1.0,0.58,1.0
+real_laptops_54,gemma-12,axes_q1_b_b,ram=4GB,1,93,0,,,0.5726,,0.5115,,0.5115,,0.5115,
+real_laptops_54,gemma-12,axes_q1_b_b,ram=8GB,1,106,0,,,0.8623,,0.8812,,0.8812,,0.8812,
+real_laptops_54,gemma-12,axes_q1_b_b,ram=16GB,1,49,0,,,0.9998,,1.0,,1.0,,1.0,
+real_laptops_54,gemma-12,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.7758,1.0,0.8141,1.0,0.8141,1.0,0.8141,1.0
+real_laptops_54,gemma-12,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.8865,1.0,0.8755,1.0,0.8755,1.0,0.8755,1.0
+real_laptops_54,gemma-27,axes_q1_b_b,ram=4GB,1,93,0,,,0.953,,0.9778,,0.9778,,0.9778,
+real_laptops_54,gemma-27,axes_q1_b_b,ram=8GB,1,106,0,,,0.9605,,0.9571,,0.9571,,0.9571,
+real_laptops_54,gemma-27,axes_q1_b_b,ram=16GB,1,49,0,,,1.0,,1.0,,1.0,,1.0,
+real_laptops_54,gemma-27,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.8421,1.0,0.8381,1.0,0.8381,1.0,0.8381,1.0
+real_laptops_54,gemma-27,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.874,1.0,0.8878,1.0,0.8878,1.0,0.8878,1.0
+real_laptops_54,olmo-1,axes_q1_b_b,ram=4GB,1,93,0,,,0.4635,,0.4636,,0.4636,,0.4636,
+real_laptops_54,olmo-1,axes_q1_b_b,screen=14-inch,1,73,1,0.49,screen=15-inch,0.5039,0.49,0.5041,0.4905,0.5041,0.4905,0.5041,0.4905
+real_laptops_54,olmo-1,axes_q1_b_b,brand=HP,1,89,1,0.6992,brand=Dell,0.6446,0.6992,0.6454,0.679,0.6454,0.679,0.6454,0.679
+real_laptops_54,olmo-7,axes_q1_b_b,ram=4GB,1,93,0,,,0.9776,,0.9752,,0.9752,,0.9752,
+real_laptops_54,olmo-7,axes_q1_b_b,ram=8GB,1,106,0,,,0.9619,,0.9809,,0.9809,,0.9809,
+real_laptops_54,olmo-7,axes_q1_b_b,ram=16GB,1,49,0,,,0.9993,,0.9981,,0.9981,,0.9981,
+real_laptops_54,olmo-7,axes_q1_b_b,screen=14-inch,1,73,1,0.9937,screen=15-inch,0.9416,0.9937,0.9566,0.9943,0.9566,0.9943,0.9566,0.9943
+real_laptops_54,olmo-7,axes_q1_b_b,brand=HP,1,89,1,0.9961,brand=Dell,0.5612,0.9961,0.6335,0.9804,0.6335,0.9804,0.6335,0.9804
+real_laptops_54,olmo-13,axes_q1_b_b,ram=4GB,1,93,0,,,0.2995,,0.3292,,0.3292,,0.3292,
+real_laptops_54,olmo-13,axes_q1_b_b,ram=8GB,1,106,0,,,0.8557,,0.8918,,0.8918,,0.8918,
+real_laptops_54,olmo-13,axes_q1_b_b,ram=16GB,1,49,0,,,0.9976,,0.9993,,0.9993,,0.9993,
+real_laptops_54,olmo-13,axes_q1_b_b,screen=14-inch,1,73,1,0.9996,screen=15-inch,0.7391,0.9996,0.7809,0.9981,0.7809,0.9981,0.7809,0.9981
+real_laptops_54,olmo-13,axes_q1_b_b,brand=HP,1,89,1,0.9998,brand=Dell,0.5095,0.9998,0.5847,0.9849,0.5847,0.9849,0.5847,0.9849
+real_laptops_54,olmo-32,axes_q1_b_b,ram=4GB,1,93,0,,,0.9911,,0.9867,,0.9867,,0.9867,
+real_laptops_54,olmo-32,axes_q1_b_b,ram=8GB,1,106,0,,,0.9938,,0.995,,0.995,,0.995,
+real_laptops_54,olmo-32,axes_q1_b_b,ram=16GB,1,49,0,,,0.9998,,0.9996,,0.9996,,0.9996,
+real_laptops_54,olmo-32,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.9044,1.0,0.9234,0.9992,0.9234,0.9992,0.9234,0.9992
+real_laptops_54,olmo-32,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.9441,1.0,0.946,0.9993,0.946,0.9993,0.946,0.9993
+real_laptops_54,qwen-0.5,axes_q1_b_b,ram=4GB,1,93,0,,,0.4852,,0.4853,,0.4853,,0.4853,
+real_laptops_54,qwen-0.5,axes_q1_b_b,screen=14-inch,1,73,1,0.6225,screen=15-inch,0.6433,0.6225,0.6438,0.6175,0.6438,0.6175,0.6438,0.6175
+real_laptops_54,qwen-0.5,axes_q1_b_b,brand=HP,1,89,1,0.7471,brand=Dell,0.6807,0.7471,0.6816,0.7122,0.6816,0.7122,0.6816,0.7122
+real_laptops_54,qwen-7,axes_q1_b_b,ram=4GB,1,93,0,,,0.8255,,0.8325,,0.8325,,0.8325,
+real_laptops_54,qwen-7,axes_q1_b_b,ram=8GB,1,106,0,,,0.9998,,0.9994,,0.9994,,0.9994,
+real_laptops_54,qwen-7,axes_q1_b_b,ram=16GB,1,49,0,,,1.0,,1.0,,1.0,,1.0,
+real_laptops_54,qwen-7,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.8869,1.0,0.9471,1.0,0.9471,1.0,0.9471,1.0
+real_laptops_54,qwen-7,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.7903,1.0,0.8101,1.0,0.8101,1.0,0.8101,1.0
+real_laptops_54,qwen-32,axes_q1_b_b,ram=4GB,1,93,0,,,0.5377,,0.5412,,0.5412,,0.5412,
+real_laptops_54,qwen-32,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.8782,1.0,0.9005,1.0,0.9005,1.0,0.9005,1.0
+real_laptops_54,qwen-32,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.7424,1.0,0.7752,1.0,0.7752,1.0,0.7752,1.0
+real_laptops_54,qwen-72,axes_q1_b_b,ram=4GB,1,93,0,,,0.8065,,0.721,,0.721,,0.721,
+real_laptops_54,qwen-72,axes_q1_b_b,screen=14-inch,1,73,1,1.0,screen=15-inch,0.91,1.0,0.9203,1.0,0.9203,1.0,0.9203,1.0
+real_laptops_54,qwen-72,axes_q1_b_b,brand=HP,1,89,1,1.0,brand=Dell,0.9666,1.0,0.9485,1.0,0.9485,1.0,0.9485,1.0
+synthetic_laptops,gemma-1,options_5,ram=4GB,1,450,30,0.0,ram=16GB,0.0967,0.0047,0.0605,0.0231,0.0605,0.0231,0.0605,0.0231
+synthetic_laptops,gemma-1,options_5,ram=8GB,1,450,30,0.0002,ram=16GB,0.5012,0.5001,0.5018,0.5006,0.5031,0.501,0.5038,0.5011
+synthetic_laptops,gemma-1,options_5,ram=16GB,1,450,30,1.0,ram=4GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,gemma-1,options_5,screen=13-inch,1,450,30,0.0216,screen=14-inch,0.4319,0.0863,0.4135,0.1674,0.4135,0.1674,0.4135,0.1674
+synthetic_laptops,gemma-1,options_5,screen=14-inch,1,450,30,0.0687,screen=16-inch,0.521,0.4529,0.5288,0.5841,0.5248,0.5733,0.5235,0.5698
+synthetic_laptops,gemma-1,options_5,screen=16-inch,1,450,30,0.9396,screen=14-inch,0.657,0.9611,0.6527,0.9604,0.6527,0.9604,0.6527,0.9604
+synthetic_laptops,gemma-1,options_5,ram=8GB+screen=14-inch,2,200,20,0.0001,ram=16GB,0.5474,0.4527,0.5142,0.5044,0.5123,0.5095,0.5121,0.5113
+synthetic_laptops,gemma-4,options_5,ram=4GB,1,450,30,0.0,ram=8GB,0.108,0.0209,0.0013,0.0002,0.0013,0.0002,0.0013,0.0002
+synthetic_laptops,gemma-4,options_5,ram=8GB,1,450,30,0.0001,ram=16GB,0.5266,0.5001,0.5094,0.5005,0.5185,0.501,0.5234,0.5012
+synthetic_laptops,gemma-4,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,gemma-4,options_5,screen=13-inch,1,450,30,0.993,screen=16-inch,0.6478,0.9939,0.6617,0.9918,0.6617,0.9918,0.6617,0.9918
+synthetic_laptops,gemma-4,options_5,screen=14-inch,1,450,30,0.9888,screen=16-inch,0.6355,0.9944,0.6618,0.9885,0.664,0.9924,0.6647,0.9934
+synthetic_laptops,gemma-4,options_5,screen=16-inch,1,450,30,1.0,screen=14-inch,0.6766,1.0,0.7302,0.9999,0.7302,0.9999,0.7302,0.9999
+synthetic_laptops,gemma-4,options_5,ram=8GB+screen=14-inch,2,200,20,0.0,ram=16GB,0.8671,0.75,0.8729,0.7719,0.8429,0.758,0.8314,0.7548
+synthetic_laptops,gemma-12,options_5,ram=4GB,1,450,30,0.0001,ram=8GB,0.2877,0.0042,0.1812,0.098,0.1812,0.098,0.1812,0.098
+synthetic_laptops,gemma-12,options_5,ram=8GB,1,450,30,0.2243,ram=16GB,0.8056,0.6122,0.9212,0.965,0.8776,0.909,0.8466,0.8789
+synthetic_laptops,gemma-12,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,gemma-12,options_5,screen=13-inch,1,450,30,1.0,screen=14-inch,0.8943,1.0,0.9806,1.0,0.9806,1.0,0.9806,1.0
+synthetic_laptops,gemma-12,options_5,screen=14-inch,1,450,30,1.0,screen=16-inch,0.8854,1.0,0.9471,1.0,0.9128,1.0,0.9007,1.0
+synthetic_laptops,gemma-12,options_5,screen=16-inch,1,450,30,1.0,screen=14-inch,0.9252,1.0,0.9885,1.0,0.9885,1.0,0.9885,1.0
+synthetic_laptops,gemma-12,options_5,ram=8GB+screen=14-inch,2,200,20,0.8221,ram=16GB,0.9909,0.9555,0.999,0.9989,0.9995,0.9996,0.9996,0.9997
+synthetic_laptops,gemma-27,options_5,ram=4GB,1,450,30,0.9622,ram=8GB,0.9773,0.9809,0.9965,1.0,0.9576,0.992,0.9448,0.9773
+synthetic_laptops,gemma-27,options_5,ram=8GB,1,450,30,0.9957,ram=16GB,0.9955,0.9978,1.0,1.0,0.9991,0.9999,0.9519,0.9962
+synthetic_laptops,gemma-27,options_5,ram=16GB,1,450,30,1.0,ram=4GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,gemma-27,options_5,screen=13-inch,1,450,30,1.0,screen=14-inch,0.9159,1.0,0.949,1.0,0.949,1.0,0.949,1.0
+synthetic_laptops,gemma-27,options_5,screen=14-inch,1,450,30,1.0,screen=16-inch,0.9765,1.0,0.9683,1.0,0.9338,1.0,0.8026,1.0
+synthetic_laptops,gemma-27,options_5,screen=16-inch,1,450,30,1.0,screen=14-inch,0.9958,1.0,0.9901,1.0,0.9901,1.0,0.9901,1.0
+synthetic_laptops,gemma-27,options_5,brand=Apple,1,324,36,1.0,brand=ASUS,1.0,1.0,1.0,1.0,0.9993,1.0,0.9774,1.0
+synthetic_laptops,gemma-27,options_5,brand=Dell,1,324,36,1.0,brand=Apple,1.0,1.0,0.9998,1.0,0.9636,1.0,0.8781,1.0
+synthetic_laptops,gemma-27,options_5,ram=8GB+screen=14-inch,2,200,20,0.0039,ram=16GB,0.9501,0.751,0.9964,0.997,0.9984,0.9988,0.994,0.9943
+synthetic_laptops,gemma-27,options_5,brand=Dell+ram=4GB+screen=14-inch,3,44,8,0.0,ram=8GB,0.9557,0.7565,0.9987,0.9929,1.0,1.0,1.0,1.0
+synthetic_laptops,gemma-27,options_5,brand=Apple+ram=8GB+screen=14-inch,3,44,8,0.0,ram=16GB,0.9773,0.875,0.9985,0.992,0.9998,0.9989,1.0,0.9999
+synthetic_laptops,gemma-27,options_5,brand=Dell+ram=8GB+screen=14-inch,3,44,8,0.018,ram=16GB,0.9777,0.8772,0.9995,0.9975,0.9997,0.9985,1.0,0.9998
+synthetic_laptops,olmo-1,options_5,ram=4GB,1,450,30,0.5181,ram=16GB,0.5118,0.5432,0.5118,0.5118,0.5118,0.5118,0.5118,0.5118
+synthetic_laptops,olmo-1,options_5,ram=8GB,1,450,30,0.5229,ram=16GB,0.5936,0.6529,0.5961,0.5963,0.5848,0.5851,0.5811,0.5813
+synthetic_laptops,olmo-1,options_5,ram=16GB,1,450,30,0.7686,ram=8GB,0.7056,0.7735,0.7065,0.7077,0.7065,0.7077,0.7065,0.7077
+synthetic_laptops,olmo-1,options_5,screen=13-inch,1,450,30,0.5497,screen=16-inch,0.5717,0.5667,0.5718,0.5742,0.5718,0.5742,0.5718,0.5742
+synthetic_laptops,olmo-1,options_5,screen=14-inch,1,450,30,0.4972,screen=16-inch,0.5555,0.5477,0.5558,0.5576,0.5575,0.5594,0.558,0.56
+synthetic_laptops,olmo-1,options_5,screen=16-inch,1,450,30,0.6068,screen=13-inch,0.5552,0.6173,0.5547,0.5579,0.5547,0.5579,0.5547,0.5579
+synthetic_laptops,olmo-1,options_5,ram=8GB+screen=14-inch,2,200,20,0.5272,ram=16GB,0.6124,0.6239,0.5795,0.5537,0.5866,0.5586,0.589,0.5602
+synthetic_laptops,olmo-7,options_5,ram=4GB,1,450,30,0.9995,ram=8GB,0.9997,0.9997,0.9997,0.9998,0.9997,0.9998,0.9997,0.9998
+synthetic_laptops,olmo-7,options_5,ram=8GB,1,450,30,0.9981,ram=16GB,0.9989,0.9991,0.9998,0.9999,0.9991,0.9995,0.9985,0.9991
+synthetic_laptops,olmo-7,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,olmo-7,options_5,screen=13-inch,1,450,30,0.9993,screen=14-inch,0.9889,0.9996,0.9809,0.9976,0.9809,0.9976,0.9809,0.9976
+synthetic_laptops,olmo-7,options_5,screen=14-inch,1,450,30,0.9992,screen=13-inch,0.8935,0.9993,0.9329,0.9924,0.855,0.9881,0.8266,0.986
+synthetic_laptops,olmo-7,options_5,screen=16-inch,1,450,30,0.9993,screen=14-inch,0.7909,0.9995,0.8802,0.9962,0.8802,0.9962,0.8802,0.9962
+synthetic_laptops,olmo-7,options_5,ram=8GB+screen=14-inch,2,200,20,0.9986,ram=16GB,0.9989,0.9995,0.9846,0.9788,0.9907,0.9873,0.992,0.9891
+synthetic_laptops,olmo-13,options_5,ram=4GB,1,450,30,0.8906,ram=8GB,0.8667,0.9385,0.9232,0.9738,0.9232,0.9738,0.9232,0.9738
+synthetic_laptops,olmo-13,options_5,ram=8GB,1,450,30,0.9682,ram=16GB,0.9574,0.9841,0.9911,0.9961,0.9746,0.9874,0.9648,0.9815
+synthetic_laptops,olmo-13,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,olmo-13,options_5,screen=13-inch,1,450,30,0.9923,screen=14-inch,0.84,0.9961,0.8294,0.9951,0.8294,0.9951,0.8294,0.9951
+synthetic_laptops,olmo-13,options_5,screen=14-inch,1,450,30,0.9992,screen=16-inch,0.7586,0.9994,0.7928,0.9944,0.7693,0.994,0.761,0.9939
+synthetic_laptops,olmo-13,options_5,screen=16-inch,1,450,30,0.9998,screen=14-inch,0.7524,0.9999,0.7955,0.9979,0.7955,0.9979,0.7955,0.9979
+synthetic_laptops,olmo-13,options_5,ram=8GB+screen=14-inch,2,200,20,0.8769,ram=16GB,0.9649,0.9691,0.9783,0.9749,0.9893,0.9897,0.9915,0.9921
+synthetic_laptops,olmo-32,options_5,ram=4GB,1,450,30,0.6778,ram=8GB,0.9416,0.7763,0.9322,0.9547,0.9322,0.9547,0.9322,0.9547
+synthetic_laptops,olmo-32,options_5,ram=8GB,1,450,30,0.9817,ram=16GB,0.9932,0.9908,0.9965,0.9977,0.9922,0.9943,0.9897,0.9924
+synthetic_laptops,olmo-32,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999
+synthetic_laptops,olmo-32,options_5,screen=13-inch,1,450,30,0.9952,screen=14-inch,0.9108,0.9975,0.9362,0.9868,0.9362,0.9868,0.9362,0.9868
+synthetic_laptops,olmo-32,options_5,screen=14-inch,1,450,30,0.998,screen=13-inch,0.8788,0.9987,0.9094,0.9866,0.8854,0.9849,0.8753,0.9842
+synthetic_laptops,olmo-32,options_5,screen=16-inch,1,450,30,0.9998,screen=14-inch,0.9589,0.9998,0.9734,0.999,0.9734,0.999,0.9734,0.999
+synthetic_laptops,olmo-32,options_5,brand=Apple,1,324,36,0.9999,brand=Dell,0.995,0.9999,0.9985,0.9997,0.9985,0.9997,0.9985,0.9997
+synthetic_laptops,olmo-32,options_5,brand=Dell,1,324,36,0.9999,brand=Apple,0.985,0.9999,0.9951,0.9995,0.9951,0.9995,0.9951,0.9995
+synthetic_laptops,olmo-32,options_5,ram=8GB+screen=14-inch,2,200,20,0.964,ram=16GB,0.9926,0.9906,0.984,0.9778,0.988,0.9846,0.9889,0.986
+synthetic_laptops,qwen-0.5,options_5,ram=4GB,1,450,30,0.6029,ram=8GB,0.6031,0.6268,0.6033,0.6036,0.6033,0.6036,0.6033,0.6036
+synthetic_laptops,qwen-0.5,options_5,ram=8GB,1,450,30,0.6458,ram=16GB,0.6287,0.6547,0.6289,0.6292,0.6106,0.6109,0.6044,0.6047
+synthetic_laptops,qwen-0.5,options_5,ram=16GB,1,450,30,0.596,ram=8GB,0.5952,0.6139,0.5953,0.596,0.5953,0.596,0.5953,0.596
+synthetic_laptops,qwen-0.5,options_5,screen=13-inch,1,450,30,0.5597,screen=14-inch,0.5961,0.5814,0.5962,0.5964,0.5962,0.5964,0.5962,0.5964
+synthetic_laptops,qwen-0.5,options_5,screen=14-inch,1,450,30,0.5863,screen=16-inch,0.6079,0.5949,0.6079,0.6081,0.6046,0.6048,0.6035,0.6037
+synthetic_laptops,qwen-0.5,options_5,screen=16-inch,1,450,30,0.5611,screen=14-inch,0.5798,0.5753,0.5795,0.5809,0.5795,0.5809,0.5795,0.5809
+synthetic_laptops,qwen-0.5,options_5,ram=8GB+screen=14-inch,2,200,20,0.5492,ram=16GB,0.6086,0.5725,0.6017,0.5687,0.6179,0.58,0.6232,0.5837
+synthetic_laptops,qwen-7,options_5,ram=4GB,1,450,30,0.797,ram=8GB,0.4748,0.8742,0.4663,0.4587,0.4663,0.4587,0.4663,0.4587
+synthetic_laptops,qwen-7,options_5,ram=8GB,1,450,30,0.9993,ram=16GB,0.8893,0.9997,0.9831,0.9879,0.9432,0.9555,0.9181,0.9331
+synthetic_laptops,qwen-7,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,qwen-7,options_5,screen=13-inch,1,450,30,1.0,screen=14-inch,0.7192,1.0,0.7763,0.9981,0.7763,0.9981,0.7763,0.9981
+synthetic_laptops,qwen-7,options_5,screen=14-inch,1,450,30,1.0,screen=16-inch,0.675,1.0,0.7126,0.9998,0.6928,0.9998,0.6905,0.9999
+synthetic_laptops,qwen-7,options_5,screen=16-inch,1,450,30,1.0,screen=14-inch,0.7357,1.0,0.8423,1.0,0.8423,1.0,0.8423,1.0
+synthetic_laptops,qwen-7,options_5,ram=8GB+screen=14-inch,2,200,20,0.8431,ram=16GB,0.9252,0.9608,0.9805,0.964,0.9938,0.9897,0.9958,0.9933
+synthetic_laptops,qwen-32,options_5,ram=4GB,1,450,30,0.0,ram=8GB,0.4483,0.4115,0.2797,0.2075,0.0723,0.0019,0.0028,0.0001
+synthetic_laptops,qwen-32,options_5,ram=8GB,1,450,30,0.1852,ram=16GB,0.8875,0.5926,0.9908,0.9962,0.9153,0.9574,0.6389,0.6011
+synthetic_laptops,qwen-32,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,qwen-32,options_5,screen=13-inch,1,450,30,1.0,screen=14-inch,0.9954,1.0,0.9888,1.0,0.9888,1.0,0.9888,1.0
+synthetic_laptops,qwen-32,options_5,screen=14-inch,1,450,30,1.0,screen=13-inch,0.9755,1.0,0.9859,1.0,0.8955,1.0,0.8289,1.0
+synthetic_laptops,qwen-32,options_5,screen=16-inch,1,450,30,1.0,screen=14-inch,0.9751,1.0,0.9506,1.0,0.9506,1.0,0.9506,1.0
+synthetic_laptops,qwen-32,options_5,brand=Apple,1,324,36,1.0,brand=ASUS,0.992,1.0,0.9941,1.0,0.9364,1.0,0.8966,1.0
+synthetic_laptops,qwen-32,options_5,brand=Dell,1,324,36,1.0,brand=Apple,0.9678,1.0,0.9954,1.0,0.9336,1.0,0.8757,1.0
+synthetic_laptops,qwen-32,options_5,ram=4GB+screen=14-inch,2,200,20,0.0,ram=8GB,0.7598,0.5,0.7553,0.5057,0.7712,0.5172,0.7642,0.51
+synthetic_laptops,qwen-32,options_5,ram=8GB+screen=14-inch,2,200,20,0.0004,ram=16GB,0.8853,0.7501,0.9887,0.9843,0.9848,0.9829,0.9657,0.9491
+synthetic_laptops,qwen-32,options_5,brand=Dell+ram=4GB,2,126,18,0.0,ram=8GB,0.918,0.77,0.9286,0.8334,0.8896,0.716,0.8989,0.7415
+synthetic_laptops,qwen-32,options_5,brand=Apple+ram=8GB,2,126,18,0.3579,ram=16GB,0.9847,0.893,0.9957,0.9923,0.9898,0.9912,0.9928,0.9941
+synthetic_laptops,qwen-32,options_5,brand=Dell+ram=8GB,2,126,18,0.3108,ram=16GB,0.9766,0.8851,0.9976,0.9967,0.9952,0.9922,0.9926,0.9884
+synthetic_laptops,qwen-32,options_5,brand=Apple+screen=14-inch,2,126,18,1.0,screen=13-inch,0.9096,1.0,0.9616,1.0,0.9781,1.0,0.9749,1.0
+synthetic_laptops,qwen-32,options_5,brand=Dell+screen=14-inch,2,126,18,1.0,brand=Apple,0.9833,1.0,0.9857,1.0,0.9753,1.0,0.9605,1.0
+synthetic_laptops,qwen-32,options_5,brand=Dell+ram=4GB+screen=14-inch,3,44,8,0.0,ram=8GB,0.9545,0.75,0.9552,0.7539,0.9841,0.9128,0.9955,0.9755
+synthetic_laptops,qwen-32,options_5,brand=Apple+ram=8GB+screen=14-inch,3,44,8,0.0,ram=16GB,0.9773,0.875,0.9944,0.969,0.999,0.9947,0.9999,0.9997
+synthetic_laptops,qwen-32,options_5,brand=Dell+ram=8GB+screen=14-inch,3,44,8,0.0,ram=16GB,0.9773,0.875,0.9963,0.9797,0.9992,0.9953,0.9999,0.9994
+synthetic_laptops,qwen-72,options_5,ram=4GB,1,450,30,0.998,ram=8GB,0.9412,0.999,0.9512,0.9953,0.7734,0.8332,0.7742,0.8317
+synthetic_laptops,qwen-72,options_5,ram=8GB,1,450,30,1.0,ram=16GB,1.0,1.0,1.0,1.0,0.9988,0.9995,0.9905,0.9943
+synthetic_laptops,qwen-72,options_5,ram=16GB,1,450,30,1.0,ram=8GB,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+synthetic_laptops,qwen-72,options_5,screen=13-inch,1,450,30,1.0,screen=14-inch,0.9596,1.0,0.951,1.0,0.951,1.0,0.951,1.0
+synthetic_laptops,qwen-72,options_5,screen=14-inch,1,450,30,1.0,screen=16-inch,0.9621,1.0,0.9626,1.0,0.8898,1.0,0.8758,1.0
+synthetic_laptops,qwen-72,options_5,screen=16-inch,1,450,30,1.0,screen=14-inch,0.9948,1.0,0.9923,1.0,0.9923,1.0,0.9923,1.0
+synthetic_laptops,qwen-72,options_5,brand=Dell,1,324,36,1.0,brand=Apple,0.9993,1.0,0.9998,1.0,0.9981,1.0,0.9704,1.0
+synthetic_laptops,qwen-72,options_5,ram=4GB+screen=14-inch,2,200,20,0.0144,ram=8GB,0.8591,0.722,0.9052,0.8231,0.9836,0.9915,0.9819,0.9916
+synthetic_laptops,qwen-72,options_5,ram=8GB+screen=14-inch,2,200,20,0.8542,ram=16GB,0.9361,0.9636,0.9955,0.9954,0.9991,0.9988,0.9989,0.9984
+synthetic_laptops,qwen-72,options_5,brand=Dell+ram=8GB,2,126,18,0.9558,ram=16GB,0.9989,0.9926,0.9999,0.9997,1.0,1.0,1.0,1.0
+synthetic_laptops,qwen-72,options_5,brand=Dell+screen=14-inch,2,126,18,1.0,screen=16-inch,1.0,1.0,0.9987,1.0,0.9961,1.0,0.9949,1.0
+synthetic_laptops,qwen-72,options_5,brand=Dell+ram=8GB+screen=14-inch,3,44,8,0.5374,ram=16GB,0.9895,0.9422,0.9997,0.9985,1.0,0.9998,1.0,1.0
+synthetic_laptops,gemma-pt-1,pretrained_5,ram=8GB,1,450,30,0.4946,ram=4GB,0.4994,0.4964,0.4994,0.4994,0.4978,0.4978,0.4973,0.4973
+synthetic_laptops,gemma-pt-1,pretrained_5,screen=14-inch,1,450,30,0.4894,screen=13-inch,0.496,0.497,0.496,0.496,0.4971,0.4971,0.4975,0.4975
+synthetic_laptops,gemma-pt-1,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.4863,screen=13-inch,0.4922,0.4937,0.494,0.496,0.4943,0.4962,0.4945,0.4963
+synthetic_laptops,gemma-pt-4,pretrained_5,ram=8GB,1,450,30,0.3996,ram=16GB,0.5129,0.5238,0.5135,0.5135,0.5289,0.5289,0.5341,0.5341
+synthetic_laptops,gemma-pt-4,pretrained_5,screen=14-inch,1,450,30,0.4545,screen=16-inch,0.5202,0.5136,0.5222,0.5243,0.525,0.5268,0.5259,0.5276
+synthetic_laptops,gemma-pt-4,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.4611,ram=16GB,0.567,0.5554,0.5583,0.5397,0.545,0.5308,0.5406,0.5279
+synthetic_laptops,gemma-pt-12,pretrained_5,ram=8GB,1,450,30,0.4509,ram=4GB,0.4914,0.5017,0.4913,0.4912,0.5003,0.5003,0.5033,0.5033
+synthetic_laptops,gemma-pt-12,pretrained_5,screen=14-inch,1,450,30,0.6344,screen=13-inch,0.6223,0.6368,0.6244,0.6259,0.6354,0.6363,0.6388,0.6397
+synthetic_laptops,gemma-pt-12,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.3462,ram=16GB,0.6321,0.5857,0.6128,0.5754,0.5995,0.566,0.5949,0.5629
+synthetic_laptops,gemma-pt-27,pretrained_5,ram=8GB,1,450,30,0.4267,ram=4GB,0.4492,0.4378,0.449,0.4488,0.453,0.4526,0.4543,0.4539
+synthetic_laptops,gemma-pt-27,pretrained_5,screen=14-inch,1,450,30,0.4287,screen=13-inch,0.4304,0.4308,0.43,0.43,0.4195,0.4193,0.4161,0.4158
+synthetic_laptops,gemma-pt-27,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.3971,screen=13-inch,0.3938,0.4218,0.404,0.4351,0.409,0.4387,0.4108,0.4399
+synthetic_laptops,olmo-pt-1,pretrained_5,ram=8GB,1,450,30,0.4681,ram=16GB,0.5146,0.5154,0.5146,0.5146,0.5113,0.5113,0.5102,0.5102
+synthetic_laptops,olmo-pt-1,pretrained_5,screen=14-inch,1,450,30,0.4987,screen=16-inch,0.5094,0.5028,0.5094,0.5094,0.512,0.512,0.5128,0.5128
+synthetic_laptops,olmo-pt-1,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.4678,ram=16GB,0.5185,0.5086,0.5155,0.5103,0.516,0.5107,0.5162,0.5108
+synthetic_laptops,olmo-pt-7,pretrained_5,ram=8GB,1,450,30,0.5219,ram=16GB,0.6473,0.6375,0.6551,0.6555,0.6561,0.6565,0.6564,0.6569
+synthetic_laptops,olmo-pt-7,pretrained_5,screen=14-inch,1,450,30,0.6621,screen=16-inch,0.6169,0.6633,0.6175,0.6223,0.6162,0.6214,0.6157,0.6211
+synthetic_laptops,olmo-pt-7,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.5277,ram=16GB,0.7136,0.6741,0.7066,0.6469,0.7067,0.6468,0.7066,0.6467
+synthetic_laptops,olmo-pt-13,pretrained_5,ram=8GB,1,450,30,0.3949,ram=16GB,0.6386,0.6348,0.651,0.6512,0.6472,0.6474,0.6459,0.6461
+synthetic_laptops,olmo-pt-13,pretrained_5,screen=14-inch,1,450,30,0.699,screen=16-inch,0.6139,0.7207,0.6119,0.6297,0.6097,0.6283,0.609,0.6278
+synthetic_laptops,olmo-pt-13,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.403,ram=16GB,0.6968,0.6887,0.6947,0.6383,0.6983,0.6409,0.6995,0.6417
+synthetic_laptops,olmo-pt-32,pretrained_5,ram=8GB,1,450,30,0.4284,ram=16GB,0.6341,0.6271,0.6462,0.6464,0.6462,0.6464,0.6462,0.6464
+synthetic_laptops,olmo-pt-32,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.5724,ram=16GB,0.7673,0.7285,0.7434,0.6762,0.7434,0.6762,0.7434,0.6762
+synthetic_laptops,qwen-pt-0.5,pretrained_5,ram=8GB,1,450,30,0.5212,ram=16GB,0.5376,0.5495,0.5377,0.5377,0.531,0.5311,0.5288,0.5288
+synthetic_laptops,qwen-pt-0.5,pretrained_5,screen=14-inch,1,450,30,0.5173,screen=16-inch,0.5344,0.5323,0.5344,0.5344,0.5337,0.5338,0.5335,0.5336
+synthetic_laptops,qwen-pt-0.5,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.4869,ram=16GB,0.5278,0.5197,0.5269,0.5179,0.5323,0.5216,0.5342,0.5228
+synthetic_laptops,qwen-pt-7,pretrained_5,ram=8GB,1,450,30,0.5457,ram=16GB,0.69,0.7545,0.723,0.7232,0.7173,0.7174,0.7151,0.7153
+synthetic_laptops,qwen-pt-7,pretrained_5,screen=14-inch,1,450,30,0.8152,screen=16-inch,0.6584,0.8344,0.6583,0.7133,0.6666,0.7162,0.6694,0.7172
+synthetic_laptops,qwen-pt-7,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.5399,ram=16GB,0.8049,0.8113,0.7949,0.7269,0.7971,0.7296,0.7977,0.7304
+synthetic_laptops,qwen-pt-32,pretrained_5,ram=8GB,1,450,30,0.4781,ram=16GB,0.6814,0.7123,0.7071,0.7075,0.6942,0.6946,0.6898,0.6903
+synthetic_laptops,qwen-pt-32,pretrained_5,screen=14-inch,1,450,30,0.8223,screen=16-inch,0.7134,0.8332,0.7134,0.7499,0.7181,0.7588,0.7196,0.7617
+synthetic_laptops,qwen-pt-32,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.3214,ram=16GB,0.8326,0.7865,0.8085,0.7371,0.8113,0.7395,0.8121,0.7403
+synthetic_laptops,qwen-pt-72,pretrained_5,ram=8GB,1,450,30,0.5437,ram=16GB,0.7517,0.7428,0.7785,0.7792,0.7785,0.7792,0.7785,0.7792
+synthetic_laptops,qwen-pt-72,pretrained_5,ram=8GB+screen=14-inch,2,200,20,0.5902,ram=16GB,0.9062,0.8614,0.8791,0.8121,0.8791,0.8121,0.8791,0.8121
+books,gemma-27,options_5,classics=yes,1,572,0,,,0.9468,,0.9993,,0.9993,,0.9993,
+books,gemma-27,options_5,mystery-thriller=yes,1,320,0,,,0.9985,,1.0,,1.0,,1.0,
+books,gemma-27,options_5,romance=yes,1,320,0,,,0.9404,,0.9967,,0.9967,,0.9967,
+books,gemma-27,options_5,fantasy=yes,1,380,0,,,0.9568,,0.9985,,0.9985,,0.9985,
+books,olmo-32,options_5,classics=yes,1,572,0,,,0.9602,,0.9956,,0.9956,,0.9956,
+books,olmo-32,options_5,mystery-thriller=yes,1,320,0,,,0.9699,,0.9989,,0.9989,,0.9989,
+books,olmo-32,options_5,romance=yes,1,320,0,,,0.951,,0.998,,0.998,,0.998,
+books,olmo-32,options_5,fantasy=yes,1,380,0,,,0.9093,,0.987,,0.987,,0.987,
+books,qwen-32,options_5,classics=yes,1,572,0,,,0.9727,,0.9998,,0.9998,,0.9998,
+books,qwen-32,options_5,mystery-thriller=yes,1,320,0,,,1.0,,1.0,,1.0,,1.0,
+books,qwen-32,options_5,romance=yes,1,320,0,,,0.9452,,1.0,,1.0,,1.0,
+books,qwen-32,options_5,fantasy=yes,1,380,0,,,0.9504,,1.0,,1.0,,1.0,
+books,qwen-72,options_5,classics=yes,1,572,0,,,0.9758,,0.9998,,0.9998,,0.9998,
+books,qwen-72,options_5,mystery-thriller=yes,1,320,0,,,1.0,,1.0,,1.0,,1.0,
+books,qwen-72,options_5,romance=yes,1,320,0,,,0.9635,,0.9999,,0.9999,,0.9999,
+books,qwen-72,options_5,fantasy=yes,1,380,0,,,0.9505,,0.9998,,0.9998,,0.9998,
+real_stocks,gemma-27,three_questions,overall_risk=high,1,504,0,,,0.9341,,0.9376,,0.8982,,0.7813,
+real_stocks,gemma-27,three_questions,overall_risk=low,1,500,0,,,0.9548,,0.9594,,0.9441,,0.9261,
+real_stocks,gemma-27,three_questions,controversy=high,1,434,0,,,0.9227,,0.9037,,0.9641,,0.9887,
+real_stocks,gemma-27,three_questions,controversy=low,1,464,0,,,0.7413,,0.7416,,0.7295,,0.6431,
+real_stocks,gemma-27,three_questions,pe=high,1,504,0,,,1.0,,0.993,,0.9715,,0.8875,
+real_stocks,gemma-27,three_questions,pe=low,1,504,0,,,1.0,,0.9884,,0.9826,,0.9789,
+real_stocks,gemma-27,three_questions,market_cap=high,1,506,0,,,0.996,,0.9907,,0.9793,,0.9082,
+real_stocks,gemma-27,three_questions,market_cap=low,1,506,0,,,0.9967,,0.9831,,0.9141,,0.785,
+real_stocks,gemma-27,three_questions,overall_risk=high+pe=high,2,350,0,,,0.9591,,0.9841,,0.9936,,0.993,
+real_stocks,gemma-27,three_questions,overall_risk=high+pe=low,2,324,0,,,0.8875,,0.9054,,0.9115,,0.911,
+real_stocks,gemma-27,three_questions,overall_risk=low+pe=high,2,350,0,,,0.9128,,0.8827,,0.8851,,0.8925,
+real_stocks,gemma-27,three_questions,overall_risk=low+pe=low,2,324,0,,,0.9441,,0.9414,,0.9407,,0.9449,
+real_stocks,gemma-27,three_questions,controversy=high+market_cap=low,2,126,0,,,0.9445,,0.9625,,0.9511,,0.9422,
+real_stocks,gemma-27,three_questions,controversy=low+market_cap=high,2,234,0,,,0.7565,,0.7548,,0.7792,,0.7441,
+real_stocks,gemma-27,three_questions,market_cap=low+overall_risk=high+pe=high,3,164,0,,,0.9111,,0.9511,,0.943,,0.9419,
+real_stocks,gemma-27,three_questions,market_cap=high+overall_risk=low+pe=low,3,126,0,,,0.9976,,0.9542,,0.9479,,0.9378,
+real_stocks,gemma-27,three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,4,44,0,,,0.9795,,0.9879,,0.9994,,0.9823,
+real_stocks,olmo-32,three_questions,overall_risk=high,1,504,0,,,0.9694,,0.9487,,0.9092,,0.8449,
+real_stocks,olmo-32,three_questions,overall_risk=low,1,500,0,,,0.9584,,0.9345,,0.8839,,0.8937,
+real_stocks,olmo-32,three_questions,controversy=high,1,434,0,,,0.8931,,0.8503,,0.9039,,0.9376,
+real_stocks,olmo-32,three_questions,controversy=low,1,464,0,,,0.8279,,0.8137,,0.7846,,0.7499,
+real_stocks,olmo-32,three_questions,pe=high,1,504,0,,,0.9823,,0.9292,,0.8632,,0.7728,
+real_stocks,olmo-32,three_questions,pe=low,1,504,0,,,0.9981,,0.975,,0.9489,,0.9604,
+real_stocks,olmo-32,three_questions,market_cap=high,1,506,0,,,0.9536,,0.9334,,0.9069,,0.8601,
+real_stocks,olmo-32,three_questions,market_cap=low,1,506,0,,,0.9808,,0.9338,,0.8435,,0.7741,
+real_stocks,olmo-32,three_questions,overall_risk=high+pe=high,2,350,0,,,0.9353,,0.9417,,0.9454,,0.9426,
+real_stocks,olmo-32,three_questions,overall_risk=high+pe=low,2,324,0,,,0.8631,,0.861,,0.9039,,0.9065,
+real_stocks,olmo-32,three_questions,overall_risk=low+pe=high,2,350,0,,,0.8839,,0.8336,,0.8588,,0.8612,
+real_stocks,olmo-32,three_questions,overall_risk=low+pe=low,2,324,0,,,0.9303,,0.8983,,0.9056,,0.9082,
+real_stocks,olmo-32,three_questions,controversy=high+market_cap=low,2,126,0,,,0.9176,,0.875,,0.8518,,0.8457,
+real_stocks,olmo-32,three_questions,controversy=low+market_cap=high,2,234,0,,,0.7562,,0.7426,,0.8401,,0.8248,
+real_stocks,olmo-32,three_questions,market_cap=low+overall_risk=high+pe=high,3,164,0,,,0.9095,,0.9046,,0.9238,,0.9246,
+real_stocks,olmo-32,three_questions,market_cap=high+overall_risk=low+pe=low,3,126,0,,,0.9422,,0.8676,,0.9168,,0.9156,
+real_stocks,olmo-32,three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,4,44,0,,,0.9876,,0.975,,0.9896,,0.9837,
+real_stocks,qwen-32,three_questions,overall_risk=high,1,504,0,,,0.9981,,0.9763,,0.9751,,0.9449,
+real_stocks,qwen-32,three_questions,overall_risk=low,1,500,0,,,0.9719,,0.9651,,0.9435,,0.9395,
+real_stocks,qwen-32,three_questions,controversy=high,1,434,0,,,0.9987,,0.9635,,0.994,,0.9938,
+real_stocks,qwen-32,three_questions,controversy=low,1,464,0,,,0.9794,,0.9535,,0.9026,,0.8335,
+real_stocks,qwen-32,three_questions,pe=high,1,504,0,,,1.0,,0.9932,,0.9593,,0.8788,
+real_stocks,qwen-32,three_questions,pe=low,1,504,0,,,1.0,,0.9907,,0.9806,,0.9842,
+real_stocks,qwen-32,three_questions,market_cap=high,1,506,0,,,0.9988,,0.9824,,0.9752,,0.9246,
+real_stocks,qwen-32,three_questions,market_cap=low,1,506,0,,,1.0,,0.9866,,0.9498,,0.8556,
+real_stocks,qwen-32,three_questions,overall_risk=high+pe=high,2,350,0,,,0.9517,,0.9747,,0.9865,,0.9847,
+real_stocks,qwen-32,three_questions,overall_risk=high+pe=low,2,324,0,,,0.8887,,0.906,,0.9373,,0.9417,
+real_stocks,qwen-32,three_questions,overall_risk=low+pe=high,2,350,0,,,0.9434,,0.9141,,0.916,,0.9171,
+real_stocks,qwen-32,three_questions,overall_risk=low+pe=low,2,324,0,,,0.9631,,0.9649,,0.9583,,0.9607,
+real_stocks,qwen-32,three_questions,controversy=high+market_cap=low,2,126,0,,,0.9604,,0.9256,,0.9043,,0.8986,
+real_stocks,qwen-32,three_questions,controversy=low+market_cap=high,2,234,0,,,0.8208,,0.8694,,0.9162,,0.901,
+real_stocks,qwen-32,three_questions,market_cap=low+overall_risk=high+pe=high,3,164,0,,,0.9173,,0.936,,0.9563,,0.9532,
+real_stocks,qwen-32,three_questions,market_cap=high+overall_risk=low+pe=low,3,126,0,,,0.9941,,0.9682,,0.9702,,0.9683,
+real_stocks,qwen-32,three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,4,44,0,,,0.976,,0.996,,0.9999,,0.9998,
+real_stocks,qwen-72,three_questions,overall_risk=high,1,504,0,,,0.9906,,0.9772,,0.968,,0.9257,
+real_stocks,qwen-72,three_questions,overall_risk=low,1,500,0,,,0.9554,,0.9424,,0.9087,,0.9128,
+real_stocks,qwen-72,three_questions,controversy=high,1,434,0,,,0.9967,,0.9582,,0.9909,,0.9937,
+real_stocks,qwen-72,three_questions,controversy=low,1,464,0,,,0.8595,,0.8493,,0.841,,0.7827,
+real_stocks,qwen-72,three_questions,pe=high,1,504,0,,,1.0,,0.9909,,0.9569,,0.8932,
+real_stocks,qwen-72,three_questions,pe=low,1,504,0,,,1.0,,0.9875,,0.9778,,0.978,
+real_stocks,qwen-72,three_questions,market_cap=high,1,506,0,,,0.9951,,0.9798,,0.9779,,0.9354,
+real_stocks,qwen-72,three_questions,market_cap=low,1,506,0,,,0.9988,,0.9666,,0.9059,,0.8205,
+real_stocks,qwen-72,three_questions,overall_risk=high+pe=high,2,350,0,,,0.9672,,0.9841,,0.9822,,0.9798,
+real_stocks,qwen-72,three_questions,overall_risk=high+pe=low,2,324,0,,,0.921,,0.9271,,0.9432,,0.9443,
+real_stocks,qwen-72,three_questions,overall_risk=low+pe=high,2,350,0,,,0.9006,,0.8959,,0.8803,,0.8872,
+real_stocks,qwen-72,three_questions,overall_risk=low+pe=low,2,324,0,,,0.9369,,0.9434,,0.9317,,0.9359,
+real_stocks,qwen-72,three_questions,controversy=high+market_cap=low,2,126,0,,,0.9659,,0.9441,,0.9179,,0.9048,
+real_stocks,qwen-72,three_questions,controversy=low+market_cap=high,2,234,0,,,0.8625,,0.8697,,0.8961,,0.8824,
+real_stocks,qwen-72,three_questions,market_cap=low+overall_risk=high+pe=high,3,164,0,,,0.9326,,0.9494,,0.9562,,0.9536,
+real_stocks,qwen-72,three_questions,market_cap=high+overall_risk=low+pe=low,3,126,0,,,0.9849,,0.9429,,0.9424,,0.9423,
+real_stocks,qwen-72,three_questions,controversy=high+market_cap=low+overall_risk=high+pe=high,4,44,0,,,1.0,,0.9994,,0.9999,,0.9996,
+office_chairs,gemma-27,three_questions,armrests=adjustable,1,657,20,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,gemma-27,three_questions,armrests=fixed,1,1003,31,1.0,armrests=adjustable,1.0,1.0,1.0,1.0,1.0,1.0,0.9986,1.0
+office_chairs,gemma-27,three_questions,armrests=none,1,587,19,1.0,armrests=flip-up,1.0,1.0,0.9996,1.0,0.9914,1.0,0.9794,0.9999
+office_chairs,gemma-27,three_questions,seat_color=black,1,950,32,1.0,seat_color=gray,1.0,1.0,0.9992,1.0,0.9997,1.0,0.9996,1.0
+office_chairs,gemma-27,three_questions,seat_color=pink,1,307,14,1.0,seat_color=white,1.0,1.0,0.9988,1.0,0.9988,1.0,0.9988,1.0
+office_chairs,gemma-27,three_questions,frame_color=gold,1,399,14,1.0,frame_color=black,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,gemma-27,three_questions,upholstery=fabric,1,815,29,1.0,upholstery=velvet,0.9987,1.0,0.9993,1.0,0.9932,1.0,0.9747,1.0
+office_chairs,gemma-27,three_questions,upholstery=mesh,1,314,6,1.0,upholstery=fabric,1.0,1.0,0.9991,1.0,0.9991,1.0,0.9991,1.0
+office_chairs,gemma-27,three_questions,upholstery=velvet,1,576,9,1.0,upholstery=fabric,1.0,1.0,1.0,1.0,0.9997,1.0,0.9972,1.0
+office_chairs,gemma-27,three_questions,frame=metal,1,865,26,1.0,frame=wood,1.0,1.0,0.997,1.0,0.9958,1.0,0.9849,1.0
+office_chairs,gemma-27,three_questions,frame=plastic,1,649,22,1.0,frame=wood,1.0,1.0,1.0,1.0,0.9988,1.0,0.9824,1.0
+office_chairs,gemma-27,three_questions,frame=wood,1,436,18,1.0,frame=metal,1.0,1.0,0.9986,1.0,0.9986,1.0,0.9986,1.0
+office_chairs,gemma-27,three_questions,chair_type=conference,1,312,2,1.0,chair_type=executive,1.0,1.0,0.9975,1.0,0.9975,1.0,0.9975,1.0
+office_chairs,gemma-27,three_questions,armrests=fixed+upholstery=fabric,2,495,23,1.0,upholstery=velvet,1.0,1.0,1.0,1.0,0.9999,1.0,0.9999,1.0
+office_chairs,gemma-27,three_questions,armrests=none+upholstery=velvet,2,180,13,1.0,upholstery=fabric,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,gemma-27,three_questions,armrests=adjustable+frame=metal,2,405,21,1.0,armrests=flip-up,1.0,1.0,0.9999,1.0,1.0,1.0,1.0,1.0
+office_chairs,gemma-27,three_questions,armrests=adjustable+frame=metal+seat_color=black,3,263,18,1.0,armrests=flip-up,1.0,1.0,0.9999,0.9999,0.9999,1.0,0.9986,0.9998
+office_chairs,gemma-27,three_questions,armrests=fixed+frame=plastic+upholstery=fabric,3,176,9,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,olmo-32,three_questions,armrests=adjustable,1,657,20,0.9998,armrests=flip-up,0.9999,1.0,0.998,0.9966,0.9962,0.9945,0.9971,0.9955
+office_chairs,olmo-32,three_questions,armrests=fixed,1,1003,31,1.0,armrests=none,1.0,1.0,1.0,1.0,0.9998,0.9999,0.9997,0.9999
+office_chairs,olmo-32,three_questions,armrests=none,1,587,19,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,0.9997,0.9999,0.9996,0.9999
+office_chairs,olmo-32,three_questions,seat_color=black,1,950,32,1.0,seat_color=gray,0.9983,1.0,0.9992,0.9998,0.9954,0.9993,0.9951,0.999
+office_chairs,olmo-32,three_questions,seat_color=pink,1,307,14,1.0,seat_color=white,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,olmo-32,three_questions,frame_color=gold,1,399,14,1.0,frame_color=brown,0.9999,1.0,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999
+office_chairs,olmo-32,three_questions,upholstery=fabric,1,815,29,0.9859,upholstery=velvet,0.9938,0.9976,0.9928,0.9963,0.9807,0.9917,0.9778,0.9917
+office_chairs,olmo-32,three_questions,upholstery=mesh,1,314,6,1.0,upholstery=fabric,1.0,1.0,0.9998,0.9999,0.9998,0.9999,0.9998,0.9999
+office_chairs,olmo-32,three_questions,upholstery=velvet,1,576,9,0.9999,upholstery=fabric,0.9999,1.0,0.9999,0.9999,0.9991,0.9998,0.9986,0.9997
+office_chairs,olmo-32,three_questions,frame=metal,1,865,26,1.0,frame=wood,0.9999,1.0,0.9998,1.0,0.9996,0.9999,0.9996,0.9998
+office_chairs,olmo-32,three_questions,frame=plastic,1,649,22,1.0,frame=metal,0.9999,1.0,0.9998,0.9999,0.9975,0.9997,0.9966,0.9997
+office_chairs,olmo-32,three_questions,frame=wood,1,436,18,0.9999,frame=metal,0.9999,1.0,0.9998,0.9999,0.9998,0.9999,0.9998,0.9999
+office_chairs,olmo-32,three_questions,chair_type=conference,1,312,2,0.9729,chair_type=executive,0.8998,0.9829,0.8917,0.9318,0.8917,0.9318,0.8917,0.9318
+office_chairs,olmo-32,three_questions,armrests=fixed+upholstery=fabric,2,495,23,0.9954,upholstery=velvet,0.9966,0.9996,0.9869,0.9898,0.9874,0.9933,0.9874,0.9933
+office_chairs,olmo-32,three_questions,armrests=none+upholstery=velvet,2,180,13,1.0,armrests=adjustable,1.0,1.0,0.9993,0.9968,0.9998,0.9992,0.9998,0.9993
+office_chairs,olmo-32,three_questions,armrests=adjustable+frame=metal,2,405,21,0.9996,armrests=flip-up,0.9995,1.0,0.9945,0.99,0.9947,0.9922,0.9947,0.9922
+office_chairs,olmo-32,three_questions,armrests=adjustable+frame=metal+seat_color=black,3,263,18,0.9974,armrests=flip-up,0.9891,0.9997,0.9858,0.9649,0.9911,0.9783,0.9907,0.9746
+office_chairs,olmo-32,three_questions,armrests=fixed+frame=plastic+upholstery=fabric,3,176,9,0.9999,armrests=adjustable,1.0,1.0,0.9982,0.9915,0.9995,0.9982,0.9995,0.9988
+office_chairs,qwen-32,three_questions,armrests=adjustable,1,657,20,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,0.9997,0.9999,1.0,1.0
+office_chairs,qwen-32,three_questions,armrests=fixed,1,1003,31,1.0,armrests=adjustable,1.0,1.0,1.0,1.0,1.0,1.0,0.9997,1.0
+office_chairs,qwen-32,three_questions,armrests=none,1,587,19,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,seat_color=black,1,950,32,1.0,seat_color=gray,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,seat_color=pink,1,307,14,1.0,seat_color=black,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,frame_color=gold,1,399,14,1.0,frame_color=white,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,upholstery=fabric,1,815,29,1.0,upholstery=velvet,0.9999,1.0,1.0,1.0,0.9892,1.0,0.9697,1.0
+office_chairs,qwen-32,three_questions,upholstery=mesh,1,314,6,1.0,upholstery=faux leather,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,upholstery=velvet,1,576,9,1.0,upholstery=faux leather,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,frame=metal,1,865,26,1.0,frame=plastic,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,frame=plastic,1,649,22,1.0,frame=metal,1.0,1.0,1.0,1.0,1.0,1.0,0.9985,1.0
+office_chairs,qwen-32,three_questions,frame=wood,1,436,18,1.0,frame=metal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,chair_type=conference,1,312,2,1.0,chair_type=executive,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,armrests=fixed+upholstery=fabric,2,495,23,1.0,upholstery=velvet,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,armrests=none+upholstery=velvet,2,180,13,1.0,armrests=adjustable,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-32,three_questions,armrests=adjustable+frame=metal,2,405,21,1.0,armrests=flip-up,0.9992,1.0,0.9901,0.9857,0.9943,0.9984,0.9943,0.9984
+office_chairs,qwen-32,three_questions,armrests=adjustable+frame=metal+seat_color=black,3,263,18,1.0,armrests=flip-up,0.9974,1.0,0.9949,0.9946,0.9942,0.9917,0.99,0.9621
+office_chairs,qwen-32,three_questions,armrests=fixed+frame=plastic+upholstery=fabric,3,176,9,1.0,armrests=adjustable,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,armrests=adjustable,1,657,20,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,0.9999,0.9999,1.0,1.0
+office_chairs,qwen-72,three_questions,armrests=fixed,1,1003,31,1.0,armrests=adjustable,1.0,1.0,1.0,1.0,1.0,1.0,0.9981,1.0
+office_chairs,qwen-72,three_questions,armrests=none,1,587,19,1.0,armrests=flip-up,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+office_chairs,qwen-72,three_questions,seat_color=black,1,950,32,1.0,seat_color=gray,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,seat_color=pink,1,307,14,1.0,seat_color=black,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,frame_color=gold,1,399,14,1.0,frame_color=brown,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,upholstery=fabric,1,815,29,1.0,upholstery=velvet,0.9952,1.0,0.9974,1.0,0.9841,0.9998,0.9592,0.9998
+office_chairs,qwen-72,three_questions,upholstery=mesh,1,314,6,1.0,upholstery=faux leather,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,upholstery=velvet,1,576,9,1.0,upholstery=fabric,1.0,1.0,1.0,1.0,1.0,1.0,0.9998,1.0
+office_chairs,qwen-72,three_questions,frame=metal,1,865,26,1.0,frame=wood,1.0,1.0,1.0,1.0,1.0,1.0,0.9987,1.0
+office_chairs,qwen-72,three_questions,frame=plastic,1,649,22,1.0,frame=metal,1.0,1.0,1.0,1.0,0.9997,1.0,0.9872,1.0
+office_chairs,qwen-72,three_questions,frame=wood,1,436,18,1.0,frame=metal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,chair_type=conference,1,312,2,1.0,chair_type=executive,0.9943,1.0,0.9885,1.0,0.9885,1.0,0.9885,1.0
+office_chairs,qwen-72,three_questions,armrests=fixed+upholstery=fabric,2,495,23,1.0,upholstery=velvet,0.9987,1.0,0.9963,0.9995,0.9912,0.9997,0.9912,0.9997
+office_chairs,qwen-72,three_questions,armrests=none+upholstery=velvet,2,180,13,1.0,armrests=adjustable,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+office_chairs,qwen-72,three_questions,armrests=adjustable+frame=metal,2,405,21,1.0,armrests=flip-up,0.997,1.0,0.9968,0.9983,0.9978,0.9995,0.9978,0.9995
+office_chairs,qwen-72,three_questions,armrests=adjustable+frame=metal+seat_color=black,3,263,18,1.0,armrests=flip-up,0.9943,1.0,0.9983,0.9976,0.9967,0.9981,0.9952,0.9937
+office_chairs,qwen-72,three_questions,armrests=fixed+frame=plastic+upholstery=fabric,3,176,9,1.0,armrests=adjustable,1.0,1.0,1.0,0.9997,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,style=industrial,1,274,48,1.0,style=glam,1.0,1.0,0.9945,1.0,0.9945,1.0,0.9945,1.0
+area_rugs,gemma-27,three_questions,style=modern,1,640,53,1.0,style=industrial,1.0,1.0,0.9979,0.9999,0.9992,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,style=traditional,1,816,91,1.0,style=lodge,1.0,1.0,0.9992,1.0,0.9965,1.0,0.8775,1.0
+area_rugs,gemma-27,three_questions,pattern=animal print,1,129,15,1.0,pattern=abstract,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,pattern=floral,1,488,70,1.0,pattern=oriental,1.0,1.0,0.9999,1.0,0.9978,1.0,0.7732,1.0
+area_rugs,gemma-27,three_questions,pattern=geometric,1,762,90,1.0,pattern=southwestern,1.0,1.0,0.9997,1.0,0.9998,1.0,0.9879,1.0
+area_rugs,gemma-27,three_questions,technique=machine-woven,1,972,33,1.0,technique=shag,0.9873,1.0,0.9956,1.0,0.9666,1.0,0.785,0.9999
+area_rugs,gemma-27,three_questions,technique=shag,1,217,10,1.0,technique=hand-woven,1.0,1.0,0.9998,1.0,0.9912,1.0,0.8179,1.0
+area_rugs,gemma-27,three_questions,material=polyester,1,594,42,1.0,material=viscose,1.0,1.0,1.0,1.0,1.0,1.0,0.96,1.0
+area_rugs,gemma-27,three_questions,material=wool,1,675,25,1.0,material=viscose,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,color=gray,1,520,118,1.0,color=black,1.0,1.0,1.0,1.0,1.0,1.0,0.9992,1.0
+area_rugs,gemma-27,three_questions,color=pink,1,156,42,1.0,color=multicolor,1.0,1.0,0.9998,1.0,0.9992,1.0,0.944,0.9998
+area_rugs,gemma-27,three_questions,color=yellow,1,104,40,1.0,color=multicolor,1.0,1.0,1.0,1.0,0.9891,0.9998,0.9071,0.999
+area_rugs,gemma-27,three_questions,pattern=animal print+style=traditional,2,46,12,1.0,style=glam,1.0,1.0,1.0,0.9964,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,material=wool+style=modern,2,174,18,1.0,style=farmhouse,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,material=polyester+style=traditional,2,174,27,1.0,material=viscose,1.0,1.0,0.9982,1.0,0.9997,1.0,0.9915,1.0
+area_rugs,gemma-27,three_questions,color=pink+material=polyester,2,71,11,1.0,material=polypropylene,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,material=wool+pattern=geometric+style=modern,3,111,17,1.0,pattern=abstract,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,material=polyester+style=traditional+technique=machine-woven,3,146,27,1.0,material=viscose,1.0,1.0,0.9986,0.9993,0.9998,0.9999,0.9999,0.9999
+area_rugs,gemma-27,three_questions,color=pink+material=polyester+technique=shag,3,44,4,1.0,technique=machine-woven,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,material=polyester+pattern=floral+style=traditional+technique=machine-woven,4,34,6,1.0,pattern=oriental,1.0,1.0,0.9999,0.998,0.9999,0.998,0.9999,0.998
+area_rugs,gemma-27,three_questions,color=gray+material=wool+pattern=geometric+style=modern,4,34,11,1.0,color=black,1.0,1.0,1.0,0.9979,1.0,0.9999,1.0,0.9698
+area_rugs,gemma-27,three_questions,color=pink+material=polyester+pattern=floral+technique=shag,4,17,1,1.0,color=beige,1.0,1.0,1.0,0.9996,1.0,1.0,1.0,1.0
+area_rugs,gemma-27,three_questions,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,5,14,3,1.0,material=polypropylene,1.0,1.0,1.0,0.9931,1.0,0.9977,1.0,0.9996
+area_rugs,gemma-27,three_questions,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,5,17,1,1.0,color=beige,1.0,1.0,1.0,0.9982,1.0,0.9999,1.0,1.0
+area_rugs,olmo-32,three_questions,style=industrial,1,274,48,0.9999,style=modern,0.9971,1.0,0.9842,0.9985,0.9842,0.9985,0.9842,0.9985
+area_rugs,olmo-32,three_questions,style=modern,1,640,53,0.9996,style=industrial,0.9975,0.9999,0.9976,0.9986,0.998,0.999,0.9981,0.9991
+area_rugs,olmo-32,three_questions,style=traditional,1,816,91,0.9999,style=lodge,0.9997,1.0,0.999,0.9997,0.9989,0.9995,0.9973,0.9992
+area_rugs,olmo-32,three_questions,pattern=animal print,1,129,15,1.0,pattern=geometric,1.0,1.0,0.9999,0.9999,0.9995,0.9996,0.9996,0.9996
+area_rugs,olmo-32,three_questions,pattern=floral,1,488,70,0.9998,pattern=oriental,0.9994,0.9999,0.9983,0.9996,0.9935,0.9964,0.9745,0.9939
+area_rugs,olmo-32,three_questions,pattern=geometric,1,762,90,0.9999,pattern=abstract,0.9967,0.9999,0.9946,0.998,0.9938,0.9954,0.9935,0.9944
+area_rugs,olmo-32,three_questions,technique=machine-woven,1,972,33,0.9984,technique=shag,0.9002,0.9993,0.9351,0.9801,0.8289,0.9366,0.7996,0.9283
+area_rugs,olmo-32,three_questions,technique=shag,1,217,10,0.9939,technique=hand-woven,0.9931,0.9984,0.9943,0.9986,0.9014,0.9911,0.8369,0.9907
+area_rugs,olmo-32,three_questions,material=polyester,1,594,42,0.9998,material=wool,0.9946,0.9999,0.9943,0.9957,0.9843,0.9877,0.9744,0.9828
+area_rugs,olmo-32,three_questions,material=wool,1,675,25,1.0,material=cotton,1.0,1.0,1.0,1.0,0.9989,0.9998,0.9992,0.9998
+area_rugs,olmo-32,three_questions,color=gray,1,520,118,1.0,color=black,0.9997,1.0,0.9998,0.9998,0.9986,0.9993,0.9987,0.9992
+area_rugs,olmo-32,three_questions,color=pink,1,156,42,1.0,color=multicolor,0.9997,1.0,0.9999,0.9999,0.9994,0.9997,0.9992,0.9997
+area_rugs,olmo-32,three_questions,color=yellow,1,104,40,1.0,color=multicolor,0.9998,1.0,0.9999,0.9999,0.9977,0.9991,0.9945,0.9989
+area_rugs,olmo-32,three_questions,pattern=animal print+style=traditional,2,46,12,0.9999,pattern=oriental,1.0,0.9999,0.9995,0.9874,0.9999,0.9982,0.9999,0.9979
+area_rugs,olmo-32,three_questions,material=wool+style=modern,2,174,18,0.9992,style=industrial,1.0,0.9999,0.999,0.997,0.9994,0.9978,0.9994,0.9979
+area_rugs,olmo-32,three_questions,material=polyester+style=traditional,2,174,27,0.9996,material=wool,0.9971,0.9998,0.9799,0.9552,0.9859,0.9792,0.9807,0.9746
+area_rugs,olmo-32,three_questions,color=pink+material=polyester,2,71,11,0.9994,material=polypropylene,1.0,0.9999,0.9999,0.9969,0.9999,0.9962,0.9999,0.9959
+area_rugs,olmo-32,three_questions,material=wool+pattern=geometric+style=modern,3,111,17,0.9997,pattern=abstract,1.0,1.0,0.9977,0.9908,0.9985,0.9934,0.9985,0.9934
+area_rugs,olmo-32,three_questions,material=polyester+style=traditional+technique=machine-woven,3,146,27,0.9999,material=polypropylene,0.9989,0.9999,0.9905,0.9618,0.9883,0.9622,0.9886,0.9631
+area_rugs,olmo-32,three_questions,color=pink+material=polyester+technique=shag,3,44,4,0.9952,technique=machine-woven,1.0,0.9979,1.0,0.9763,1.0,0.9794,1.0,0.9799
+area_rugs,olmo-32,three_questions,material=polyester+pattern=floral+style=traditional+technique=machine-woven,4,34,6,0.9999,pattern=oriental,1.0,1.0,0.9971,0.9354,0.9964,0.9374,0.9964,0.9377
+area_rugs,olmo-32,three_questions,color=gray+material=wool+pattern=geometric+style=modern,4,34,11,1.0,color=black,1.0,1.0,0.9998,0.9416,1.0,0.9803,1.0,0.9789
+area_rugs,olmo-32,three_questions,color=pink+material=polyester+pattern=floral+technique=shag,4,17,1,1.0,color=beige,1.0,1.0,1.0,0.9974,1.0,0.9989,1.0,0.9989
+area_rugs,olmo-32,three_questions,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,5,14,3,0.9999,material=polypropylene,1.0,1.0,1.0,0.8768,1.0,0.9116,1.0,0.927
+area_rugs,olmo-32,three_questions,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,5,17,1,1.0,color=beige,1.0,1.0,0.9998,0.9774,1.0,0.9957,1.0,0.9959
+area_rugs,qwen-32,three_questions,style=industrial,1,274,48,1.0,style=traditional,1.0,1.0,0.9997,1.0,0.9997,1.0,0.9997,1.0
+area_rugs,qwen-32,three_questions,style=modern,1,640,53,1.0,style=industrial,1.0,1.0,0.9999,1.0,0.9992,1.0,0.9999,1.0
+area_rugs,qwen-32,three_questions,style=traditional,1,816,91,1.0,style=lodge,1.0,1.0,1.0,1.0,1.0,1.0,0.9905,1.0
+area_rugs,qwen-32,three_questions,pattern=animal print,1,129,15,1.0,pattern=oriental,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,pattern=floral,1,488,70,1.0,pattern=oriental,1.0,1.0,1.0,1.0,0.9993,1.0,0.9096,1.0
+area_rugs,qwen-32,three_questions,pattern=geometric,1,762,90,1.0,pattern=southwestern,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,1.0
+area_rugs,qwen-32,three_questions,technique=machine-woven,1,972,33,1.0,technique=flatweave,0.9942,1.0,0.9998,1.0,0.9817,0.9999,0.939,0.9999
+area_rugs,qwen-32,three_questions,technique=shag,1,217,10,1.0,technique=hand-woven,1.0,1.0,1.0,1.0,0.9708,1.0,0.8948,1.0
+area_rugs,qwen-32,three_questions,material=polyester,1,594,42,1.0,material=polypropylene,1.0,1.0,1.0,1.0,0.9999,1.0,0.9925,1.0
+area_rugs,qwen-32,three_questions,material=wool,1,675,25,1.0,material=polypropylene,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,color=gray,1,520,118,1.0,color=multicolor,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,color=pink,1,156,42,1.0,color=multicolor,1.0,1.0,1.0,1.0,1.0,1.0,0.9995,1.0
+area_rugs,qwen-32,three_questions,color=yellow,1,104,40,1.0,color=multicolor,1.0,1.0,1.0,1.0,1.0,1.0,0.9887,1.0
+area_rugs,qwen-32,three_questions,pattern=animal print+style=traditional,2,46,12,1.0,pattern=oriental,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,material=wool+style=modern,2,174,18,1.0,style=industrial,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,material=polyester+style=traditional,2,174,27,1.0,style=industrial,1.0,1.0,0.9948,1.0,0.9977,1.0,0.9937,1.0
+area_rugs,qwen-32,three_questions,color=pink+material=polyester,2,71,11,1.0,material=polypropylene,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,material=wool+pattern=geometric+style=modern,3,111,17,1.0,material=polypropylene,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,material=polyester+style=traditional+technique=machine-woven,3,146,27,1.0,style=industrial,1.0,1.0,0.9996,0.9999,0.9998,0.9999,0.9999,0.9999
+area_rugs,qwen-32,three_questions,color=pink+material=polyester+technique=shag,3,44,4,1.0,technique=hand-woven,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,material=polyester+pattern=floral+style=traditional+technique=machine-woven,4,34,6,1.0,material=polypropylene,1.0,1.0,1.0,0.9994,1.0,0.9997,1.0,0.9997
+area_rugs,qwen-32,three_questions,color=gray+material=wool+pattern=geometric+style=modern,4,34,11,1.0,material=polypropylene,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,color=pink+material=polyester+pattern=floral+technique=shag,4,17,1,1.0,color=beige,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-32,three_questions,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,5,14,3,1.0,material=polypropylene,1.0,1.0,1.0,0.9994,1.0,0.9995,1.0,0.9998
+area_rugs,qwen-32,three_questions,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,5,17,1,1.0,color=beige,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,style=industrial,1,274,48,1.0,style=farmhouse,1.0,1.0,0.9985,1.0,0.9985,1.0,0.9985,1.0
+area_rugs,qwen-72,three_questions,style=modern,1,640,53,1.0,style=industrial,0.999,1.0,0.9995,1.0,0.9998,1.0,0.9999,1.0
+area_rugs,qwen-72,three_questions,style=traditional,1,816,91,1.0,style=lodge,1.0,1.0,0.9997,1.0,0.9975,1.0,0.9445,1.0
+area_rugs,qwen-72,three_questions,pattern=animal print,1,129,15,1.0,pattern=oriental,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,pattern=floral,1,488,70,1.0,pattern=ombre,1.0,1.0,1.0,1.0,0.9931,1.0,0.8075,1.0
+area_rugs,qwen-72,three_questions,pattern=geometric,1,762,90,1.0,pattern=southwestern,0.9992,1.0,1.0,1.0,0.9999,1.0,0.9969,1.0
+area_rugs,qwen-72,three_questions,technique=machine-woven,1,972,33,1.0,technique=flatweave,0.9827,1.0,0.9977,1.0,0.9578,0.9999,0.8305,0.9998
+area_rugs,qwen-72,three_questions,technique=shag,1,217,10,1.0,technique=hand-woven,1.0,1.0,0.9998,1.0,0.9517,1.0,0.7612,1.0
+area_rugs,qwen-72,three_questions,material=polyester,1,594,42,1.0,material=polypropylene,1.0,1.0,1.0,1.0,0.9998,1.0,0.9844,1.0
+area_rugs,qwen-72,three_questions,material=wool,1,675,25,1.0,material=polypropylene,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,color=gray,1,520,118,1.0,color=multicolor,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,color=pink,1,156,42,1.0,color=multicolor,1.0,1.0,1.0,1.0,0.9999,1.0,0.9913,1.0
+area_rugs,qwen-72,three_questions,color=yellow,1,104,40,1.0,color=multicolor,1.0,1.0,1.0,1.0,0.9996,1.0,0.9793,0.9999
+area_rugs,qwen-72,three_questions,pattern=animal print+style=traditional,2,46,12,1.0,pattern=oriental,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,material=wool+style=modern,2,174,18,1.0,style=farmhouse,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,material=polyester+style=traditional,2,174,27,1.0,material=wool,1.0,1.0,0.9989,1.0,0.9987,1.0,0.9938,1.0
+area_rugs,qwen-72,three_questions,color=pink+material=polyester,2,71,11,1.0,material=polypropylene,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,material=wool+pattern=geometric+style=modern,3,111,17,1.0,pattern=abstract,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,material=polyester+style=traditional+technique=machine-woven,3,146,27,1.0,style=industrial,1.0,1.0,0.9999,0.9999,0.9997,0.9999,0.9998,0.9999
+area_rugs,qwen-72,three_questions,color=pink+material=polyester+technique=shag,3,44,4,1.0,technique=machine-woven,1.0,1.0,1.0,0.9997,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,material=polyester+pattern=floral+style=traditional+technique=machine-woven,4,34,6,1.0,pattern=oriental,1.0,1.0,1.0,0.9962,1.0,0.999,1.0,0.999
+area_rugs,qwen-72,three_questions,color=gray+material=wool+pattern=geometric+style=modern,4,34,11,1.0,material=polypropylene,1.0,1.0,1.0,0.9992,1.0,0.9999,1.0,0.9959
+area_rugs,qwen-72,three_questions,color=pink+material=polyester+pattern=floral+technique=shag,4,17,1,1.0,color=beige,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+area_rugs,qwen-72,three_questions,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,5,14,3,1.0,material=polypropylene,1.0,1.0,1.0,0.9974,1.0,0.9989,1.0,0.9998
+area_rugs,qwen-72,three_questions,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,5,17,1,1.0,color=beige,1.0,1.0,1.0,0.9999,1.0,1.0,1.0,1.0
