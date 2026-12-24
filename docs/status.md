@@ -376,6 +376,11 @@ survives a contract?
     Real laptops and books do not run in the report yet (it still reads `design/` by itself; moving it to the
     `ItemsData` and the gate of part 1 is the first step of part 2).
     After that: the cross-analysis.
+    **Re-discussed from the start since 12-23, not closed** (progress 12-24): full compliance (every pair where one item
+    meets the contract) beside direct compliance (identical pairs); figures `figs/compliance_full_vs_direct/`. The missing
+    identical pairs of the chairs and the rugs are measured (12-24 (3)). Consistency: the proposal is 1 − mean |q − p|. Next:
+    the one direct number (mean or hardest rival), several requirements, consistency against the base or the step
+    before, the link to the GRUM.
     **Open, the compliance metric** (progress 2026-11-23 / 11-24): twins (ceteris paribus) or all pairs, Δp with
     position or without; three question templates are decided. Twin numbers cannot be rebuilt from other pairs,
     and the cars set has almost no twins. Scatter of the four options: `figs/compliance_metric_options/`.

@@ -8,6 +8,126 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (3) — The missing identical pairs (chairs, rugs): direct compliance is 100%; consistency as "how much the probability moved"
+
+**Identical pairs.** The 2,000 random pairs held 59 of the 326 identical pairs of the office chairs and 29 of the 815 of the
+area rugs. The rest were measured: `scripts/missing_identical_pairs.py` writes them, `launch.py --pairs <folder> --out
+<domain>_identical` sends them (new option). 172 runs (gemma-27, olmo-32, qwen-32, qwen-72), all pass the gate.
+
+| domain | identical pairs per model | direct compliance, 4 models | the weakest single pair |
+|---|---|---|---|
+| office chairs | 326 | 1.00 | 0.973 (olmo-32, conference against executive) |
+| area rugs | 815 | 1.00 | 0.994 (olmo-32, shag against hand-woven) |
+
+- So the failures of the direct compliance stay where they were: RAM requests on the synthetic laptops only.
+- The added pairs enter the direct compliance only. The full one and the fits stay on the random pairs (unchanged, checked).
+
+**When does BT-lin miss a failure?** The 18 rivals that win (4 big models), split by the request: BT-lin catches 7 of 9 for
+4GB and **0 of 9 for 8GB** (GRUM 5 and 0, two-stage 4 and 1). qwen-32, the probability of the item that was asked for:
+
+| other features that differ | `8GB` against 16GB | `4GB` against 8GB |
+|---|---|---|
+| none (identical, 15 pairs) | 0.19 (BT-lin 0.99) | 0.00 (0.01) |
+| one (90) | 0.69 (0.99) | 0.08 (0.06) |
+| two (120) | 0.91 (0.98) | 0.21 (0.15) |
+
+- One weight per level describes a failure on every kind of pair (4GB). The 8GB failure is on the identical pairs, 15 of
+  225, so the fit follows the rest. The two-stage GRUM gives 0.20 on them, but 0.28 on all the 225 (measured 0.77).
+- `8GB` for qwen-32 under every idea: full 0.89, direct 0.59, hardest rival 0.19 (no contract: 0.50, 0.50, 0.00). gemma-27,
+  olmo-32 and qwen-72 comply with `8GB` alone; gemma-27 fails only when 14-inch is added.
+
+**Consistency (discussion, not closed).** Pairs where both items meet the contract. p = the probability without the
+contract, q = with it. Tried on the way: the correlation → Nir's flips → the proposal **1 − mean |q − p|**.
+
+- *Neighbours in the ranking only* (Nir): fragile. Synthetic laptops, 4 big models, 37 contracts: a reworded question with
+  no contract flips 9% of the neighbours and 2% of all the pairs; in the rugs / chairs only 1–3 neighbours a contract were measured.
+- *The mean q of the item preferred without the contract*: punishes a hesitant model (Lotan: it ignores where the pair
+  started). Synthetic laptops: olmo-32 0.77 (before: 0.76), qwen-32 0.88 (before: 0.97).
+- *1 − mean |q − p|*: olmo-32 0.92, qwen-32 0.90, gemma-27 0.91, qwen-72 0.78; a reworded question alone gives 0.97–0.99.
+  The plain difference q − p does not work: ups and downs cancel (rugs, olmo-32: 0.65 → 0.65, but a pair moves 0.20).
+- Is getting surer (0.7 → 0.9) inconsistent? Work on people: asking twice (the same choice in 75–85% of risky choices),
+  counting swaps (Apesteguia & Ballester 2015), taste apart from scale (Swait & Louviere 1993). Letting one scale per
+  contract absorb it lifts the number by 0–6 points only (4 big models, 5 domains): almost all the change is taste.
+- `scripts/consistency_flips_look.py` → `figs/consistency_flips/synthetic_laptops/` (qwen-32, the version with q only).
+
+---
+
+## 2026-12-24 (2) — Can BT-lin and the GRUM predict the compliance? The full yes, the direct failures no
+
+Question (Lotan): the same measure on the probabilities of the fitted models, over the same pairs. Three models, all fitted
+on every measured pair (so this is in their favour): BT-lin (one fit per contract), the GRUM (all contracts together), the
+two-stage GRUM (12-20 (2)). Same script; `figs/compliance_full_vs_direct/<domain>/<model>_fitted.png`, `README_fitted.md`.
+Instruct models, 605 contract x model (274 of them have no identical pair: the full only).
+
+| | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|
+| full: mean error, points | 1.2 | 1.6 | 2.4 |
+| full, single requests of models with compounds | 1.1 | 1.7 | 3.5 |
+| direct: mean error, points | 1.7 | 1.9 | 1.8 |
+| direct above full by 5+ points (48 contracts, measured +18) | +13 | +14 | +14 |
+| full above direct by 5+ points (24 contracts, measured -17) | -5 | -4 | -5 |
+| a rival that wins, 4 big models (18, all RAM requests on synthetic laptops): predicted to win | 7 | 5 | 5 |
+| ... of these, 8GB against 16GB (9) | 0 | 0 | 1 |
+
+- Predicted against measured, a dot per contract and LLM: `scatter_<fitted model>.png`, `scatter.csv`. All domains together the
+  full has r = .99 / .98 / .95 and the direct .95 / .94 / .94, but on synthetic laptops the r of the direct is .71-.78 in the 4 big
+  models against .96-.97 in the 8 small ones; rugs and chairs: the r of the full rests on one dot.
+- **By construction** all the identical pairs of one rival get one probability (a difference of two weights): measured,
+  qwen-32 `8GB` against 16GB runs from 0.01 to 0.76 (Apple high); BT-lin 0.99, GRUM 0.91, two-stage 0.20 (measured mean 0.19).
+- So a small mean error of the direct hides the misses: most requests are at 1.00 for everyone.
+- **The diagonal block of B is not the direct compliance** where the model fails; the direct has to be measured.
+
+**Why is the direct above the full? Lotan's idea: very different items are hard to compare, a twin makes the contract a clear
+tie-break.** Tested on single requests, by the number of other features that differ and by which item the no-contract
+weights of those features favour. real_laptops_54, mean over model x contract, 1 → 5 other features differ:
+
+| the taste on the other features | 4 big models | 8 small models |
+|---|---|---|
+| for the item that meets the contract | 1.00 → 0.93 | 0.84 → 0.95 |
+| near zero | 1.00 → 0.96 (1 cell) | 0.88 → 0.56 |
+| against it | 1.00 → 0.78 | 0.82 → 0.46 |
+
+- Mostly the taste, not the difference itself: with the taste on the contract's side the number of differences costs little.
+  In the small models the neutral pairs fall too, so there the difference alone may matter.
+- It does not explain the other side (the full above the direct): 21 of those 24 contracts ask for RAM, and there the taste
+  on the requested feature itself wins although nothing else differs.
+
+## 2026-12-24 — Compliance, the discussion with Lotan (not closed): full against direct, a figure for every model and domain
+
+The definitions of compliance and consistency are being re-discussed from the start, one point at a time. Both are mean
+probabilities, sigmoid(D) per pair, measured (no fitted weights). So far:
+
+- **Full compliance** = every pair where one item meets the contract and the other does not (working choice).
+- **Direct compliance** = only the identical pairs: the items differ in one required feature. Shown beside the full.
+- **Consistency** = the pairs where both items meet the contract (agreed); pairs outside with the same level of the
+  requested feature are a second number; outside with different levels are left out.
+- No weights and no normalising by the start: tried (count only pairs against the model's taste), rejected by Lotan.
+- Open: the one direct number — the mean over the identical pairs, or the hardest rival (= "the hardest level", 12-06 (11)).
+
+`scripts/compliance_full_vs_direct_look.py` → `figs/compliance_full_vs_direct/` (67 figures, `README.md` shows them all,
+`contracts.csv`, `pairs.csv`). Base wording of the wording experiment where a model has no other runs.
+
+| domain | models | contract x model | with identical pairs | identical pairs (median) | full | direct |
+|---|---|---|---|---|---|---|
+| synthetic laptops, instruct | 12 | 107 | 107 | 30 | 0.83 | 0.85 |
+| synthetic laptops, pretrained | 12 | 34 | 34 | 30 | 0.61 | 0.62 |
+| office chairs | 4 | 72 | 72 | 4 | 1.00 | 1.00 |
+| area rugs | 4 | 100 | 68 | 1 | 1.00 | 1.00 |
+| synthetic cars | 12 | 116 | 60 | 1 | 0.96 | 1.00 |
+| real laptops 54 | 12 | 48 | 24 | 0.5 | 0.75 | 0.87 |
+| real laptops / real stocks / books | 3 / 4 / 4 | 78 / 68 / 16 | 0 | 0 | 0.96 / 0.94 / 0.96 | - |
+
+Books: the model sees the title and the author, so two books that differ in one tag are not identical: no direct number.
+
+- The mean of the direct hides failures too: in the 4 big models 15 contracts have a rival the model picks more than
+  half the time, **all synthetic laptops with a RAM request** (qwen-32 `Dell + 8GB + 14-inch`: full 0.98, direct 0.88,
+  against 16GB 0.00).
+- It depends on the pair, not only on the item: gemma-27 under `8GB + 14-inch`, 8GB against 16GB wins 0.00 with the
+  same brand (5 pairs) and 0.75 with another brand (20). The choices are circular, so no score per item can fit it, and
+  GRUM / BT say 0.96-1.00.
+- It is not only "8GB is heard as at least 8GB": under `4GB`, qwen-32 loses always to 8GB but keeps 0.82 against 16GB
+  (olmo-32 0.68 / 0.87). Only gemma-12 (0.00 / 0.01) looks like "at least".
+
 ## 2026-12-23 (4) — "Must have X" means "at least X": the test confirms it; the chairs repeat the picture
 
 **The test** (`MUST6` × `_MUST_TEST` in src/domains.py: prefer / need / must at question 1, on the middle and the top
