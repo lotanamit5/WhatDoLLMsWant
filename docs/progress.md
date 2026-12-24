@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (4) — A fixed budget of M answers: many questions once, or few questions many times (branch `text-sampling`)
+
+Lotan's question on the last lines of the table below. New section in [text_sampling_all_domains.ipynb](../Notebooks/text_sampling_all_domains.ipynb), figures `05_budget_accuracy`, `06_budget_r2` (3 domains × qwen-32, olmo-32, gemma-27).
+A question = one prompt (pair × order × template). M answers are spread evenly over a random part of the training questions; real answers, 40 draws, tested on the exact logits of the same 20% of the pairs.
+5 domains × 3 models, no contract. Medians; accuracy in points from the logits, R² as a share of the logits:
+
+| M | few questions: accuracy | most questions: accuracy | few: R² | most: R² |
+|---|---|---|---|---|
+| 1,000 (2% / 10-21% of the questions) | −4.0 | −1.6 | .35 | .14 |
+| 10,000 (2% / 100%, ×1 to ×2) | −3.4 | 0.0 | .54 | .20 |
+| 100,000 (2-5% / 100%, ×10 to ×21) | −3.4 | +0.1 | .66 | .42 |
+
+- **Accuracy: spread.** The most questions win in all 45 lines without a contract and in 43 of 45 with one (the other two: books, fantasy=yes, qwen-32). The number of questions decides, not M: at the same 10% of the questions, 1,000 and 100,000 answers differ by a median of 0.2 points (more in olmo-32, the least firm model).
+- **R²: the opposite.** The fewest questions win in 43 of 45 and 45 of 45 lines. For olmo-32 in office_chairs and area_rugs the best is in the middle.
+- **One answer to every question is enough for the accuracy**; more answers only buy R².
+- **The questions must be drawn at random, not as whole pairs.** With whole pairs (both orders, all templates) the few-questions end loses 9-16 points and not 3-4 (a side check, not in the notebook).
+
 ## 2026-12-24 (3) — A paper on repeated comparisons (Aiyer & Shao, arXiv 2610.10795), checked on our answers (branch `text-sampling`)
 
 Same model as ours: Bradley-Terry, d answers per context, the target is the mean of the logits over contexts (here a context = a prompt: template × order × pair). A preprint: theory and simulations, no LLM answers.
