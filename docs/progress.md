@@ -8,6 +8,20 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (5) — Why BT from text is sometimes above BT from the logits in accuracy (branch `text-sampling`)
+
+The logits line is not a ceiling for accuracy: BT-lin is fitted by least squares on the size of the scores, not on the winner. Checked with all the training questions, no contract, 5 domains × 3 models (a side script, not in the notebook). "Squeezed" = the exact logits turned into 2p−1, no sampling at all.
+
+| run | test pairs | logits | squeezed | text × 10 | text − logits, 95% over the test pairs |
+|---|---|---|---|---|---|
+| office_chairs, olmo-32 | 415 | 90.1 | 90.8 | 90.8 | +3 pairs, −0.5 to +1.9 points |
+| office_chairs, qwen-32 | 415 | 90.6 | 93.0 | 93.0 | +10 pairs, +0.7 to +4.3 |
+| real_stocks, qwen-32 | 190 | 84.2 | 87.9 | 87.9 | +7 pairs, +0.5 to +7.4 |
+
+- **olmo-32 is inside the noise** (3 pairs), and is below the logits in the laptops, the stocks and the rugs.
+- **qwen-32: the squeeze does it, not the text.** Without sampling the same accuracy comes out. Squeezed scores give less weight to the few very large logits, and the gained pairs are almost all weak ones.
+- **Not a general gain:** of the 15 runs text is above in 6, equal in 4, below in 5; of all 30 (with contracts) above in 11. R² from text is never above.
+
 ## 2026-12-24 (4) — A fixed budget of M answers: many questions once, or few questions many times (branch `text-sampling`)
 
 Lotan's question on the last lines of the table below. New section in [text_sampling_all_domains.ipynb](../Notebooks/text_sampling_all_domains.ipynb), figures `05_budget_accuracy`, `06_budget_r2` (3 domains × qwen-32, olmo-32, gemma-27).
