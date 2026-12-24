@@ -8,6 +8,22 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (3) — A paper on repeated comparisons (Aiyer & Shao, arXiv 2610.10795), checked on our answers (branch `text-sampling`)
+
+Same model as ours: Bradley-Terry, d answers per context, the target is the mean of the logits over contexts (here a context = a prompt: template × order × pair). A preprint: theory and simulations, no LLM answers.
+Their point: with few answers per context, the mean over contexts can put the items in the wrong order. Checked on 133 runs (without qwen-0.5, olmo-1):
+
+| check | result |
+|---|---|
+| pairs whose prompts disagree on the winner | median 27% |
+| pairs where the expected mean of one-answer estimates has the sign of the mean logit | median 99.5%, worst run 95.1% |
+| their estimate (harmonic numbers) against ours (log with ½), 50 answers | accuracy gap −0.70 against −0.70; R² share .461 against .471 |
+| same total, 1 answer per prompt on average: all the prompts × 1 / a tenth of them × 10 | mean accuracy gap −1.2 / −4.5; R² share .13 / .32 |
+| same total, 10 per prompt: all × 10 / a tenth × 100 | −0.8 / −3.7; .33 / .51 |
+
+- **Use:** a budget goes to more prompts, not to more answers per prompt, when the target is accuracy. For the size of the preference (R²) repeats help.
+- **Not for us:** "log(1/Δ) answers are enough" holds for bounded logits; the constant grows like e^(largest logit), so it does not help the firm models. Their estimate has the same ceiling (H_1000 = 7.5).
+
 ## 2026-12-24 (2) — The loss of R² is the counting, not the model; what the models answer (branch `text-sampling`)
 
 Two questions of Lotan on the entry below. New sections in [text_sampling_all_domains.ipynb](../Notebooks/text_sampling_all_domains.ipynb), figures `02_math_or_model`, `03_kinds_of_answers`, `04_kinds_of_answers_by_domain`.

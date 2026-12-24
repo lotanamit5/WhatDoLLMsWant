@@ -268,7 +268,9 @@ class HFTextAgent(TextAgent, InstructedHFAgent):
         self.eos = set(eos if isinstance(eos, list) else [eos]) | {self.tokenizer.eos_token_id}
         c = self.model.config.get_text_config()  # the size of the cache of one token (bfloat16: 2 bytes; keys and values)
         self.token_bytes = 4 * c.num_hidden_layers * c.num_key_value_heads * (getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads)
-        self.free = .8 * sum(torch.cuda.mem_get_info(g)[0] for g in range(torch.cuda.device_count())) if torch.cuda.is_available() else 8e9
+        # the layers are spread evenly, so the GPU with the least free memory decides (qwen-72 ran out of memory on one GPU, 12-24)
+        free = [torch.cuda.mem_get_info(g)[0] for g in range(torch.cuda.device_count())]
+        self.free = .7 * len(free) * min(free) if free else 8e9
         # the smallest models give many different texts, and their caches are small: more beginnings at once
         self.grow = 256 if self.model.num_parameters() < 1.2e9 else self.batch
         self.answers = Counter()               # every text of the run so far, for its done.json
