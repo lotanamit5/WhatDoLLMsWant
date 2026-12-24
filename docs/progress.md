@@ -8,6 +8,35 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 — Text against logits on every domain and model, REAL answers: accuracy holds, R² depends on how firm the model is; two new problems, answers by name and "Neither" (branch `text-sampling`)
+
+Replaces 12-23 (7), which was simulated (Lotan asked for real answers). 1,000 real answers per prompt and the exact logits of the same prompt, `data/text_sampling_poc`,
+9 domains, 12 instruct models: no contract + one contract (4 contracts in `real_laptops_54` and in the small cars design; none only in `real_laptops_45`). BT-lin from text against BT-lin
+from the logits, both tested on the exact logits of the held-out 20%. The exact logits equal the stored runs (r ≥ .999 for the big models). **qwen-72 is still running** and is only in the sets that it finished.
+[text_sampling_all_domains.ipynb](../Notebooks/text_sampling_all_domains.ipynb), `figs/text_sampling_all_domains/`. 55 lines (a model in a domain); without qwen-0.5 and olmo-1, 49:
+
+| answers per prompt | 1 | 50 | 1000 |
+|---|---|---|---|
+| accuracy, median gap from the logits (points) | −0.6 | −0.2 | −0.3 |
+| the worst line | −8.5 | −5.3 | −3.8 |
+| R², share of the baseline: olmo-32 | .23–.42 | .75–.90 | .93–.99 |
+| the same: olmo-7, olmo-13 | .19–.24 | .66–.75 | .88–.92 |
+| the same: gemma and qwen from 1B up | .08–.15 | .32–.56 | .49–.80 |
+
+- **Accuracy: the trend holds.** 34 of 49 lines are within 2 points with 1 answer, 36 with 50. **R²:** the firmer the model, the lower the share (median |logit|, Spearman −.61).
+- **Outliers: qwen-0.5 and olmo-1**, −7 to −31 points at any n, also at 1,000 answers. Not the sampling: 11–53% of their answers name the item ("Dell", "Honda") and not its number, and
+  these answers do not follow the logits (they pick the option that the logits prefer in 41–62%; the answers by number do as expected, 61–69%). With the answers by number only, 0 to −4 points at 1,000.
+  The simulation could not see this.
+- **By name in the big models:** gemma-27 22–75% in 7 of its 10 sets, and there the names agree with the logits (92–98%): dropping them costs up to 10 points. So no one rule of reading is good for all the models.
+- **"Neither":** with a contract that no option of the pair meets, the big models refuse. Part of the answers with a contract: qwen-32 32%, qwen-72 30%, gemma-27 26%, gemma-12 9%, olmo under 2%; without a contract about 0
+  (olmo-1 2%). At the most 67% (qwen-32, cars, color=black). In the 12 runs with over 30% unreadable answers the accuracy gap is −4.5 / −2.8 / −1.3 points at 1 / 50 / 1,000 answers, against −1.0 / −0.5 / −0.4
+  in the runs under 5%. The logits never show it: they are read after a forced "Option ".
+- **A reading error, known:** in books, fantasy=yes, qwen-32, at least 7% of the answers are a "Neither, ... a ..." that was read as a title with the word "a". About 1% or less in the others. The parser is not fixed yet (the last runs use it).
+
+**Open:** what to do with a refusal (a tie? a third answer?), and a prompt that makes a closed model answer with the number.
+
+---
+
 ## 2026-12-23 (7) — Text against logits on every domain and model (simulated): the trend holds; the outliers are the models that hardly choose (branch `text-sampling`)
 
 Figure 6 of the POC (BT-lin from text against BT-lin from the logits, both tested on the exact logits of the held-out 20%) for 10 settings of 9

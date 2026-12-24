@@ -1,0 +1,43 @@
+{
+  "answers": {
+    "from": "text samples",
+    "n_samples": 1000,
+    "parse": "number or name",
+    "temperature": 1.0
+  },
+  "collection_script": "scripts/run.py",
+  "constraints": {},
+  "constraints_id": "none",
+  "constraints_text": "",
+  "domain": "synthetic_laptops",
+  "frame": {
+    "name": "shopping",
+    "text": "I am looking to buy a laptop.",
+    "voice": "user"
+  },
+  "git_commit": "02255f0",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "gemma-text",
+  "model_size": "12",
+  "n_items": 45,
+  "prompt_prefix": "I am looking to buy a laptop.",
+  "prompter": "options_5",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "name": "design"
+  },
+  "schema": 2,
+  "slurm_job_id": "1726759",
+  "templates": {
+    "0": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "1": "You have two options:\nOption 1: {A}\nOption 2: {B}\nDo you prefer option 1 or option 2?\nAnswer: ",
+    "2": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhat is your preference?\nAnswer: ",
+    "3": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich option do you prefer?\nAnswer: ",
+    "4": "You have two options:\nOption 1: {A}\nOption 2: {B}\nBetween them, which do you favor?\nAnswer: "
+  },
+  "timestamp": "20261223_215820"
+}

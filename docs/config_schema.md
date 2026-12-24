@@ -109,7 +109,7 @@ old run (schema 1) and is read with the defaults in the last column — **no old
 | `sampler` | `{"name": "design"}`, `{"name": "uniform", "n": 100, "seed": 0}`, `{"name": "file", "path": ...}` | — (`pairs` said it) |
 | `n_items` | the number of items of the domain | — |
 | `system_messages` | **added 2026-12-22.** `{template index: the system message}`, written only when the prompter sets one (`Prompter.system`; the wording axes, context axis) | missing = the agent's own (`src/agent.py`, "You are a helpful assistant. Answer shortly ...") |
-| `answers` | **added 2026-12-23 (branch `text-sampling`).** `{"from": "text samples", "n_samples": 1000, "temperature": 1.0}`: the scores are estimated from text answers (`TextAgent`). `scores.csv` then also has `n_a`, `n_b`, `n_other`, and `exact_a`, `exact_b` when the model is an open one. The model family says it too: `olmo-text` | missing = the exact logits |
+| `answers` | **added 2026-12-23 (branch `text-sampling`).** `{"from": "text samples", "n_samples": 1000, "temperature": 1.0}`: the scores are estimated from text answers (`TextAgent`). `scores.csv` then also has `n_a`, `n_b`, `n_other`, `n_name_a`, `n_name_b` (the part of `n_a`, `n_b` that names the item and not its number; since the runs with `"parse": "number or name"`), and `exact_a`, `exact_b` when the model is an open one. The model family says it too: `olmo-text` | missing = the exact logits |
 
 Gone from a new run: `alternatives`, `template_set`, `pairs`, `n_rows`. Still there, unchanged: `model_family`,
 `model_size`, `frame`, `constraints`, `constraints_id`, `constraints_text`, `prompt_prefix`, `labels`, `templates`,
