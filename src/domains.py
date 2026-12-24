@@ -102,7 +102,7 @@ class SyntheticCars(ItemsData):
                          + _axes_wave2({"name": "uniform", "n": 200}, ["horsepower=100 hp", "transmission=manual", "color=black"], models))]
             + [dict(models=MUST6, prompters=_MUST_TEST, contracts=["horsepower=150 hp", "horsepower=200 hp"],
                     sampler={"name": "uniform", "n": 200})]
-            + [dict(models=text_of(BIG3), prompters=["options_1"], contracts=["none", "company=BMW"]),
+            + [dict(models=text_of(BIG3 + ["qwen-32"]), prompters=["options_1"], contracts=["none", "company=BMW"]),
                dict(models=text_of(ALIGNED), prompters=["axes_q1_b_b"], sampler={"name": "uniform", "n": 200},
                     contracts=["none", "horsepower=100 hp", "transmission=manual", "color=black"])])
     old = {"synthetic_cars": "default"}
@@ -131,7 +131,7 @@ class RealLaptops(ItemsData):
     reps = {"default": lambda r: r["text"], "no_price": lambda r: r["text"].rsplit(", €", 1)[0]}
     plan = [dict(models=BIG3, prompters=["options_1"], contracts="all"),
             dict(models=["gemma-27"], reps=["no_price"], prompters=["options_1"], contracts=["none"]),
-            dict(models=text_of(BIG3), prompters=["options_1"], contracts=["none", "brand=HP"])]
+            dict(models=text_of(BIG3 + ["qwen-32"]), prompters=["options_1"], contracts=["none", "brand=HP"])]
     old = {"real_laptops": "default"}
 
     @property

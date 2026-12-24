@@ -8,6 +8,21 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (7) — The budget figures on the big sets; gemma-27 answers with the brand (branch `text-sampling`)
+
+Four new qwen-32 runs (`real_laptops` none + HP, `synthetic_cars` options_1 none + BMW; 35,640 prompts, 114 minutes on the workstation). The two figures now show `real_laptops` and `synthetic_cars` with options_1 instead of the small sets: 357 and 1,487 test pairs, not 46 and 40. There are no stored logit runs of qwen-32 on these sets, so the logits of the new runs could not be compared with old ones (on the small car set: r ≥ .9998).
+
+| no contract, 7 domains × 3 models, medians | few questions: accuracy | most questions: accuracy | few: R² | most: R² |
+|---|---|---|---|---|
+| M = 1,000 | −4.0 | −1.6 | .35 | .13 |
+| M = 10,000 | −3.4 | 0.0 | .54 | .20 |
+| M = 100,000 | −2.7 | +0.1 | .66 | .42 |
+
+- **Same trend, now without the noise:** the most questions win the accuracy in 63 of 63 lines, the fewest win the R² in 61 of 63 (with a contract 61 and 63 of 63).
+- **New: gemma-27 on the cars stays 3.3 points under the logits at any budget** (92.4 against 95.7; −49 of 1,487 test pairs, 95%: −4.5 to −2.2). It is not the counting: the squeezed logits give 95.8.
+- **It goes with how gemma answers:** whenever the two cars have different brands (84% of the prompts) it says the brand ("Toyota"), not the number. The brand then weighs more than in the logits (Ford −.46 against −.21, BMW +.25 against +.10, in sd of the utility). On prompts with |logit| > 4 the text picks the option of the logits in 99.8% when the brand is the same and 95.4% when it is not. The logits are read after a forced "Option ", so they never see this.
+- qwen-32: above the logits on the cars (+12 pairs, +0.1 to +1.6 points; the squeeze gives it too), below on the real laptops (−8 of 357 pairs, −4.8 to +0.3: inside the noise).
+
 ## 2026-12-24 (6) — The budget figures with real laptops and cars (branch `text-sampling`)
 
 At Lotan's request the figures `05_budget_accuracy` and `06_budget_r2` now show real_laptops_54, synthetic_cars and office_chairs (before: synthetic_laptops, real_stocks, office_chairs), and the table of the section has 7 domains and not 5.

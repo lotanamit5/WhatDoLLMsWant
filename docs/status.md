@@ -17,7 +17,8 @@
   **All domains and models, real answers (progress 12-24; replaces the simulated 12-23 (7)):** accuracy holds (median −0.2 points at 50 answers), R² does not for firm models
   (.32–.56 of the baseline at 50, olmo-32 .75–.90). Outliers: qwen-0.5 and olmo-1 (−7 to −31 points: they answer with the item's name). The big models answer "Neither" when no option meets
   the contract (26–32% of the answers with a contract). The loss of R² is the counting, not the model (12-24 (2)). With a fixed budget, one answer to every question gives the
-  accuracy of the logits; many answers to few questions give R² but lose 3-4 points (12-24 (4)). **Running:** the last qwen-72 runs. **Open:** how to read a refusal, the parser error of "Neither, ... a ...".
+  accuracy of the logits; many answers to few questions give R² but lose 3-4 points (12-24 (4), (7)).
+  Exception: gemma-27 on the cars stays 3.3 points under the logits at any budget; it answers with the brand, and the brand then weighs more (12-24 (7)). **Running:** the last qwen-72 runs. **Open:** how to read a refusal, the parser error of "Neither, ... a ...".
   Next: a closed model. Open for Lotan: a fit on the counts, for the size.
 - **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
