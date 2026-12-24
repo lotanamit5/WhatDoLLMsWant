@@ -8,6 +8,37 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (2) — The loss of R² is the counting, not the model; what the models answer (branch `text-sampling`)
+
+Two questions of Lotan on the entry below. New sections in [text_sampling_all_domains.ipynb](../Notebooks/text_sampling_all_domains.ipynb), figures `02_math_or_model`, `03_kinds_of_answers`, `04_kinds_of_answers_by_domain`.
+**qwen-72 is still partial** (13 runs in the counts of answers; fewer in the R²).
+
+**1. Is "a firm model is harder" only mathematics?** Compared, per run, the R² share from the real text with what counting alone predicts (binomial counts drawn from the exact logits: a calculation, not answers of the model).
+131 runs, without qwen-0.5 and olmo-1:
+
+| answers per prompt | 1 | 50 | 1000 |
+|---|---|---|---|
+| real text, median R² share | .127 | .474 | .696 |
+| counting alone | .128 | .479 | .699 |
+| variance between the runs that counting explains | 99% | 98% | 96% |
+| real text after ONE stretch per run (fitted on the logits: a diagnosis) | .977 | .986 | .991 |
+
+- **Yes, almost all of it.** With n answers the estimate is never above log(2n+1), 7.6 for 1,000: logits of 8 and of 17 look the same. What is lost is the size of the scores, not their order.
+- **What is beyond it:** 12 of 131 runs lose more than 5 points of share than counting predicts. The seven with the largest loss: refusals (gemma-27 and qwen-32 with a contract, −.07 to −.22) or many names (gemma-12, olmo-7). And that the olmo models are less firm than gemma and qwen is a fact about the models.
+
+**2. The kinds of answers** (% of the answers, mean over the domains; no contract → with a contract):
+
+| model | number | name | refuses to choose | something else |
+|---|---|---|---|---|
+| gemma-27 | 38 → 58 | 62 → 16 | 0 → 26 | 0 → 0 |
+| qwen-32 | 82 → 66 | 18 → 3 | 0 → 31 | 0 → 0 |
+| qwen-72 (partial) | 100 → 71 | 0 → 0 | 0 → 29 | 0 → 0 |
+| gemma-12 | 76 → 89 | 24 → 3 | 0 → 8 | 0 → 1 |
+| olmo-1 | 42 → 51 | 37 → 34 | 2 → 1 | 18 → 14 |
+| qwen-0.5 | 70 → 67 | 25 → 28 | 0 → 0 | 5 → 5 |
+
+The other six: 68–100% number, the rest almost all names, refusals at most 2%. Models are not in the same domains, so compare models inside one domain (figure 04).
+
 ## 2026-12-24 — Text against logits on every domain and model, REAL answers: accuracy holds, R² depends on how firm the model is; two new problems, answers by name and "Neither" (branch `text-sampling`)
 
 Replaces 12-23 (7), which was simulated (Lotan asked for real answers). 1,000 real answers per prompt and the exact logits of the same prompt, `data/text_sampling_poc`,
