@@ -15,10 +15,10 @@
   (`launch.py --server diogenes`). Downstream (12-23 (6)): the held-out accuracy of BT / GRUM is as with
   the exact logits (.94) even at 1 answer, the R² is not (.80 at 50 answers, against .94), and the R² seen on the text hides it (.91).
   **All domains and models, real answers (progress 12-24; replaces the simulated 12-23 (7)):** accuracy holds (median −0.2 points at 50 answers), R² does not for firm models
-  (.32–.56 of the baseline at 50, olmo-32 .75–.90). Outliers: qwen-0.5 and olmo-1 (−7 to −31 points: they answer with the item's name). The big models answer "Neither" when no option meets
-  the contract (26–32% of the answers with a contract). The loss of R² is the counting, not the model (12-24 (2)). With a fixed budget, one answer to every question gives the
+  (.32–.66 of the baseline at 50, olmo-32 .75–.90). Outliers: qwen-0.5 and olmo-1 (−7 to −31 points: they answer with the item's name). The big models answer "Neither" when no option meets
+  the contract (with a contract: qwen-32 33%, gemma-27 26%, qwen-72 20% of the answers; olmo-32 almost never). The loss of R² is the counting, not the model (12-24 (2)). With a fixed budget, one answer to every question gives the
   accuracy of the logits; many answers to few questions give R² but lose 3-4 points (12-24 (4), (7)).
-  Exception: gemma-27 on the cars stays 3.3 points under the logits at any budget; it answers with the brand, and the brand then weighs more (12-24 (7)). **Running:** the last 4 of 175 text runs, one slow qwen-72 job (books fantasy=yes; small cars none, color=black; real_laptops_54 screen=14-inch); until then qwen-72 is not in the lines of these three sets. **Open:** how to read a refusal, the parser error of "Neither, ... a ...".
+  Exception: gemma-27 on the cars stays 3.3 points under the logits at any budget; it answers with the brand, and the brand then weighs more (12-24 (7)). All 175 text runs are complete (12-25). **Open:** how to read a refusal, the parser error of "Neither, ... a ...".
   Next: a closed model. Open for Lotan: a fit on the counts, for the size.
 - **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,

@@ -8,6 +8,20 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-25 — All the text runs are complete, qwen-72 is in every domain (branch `text-sampling`)
+
+175 of 175 runs. The last ones (qwen-72: books fantasy=yes, the small cars, real_laptops_54) match the stored logit runs (r ≥ .9995, same winner in 98-100% of the prompts). The notebook was run again; 57 lines (domain × model) without qwen-0.5 and olmo-1.
+
+| qwen-72, new lines | test pairs | accuracy, 1 answer | accuracy, 50 answers | R² share, 50 answers | R² share, 1000 |
+|---|---|---|---|---|---|
+| books | 446 | +1.1 | +1.1 | .51 | .69 |
+| real_laptops_54 | 184 | +0.1 | +1.5 | .47 | .68 |
+| synthetic_cars, small set | 160 | −2.4 | −3.1 | .44 | .64 |
+
+- **Nothing changes:** the median gap in accuracy is −0.4 points with 1 answer and −0.2 with 50; 43 of 57 lines are within 2 points at 50. The counting still explains 96–99% of the loss of R² (151 runs).
+- **The −3.1 of the small cars is 5 pairs of 160**; on the big car set (2,974 pairs over two contracts) qwen-72 is at +0.5.
+- Refusals with a contract: qwen-32 33%, gemma-27 26%, qwen-72 20% of the answers, olmo-32 0.2%.
+
 ## 2026-12-24 (7) — The budget figures on the big sets; gemma-27 answers with the brand (branch `text-sampling`)
 
 Four new qwen-32 runs (`real_laptops` none + HP, `synthetic_cars` options_1 none + BMW; 35,640 prompts, 114 minutes on the workstation). The two figures now show `real_laptops` and `synthetic_cars` with options_1 instead of the small sets: 357 and 1,487 test pairs, not 46 and 40. There are no stored logit runs of qwen-32 on these sets, so the logits of the new runs could not be compared with old ones (on the small car set: r ≥ .9998).
