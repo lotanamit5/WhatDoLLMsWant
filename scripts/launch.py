@@ -14,6 +14,9 @@ written by hand and nothing that is done is sent again: run the same line twice 
                        model on two servers: half of its contracts in each call
     --out <name>       a pilot: write to data/<name>/ and count only what is there (the domain's own runs are not touched)
     --sample <n>       measure n pairs per run, not the design's pairs (a pilot)
+    --pairs <folder>   measure the pairs of <folder>/<contract id>.csv (two columns of item ids), not the design's; a
+                       contract with no file is not sent. Always with --out: next to the domain's own run it would be
+                       a second run with the same key, and the gate refuses both
     --server <name>    default heraclitus
     --min-minutes <n>  a model's runs are split into parallel jobs only while each keeps n minutes of scoring (30)
 
@@ -39,16 +42,20 @@ ap.add_argument("--models", default="")
 ap.add_argument("--contracts", default="")
 ap.add_argument("--out", default="")
 ap.add_argument("--sample", type=int, default=0)
+ap.add_argument("--pairs", default="")
 ap.add_argument("--server", default="heraclitus")
 ap.add_argument("--min-minutes", type=float, default=30)
 args = ap.parse_args()
 data = DOMAINS[args.domain]
+assert not args.pairs or args.out, "--pairs needs --out"
 
 wanted, extra = run_status(data, f"data/{args.out}" if args.out else None)
 if args.models:
     wanted = wanted[[k[0] in args.models.split(",") for k in wanted.key]]
 if args.contracts:
     wanted = wanted[[k[4] in args.contracts.split(",") for k in wanted.key]]
+if args.pairs:
+    wanted = wanted[[os.path.isfile(f"{newton.ROOT}/{args.pairs}/{k[4]}.csv") for k in wanted.key]]
 n = wanted.state.value_counts()
 print(f"{data.name}{' in data/' + args.out if args.out else ''}: wanted {len(wanted)} | "
       + " | ".join(f"{s} {n.get(s, 0)}" for s in ("done", "running", "stopped", "broken", "missing")))
@@ -62,9 +69,11 @@ if send.empty:
     sys.exit()
 
 runs = []
-for r in send.run:
+for key, r in zip(send.key, send.run):
     if args.sample:
         r = dict(r, sampler={"name": "uniform", "n": args.sample})
+    if args.pairs:
+        r = dict(r, sampler={"name": "file", "path": f"{args.pairs}/{key[4]}.csv"})
     model = r["model"]
     runs.append(dict(model=model, prompts=n_prompts(r), folder=args.out or data.folder.split("/", 1)[1],
                      run={k: v for k, v in r.items() if k != "model"}))

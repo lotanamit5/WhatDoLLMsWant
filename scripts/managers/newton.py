@@ -33,10 +33,10 @@ SBATCH = "sbatch -p bml -A bml"
 CPUS = 8                                   # per job. CPUs count too: a job that does not fit in them removes others
 # GPUs, GB per GPU, and how many GB of model weights may sit in /tmp at once.
 SERVERS = {
-    "heraclitus": dict(gpus=8, gpu_gb=96, cache_gb=70),       # /tmp is the root disk, 444 GB, but since 12-02 only
-                                                              # 65-70 GB of it are free (the rest is not ours; 67 GiB
-                                                              # on 12-12): one model of ~65 GB at a time, no qwen-72.
-                                                              # `df -h /tmp` there before a launch. The fast server.
+    "heraclitus": dict(gpus=8, gpu_gb=96, cache_gb=330),      # /tmp is the root disk, 444 GB, and the free part of it
+                                                              # changes: 355 GB on 12-24, 65-70 GB from 12-02 to
+                                                              # 12-22, 0 on 12-23. `df -h /tmp` there before a launch,
+                                                              # and lower this number if needed. The fast server.
     "plato1": dict(gpus=16, gpu_gb=16, cache_gb=400),         # the cache limits of plato / plotinus are a guess:
     "plato2": dict(gpus=16, gpu_gb=16, cache_gb=400),         # check `df /tmp` there before a big launch
     "plotinus1": dict(gpus=16, gpu_gb=24, cache_gb=400),

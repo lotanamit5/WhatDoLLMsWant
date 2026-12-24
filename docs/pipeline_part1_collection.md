@@ -212,6 +212,7 @@ Everything from the repo root, with `~/miniconda3/envs/whatdo-llms-want/bin/pyth
 | send, without removing anybody's job | `python scripts/launch.py <domain> free` |
 | send again runs that started and stopped | add `--retry` |
 | a pilot in its own folder, few pairs | add `--out <name> --sample 100` (and `--models qwen-32`) |
+| measure chosen pairs, next to a run that exists | add `--out <domain>_<what> --pairs <folder>`: `<folder>/<contract id>.csv` holds two columns of item ids; a contract with no file is not sent |
 | only some contracts; or one model on two servers | add `--contracts pe=low,pe=high` (half of the contracts in each call, each with its `--server`) |
 | check a pilot | `python scripts/check_runs.py <domain> --out <name>` |
 | see the prompts of a domain's plan | `python scripts/run.py --model qwen-72 --plan <domain> --dry` |
@@ -371,7 +372,9 @@ stay as the record of how they were built.
   cars BT-feat reaches 95% of full accuracy with 2,000–5,000 of 228,480 rows; BT-full needs 10,000–20,000. Stopping
   by weight stability assumes BT is the right model, and it is not exact (68–91% of the residual variance is lack of fit).
 - Must-measure pairs before sampling (target items of the tracks; the pairs the compliance metric needs).
-- `--extend` (adding pairs to a finished run). Today two complete runs with one key fail the gate.
+- `--extend` (adding pairs to a finished run). Today two complete runs with one key fail the gate. Until it is built
+  (since 12-24): `--pairs` with `--out`, so the added pairs sit in their own folder and the analysis joins them itself.
+  Chosen pairs are not a random sample: they must not enter a mean over "every pair" or a fit without thinking.
 - A job report in the manager (server, speed, exit code from the logs), and spilling to a second server.
 - The run check as the loader of `scripts/report.py` (the report still reads `data/` by itself — part 2).
 - Reps beyond `default` for the old domains; the "I must" wording; label variants (A/B, swapped order) for aligned models.
