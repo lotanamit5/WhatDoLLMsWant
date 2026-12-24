@@ -8,6 +8,19 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-24 (6) — The budget figures with real laptops and cars (branch `text-sampling`)
+
+At Lotan's request the figures `05_budget_accuracy` and `06_budget_r2` now show real_laptops_54, synthetic_cars and office_chairs (before: synthetic_laptops, real_stocks, office_chairs), and the table of the section has 7 domains and not 5.
+
+| no contract, 7 domains × 3 models, medians | few questions: accuracy | most questions: accuracy | few: R² | most: R² |
+|---|---|---|---|---|
+| M = 1,000 | −5.7 | −0.8 | .32 | .13 |
+| M = 10,000 | −4.3 | +0.1 | .54 | .24 |
+| M = 100,000 | −3.4 | +0.1 | .66 | .42 |
+
+- **Same trend:** the most questions win the accuracy in 62 of 63 lines (the other: olmo-32, real_laptops_54, M = 100,000: −2.8 points, about one test pair), the fewest win the R² in 60 of 63.
+- **The two new rows are noisy:** 46 and 40 test pairs, one pair = 2.2–2.5 points. The bars show the draw of questions and answers only. The big sets of these domains (`real_laptops`, `synthetic_cars` with options_1: about 350 and 1,487 test pairs) have no qwen-32 text run.
+
 ## 2026-12-24 (5) — Why BT from text is sometimes above BT from the logits in accuracy (branch `text-sampling`)
 
 The logits line is not a ceiling for accuracy: BT-lin is fitted by least squares on the size of the scores, not on the winner. Checked with all the training questions, no contract, 5 domains × 3 models (a side script, not in the notebook). "Squeezed" = the exact logits turned into 2p−1, no sampling at all.
