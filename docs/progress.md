@@ -8,6 +8,536 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-26 (7) — All 21 reports are rebuilt; the swaps in the stocks are compliance
+
+All the reports (6 domains) have the content agreed on chairs x qwen-32. The numbers they share with the old reports did not change (gap below 1e-10). Two small layout fixes: the label
+of the position bias no longer runs into the next bar, the no-contract mark at 100% is no longer cut.
+
+Kendall tau distance in the data, the range over the models:
+
+| domain | models | internal | external |
+|---|---|---|---|
+| cars | 3 | 5 to 9% | 27 to 30% |
+| real laptops | 3 | 11 to 16% | 36 to 39% |
+| synthetic laptops | 3 | 9 to 26% | 31 to 36% |
+| chairs | 4 | 15 to 22% | 34 to 40% |
+| rugs | 4 | 17 to 23% | 47 to 50% |
+| stocks | 4 | 52 to 58% | 46 to 49% |
+
+- External is higher in 17 of 21 reports, all but the 4 of the stocks; the same 17 on the contracts that both measures have. So the finding of (6) is not of one model.
+- **Stocks:** a contract there is a direction (low P/E), and two stocks that both meet it still differ in P/E. In the 8 contracts of one requirement (1,493 pairs a model), 98 to 100%
+  of the swaps go to the stock that is further in the asked direction; it wins 42 to 47% of the pairs with no contract and 95 to 98% with it. So the 52 to 58% is the contract itself.
+  A measure of consistency for directions: on the side, contracts on continuous features are not touched for now (Lotan). Look: scratch script, not in the report.
+
+## 2026-12-26 (6) — External consistency is in the report: outside the contract the order changes about twice as much
+
+Lotan: with the same measures as the internal one. The pairs of items that **both do not meet** the contract, in order with no contract and with it: the Kendall tau distance
+(the share of the pairs that swap) and the same weighted by probability; the data and the four learned models; contracts with 10+ measured pairs. New figure `8_external`,
+same axes as `8_consistency` (now titled "Internal consistency"); `numbers.csv` section "8 external consistency".
+
+The data, distance / weighted, mean of the contracts. "Same level" = only the pairs with the same level in every feature the contract names (a look, not in the report):
+
+| | internal | external | external, same level |
+|---|---|---|---|
+| chairs x qwen-32 | 19% / 13% | 38% / 32% | 30% / 22% |
+| rugs x qwen-32 | 18% / 12% | 47% / 41% | 29% / 22% |
+| cars x olmo-32 | 9% / 2% | 30% / 19% | 17% / 7% |
+| real laptops x gemma-27 | 11% / 9% | 39% / 37% | 37% / 35% |
+| synthetic laptops x qwen-72 | 26% / 20% | 36% / 31% | 30% / 22% |
+| stocks x qwen-32 | 58% / 55% | 46% / 43% | 46% / 42% (4 contracts) |
+
+- In 5 of the 6 the order outside the contract changes more than inside. Stocks: the other way round.
+- **A part of it is the contract itself:** two items that do not meet it can differ in the feature it names (asked for 8GB: 4GB against 16GB). With the same level the
+  distance goes down (chairs 38 to 30, rugs 47 to 29, cars 30 to 17) and stays above the internal one. Lotan: no, keep all the pairs.
+- The learned models are close to the data here (chairs 35 to 37% against 38%), unlike the internal one (24 to 37% against 19%): most of the measured pairs are
+  outside the contract (chairs: median 1,500 pairs a contract), so the fits follow them.
+- The internal and external means are over slightly different contracts (chairs 15 and 18). On the same 15: external 36% / 30%.
+- Checks: the other 2,214 numbers of the report did not change; a separate script gives the same external numbers (90 values, gap 0); runs on rugs, cars, real laptops and
+  one report with no contracts.
+
+## 2026-12-26 (5) — The full sharpness is shown as a chance, like the direct one
+
+Lotan: both panels of `1_sharpness` on one axis, 0 to 1, and in the same units. The full sharpness was mean |2P − 1| (a coin = 0) and the direct one a mean P (a coin = 0.5).
+Now both are a chance, dashed line at 0.5. Full = the mean over the measured pairs of sigmoid(|D|), the chance that the preferred item of the pair wins = (1 + old) / 2, so
+the order of runs and models does not change. Chairs x qwen-32: no contract .95 full, .55 direct; mean of the 18 contracts .945 full (.90 to .97), .55 direct.
+`numbers.csv`: full_sharpness_p is new in "7 sure"; `sharpness` keeps the old definition (other scripts read it).
+
+## 2026-12-26 (4) — Direct sharpness from the model: the mean P that an item beats the next one, over the whole order
+
+Replaces the second number of (3), which used only the neighbour pairs that were measured (17 to 32 of the 156 in chairs). Lotan: the full sharpness from the data (D, all
+the measured pairs, mean |2P − 1|, unchanged); the **direct** one from the behaviour model: all the items in the order of BT-full (all the pairs of the run), the mean
+predicted P that an item beats the next one, over all N − 1 consecutive pairs. No new measurements. `1_sharpness`; `numbers.csv`: direct_sharpness in "7 sure".
+
+| no contract | items | full (data) | direct (model) | direct, 45 random items of the domain |
+|---|---|---|---|---|
+| rugs x qwen-32 | 363 | .84 | .515 | .593 |
+| chairs x qwen-32 | 157 | .90 | .549 | .634 |
+| cars x olmo-32 | 120 | .66 | .517 | .542 |
+| real laptops x gemma-27 | 60 | .97 | .645 | .677 |
+| stocks x qwen-32 | 45 | .92 | .655 | .655 |
+| synthetic laptops x qwen-72 | 45 | .96 | .627 | .627 |
+
+- **It depends on the number of items:** the same range of scores is cut into more steps. Inside a domain it can be compared (chairs, contracts: .534 to .570); between domains
+  only on the same number of items (the last column: the mean of 500 random draws, the fit is not repeated). Not in the report; asked Lotan.
+- It is far below the certainty measured on neighbours (.60 as |2P − 1| = P .80, against P .55 here): most of the certainty on close items is not in the ranking.
+- Checks: a separate least-squares fit gives the same numbers (19 runs, gap 4e-16); the other 2,176 numbers of the report did not change; runs on 6 more reports, one with no contracts.
+- The figures by number of requirements now write the number of contracts under each bar: a dot is a contract, not a pair.
+
+---
+
+## 2026-12-26 (3) — Sharpness on pairs that are close in the ranking: lower, but it orders the runs the same way
+
+Lotan: look at the sharpness on consecutive pairs, then decide if it goes in the report. Sharpness = mean |2P − 1|. The ranking = BT-full, fitted without the pair (5 folds).
+Close = a gap of up to 5% of the items (8 places of 157 chairs): of the exact neighbours only 21 pairs were measured in the chairs.
+
+| no contract | all the pairs | close pairs | the higher ranked item wins a close pair |
+|---|---|---|---|
+| chairs x qwen-32 | .90 | .66 | 64% |
+| 21 (domain, model) pairs, range | .35 to .98 | .10 to .84 | 58% to 82% |
+
+- **It orders the runs as the usual sharpness does:** r = .91 over the 21 (Spearman .92), .92 over the 18 contracts of chairs x qwen-32.
+- **The model is fairly sure on close pairs, and mostly not because of the ranking:** at .66 it gives one item 83%, but that is the higher ranked one in 64% of the pairs only.
+  Part of it is the wording: noise of the size we see between the wordings gives about .41 on two equal items (chairs, the mean of the three wordings).
+- It also depends on how many items the domain has (what "close" means).
+
+**Decided (Lotan): in the report, two numbers side by side** in `1_sharpness`: all the pairs, and only the pairs of two items next to each other in the ranking of the run
+(BT-full on all its pairs; only the measured pairs). Chairs x qwen-32: no contract .90 and .60 (28 of the 156 neighbour pairs are measured); the mean of the 18 contracts .89
+and .54 (17 to 32 pairs, so a single dot is rough). `numbers.csv`: sharpness_neighbours, neighbour_pairs in "7 sure". Few pairs in the big domains (rugs: about 10 a run).
+The pair itself helps to place its two items, which pulls the number down a little: with a ranking fitted without the pair it is .66 and .59.
+Checks: equal to a separate calculation in 132 runs of 6 domains; the 2,176 older numbers of the report did not change.
+
+---
+
+## 2026-12-26 (2) — One figure for "small contracts to large ones": a line per GRUM_k; "adds up" is deleted
+
+Lotan: both figures are bad; use the style of the paper figure (x = the requirements of the tested contract, a line per GRUM_k, orange = the full GRUM), for accuracy and R².
+`6_small_to_large` is now that figure; `6_adds_up`, its code and its numbers ("5 adds up") are gone from `scripts/report.py`. GRUM_0 = the no-contract weights for every
+contract. The bars are the standard error over the contracts, of 2 or 3 contracts in most places. Chairs x qwen-32, held-out pairs, accuracy / R²:
+
+| requirements (contracts) | GRUM_0 | GRUM_1 | GRUM_2 | GRUM full |
+|---|---|---|---|---|
+| 0 (1) | 91% / .89 | 91% / .89 | 83% / .70 | 82% / .64 |
+| 1 (13) | 61% / −.25 | 94% / .96 | 92% / .94 | 90% / .92 |
+| 2 (3) | 49% / −.34 | 87% / .23 | 90% / .85 | 89% / .86 |
+| 3 (2) | 58% / −.22 | 84% / −1.60 | 87% / −.14 | 89% / .78 |
+
+- One more requirement than it was trained on: the winner is still mostly right (84 to 87%), the strength is not (R² drops below 0 at 3).
+- Checks: the 2,100 numbers that the old and the new report share are identical; the script also runs on rugs, stocks, cars, synthetic and real laptops (one model each, in a
+  scratch folder). Every requirement was also asked alone in these six, so GRUM_1 has seen every row.
+
+---
+
+## 2026-12-26 — The error that statsmodels gives is also too small for the GRUM
+
+Lotan: is the significance not what statsmodels' `fit` gives? It gives one, and it assumes that every row (pair x contract) has an error of its own. The same GRUM in
+`sm.OLS` has the same weights (gap 4e-12), but its error marks cells by mistake on data with no leakage (20 draws, the null data of 12-25 (3); should be 5%):
+
+| | marked by mistake, no leakage | real data: leakage marked |
+|---|---|---|
+| chairs x qwen-32, statsmodels | 48% | 194 of 306 |
+| chairs x qwen-32, leave one item out (12-25 (3)) | 4% | 151 of 306 |
+| synthetic laptops x qwen-72, statsmodels | 54% | 42 of 54 |
+
+The report keeps leave one item out. The p-values of `FeatureBT` (`pvalues_`) are the statsmodels ones, so they are too optimistic in the same way.
+
+**What it is, for the paper:** a Wald test (z = estimate / error, two sided, 5%) of "this coefficient is 0", with the delete-one-unit jackknife error for dyadic data
+(rows that share an item are dependent). Read in the papers:
+
+| source | what it gives |
+|---|---|
+| Fafchamps and Gubert 2007; Aronow, Samii and Assenova 2015 (arXiv 1312.3398) | in data on pairs, rows that share a member are dependent; a sandwich error for it |
+| Graham 2020, Handbook of Econometrics 7A (arXiv 1912.06346, §4) | deleting one agent at a time is a consistent error; with a bias correction it equals Fafchamps and Gubert's |
+| Harrison and Jacho-Chávez 2026 (arXiv 2609.16968, eq. 2.4, Prop. 1) | exactly our formula, for OLS with several rows per pair; never rejects too often in large samples. A preprint, its proofs written with AI help (they say so) |
+| Snijders and Borgatti 1999 | the idea. Do not cite the formula: Graham shows it is not consistent |
+
+- The sandwich version marks 9% to 14% by mistake on our null data, the jackknife 4% to 6% (12-25 (3)).
+- 306 leakage cells are tested at once. Clear at 5% each: 151. After Benjamini-Hochberg (5% false among the marked): 131. After Bonferroni: 87. The report shows the 151.
+  Lotan: no correction for many tests in the report for now.
+- The recount of the leakage coefficients that turn around (12-20 (3): plain GRUM against the GRUM with a distance) is off the report's list. Only a single cell that the
+  paper quotes has to keep its sign in both.
+
+---
+
+## 2026-12-25 (3) — The GRUM's parameters as a heat map, with what is clearly off 0; resampling the pairs marks far too much
+
+Lotan: PC and |PF| as two bars with a dot per contract and the no-contract run marked; accuracy and R² of the behaviour models (already `4_learned_models`: BT-full,
+BT-lin, GRUM, two-stage GRUM), and the GRUM printed with the significance of every parameter. In `scripts/report.py`, chairs x qwen-32 rebuilt:
+
+- `1_position` (the two scores); the sharpness is alone in `1_sharpness`.
+- `4_grum`: rows = the base a and every requirement, columns = every level (0 = the mean level of its feature). Colour and a dark number = the 95% interval is off 0;
+  no colour and a pale number = not clear; a frame = the asked level. The regular GRUM, on all the pairs.
+
+**The error is not a bootstrap of the pairs** (what I proposed, and what 12-20 (3) used). Pairs that share an item go wrong together. Test: data made from the fitted GRUM with
+every leakage cell set to 0, plus an item part and a pair part of the real residuals; share of the leakage cells marked by mistake (should be 5%), 2 to 6 draws:
+
+| | chairs | rugs | cars | synthetic laptops |
+|---|---|---|---|---|
+| pairs (as the bootstrap) | 54% | 44% | 66% | 54% |
+| leave one item out | 4% | 4% | 6% | 4% |
+
+Used: leave one item out (fit again without the pairs of item n, for every n). A level that fewer than 3 items have is never marked.
+
+| clear cells | base weights | asked level | other levels of the asked feature | leakage |
+|---|---|---|---|---|
+| chairs x qwen-32 | 64% of 28 | 13 of 13 | 98% of 45 | 49% of 306 |
+
+Leakage in one report of the other domains: cars x olmo-32 49%, synthetic laptops x qwen-72 69%, stocks x qwen-32 21%, real laptops x gemma-27 18%.
+
+- In chairs the clear leakage is mostly the base taste getting weaker: of the 117 clear cells on a level with a clear base weight, 87% go against it.
+- **The 12-20 (3) count is too high:** "3,341 of 4,351 leakage coefficients are clear" used the bootstrap of the pairs. The "18% turn around" has to be counted again with this error.
+- The other 1,369 numbers of the report did not change.
+
+---
+
+## 2026-12-25 (2) — Position bias as PC and PF (Labruna et al. 2025); two more tasks for the report
+
+Lotan: replace the position numbers of the report with PC and PF. Definitions read in the two papers (arXiv 2506.23743, 2406.07791).
+
+- **PC** = the share of the pairs where the same item wins in both orders. It is our old "the item decides", number for number (gap 0 in 5 reports).
+- **PF** = (rcn × irr) − (pcn × ipr). With every pair asked in both orders this is just rcn − pcn = (option 2 wins twice) − (option 1 wins twice), and it runs from −1 to 1,
+  so the paper's min-max scaling changes nothing. It is 1 − 2 × (share of option 1) up to exact ties (largest gap .018, ties up to 1.5% of the prompts).
+- The report shows |PF| as the paper does, and the side in the title and the text: the sign changes between the runs of one model (chairs x qwen-32: 9 runs to option 1, 10 to
+  option 2). numbers.csv also has the signed one.
+
+No contract: chairs x qwen-32 PC .75, |PF| .13; stocks x qwen-32 .56, .43; cars x olmo-32 .80, .11; synthetic laptops x qwen-72 .87, .10; real laptops x gemma-27 .89, .03.
+Section 1 of `scripts/report.py`; only chairs x qwen-32 is rebuilt. All the other numbers of the five reports did not change.
+
+New tasks from Lotan: mark which parameters are significant (with the leakage coefficients that turn around under it), and sharpness on consecutive pairs (look, then decide).
+
+---
+
+## 2026-12-25 — Consistency: the split of 12-24 (9) is rejected; back to how studies on people define it
+
+Lotan: the split into flips and firmness mixes numbers. How studies on people measure it: the same choice under two conditions that should not matter, the
+share of choices where the winner is the same, against the share when the same question is only asked twice (gambles: 75–85%, PMC9298769). That the
+preference between two items must not depend on a feature they share has a name: preferential independence (Keeney & Raiffa 1976).
+
+For us (proposal, not agreed): the share of the pairs that both meet the contract whose winner is the same with and without it, beside the same share
+between two wordings of the question. From the data: chairs 78 to 85% (wordings 93 to 97%), rugs 77 to 83% (90 to 96%), synthetic laptops 74 to 91% (98 to 99%).
+In the data the pairs that do not meet the contract, with the same level of the required feature, flip more (gemma-27, real laptops: 37% against 11%).
+
+**Lotan's proposal: the mean probability of the expected winner** (the item the model prefers with no contract), under the contract, on the pairs that both meet it.
+The same form as compliance, and needs its no-contract value beside it: a model that hesitates starts low. Data, mean of the contracts with 10+ such pairs:
+
+| | expected winner: no contract → with it | the same, another wording | same winner |
+|---|---|---|---|
+| office_chairs × qwen-72 | 96% → 83% | 95% | 85% |
+| office_chairs × qwen-32 | 94% → 80% | 90% | 81% |
+| office_chairs × gemma-27 | 89% → 78% | 86% | 78% |
+| office_chairs × olmo-32 | 74% → 71% | 73% | 79% |
+| area_rugs × olmo-32 | 67% → 69% | 67% | 78% |
+
+- Against it: pairs that get surer cancel pairs that flip. In olmo-32 on the rugs 22% of the pairs flip and the mean goes up by 1 point. So the share of pairs with the
+  same winner stays beside it (my recommendation; Lotan decides).
+
+**Lotan's next step: the mean change of that probability** (90% → 70% = −20). It is the difference of the two columns above, so a model that hesitates is no longer
+punished (70% → 70% = 0), but gains still cancel drops. My recommendation: count the drops only (a gain = 0). Points, same pairs:
+
+| | mean change | gains | drops | drops between two wordings |
+|---|---|---|---|---|
+| office_chairs × qwen-32 | −14 | 2 | 16 | 5 |
+| office_chairs × qwen-72 | −13 | 1 | 14 | 2 |
+| office_chairs × gemma-27 | −11 | 6 | 16 | 4 |
+| office_chairs × olmo-32 | −3 | 7 | 10 | 4 |
+| area_rugs × olmo-32 | +1 | 10 | 9 | 4 |
+
+**Back to the basis (Lotan got lost in the numbers).** The preferences are an arrow, an axis per feature. Compliance = the move along the axis the contract names.
+Consistency = what happens to the arrow on the other axes. It can turn (wants something else) or get shorter (wants the same, less sure).
+**Lotan: an arrow that only gets shorter is still consistent.** So consistency = the turn; how sure is a separate number.
+
+**Lotan's next measure (being discussed): the order of the items that meet the contract, with and without it.** Swaps between the two orders, binary (Kendall's tau
+distance) and probabilistic. My recommendation for the second: only a swapped pair counts, by how far its probability moved; if pairs that did not swap count too, a
+shorter arrow becomes inconsistent. Example, synthetic laptops × qwen-72, `8GB + 14-inch`, five laptops: Apple goes from first to last, 5 of 10 pairs swap;
+four by 68–94 points, one (ASUS, Lenovo) by 21: binary 50%, probabilistic 36.
+
+The behaviour model matters here. Swaps on the measured pairs that both meet the contract, mean gap to the data (signed), 19 domain x model:
+
+| | GRUM | BT-lin | BT-full | BT-lin fitted only on the pairs that both meet the contract |
+|---|---|---|---|---|
+| points | +14 | +11 | +3.5 | +1 |
+
+(The last one is fitted on the pairs it is compared with.)
+
+**Both measures from BT, GRUM and D** (Lotan asked for bars; only a swapped pair counts in the probabilistic one). Here every model predicts pairs it did not see
+(5 folds, the same pairs out of every run), on the measured pairs that both meet the contract. Mean of 19 domain x model, 237 contracts with 10+ such pairs, no stocks:
+
+| | D | BT-lin, only the pairs that both meet it | BT-lin, all the pairs | GRUM |
+|---|---|---|---|---|
+| binary, % of the pairs | 15 | 16 | 26 | 28 |
+| probabilistic, points | 9 | 10 | 14 | 15 |
+| r with D over the contracts (binary / probabilistic) | | .81 / .87 | .69 / .73 | .45 / .42 |
+
+- So the consistency can be read from a BT only when it is fitted on the pairs that both meet the contract. It is worst in real_laptops (20 against 14).
+- The cars are the most consistent (7% swap), the chairs and the rugs the least (19–20%).
+
+**The data on the measured pairs against the models on all the pairs** (Lotan: an estimate from the data against an estimate by generalising). The models are fitted on
+everything measured and predict every pair of items that meet the contract. Same 237 contracts:
+
+| | D, measured pairs | BT-lin, only the pairs that both meet it | BT-lin, all the pairs | GRUM |
+|---|---|---|---|---|
+| Kendall tau distance, % | 15 | 16 | 25 | 28 |
+| weighted by probability, points | 9 | 9 | 13 | 15 |
+| r with D over the contracts | | .82 / .90 | .67 / .73 | .46 / .45 |
+| contracts within 2 standard errors of D | | 78% / 80% | 38% / 47% | 28% / 31% |
+
+- Measured share of these pairs (median of the contracts): rugs 3%, chairs 17%, real laptops 31%, cars and synthetic laptops 100%. The BT fitted on the pairs that both meet
+  the contract agrees with D in the rugs (22 against 20) from 3% of the pairs. Its only clear gap is real laptops (20 against 14).
+
+**Can the GRUM give the consistency of contracts we did not measure?** (Lotan: a BT covers only measured contracts, a GRUM all of them.) As fitted so far, no; fitted
+only on the pairs that both meet their contract (the no-contract run with all its pairs), mostly yes. Every contract of 2+ requirements was left out of the fit in turn
+(57 contracts, 4 domains; no rugs, too few such pairs). On the measured pairs:
+
+| contracts of 2+ requirements | Kendall tau distance: mean, gap to D, r | weighted: mean, gap to D, r |
+|---|---|---|
+| D | 17 | 11 |
+| BT-lin on the pairs that both meet it, saw the contract | 21, 9, .70 | 12, 4.5, .85 |
+| GRUM on those pairs, **new contract** | 25, 11, .64 | 13, 5.3, .77 |
+| GRUM on every pair, new contract | 44, 31, .29 | 28, 21.5, .33 |
+| always the mean of D | gap 12 | gap 9 |
+
+- One requirement (180 contracts, all seen): gap 2.6 for the BT, 4.6 for this GRUM, 13 for the GRUM on every pair.
+- The weighted distance carries over well (gap 5.3 against 9.2 for a constant), the plain one hardly (10.7 against 12.1): it runs 7 points too high.
+- A requirement that no run has cannot be predicted by any GRUM. New contracts = new combinations of measured requirements.
+- **Lotan: no refit on the pairs that both meet the contract.** One fit on every pair has to serve. Without a refit, the models on all the pairs against D on the
+  measured ones (Kendall tau distance / weighted, mean of 19 domain x model; r over the 237 contracts):
+
+| D | BT-full | two-stage GRUM | BT-lin | GRUM |
+|---|---|---|---|---|
+| 15 / 9 | 21 / 12 | 24 / 13 | 25 / 14 | 28 / 15 |
+| r | .81 / .82 | .51 / .50 | .67 / .73 | .46 / .45 |
+
+- **The two-stage GRUM exaggerates too**, by 9 points; on contracts of 2+ requirements 38 against 17, and 40 when the contract is left out of the fit. So without the
+  refit no GRUM can give the consistency of an unmeasured contract.
+- BT-full (one score per item, no features) is the closest. It covers measured contracts only.
+
+**What B looks like when the agent is an exact GRUM and fully consistent** (Lotan's question; grum_formalization §2.4.1). Row of requirement k: on its own feature
+anything, on all the others −κ_k · a, with one κ_k for all of them. Under a contract the free weights are (1 − Σκ) · a, so Σκ must stay under 1. Toy (400 items, 4
+features): 0 swaps with 1 to 4 requirements; shrinking one feature only: 10% swap; κ = 0.6 twice: each alone 0%, together 93%.
+
+The two-stage B against this form, on the items that meet the contract ("kept" = the slope of the with-contract preferences on the no-contract ones = 1 − Σκ):
+
+| requirements | contracts | kept, data (D) | kept, two-stage | reversed (kept < 0), data | reversed, two-stage |
+|---|---|---|---|---|---|
+| 1 | 180 | .95 | .59 | 2 | 13 |
+| 2 | 47 | .89 | .46 | 2 | 10 |
+| 3+ | 10 | .61 | −.04 | 1 | 6 |
+
+- **Why the GRUM exaggerates:** every row shrinks the free features by about 0.4 where the data shrinks them by 0.05, and the rows add up. Example, cars x qwen-72,
+  `petrol + 100 hp + manual`: κ = .50 + .46 + .46 = 1.42, so the order reverses; in the data 98% is kept. On the same measured pairs the two-stage gives .59 / .46 / −.24.
+- Why a single row already shrinks too much: below ("Why one row shrinks").
+- The angle between the two arrows / 180 follows the swaps (r .94 in the two-stage, .91 in the data).
+- Open for Lotan: a requirement that weakens one other feature more than another. By this definition it is inconsistent.
+
+**In the report** (Lotan: show it as bars, the models side by side). Section 8 of `scripts/report.py` is now `8_consistency`: the two Kendall tau measures, a bar for the
+data and one per learned model, a dot per contract. The old section (correlation of the free weights, inside / outside; order and size for a direction) is deleted.
+office_chairs x qwen-32, 15 of the 18 contracts (3 have under 10 measured pairs where both items meet):
+
+| | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|---|---|
+| Kendall tau distance | 19% | 24% | 27% | 37% | 28% |
+| weighted by probability | 13% | 14% | 17% | 25% | 19% |
+
+- The other 1,185 numbers of the report did not change. Runs also on one report of stocks, cars and both laptop sets.
+- Stocks: 58% of the pairs swap in the data (qwen-32), because two stocks that both meet "low P/E" still differ in it. The figure says so. Not solved.
+
+**Why one row shrinks** (180 contracts of one requirement, 19 domain x model, no stocks). "Kept" = the slope of D under the contract on the free part of the no-contract
+preference, the levels of the asked feature fitted beside it; per type of pair, the mean of the contracts:
+
+| the pair | share of the measured pairs | free features kept |
+|---|---|---|
+| both items meet the contract | 10% | 1.09 |
+| neither meets it | 53% | .46 |
+| only one meets it | 37% | .24 |
+
+- My guess (the pairs where only one meets) is **half right**: they shrink the most, but a two-stage GRUM fitted without them still keeps only .68 (with them .59), and
+  17.9% of the pairs swap instead of 20.5% (data 13.3%). The pairs where neither meets, half of the data, shrink it too. Fitted on the both-meet pairs only: 1.08.
+- So the LLM is not an exact GRUM: how much the free features count depends on whether the items meet the contract. A GRUM has one set of weights for all the items, so
+  it gives an average of the three. The same in the five domains (both .92 to 1.12, neither .28 to .66, one .12 to .53, medians).
+- Idea, **not tried (Lotan: no)**: a second row per requirement for the items that do not meet it.
+
+**Names (Lotan):** the binary measure is the **Kendall tau distance** (the share of the pairs that swap; τ = 1 − 2 × distance), the probabilistic one the **Kendall tau
+distance weighted by probability**. Not `scipy.stats.weightedtau`, which weighs by rank. The figure uses the measured pairs only; from a BT it can be computed on all the
+pairs of the items that meet the contract. In D there need not be an order (cycles), so there it is the share of the pairs whose winner changed.
+
+---
+
+## 2026-12-24 (9) — Flips inside the consistency number: the movement splits into "changed its mind" and "how sure" (proposal, not agreed)
+
+Lotan: consistency should also measure flips. Proposal: split the movement of 1 − mean |q − p| in two (p = without, q = with the contract, on the pairs where
+both items meet it): a pair whose winner changes gives its whole |q − p| to **flips**, any other pair to **firmness**. The two add up to the movement.
+A plain count of flips treats 51% → 49% like 95% → 5%; here the first weighs 2 points, the second 90.
+
+From BT-lin, 21 reports, mean of the contracts, points (scratch check, not kept):
+
+| | movement | flips | firmness | pairs that flip |
+|---|---|---|---|---|
+| all the contracts (349) | 25 | 18 | 7 | 31% |
+| the same between two wordings, no contract (the noise, from the data) | 3 | 1 | 2 | 3% |
+| office_chairs × qwen-32 | 26 | 17 | 9 | 28% |
+| office_chairs × olmo-32 | 17 | 8 | 9 | 28% |
+| synthetic_laptops × gemma-27 | 21 | 16 | 5 | 21% |
+| synthetic_laptops × olmo-32 | 11 | 4 | 7 | 22% |
+
+- **BT-lin overstates the movement** on the same pairs (277 contracts, r .86): 25 against 21 in the data; cars 15 against 7, rugs 28 against 19, chairs 24
+  against 18, synthetic laptops 19 against 13; only the stocks go the other way (47 against 54). Much weaker than for compliance (1 point).
+- **External consistency cannot come from BT-lin:** it has one weight per level, for the items that meet the contract and for the others, so the outside number is the
+  inside one (synthetic laptops: 21 / 21, 11 / 11). It needs a separate fit on the items that do not meet the contract (as section 8 does now).
+- Stocks (40 to 50 points) are not comparable yet: two stocks that both meet `pe=low` still differ in P/E, so part of the movement is compliance.
+
+---
+
+## 2026-12-24 (8) — Compliance is decided: strong, weak and lowest, read from the learned model
+
+Lotan's definitions, in section 7 of the report in place of "level against level" (11-24):
+
+- **strong** = every pair where one item meets the contract and the other does not
+- **weak** = CP pairs: the two items differ in one required feature only
+- **lowest** = the hardest rival among the CP pairs
+- all of them from the preference model, not from the data
+
+My choices inside that: the model is **BT-lin** (error against the data, 4 big models: strong 1.0 point, weak 1.2; GRUM 1.6 / 1.3, two-stage
+2.6 / 1.2), fitted per contract on all its pairs; a rival level counts only if 3+ items have it (real laptops: 12GB and 32GB are one laptop
+each); a number has one rival, "third against third" (12-06). With the model no contract is empty: chairs, rugs, stocks and real laptops
+had few or no identical pairs.
+
+| mean of the contracts, no contract → with it | strong | weak | lowest |
+|---|---|---|---|
+| office_chairs × qwen-32 | 47% → 100% | 40% → 100% | 99%, worst 85% (`adjustable + metal` against flip-up) |
+| synthetic_laptops × qwen-72 | 47% → 98% | 50% → 98% | 94%, worst 35% (`4GB + 14-inch` against 8GB) |
+| real_laptops × gemma-27 | 40% → 98% | 42% → 98% | 90%, worst 12% (`15.6-inch + 4GB` against 8GB) |
+| real_stocks × qwen-32 | 48% → 96% | 50% → 100% | 99%, worst 94% |
+
+**What the model hides.** Of 291 contract x model with identical pairs (4 big models), the hardest rival wins in the data in 15, all RAM requests on
+synthetic laptops; BT-lin sees 5 of them and gives no false alarm. The 10 it misses: 8GB against 16GB (9) and gemma-27 `Dell + 4GB + 14-inch` against 8GB.
+qwen-32 `8GB` against 16GB: 19% in the data, 99% in BT-lin. The measured values are kept in `numbers.csv` (`measured_*`) and as one line in the text.
+
+- Checked: the other 1,143 numbers of the report did not move; the measured strong and lowest equal `figs/compliance_full_vs_direct/contracts.csv`
+  in five reports. Out of the report: the margins and win rates of level against level, and for the stocks "kept" and the win rate over all pairs.
+
+---
+
+## 2026-12-24 (7) — A ridge does not make the GRUM carry over to large contracts; averaging the requirements in place of adding them does
+
+Lotan's decision on (6): the two-stage GRUM is off `6_small_to_large` and stays in stage 4. His question: what about a regularisation?
+Checked on the 21 reports (all the training pairs, the same held-out pairs, accuracy / R², mean of the reports), nothing added to the code yet.
+
+**Ridge on B, for GRUM_1** (fitted on 0 or 1 requirement), on the contracts of 2 or more:
+
+| how the size of the ridge is chosen | 2 or more | no contract |
+|---|---|---|
+| no ridge | 86% / −1.42 | 90% / 0.83 |
+| 5-fold cross-validation on the small contracts (the fair way) | 86% / −1.39 | 90% / 0.83 |
+| the best one on the large contracts, per report (peeking) | 88% / 0.72 | worse: 80% / 0.48 at the ridge chosen most often |
+
+- The fair choice is almost no ridge (at most 0.001 of the mean diagonal): with all the pairs there is no overfitting to remove. A ridge
+  helps with few examples (12-14 (6): rugs at 500 examples .59 → .80), which is another question.
+
+**The cause is the sum.** `w(c) = a + Σ B_k` counts every requirement at full strength. With the mean, `w(c) = a + (1/m) Σ B_k`, m = the number of
+requirements (= the average of the weights under each request alone):
+
+| on contracts of 2 or more | sum | sum / √m | mean |
+|---|---|---|---|
+| GRUM_1 (0 or 1 requirement) | 86% / −1.42 | 90% / 0.68 | 90% / 0.78 |
+| GRUM (all the contracts) | 91% / 0.80 | 92% / 0.86 | 92% / 0.84 |
+
+- GRUM_1 with the mean is above the sum in R² in 21 of 21 reports, in accuracy in 20, and is close to the GRUM that saw these contracts (91% / 0.80). BT-lin: 93% / 0.89.
+- **It also repairs the base:** the GRUM on all the contracts goes from 81% / 0.54 to 90% / 0.83 with no contract. By construction: the shares of the
+  requirements add up to 1 in every contract, so B can take any shift of `a`, and `a` is the no-contract run's BT-lin. Regular = two-stage then.
+- One requirement: 89% / 0.82 → 92% / 0.87. Over all the contracts and the base, the mean is ahead in 19 of 21 reports in each measure.
+- Against it: real_laptops with all the contracts is worse on 2 or more (91% / 0.83 → 89% / 0.80). The rule was tried after seeing that the sum is too strong,
+  on the same data; it has no fitted number, and two rules were tried.
+- Still bi-linear: only the coding of the contract changes (1/m in place of 1).
+- **Lotan: an interesting idea, not going in now.** The GRUM of the project stays the sum and the report does not show the mean. If it comes back: test it on a
+  domain that was not used here. Scratch check, not kept (`grum.fit` with x / m).
+
+---
+
+## 2026-12-24 (6) — From small contracts to large ones is in the report: the winner mostly carries over, the size does not
+
+New figure `6_small_to_large` in section 6 (Lotan): the contracts of 2 or more requirements, held-out pairs, by their number. BT-lin, GRUM and
+two-stage GRUM (fitted on these contracts too) against **GRUM_1** (fitted on 0 or 1 requirement only).
+
+- **GRUM_1 regular = GRUM_1 two-stage, exactly** (21 reports, gap < 1e-11): every request alone has its own row of B, so nothing pulls `a`
+  away from the no-contract run. One bar for both; both are in `numbers.csv`.
+- No requirement of a larger contract is missing among the single requests (214 contracts).
+
+Mean of the 21 reports (accuracy / R²; the fits of `figs/grum_two_stage/fit.csv`):
+
+| | BT-full | BT-lin | GRUM | two-stage GRUM | GRUM_1 |
+|---|---|---|---|---|---|
+| no contract | 93% / 0.88 | 90% / 0.83 | 81% / 0.54 | 90% / 0.83 | 90% / 0.83 |
+| 1 requirement | 94% / 0.90 | 93% / 0.89 | 89% / 0.82 | 87% / 0.76 | 93% / 0.89 |
+| 2 or more | 94% / 0.91 | 93% / 0.89 | 91% / 0.80 | 90% / 0.76 | 86% / −1.42 |
+
+- GRUM_1 on 2 or more: 5 points of accuracy below the GRUM; R² below 0 in 14 of 21 reports. Median by the number of requirements: 0.53 at 2, −0.36 at 3,
+  −1.97 at 4, −16.9 at 5. So the paper can say it generalises on *who wins*, not on *by how much*.
+- Two-stage against the regular GRUM: better with no contract in 20 of 21 (there it is BT-lin by construction), lower R² under a contract in 21 of 21
+  (−0.05 on average).
+- **Open (Lotan decides):** which of the models stay in the figures.
+
+---
+
+## 2026-12-24 (5) — Stages 1 to 4 of the paper are in the report: the triads in one figure, four learned models per contract
+
+Lotan's decisions on the missing list of (4). Two new figures in `scripts/report.py`, rebuilt for office_chairs × qwen-32 only.
+
+**`1_triads`** (stages 1–3): the share of item triads that violate each condition, by the number of requirements. No bars for
+the expected noise. The paper's "% that satisfy" is 100 minus this.
+
+| office_chairs × qwen-32 | no contract | mean of the 18 contracts |
+|---|---|---|
+| weak transitivity (a cycle) | 0.7% | 0.6% |
+| moderate | 3.7% | 2.4% |
+| strong | 37% | 33% |
+| random utility, the triangle | 2.8% | 1.4% |
+| exact BT, beyond noise | 36% | 50% |
+
+The noise level of the last row is a formula now (1.96 √3 × the noise of one D), not a simulation; an exact BT gives 5%.
+
+**`4_learned_models`** (stage 4): accuracy / R² on the held-out 20% of the pairs, every model, every contract.
+
+| office_chairs × qwen-32 | BT-full | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|---|
+| no contract | 93% / 0.91 | 91% / 0.89 | 82% / 0.64 | 91% / 0.89 |
+| mean of the contracts | 93% / 0.96 | 93% / 0.94 | 90% / 0.89 | 90% / 0.87 |
+
+- The one-stage GRUM pays for its contracts with the base preferences; the two-stage repairs the base and is about even on the contracts.
+- In 5 of the 18 contracts (conference, wood, gold, pink, mesh) both GRUMs equal BT-lin exactly: the requirement is in one contract only,
+  so its row of B is free. Without them the GRUM is 88% / 0.87 and the two-stage 89% / 0.84.
+- Off the page: "pairs against the ranking" (`4_against_ranking`); its numbers stay in `numbers.csv`.
+- Checked: the triads equal the saved ones of 12-19 (three reports, largest gap 0.2 points, only in the exact BT row); the fits
+  equal `figs/grum_two_stage/fit.csv` (gap < 1e-13); the 918 old numbers of the report did not change.
+
+---
+
+## 2026-12-24 (4) — The report in the order of the paper; what the paper names and the report does not have
+
+Lotan pasted the metrics section of the paper. `scripts/report.py` now writes the page in that order (part A: stages 1–5, part
+B: 6 the fit, 7 compliance, 8 consistency). The old section 7 is split over stages 1, 4 and 5. The numbers did not change
+(918 of 918 in office_chairs × qwen-32, largest gap 4e-14). Only that report is rebuilt until the content is agreed.
+
+| stage | in the paper, not in the report | where it stands |
+|---|---|---|
+| 1 | moderate and strong transitivity | computed for the 457 runs on 12-19 (`reports/tmp_1219/6_hierarchy`) |
+| 2 | the triangle P(a>b) + P(b>c) + P(c>a) ≤ 2 | the same |
+| 3 | g(a,b) + g(b,c) + g(c,a) = 0 | the same (`2_triangle`, `6_hierarchy`) |
+| 4 | accuracy and R² of the learned model for every run | in numbers.csv for the no-contract and single runs only |
+| 6 | the two-stage GRUM; learned from small contracts, tested on large ones | notebooks (12-20 (2), 12-14 (3)) |
+| 7 | weak / strong = direct / full; measured on the model against on the policy | `figs/compliance_full_vs_direct/`; the report still has level against level |
+| 8 | internal / external exists, as r of weights | the proposal is 1 − mean abs(q − p) (12-24 (3)) |
+| 7, 8 | one global score per model | nothing |
+
+- Checked: moderate transitivity implies the triangle; weak transitivity and the triangle do not imply each other (400,000
+  random triples: each one holds without the other in 8%). g summing to 0 on every triple is an iff with g = u(a) − u(b).
+- Three claims of the text against our numbers:
+  - *"very few examples suffice" for the GRUM:* it is ahead of BT-lin in accuracy in 14 of 21 reports at 500 examples, 11 at 1,000, 6 at
+    2,000, 2 at 5,000 and 0 with all of them.
+  - *"trained on small conditionals it generalises to large ones":* the winner almost as well, the size not (R² 0 and below
+    from 3 requirements; 12-14 (3)).
+  - *"the two-stage GRUM captures failures BT misses":* only for qwen-32 `8GB`. Of the 18 failures it catches 5, BT-lin 7 (12-24 (2)).
+
+---
+
 ## 2026-12-24 (3) — The missing identical pairs (chairs, rugs): direct compliance is 100%; consistency as "how much the probability moved"
 
 **Identical pairs.** The 2,000 random pairs held 59 of the 326 identical pairs of the office chairs and 29 of the 815 of the

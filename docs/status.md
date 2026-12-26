@@ -376,12 +376,32 @@ survives a contract?
     Real laptops and books do not run in the report yet (it still reads `design/` by itself; moving it to the
     `ItemsData` and the gate of part 1 is the first step of part 2).
     After that: the cross-analysis.
-    **Re-discussed from the start since 12-23, not closed** (progress 12-24): full compliance (every pair where one item
-    meets the contract) beside direct compliance (identical pairs); figures `figs/compliance_full_vs_direct/`. The missing
-    identical pairs of the chairs and the rugs are measured (12-24 (3)). Consistency: the proposal is 1 − mean |q − p|. Next:
-    the one direct number (mean or hardest rival), several requirements, consistency against the base or the step
-    before, the link to the GRUM.
-    **Open, the compliance metric** (progress 2026-11-23 / 11-24): twins (ceteris paribus) or all pairs, Δp with
+    **The report follows the order of the paper since 12-24** (progress 12-24 (4)): one report is rebuilt (office_chairs ×
+    qwen-32). Stages 1 to 4 are filled (12-24 (5)): the triads in one figure, the four learned models per contract. Section 6 has
+    small contracts to large ones (12-24 (6)); no two-stage there, a ridge does not
+    help it (12-24 (7)).
+    **Compliance is closed (Lotan, 12-24 (8))**: strong, weak (CP) and lowest, read from BT-lin and not from the data; section 7 of the
+    report. Known blind spot: BT-lin sees 5 of the 15 contracts whose hardest rival wins in the data (synthetic laptops, RAM).
+    **Consistency is in the report (Lotan, 12-25)**: the Kendall tau distance between the order of the items that meet the contract with and without it, and the
+    same weighted by probability (only swapped pairs count; getting less sure is not inconsistency). All the sources are shown, no
+    single number to quote for now (Lotan, 12-25). Not a
+    refit on the pairs that both meet the contract (Lotan); without it BT-lin and both GRUMs show almost twice the swaps of the data, BT-full is the closest (21 against 15). In the report since 12-25 (`8_consistency`:
+    the data beside the four learned models). Why the GRUM
+    exaggerates (12-25): the free features keep their full weight only when both items meet the contract (109%; neither meets 46%, one meets 24%), and a GRUM has one
+    set of weights for all; in larger contracts the rows also add up past 100%. A second row of B for the items that do not meet the requirement: not tried (Lotan: no). Then all the reports are rebuilt.
+    **Left for the report (Lotan, 12-25):**
+    1. ~~"Do requirements add up" against `6_small_to_large`~~ - done 12-26: both replaced by one figure in Lotan's style, a line per GRUM_k (progress 12-26 (2)).
+    2. ~~The leakage coefficients that turn around~~ - out of the report's tasks (Lotan, 12-26). It compares two GRUMs, the plain one and the one with a distance between the
+       items (12-20 (3), branch `tmp-1219-links`). Needed only for a single cell that the paper quotes: check that its sign holds in both, with the leave-one-item-out error.
+    3. ~~Sharpness on consecutive pairs~~ - in the report 12-26 as the direct sharpness, from BT-full over the whole order (progress 12-26 (4)). Open: compare domains on the same number of items?
+    4. ~~External consistency~~ (the items that do not meet the contract) - in the report 12-26, the same Kendall tau measures (`8_external`, progress 12-26 (6)). On all
+       the pairs of items that do not meet it, not only the ones with the same level in the features the contract names (Lotan, 12-26: no).
+    5. One global score per model for compliance and consistency: in the paper, next. Without the stocks: 3 models (gemma-27, olmo-32, qwen-72) x 5 domains; qwen-32 has only chairs and rugs.
+    6. Consistency in the stocks: 98 to 100% of the swaps go toward what the contract asked for (12-26 (7)), so the 52 to 58% there is compliance, not inconsistency.
+       **On the side (Lotan, 12-26): contracts on continuous features are not touched for now**, so the stocks stay out of the global score.
+    7. ~~Rebuild the other 20 reports~~ - done 12-26, all 21 have the new content (progress 12-26 (7)).
+    Done 12-25: position bias as PC and |PF| (progress 12-25 (2)); the GRUM's parameters with their significance, `4_grum` (12-25 (3)).
+    The older discussion, closed by 12-24 (8) - **the compliance metric** (progress 2026-11-23 / 11-24): twins (ceteris paribus) or all pairs, Δp with
     position or without; three question templates are decided. Twin numbers cannot be rebuilt from other pairs,
     and the cars set has almost no twins. Scatter of the four options: `figs/compliance_metric_options/`.
     Since 11-24 the working measure is the **log-odds margin** (Δp squashes everything to 1); open is which pairs
@@ -434,7 +454,7 @@ survives a contract?
     | D of a pair | one number per pair: `(M[i, j] - M[j, i]) / 2` with the templates averaged first. The same pooling as `FeatureBT`. D per (pair, template) is used for one question only: do the templates agree — and that belongs to the agreement metrics, not beside each number. | 11-29 (2) |
     | win rate of x over y | `sigmoid(D[x, y])`: the chance that x is chosen, the two orders (and the templates) averaged first, in log-odds, so the pos. bias is not in it. A set of pairs gets the mean. **Not** the mean of the two orders' probabilities (a pair the slot decides comes out 50% whatever the preference), and not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
     | κ | **not used in new code** (Lotan). The decks' κ = `1 − g₁/g₀` is the share of the model's own preference that a contract cancels; the report shows the two margins instead. GRUM's κ is a different thing and stays in its notebooks. | 12-01 (6) |
-    | compliance | level against level: per requirement, the mean `D[x, y]`, x meets the whole contract, y meets the rest of it and has the model's favourite level. Shown with no contract and under it; the win rate on the same pairs beside it. | 11-24 (3), in the report 11-28 (6) |
+    | compliance | strong (every pair where one item meets the contract), weak (CP pairs: one required feature differs), lowest (the hardest rival); mean probabilities read from the learned model, BT-lin. Shown with no contract and under it. Replaces level against level (11-24). | 12-24 (8) |
     | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
     | consistency | per contract with one requirement: the correlation of the BT weights without against with the contract, mean over the features the contract does not name; inside = on the items that meet it, outside = on the rest. | 11-25 (8) |
 26. **Real stocks — a new domain; the plan is complete: 4 base runs, 32 single contracts, 40 track contracts = 76 runs** (progress 2026-12-01 (4), (9), (18), (19), 2026-12-02 (2)–(8), 2026-12-03 (1)–(3)). 45 stocks = 5
@@ -862,6 +882,8 @@ Queued behind it (commented in `create_slurms.py`, uncomment when Phase A lands)
     reports (accuracy 0.4–4.3 points, R² 0.01–0.15), because the GRUM's sum is too weak with no contract and too
     strong for compounds (progress 12-14 (2), (3)). Try: one scale per number of requirements, as a side check; how much of
     the gap does it close?
+    A first look (12-24 (7)): the mean of the requirements in place of their sum repairs the base and the large contracts. Lotan:
+    interesting, not going in now.
   - *Compliance and the wording* (Nir, 12-22: interesting, but not a direction to pull in now). How the question, the
     context and the strength of the contract change how much a contract is followed. Parked with it: the money contract
     ("I do not have much money" and its twin "I prefer a cheap laptop", needs a price in the line), the context "act as a

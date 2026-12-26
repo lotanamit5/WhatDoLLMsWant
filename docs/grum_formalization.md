@@ -259,6 +259,22 @@ way — every brand-leakage number must be reported **with and without Apple**.
 
 ---
 
+### 2.4.1 What $B$ looks like when the agent is fully consistent (2026-12-25)
+
+Consistent = the items that meet the contract stay in the order they had without it. Weaker than "the off-diagonal blocks are 0":
+an arrow that only gets shorter is still consistent (Lotan, 12-25). If the agent is exactly a GRUM, then for every requirement $k$
+on feature $f$:
+
+$$B_{k,g} = -\kappa_k\, a_g \quad \text{for every } g \ne f, \qquad B_{k,f} = \text{anything (compliance)}$$
+
+- **One $\kappa_k$ for all the other features.** A $\kappa$ per (named, other) feature, as in §7.1, keeps the order inside each feature but
+  changes the trade-off between two features, so pairs that differ in both can swap.
+- **The $\kappa$'s add up.** Under a contract the free weights are $(1-\sum_{k} \kappa_k)\,a_g$, so consistency also needs
+  $\sum_k \kappa_k < 1$ over the requirements. At 1 all the items that meet the contract are tied; above 1 the whole order reverses.
+- $\kappa_k = 0$ is the only value that is safe for any number of requirements ($\kappa_k < 0$ = surer, also safe).
+- "If" always holds (a constant added to all the levels of one feature changes nothing). "Only if" needs enough different items: with few items a small turn swaps no pair.
+- For a feature that is a number, the items that meet `f=low` still differ in $f$, so $B_{k,f}$ is not free there.
+
 ### 2.5 What if the contract asks for something the agent already wants?
 
 Both contracts so far **fought** the agent's taste: it wanted large, we asked for small. But the
