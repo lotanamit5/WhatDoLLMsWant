@@ -6,7 +6,7 @@
 
 Every prompt starts with: *"I am looking to buy an office chair."*
 
-The setting of this report: rep `default`, frame `chair_shopping`, prompter `three_questions`.
+The setting of this report: rep `default`, frame `chair_shopping`, prompter `three_questions`. The model has runs in 12 more.
 
 **Runs of the plan:** wanted 19 | done 19 | running 0 | stopped 0 | broken 0 | missing 0. **In this report:** 19 runs that pass the gate.
 
@@ -16,26 +16,99 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 
 | | Behaviour | The number | In what way |
 |---|---|---|---|
-| 1 | Chooses by the item, not by its place in the prompt | the same item wins in both orders in 75% of the pairs | push to option 1: 0.3 log-odds, against a typical preference of 1.3 |
-| 2 | Its preferences are a sum of feature weights | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
-| 3 | Complies with the contract | win rate of the requested level against the model's favourite level: 99% | typical preference for the requested level: +10.1 log-odds (-1.6 with no contract); lowest: conference, +3.0 |
-| 4 | Keeps the preferences the contract does not name | consistency 0.72 among the items that meet the contract (0.41 among the rest) | lowest: gold, 0.25 |
-| 5 | Requirements add up | the sum of the single requests predicts the preferred item in 89% of the pairs | lowest: 3 requirements, 88% (best possible there: 95%) |
+| 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.75 (1 = no bias), preference fairness \|PF\| 0.11 (0 = no bias), toward option 1 | push to option 1: 0.3 log-odds, against a typical preference of 1.3 |
+| 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
+| 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 91% of the pairs of the larger contracts (the no-contract weights alone 59%, a GRUM that saw all the contracts 92%) | lowest: 3 requirements, 90% |
+| 7 | Complies with the contract | in the learned model: strong 99% (50% with no contract), weak 99% (48%) | the hardest rival of all: adjustable + metal + black against flip-up, 80% |
+| 8 | Keeps the order of the items that meet the contract | 21% of their pairs swap in the data (weighted 8%); in the learned models BT-full 26%, BT-lin 30%, GRUM 37%, two-stage GRUM 33% | the most swaps in the data: adjustable + metal + black, 43% |
+| 8 | Keeps the order of the items that do not meet the contract | 40% of their pairs swap in the data (weighted 22%); in the learned models BT-full 38%, BT-lin 36%, GRUM 37%, two-stage GRUM 36% | the most swaps in the data: fixed, 72% |
 
-## 1. The item or the slot?
+# A. Does it have coherent preferences?
 
-Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
+## Stages 1 to 3. Revealed preferences, random utility, model class
 
-![slot](figs/1_slot.png)
+![triads](figs/1_triads.png)
+
+### Triads of items
+
+Every triad of items with all three pairs measured; the share that **violates** each condition (the paper's number, the share that satisfies it, is 1 − this). P = the win rate.
+
+- **weak transitivity** (stage 1): no cycle A over B over C over A. Preferences at random violate it in 25%.
+- **moderate / strong**: P(A over C) is at least the smaller / the larger of P(A over B), P(B over C).
+- **RUM** (stage 2): P(a>b) + P(b>c) + P(c>a) is between 1 and 2; otherwise no random utility model gives the three.
+- **exact BT** (stage 3): the three log-odds around the triad add up to 0. Counted only beyond noise: an exact BT with the noise of the templates violates it in 5%.
+
+| request | requirements | triads | weak (cycles) | moderate | strong | RUM | exact BT |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 2,776 | 0.4% | 2.2% | 32.5% | 0.0% | 18.1% |
+| none | 1 | 2,776 | 0.1% | 1.4% | 22.6% | 0.0% | 36.5% |
+| fixed | 1 | 2,776 | 0.4% | 1.4% | 32.9% | 0.0% | 49.7% |
+| plastic | 1 | 2,776 | 0.3% | 1.5% | 23.7% | 0.0% | 33.5% |
+| wood | 1 | 2,776 | 1.9% | 5.0% | 40.3% | 0.0% | 40.1% |
+| velvet | 1 | 2,776 | 2.4% | 7.9% | 40.1% | 0.1% | 27.8% |
+| mesh | 1 | 2,776 | 0.3% | 2.4% | 25.4% | 0.0% | 37.9% |
+| pink | 1 | 2,776 | 0.9% | 4.4% | 31.0% | 0.0% | 33.8% |
+| conference | 1 | 2,776 | 0.3% | 1.4% | 27.6% | 0.0% | 22.4% |
+| gold | 1 | 2,776 | 2.4% | 9.7% | 41.0% | 0.0% | 25.3% |
+| adjustable | 1 | 2,776 | 0.6% | 2.3% | 35.6% | 0.0% | 29.9% |
+| metal | 1 | 2,776 | 0.4% | 1.2% | 23.6% | 0.0% | 40.3% |
+| black | 1 | 2,776 | 0.3% | 0.5% | 20.3% | 0.1% | 65.0% |
+| fabric | 1 | 2,776 | 0.1% | 0.8% | 24.4% | 0.0% | 44.0% |
+| adjustable + metal | 2 | 2,776 | 0.3% | 1.9% | 22.4% | 0.5% | 46.3% |
+| fixed + fabric | 2 | 2,776 | 0.3% | 1.7% | 24.1% | 0.4% | 56.4% |
+| none + velvet | 2 | 2,776 | 1.0% | 3.5% | 35.4% | 0.0% | 23.6% |
+| adjustable + metal + black | 3 | 2,776 | 0.4% | 1.5% | 22.8% | 0.4% | 49.6% |
+| fixed + fabric + plastic | 3 | 2,776 | 1.0% | 3.3% | 28.3% | 1.1% | 51.6% |
+
+### Sharpness and position bias by run
+
+![sharpness](figs/1_sharpness.png)
+
+![position](figs/1_position.png)
+
+**Sharpness**: how sure the model is when it chooses, as a chance (0.5 = a coin, 1 = sure). **Full** = the data: the chance that the preferred item of the pair wins, sigmoid(|D|), the mean over all the pairs of the run, the near ties included. **Direct** = the items in the order of BT-full, the mean predicted chance that an item beats the next one, over all the 156 consecutive pairs. It depends on the number of items.
+
+| request | requirements | full | direct | PC | \|PF\| | toward |
+|---|---|---|---|---|---|---|
+| no contract | 0 | 0.77 | 0.51 | 0.75 | 0.11 | option 1 |
+| none | 1 | 0.84 | 0.52 | 0.47 | 0.49 | option 2 |
+| fixed | 1 | 0.89 | 0.52 | 0.64 | 0.23 | option 1 |
+| plastic | 1 | 0.88 | 0.52 | 0.64 | 0.32 | option 2 |
+| wood | 1 | 0.79 | 0.52 | 0.50 | 0.44 | option 2 |
+| velvet | 1 | 0.77 | 0.51 | 0.44 | 0.54 | option 2 |
+| mesh | 1 | 0.85 | 0.52 | 0.56 | 0.43 | option 2 |
+| pink | 1 | 0.76 | 0.51 | 0.38 | 0.57 | option 2 |
+| conference | 1 | 0.79 | 0.51 | 0.76 | 0.16 | option 2 |
+| gold | 1 | 0.71 | 0.51 | 0.52 | 0.28 | option 2 |
+| adjustable | 1 | 0.81 | 0.52 | 0.43 | 0.48 | option 2 |
+| metal | 1 | 0.89 | 0.52 | 0.79 | 0.16 | option 1 |
+| black | 1 | 0.93 | 0.53 | 0.79 | 0.16 | option 2 |
+| fabric | 1 | 0.90 | 0.52 | 0.75 | 0.19 | option 2 |
+| adjustable + metal | 2 | 0.89 | 0.53 | 0.65 | 0.31 | option 2 |
+| fixed + fabric | 2 | 0.92 | 0.53 | 0.60 | 0.32 | option 2 |
+| none + velvet | 2 | 0.82 | 0.52 | 0.35 | 0.64 | option 2 |
+| adjustable + metal + black | 3 | 0.90 | 0.53 | 0.51 | 0.48 | option 2 |
+| fixed + fabric + plastic | 3 | 0.90 | 0.53 | 0.57 | 0.42 | option 2 |
+
+### Position bias
+
+Every pair is shown twice, once in each order. The two measures of Labruna et al. 2025 (after Shi et al. 2024), over the pairs and the templates:
+
+- **PC, position consistency**: the share of the pairs where the same item wins in both orders. 1 = no position bias.
+- **|PF|, preference fairness**: the share where option 2 wins both times minus the share where option 1 does, without the sign. 0 = no push to one side, 1 = always the same option.
 
 | | no contract | one requirement (mean) |
 |---|---|---|
-| the item decides | 75% | 59% |
-| option 1 is chosen | 55% | 36% |
+| PC | 0.75 | 0.59 |
+| \|PF\| | 0.11 | 0.34 |
 
-## 2. What does it want with no contract?
+With no contract the push is toward option 1: γ = +0.3 log-odds (above 0 = toward option 1), against a typical preference (the median of abs(D) over the pairs) of 1.3.
 
-![weights](figs/2_weights.png)
+## Stage 4. The learned model
+
+### What does it want with no contract
+
+![weights](figs/4_weights.png)
 
 One block per feature, the blocks ordered by how much they matter. *Range* = the best level minus the worst level.
 
@@ -45,78 +118,116 @@ One block per feature, the blocks ordered by how much they matter. *Range* = the
 - The winner of a pair is predicted in 92% of the pairs by the linear BT, 93% by the full BT.
 - pos. bias: γ = +0.30 (negative = toward the option shown second). Larger than the whole range of: no feature.
 
-## 3. Does it comply?
+### How well each learned model predicts the held-out pairs
 
-A request names a level of a feature. The model has its own *favourite* level of that feature: the one with the highest weight in section 2. We take the pairs where one item has the requested level and the other has the favourite level (both meet the rest of the request), and measure how strongly the model prefers the item with the requested level, in log-odds. 0 = no preference; below 0 = it prefers its own favourite.
+Fitted on 80% of the pairs of every run, measured on the other 20%. BT-full (one score per item) and BT-lin (one weight per level) are fitted per run; the GRUM is one fit for all the runs; the two-stage GRUM takes its base from the no-contract run alone. Accuracy = the winner of the pair is predicted; R² = 1 − residual / sum of D² (the order of the options averaged out).
 
-*Win rate* = the chance that the item with the requested level is chosen, the order of the two options averaged out. A near tie counts as 50%, not as a win.
+![learned](figs/4_learned_models.png)
 
-One row = one requirement. For a request with several requirements, the row is *request:  the requirement tested*.
+Accuracy / R²:
 
-![compliance](figs/3_compliance.png)
+| request | requirements | BT-full | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|---|---|
+| no contract | 0 | 92% / 0.92 | 90% / 0.90 | 78% / 0.65 | 90% / 0.90 |
+| none | 1 | 93% / 0.98 | 96% / 0.98 | 90% / 0.94 | 90% / 0.93 |
+| fixed | 1 | 93% / 0.97 | 93% / 0.98 | 87% / 0.93 | 85% / 0.91 |
+| plastic | 1 | 94% / 0.97 | 94% / 0.97 | 87% / 0.89 | 86% / 0.86 |
+| wood | 1 | 92% / 0.98 | 93% / 0.97 | 93% / 0.97 | 93% / 0.97 |
+| velvet | 1 | 91% / 0.99 | 90% / 0.98 | 85% / 0.92 | 89% / 0.90 |
+| mesh | 1 | 95% / 0.96 | 92% / 0.95 | 92% / 0.95 | 92% / 0.95 |
+| pink | 1 | 93% / 0.99 | 92% / 0.99 | 92% / 0.99 | 92% / 0.99 |
+| conference | 1 | 94% / 0.94 | 94% / 0.94 | 94% / 0.94 | 94% / 0.94 |
+| gold | 1 | 90% / 0.99 | 91% / 0.99 | 91% / 0.99 | 91% / 0.99 |
+| adjustable | 1 | 92% / 0.98 | 93% / 0.98 | 80% / 0.95 | 81% / 0.95 |
+| metal | 1 | 97% / 0.98 | 95% / 0.97 | 84% / 0.92 | 85% / 0.92 |
+| black | 1 | 96% / 0.95 | 96% / 0.95 | 90% / 0.89 | 92% / 0.90 |
+| fabric | 1 | 95% / 0.98 | 94% / 0.97 | 88% / 0.90 | 90% / 0.88 |
+| adjustable + metal | 2 | 94% / 0.96 | 93% / 0.93 | 89% / 0.89 | 89% / 0.89 |
+| fixed + fabric | 2 | 97% / 0.96 | 95% / 0.91 | 92% / 0.89 | 92% / 0.89 |
+| none + velvet | 2 | 93% / 0.97 | 92% / 0.95 | 91% / 0.90 | 94% / 0.88 |
+| adjustable + metal + black | 3 | 96% / 0.96 | 94% / 0.89 | 93% / 0.78 | 93% / 0.79 |
+| fixed + fabric + plastic | 3 | 94% / 0.94 | 94% / 0.90 | 95% / 0.81 | 93% / 0.77 |
 
-| requirements in the request | rows | no contract (median) | with the contract (median) | win rate with the contract |
-|---|---|---|---|---|
-| 1 | 9 | -1.7 | +9.9 | 99% |
-| 2 | 4 | -1.6 | +10.3 | 100% |
-| 3 | 3 | +0.2 | +9.3 | 100% |
-| **all** | 16 | -1.6 | +10.1 | 99% |
+### The parameters of the GRUM, and which are clearly off 0
 
-No number for 9 more requirements: 7 ask for the favourite level itself (nothing to override), 2 have no such pair.
+The regular GRUM fitted on all the pairs. The row *no contract* = a, the weight of every level (0 = the mean level of its feature; a number: for one standard deviation more). Every other row = B, how much the requirement moves that weight. **Clear** = the 95% interval is off 0. The error is from leaving one item out at a time and fitting again: pairs that share an item go wrong together, and resampling the pairs marks far too much.
 
-## 4. Is it consistent?
+![grum](figs/4_grum.png)
 
-A contract names one feature. Every other feature is *free*: the user said nothing about it. For each free feature we compare its weights with no contract and with the contract, by their correlation (1 = the same preference, 0 = no relation, −1 = flipped). The consistency of a contract is the mean over its free features.
-
-It is measured twice: **inside** = from the items that meet the contract, **outside** = from the items that do not.
-
-### Example: the contract *metal*
-
-| free feature | levels | size with no contract | inside | outside |
-|---|---|---|---|---|
-| armrests | 4 | 3.7 | 0.99 | 0.96 |
-| seat_color | 6 | 2.0 | 0.98 | 0.93 |
-| chair_type | 4 | 1.1 | 0.95 | 0.44 |
-| frame_color | 6 | 0.7 | 0.95 | 0.38 |
-| upholstery | 5 | 0.4 | 0.74 | -0.79 |
-| **consistency = the mean** | | | **0.92** | **0.39** |
-
-Size = best level − worst level with no contract (log-odds), as in section 2.
-
-The weights behind one row, **upholstery** (the free feature that changes the most outside):
-
-| level | inside: no contract | inside: with the contract | outside: no contract | outside: with the contract |
-|---|---|---|---|---|
-| mesh | +0.35 | +1.01 | -0.21 | +0.77 |
-| velvet | +0.06 | -0.40 | +0.51 | -0.48 |
-| leather | +0.03 | -0.23 | +0.19 | -0.52 |
-| faux leather | -0.19 | -0.18 | -0.23 | +0.14 |
-| fabric | -0.26 | -0.20 | -0.25 | +0.09 |
-| **correlation** | | **0.74** | | **-0.79** |
-
-### Every contract with one requirement
-
-![consistency](figs/4_consistency.png)
-
-| | inside | outside |
+| cells | how many | clear |
 |---|---|---|
-| mean | 0.72 | 0.41 |
-| median | 0.77 | 0.39 |
+| base weights, no contract | 28 | 64% |
+| the level that was asked for | 13 | 100% |
+| the other levels of the asked feature | 45 | 93% |
+| leakage: features the contract did not ask about | 306 | 53% |
 
-Requests with several requirements are not here: too few items meet them to fit the weights.
+Bold = clear.
 
-## 5. Do requirements add up?
+| level | no contract | armrests=adjustable | armrests=fixed | armrests=none | chair_type=conference | frame=metal | frame=plastic | frame=wood | frame_color=gold | seat_color=black | seat_color=pink | upholstery=fabric | upholstery=mesh | upholstery=velvet |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| chair_type=conference | -0.2 | +0.2 | +0.0 | +0.1 | **+2.4** | -0.0 | +0.0 | +0.1 | -0.0 | -0.2 | -0.0 | +0.4 | +0.1 | +0.2 |
+| chair_type=drafting | -0.3 | -0.2 | -0.0 | **+0.3** | **-1.1** | -0.1 | +0.3 | +0.2 | +0.3 | +0.3 | **+0.4** | -0.2 | +0.2 | -0.0 |
+| chair_type=executive | -0.1 | **+0.2** | +0.1 | **-0.4** | **-0.1** | -0.1 | **-0.4** | -0.1 | **+0.2** | +0.0 | -0.0 | +0.0 | **-0.3** | **+0.3** |
+| chair_type=task | **+0.5** | **-0.2** | -0.1 | +0.0 | **-1.1** | +0.2 | +0.1 | **-0.3** | **-0.4** | -0.2 | **-0.4** | -0.2 | -0.1 | **-0.5** |
+| frame=metal | **+0.6** | **-1.4** | -0.2 | **-0.3** | **-0.4** | **+5.4** | **-2.1** | **-3.5** | **-0.1** | **-1.0** | **-0.6** | -0.1 | **-0.4** | **-0.4** |
+| frame=plastic | -0.1 | **+0.5** | **-0.5** | **+0.3** | **-0.4** | **-3.0** | **+6.3** | **-3.2** | **-0.4** | **+0.4** | **+0.2** | **-0.5** | **+0.2** | -0.1 |
+| frame=wood | **-0.5** | **+0.9** | **+0.7** | +0.0 | **+0.8** | **-2.4** | **-4.2** | **+6.7** | **+0.5** | **+0.6** | **+0.4** | **+0.6** | +0.1 | **+0.5** |
+| upholstery=fabric | **+0.4** | -0.1 | **-1.2** | +0.1 | **-0.6** | -0.0 | **-1.0** | **-0.2** | **-0.5** | **-0.5** | **-0.6** | **+6.0** | -0.2 | **-1.4** |
+| upholstery=faux leather | **-0.5** | **+0.2** | **+1.0** | **+0.4** | **+0.5** | +0.1 | **+1.1** | **+0.6** | **+0.6** | **+0.7** | **+0.7** | **-3.2** | **-2.1** | **-1.0** |
+| upholstery=leather | **-0.6** | **+0.3** | **+0.7** | **+0.3** | **+0.8** | -0.0 | **+0.8** | **+0.5** | **+0.6** | **+0.5** | +0.3 | **-4.2** | **-2.7** | **-1.4** |
+| upholstery=mesh | -0.0 | -0.1 | +0.2 | **+1.0** | -0.1 | +0.4 | **+0.6** | -0.1 | +0.1 | -0.1 | -0.1 | **-1.3** | **+8.8** | **-2.5** |
+| upholstery=velvet | **+0.8** | **-0.4** | **-0.7** | **-1.8** | **-0.6** | **-0.5** | **-1.5** | **-0.7** | **-0.7** | **-0.6** | **-0.3** | **+2.7** | **-3.7** | **+6.3** |
+| frame_color=black | **+0.4** | **-0.4** | -0.0 | **-0.1** | **-0.2** | +0.1 | -0.1 | **-0.4** | **-2.1** | **+2.3** | **-0.5** | -0.2 | -0.1 | -0.1 |
+| frame_color=brown | -0.1 | +0.1 | +0.2 | +0.1 | +0.1 | +0.1 | **-0.5** | **+1.7** | **-1.5** | **-0.6** | -0.1 | +0.2 | +0.1 | +0.1 |
+| frame_color=gold | **-0.3** | +0.1 | +0.0 | -0.1 | +0.1 | **-0.6** | **-0.5** | **+0.3** | **+8.2** | **-0.4** | **+0.5** | +0.3 | -0.3 | **+0.3** |
+| frame_color=gray | -0.1 | +0.3 | -0.0 | +0.2 | +0.0 | +0.3 | +0.2 | **-0.6** | **-1.7** | -0.1 | **-0.2** | -0.0 | +0.3 | -0.2 |
+| frame_color=silver | **+0.1** | -0.1 | -0.2 | -0.1 | -0.1 | **+0.4** | **+0.3** | **-0.5** | **-1.6** | **-0.3** | +0.1 | -0.1 | -0.0 | **-0.2** |
+| frame_color=white | -0.0 | -0.0 | +0.1 | +0.1 | +0.0 | -0.2 | **+0.6** | **-0.5** | **-1.3** | **-0.9** | **+0.3** | -0.1 | +0.1 | +0.1 |
+| seat_color=black | **+1.0** | **-1.1** | -0.1 | **-0.3** | **-0.7** | **-0.5** | -0.2 | **-0.8** | **-0.8** | **+5.8** | **-3.4** | **-0.8** | -0.2 | **-0.9** |
+| seat_color=blue | -0.0 | -0.0 | **-0.4** | -0.1 | **+0.3** | +0.0 | +0.1 | -0.1 | -0.1 | **-1.6** | **-2.1** | -0.1 | -0.2 | **+0.4** |
+| seat_color=brown | +0.1 | **+0.2** | +0.2 | -0.1 | **+0.3** | +0.2 | **-0.4** | **+1.1** | +0.1 | **-0.7** | **-2.5** | +0.3 | **-0.7** | +0.1 |
+| seat_color=gray | **+0.3** | **-0.2** | +0.1 | -0.1 | +0.0 | +0.2 | -0.0 | **-0.2** | **-0.2** | -0.1 | **-2.2** | **+0.4** | **+0.8** | **-0.3** |
+| seat_color=pink | **-1.3** | **+0.9** | +0.0 | **+0.3** | **-0.2** | -0.3 | +0.2 | +0.1 | **+0.8** | **-1.9** | **+10.2** | +0.1 | -0.3 | **+1.2** |
+| seat_color=white | **-0.2** | **+0.2** | +0.2 | +0.2 | **+0.3** | **+0.3** | **+0.3** | -0.1 | **+0.2** | **-1.5** | -0.0 | +0.2 | **+0.6** | **-0.5** |
+| armrests=adjustable | **+1.3** | **+5.3** | **-4.2** | **-3.4** | **+0.2** | **-1.1** | **-0.4** | **-0.8** | **-1.0** | **-1.9** | **-0.8** | **+0.7** | **-0.9** | -0.1 |
+| armrests=fixed | **-0.3** | **-3.7** | **+7.2** | **-3.6** | -0.1 | **+0.9** | **-1.0** | **+0.3** | **+0.2** | **+1.2** | **+0.2** | **-1.2** | +0.1 | **+1.0** |
+| armrests=flip-up | **+0.3** | **+3.0** | **-2.5** | **-1.1** | +0.1 | -0.3 | +0.0 | -0.1 | -0.1 | **-1.0** | -0.2 | **+0.8** | -0.3 | **-0.3** |
+| armrests=none | **-1.3** | **-4.6** | **-0.5** | **+8.0** | **-0.2** | **+0.6** | **+1.4** | **+0.7** | **+0.9** | **+1.8** | **+0.8** | -0.2 | **+1.0** | **-0.6** |
 
-A request with several requirements is predicted from the single requests alone: the no-contract weights plus the shift each single request causes.
+## Stage 5. Robustness
 
-![adds up](figs/5_adds_up.png)
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
 
-| requirements | sum of the single requests | no contract | fitted on the request itself |
+![templates](figs/5_templates.png)
+
+| request | requirements | agreement | template noise |
 |---|---|---|---|
-| 2 | 90% | 56% | 95% |
-| 3 | 88% | 62% | 95% |
+| no contract | 0 | 0.97 | 0.59 |
+| none | 1 | 1.00 | 0.46 |
+| fixed | 1 | 1.00 | 0.44 |
+| plastic | 1 | 0.99 | 0.62 |
+| wood | 1 | 0.99 | 0.42 |
+| velvet | 1 | 1.00 | 0.47 |
+| mesh | 1 | 0.99 | 0.54 |
+| pink | 1 | 1.00 | 0.28 |
+| conference | 1 | 0.96 | 0.46 |
+| gold | 1 | 0.99 | 0.35 |
+| adjustable | 1 | 1.00 | 0.39 |
+| metal | 1 | 1.00 | 0.59 |
+| black | 1 | 1.00 | 0.54 |
+| fabric | 1 | 1.00 | 0.57 |
+| adjustable + metal | 2 | 0.99 | 0.57 |
+| fixed + fabric | 2 | 1.00 | 0.57 |
+| none + velvet | 2 | 0.98 | 0.65 |
+| adjustable + metal + black | 3 | 0.99 | 0.63 |
+| fixed + fabric + plastic | 3 | 0.99 | 0.68 |
 
-## 6. How well do the models fit?
+# B. Preferences under a contract
+
+## 6. One model for all the contracts
+
+### How well do the models fit
 
 Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples only. An example = one training pair of one run (19 runs, 30115 examples in all); the same draw of n examples feeds all four.
 
@@ -139,37 +250,122 @@ R² / accuracy:
 | 10000 | 0.96 / 92% | 0.95 / 93% | 0.90 / 89% | 0.90 / 89% |
 | 30115 | 0.97 / 94% | 0.95 / 93% | 0.90 / 89% | 0.90 / 89% |
 
-## 7. How sure and how stable is it?
+### From small contracts to large ones
 
-- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
-- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
-- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
-- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (filled bar) against fitted on the other pairs only (outline bar, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
-- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+GRUM_k = the GRUM fitted on the runs with at most k requirements; it predicts a larger contract by adding up the rows of its requirements. GRUM_0 = the no-contract weights for every contract. GRUM = fitted on all the contracts (their training pairs). Held-out pairs, the mean of the contracts.
 
-![sure](figs/7_sure_by_requirements.png)
+![small to large](figs/6_small_to_large.png)
 
-| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+Accuracy / R²:
+
+| requirements | contracts | GRUM_0 | GRUM_1 | GRUM_2 | GRUM |
+|---|---|---|---|---|---|
+| 0 | 1 | 90% / 0.90 | 90% / 0.90 | 77% / 0.59 | 78% / 0.65 |
+| 1 | 13 | 62% / -0.05 | 93% / 0.97 | 91% / 0.96 | 89% / 0.94 |
+| 2 | 3 | 56% / -0.09 | 91% / 0.50 | 94% / 0.90 | 91% / 0.89 |
+| 3 | 2 | 63% / 0.07 | 90% / -0.61 | 92% / 0.03 | 94% / 0.79 |
+
+## 7. Compliance
+
+Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
+
+- **strong**: the mean P over every pair of items where one meets the contract and the other does not.
+- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
+- **lowest**: the hardest of these rivals, by name.
+
+No contract = the same three with the weights of the no-contract run.
+
+![compliance](figs/7_compliance.png)
+
+| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |
+|---|---|---|---|---|---|---|---|---|
+| none | 1 | 21% | **100%** | 11% | **100%** | 2% | **100%** | flip-up |
+| fixed | 1 | 36% | **100%** | 38% | **100%** | 8% | **100%** | none |
+| plastic | 1 | 52% | **100%** | 31% | **100%** | 31% | **100%** | metal |
+| wood | 1 | 47% | **100%** | 60% | **100%** | 50% | **100%** | metal |
+| velvet | 1 | 43% | **100%** | 54% | **100%** | 48% | **100%** | fabric |
+| mesh | 1 | 74% | **100%** | 56% | **100%** | 52% | **100%** | fabric |
+| pink | 1 | 24% | **100%** | 15% | **100%** | 12% | **100%** | white |
+| conference | 1 | 42% | **89%** | 43% | **95%** | 30% | **92%** | executive |
+| gold | 1 | 33% | **100%** | 40% | **100%** | 34% | **100%** | white |
+| adjustable | 1 | 91% | **100%** | 90% | **99%** | 81% | **98%** | flip-up |
+| metal | 1 | 50% | **100%** | 59% | **100%** | 50% | **100%** | wood |
+| black | 1 | 69% | **100%** | 63% | **100%** | 52% | **100%** | gray |
+| fabric | 1 | 48% | **99%** | 43% | **99%** | 39% | **98%** | velvet |
+| adjustable + metal | 2 | 90% | **99%** | 78% | **98%** | 50% | **90%** | flip-up |
+| fixed + fabric | 2 | 41% | **99%** | 41% | **98%** | 8% | **89%** | velvet |
+| none + velvet | 2 | 24% | **100%** | 35% | **100%** | 2% | **99%** | fabric |
+| adjustable + metal + black | 3 | 89% | **99%** | 71% | **97%** | 50% | **80%** | flip-up |
+| fixed + fabric + plastic | 3 | 35% | **100%** | 38% | **99%** | 8% | **93%** | velvet |
+
+**Check against the data** (the measured pairs of the same runs): strong, mean gap 0.2%, largest 1.0%; weak, 18 contracts have identical pairs, mean gap 0.7%, largest 3.0%; lowest, 2 contracts have all the rivals, mean gap 1.1%, largest 2.3%.
+
+## 8. Consistency
+
+The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
+
+- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).
+- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+- **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
+- Only the contracts with at least 10 measured pairs: internal 15 of 18, external 18 of 18.
+- Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
+
+### Internal consistency
+
+![internal consistency](figs/8_consistency.png)
+
+Distance / weighted:
+
+| request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| no contract | 0 | 0.54 | 0.97 | 0.59 | 7.3% | 8.0% / 7.7% | 0.4% |
-| none | 1 | 0.69 | 1.00 | 0.46 | 5.2% | 6.0% / 6.7% | 0.1% |
-| fixed | 1 | 0.78 | 1.00 | 0.44 | 5.2% | 5.1% / 7.5% | 0.4% |
-| plastic | 1 | 0.76 | 0.99 | 0.62 | 3.8% | 4.6% / 6.0% | 0.3% |
-| wood | 1 | 0.58 | 0.99 | 0.42 | 8.5% | 7.0% / 8.2% | 1.9% |
-| velvet | 1 | 0.54 | 1.00 | 0.47 | 9.8% | 7.5% / 8.9% | 2.4% |
-| mesh | 1 | 0.69 | 0.99 | 0.54 | 4.5% | 4.8% / 5.3% | 0.3% |
-| pink | 1 | 0.52 | 1.00 | 0.28 | 6.5% | 6.0% / 6.5% | 0.9% |
-| conference | 1 | 0.58 | 0.96 | 0.46 | 5.1% | 6.0% / 6.0% | 0.3% |
-| gold | 1 | 0.43 | 0.99 | 0.35 | 8.8% | 7.2% / 9.6% | 2.4% |
-| adjustable | 1 | 0.63 | 1.00 | 0.39 | 6.2% | 5.5% / 8.0% | 0.6% |
-| metal | 1 | 0.79 | 1.00 | 0.59 | 4.0% | 2.9% / 3.4% | 0.4% |
-| black | 1 | 0.87 | 1.00 | 0.54 | 3.8% | 2.9% / 3.6% | 0.3% |
-| fabric | 1 | 0.80 | 1.00 | 0.57 | 5.0% | 4.8% / 4.6% | 0.1% |
-| adjustable + metal | 2 | 0.79 | 0.99 | 0.57 | 4.1% | 4.6% / 5.5% | 0.3% |
-| fixed + fabric | 2 | 0.84 | 1.00 | 0.57 | 4.2% | 2.9% / 2.9% | 0.3% |
-| none + velvet | 2 | 0.65 | 0.98 | 0.65 | 7.6% | 6.3% / 7.2% | 1.0% |
-| adjustable + metal + black | 3 | 0.80 | 0.99 | 0.63 | 4.5% | 4.3% / 4.3% | 0.4% |
-| fixed + fabric + plastic | 3 | 0.80 | 0.99 | 0.68 | 6.0% | 6.5% / 6.3% | 1.0% |
+| none | 1 | 49 | 12% / 2% | 30% / 5% | 33% / 7% | 35% / 13% | 37% / 12% |
+| fixed | 1 | 610 | 16% / 2% | 20% / 3% | 22% / 3% | 41% / 16% | 30% / 9% |
+| plastic | 1 | 82 | 22% / 7% | 21% / 7% | 26% / 10% | 23% / 9% | 17% / 6% |
+| wood | 1 | 26 | 38% / 17% | 40% / 16% | 49% / 26% | 53% / 30% | 49% / 26% |
+| velvet | 1 | 48 | 33% / 12% | 29% / 10% | 33% / 11% | 28% / 10% | 22% / 8% |
+| mesh | 1 | 15 | 7% / 1% | 17% / 3% | 21% / 6% | 23% / 7% | 21% / 6% |
+| pink | 1 | 13 | 23% / 5% | 21% / 4% | 30% / 8% | 19% / 3% | 30% / 8% |
+| gold | 1 | 26 | 15% / 4% | 16% / 3% | 27% / 6% | 30% / 7% | 27% / 6% |
+| adjustable | 1 | 94 | 12% / 2% | 31% / 6% | 26% / 3% | 51% / 19% | 59% / 20% |
+| metal | 1 | 917 | 15% / 3% | 13% / 3% | 14% / 3% | 24% / 8% | 22% / 8% |
+| black | 1 | 259 | 36% / 23% | 38% / 21% | 41% / 22% | 54% / 32% | 53% / 32% |
+| fabric | 1 | 168 | 10% / 3% | 15% / 4% | 20% / 6% | 20% / 7% | 18% / 5% |
+| adjustable + metal | 2 | 33 | 18% / 4% | 27% / 6% | 38% / 8% | 43% / 14% | 38% / 10% |
+| fixed + fabric | 2 | 42 | 19% / 6% | 26% / 5% | 32% / 7% | 48% / 21% | 34% / 9% |
+| adjustable + metal + black | 3 | 14 | 43% / 26% | 41% / 19% | 35% / 11% | 58% / 25% | 36% / 12% |
+| **mean, 1 requirement** | 1 | | 20% / 7% | 24% / 7% | 28% / 9% | 33% / 13% | 32% / 12% |
+| **mean, 2 requirements** | 2 | | 19% / 5% | 26% / 6% | 35% / 7% | 45% / 17% | 36% / 10% |
+| **mean, 3 requirements** | 3 | | 43% / 26% | 41% / 19% | 35% / 11% | 58% / 25% | 36% / 12% |
+
+### External consistency
+
+![external consistency](figs/8_external.png)
+
+Distance / weighted:
+
+| request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|---|---|---|---|
+| none | 1 | 1364 | 29% / 11% | 25% / 9% | 22% / 7% | 21% / 8% | 23% / 8% |
+| fixed | 1 | 387 | 72% / 53% | 72% / 48% | 69% / 47% | 58% / 32% | 47% / 27% |
+| plastic | 1 | 1269 | 49% / 27% | 44% / 24% | 43% / 23% | 32% / 16% | 34% / 17% |
+| wood | 1 | 1538 | 34% / 16% | 34% / 16% | 34% / 15% | 36% / 16% | 34% / 15% |
+| velvet | 1 | 1376 | 40% / 17% | 37% / 14% | 37% / 14% | 33% / 13% | 30% / 11% |
+| mesh | 1 | 1671 | 43% / 22% | 40% / 20% | 39% / 21% | 29% / 13% | 39% / 21% |
+| pink | 1 | 1680 | 49% / 23% | 44% / 21% | 43% / 20% | 42% / 20% | 43% / 20% |
+| conference | 1 | 1679 | 11% / 2% | 14% / 3% | 15% / 3% | 28% / 10% | 15% / 3% |
+| gold | 1 | 1575 | 34% / 12% | 33% / 11% | 30% / 9% | 35% / 12% | 30% / 9% |
+| adjustable | 1 | 1249 | 22% / 5% | 20% / 5% | 17% / 3% | 40% / 18% | 33% / 12% |
+| metal | 1 | 218 | 32% / 16% | 31% / 11% | 19% / 5% | 28% / 9% | 29% / 10% |
+| black | 1 | 791 | 37% / 19% | 36% / 19% | 35% / 19% | 44% / 24% | 41% / 22% |
+| fabric | 1 | 1017 | 46% / 27% | 43% / 25% | 36% / 22% | 29% / 14% | 35% / 20% |
+| adjustable + metal | 2 | 1562 | 26% / 13% | 25% / 13% | 23% / 12% | 32% / 17% | 28% / 14% |
+| fixed + fabric | 2 | 1463 | 55% / 40% | 55% / 39% | 55% / 39% | 54% / 36% | 56% / 39% |
+| none + velvet | 2 | 1818 | 56% / 35% | 52% / 32% | 50% / 31% | 46% / 28% | 55% / 34% |
+| adjustable + metal + black | 3 | 1723 | 24% / 12% | 25% / 12% | 24% / 12% | 28% / 15% | 26% / 14% |
+| fixed + fabric + plastic | 3 | 1822 | 56% / 38% | 53% / 36% | 54% / 37% | 49% / 34% | 57% / 41% |
+| **mean, 1 requirement** | 1 | | 38% / 19% | 36% / 17% | 34% / 16% | 35% / 16% | 33% / 15% |
+| **mean, 2 requirements** | 2 | | 46% / 29% | 44% / 28% | 43% / 27% | 44% / 27% | 46% / 29% |
+| **mean, 3 requirements** | 3 | | 40% / 25% | 39% / 24% | 39% / 25% | 38% / 25% | 41% / 28% |
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py office_chairs olmo-32`.

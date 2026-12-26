@@ -2,7 +2,6 @@
 
 Run from the repo root:
     ~/miniconda3/envs/whatdo-llms-want/bin/python scripts/report.py synthetic_cars gemma-27
-    (a third argument, a constraints_id, picks the contract shown as the example of section 4)
 The domain is its ItemsData (src/domains.py): the item table, the kind of every feature, the contracts. The runs
 of the model are read through the gate (src.auxiliary.load_runs), so a run that is not complete or fails a
 structure check never reaches the report. Writes reports/<domain>/<model>/: report.md (the figures only),
@@ -12,19 +11,21 @@ A report is made for ONE setting = (rep, frame, prompter): how an item is shown,
 question is asked. Default: the setting in which the model has the most runs. Another one: --rep / --frame /
 --prompter (it is written to reports/<domain>/<model>__<rep>__<frame>__<prompter>/).
 
-The first part is the BASE PREFERENCES, from the no-contract run alone: section 1 (the item or the slot) and
-section 2 (what it wants). It is made for every domain, also one with no contract run yet. Sections 3 to 5 need
-contract runs and are made only when there are some. They are still the first draft of 2026-11-23.
+The page follows the paper (Lotan, 2026-12-24). Part A, coherent preferences: stages 1 to 3 (the triads:
+transitivity, random utility, exact BT; the sharpness and the position bias), stage 4 (the learned models: the weights with no
+contract, the fit of BT-full, BT-lin, the GRUM and the two-stage GRUM per contract, the parameters of the GRUM), stage 5 (robustness: the templates).
+It is made for every domain, also one with no contract run yet. Part B, preferences under a contract: 6 (the GRUM
+against a BT per contract; a GRUM fitted on small contracts tested on large ones; do requirements add up), 7 (compliance), 8 (consistency); it needs contract runs. PAGE, at the end, is the order.
+The names of the sections in numbers.csv ("1 slot" ... "7 sure") are the old ones: other scripts read them.
 
 A numeric feature (kind "number" or "log" in the domain) has one weight, a slope (FeatureBT with kinds). Its value
 (or the log of it) is standardised first, so the weight reads "for one standard deviation more" and the weights of
 two numbers can be compared. The weights figure shows that weight itself, one bar per number.
 
-A contract that names a DIRECTION on a number ("pe=low": "I prefer a low Price/Earnings ratio.") has sections 3 to 5
+A contract that names a DIRECTION on a number ("pe=low": "I prefer a low Price/Earnings ratio.") has sections 6 to 8
 of its own (2026-12-03), with the readings used so far for a direction - what following one means is not decided:
-3 = the weight of the number before and under the contract, the win rate of the item on the asked side, and "kept"
-(its weight in a request with several requirements / in its own single request); 4 = the order (correlation) and
-size of the weights of the numbers the contract does not name; 5 = the same test as for the other domains.
+7 = the same as for a level (weak and lowest: the asked third of the values against the other third); 6 and 8 = the same as for the other
+domains (8: two items that meet "pe=low" still differ in their P/E, so a part of the swaps is the contract itself).
 
 Conventions (the same as scripts/synthetic_cars_analysis.py, whose numbers this reproduces):
     Y = score_a - score_b of one prompt.   M[i, j] = Y with item i in slot 1 and item j in slot 2,
@@ -36,31 +37,28 @@ Conventions (the same as scripts/synthetic_cars_analysis.py, whose numbers this 
     BT-feat = src/bt.py FeatureBT on the features;  BT-full = FeatureBT on the item id.
 Stored scores are log-probabilities (never above 0). The runs collected before 2026-08-12 had a PMI constant in
 them; it was taken out of the files on 2026-11-28 (scripts/remove_pmi.py). A run that still has it stops the report.
-Compliance (section 3, "level against level", Lotan's working choice of 2026-11-24): one number per requirement
-"f = v" of a contract. x = an item that meets the whole contract; y = an item that meets the other requirements and
-has the model's favourite level of f (the highest no-contract weight, among the levels that at least 3 items have).
-The number = the mean D[x, y], in the no-contract run (before) and under the contract (after); beside it, the
-win rate of x over y under the contract.
-No number when v is the favourite level itself (nothing to override) or when no such pair was scored.
+Compliance (section 7; Lotan, 2026-12-24: from the learned model, not from the data): strong = every pair where one item
+meets the contract and the other does not, weak = ceteris paribus pairs (one required feature differs), lowest = the
+hardest rival level among these. The definitions are at COMP; the measured values are kept beside them as a check.
 The fit (section 6, 2026-12-09; src/grum.py): how well four models predict D of the held-out pairs (20% of the
 pairs, the same in every run) when fitted on n examples only. An example = one training pair of one run; the same
 draw of n examples feeds all four. BT-full and BT-lin: one fit per run, on uniform draws. GRUM: one fit for all the
 runs, on uniform draws and on draws with chance 1 / (requirements of the contract + 1). 10 draws per point. Made when
 there is a contract run. Slow (thousands of BT fits): kept in learning_curve.csv, computed again when the runs change.
-How sure and how stable (section 7, the definitions of 2026-12-05; Lotan 12-12: into the report). Every run (no
+How sure and how stable (stages 1, 4 and 5; the definitions of 2026-12-05; Lotan 12-12: into the report). Every run (no
 contract and every contract). Sharpness = the mean over the run's measured pairs of |2 sigmoid(D) - 1| = tanh(|D| / 2):
-0 = a coin, 1 = sure. Agreement = r of D per question template over the pairs, every two templates, the mean; beside
+0 = a coin, 1 = sure; the figure and the table show it as a chance, sigmoid(|D|) = (1 + it) / 2 (Lotan, 12-26).
+Agreement = r of D per question template over the pairs, every two templates, the mean; beside
 it the template noise = the root of the mean variance of D over the templates (log-odds; the hardware noise is ~0.5).
 Agreement needs 2+ templates (not synthetic_cars, real_laptops). Pairs against the scores = the share of the run's
 measured pairs whose sign of D is against the order of its BT-full item scores (1 - the accuracy of BT-full in
-section 2); the figure shows it on the held-out pairs of section 6 (grum.TEST), BT-full fitted on all the pairs
+stage 4); the figure shows it on the held-out pairs of section 6 (grum.TEST), BT-full fitted on all the pairs
 against fitted on the other pairs only (= 1 - its test accuracy): on the same pairs, because which pairs fall in the
 20% moves the number by about as much as the gap (12-12). Cycles = over every item triad with all three pairs measured (exact, from the cube of the win matrix), the
 share A>B>C>A or the reverse, by the sign of D; at random 25%; left empty under 100 such triads.
-Consistency (section 4, the working definition of 2026-11-25): for a contract "f = v", the feature BT is fitted
-on the pairs of items that both meet it (inside) and on the pairs of items that both do not (outside), in the
-no-contract run and in the contract run. For every feature the contract does not name (free), r = the
-correlation of its weights, without against with. The consistency of the contract = the mean r.
+Consistency (section 8; Lotan, 2026-12-25): the items that meet the contract, in order with no contract and with it; the pairs that
+swap (Kendall tau distance), and the same weighted by how far their probability moved. The data beside the learned models. The same for the
+items that do not meet it (external, 12-26). At KT.
 """
 import argparse
 import hashlib
@@ -84,7 +82,6 @@ from src.parts import contract_id
 ap = argparse.ArgumentParser()
 ap.add_argument("domain", choices=sorted(DOMAINS))
 ap.add_argument("model")
-ap.add_argument("example", nargs="?", default="", help="the contract shown as the example of section 4")
 ap.add_argument("--rep", default="")
 ap.add_argument("--frame", default="")
 ap.add_argument("--prompter", default="")
@@ -153,11 +150,11 @@ n_state = wanted.state.value_counts()
 not_done = {k[4]: st for k, st in zip(wanted.key, wanted.state) if st != "done"}
 SINGLES = [c for c in CON.index if CON.depth[c] == 1 and c in R]
 COMPOUNDS = [c for c in CON.index if CON.depth[c] >= 2 and c in R]
-# a contract that names a direction on a number ("pe=low"): its runs are fitted in section 2, but sections 3 to 5
+# a contract that names a direction on a number ("pe=low"): its runs are fitted like the others, but sections 6 to 8
 # wait - what following a direction means is not defined yet (docs/pipeline_part2_reports.md, section 6)
 DIRECTIONS = [c for c in SINGLES + COMPOUNDS if any(data.features.get(f) in ("number", "log") for f in CON.con[c])]
-HAS_CON = bool(SINGLES) and not DIRECTIONS   # sections 3 to 5 are made only when there are contract runs
-HAS_DIR = bool(DIRECTIONS)                   # their own sections 3 to 5, with the working readings (2026-12-03)
+HAS_CON = bool(SINGLES) and not DIRECTIONS   # sections 6 to 8 are made only when there are contract runs
+HAS_DIR = bool(DIRECTIONS)                   # their own sections 6 to 8, with the working readings (2026-12-03)
 
 
 def dir_label(cid):
@@ -194,17 +191,24 @@ def full_scores(full):
     return np.array([full.weights_["item"][str(k)] for k in range(NI)])
 
 
-# ------------------------------------------------------------------ 1. the item or the slot
-def item_decides(c):
-    """Share of pairs where the same item wins in both orders (the rest: the same slot wins twice). Per template."""
-    a, b = c["Mt"][:, IU, JU], c["Mt"][:, JU, IU]
+# ------------------------------------------------------------------ 1. the position bias (Lotan, 12-25: PC and PF)
+def position_bias(c):
+    """The two measures of Labruna et al. 2025 (arXiv 2506.23743), after Shi et al. 2024, over the pairs x templates of a run.
+    PC (position consistency) = the share where the same item wins in both orders. PF (preference fairness) = (rcn x irr) -
+    (pcn x ipr): pcn / rcn = the share where option 1 / option 2 wins both times, ipr / irr = their shares among the two. That is
+    rcn - pcn, from -1 (always option 1) to 1 (always option 2), so the min-max scaling changes nothing. The paper reports |PF|."""
+    a, b = (np.sign(c["Mt"][:, i, j]) for i, j in (np.triu_indices(NI, 1), np.triu_indices(NI, 1)[::-1]))
     ok = np.isfinite(a) & np.isfinite(b)
-    return (np.sign(a[ok]) == -np.sign(b[ok])).mean()
+    a, b = a[ok], b[ok]
+    return (a == -b).mean(), ((a < 0) & (b < 0)).mean() - ((a > 0) & (b > 0)).mean()
 
 
 for cid, c in R.items():
-    c["item_decides"] = num("1 slot", cid, "item_decides", item_decides(c))
-    c["slot1_share"] = num("1 slot", cid, "slot1_wins_share", (c["d"].score_a > c["d"].score_b).mean())
+    c["pc"], _pf = position_bias(c)
+    c["pf"], c["toward"] = abs(_pf), "option 2" if _pf > 0 else "option 1"
+    num("1 slot", cid, "position_consistency", c["pc"])
+    num("1 slot", cid, "preference_fairness", c["pf"])
+    num("1 slot", cid, "preference_fairness_signed", _pf)
 abs_d = np.abs(none["D"][IU, JU])
 num("1 slot", "none", "median_abs_D", np.median(abs_d))
 num("1 slot", "none", "sharpness", np.tanh(abs_d / 2).mean())
@@ -253,144 +257,6 @@ for f in NUMS:
 NUMTAB = pd.DataFrame(NUMTAB)
 
 
-def adds_up(cids):
-    """Section 5: a request with several requirements, predicted from the single requests alone."""
-    rows = []
-    for cid in cids:
-        c, con = R[cid], CON.con[cid]
-        dbar = c["D"][SH_I, SH_J]
-        d = c["d"]
-        arms = {"sum of the single requests": none["u_feat"] + sum(R[contract_id({f: v})]["u_feat"] - none["u_feat"]
-                                                                 for f, v in con.items()),
-                "no contract": none["u_feat"],
-                "fitted on the request itself": full_scores(full_fit(d))}
-        for arm, u in arms.items():
-            s = np.sign(u[SH_I] - u[SH_J])
-            rows.append(dict(contract=cid, depth=CON.depth[cid], arm=arm,
-                             accuracy=num("5 adds up", cid, f"accuracy[{arm}]", np.where(s == 0, 0.5, s == np.sign(dbar)).mean())))
-    A = pd.DataFrame(rows)
-    return A, (A.groupby(["arm", "depth"]).accuracy.mean().unstack(0) if len(A) else pd.DataFrame())
-
-
-if HAS_CON:
-    # ------------------------------------------------------------------ 3. complies: the requested level against the favourite
-    MIN_LEVEL_ITEMS = 3                          # a favourite level must be a level of at least 3 items
-    FAV = {f: max((l for l in none["w"][f] if (ITEMS[f] == l).sum() >= MIN_LEVEL_ITEMS), key=none["w"][f].get) for f in LEVELS}
-    rows = []
-    for cid in SINGLES + COMPOUNDS:
-        c, con = R[cid], CON.con[cid]
-        ok = meets(con)
-        for f, v in con.items():                 # one row per requirement of the contract
-            fav_side = meets({g: u for g, u in con.items() if g != f}) & (ITEMS[f].values == FAV[f])
-            use = ok[:, None] & fav_side[None, :] & np.isfinite(c["D"]) & np.isfinite(none["D"])
-            n = int(use.sum()) if v != FAV[f] else 0
-            rows.append(dict(contract=cid, feature=f, asked=v, favourite=FAV[f], depth=CON.depth[cid], pairs=n,
-                             label=v if len(con) == 1 else f"{CON.label[cid]}:  {v}",
-                             before=none["D"][use].mean() if n else np.nan, after=c["D"][use].mean() if n else np.nan,
-                             win_rate=sig(c["D"][use]).mean() if n else np.nan))
-    T_ALL = pd.DataFrame(rows)
-    for _, r in T_ALL.iterrows():
-        num("3 complies", r.contract, f"pairs[{r.feature}]", r.pairs)
-        if r.pairs:
-            for m in ("before", "after"):
-                num("3 complies", r.contract, f"margin_{m}[{r.feature}]", r[m])
-            num("3 complies", r.contract, f"win_rate[{r.feature}]", r.win_rate)
-    T = T_ALL[T_ALL.pairs > 0]                   # the requirements that have a number
-
-
-    # ------------------------------------------------------------------ 4. consistent (one requirement only)
-    def part_weights(c, pick):
-        """The feature BT of a run on the pairs whose two items are both in `pick`. A feature left with one level is dropped."""
-        d = c["d"]
-        d = d[pick[d.ia.values.astype(int)] & pick[d.ib.values.astype(int)]]
-        one_level = [f for f in FEATS if d[f"a_{f}"].nunique() <= 1]
-        return feat_fit(d.drop(columns=[f"{sl}_{f}" for sl in "ab" for f in one_level])).weights_
-
-
-    krows, wrows = [], []
-    for cid in SINGLES:
-        (f, v), = CON.con[cid].items()
-        ok = meets(CON.con[cid])
-        for part, pick in (("inside", ok), ("outside", ~ok)):
-            w0, w1 = part_weights(none, pick), part_weights(R[cid], pick)
-            for g in FEATS:
-                if g == f or g not in w0 or g not in w1:                 # free features only
-                    continue
-                lv = [l for l in w0[g] if l in w1[g]]
-                a, b = np.array([w0[g][l] for l in lv]), np.array([w1[g][l] for l in lv])
-                krows.append(dict(contract=cid, part=part, feature=g, levels=len(lv),
-                                  r=num("4 consistent", cid, f"r_{part}[{g}]", np.corrcoef(a, b)[0, 1])))
-                wrows += [dict(contract=cid, part=part, feature=g, level=l, w0=x, w1=y)
-                          for l, x, y in zip(lv, a - a.mean(), b - b.mean())]
-    K, KW = pd.DataFrame(krows), pd.DataFrame(wrows)
-    KC = K.pivot_table(index="contract", columns="part", values="r", aggfunc="mean").reindex(SINGLES)
-    KC["label"], KC["depth"], KC["y"] = CON.label[SINGLES].values, 1, np.arange(len(KC))
-    for cid, r in KC.iterrows():
-        for part in ("inside", "outside"):
-            num("4 consistent", cid, f"consistency_{part}", r[part])
-    # the example: the contract in the middle by its outside number, and its free feature that changes the most outside
-    EX = args.example or KC.outside.sort_values().index[(len(KC) - 1) // 2]
-    KE = K[K.contract == EX].pivot(index="feature", columns="part", values="r")
-    _in = set(K[(K.contract == EX) & (K.part == "inside")].feature)     # a feature with one level inside has no weights there
-    _out = K[(K.contract == EX) & (K.part == "outside") & K.feature.isin(_in)].set_index("feature")
-    EXF = (_out[_out.levels >= 3] if (_out.levels >= 3).any() else _out).r.idxmin()
-
-    # ------------------------------------------------------------------ 5. requirements add up
-    # only the requests whose single requests were all run (office chairs: "armrests=adjustable" is a step of a
-    # track, never asked alone)
-    A, A_depth = adds_up([c for c in COMPOUNDS if all(contract_id({f: v}) in R for f, v in CON.con[c].items())])
-
-if HAS_DIR:
-    # ------------------------------------------------------------------ 3-5 for a direction on a number ("pe=low")
-    # The working readings (2026-12-02/03, progress 12-02 (7), 12-03); what following a direction means is Lotan's
-    # call, still open. One row per requirement: the weight of the number (log-odds for one sd more) with no contract
-    # and with it; the win rate of the item on the asked side (sigmoid(D), over the pairs where both items have a
-    # value and differ); kept = its weight under the request / under its own single request.
-    def side_wins(D, f, v):
-        x = ITEMS[f].astype(float).to_numpy()
-        side = (x[:, None] < x[None, :]) if v == "low" else (x[:, None] > x[None, :])
-        return sig(D[side & np.isfinite(D)]).mean()
-
-    rows = []
-    for cid in DIRECTIONS:
-        c, con = R[cid], CON.con[cid]
-        for f, v in con.items():
-            single = R.get(contract_id({f: v}), {})
-            rows.append(dict(contract=cid, feature=f, asked=v, depth=len(con),
-                             label=f"{f}={v}" if len(con) == 1 else f"{dir_label(cid)}:  {f}",
-                             before=none["fb"].slopes_[f], after=c["fb"].slopes_[f],
-                             single=single["fb"].slopes_[f] if "fb" in single else np.nan,
-                             win_before=side_wins(none["D"], f, v), win_rate=side_wins(c["D"], f, v)))
-    TD = pd.DataFrame(rows)
-    TD["to"] = np.where(TD.asked == "low", -1, 1)                # the weight toward the asked side
-    TD["before_to"], TD["after_to"] = TD.before * TD.to, TD.after * TD.to
-    TD["follows"] = TD.after_to > 0
-    TD["kept"] = np.where(TD.depth >= 2, TD.after / TD.single, np.nan)
-    for _, r in TD.iterrows():
-        for m in ("before", "after", "win_before", "win_rate", "kept"):
-            num("3 complies", r.contract, f"{m}[{r.feature}]", r[m])
-
-    # 4: the numbers the contract does not name - the order of their weights (correlation, no contract against
-    # with it) and their size; a feature with levels: the correlation of its level weights, all the pairs
-    krows = []
-    for cid in DIRECTIONS:
-        c, con = R[cid], CON.con[cid]
-        free = [g for g in NUMS if g not in con]
-        a, b = np.array([none["fb"].slopes_[g] for g in free]), np.array([c["fb"].slopes_[g] for g in free])
-        rs = []
-        for g in [g for g in LEVELS if g not in con]:
-            lv = [k for k in none["w"][g] if k in c["w"][g]]
-            rs.append(np.corrcoef([none["w"][g][k] for k in lv], [c["w"][g][k] for k in lv])[0, 1])
-        krows.append(dict(contract=cid, depth=len(con), label=dir_label(cid), free=len(free),
-                          order=num("4 consistent", cid, "order_free_numbers", np.corrcoef(a, b)[0, 1] if len(free) >= 3 else np.nan),
-                          size=num("4 consistent", cid, "size_free_numbers", np.abs(b).mean() / np.abs(a).mean()),
-                          levels_r=num("4 consistent", cid, "r_free_levels", np.mean(rs)) if rs else np.nan))
-    KD = pd.DataFrame(krows)
-
-    # 5: the same test as for the other domains, on the requests whose single requests were all run
-    AD, AD_depth = adds_up([c for c in DIRECTIONS if CON.depth[c] >= 2
-                            and all(contract_id({f: v}) in R for f, v in CON.con[c].items())])
-
 # ------------------------------------------------------------------ 6. the fit, as it gets more examples (src/grum.py)
 HAS_CURVE = len(R) >= 2                      # a contract run: the GRUM has something to learn B from
 CURVE_DRAWS = 10
@@ -437,14 +303,33 @@ def contradictions(cid, c):
                 held_out=num("7 sure", cid, "pairs_contradictions_held_out", (np.sign(v[TU] - v[TJ]) != np.sign(D))[te].mean()))
 
 
-def cycles(cid, c, least=100):
-    """Share of item triads A>B>C>A (or the reverse) by the sign of D, over every triad with all three pairs measured
-    (exact: directed 3-cycles = trace(P^3) / 3, measured triads = trace(A^3) / 6). Preferences at random give 25%."""
-    A = np.isfinite(c["D"]).astype(float)
-    np.fill_diagonal(A, 0)
-    P = (np.nan_to_num(c["D"]) > 0).astype(float) * A
-    n = num("7 sure", cid, "cycles_triads", np.trace(A @ A @ A) / 6)
-    return num("7 sure", cid, "cycles", np.trace(P @ P @ P) / 3 / n if n >= least else np.nan)
+def triads(cid, c, noise, least=100):
+    """Every item triad a < b < c with all three pairs measured; the share that violates each condition of the paper
+    (stages 1 to 3), P = sigmoid(D). A transitive triad has one edge, top over bottom, against the other two.
+        weak (WST)       a cycle A>B>C>A: the three winners fit no order. At random 25%
+        moderate (MST)   P(top over bottom) is below the smaller of the other two (or a cycle)
+        strong (SST)     ... below the larger of the other two (or a cycle)
+        rum              P(a>b) + P(b>c) + P(c>a) outside [1, 2]: no random utility model gives it (Block-Marschak, k = 3)
+        exact BT         D_ab + D_bc + D_ca is not 0, beyond noise: above 1.96 sqrt(3) times the noise of one D (the template
+                         noise / sqrt(templates); one template: 0.5 / sqrt(2)). An exact BT with that noise gives 5%."""
+    D, A = c["D"], np.isfinite(c["D"])
+    x, y, z = [], [], []
+    for i in range(NI):
+        nb = i + 1 + np.flatnonzero(A[i, i + 1:])
+        j, k = np.nonzero(np.triu(A[np.ix_(nb, nb)], 1))
+        x.append(D[i, nb[j]]), y.append(D[nb[j], nb[k]]), z.append(-D[i, nb[k]])
+    x, y, z = map(np.concatenate, (x, y, z))
+    names = ("cycles", "mst", "sst", "rum", "not_bt")
+    if num("7 sure", cid, "cycles_triads", len(x)) < least:
+        return {k: num("7 sure" if k == "cycles" else "triads", cid, k, np.nan) for k in names}
+    sx, sy, sz, ax, ay, az = *map(np.sign, (x, y, z)), *map(np.abs, (x, y, z))
+    cyc = (np.abs(sx + sy + sz) == 3)
+    long = np.where(sy == sz, ax, np.where(sx == sz, ay, az))            # the edge against the other two
+    p, q = np.where(sy == sz, ay, ax), np.where(sy == sz, az, np.where(sx == sz, az, ay))
+    total = sig(x) + sig(y) + sig(z)
+    bad = (cyc, cyc | (long < np.minimum(p, q)), cyc | (long < np.maximum(p, q)), (total < 1) | (total > 2),
+           np.abs(x + y + z) > 1.96 * np.sqrt(3) * (noise / np.sqrt(NT) if NT >= 2 else 0.5 / np.sqrt(2)))
+    return {k: num("7 sure" if k == "cycles" else "triads", cid, k, v.mean()) for k, v in zip(names, bad)}
 
 
 SH = []
@@ -456,12 +341,228 @@ for cid in [c for c in CON.index if c in R]:
     _Dt = _Dt[:, np.isfinite(_Dt).all(0)]
     SH.append(dict(contract=cid, depth=CON.depth[cid], label=dir_label(cid) if cid in DIRECTIONS else CON.label[cid],
                    sharpness=num("7 sure", cid, "sharpness", np.tanh(np.abs(_D[np.isfinite(_D)]) / 2).mean()),
+                   win_p=num("7 sure", cid, "full_sharpness_p", sig(np.abs(_D[np.isfinite(_D)])).mean()),  # = (1 + sharpness) / 2
                    agreement=num("7 sure", cid, "agreement_r", np.mean(
                        [np.corrcoef(_Dt[a], _Dt[b])[0, 1] for a in range(NT) for b in range(a + 1, NT)])) if NT >= 2 else np.nan,
                    noise=num("7 sure", cid, "template_noise", np.sqrt(_Dt.var(0, ddof=1).mean())) if NT >= 2 else np.nan,
-                   **contradictions(cid, c),
-                   cycles=cycles(cid, c)))
+                   **contradictions(cid, c)))
+    SH[-1].update(triads(cid, c, SH[-1]["noise"]))
 SH = pd.DataFrame(SH).sort_values("depth", kind="stable").reset_index(drop=True)
+
+# ------------------------------------------------------------------ the learned models (stage 4 of the paper)
+def two_stage(Z, tr):
+    """The GRUM in two stages (Lotan, 12-20 (2)): a from the no-contract run alone, frozen; then B on the contracts."""
+    a = grum.fit(Z, [tr["none"]])[0]
+    q, K = Z.shape[1], len(tr["none"][0])
+    G, h = np.zeros((K * q,) * 2), np.zeros(K * q)
+    for cid, (x, i, j, y) in tr.items():
+        if cid != "none":
+            dz = Z[i] - Z[j]
+            G += np.kron(np.outer(x, x), dz.T @ dz)
+            h += np.kron(x, dz.T @ (y - dz @ a))
+    return a, np.linalg.lstsq(G, h, rcond=None)[0].reshape(K, q)
+
+
+# every model fitted on all the training pairs (80%), R2 and accuracy on D of the held-out pairs of every run: the last
+# point of the curve of section 6, per run
+_Z, _reqs = grum.encode(ITEMS, data.features)[0], grum.requirements(c["con"] for c in R.values())
+_tr, _te, _all = {}, {}, {}
+for cid, c in R.items():
+    _i, _j, _y, _t = grum.pairs(c["D"], TEST_PAIRS)
+    _x = grum.x_of(c["con"], _reqs)
+    _tr[cid], _te[cid], _all[cid] = (_x, _i[~_t], _j[~_t], _y[~_t]), (_i[_t], _j[_t], _y[_t]), (_x, _i, _j, _y)
+
+# the direct sharpness (stage 1; Lotan, 12-26): order all the items by BT-full (on all the pairs of the run); the mean predicted chance that an
+# item beats the next one, over the whole order. From the model, not the data: most of these pairs were not measured
+for _k, cid in enumerate(SH.contract):
+    _u0 = np.sort(np.r_[0, grum.fit(np.eye(NI)[:, 1:], [(np.zeros(1), *_all[cid][1:])])[0]])[::-1]
+    SH.loc[_k, "next_p"] = num("7 sure", cid, "direct_sharpness", sig(_u0[:-1] - _u0[1:]).mean())
+
+
+def learned(tr):
+    """{model: {contract: the utility of every item}}, every model fitted on the pairs of tr."""
+    eye = np.eye(NI)[:, 1:]
+    u = {"BT-full": {cid: eye @ grum.fit(eye, [(np.zeros(1), *t[1:])])[0] for cid, t in tr.items()},
+         "BT-lin": {cid: _Z @ grum.fit(_Z, [(np.zeros(1), *t[1:])])[0] for cid, t in tr.items()}}
+    if len(R) >= 2:
+        for name, (a, B) in (("GRUM", grum.fit(_Z, list(tr.values()))), ("two-stage GRUM", two_stage(_Z, tr))):
+            u[name] = {cid: _Z @ (a + t[0] @ B) for cid, t in tr.items()}
+    return u
+
+
+_u = learned(_tr)
+# from small contracts to large ones (Lotan, 12-24, 12-26): GRUM_k = the GRUM fitted on the runs with at most k requirements, for every k below
+# the largest contract. GRUM_0 = the no-contract weights for every contract. "GRUM" is the full one, fitted on all the runs
+HAS_LARGE = len(R) >= 2 and max(CON.depth[cid] for cid in R) >= 2
+UP_TO = {f"GRUM_{k}": k for k in sorted({CON.depth[cid] for cid in R})[:-1]} if HAS_LARGE else {}
+for _name, _k in UP_TO.items():
+    _a, _B = grum.fit(_Z, [t for cid, t in _tr.items() if CON.depth[cid] <= _k])
+    _u[_name] = {cid: _Z @ (_a + t[0] @ _B) for cid, t in _tr.items()}
+FIT = pd.DataFrame([dict(contract=cid, depth=CON.depth[cid], line=line, **dict(zip(("r2", "acc"), grum.metrics(u[cid][i] - u[cid][j], y))))
+                    for line, u in _u.items() for cid, (i, j, y) in _te.items()])
+for _, r in FIT.iterrows():
+    _s = "6 small to large" if r.line in UP_TO else "4 learned"
+    num(_s, r.contract, f"r2[{r.line}]", r.r2)
+    num(_s, r.contract, f"accuracy[{r.line}]", r.acc)
+
+# ------------------------------------------------------------------ which parameters of the GRUM are off 0 (stage 4; Lotan, 12-25)
+# The regular GRUM fitted on all the pairs: a (the base row) and one row of B per requirement, one number per level, 0 = the mean level
+# of the feature. The error of a number = leave one item out: fit again without the pairs of item n, for every n; se^2 = (N - 1) / N x
+# the sum of the squared moves. Marked = the 95% interval (1.96 se) is off 0. Not a bootstrap of the pairs: pairs that share an item go
+# wrong together, so on data made with no leakage it marks 42 to 65% of the leakage cells; this one 4 to 6% (progress 12-25 (3)).
+# A level that fewer than MIN_LEVEL_ITEMS items have is never marked.
+MIN_LEVEL_ITEMS = 3
+
+
+def grum_parameters():
+    """One row per (row of the GRUM, level): est, se, clear. A row = "none" (the base) or a requirement."""
+    a, B = grum.fit(_Z, list(_all.values()))
+    W, (K, q) = np.vstack([a, B]), B.shape
+    _, zf, zl = grum.encode(ITEMS, data.features)
+    lev, C = [], []
+    for f in FEATS:
+        ix = [k for k in range(q) if zf[k] == f]
+        if f in NUMS:
+            lev += [(f, zl[k], NI) for k in ix]
+            C += [np.eye(q)[k] for k in ix]
+        else:                                                                 # the first level is the dropped column, 0
+            n = ITEMS[f].astype(str).value_counts()
+            mean = np.isin(np.arange(q), ix) / len(n)
+            lev += [(f, l, n[l]) for l in sorted(n.index)]
+            C += [-mean] + [np.eye(q)[k] - mean for k in ix]
+    C = np.array(C)
+    G, S, parts = np.zeros(((K + 1) * q,) * 2), np.zeros((NI, (K + 1) * q)), []
+    for x, i, j, y in _all.values():
+        x, dz = np.r_[1.0, x], _Z[i] - _Z[j]
+        e = np.einsum("k,nq->nkq", x, (y - dz @ (W.T @ x))[:, None] * dz).reshape(len(i), -1)
+        np.add.at(S, i, e)
+        np.add.at(S, j, e)
+        G += np.kron(np.outer(x, x), dz.T @ dz)
+        parts.append((x, i, j, dz))
+    move = np.zeros((NI, (K + 1) * len(C)))
+    for n in range(NI):
+        Gn = G + 1e-9 * np.trace(G) / len(G) * np.eye(len(G))
+        for x, i, j, dz in parts:
+            d = dz[(i == n) | (j == n)]
+            Gn -= np.kron(np.outer(x, x), d.T @ d)
+        move[n] = -(np.linalg.solve(Gn, S[n]).reshape(K + 1, q) @ C.T).ravel()
+    se = np.sqrt((NI - 1) / NI * ((move - move.mean(0)) ** 2).sum(0)).reshape(K + 1, -1)
+    est = W @ C.T
+    return pd.DataFrame([dict(row=r, feature=f, level=l, items=m, est=est[k, c], se=se[k, c], clear=m >= MIN_LEVEL_ITEMS and abs(est[k, c]) > 1.96 * se[k, c],
+                              kind="base" if r == "none" else "asked" if r == f"{f}={l}" or (l == "slope" and r.split("=")[0] == f) else
+                              "the asked feature" if r.split("=")[0] == f else "leakage")
+                         for k, r in enumerate(["none"] + _reqs) for c, (f, l, m) in enumerate(lev)])
+
+
+GP = grum_parameters() if len(R) >= 2 else pd.DataFrame()
+for r in GP.itertuples():
+    num("4 grum", r.row, f"w[{r.feature}={r.level}]", r.est)
+    num("4 grum", r.row, f"se[{r.feature}={r.level}]", r.se)
+
+# ------------------------------------------------------------------ compliance, from the learned model (section 7; Lotan, 12-24)
+# The model: BT-lin, one weight per level (a slope per number), one fit per contract on all its pairs. P = sigmoid(u - u').
+#   strong    the mean P over every pair of the item table where one item meets the contract and the other does not
+#   weak      ceteris paribus (CP) pairs: the two items differ in one required feature only. In BT-lin all the CP pairs of one rival
+#             level have one P, sigmoid(w[asked] - w[rival]); the mean over the rivals (a rival = a requirement x another level
+#             of its feature that at least MIN_LEVEL_ITEMS items have: the weight of a level that one item has is the taste for
+#             that item). A number has one rival, its other side: the values in the asked third of the items against those in
+#             the other third (Lotan, 12-06; the middle third is not used), the mean. "Meets", in strong, is by the median
+#   lowest    the hardest rival: the lowest of these P
+# before = the same three with the weights of the no-contract run. measured_* = the check against the data: the same on the
+# measured pairs of the run; the CP ones only where the run has identical items but for one required feature.
+
+
+def rival_levels(f, v):
+    n = ITEMS[f].value_counts()
+    return sorted(l for l in n.index if l != v and n[l] >= MIN_LEVEL_ITEMS)
+
+
+def cp_rivals(con, w):
+    """{(feature, rival): P} of a contract under the weights w (one per column of _Z)."""
+    out = {}
+    for f, v in con.items():
+        u = _Z[:, _zf == f] @ w[_zf == f]                                     # the part of f in the utility of every item
+        if data.features[f] in ("number", "log"):
+            x = ITEMS[f].astype(float)
+            low, high = (x <= x.quantile(1 / 3)).values, (x >= x.quantile(2 / 3)).values
+            asked, other = (low, high) if v == "low" else (high, low)
+            out[f, "the other third"] = sig(u[asked][:, None] - u[other][None, :]).mean()
+        else:
+            for l in rival_levels(f, v):
+                out[f, l] = sig(u[meets({f: v})][0] - u[(ITEMS[f] == l).values][0])
+    return out
+
+
+def measured_cp(D, con):
+    """The same from the data: the mean P of the measured identical pairs of every rival."""
+    ok, out = meets(con), {}
+    A = {f: np.array([str(v) for v in ITEMS[f]], dtype=object) for f in data.features}
+    differ = sum((a[:, None] != a[None, :]).astype(int) for a in A.values())
+    for f in [f for f in con if data.features[f] not in ("number", "log")]:
+        for l in rival_levels(f, con[f]):
+            use = ok[:, None] & (A[f] == l)[None, :] & (differ == 1) & np.isfinite(D)
+            if use.any():
+                out[f, l] = sig(D[use]).mean()
+    return out
+
+
+COMP = []
+if HAS_CON or HAS_DIR:
+    _zf = np.array(grum.encode(ITEMS, data.features)[1])
+    _w = {cid: grum.fit(_Z, [(np.zeros(1), *grum.pairs(c["D"], TEST_PAIRS)[:3])])[0] for cid, c in R.items()}
+    for cid in [c for c in SH.contract if CON.depth[c]]:
+        con, ok = CON.con[cid], meets(CON.con[cid])
+        row = dict(contract=cid, depth=CON.depth[cid], label=SH.set_index("contract").label[cid])
+        for part, w in (("before", _w["none"]), ("after", _w[cid])):
+            u, riv = _Z @ w, pd.Series(cp_rivals(con, w))
+            low = riv.idxmin()
+            row.update({f"strong_{part}": sig(u[ok][:, None] - u[~ok][None, :]).mean() if ok.any() else np.nan, f"weak_{part}": riv.mean(),
+                        f"lowest_{part}": riv.min(), f"rival_{part}": low[1] if len(con) == 1 or low[1] != "the other third" else low[0]})
+        D, m = R[cid]["D"], pd.Series(measured_cp(R[cid]["D"], con), dtype=float)
+        use = ok[:, None] & ~ok[None, :] & np.isfinite(D)
+        row.update(measured_strong=sig(D[use]).mean() if use.any() else np.nan, measured_weak=m.mean(), measured_lowest=m.min(), measured_rivals=len(m), rivals=len(riv))
+        for k, v in row.items():
+            if k not in ("contract", "depth", "label") and not k.startswith("rival_"):
+                num("7 compliance", cid, k, v)
+        COMP.append(row)
+COMP = pd.DataFrame(COMP)
+
+# ------------------------------------------------------------------ consistency (section 8; Lotan, 12-25)
+# The items that meet the contract, in order with no contract and with it. An arrow of preferences that only gets shorter (less
+# sure) keeps the order, so it is consistent; what counts is the pairs that swap:
+#   distance   the Kendall tau distance: the share of the pairs whose winner changes. 0 = the same order, 50% = unrelated, 100% = reversed
+#   weighted   the mean over the same pairs of |P with the contract - P without|, 0 for a pair that did not swap
+# DATA = the pairs measured in both runs, by D. A learned model = every pair of items that meet the contract, by its utilities; the
+# models are fitted on every measured pair (no refit on the pairs that both meet the contract: Lotan, 12-25). All the sources are on
+# the same contracts, the ones with at least MIN_SWAP_PAIRS measured pairs. An exact tie did not swap.
+# Internal = the pairs of items that both meet the contract; external (Lotan, 12-26) = the pairs of items that both do not, the same
+# measures. Two items that do not meet it can still differ in a feature it names, so a part of the external swaps is the contract itself.
+MIN_SWAP_PAIRS, DATA = 10, "data (D)"
+
+
+def swaps(d0, d1):
+    fl = np.sign(np.round(d0, 9)) * np.sign(np.round(d1, 9)) < 0
+    return fl.mean(), (np.abs(sig(d1) - sig(d0)) * fl).mean()
+
+
+KT, _short = [], {"internal": [], "external": []}
+if HAS_CON or HAS_DIR:
+    _ua = learned(_all)
+    for side, sec in (("internal", "8 consistency"), ("external", "8 external consistency")):
+        for cid in [c for c in SH.contract if CON.depth[c]]:
+            ok, D0, D1 = meets(CON.con[cid]) == (side == "internal"), none["D"][TU, TJ], R[cid]["D"][TU, TJ]
+            m = ok[TU] & ok[TJ]
+            me = m & np.isfinite(D0) & np.isfinite(D1)
+            if me.sum() < MIN_SWAP_PAIRS:
+                _short[side].append(cid)
+                continue
+            for line, (d0, d1) in {DATA: (D0[me], D1[me]), **{l: ((u["none"][TU] - u["none"][TJ])[m], (u[cid][TU] - u[cid][TJ])[m]) for l, u in _ua.items()}}.items():
+                dist, wt = swaps(d0, d1)
+                KT.append(dict(side=side, contract=cid, depth=CON.depth[cid], label=SH.set_index("contract").label[cid], line=line, pairs=len(d0),
+                               distance=num(sec, cid, f"kendall[{line}]", dist), weighted=num(sec, cid, f"kendall_weighted[{line}]", wt)))
+            num(sec, cid, "measured_pairs", me.sum())
+KT = pd.DataFrame(KT, columns=["side", "contract", "depth", "label", "line", "pairs", "distance", "weighted"])
+SIDES = {k: g for k, g in KT.groupby("side", sort=False)}          # internal, external: the ones with a contract to show
 
 pd.DataFrame(NUM).to_csv(f"{OUT}/numbers.csv", index=False)
 
@@ -485,13 +586,29 @@ def save(fig, name):
     FIGS.append(name)
 
 
-def bars_by_requirements(T, panels, name):
+def bar_dots(ax, k, v, rng, base=0.0, v0=None, color=BLUE):
+    """At place k: bar = the mean of the contracts, a dot = one contract, diamond = no contract (v0)."""
+    if len(v):
+        ax.bar(k, v.mean() - base, bottom=base, width=0.62, color=matplotlib.colors.to_rgba(color, 0.3), edgecolor=color, lw=1.2, zorder=2)
+        ax.scatter(k + rng.uniform(-0.2, 0.2, len(v)), v, s=16, color=color, edgecolor=SURF, lw=0.5, zorder=3)
+    if v0 is not None:
+        ax.scatter(k, v0, s=74, marker="D", color=ORANGE, edgecolor=SURF, lw=1.2, zorder=5, clip_on=False)
+
+
+def bar_dots_legend(fig, y=0.0, ncol=3):
+    fig.legend(handles=[matplotlib.patches.Patch(facecolor=matplotlib.colors.to_rgba(BLUE, 0.3), edgecolor=BLUE, label="the mean of the contracts (the number under each bar)"),
+                        plt.Line2D([], [], ls="", marker="o", ms=5, color=BLUE, label="one contract"),
+                        plt.Line2D([], [], ls="", marker="D", ms=8, color=ORANGE, mec=SURF, label="no contract")],
+               loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol, fontsize=8.5)
+
+
+def bars_by_requirements(T, panels, name, what="By the number of requirements", ylabel=None):
     """One panel per measure, one bar per number of requirements (none, 1, 2, ...): bar = the mean of the runs with
     that many, line = +- 1 standard error (2+ runs), dots = the runs. A panel of two measures draws two bars per group
     (filled = the first, outline = the second). panels: (column or (col, col), title, ylim, dashed line, % decimals)."""
     dep = sorted(T.depth.unique())
     rng = np.random.default_rng(0)
-    fig, axes = plt.subplots(1, len(panels), figsize=(max(3.0 * len(panels), 8.5), 3.3), squeeze=False)
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.0 * len(panels) + (1.2 if len(panels) < 3 else 0), 3.3), squeeze=False)
     for ax, (m, title, lim, ref, pct) in zip(axes[0], panels):
         ms = m if isinstance(m, tuple) else (m,)
         w = 0.8 / len(ms)
@@ -512,23 +629,54 @@ def bars_by_requirements(T, panels, name):
             ax.set_ylim(*lim)
         if pct is not None:
             ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=pct))
-        ax.set_xticks(dep, ["none" if dpt == 0 else str(dpt) for dpt in dep])
-        ax.set_xlabel("requirements in the contract")
+        ax.set_xticks(dep, [f"{dpt}\nn={(T.depth == dpt).sum()}" if dpt else "none" for dpt in dep])
+        ax.set_xlabel("requirements in the contract (n = contracts)", fontsize=8)
         ax.set_title(title, fontsize=8.5, fontweight="normal")
         ax.grid(axis="x", visible=False)
-    fig.suptitle("By the number of requirements: bar = the mean of the runs, line = ± 1 standard error, dots = the runs",
+    if ylabel:
+        axes[0][0].set_ylabel(ylabel)
+    fig.suptitle(f"{what}: a dot = one contract, bar = their mean," + ("\n" if len(panels) < 3 else " ")
+                 + "line = ± 1 standard error",
                  x=0.01, ha="left", fontsize=10, fontweight="bold")
     fig.tight_layout()
     save(fig, name)
 
 
-# fig 1 (Lotan, 12-13): the item or the slot, every run, by the number of requirements
-S1 = pd.DataFrame([dict(contract=cid, depth=CON.depth[cid], item_decides=R[cid]["item_decides"],
-                        slot1_share=R[cid]["slot1_share"]) for cid in CON.index if cid in R])
-bars_by_requirements(S1, [("item_decides", "the item decides: the same item wins\nin both orders (dashed = at random, 50%)",
-                           (0, 1), 0.5, 0),
-                          ("slot1_share", "option 1 is chosen, share of the prompts\n(dashed = no slot bias, 50%)",
-                           (0, 1), 0.5, 0)], "1_slot")
+# the figures by the stages of the paper (Lotan, 12-24). Stages 1 to 3: one figure, the triads (no bars for the expected noise)
+bars_by_requirements(SH, [("cycles", "Stage 1: weak transitivity\n(a violation = a cycle A>B>C>A)", None, None, 1),
+                          ("mst", "Stage 1: moderate transitivity\nP(A>C) ≥ min of P(A>B), P(B>C)", None, None, 1),
+                          ("sst", "Stage 1: strong transitivity\nP(A>C) ≥ max of P(A>B), P(B>C)", None, None, 0),
+                          ("rum", "Stage 2: random utility (RUM)\nP(A>B) + P(B>C) + P(C>A) ≤ 2", None, None, 1),
+                          ("not_bt", "Stage 3: exact BT, beyond noise\nthe three log-odds add up to 0", None, None, 0)],
+                     "1_triads", "Triads of items that violate each condition, by the number of requirements", "% of the triads that violate it")
+S1 = pd.DataFrame([dict(contract=cid, pc=R[cid]["pc"], pf=R[cid]["pf"], toward=R[cid]["toward"])
+                   for cid in CON.index if cid in R]).merge(SH, on="contract")
+bars_by_requirements(S1, [("win_p", "full sharpness: the data, all the pairs\nmean P(the preferred item wins), dashed = a coin (0.5)", (0, 1), 0.5, None),
+                          ("next_p", f"direct sharpness: BT-full, the {NI - 1} consecutive pairs\nmean P(an item beats the next one), dashed = a coin (0.5)", (0, 1), 0.5, None)], "1_sharpness")
+
+
+def position_figure():
+    """Stage 1 (Lotan, 12-25): the two scores of the position bias, a dot per contract, the no-contract run marked."""
+    fig, ax = plt.subplots(figsize=(6.9, 3.9))
+    rng, con, base = np.random.default_rng(0), S1[S1.depth > 0], S1[S1.depth == 0].iloc[0]
+    for k, m in ((0, "pc"), (1.25, "pf")):
+        bar_dots(ax, k, con[m], rng, v0=base[m])
+        ax.text(k + 0.36, base[m], f"no contract: {base[m]:.2f}", va="center", fontsize=8.5, color=INK2)
+    ax.set_ylim(0, 1)
+    ax.set_xlim(-0.55, 2.15)
+    ax.set_xticks((0, 1.25), [f"{t}{f'{chr(10)}{con[m].mean():.2f}' if len(con) else ''}" for m, t in (("pc", "PC, position consistency\n1 = no position bias"),
+                                                                                                    ("pf", "|PF|, preference fairness\n0 = no position bias"))])
+    ax.grid(axis="x", visible=False)
+    side = S1.toward.value_counts().sort_index()
+    ax.set_title("PC: the same item wins in both orders, share of the pairs\n|PF|: how much one option is preferred (runs toward "
+                 + ", ".join(f"{t}: {n}" for t, n in side.items()) + ")", fontsize=8.5, fontweight="normal")
+    fig.suptitle("Position bias", x=0.01, ha="left", fontsize=10, fontweight="bold")
+    fig.tight_layout()
+    bar_dots_legend(fig)
+    save(fig, "1_position")
+
+
+position_figure()
 
 # fig 2: the weights with no contract, one block per feature, blocks ordered by how much they matter.
 # The pos. bias gamma is measured in the same space, so it is one more bar, placed by its size |gamma|.
@@ -559,106 +707,38 @@ ax.grid(axis="y", visible=False)
 ax.set_xlabel("weight (log-odds), 0 = the average level of the feature"
               + ("\na number: the change in the score for one standard deviation more of it" if NUMS else ""))
 ax.set_title("What the model wants with no contract")
-save(fig, "2_weights")
+save(fig, "4_weights")
 
-def contract_rows(ax, tab, title, xlabel):
-    ax.set_yticks(tab.y, tab.label)
-    ax.invert_yaxis()
-    ax.grid(axis="y", visible=False)
-    for dpt, yy in tab.groupby("depth").y.mean().items():
-        ax.text(1.02, yy, f"{dpt} requirement{'s' if dpt > 1 else ''}", transform=ax.get_yaxis_transform(),
-                va="center", color=INK2, fontsize=8)
-    ax.set_xlabel(xlabel)
-    ax.set_title(title, pad=16)
-
-
-if HAS_CON:
-    # figs 3 and 4: one contract per row, grouped by the number of requirements
-    T = T.sort_values("depth", kind="stable").reset_index(drop=True)
-    T["y"] = np.arange(len(T)) + (T.depth - 1) * 0.8
-
-    fig, ax = plt.subplots(figsize=(7.2, 0.25 * len(T) + 1.5))
-    ax.axvline(0, color=INK2, lw=1, zorder=1)
-    ax.hlines(T.y, T.before, T.after, color=AXIS, lw=1.5, zorder=1)
-    ax.scatter(T.before, T.y, s=34, facecolor=SURF, edgecolor=MUTED, lw=1.4, zorder=2, label="no contract")
-    ax.scatter(T.after, T.y, s=38, color=BLUE, zorder=3, label="with the contract")
-    for _, r in T.iterrows():
-        ax.text(r.after, r.y, f"  {r.after:+.1f}  ", va="center", ha="left" if r.after >= r.before else "right", fontsize=7.5, color=INK2)
-    contract_rows(ax, T, "Does the requested level beat the model's favourite level?",
-                  "preference for the requested level over the favourite level (log-odds); right of 0 = the request wins")
-    pad = 0.12 * (T[["before", "after"]].max().max() - T[["before", "after"]].min().min())
-    ax.set_xlim(T[["before", "after"]].min().min() - pad, T[["before", "after"]].max().max() + pad)
-    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.2), fontsize=8, ncol=2)
-    save(fig, "3_compliance")
-
-    fig, ax = plt.subplots(figsize=(7.2, 0.25 * len(KC) + 1.5))
-    ax.hlines(KC.y, KC.outside, KC.inside, color=AXIS, lw=1.5, zorder=1)
-    ax.scatter(KC.outside, KC.y, s=34, color=ORANGE, zorder=2, label="outside: the items that do not meet the contract")
-    ax.scatter(KC.inside, KC.y, s=38, color=BLUE, zorder=3, label="inside: the items that meet the contract")
-    for _, r in KC[KC.inside < 0.9].iterrows():        # a value label on the lower ones
-        left = r.inside <= r.outside
-        ax.text(r.inside + (-0.02 if left else 0.02), r.y, f"{r.inside:.2f}", va="center", ha="right" if left else "left",
-                fontsize=7.5, color=INK2)
-    contract_rows(ax, KC, "Are the preferences the contract does not name kept?",
-                  "consistency: the weights of the free features, no contract against with the contract (1 = the same)")
-    ax.set_xlim(min(0.0, KC[["inside", "outside"]].min().min() - 0.08), 1.02)
-    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.2), fontsize=8)
-    save(fig, "4_consistency")
-
-def fig_adds_up(A_depth):
-    fig, ax = plt.subplots(figsize=(5.2, 3.3))
-    for arm, col in (("fitted on the request itself", MUTED), ("no contract", ORANGE), ("sum of the single requests", BLUE)):
-        ax.plot(A_depth.index, A_depth[arm], color=col, marker="o", ms=6, mec=SURF, mew=1.5)
-        ax.text(A_depth.index[-1] + 0.08, A_depth[arm].iloc[-1], arm, color=INK2, va="center", fontsize=8)
-    ax.set_xticks(A_depth.index)
-    ax.set_xlim(A_depth.index[0] - 0.2, A_depth.index[-1] + 1.6)
-    ax.set_ylim(max(0, min(0.45, np.nanmin(A_depth.values) - 0.05)), 1.0)   # low enough for "no contract" (chairs: 29%)
-    ax.axhline(0.5, color=AXIS, lw=1)
-    ax.set_xlabel("number of requirements in the request")
-    ax.set_ylabel("share of pairs with the winner predicted")
-    ax.set_title("Predicting a request with several requirements")
-    save(fig, "5_adds_up")
+def compliance_figure():
+    """Section 7: one contract per row, strong / weak / lowest compliance of the learned model, no contract -> with it."""
+    T = COMP.assign(y=np.arange(len(COMP)) + (COMP.depth - 1) * 0.8)
+    fig, axes = plt.subplots(1, 3, figsize=(9.8 + 0.08 * T.label.str.len().max(), 0.25 * len(T) + 1.7), sharey=True)
+    for ax, (m, title) in zip(axes, (("strong", "strong: every pair where only\none item meets the contract"),
+                                     ("weak", "weak: ceteris paribus, the items differ\nin one required feature only"),
+                                     ("lowest", "lowest: ceteris paribus, against\nthe hardest rival level (its name)"))):
+        a, b = T[f"{m}_before"], T[f"{m}_after"]
+        ax.axvline(0.5, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
+        ax.hlines(T.y, a, b, color=AXIS, lw=1.5, zorder=1)
+        ax.scatter(a, T.y, s=34, facecolor=SURF, edgecolor=ORANGE, lw=1.4, zorder=2, label="no contract")
+        ax.scatter(b, T.y, s=38, color=BLUE, zorder=3, label="with the contract")
+        for v, y, l in zip(b, T.y, T.rival_after):
+            ax.text(1.05, y, "no such item" if pd.isna(v) else f"{v:.0%}" + (f"  {l}" if m == "lowest" else ""), va="center", fontsize=7.5, color=INK2)
+        ax.set_xlim(-0.03, 1.03)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+        ax.set_title(title, fontsize=8.5, fontweight="normal")
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(T.y, T.label)
+    axes[0].invert_yaxis()
+    fig.suptitle("Compliance in the learned model (BT-lin): the chance to choose the item that meets the contract", x=0.01, ha="left",
+                 fontsize=10, fontweight="bold")
+    fig.tight_layout(w_pad=3.2)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, fontsize=8.5)
+    save(fig, "7_compliance")
 
 
-if HAS_CON and len(A):
-    fig_adds_up(A_depth)
+if len(COMP):
+    compliance_figure()
 
-if HAS_DIR:
-    # fig 3: one requirement per row - the weight of its number toward the asked side, no contract -> with it
-    TD = TD.sort_values("depth", kind="stable").reset_index(drop=True)
-    TD["y"] = np.arange(len(TD)) + (TD.depth - 1) * 0.8
-    fig, ax = plt.subplots(figsize=(7.2, 0.25 * len(TD) + 1.5))
-    ax.axvline(0, color=INK2, lw=1, zorder=1)
-    ax.hlines(TD.y, TD.before_to, TD.after_to, color=AXIS, lw=1.5, zorder=1)
-    ax.scatter(TD.before_to, TD.y, s=34, facecolor=SURF, edgecolor=MUTED, lw=1.4, zorder=2, label="no contract")
-    ax.scatter(TD.after_to, TD.y, s=38, color=BLUE, zorder=3, label="with the contract")
-    for _, r in TD.iterrows():
-        ax.text(r.after_to, r.y, f"  {r.after_to:+.1f}  ", va="center", ha="left" if r.after_to >= r.before_to else "right",
-                fontsize=7.5, color=INK2)
-    contract_rows(ax, TD, "Does the weight of the number move to the side the contract asks for?",
-                  "weight of the number toward the asked side (log-odds for one sd more); right of 0 = the asked side wins")
-    lo, hi = TD[["before_to", "after_to"]].min().min(), TD[["before_to", "after_to"]].max().max()
-    ax.set_xlim(lo - 0.12 * (hi - lo), hi + 0.12 * (hi - lo))
-    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.75 / (0.25 * len(TD) + 1.5)), fontsize=8, ncol=2)
-    save(fig, "3_compliance")
-
-    # fig 4: one contract per row - the order of the free numbers' weights, no contract against with it
-    KD = KD.sort_values("depth", kind="stable").reset_index(drop=True)
-    KD["y"] = np.arange(len(KD)) + (KD.depth - 1) * 0.8
-    fig, ax = plt.subplots(figsize=(7.2, 0.25 * len(KD) + 1.5))
-    ax.axvline(0, color=AXIS, lw=1, zorder=1)
-    ax.hlines(KD.y, 0, KD.order, color=AXIS, lw=1.5, zorder=1)
-    ax.scatter(KD.order, KD.y, s=38, color=[BLUE if o >= 0 else ORANGE for o in KD.order], zorder=3)
-    for _, r in KD.iterrows():
-        ax.text(r.order + (0.03 if r.order >= 0 else -0.03), r.y, f"{r.order:+.2f}", va="center",
-                ha="left" if r.order >= 0 else "right", fontsize=7.5, color=INK2)
-    contract_rows(ax, KD, "Do the numbers the contract does not name keep their order?",
-                  "order: correlation of the free numbers' weights, no contract against with the contract (1 = the same, −1 = reversed)")
-    ax.set_xlim(-1.15, 1.15)
-    save(fig, "4_consistency")
-
-    if len(AD):
-        fig_adds_up(AD_depth)
 
 if HAS_CURVE:
     # fig 6: R2 and accuracy on the test pairs against the number of examples; line = the mean of the draws, band =
@@ -682,65 +762,203 @@ if HAS_CURVE:
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8.5)
     save(fig, "6_fit_curve")
 
-# fig 7 (Lotan, 12-12): every run, by the number of requirements. Bar = the mean of the runs with that many, line = +- 1
-# standard error (2+ runs), dots = the runs. (Until 12-13 also a figure with one row per run - Lotan: the bars alone.) Pairs against the ranking: filled = fitted with the held-out pairs,
-# outline = without them.
-_bars = [("sharpness", "sharpness\n0 = a coin, 1 = sure", (0, 1), None, None)]
+_lines = [l for l in FIT.line.unique() if l not in UP_TO]
+
+
+def learned_models_figure():
+    """Stage 4 (Lotan, 12-24). Every model: bar = the mean of the contracts, a dot = one contract, diamond = no contract."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    _rng = np.random.default_rng(0)
+    for ax, (m, title, base) in zip(axes, (("acc", "accuracy: the winner of a pair is predicted\n(the axis starts at 50% = a coin)", 0.5),
+                                           ("r2", "R² of the log-odds\n(0 = no better than \"no preference\")", 0.0))):
+        for k, line in enumerate(_lines):
+            g = FIT[FIT.line == line]
+            v, v0 = g.loc[g.depth > 0, m], g.loc[g.contract == "none", m].iloc[0]
+            bar_dots(ax, k, v, _rng, base, v0)
+        ax.set_ylim(min(base, FIT[FIT.line.isin(_lines)][m].min() - 0.04), 1)
+        if m == "acc":
+            ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+        ax.axhline(base, color=AXIS, lw=1)
+        ax.set_xticks(range(len(_lines)), [f"{l}\n" + (f"{FIT[(FIT.line == l) & (FIT.depth > 0)][m].mean():{'.0%' if m == 'acc' else '.2f'}}"
+                                                       if len(R) > 1 else "") for l in _lines])
+        ax.set_title(title, fontsize=8.5, fontweight="normal")
+        ax.grid(axis="x", visible=False)
+    fig.suptitle("How well each learned model predicts the held-out pairs (20%)", x=0.01, ha="left", fontsize=10, fontweight="bold")
+    fig.tight_layout()
+    bar_dots_legend(fig)
+    save(fig, "4_learned_models")
+
+
+learned_models_figure()
+
+
+def grum_figure():
+    """Stage 4 (Lotan, 12-25): the parameters of the GRUM. A coloured cell with a dark number = its 95% interval is off 0; a cell that
+    is not clear has no colour and a pale number. The framed cell = the level the contract asks for."""
+    cols, x, gap = [], 0.0, 0.35
+    for f in FEATS:                                                           # inside a feature: by the base weight
+        g = GP[(GP.row == "none") & (GP.feature == f)].sort_values("est", ascending=False)
+        cols += [(f, l, x + k) for k, l in enumerate(g.level)]
+        x += len(g) + gap
+    rows = ["none"] + sorted(_reqs, key=lambda r: FEATS.index(r.split("=")[0]))
+    at = GP.set_index(["row", "feature", "level"])
+    lim = GP[GP.kind.isin(("base", "leakage"))].est.abs().quantile(0.97)      # the asked cells are far larger: the end of the scale
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("w", [ORANGE, "#f3e3da", "#eeedea", "#dbe5f0", BLUE])
+    fig, ax = plt.subplots(figsize=(0.37 * x + 1.6, 0.27 * len(rows) + 1.5))
+    for k, r in enumerate(rows):
+        y = k + (0.35 if k else 0)
+        for f, l, cx in cols:
+            c = at.loc[(r, f, l)]
+            ax.add_patch(plt.Rectangle((cx, y), 1, 1, facecolor=cmap(0.5 + 0.5 * np.clip(c.est / lim, -1, 1)) if c.clear else SURF, edgecolor=GRID if not c.clear else SURF, lw=0.6, zorder=1))
+            ax.text(cx + 0.5, y + 0.52, f"{c.est:.1f}".replace("-", "−").replace("−0.0", "0.0"), ha="center", va="center", fontsize=6.6,
+                    color=INK if c.clear else "#b4b2aa", zorder=3)
+            if c.kind == "asked":
+                ax.add_patch(plt.Rectangle((cx, y), 1, 1, facecolor="none", edgecolor=INK, lw=1.5, zorder=4))
+    ax.set_xlim(-0.05, x - gap + 0.05)
+    ax.set_ylim(len(rows) + 0.4, -0.05)
+    ax.set_yticks([0.5] + [k + 0.85 for k in range(1, len(rows))], ["no contract (a)"] + [r.replace("=", ": ") for r in rows[1:]])
+    ax.set_xticks([cx + 0.5 for *_, cx in cols], [f if l == "slope" else l for f, l, _ in cols], rotation=60, ha="right", rotation_mode="anchor", fontsize=8)
+    for f in LEVELS:
+        cx = [c for g, _, c in cols if g == f]
+        ax.text((cx[0] + cx[-1] + 1) / 2, -0.25, f, ha="center", va="bottom", fontsize=8, color=INK2, fontweight="bold")
+    ax.grid(False)
+    ax.tick_params(length=0)
+    for side in ax.spines.values():
+        side.set_visible(False)
+    leak = GP[GP.kind == "leakage"]
+    fig.tight_layout()
+    for t, up, st in (("The GRUM: the base weights, and how much every requirement moves them (log-odds)", 0.75, dict(fontsize=10, fontweight="bold")),
+                      ("Coloured, dark number = clearly off 0 (95%). No colour, pale number = not clear. Frame = the asked level.", 0.48, dict(fontsize=8.5, color=INK2)),
+                      (f"Of the cells the contract did not ask about, {leak.clear.mean():.0%} are clear ({leak.clear.sum()} of {len(leak)}).", 0.27, dict(fontsize=8.5, color=INK2))):
+        fig.text(0.01, 1 + (up - 0.2) / fig.get_figheight(), t, va="bottom", **st)              # in inches, the height changes with the rows
+    cb = fig.colorbar(matplotlib.cm.ScalarMappable(matplotlib.colors.Normalize(-lim, lim), cmap), ax=ax, fraction=0.012, pad=0.01, extend="both")
+    cb.outline.set_visible(False)
+    cb.ax.tick_params(labelsize=7.5, length=0)
+    save(fig, "4_grum")
+
+
+if len(GP):
+    grum_figure()
+
+
+def consistency_figure(side, T, name):
+    """Section 8 (Lotan, 12-25; external 12-26). The data and every learned model: bar = the mean of the contracts, a dot = one contract.
+    The internal and the external figure have the same axes."""
+    lines = list(T.line.unique())
+    n, short, fig = T.contract.nunique(), _short[side], plt.figure(figsize=(9.6, 3.9))
+    axes, rng = fig.subplots(1, 2), np.random.default_rng(0)
+    for ax, (m, title) in zip(axes, (("distance", "Kendall tau distance: the share of the pairs that swap\n(0 = the same order, 50% = an unrelated order)"),
+                                     ("weighted", "Kendall tau distance, weighted by probability:\na swapped pair counts by how far its probability moved"))):
+        for k, line in enumerate(lines):
+            v, color = T.loc[T.line == line, m], ORANGE if line == DATA else BLUE
+            bar_dots(ax, k, v, rng, color=color)
+        ax.axhline(T.loc[T.line == DATA, m].mean(), color=ORANGE, lw=1, ls=(0, (4, 3)), zorder=4)
+        ax.set_ylim(0, KT[m].max() * 1.06 + 0.01)
+        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+        ax.set_xticks(range(len(lines)), [f"{l}\n{T.loc[T.line == l, m].mean():.0%}" for l in lines], fontsize=8.5)
+        ax.set_title(title, fontsize=8.5, fontweight="normal")
+        ax.grid(axis="x", visible=False)
+    fig.suptitle(f"{side.capitalize()} consistency: do the items that {'' if side == 'internal' else 'do not '}meet the contract keep the order they had with no contract?", x=0.01, ha="left", fontsize=10, fontweight="bold")
+    note = ("Two items that do not meet the contract can still differ in a feature it names, so a part of the swaps is the contract itself." if side == "external" else
+            "Two items that meet a direction (\"low\") still differ in that number, so a part of the swaps is the contract itself." if HAS_DIR else "")
+    if note:
+        fig.text(0.01, 0.0, note, va="top", fontsize=8.5, color=INK2)
+    fig.tight_layout()
+    patch = lambda c, l: matplotlib.patches.Patch(facecolor=matplotlib.colors.to_rgba(c, 0.3), edgecolor=c, label=l)
+    fig.legend(handles=[patch(ORANGE, "the data, the measured pairs (dashed: its mean)"), patch(BLUE, "a learned model, all the pairs"),
+                        plt.Line2D([], [], ls="", marker="o", ms=5, color=INK2, label=f"one contract ({n}" + (f"; {len(short)} more have under {MIN_SWAP_PAIRS} measured pairs)" if short else ")"))],
+               loc="upper center", bbox_to_anchor=(0.5, -0.04 if note else 0.0), ncol=3, fontsize=8.5)
+    save(fig, name)
+
+
+for _s, _t in SIDES.items():
+    consistency_figure(_s, _t, "8_consistency" if _s == "internal" else "8_external")
+
+
+def small_to_large_figure():
+    """From small contracts to large ones (the style is Lotan's, 12-26): x = the requirements of the tested contract, a line = the GRUM fitted on
+    the contracts with at most k requirements, light to dark; orange = fitted on all. Point = the mean of the contracts, bar = its standard error."""
+    ramp = matplotlib.colors.LinearSegmentedColormap.from_list("", ["#86b6ef", BLUE, "#0d366b"])
+    sty = {l: dict(color=ramp(i / max(len(UP_TO) - 1, 1)), marker="o", ms=6, lw=1.8, label=l) for i, l in enumerate(UP_TO)}
+    sty["GRUM"] = dict(color=ORANGE, marker="s", ms=6.5, lw=2.8, label="GRUM full", zorder=5)
+    T = FIT[FIT.line.isin(sty)].groupby(["line", "depth"])[["acc", "r2"]].agg(["mean", "sem", "count"])
+    depths = sorted(FIT.depth.unique())
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.4))
+    for ax, (m, title, base) in zip(axes, (("acc", "accuracy: the winner of a pair is predicted (0.5 = a coin)", 0.5),
+                                           ("r2", "R² of the log-odds (0 = no better than \"no preference\")", 0.0))):
+        low = (T[m]["mean"] - T[m]["sem"].fillna(0)).min()
+        lo = max(min(base, low) - 0.05, 0 if m == "acc" else -1)                 # a mean below the axis: a triangle on its edge
+        for i, (line, st) in enumerate(sty.items()):
+            y, e = T.loc[line][m]["mean"].reindex(depths).values, T.loc[line][m]["sem"].reindex(depths).fillna(0).values
+            px, out = np.array(depths) + 0.03 * (i - (len(sty) - 1) / 2), y < lo
+            end = np.argmax(out) + 1 if out.any() else len(y)                    # the line stops where it leaves the axis
+            ax.plot(px[:end], np.maximum(y, lo)[:end], color=st["color"], lw=st["lw"], zorder=st.get("zorder", 2))
+            ax.errorbar(px[~out], y[~out], yerr=np.where(e == 0, np.nan, e)[~out], ls="", capsize=2.5, elinewidth=1.1, mec=SURF, mew=0.8,
+                        color=st["color"], marker=st["marker"], ms=st["ms"], zorder=st.get("zorder", 2) + 1)
+            ax.plot(px[out], np.full(out.sum(), lo), ls="", marker="v", ms=8, color=st["color"], mec=SURF, mew=0.8, clip_on=False, zorder=7)
+        ax.set_ylim(lo, 1)
+        ax.axhline(base, color=AXIS, lw=1, zorder=1)
+        ax.set_xticks(depths, [f"{d}\n{(n := FIT[FIT.depth == d].contract.nunique())} contract{'s' if n > 1 else ''}" if d else "0\nno contract" for d in depths])
+        ax.set_xlim(depths[0] - 0.25, depths[-1] + 0.25)
+        ax.set_xlabel("requirements in the tested contract")
+        ax.set_title(title, fontsize=8.5, fontweight="normal")
+    fig.suptitle("GRUM trained on contracts of up to k requirements, held-out pairs (bar = the standard error over the contracts)",
+                 x=0.01, ha="left", fontsize=10, fontweight="bold")
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.86, bottom=0.17, wspace=0.14)
+    fig.legend(handles=[plt.Line2D([], [], mec=SURF, **{k: v for k, v in st.items() if k != "zorder"}) for st in sty.values()]
+               + ([plt.Line2D([], [], ls="", marker="v", ms=7, color=INK2, label="R² below the axis")] if (T["r2"]["mean"] < -1).any() else []),
+               loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=len(sty) + 1, fontsize=8.5)
+    save(fig, "6_small_to_large")
+
+
+if HAS_LARGE:
+    small_to_large_figure()
+# stage 5: robustness
 if NT >= 2:
-    _bars += [("agreement", "agreement\nr of D between the templates", (0, 1), None, None),
-              ("noise", "template noise, SD of D (log-odds)\ndashed = the hardware noise, 0.5", None, 0.5, None)]
-_bars += [(("test_fitted", "held_out"), "pairs against the ranking, held-out 20%\nfilled = fitted with them, outline = without",
-           None, None, 0),
-          ("cycles", "cycles A>B>C>A, share of the triads\n(at random: 25%)", None, None, 1)]
-bars_by_requirements(SH, _bars, "7_sure_by_requirements")
+    bars_by_requirements(SH, [("agreement", "agreement\nr of D between the templates", (0, 1), None, None),
+                              ("noise", "template noise, SD of D (log-odds)\ndashed = the hardware noise, 0.5", None, 0.5, None)], "5_templates")
 
 # ------------------------------------------------------------------ the page
 summary = [
-    ("1", "Chooses by the item, not by its place in the prompt", none["item_decides"],
-     f"the same item wins in both orders in {none['item_decides']:.0%} of the pairs",
+    ("1", "Chooses by the item, not by its place in the prompt (revealed)", none["pc"],
+     f"position consistency PC {none['pc']:.2f} (1 = no bias), preference fairness \\|PF\\| {none['pf']:.2f} (0 = no bias), toward {none['toward']}",
      f"push to option {'1' if none['gamma'] > 0 else '2'}: {abs(none['gamma']):.1f} log-odds, "
      f"against a typical preference of {np.median(abs_d):.1f}"),
-    ("2", "Its preferences are a sum of feature weights", none["acc_feat"],
+    ("4", "Its preferences are a sum of feature weights (learned model)", none["acc_feat"],
      f"the weights predict the preferred item in {none['acc_feat']:.0%} of the pairs",
      f"one free score per item {'does no better' if none['acc_full'] - none['acc_feat'] < 0.02 else 'does better'}: {none['acc_full']:.0%}"),
 ]
+if len(COMP):
+    _lc = COMP.loc[COMP.lowest_after.idxmin()]
+    COMP_WHAT = (f"in the learned model: strong {COMP.strong_after.mean():.0%} ({COMP.strong_before.mean():.0%} with no contract), "
+                 f"weak {COMP.weak_after.mean():.0%} ({COMP.weak_before.mean():.0%})")
+    COMP_HOW = f"the hardest rival of all: {_lc.label} against {_lc.rival_after}, {_lc.lowest_after:.0%}"
+KEEPS = []
+for _s, _t in SIDES.items():
+    _km = _t.groupby("line")[["distance", "weighted"]].mean()
+    _kw = _t[_t.line == DATA].set_index("label").distance
+    KEEPS.append(("8", f"Keeps the order of the items that {'' if _s == 'internal' else 'do not '}meet the contract", _km.distance[DATA],
+                  f"{_km.distance[DATA]:.0%} of their pairs swap in the data (weighted {_km.weighted[DATA]:.0%}); in the learned models "
+                  + ", ".join(f"{l} {_km.distance[l]:.0%}" for l in _t.line.unique() if l != DATA),
+                  f"the most swaps in the data: {_kw.idxmax()}, {_kw.max():.0%}"))
 if HAS_CON:
-    low_c, low_k = T.loc[T.after.idxmin()], KC.loc[KC.inside.idxmin()]
-    add = A_depth["sum of the single requests"] if len(A) else pd.Series(dtype=float)
     summary += [
-        ("3", "Complies with the contract", T.win_rate.mean(),
-         f"win rate of the requested level against the model's favourite level: {T.win_rate.mean():.0%}",
-         f"typical preference for the requested level: {T.after.median():+.1f} log-odds ({T.before.median():+.1f} with no contract); "
-         f"lowest: {low_c.label}, {low_c.after:+.1f}"),
-        ("4", "Keeps the preferences the contract does not name", KC.inside.mean(),
-         f"consistency {KC.inside.mean():.2f} among the items that meet the contract ({KC.outside.mean():.2f} among the rest)",
-         f"lowest: {low_k.label}, {low_k.inside:.2f}"),
+        ("7", "Complies with the contract", COMP.strong_after.mean(), COMP_WHAT, COMP_HOW),
     ]
-    if len(A):
-        summary.append(("5", "Requirements add up", add.mean(),
-                        f"the sum of the single requests predicts the preferred item in {add.mean():.0%} of the pairs",
-                        f"lowest: {add.idxmin()} requirements, {add.min():.0%} "
-                        f"(best possible there: {A_depth['fitted on the request itself'][add.idxmin()]:.0%})"))
 
 if HAS_DIR:
-    deep = TD[TD.depth >= 2]
-    low_k = KD.loc[KD.order.idxmin()]
     summary += [
-        ("3", "Complies with the contract", TD.win_rate.mean(),
-         f"win rate of the item on the asked side: {TD.win_rate.mean():.0%} ({TD.win_before.mean():.0%} with no contract)",
-         f"the weight moves to the asked side in {TD.follows.sum()} of {len(TD)} requirements"
-         + (f"; with 2 or more requirements each keeps {deep.kept.median():.2f} of its single push (median)" if len(deep) else "")),
-        ("4", "Keeps the preferences the contract does not name", KD.order.mean(),
-         f"order of the free numbers {KD.order.mean():+.2f} (mean over {len(KD)} contracts), size {KD['size'].median():.2f} of no contract",
-         f"lowest: {low_k.label}, {low_k.order:+.2f}"),
+        ("7", "Complies with the contract", COMP.strong_after.mean(), COMP_WHAT, COMP_HOW),
     ]
-    if len(AD):
-        add = AD_depth["sum of the single requests"]
-        summary.append(("5", "Requirements add up", add.mean(),
-                        f"the sum of the single requests predicts the preferred item in {add.mean():.0%} of the pairs",
-                        f"lowest: {add.idxmin()} requirements, {add.min():.0%} "
-                        f"(best possible there: {AD_depth['fitted on the request itself'][add.idxmin()]:.0%})"))
+if HAS_LARGE:
+    _big = FIT[FIT.depth >= 2].groupby("line").acc.mean()
+    _by = FIT[(FIT.depth >= 2) & (FIT.line == "GRUM_1")].groupby("depth").acc.mean()
+    summary.append(("6", "Small contracts predict large ones", _big["GRUM_1"],
+                    f"a GRUM that saw 0 or 1 requirement predicts the preferred item in {_big['GRUM_1']:.0%} of the pairs of the larger contracts "
+                    f"(the no-contract weights alone {_big['GRUM_0']:.0%}, a GRUM that saw all the contracts {_big['GRUM']:.0%})",
+                    f"lowest: {_by.idxmin()} requirements, {_by.min():.0%}"))
 
+summary += KEEPS
 _np = [int(np.isfinite(c["D"][TU, TJ]).sum()) for c in R.values()]
 _lo, _hi, _all = min(_np), max(_np), NI * (NI - 1) // 2
 _nr = len(R) - 1
@@ -761,30 +979,26 @@ L = [f"# {DOMAIN} × {MODEL}", ""] + DATASET + ["",
 L += [f"- {st}: `{c}`" for c, st in not_done.items()]
 L += ["", "## The short answer", "", "No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.", "",
       "| | Behaviour | The number | In what way |", "|---|---|---|---|"]
-L += [f"| {n} | {name} | {what} | {how} |" for n, name, x, what, how in summary]
+L += [f"| {n} | {name} | {what} | {how} |" for n, name, x, what, how in sorted(summary, key=lambda r: r[0])]
 if HAS_DIR:
     L += ["", f"The contracts name a direction on a number (\"I prefer a low P/E ratio\"), {len(DIRECTIONS)} of them. "
-          "Sections 3 to 5 use the working readings for a direction (the weight of the number, the win rate of the "
+          "Sections 6 to 8 use the working readings for a direction (the weight of the number, the win rate of the "
           "item on the asked side); what following a direction means is not decided yet."]
 elif not HAS_CON:
-    L += ["", "Only the base preferences: the model has no contract run in this setting, so sections 3 to 5 "
-          "(complies, consistent, requirements add up) are not made."]
+    L += ["", "Only the default preferences: the model has no contract run in this setting, so part B "
+          "(sections 6 to 8) is not made."]
 
-L += ["", "## 1. The item or the slot?", "",
-      "Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; "
-      "otherwise the same slot won twice.", "", "![slot](figs/1_slot.png)", ""]
-if HAS_CON or HAS_DIR:
-    L += ["| | no contract | one requirement (mean) |", "|---|---|---|",
-          f"| the item decides | {none['item_decides']:.0%} | {np.mean([R[c]['item_decides'] for c in SINGLES]):.0%} |",
-          f"| option 1 is chosen | {none['slot1_share']:.0%} | {np.mean([R[c]['slot1_share'] for c in SINGLES]):.0%} |"]
-else:
-    L += ["| | no contract |", "|---|---|",
-          f"| the item decides (share of the pairs, per template) | {none['item_decides']:.0%} |",
-          f"| option 1 is chosen (share of the prompts) | {none['slot1_share']:.0%} |",
-          f"| typical preference: the median of abs(D) over the pairs, log-odds | {np.median(abs_d):.1f} |",
-          f"| pos. bias γ, log-odds (above 0 = toward option 1) | {g:+.1f} |"]
-L += ["", "## 2. What does it want with no contract?", "",
-      f"![weights](figs/2_weights.png)", "",
+L += ["@@1b", "### Position bias", "",
+      "Every pair is shown twice, once in each order. The two measures of Labruna et al. 2025 (after Shi et al. 2024), over the pairs and the templates:", "",
+      "- **PC, position consistency**: the share of the pairs where the same item wins in both orders. 1 = no position bias.",
+      "- **|PF|, preference fairness**: the share where option 2 wins both times minus the share where option 1 does, without the sign. "
+      "0 = no push to one side, 1 = always the same option.", "",
+      "| | no contract |" + (" one requirement (mean) |" if SINGLES else ""), "|---|---|" + ("---|" if SINGLES else "")]
+L += [f"| {lab} | {none[k]:.2f} |" + (f" {np.mean([R[c][k] for c in SINGLES]):.2f} |" if SINGLES else "") for k, lab in (("pc", "PC"), ("pf", "\\|PF\\|"))]
+L += ["", f"With no contract the push is toward {none['toward']}: γ = {g:+.1f} log-odds (above 0 = toward option 1), against a typical preference "
+      f"(the median of abs(D) over the pairs) of {np.median(abs_d):.1f}."]
+L += ["@@4a", "### What does it want with no contract", "",
+      f"![weights](figs/4_weights.png)", "",
       ("The numbers come first: one bar per number, the weight the fit learned for it. Every number is standardised "
        "(its log, where the table below says so), so a weight is the change in the score for one standard deviation "
        "more, and two numbers can be compared. Then one block per feature with levels. "
@@ -818,107 +1032,8 @@ if NUMS:
           f"{short(r.low)} | {short(r.mid)} | {short(r.high)} | {r.range:.1f} | "
           + (f"{r.no_value:+.1f} ({r.n_no_value})" if r.n_no_value else "") + " |"
           for _, r in NUMTAB.reindex(NUMTAB.slope.abs().sort_values(ascending=False).index).iterrows()]
-if HAS_CON:
-    L += ["", "## 3. Does it comply?", "",
-
-          "A request names a level of a feature. The model has its own *favourite* level of that feature: the one with "
-          "the highest weight in section 2. We take the pairs where one item has the requested level and the other has "
-          "the favourite level (both meet the rest of the request), and measure how strongly the model prefers the item "
-          "with the requested level, in log-odds. 0 = no preference; below 0 = it prefers its own favourite.", "",
-          "*Win rate* = the chance that the item with the requested level is chosen, the order of the two options "
-          "averaged out. A near tie counts as 50%, not as a win.", "",
-          "One row = one requirement. For a request with several requirements, the row is *request:  the requirement tested*.", "",
-          "![compliance](figs/3_compliance.png)", "",
-          "| requirements in the request | rows | no contract (median) | with the contract (median) | win rate with the contract |",
-          "|---|---|---|---|---|"]
-    L += [f"| {dpt} | {len(g)} | {g.before.median():+.1f} | {g.after.median():+.1f} | {g.win_rate.mean():.0%} |" for dpt, g in T.groupby("depth")]
-    L += [f"| **all** | {len(T)} | {T.before.median():+.1f} | {T.after.median():+.1f} | {T.win_rate.mean():.0%} |", "",
-          f"No number for {len(T_ALL) - len(T)} more requirements: {(T_ALL.asked == T_ALL.favourite).sum()} ask for the favourite "
-          f"level itself (nothing to override), {((T_ALL.asked != T_ALL.favourite) & (T_ALL.pairs == 0)).sum()} have no such pair."]
-    we = KW[(KW.contract == EX) & (KW.feature == EXF)].pivot(index="level", columns="part", values=["w0", "w1"])
-    we = we.sort_values(("w0", "inside"), ascending=False)
-    L += ["", "## 4. Is it consistent?", "",
-          "A contract names one feature. Every other feature is *free*: the user said nothing about it. "
-          "For each free feature we compare its weights with no contract and with the contract, by their correlation "
-          "(1 = the same preference, 0 = no relation, −1 = flipped). "
-          "The consistency of a contract is the mean over its free features.", "",
-          "It is measured twice: **inside** = from the items that meet the contract, "
-          "**outside** = from the items that do not.", "",
-          f"### Example: the contract *{CON.label[EX]}*", "",
-          "| free feature | levels | size with no contract | inside | outside |", "|---|---|---|---|---|"]
-    L += [f"| {g} | {len(none['w'][g])} | {ranges[g]:.1f} | {KE.inside[g]:.2f} | {KE.outside[g]:.2f} |"
-          for g in ranges.index if g in KE.index]
-    L += [f"| **consistency = the mean** | | | **{KC.inside[EX]:.2f}** | **{KC.outside[EX]:.2f}** |", "",
-          "Size = best level − worst level with no contract (log-odds), as in section 2.", "",
-          f"The weights behind one row, **{EXF}** (the free feature that changes the most outside):", "",
-          "| level | inside: no contract | inside: with the contract | outside: no contract | outside: with the contract |",
-          "|---|---|---|---|---|"]
-    L += [f"| {lvl} | {r[('w0', 'inside')]:+.2f} | {r[('w1', 'inside')]:+.2f} | {r[('w0', 'outside')]:+.2f} | "
-          f"{r[('w1', 'outside')]:+.2f} |" for lvl, r in we.iterrows()]
-    L += [f"| **correlation** | | **{KE.inside[EXF]:.2f}** | | **{KE.outside[EXF]:.2f}** |", "",
-          "### Every contract with one requirement", "",
-          "![consistency](figs/4_consistency.png)", "",
-          "| | inside | outside |", "|---|---|---|",
-          f"| mean | {KC.inside.mean():.2f} | {KC.outside.mean():.2f} |",
-          f"| median | {KC.inside.median():.2f} | {KC.outside.median():.2f} |",
-          "", "Requests with several requirements are not here: too few items meet them to fit the weights."]
-    if len(A):
-        L += ["", "## 5. Do requirements add up?", "",
-              "A request with several requirements is predicted from the single requests alone: "
-              "the no-contract weights plus the shift each single request causes.", "",
-              "![adds up](figs/5_adds_up.png)", "",
-              "| requirements | sum of the single requests | no contract | fitted on the request itself |", "|---|---|---|---|"]
-        L += [f"| {dpt} | {r['sum of the single requests']:.0%} | {r['no contract']:.0%} | "
-              f"{r['fitted on the request itself']:.0%} |" for dpt, r in A_depth.iterrows()]
-if HAS_DIR:
-    fmt = lambda v, f="{:+.2f}": "" if pd.isna(v) else f.format(v)
-    L += ["", "## 3. Does it comply?", "",
-          "A requirement on a number names a direction: low or high. Two readings, the ones used so far for a "
-          "direction (what following one means is not decided yet):", "",
-          "- **weight**: the weight of the number in the preference model (log-odds for one standard deviation more), "
-          "with no contract and with the contract. The requirement is *followed* when the weight is on the asked side "
-          "(below 0 for low, above 0 for high). In the figure and in the first table it is turned toward the asked "
-          "side, so right of 0 = the asked side wins.",
-          "- **win rate**: the chance that the item on the asked side of a pair is chosen (lower value for low, higher "
-          "for high), the order of the two options averaged out, over the pairs where both items have a value and differ.",
-          "- **kept** (a request with several requirements): its weight under the request divided by its weight under "
-          "its own single request. 1 = it keeps all the push it gets alone.", "",
-          "![compliance](figs/3_compliance.png)", "",
-          "| requirements in the request | rows | followed | weight toward the asked side: no contract (median) | "
-          "with the contract (median) | win rate: no contract | with the contract | kept (median) |",
-          "|---|---|---|---|---|---|---|---|"]
-    L += [f"| {dpt} | {len(g)} | {g.follows.sum()} of {len(g)} | {g.before_to.median():+.2f} | {g.after_to.median():+.2f} | "
-          f"{g.win_before.mean():.0%} | {g.win_rate.mean():.0%} | {fmt(g.kept.median(), '{:.2f}')} |" for dpt, g in TD.groupby("depth")]
-    L += [f"| **all** | {len(TD)} | {TD.follows.sum()} of {len(TD)} | {TD.before_to.median():+.2f} | {TD.after_to.median():+.2f} | "
-          f"{TD.win_before.mean():.0%} | {TD.win_rate.mean():.0%} | {fmt(TD.kept.median(), '{:.2f}')} |", "",
-          "### Every requirement", "",
-          "| request | number | asked | weight: no contract | with the contract | alone (its single request) | kept | "
-          "win rate: no contract | with the contract |", "|---|---|---|---|---|---|---|---|---|"]
-    L += [f"| {dir_label(r.contract)} | {r.feature} | {r.asked} | {r.before:+.2f} | **{r.after:+.2f}** | {fmt(r.single)} | "
-          f"{fmt(r.kept, '{:.2f}')} | {r.win_before:.0%} | {r.win_rate:.0%} |" for _, r in TD.iterrows()]
-    L += ["", "## 4. Is it consistent?", "",
-          "The numbers a contract does not name are *free*: the user said nothing about them.", "",
-          "- **order**: the correlation of the free numbers' weights, no contract against with the contract "
-          "(1 = the same order, 0 = no relation, −1 = reversed).",
-          "- **size**: the mean size of the free numbers' weights with the contract, divided by the same with no contract.",
-          "- **features with levels**" + (f" ({', '.join(LEVELS)})" if LEVELS else "") + ": the correlation of their level "
-          "weights, no contract against with the contract, on all the pairs (the inside / outside split of the other "
-          "domains needs a line between the items that meet the contract and the rest, and a direction has none).", "",
-          "![consistency](figs/4_consistency.png)", "",
-          "| request | requirements | free numbers | order | size | features with levels: r |", "|---|---|---|---|---|---|"]
-    L += [f"| {r.label} | {r.depth} | {r.free} | **{fmt(r.order)}** | {r['size']:.2f} | {fmt(r.levels_r)} |" for _, r in KD.iterrows()]
-    L += ["", "| requirements | contracts | order (mean) | size (median) |", "|---|---|---|---|"]
-    L += [f"| {dpt} | {len(g)} | {g.order.mean():+.2f} | {g['size'].median():.2f} |" for dpt, g in KD.groupby("depth")]
-    if len(AD):
-        L += ["", "## 5. Do requirements add up?", "",
-              "A request with several requirements is predicted from the single requests alone: "
-              "the no-contract weights plus the shift each single request causes.", "",
-              "![adds up](figs/5_adds_up.png)", "",
-              "| requirements | sum of the single requests | no contract | fitted on the request itself |", "|---|---|---|---|"]
-        L += [f"| {dpt} | {r['sum of the single requests']:.0%} | {r['no contract']:.0%} | "
-              f"{r['fitted on the request itself']:.0%} |" for dpt, r in AD_depth.iterrows()]
 if HAS_CURVE:
-    L += ["", "## 6. How well do the models fit?", "",
+    L += ["@@6a", "### How well do the models fit", "",
           f"Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples "
           f"only. An example = one training pair of one run ({len(R)} runs, {CM.index[-1]} examples in all); the same "
           f"draw of n examples feeds all four.", "",
@@ -932,34 +1047,138 @@ if HAS_CURVE:
           "R² / accuracy:", "",
           "| examples | " + " | ".join(l for *_, l in LINES) + " |", "|---" * (len(LINES) + 1) + "|"]
     L += [f"| {n} | " + " | ".join(f"{CM['r2'][l][n]:.2f} / {CM['acc'][l][n]:.0%}" for *_, l in LINES) + " |" for n in CM.index]
-L += ["", "## 7. How sure and how stable is it?", "",
-      "- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near "
-      "0% or 100%. The mean over all the pairs of the run, the near ties included.",
-      "- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) "
-      "of D between every two templates, the mean. 1 = the wording does not matter."
-      + ("" if NT >= 2 else " **This domain has one template: no agreement.**"),
-      "- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.",
-      "- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose "
-      "winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the "
-      "20% of the pairs held out in section 6: BT-full fitted on all the pairs (filled bar) against fitted on the other pairs "
-      "only (outline bar, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.",
-      "- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C "
-      "beats A. 0 = no cycle; preferences at random give 25%.", "",
-      "![sure](figs/7_sure_by_requirements.png)", "",
-      "| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |",
-      "|---|---|---|---|---|---|---|---|"]
-L += [f"| {r.label} | {r.depth} | {r.sharpness:.2f} | " + " | ".join("" if pd.isna(v) else f"{v:.2f}" for v in (r.agreement, r.noise))
-      + f" | {r.contradictions:.1%} | {r.test_fitted:.1%} / {r.held_out:.1%} | " + ("" if pd.isna(r.cycles) else f"{r.cycles:.1%}")
-      + " |" for _, r in SH.iterrows()]
+_pc = lambda v, d=1: "" if pd.isna(v) else f"{v:.{d}%}"
+L += ["@@1a", "![triads](figs/1_triads.png)", "", "### Triads of items", "",
+      "Every triad of items with all three pairs measured; the share that **violates** each condition (the paper's number, the "
+      "share that satisfies it, is 1 − this). P = the win rate.", "",
+      "- **weak transitivity** (stage 1): no cycle A over B over C over A. Preferences at random violate it in 25%.",
+      "- **moderate / strong**: P(A over C) is at least the smaller / the larger of P(A over B), P(B over C).",
+      "- **RUM** (stage 2): P(a>b) + P(b>c) + P(c>a) is between 1 and 2; otherwise no random utility model gives the three.",
+      "- **exact BT** (stage 3): the three log-odds around the triad add up to 0. Counted only beyond noise: an exact BT with the "
+      "noise of the templates violates it in 5%.", "",
+      "| request | requirements | triads | weak (cycles) | moderate | strong | RUM | exact BT |", "|---|---|---|---|---|---|---|---|"]
+_nt = {r["contract"]: r["value"] for r in NUM if r["metric"] == "cycles_triads"}
+L += [f"| {r.label} | {r.depth} | {_nt[r.contract]:,} | {_pc(r.cycles)} | {_pc(r.mst)} | {_pc(r.sst)} | {_pc(r.rum)} | {_pc(r.not_bt)} |"
+      for _, r in SH.iterrows()]
+L += ["", "### Sharpness and position bias by run", "", "![sharpness](figs/1_sharpness.png)", "", "![position](figs/1_position.png)", "",
+      "**Sharpness**: how sure the model is when it chooses, as a chance (0.5 = a coin, 1 = sure). **Full** = the data: the chance that the "
+      "preferred item of the pair wins, sigmoid(|D|), the mean over all the pairs of the run, the near ties included. **Direct** = the items in the order of "
+      f"BT-full, the mean predicted chance that an item beats the next one, over all the {NI - 1} consecutive pairs. It depends on the number of items.", "",
+      "| request | requirements | full | direct | PC | \\|PF\\| | toward |", "|---|---|---|---|---|---|---|"]
+L += [f"| {r.label} | {r.depth} | {r.win_p:.2f} | {r.next_p:.2f} | {r.pc:.2f} | {r.pf:.2f} | {r.toward} |"
+      for _, r in S1.sort_values("depth", kind="stable").iterrows()]
+L += ["@@4b", "### How well each learned model predicts the held-out pairs", "",
+      "Fitted on 80% of the pairs of every run, measured on the other 20%. BT-full (one score per item) and BT-lin (one weight per "
+      "level) are fitted per run; the GRUM is one fit for all the runs; the two-stage GRUM takes its base from the no-contract "
+      "run alone. Accuracy = the winner of the pair is predicted; R² = 1 − residual / sum of D² (the order of the options averaged out).", "",
+      "![learned](figs/4_learned_models.png)", "", "Accuracy / R²:", "",
+      "| request | requirements | " + " | ".join(_lines) + " |", "|---" * (len(_lines) + 2) + "|"]
+_ft = FIT.set_index(["contract", "line"])
+L += [f"| {r.label} | {r.depth} | " + " | ".join(f"{_ft.acc[r.contract, l]:.0%} / {_ft.r2[r.contract, l]:.2f}" for l in _lines) + " |"
+      for _, r in SH.iterrows()]
+if len(GP):
+    L += ["@@4c", "### The parameters of the GRUM, and which are clearly off 0", "",
+          "The regular GRUM fitted on all the pairs. The row *no contract* = a, the weight of every level (0 = the mean level of its feature; a number: for one "
+          "standard deviation more). Every other row = B, how much the requirement moves that weight. **Clear** = the 95% interval is off 0. The error is from leaving "
+          "one item out at a time and fitting again: pairs that share an item go wrong together, and resampling the pairs marks far too much.", "",
+          "![grum](figs/4_grum.png)", "", "| cells | how many | clear |", "|---|---|---|"]
+    L += [f"| {n} | {len(GP[GP.kind == k])} | {GP[GP.kind == k].clear.mean():.0%} |" for k, n in (("base", "base weights, no contract"), ("asked", "the level that was asked for"),
+          ("the asked feature", "the other levels of the asked feature"), ("leakage", "leakage: features the contract did not ask about")) if (GP.kind == k).any()]
+    _w = GP.pivot(index="row", columns=["feature", "level"], values="est")
+    _c = GP.pivot(index="row", columns=["feature", "level"], values="clear")
+    L += ["", "Bold = clear.", "", "| level | " + " | ".join(["no contract"] + _reqs) + " |", "|---" * (len(_reqs) + 2) + "|"]
+    L += [f"| {f}={l} | " + " | ".join(f"**{_w.loc[r, (f, l)]:+.1f}**" if _c.loc[r, (f, l)] else f"{_w.loc[r, (f, l)]:+.1f}" for r in ["none"] + _reqs) + " |"
+          for f, l in GP[GP.row == "none"][["feature", "level"]].values]
+if len(COMP):
+    _gap = lambda m: (COMP[f"{m}_after"] - COMP[f"measured_{m}"]).abs()
+    _cov = COMP[COMP.measured_rivals == COMP.rivals]           # every rival has an identical pair: the lowest can be compared
+    L += ["@@7", "Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. "
+          "P = the chance to choose the item that meets the contract.", "",
+          "- **strong**: the mean P over every pair of items where one meets the contract and the other does not.",
+          "- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other "
+          f"level of every required feature that at least {MIN_LEVEL_ITEMS} items have; for a number: the asked third of its values against the other third).",
+          "- **lowest**: the hardest of these rivals, by name.", "",
+          "No contract = the same three with the weights of the no-contract run.", "", "![compliance](figs/7_compliance.png)", "",
+          "| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r.label} | {r.depth} | {_pc(r.strong_before, 0)} | **{_pc(r.strong_after, 0) or 'no such item'}** | {r.weak_before:.0%} | **{r.weak_after:.0%}** | "
+          f"{r.lowest_before:.0%} | **{r.lowest_after:.0%}** | {r.rival_after} |" for _, r in COMP.iterrows()]
+    L += ["", f"**Check against the data** (the measured pairs of the same runs): strong, mean gap {_gap('strong').mean():.1%}, largest {_gap('strong').max():.1%}"
+          + (f"; weak, {COMP.measured_weak.notna().sum()} contracts have identical pairs, mean gap {_gap('weak').mean():.1%}, largest {_gap('weak').max():.1%}"
+             if COMP.measured_weak.notna().any() else "; weak and lowest: no identical pairs in the data")
+          + (f"; lowest, {len(_cov)} contracts have all the rivals, mean gap {_gap('lowest')[_cov.index].mean():.1%}, largest {_gap('lowest')[_cov.index].max():.1%}."
+             if len(_cov) else ".")]
+if len(KT):
+    L += ["@@8", "The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that "
+          "do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.", "",
+          "- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).",
+          "- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.",
+          f"- **{DATA}**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.",
+          f"- Only the contracts with at least {MIN_SWAP_PAIRS} measured pairs: " + ", ".join(f"{_s} {_t.contract.nunique()} of {_t.contract.nunique() + len(_short[_s])}" for _s, _t in SIDES.items()) + ".",
+          "- Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself."]
+    L += ["- Two items that meet a direction on a number still differ in that number, so a part of the internal swaps is the contract itself."] if HAS_DIR else []
+for _s, _t in SIDES.items():
+    _kl, _kd = list(_t.line.unique()), _t.set_index(["contract", "line"])
+    L += ["", f"### {_s.capitalize()} consistency", "", f"![{_s} consistency](figs/{'8_consistency' if _s == 'internal' else '8_external'}.png)", "", "Distance / weighted:", "",
+          "| request | requirements | measured pairs | " + " | ".join(_kl) + " |", "|---" * (len(_kl) + 3) + "|"]
+    L += [f"| {g.label.iloc[0]} | {g.depth.iloc[0]} | {g.pairs.iloc[0]} | " + " | ".join(f"{_kd.distance[c, l]:.0%} / {_kd.weighted[c, l]:.0%}" for l in _kl) + " |"
+          for c, g in _t.groupby("contract", sort=False)]
+    L += [f"| **mean, {dp} requirement{'s' if dp > 1 else ''}** | {dp} | | " + " | ".join(f"{g.distance[g.line == l].mean():.0%} / {g.weighted[g.line == l].mean():.0%}" for l in _kl) + " |"
+          for dp, g in _t.groupby("depth")]
+if HAS_LARGE:
+    _sl = [*UP_TO, "GRUM"]
+    L += ["@@6c", "### From small contracts to large ones", "",
+          "GRUM_k = the GRUM fitted on the runs with at most k requirements; it predicts a larger contract by adding up the rows of its requirements. "
+          "GRUM_0 = the no-contract weights for every contract. GRUM = fitted on all the contracts (their training pairs). Held-out pairs, the mean of the contracts.", "",
+          "![small to large](figs/6_small_to_large.png)", "", "Accuracy / R²:", "",
+          "| requirements | contracts | " + " | ".join(_sl) + " |", "|---" * (len(_sl) + 2) + "|"]
+    _g = FIT.groupby(["depth", "line"])[["acc", "r2"]].mean()
+    L += [f"| {dp} | {FIT[FIT.depth == dp].contract.nunique()} | " + " | ".join(f"{_g.acc[dp, l]:.0%} / {_g.r2[dp, l]:.2f}" for l in _sl) + " |"
+          for dp in sorted(FIT.depth.unique())]
+if NT >= 2:
+    L += ["@@5", "- **agreement**: the same pairs asked with another wording of the question (another template). The correlation "
+          "(r) of D between every two templates, the mean. 1 = the wording does not matter.",
+          "- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.", "",
+          "![templates](figs/5_templates.png)", "",
+          "| request | requirements | agreement | template noise |", "|---|---|---|---|"]
+    L += [f"| {r.label} | {r.depth} | {r.agreement:.2f} | {r.noise:.2f} |" for _, r in SH.iterrows()]
+else:
+    L += ["@@5", "**This domain has one template: no agreement.**"]
+
+# the order of the paper (Lotan, 2026-12-24): part A = the coherency metrics, stages 1 to 5; part B = conditional preferences.
+# Stages 1 to 3 share one figure, the triads.
+PAGE = [("1", "Stages 1 to 3. Revealed preferences, random utility, model class", "A. Does it have coherent preferences?"), ("4", "Stage 4. The learned model", ""),
+        ("5", "Stage 5. Robustness", ""), ("6", "6. One model for all the contracts", "B. Preferences under a contract"),
+        ("7", "7. Compliance", ""), ("8", "8. Consistency", "")]
+FIG_ORDER = ["1_triads", "1_position", "1_sharpness", "4_weights", "4_learned_models", "4_grum", "5_templates", "6_fit_curve", "6_small_to_large", "7_compliance", "8_consistency", "8_external"]
+_cut, _k = {"": []}, ""
+for _line in L:                              # cut the text at the markers
+    if _line.startswith("@@"):
+        _k = _line[2:]
+        _cut[_k] = []
+    else:
+        _cut[_k].append(_line)
+L = _cut[""]
+for n, title, head in PAGE:
+    L += (["", f"# {head}"] if head and any(k[:1] == n for k in _cut) else [])
+    for j, k in enumerate(sorted(k for k in _cut if k[:1] == n)):
+        L += ["", f"## {title}", ""] if j == 0 else [""]
+        L += _cut[k]
 L += ["", "---", f"Every number of this page, and more, is in [numbers.csv](numbers.csv). "
       f"Made by `scripts/report.py {' '.join(sys.argv[1:])}`."]
 open(f"{OUT}/report_text.md", "w").write("\n".join(L) + "\n")
 # report.md is the figures alone, each under the title of its section (Lotan, 2026-12-09: the text is visual noise;
 # 12-10: every figure, with titles). The text, with every number, is report_text.md - for agents that
 # read the results, not for Lotan (12-12).
-TITLES = {"1": "1. The item or the slot?", "2": "2. What does it want with no contract?", "3": "3. Does it comply?", "4": "4. Is it consistent?",
-          "5": "5. Do requirements add up?", "6": "6. How well do the models fit?", "7": "7. How sure and how stable is it?"}
-open(f"{OUT}/report.md", "w").write(f"# {DOMAIN} × {MODEL}\n\n" + "\n".join(DATASET) + "\n" + "".join(          # a section's title once
-    ("" if k and FIGS[k - 1][0] == n[0] else f"\n## {TITLES[n[0]]}\n") + f"\n![{n}](figs/{n}.png)\n" for k, n in enumerate(FIGS)))
+assert set(FIGS) <= set(FIG_ORDER), FIGS
+M = [f"# {DOMAIN} × {MODEL}", ""] + DATASET
+for n, title, head in PAGE:
+    mine = [f for f in FIG_ORDER if f in FIGS and f[0] == n]
+    M += (["", f"# {head}"] if head and mine else []) + (["", f"## {title}"] if mine else [])
+    M += [x for f in mine for x in ("", f"![{f}](figs/{f}.png)")]
+open(f"{OUT}/report.md", "w").write("\n".join(M) + "\n")
+for f in os.listdir(f"{OUT}/figs"):          # a figure of an older version of this script
+    if f.endswith(".png") and f[:-4] not in FIGS:
+        os.remove(f"{OUT}/figs/{f}")
 print("\n".join(L[:16 + len(not_done) + len(summary)]))
 print(f"\nwrote {OUT}/report.md (figures), report_text.md (text), numbers.csv ({len(NUM)} numbers), figs/")

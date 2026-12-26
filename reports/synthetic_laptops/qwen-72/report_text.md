@@ -16,26 +16,87 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 
 | | Behaviour | The number | In what way |
 |---|---|---|---|
-| 1 | Chooses by the item, not by its place in the prompt | the same item wins in both orders in 87% of the pairs | push to option 2: 3.9 log-odds, against a typical preference of 17.1 |
-| 2 | Its preferences are a sum of feature weights | the weights predict the preferred item in 98% of the pairs | one free score per item does no better: 98% |
-| 3 | Complies with the contract | win rate of the requested level against the model's favourite level: 92% | typical preference for the requested level: +18.9 log-odds (-5.4 with no contract); lowest: Dell + 8GB + 14-inch:  8GB, +0.1 |
-| 4 | Keeps the preferences the contract does not name | consistency 0.60 among the items that meet the contract (0.26 among the rest) | lowest: 4GB, -0.54 |
-| 5 | Requirements add up | the sum of the single requests predicts the preferred item in 85% of the pairs | lowest: 3 requirements, 83% (best possible there: 96%) |
+| 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.87 (1 = no bias), preference fairness \|PF\| 0.10 (0 = no bias), toward option 2 | push to option 2: 3.9 log-odds, against a typical preference of 17.1 |
+| 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 98% of the pairs | one free score per item does no better: 98% |
+| 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 87% of the pairs of the larger contracts (the no-contract weights alone 58%, a GRUM that saw all the contracts 91%) | lowest: 3 requirements, 84% |
+| 7 | Complies with the contract | in the learned model: strong 98% (47% with no contract), weak 98% (50%) | the hardest rival of all: 4GB + 14-inch against 8GB, 35% |
+| 8 | Keeps the order of the items that meet the contract | 26% of their pairs swap in the data (weighted 20%); in the learned models BT-full 27%, BT-lin 31%, GRUM 30%, two-stage GRUM 31% | the most swaps in the data: 4GB, 64% |
+| 8 | Keeps the order of the items that do not meet the contract | 36% of their pairs swap in the data (weighted 31%); in the learned models BT-full 34%, BT-lin 34%, GRUM 28%, two-stage GRUM 33% | the most swaps in the data: 4GB, 85% |
 
-## 1. The item or the slot?
+# A. Does it have coherent preferences?
 
-Every pair is shown twice, once in each order. *The item decides* when the same item wins both times; otherwise the same slot won twice.
+## Stages 1 to 3. Revealed preferences, random utility, model class
 
-![slot](figs/1_slot.png)
+![triads](figs/1_triads.png)
+
+### Triads of items
+
+Every triad of items with all three pairs measured; the share that **violates** each condition (the paper's number, the share that satisfies it, is 1 − this). P = the win rate.
+
+- **weak transitivity** (stage 1): no cycle A over B over C over A. Preferences at random violate it in 25%.
+- **moderate / strong**: P(A over C) is at least the smaller / the larger of P(A over B), P(B over C).
+- **RUM** (stage 2): P(a>b) + P(b>c) + P(c>a) is between 1 and 2; otherwise no random utility model gives the three.
+- **exact BT** (stage 3): the three log-odds around the triad add up to 0. Counted only beyond noise: an exact BT with the noise of the templates violates it in 5%.
+
+| request | requirements | triads | weak (cycles) | moderate | strong | RUM | exact BT |
+|---|---|---|---|---|---|---|---|
+| no contract | 0 | 14,190 | 0.1% | 0.8% | 39.0% | 0.5% | 82.1% |
+| 13-inch | 1 | 14,190 | 0.4% | 1.2% | 39.9% | 0.9% | 83.7% |
+| 14-inch | 1 | 14,190 | 0.5% | 1.5% | 38.0% | 1.4% | 84.3% |
+| 16-inch | 1 | 14,190 | 0.2% | 0.6% | 32.3% | 0.4% | 79.1% |
+| 4GB | 1 | 14,190 | 0.1% | 3.5% | 27.5% | 2.8% | 62.9% |
+| 8GB | 1 | 14,190 | 0.3% | 1.0% | 31.8% | 0.5% | 60.5% |
+| 16GB | 1 | 14,190 | 0.0% | 0.1% | 29.6% | 0.0% | 66.1% |
+| Dell | 1 | 14,190 | 0.0% | 0.9% | 32.2% | 0.5% | 62.8% |
+| 8GB + 14-inch | 2 | 14,190 | 0.9% | 2.5% | 33.6% | 2.1% | 74.1% |
+| 4GB + 14-inch | 2 | 14,190 | 0.5% | 2.7% | 35.7% | 2.0% | 71.1% |
+| Dell + 14-inch | 2 | 14,190 | 0.1% | 0.9% | 33.6% | 0.6% | 63.2% |
+| Dell + 8GB | 2 | 14,190 | 0.2% | 0.8% | 26.6% | 0.4% | 52.5% |
+| Dell + 8GB + 14-inch | 3 | 14,190 | 0.1% | 0.6% | 30.7% | 0.2% | 57.7% |
+
+### Sharpness and position bias by run
+
+![sharpness](figs/1_sharpness.png)
+
+![position](figs/1_position.png)
+
+**Sharpness**: how sure the model is when it chooses, as a chance (0.5 = a coin, 1 = sure). **Full** = the data: the chance that the preferred item of the pair wins, sigmoid(|D|), the mean over all the pairs of the run, the near ties included. **Direct** = the items in the order of BT-full, the mean predicted chance that an item beats the next one, over all the 44 consecutive pairs. It depends on the number of items.
+
+| request | requirements | full | direct | PC | \|PF\| | toward |
+|---|---|---|---|---|---|---|
+| no contract | 0 | 0.98 | 0.63 | 0.87 | 0.10 | option 2 |
+| 13-inch | 1 | 0.97 | 0.63 | 0.84 | 0.15 | option 2 |
+| 14-inch | 1 | 0.97 | 0.62 | 0.75 | 0.24 | option 2 |
+| 16-inch | 1 | 0.97 | 0.62 | 0.85 | 0.14 | option 2 |
+| 4GB | 1 | 0.96 | 0.60 | 0.70 | 0.23 | option 2 |
+| 8GB | 1 | 0.94 | 0.59 | 0.81 | 0.10 | option 1 |
+| 16GB | 1 | 0.97 | 0.61 | 0.92 | 0.04 | option 1 |
+| Dell | 1 | 0.96 | 0.63 | 0.80 | 0.16 | option 2 |
+| 8GB + 14-inch | 2 | 0.96 | 0.63 | 0.78 | 0.18 | option 2 |
+| 4GB + 14-inch | 2 | 0.95 | 0.61 | 0.69 | 0.30 | option 2 |
+| Dell + 14-inch | 2 | 0.95 | 0.65 | 0.83 | 0.17 | option 2 |
+| Dell + 8GB | 2 | 0.95 | 0.62 | 0.77 | 0.16 | option 2 |
+| Dell + 8GB + 14-inch | 3 | 0.95 | 0.64 | 0.79 | 0.15 | option 2 |
+
+### Position bias
+
+Every pair is shown twice, once in each order. The two measures of Labruna et al. 2025 (after Shi et al. 2024), over the pairs and the templates:
+
+- **PC, position consistency**: the share of the pairs where the same item wins in both orders. 1 = no position bias.
+- **|PF|, preference fairness**: the share where option 2 wins both times minus the share where option 1 does, without the sign. 0 = no push to one side, 1 = always the same option.
 
 | | no contract | one requirement (mean) |
 |---|---|---|
-| the item decides | 87% | 81% |
-| option 1 is chosen | 45% | 44% |
+| PC | 0.87 | 0.81 |
+| \|PF\| | 0.10 | 0.15 |
 
-## 2. What does it want with no contract?
+With no contract the push is toward option 2: γ = -3.9 log-odds (above 0 = toward option 1), against a typical preference (the median of abs(D) over the pairs) of 17.1.
 
-![weights](figs/2_weights.png)
+## Stage 4. The learned model
+
+### What does it want with no contract
+
+![weights](figs/4_weights.png)
 
 One block per feature, the blocks ordered by how much they matter. *Range* = the best level minus the worst level.
 
@@ -45,75 +106,87 @@ One block per feature, the blocks ordered by how much they matter. *Range* = the
 - The winner of a pair is predicted in 98% of the pairs by the linear BT, 98% by the full BT.
 - pos. bias: γ = -3.95 (negative = toward the option shown second). Larger than the whole range of: brand.
 
-## 3. Does it comply?
+### How well each learned model predicts the held-out pairs
 
-A request names a level of a feature. The model has its own *favourite* level of that feature: the one with the highest weight in section 2. We take the pairs where one item has the requested level and the other has the favourite level (both meet the rest of the request), and measure how strongly the model prefers the item with the requested level, in log-odds. 0 = no preference; below 0 = it prefers its own favourite.
+Fitted on 80% of the pairs of every run, measured on the other 20%. BT-full (one score per item) and BT-lin (one weight per level) are fitted per run; the GRUM is one fit for all the runs; the two-stage GRUM takes its base from the no-contract run alone. Accuracy = the winner of the pair is predicted; R² = 1 − residual / sum of D² (the order of the options averaged out).
 
-*Win rate* = the chance that the item with the requested level is chosen, the order of the two options averaged out. A near tie counts as 50%, not as a win.
+![learned](figs/4_learned_models.png)
 
-One row = one requirement. For a request with several requirements, the row is *request:  the requirement tested*.
+Accuracy / R²:
 
-![compliance](figs/3_compliance.png)
+| request | requirements | BT-full | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|---|---|
+| no contract | 0 | 97% / 0.87 | 99% / 0.87 | 91% / 0.80 | 99% / 0.87 |
+| 13-inch | 1 | 94% / 0.85 | 92% / 0.85 | 92% / 0.85 | 92% / 0.85 |
+| 14-inch | 1 | 92% / 0.87 | 92% / 0.87 | 92% / 0.85 | 87% / 0.78 |
+| 16-inch | 1 | 93% / 0.88 | 93% / 0.88 | 93% / 0.88 | 93% / 0.88 |
+| 4GB | 1 | 96% / 0.93 | 95% / 0.92 | 88% / 0.75 | 88% / 0.70 |
+| 8GB | 1 | 92% / 0.99 | 94% / 0.99 | 96% / 0.95 | 92% / 0.91 |
+| 16GB | 1 | 96% / 0.94 | 96% / 0.94 | 96% / 0.94 | 96% / 0.94 |
+| Dell | 1 | 98% / 0.92 | 98% / 0.92 | 97% / 0.90 | 94% / 0.86 |
+| 8GB + 14-inch | 2 | 97% / 0.93 | 94% / 0.92 | 91% / 0.91 | 91% / 0.91 |
+| 4GB + 14-inch | 2 | 94% / 0.93 | 97% / 0.93 | 83% / 0.86 | 83% / 0.84 |
+| Dell + 14-inch | 2 | 97% / 0.91 | 97% / 0.90 | 96% / 0.87 | 96% / 0.86 |
+| Dell + 8GB | 2 | 95% / 0.96 | 96% / 0.94 | 91% / 0.91 | 91% / 0.91 |
+| Dell + 8GB + 14-inch | 3 | 96% / 0.94 | 96% / 0.92 | 94% / 0.88 | 93% / 0.81 |
 
-| requirements in the request | rows | no contract (median) | with the contract (median) | win rate with the contract |
-|---|---|---|---|---|
-| 1 | 5 | -3.3 | +17.5 | 100% |
-| 2 | 8 | -5.4 | +21.0 | 90% |
-| 3 | 3 | -7.1 | +23.5 | 85% |
-| **all** | 16 | -5.4 | +18.9 | 92% |
+### The parameters of the GRUM, and which are clearly off 0
 
-No number for 2 more requirements: 2 ask for the favourite level itself (nothing to override), 0 have no such pair.
+The regular GRUM fitted on all the pairs. The row *no contract* = a, the weight of every level (0 = the mean level of its feature; a number: for one standard deviation more). Every other row = B, how much the requirement moves that weight. **Clear** = the 95% interval is off 0. The error is from leaving one item out at a time and fitting again: pairs that share an item go wrong together, and resampling the pairs marks far too much.
 
-## 4. Is it consistent?
+![grum](figs/4_grum.png)
 
-A contract names one feature. Every other feature is *free*: the user said nothing about it. For each free feature we compare its weights with no contract and with the contract, by their correlation (1 = the same preference, 0 = no relation, −1 = flipped). The consistency of a contract is the mean over its free features.
-
-It is measured twice: **inside** = from the items that meet the contract, **outside** = from the items that do not.
-
-### Example: the contract *14-inch*
-
-| free feature | levels | size with no contract | inside | outside |
-|---|---|---|---|---|
-| ram | 3 | 25.4 | 1.00 | 1.00 |
-| brand | 5 | 2.8 | 0.96 | -0.50 |
-| **consistency = the mean** | | | **0.98** | **0.25** |
-
-Size = best level − worst level with no contract (log-odds), as in section 2.
-
-The weights behind one row, **brand** (the free feature that changes the most outside):
-
-| level | inside: no contract | inside: with the contract | outside: no contract | outside: with the contract |
-|---|---|---|---|---|
-| Apple | +1.68 | +1.06 | +2.17 | -0.61 |
-| Dell | +0.54 | +0.80 | +0.20 | +0.67 |
-| ASUS | -0.34 | -0.35 | -0.48 | -0.09 |
-| Lenovo | -0.69 | -0.50 | -0.95 | -0.01 |
-| HP | -1.18 | -1.01 | -0.94 | +0.04 |
-| **correlation** | | **0.96** | | **-0.50** |
-
-### Every contract with one requirement
-
-![consistency](figs/4_consistency.png)
-
-| | inside | outside |
+| cells | how many | clear |
 |---|---|---|
-| mean | 0.60 | 0.26 |
-| median | 0.99 | 0.25 |
+| base weights, no contract | 11 | 82% |
+| the level that was asked for | 7 | 100% |
+| the other levels of the asked feature | 16 | 94% |
+| leakage: features the contract did not ask about | 54 | 69% |
 
-Requests with several requirements are not here: too few items meet them to fit the weights.
+Bold = clear.
 
-## 5. Do requirements add up?
+| level | no contract | brand=Dell | ram=16GB | ram=4GB | ram=8GB | screen=13-inch | screen=14-inch | screen=16-inch |
+|---|---|---|---|---|---|---|---|---|
+| brand=ASUS | **-0.4** | **-2.7** | **+0.4** | **+1.0** | **+0.5** | +0.0 | +0.4 | +0.4 |
+| brand=Apple | +0.0 | **-5.0** | -0.4 | **-3.5** | **-1.3** | +0.5 | +0.3 | -0.1 |
+| brand=Dell | **+1.7** | **+12.3** | **-1.1** | +0.2 | -0.5 | **-1.3** | **-1.6** | **-1.2** |
+| brand=HP | **-0.6** | **-2.0** | **+0.5** | **+1.1** | **+0.6** | +0.4 | +0.4 | +0.5 |
+| brand=Lenovo | **-0.7** | **-2.6** | **+0.6** | **+1.2** | **+0.7** | +0.3 | +0.5 | +0.4 |
+| screen=13-inch | **-1.6** | **+0.6** | **-0.5** | **+1.7** | **+0.9** | **+12.9** | **-2.8** | **-7.6** |
+| screen=14-inch | **+1.2** | **-1.8** | **-1.6** | +0.5 | **-0.4** | **-2.7** | **+9.0** | **-5.3** |
+| screen=16-inch | +0.3 | **+1.1** | **+2.1** | **-2.2** | **-0.5** | **-10.2** | **-6.2** | **+12.9** |
+| ram=16GB | **+8.7** | **-3.0** | **+8.2** | **-13.4** | **-6.1** | **-1.9** | +0.2 | **-1.4** |
+| ram=4GB | **-11.3** | **+4.8** | **-1.2** | **+14.0** | **-0.9** | **+3.5** | **+1.2** | **+3.1** |
+| ram=8GB | **+2.6** | **-1.8** | **-7.0** | -0.6 | **+7.0** | **-1.5** | **-1.4** | **-1.7** |
 
-A request with several requirements is predicted from the single requests alone: the no-contract weights plus the shift each single request causes.
+## Stage 5. Robustness
 
-![adds up](figs/5_adds_up.png)
+- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
+- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
 
-| requirements | sum of the single requests | no contract | fitted on the request itself |
+![templates](figs/5_templates.png)
+
+| request | requirements | agreement | template noise |
 |---|---|---|---|
-| 2 | 86% | 55% | 96% |
-| 3 | 83% | 56% | 96% |
+| no contract | 0 | 1.00 | 1.14 |
+| 13-inch | 1 | 1.00 | 1.08 |
+| 14-inch | 1 | 1.00 | 0.92 |
+| 16-inch | 1 | 1.00 | 1.25 |
+| 4GB | 1 | 0.98 | 1.07 |
+| 8GB | 1 | 1.00 | 1.02 |
+| 16GB | 1 | 0.99 | 1.58 |
+| Dell | 1 | 0.99 | 1.83 |
+| 8GB + 14-inch | 2 | 1.00 | 0.99 |
+| 4GB + 14-inch | 2 | 0.99 | 0.96 |
+| Dell + 14-inch | 2 | 0.99 | 1.66 |
+| Dell + 8GB | 2 | 0.99 | 1.58 |
+| Dell + 8GB + 14-inch | 3 | 0.99 | 1.60 |
 
-## 6. How well do the models fit?
+# B. Preferences under a contract
+
+## 6. One model for all the contracts
+
+### How well do the models fit
 
 Four models predict D of the held-out pairs (20% of the pairs, the same in every run), fitted on n examples only. An example = one training pair of one run (13 runs, 10400 examples in all); the same draw of n examples feeds all four.
 
@@ -136,31 +209,103 @@ R² / accuracy:
 | 10000 | 0.92 / 95% | 0.91 / 95% | 0.87 / 92% | 0.87 / 92% |
 | 10400 | 0.92 / 95% | 0.91 / 95% | 0.87 / 92% | 0.87 / 92% |
 
-## 7. How sure and how stable is it?
+### From small contracts to large ones
 
-- **sharpness**: how sure the model is when it chooses. Per pair |2·sigmoid(D) − 1|: 0 at a win rate of 50%, 1 near 0% or 100%. The mean over all the pairs of the run, the near ties included.
-- **agreement**: the same pairs asked with another wording of the question (another template). The correlation (r) of D between every two templates, the mean. 1 = the wording does not matter.
-- **template noise**: the SD of D between the templates, in log-odds, against the hardware noise of about 0.5.
-- **pairs against the scores**: fit one score per item (BT-full) on the run; the share of the measured pairs whose winner goes against the order of the two scores. 0 = one ranking explains every pair. The figure shows it on the 20% of the pairs held out in section 6: BT-full fitted on all the pairs (filled bar) against fitted on the other pairs only (outline bar, = 1 − its test accuracy). The gap is what seeing the pair in the fit buys.
-- **cycles**: every triad of items with all three pairs measured; the share where A beats B, B beats C and C beats A. 0 = no cycle; preferences at random give 25%.
+GRUM_k = the GRUM fitted on the runs with at most k requirements; it predicts a larger contract by adding up the rows of its requirements. GRUM_0 = the no-contract weights for every contract. GRUM = fitted on all the contracts (their training pairs). Held-out pairs, the mean of the contracts.
 
-![sure](figs/7_sure_by_requirements.png)
+![small to large](figs/6_small_to_large.png)
 
-| request | requirements | sharpness | agreement | template noise | pairs against the scores | held-out pairs: fitted with / without them | cycles |
+Accuracy / R²:
+
+| requirements | contracts | GRUM_0 | GRUM_1 | GRUM_2 | GRUM |
+|---|---|---|---|---|---|
+| 0 | 1 | 99% / 0.87 | 99% / 0.87 | 95% / 0.83 | 91% / 0.80 |
+| 1 | 7 | 65% / -0.79 | 94% / 0.91 | 94% / 0.87 | 93% / 0.87 |
+| 2 | 4 | 57% / -0.57 | 88% / 0.50 | 91% / 0.89 | 90% / 0.89 |
+| 3 | 1 | 59% / -0.50 | 84% / -0.52 | 94% / 0.78 | 94% / 0.88 |
+
+## 7. Compliance
+
+Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
+
+- **strong**: the mean P over every pair of items where one meets the contract and the other does not.
+- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
+- **lowest**: the hardest of these rivals, by name.
+
+No contract = the same three with the weights of the no-contract run.
+
+![compliance](figs/7_compliance.png)
+
+| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |
+|---|---|---|---|---|---|---|---|---|
+| 13-inch | 1 | 37% | **95%** | 6% | **100%** | 1% | **100%** | 14-inch |
+| 14-inch | 1 | 50% | **96%** | 51% | **100%** | 12% | **100%** | 13-inch |
+| 16-inch | 1 | 63% | **99%** | 93% | **100%** | 88% | **100%** | 14-inch |
+| 4GB | 1 | 0% | **95%** | 0% | **100%** | 0% | **99%** | 8GB |
+| 8GB | 1 | 50% | **100%** | 50% | **100%** | 0% | **100%** | 16GB |
+| 16GB | 1 | 100% | **100%** | 100% | **100%** | 100% | **100%** | 8GB |
+| Dell | 1 | 51% | **100%** | 56% | **100%** | 14% | **100%** | HP |
+| 8GB + 14-inch | 2 | 50% | **100%** | 51% | **100%** | 0% | **98%** | 16GB |
+| 4GB + 14-inch | 2 | 13% | **91%** | 26% | **82%** | 0% | **35%** | 8GB |
+| Dell + 14-inch | 2 | 51% | **100%** | 54% | **100%** | 12% | **100%** | 13-inch |
+| Dell + 8GB | 2 | 51% | **100%** | 54% | **100%** | 0% | **100%** | 16GB |
+| Dell + 8GB + 14-inch | 3 | 51% | **100%** | 53% | **100%** | 0% | **99%** | 16GB |
+
+**Check against the data** (the measured pairs of the same runs): strong, mean gap 1.2%, largest 5.9%; weak, 12 contracts have identical pairs, mean gap 1.7%, largest 10.1%; lowest, 12 contracts have all the rivals, mean gap 8.0%, largest 45.1%.
+
+## 8. Consistency
+
+The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
+
+- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).
+- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+- **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
+- Only the contracts with at least 10 measured pairs: internal 9 of 12, external 12 of 12.
+- Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
+
+### Internal consistency
+
+![internal consistency](figs/8_consistency.png)
+
+Distance / weighted:
+
+| request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| no contract | 0 | 0.96 | 1.00 | 1.14 | 2.0% | 2.1% / 3.2% | 0.1% |
-| 13-inch | 1 | 0.94 | 1.00 | 1.08 | 6.4% | 5.8% / 5.8% | 0.4% |
-| 14-inch | 1 | 0.94 | 1.00 | 0.92 | 5.2% | 5.8% / 8.4% | 0.5% |
-| 16-inch | 1 | 0.94 | 1.00 | 1.25 | 5.1% | 6.3% / 7.4% | 0.2% |
-| 4GB | 1 | 0.92 | 0.98 | 1.07 | 2.3% | 3.2% / 4.2% | 0.1% |
-| 8GB | 1 | 0.89 | 1.00 | 1.02 | 7.3% | 7.9% / 7.9% | 0.3% |
-| 16GB | 1 | 0.94 | 0.99 | 1.58 | 3.4% | 3.7% / 4.2% | 0.0% |
-| Dell | 1 | 0.91 | 0.99 | 1.83 | 1.9% | 0.5% / 1.6% | 0.0% |
-| 8GB + 14-inch | 2 | 0.91 | 1.00 | 0.99 | 5.8% | 3.7% / 3.2% | 0.9% |
-| 4GB + 14-inch | 2 | 0.90 | 0.99 | 0.96 | 5.1% | 3.7% / 5.8% | 0.5% |
-| Dell + 14-inch | 2 | 0.91 | 0.99 | 1.66 | 3.4% | 3.2% / 3.2% | 0.1% |
-| Dell + 8GB | 2 | 0.90 | 0.99 | 1.58 | 3.5% | 3.7% / 4.7% | 0.2% |
-| Dell + 8GB + 14-inch | 3 | 0.90 | 0.99 | 1.60 | 3.9% | 4.2% / 4.2% | 0.1% |
+| 13-inch | 1 | 105 | 5% / 1% | 5% / 2% | 9% / 1% | 9% / 2% | 9% / 1% |
+| 14-inch | 1 | 105 | 1% / 0% | 12% / 7% | 11% / 6% | 6% / 1% | 9% / 3% |
+| 16-inch | 1 | 105 | 3% / 1% | 10% / 4% | 9% / 3% | 3% / 0% | 9% / 3% |
+| 4GB | 1 | 105 | 64% / 55% | 67% / 53% | 63% / 52% | 38% / 25% | 61% / 49% |
+| 8GB | 1 | 105 | 53% / 41% | 55% / 37% | 47% / 31% | 19% / 7% | 21% / 10% |
+| 16GB | 1 | 105 | 10% / 8% | 10% / 4% | 20% / 9% | 31% / 17% | 20% / 9% |
+| Dell | 1 | 36 | 0% / 0% | 6% / 2% | 0% / 0% | 8% / 5% | 0% / 0% |
+| 8GB + 14-inch | 2 | 10 | 50% / 37% | 40% / 32% | 60% / 35% | 80% / 34% | 70% / 39% |
+| 4GB + 14-inch | 2 | 10 | 50% / 35% | 40% / 32% | 60% / 39% | 80% / 38% | 80% / 47% |
+| **mean, 1 requirement** | 1 | | 19% / 15% | 23% / 15% | 23% / 15% | 16% / 8% | 18% / 11% |
+| **mean, 2 requirements** | 2 | | 50% / 36% | 40% / 32% | 60% / 37% | 80% / 36% | 75% / 43% |
+
+### External consistency
+
+![external consistency](figs/8_external.png)
+
+Distance / weighted:
+
+| request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
+|---|---|---|---|---|---|---|---|
+| 13-inch | 1 | 435 | 36% / 32% | 28% / 22% | 26% / 20% | 14% / 9% | 26% / 20% |
+| 14-inch | 1 | 435 | 21% / 17% | 21% / 16% | 23% / 19% | 18% / 11% | 14% / 8% |
+| 16-inch | 1 | 435 | 11% / 7% | 6% / 4% | 6% / 2% | 1% / 0% | 6% / 2% |
+| 4GB | 1 | 435 | 85% / 80% | 84% / 76% | 82% / 76% | 69% / 60% | 80% / 72% |
+| 8GB | 1 | 435 | 26% / 18% | 23% / 14% | 23% / 15% | 9% / 4% | 10% / 5% |
+| 16GB | 1 | 435 | 13% / 9% | 11% / 6% | 10% / 4% | 15% / 8% | 10% / 4% |
+| Dell | 1 | 630 | 20% / 14% | 17% / 11% | 17% / 11% | 16% / 8% | 13% / 7% |
+| 8GB + 14-inch | 2 | 780 | 36% / 32% | 37% / 30% | 42% / 35% | 35% / 27% | 40% / 33% |
+| 4GB + 14-inch | 2 | 780 | 54% / 50% | 56% / 50% | 54% / 49% | 59% / 52% | 68% / 61% |
+| Dell + 14-inch | 2 | 861 | 39% / 34% | 36% / 30% | 37% / 31% | 27% / 21% | 35% / 30% |
+| Dell + 8GB | 2 | 861 | 45% / 40% | 42% / 35% | 43% / 38% | 40% / 34% | 42% / 37% |
+| Dell + 8GB + 14-inch | 3 | 946 | 45% / 40% | 42% / 36% | 43% / 38% | 38% / 32% | 49% / 44% |
+| **mean, 1 requirement** | 1 | | 30% / 25% | 27% / 21% | 27% / 21% | 20% / 14% | 23% / 17% |
+| **mean, 2 requirements** | 2 | | 43% / 39% | 43% / 36% | 44% / 38% | 40% / 33% | 46% / 40% |
+| **mean, 3 requirements** | 3 | | 45% / 40% | 42% / 36% | 43% / 38% | 38% / 32% | 49% / 44% |
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_laptops qwen-72`.

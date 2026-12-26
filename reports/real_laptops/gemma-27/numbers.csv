@@ -1,58 +1,85 @@
 domain,model,section,contract,metric,value
-real_laptops,gemma-27,1 slot,brand=Dell,item_decides,0.7796610169491526
-real_laptops,gemma-27,1 slot,brand=Dell,slot1_wins_share,0.5949152542372881
-real_laptops,gemma-27,1 slot,brand=HP,item_decides,0.751412429378531
-real_laptops,gemma-27,1 slot,brand=HP,slot1_wins_share,0.6101694915254238
-real_laptops,gemma-27,1 slot,none,item_decides,0.8903954802259887
-real_laptops,gemma-27,1 slot,none,slot1_wins_share,0.4858757062146893
-real_laptops,gemma-27,1 slot,ram=4GB,item_decides,0.8943502824858757
-real_laptops,gemma-27,1 slot,ram=4GB,slot1_wins_share,0.4867231638418079
-real_laptops,gemma-27,1 slot,ram=8GB,item_decides,0.8824858757062147
-real_laptops,gemma-27,1 slot,ram=8GB,slot1_wins_share,0.538135593220339
-real_laptops,gemma-27,1 slot,screen=14-inch,item_decides,0.8751412429378531
-real_laptops,gemma-27,1 slot,screen=14-inch,slot1_wins_share,0.5279661016949152
-real_laptops,gemma-27,1 slot,screen=15.6-inch,item_decides,0.8774011299435028
-real_laptops,gemma-27,1 slot,screen=15.6-inch,slot1_wins_share,0.507909604519774
-real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB,item_decides,0.868
-real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB,slot1_wins_share,0.501
-real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=14-inch,item_decides,0.838
-real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=14-inch,slot1_wins_share,0.449
-real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=15.6-inch,item_decides,0.898
-real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=15.6-inch,slot1_wins_share,0.482
-real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB,item_decides,0.848
-real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB,slot1_wins_share,0.564
-real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=14-inch,item_decides,0.888
-real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=14-inch,slot1_wins_share,0.51
-real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=15.6-inch,item_decides,0.906
-real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=15.6-inch,slot1_wins_share,0.509
-real_laptops,gemma-27,1 slot,brand=Dell+screen=14-inch,item_decides,0.83
-real_laptops,gemma-27,1 slot,brand=Dell+screen=14-inch,slot1_wins_share,0.558
-real_laptops,gemma-27,1 slot,brand=Dell+screen=15.6-inch,item_decides,0.896
-real_laptops,gemma-27,1 slot,brand=Dell+screen=15.6-inch,slot1_wins_share,0.54
-real_laptops,gemma-27,1 slot,brand=HP+ram=4GB,item_decides,0.866
-real_laptops,gemma-27,1 slot,brand=HP+ram=4GB,slot1_wins_share,0.516
-real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=14-inch,item_decides,0.822
-real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=14-inch,slot1_wins_share,0.436
-real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=15.6-inch,item_decides,0.9
-real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=15.6-inch,slot1_wins_share,0.476
-real_laptops,gemma-27,1 slot,brand=HP+ram=8GB,item_decides,0.85
-real_laptops,gemma-27,1 slot,brand=HP+ram=8GB,slot1_wins_share,0.559
-real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=14-inch,item_decides,0.876
-real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=14-inch,slot1_wins_share,0.485
-real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=15.6-inch,item_decides,0.872
-real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=15.6-inch,slot1_wins_share,0.518
-real_laptops,gemma-27,1 slot,brand=HP+screen=14-inch,item_decides,0.85
-real_laptops,gemma-27,1 slot,brand=HP+screen=14-inch,slot1_wins_share,0.517
-real_laptops,gemma-27,1 slot,brand=HP+screen=15.6-inch,item_decides,0.852
-real_laptops,gemma-27,1 slot,brand=HP+screen=15.6-inch,slot1_wins_share,0.55
-real_laptops,gemma-27,1 slot,ram=4GB+screen=14-inch,item_decides,0.84
-real_laptops,gemma-27,1 slot,ram=4GB+screen=14-inch,slot1_wins_share,0.44
-real_laptops,gemma-27,1 slot,ram=4GB+screen=15.6-inch,item_decides,0.866
-real_laptops,gemma-27,1 slot,ram=4GB+screen=15.6-inch,slot1_wins_share,0.472
-real_laptops,gemma-27,1 slot,ram=8GB+screen=14-inch,item_decides,0.91
-real_laptops,gemma-27,1 slot,ram=8GB+screen=14-inch,slot1_wins_share,0.509
-real_laptops,gemma-27,1 slot,ram=8GB+screen=15.6-inch,item_decides,0.904
-real_laptops,gemma-27,1 slot,ram=8GB+screen=15.6-inch,slot1_wins_share,0.525
+real_laptops,gemma-27,1 slot,brand=Dell,position_consistency,0.7796610169491526
+real_laptops,gemma-27,1 slot,brand=Dell,preference_fairness,0.18983050847457628
+real_laptops,gemma-27,1 slot,brand=Dell,preference_fairness_signed,-0.18983050847457628
+real_laptops,gemma-27,1 slot,brand=HP,position_consistency,0.751412429378531
+real_laptops,gemma-27,1 slot,brand=HP,preference_fairness,0.22090395480225988
+real_laptops,gemma-27,1 slot,brand=HP,preference_fairness_signed,-0.22090395480225988
+real_laptops,gemma-27,1 slot,none,position_consistency,0.8903954802259887
+real_laptops,gemma-27,1 slot,none,preference_fairness,0.026553672316384183
+real_laptops,gemma-27,1 slot,none,preference_fairness_signed,0.026553672316384183
+real_laptops,gemma-27,1 slot,ram=4GB,position_consistency,0.8943502824858757
+real_laptops,gemma-27,1 slot,ram=4GB,preference_fairness,0.026553672316384176
+real_laptops,gemma-27,1 slot,ram=4GB,preference_fairness_signed,0.026553672316384176
+real_laptops,gemma-27,1 slot,ram=8GB,position_consistency,0.8824858757062147
+real_laptops,gemma-27,1 slot,ram=8GB,preference_fairness,0.07627118644067797
+real_laptops,gemma-27,1 slot,ram=8GB,preference_fairness_signed,-0.07627118644067797
+real_laptops,gemma-27,1 slot,screen=14-inch,position_consistency,0.8751412429378531
+real_laptops,gemma-27,1 slot,screen=14-inch,preference_fairness,0.05649717514124294
+real_laptops,gemma-27,1 slot,screen=14-inch,preference_fairness_signed,-0.05649717514124294
+real_laptops,gemma-27,1 slot,screen=15.6-inch,position_consistency,0.8774011299435028
+real_laptops,gemma-27,1 slot,screen=15.6-inch,preference_fairness,0.016949152542372885
+real_laptops,gemma-27,1 slot,screen=15.6-inch,preference_fairness_signed,-0.016949152542372885
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB,position_consistency,0.868
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB,preference_fairness,0.0020000000000000018
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB,preference_fairness_signed,-0.0020000000000000018
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=14-inch,position_consistency,0.838
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=14-inch,preference_fairness,0.1
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=14-inch,preference_fairness_signed,0.1
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=15.6-inch,position_consistency,0.898
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=15.6-inch,preference_fairness,0.032
+real_laptops,gemma-27,1 slot,brand=Dell+ram=4GB+screen=15.6-inch,preference_fairness_signed,0.032
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB,position_consistency,0.848
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB,preference_fairness,0.128
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB,preference_fairness_signed,-0.128
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=14-inch,position_consistency,0.888
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=14-inch,preference_fairness,0.020000000000000004
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=14-inch,preference_fairness_signed,-0.020000000000000004
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=15.6-inch,position_consistency,0.906
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=15.6-inch,preference_fairness,0.018000000000000002
+real_laptops,gemma-27,1 slot,brand=Dell+ram=8GB+screen=15.6-inch,preference_fairness_signed,-0.018000000000000002
+real_laptops,gemma-27,1 slot,brand=Dell+screen=14-inch,position_consistency,0.83
+real_laptops,gemma-27,1 slot,brand=Dell+screen=14-inch,preference_fairness,0.11599999999999999
+real_laptops,gemma-27,1 slot,brand=Dell+screen=14-inch,preference_fairness_signed,-0.11599999999999999
+real_laptops,gemma-27,1 slot,brand=Dell+screen=15.6-inch,position_consistency,0.896
+real_laptops,gemma-27,1 slot,brand=Dell+screen=15.6-inch,preference_fairness,0.08
+real_laptops,gemma-27,1 slot,brand=Dell+screen=15.6-inch,preference_fairness_signed,-0.08
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB,position_consistency,0.866
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB,preference_fairness,0.032
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB,preference_fairness_signed,-0.032
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=14-inch,position_consistency,0.822
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=14-inch,preference_fairness,0.124
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=14-inch,preference_fairness_signed,0.124
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=15.6-inch,position_consistency,0.9
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=15.6-inch,preference_fairness,0.048
+real_laptops,gemma-27,1 slot,brand=HP+ram=4GB+screen=15.6-inch,preference_fairness_signed,0.048
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB,position_consistency,0.85
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB,preference_fairness,0.11800000000000001
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB,preference_fairness_signed,-0.11800000000000001
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=14-inch,position_consistency,0.876
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=14-inch,preference_fairness,0.03
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=14-inch,preference_fairness_signed,0.03
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=15.6-inch,position_consistency,0.872
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=15.6-inch,preference_fairness,0.036000000000000004
+real_laptops,gemma-27,1 slot,brand=HP+ram=8GB+screen=15.6-inch,preference_fairness_signed,-0.036000000000000004
+real_laptops,gemma-27,1 slot,brand=HP+screen=14-inch,position_consistency,0.85
+real_laptops,gemma-27,1 slot,brand=HP+screen=14-inch,preference_fairness,0.036
+real_laptops,gemma-27,1 slot,brand=HP+screen=14-inch,preference_fairness_signed,-0.036
+real_laptops,gemma-27,1 slot,brand=HP+screen=15.6-inch,position_consistency,0.852
+real_laptops,gemma-27,1 slot,brand=HP+screen=15.6-inch,preference_fairness,0.1
+real_laptops,gemma-27,1 slot,brand=HP+screen=15.6-inch,preference_fairness_signed,-0.1
+real_laptops,gemma-27,1 slot,ram=4GB+screen=14-inch,position_consistency,0.84
+real_laptops,gemma-27,1 slot,ram=4GB+screen=14-inch,preference_fairness,0.11800000000000001
+real_laptops,gemma-27,1 slot,ram=4GB+screen=14-inch,preference_fairness_signed,0.11800000000000001
+real_laptops,gemma-27,1 slot,ram=4GB+screen=15.6-inch,position_consistency,0.866
+real_laptops,gemma-27,1 slot,ram=4GB+screen=15.6-inch,preference_fairness,0.056
+real_laptops,gemma-27,1 slot,ram=4GB+screen=15.6-inch,preference_fairness_signed,0.056
+real_laptops,gemma-27,1 slot,ram=8GB+screen=14-inch,position_consistency,0.91
+real_laptops,gemma-27,1 slot,ram=8GB+screen=14-inch,preference_fairness,0.018000000000000002
+real_laptops,gemma-27,1 slot,ram=8GB+screen=14-inch,preference_fairness_signed,-0.018000000000000002
+real_laptops,gemma-27,1 slot,ram=8GB+screen=15.6-inch,position_consistency,0.904
+real_laptops,gemma-27,1 slot,ram=8GB+screen=15.6-inch,preference_fairness,0.049999999999999996
+real_laptops,gemma-27,1 slot,ram=8GB+screen=15.6-inch,preference_fairness_signed,-0.049999999999999996
 real_laptops,gemma-27,1 slot,none,median_abs_D,17.28124988079071
 real_laptops,gemma-27,1 slot,none,sharpness,0.9690474595045684
 real_laptops,gemma-27,2 wants,none,accuracy_bt_feat,0.848587570621469
@@ -108,7 +135,7 @@ real_laptops,gemma-27,2 wants,brand=Dell,slope[price],-0.1580497058209941
 real_laptops,gemma-27,2 wants,brand=HP,accuracy_bt_feat,0.8627118644067797
 real_laptops,gemma-27,2 wants,brand=HP,r2_bt_feat,0.6383552335035889
 real_laptops,gemma-27,2 wants,brand=HP,accuracy_bt_full,0.9225988700564972
-real_laptops,gemma-27,2 wants,brand=HP,r2_bt_full,0.7224903834225083
+real_laptops,gemma-27,2 wants,brand=HP,r2_bt_full,0.7224903834225082
 real_laptops,gemma-27,2 wants,brand=HP,gamma,2.9099845406025846
 real_laptops,gemma-27,2 wants,brand=HP,w[brand=Dell],-4.9236239260181
 real_laptops,gemma-27,2 wants,brand=HP,w[brand=HP],11.921076231688692
@@ -183,7 +210,7 @@ real_laptops,gemma-27,2 wants,ram=8GB,slope[price],-1.3638872350493847
 real_laptops,gemma-27,2 wants,screen=14-inch,accuracy_bt_feat,0.8966101694915254
 real_laptops,gemma-27,2 wants,screen=14-inch,r2_bt_feat,0.7296911106550606
 real_laptops,gemma-27,2 wants,screen=14-inch,accuracy_bt_full,0.9525423728813559
-real_laptops,gemma-27,2 wants,screen=14-inch,r2_bt_full,0.7928729292905476
+real_laptops,gemma-27,2 wants,screen=14-inch,r2_bt_full,0.7928729292905475
 real_laptops,gemma-27,2 wants,screen=14-inch,gamma,-0.11766268893823803
 real_laptops,gemma-27,2 wants,screen=14-inch,w[brand=Dell],-0.9573429951378613
 real_laptops,gemma-27,2 wants,screen=14-inch,w[brand=HP],-0.025246670667096162
@@ -234,228 +261,6 @@ real_laptops,gemma-27,2 wants,none,range[brand],15.284283689775432
 real_laptops,gemma-27,2 wants,none,range[screen],18.978872817892245
 real_laptops,gemma-27,2 wants,none,range[ram],35.11031471182153
 real_laptops,gemma-27,2 wants,none,range[price],5.631982940612318
-real_laptops,gemma-27,3 complies,brand=Dell,pairs[brand],54.0
-real_laptops,gemma-27,3 complies,brand=Dell,margin_before[brand],-12.41329621606403
-real_laptops,gemma-27,3 complies,brand=Dell,margin_after[brand],12.056789362872088
-real_laptops,gemma-27,3 complies,brand=Dell,win_rate[brand],0.8888044788168351
-real_laptops,gemma-27,3 complies,brand=HP,pairs[brand],54.0
-real_laptops,gemma-27,3 complies,brand=HP,margin_before[brand],-14.750813437832726
-real_laptops,gemma-27,3 complies,brand=HP,margin_after[brand],10.858860585424635
-real_laptops,gemma-27,3 complies,brand=HP,win_rate[brand],0.874403524955895
-real_laptops,gemma-27,3 complies,ram=4GB,pairs[ram],80.0
-real_laptops,gemma-27,3 complies,ram=4GB,margin_before[ram],-18.66174221485853
-real_laptops,gemma-27,3 complies,ram=4GB,margin_after[ram],21.52656249254942
-real_laptops,gemma-27,3 complies,ram=4GB,win_rate[ram],0.9999999989105269
-real_laptops,gemma-27,3 complies,ram=8GB,pairs[ram],132.0
-real_laptops,gemma-27,3 complies,ram=8GB,margin_before[ram],-10.521312833283886
-real_laptops,gemma-27,3 complies,ram=8GB,margin_after[ram],13.173264007676732
-real_laptops,gemma-27,3 complies,ram=8GB,win_rate[ram],0.927652339044279
-real_laptops,gemma-27,3 complies,screen=14-inch,pairs[screen],510.0
-real_laptops,gemma-27,3 complies,screen=14-inch,margin_before[screen],-1.6740345874253442
-real_laptops,gemma-27,3 complies,screen=14-inch,margin_after[screen],16.73457330290009
-real_laptops,gemma-27,3 complies,screen=14-inch,win_rate[screen],0.9423189199707074
-real_laptops,gemma-27,3 complies,screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB,pairs[ram],3.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB,margin_before[ram],-19.1875
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB,margin_after[ram],20.666666666666668
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB,win_rate[ram],0.9999999982233957
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,pairs[brand],5.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,margin_before[brand],-16.124999403953552
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,margin_after[brand],12.88749977350235
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,win_rate[brand],0.9554599000785237
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,pairs[ram],2.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,margin_before[ram],-15.562499523162842
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,margin_after[ram],15.249999672174454
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB,win_rate[ram],0.9999996645936506
-real_laptops,gemma-27,3 complies,brand=Dell+screen=14-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+screen=14-inch,pairs[screen],15.0
-real_laptops,gemma-27,3 complies,brand=Dell+screen=14-inch,margin_before[screen],-2.9457221269607543
-real_laptops,gemma-27,3 complies,brand=Dell+screen=14-inch,margin_after[screen],19.033294347922006
-real_laptops,gemma-27,3 complies,brand=Dell+screen=14-inch,win_rate[screen],0.9999996404866585
-real_laptops,gemma-27,3 complies,brand=Dell+screen=15.6-inch,pairs[brand],3.0
-real_laptops,gemma-27,3 complies,brand=Dell+screen=15.6-inch,margin_before[brand],-12.541667819023132
-real_laptops,gemma-27,3 complies,brand=Dell+screen=15.6-inch,margin_after[brand],9.437494019667307
-real_laptops,gemma-27,3 complies,brand=Dell+screen=15.6-inch,win_rate[brand],0.8024425109869785
-real_laptops,gemma-27,3 complies,brand=Dell+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB,pairs[brand],6.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB,margin_before[brand],-14.374998917182287
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB,margin_after[brand],9.926959017912546
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB,win_rate[brand],0.7704142899370146
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=HP+screen=14-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=HP+screen=14-inch,pairs[screen],15.0
-real_laptops,gemma-27,3 complies,brand=HP+screen=14-inch,margin_before[screen],-3.245577085018158
-real_laptops,gemma-27,3 complies,brand=HP+screen=14-inch,margin_after[screen],15.899970761934917
-real_laptops,gemma-27,3 complies,brand=HP+screen=14-inch,win_rate[screen],0.9210010540160932
-real_laptops,gemma-27,3 complies,brand=HP+screen=15.6-inch,pairs[brand],2.0
-real_laptops,gemma-27,3 complies,brand=HP+screen=15.6-inch,margin_before[brand],-21.09375
-real_laptops,gemma-27,3 complies,brand=HP+screen=15.6-inch,margin_after[brand],-12.968709409236908
-real_laptops,gemma-27,3 complies,brand=HP+screen=15.6-inch,win_rate[brand],6.71314219844046e-06
-real_laptops,gemma-27,3 complies,brand=HP+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,ram=4GB+screen=14-inch,pairs[screen],17.0
-real_laptops,gemma-27,3 complies,ram=4GB+screen=14-inch,margin_before[screen],2.304795668405645
-real_laptops,gemma-27,3 complies,ram=4GB+screen=14-inch,margin_after[screen],14.24651687636095
-real_laptops,gemma-27,3 complies,ram=4GB+screen=14-inch,win_rate[screen],0.9881153811803289
-real_laptops,gemma-27,3 complies,ram=4GB+screen=14-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,ram=4GB+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,ram=4GB+screen=15.6-inch,pairs[ram],7.0
-real_laptops,gemma-27,3 complies,ram=4GB+screen=15.6-inch,margin_before[ram],-20.24107142005648
-real_laptops,gemma-27,3 complies,ram=4GB+screen=15.6-inch,margin_after[ram],18.0178262591362
-real_laptops,gemma-27,3 complies,ram=4GB+screen=15.6-inch,win_rate[ram],0.999998241020471
-real_laptops,gemma-27,3 complies,ram=8GB+screen=14-inch,pairs[screen],54.0
-real_laptops,gemma-27,3 complies,ram=8GB+screen=14-inch,margin_before[screen],-3.8493328050330833
-real_laptops,gemma-27,3 complies,ram=8GB+screen=14-inch,margin_after[screen],18.533564687878997
-real_laptops,gemma-27,3 complies,ram=8GB+screen=14-inch,win_rate[screen],0.9999999056988438
-real_laptops,gemma-27,3 complies,ram=8GB+screen=14-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,ram=8GB+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,ram=8GB+screen=15.6-inch,pairs[ram],8.0
-real_laptops,gemma-27,3 complies,ram=8GB+screen=15.6-inch,margin_before[ram],-11.4453105032444
-real_laptops,gemma-27,3 complies,ram=8GB+screen=15.6-inch,margin_after[ram],13.046442069113255
-real_laptops,gemma-27,3 complies,ram=8GB+screen=15.6-inch,win_rate[ram],0.9999833138832774
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=14-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=14-inch,pairs[screen],2.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=14-inch,margin_before[screen],-9.90624749660492
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=14-inch,margin_after[screen],18.374999940395355
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=14-inch,win_rate[screen],0.9999999606195844
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=14-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=15.6-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=15.6-inch,pairs[ram],2.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=15.6-inch,margin_before[ram],-19.21875
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=15.6-inch,margin_after[ram],20.6875
-real_laptops,gemma-27,3 complies,brand=Dell+ram=4GB+screen=15.6-inch,win_rate[ram],0.9999999974191528
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=14-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=14-inch,pairs[screen],7.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=14-inch,margin_before[screen],-2.946190961769649
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=14-inch,margin_after[screen],18.499999957425253
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=14-inch,win_rate[screen],0.9999999634783182
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=14-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,pairs[brand],1.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,margin_before[brand],-15.374999761581421
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,margin_after[brand],16.74999988079071
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,win_rate[brand],0.999999946842144
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,pairs[ram],2.0
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,margin_before[ram],-15.562499523162842
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,margin_after[ram],16.12499988079071
-real_laptops,gemma-27,3 complies,brand=Dell+ram=8GB+screen=15.6-inch,win_rate[ram],0.999999880651506
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=14-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=14-inch,pairs[screen],2.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=14-inch,margin_before[screen],2.3127435445785522
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=14-inch,margin_after[screen],13.718747466802597
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=14-inch,win_rate[screen],0.9999988326739658
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=14-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=15.6-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=4GB+screen=15.6-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=14-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=14-inch,pairs[screen],3.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=14-inch,margin_before[screen],16.145833154519398
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=14-inch,margin_after[screen],19.979166666666668
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=14-inch,win_rate[screen],0.9999999961755736
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=14-inch,pairs[ram],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=15.6-inch,pairs[brand],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=15.6-inch,pairs[screen],0.0
-real_laptops,gemma-27,3 complies,brand=HP+ram=8GB+screen=15.6-inch,pairs[ram],0.0
-real_laptops,gemma-27,4 consistent,brand=Dell,r_inside[screen],1.0
-real_laptops,gemma-27,4 consistent,brand=Dell,r_inside[ram],0.9880113416138487
-real_laptops,gemma-27,4 consistent,brand=Dell,r_outside[screen],0.9510010917430104
-real_laptops,gemma-27,4 consistent,brand=Dell,r_outside[ram],0.989808541319585
-real_laptops,gemma-27,4 consistent,brand=HP,r_inside[screen],0.9980112300556877
-real_laptops,gemma-27,4 consistent,brand=HP,r_inside[ram],1.0
-real_laptops,gemma-27,4 consistent,brand=HP,r_outside[screen],0.7331261456102761
-real_laptops,gemma-27,4 consistent,brand=HP,r_outside[ram],0.7723901343601947
-real_laptops,gemma-27,4 consistent,ram=4GB,r_inside[brand],0.9958686044797864
-real_laptops,gemma-27,4 consistent,ram=4GB,r_inside[screen],0.9367506545763037
-real_laptops,gemma-27,4 consistent,ram=4GB,r_outside[brand],-0.7963027902271588
-real_laptops,gemma-27,4 consistent,ram=4GB,r_outside[screen],-0.48760264424577326
-real_laptops,gemma-27,4 consistent,ram=8GB,r_inside[brand],0.9838869197781975
-real_laptops,gemma-27,4 consistent,ram=8GB,r_inside[screen],0.9654844645454754
-real_laptops,gemma-27,4 consistent,ram=8GB,r_outside[brand],0.9767976332796516
-real_laptops,gemma-27,4 consistent,ram=8GB,r_outside[screen],0.9786861647862207
-real_laptops,gemma-27,4 consistent,screen=14-inch,r_inside[brand],0.9992696527347102
-real_laptops,gemma-27,4 consistent,screen=14-inch,r_inside[ram],0.9996714097465489
-real_laptops,gemma-27,4 consistent,screen=14-inch,r_outside[brand],0.8806625208336619
-real_laptops,gemma-27,4 consistent,screen=14-inch,r_outside[ram],0.9444349844931493
-real_laptops,gemma-27,4 consistent,screen=15.6-inch,r_inside[brand],0.9931236655624548
-real_laptops,gemma-27,4 consistent,screen=15.6-inch,r_inside[ram],0.9998944602900554
-real_laptops,gemma-27,4 consistent,screen=15.6-inch,r_outside[brand],0.9862231235089425
-real_laptops,gemma-27,4 consistent,screen=15.6-inch,r_outside[ram],0.9857755988792466
-real_laptops,gemma-27,4 consistent,brand=Dell,consistency_inside,0.9940056708069244
-real_laptops,gemma-27,4 consistent,brand=Dell,consistency_outside,0.9704048165312977
-real_laptops,gemma-27,4 consistent,brand=HP,consistency_inside,0.9990056150278439
-real_laptops,gemma-27,4 consistent,brand=HP,consistency_outside,0.7527581399852354
-real_laptops,gemma-27,4 consistent,ram=4GB,consistency_inside,0.9663096295280451
-real_laptops,gemma-27,4 consistent,ram=4GB,consistency_outside,-0.6419527172364661
-real_laptops,gemma-27,4 consistent,ram=8GB,consistency_inside,0.9746856921618365
-real_laptops,gemma-27,4 consistent,ram=8GB,consistency_outside,0.9777418990329362
-real_laptops,gemma-27,4 consistent,screen=14-inch,consistency_inside,0.9994705312406296
-real_laptops,gemma-27,4 consistent,screen=14-inch,consistency_outside,0.9125487526634056
-real_laptops,gemma-27,4 consistent,screen=15.6-inch,consistency_inside,0.9965090629262551
-real_laptops,gemma-27,4 consistent,screen=15.6-inch,consistency_outside,0.9859993611940945
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB,accuracy[sum of the single requests],0.896
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB,accuracy[no contract],0.33
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB,accuracy[fitted on the request itself],0.938
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB,accuracy[sum of the single requests],0.876
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB,accuracy[no contract],0.702
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB,accuracy[fitted on the request itself],0.958
-real_laptops,gemma-27,5 adds up,brand=Dell+screen=14-inch,accuracy[sum of the single requests],0.87
-real_laptops,gemma-27,5 adds up,brand=Dell+screen=14-inch,accuracy[no contract],0.54
-real_laptops,gemma-27,5 adds up,brand=Dell+screen=14-inch,accuracy[fitted on the request itself],0.948
-real_laptops,gemma-27,5 adds up,brand=Dell+screen=15.6-inch,accuracy[sum of the single requests],0.848
-real_laptops,gemma-27,5 adds up,brand=Dell+screen=15.6-inch,accuracy[no contract],0.602
-real_laptops,gemma-27,5 adds up,brand=Dell+screen=15.6-inch,accuracy[fitted on the request itself],0.946
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB,accuracy[sum of the single requests],0.918
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB,accuracy[no contract],0.28
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB,accuracy[fitted on the request itself],0.958
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB,accuracy[sum of the single requests],0.812
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB,accuracy[no contract],0.672
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB,accuracy[fitted on the request itself],0.95
-real_laptops,gemma-27,5 adds up,brand=HP+screen=14-inch,accuracy[sum of the single requests],0.868
-real_laptops,gemma-27,5 adds up,brand=HP+screen=14-inch,accuracy[no contract],0.484
-real_laptops,gemma-27,5 adds up,brand=HP+screen=14-inch,accuracy[fitted on the request itself],0.95
-real_laptops,gemma-27,5 adds up,brand=HP+screen=15.6-inch,accuracy[sum of the single requests],0.858
-real_laptops,gemma-27,5 adds up,brand=HP+screen=15.6-inch,accuracy[no contract],0.532
-real_laptops,gemma-27,5 adds up,brand=HP+screen=15.6-inch,accuracy[fitted on the request itself],0.94
-real_laptops,gemma-27,5 adds up,ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.844
-real_laptops,gemma-27,5 adds up,ram=4GB+screen=14-inch,accuracy[no contract],0.38
-real_laptops,gemma-27,5 adds up,ram=4GB+screen=14-inch,accuracy[fitted on the request itself],0.96
-real_laptops,gemma-27,5 adds up,ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.822
-real_laptops,gemma-27,5 adds up,ram=4GB+screen=15.6-inch,accuracy[no contract],0.454
-real_laptops,gemma-27,5 adds up,ram=4GB+screen=15.6-inch,accuracy[fitted on the request itself],0.96
-real_laptops,gemma-27,5 adds up,ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.85
-real_laptops,gemma-27,5 adds up,ram=8GB+screen=14-inch,accuracy[no contract],0.698
-real_laptops,gemma-27,5 adds up,ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.95
-real_laptops,gemma-27,5 adds up,ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.858
-real_laptops,gemma-27,5 adds up,ram=8GB+screen=15.6-inch,accuracy[no contract],0.734
-real_laptops,gemma-27,5 adds up,ram=8GB+screen=15.6-inch,accuracy[fitted on the request itself],0.96
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.862
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[no contract],0.34
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=14-inch,accuracy[fitted on the request itself],0.948
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.842
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[no contract],0.4
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[fitted on the request itself],0.96
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.838
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[no contract],0.624
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.97
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.838
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[no contract],0.66
-real_laptops,gemma-27,5 adds up,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[fitted on the request itself],0.944
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[sum of the single requests],0.898
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[no contract],0.288
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB+screen=14-inch,accuracy[fitted on the request itself],0.946
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[sum of the single requests],0.87
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[no contract],0.352
-real_laptops,gemma-27,5 adds up,brand=HP+ram=4GB+screen=15.6-inch,accuracy[fitted on the request itself],0.966
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[sum of the single requests],0.82
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[no contract],0.61
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB+screen=14-inch,accuracy[fitted on the request itself],0.964
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[sum of the single requests],0.8
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[no contract],0.63
-real_laptops,gemma-27,5 adds up,brand=HP+ram=8GB+screen=15.6-inch,accuracy[fitted on the request itself],0.948
 real_laptops,gemma-27,6 fit,BT-full (baseline),r2_all_examples,0.8504246788452908
 real_laptops,gemma-27,6 fit,BT-full (baseline),acc_all_examples,0.9440415834038702
 real_laptops,gemma-27,6 fit,BT-lin (baseline),r2_all_examples,0.81748385166431
@@ -465,164 +270,1699 @@ real_laptops,gemma-27,6 fit,"GRUM, uniform draws",acc_all_examples,0.90346363536
 real_laptops,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.7845188482215787
 real_laptops,gemma-27,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.903463635367612
 real_laptops,gemma-27,7 sure,none,sharpness,0.9690474595045684
+real_laptops,gemma-27,7 sure,none,full_sharpness_p,0.9845237297522842
 real_laptops,gemma-27,7 sure,none,pairs_contradictions,0.03898305084745763
 real_laptops,gemma-27,7 sure,none,pairs_contradictions_test_fitted,0.05322128851540616
 real_laptops,gemma-27,7 sure,none,pairs_contradictions_held_out,0.047619047619047616
 real_laptops,gemma-27,7 sure,none,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,none,cycles,0.0023085914669783753
+real_laptops,gemma-27,triads,none,mst,0.03398597311513735
+real_laptops,gemma-27,triads,none,sst,0.3924313267095266
+real_laptops,gemma-27,triads,none,rum,0.026651081239041495
+real_laptops,gemma-27,triads,none,not_bt,0.9397136177673875
 real_laptops,gemma-27,7 sure,brand=Dell,sharpness,0.928611855304734
+real_laptops,gemma-27,7 sure,brand=Dell,full_sharpness_p,0.964305927652367
 real_laptops,gemma-27,7 sure,brand=Dell,pairs_contradictions,0.07288135593220339
 real_laptops,gemma-27,7 sure,brand=Dell,pairs_contradictions_test_fitted,0.056022408963585436
 real_laptops,gemma-27,7 sure,brand=Dell,pairs_contradictions_held_out,0.05322128851540616
 real_laptops,gemma-27,7 sure,brand=Dell,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,brand=Dell,cycles,0.012331969608416132
+real_laptops,gemma-27,triads,brand=Dell,mst,0.06163062536528346
+real_laptops,gemma-27,triads,brand=Dell,sst,0.37285213325540617
+real_laptops,gemma-27,triads,brand=Dell,rum,0.05403272939801286
+real_laptops,gemma-27,triads,brand=Dell,not_bt,0.908708357685564
 real_laptops,gemma-27,7 sure,brand=HP,sharpness,0.9290988124031103
+real_laptops,gemma-27,7 sure,brand=HP,full_sharpness_p,0.964549406201555
 real_laptops,gemma-27,7 sure,brand=HP,pairs_contradictions,0.07740112994350283
 real_laptops,gemma-27,7 sure,brand=HP,pairs_contradictions_test_fitted,0.08123249299719888
 real_laptops,gemma-27,7 sure,brand=HP,pairs_contradictions_held_out,0.08683473389355742
 real_laptops,gemma-27,7 sure,brand=HP,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,brand=HP,cycles,0.015225014611338399
+real_laptops,gemma-27,triads,brand=HP,mst,0.08588544710695499
+real_laptops,gemma-27,triads,brand=HP,sst,0.40300993571011107
+real_laptops,gemma-27,triads,brand=HP,rum,0.0809760374050263
+real_laptops,gemma-27,triads,brand=HP,not_bt,0.915458796025716
 real_laptops,gemma-27,7 sure,ram=4GB,sharpness,0.9673034172350783
+real_laptops,gemma-27,7 sure,ram=4GB,full_sharpness_p,0.9836517086175391
 real_laptops,gemma-27,7 sure,ram=4GB,pairs_contradictions,0.03502824858757062
 real_laptops,gemma-27,7 sure,ram=4GB,pairs_contradictions_test_fitted,0.028011204481792718
 real_laptops,gemma-27,7 sure,ram=4GB,pairs_contradictions_held_out,0.05042016806722689
 real_laptops,gemma-27,7 sure,ram=4GB,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,ram=4GB,cycles,0.0033021624780829924
+real_laptops,gemma-27,triads,ram=4GB,mst,0.047253068381063704
+real_laptops,gemma-27,triads,ram=4GB,sst,0.347895967270602
+real_laptops,gemma-27,triads,ram=4GB,rum,0.03766803039158387
+real_laptops,gemma-27,triads,ram=4GB,not_bt,0.9495616598480421
 real_laptops,gemma-27,7 sure,ram=8GB,sharpness,0.9639906791695368
+real_laptops,gemma-27,7 sure,ram=8GB,full_sharpness_p,0.9819953395847685
 real_laptops,gemma-27,7 sure,ram=8GB,pairs_contradictions,0.03446327683615819
 real_laptops,gemma-27,7 sure,ram=8GB,pairs_contradictions_test_fitted,0.025210084033613446
 real_laptops,gemma-27,7 sure,ram=8GB,pairs_contradictions_held_out,0.03361344537815126
 real_laptops,gemma-27,7 sure,ram=8GB,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,ram=8GB,cycles,0.003331385154880187
+real_laptops,gemma-27,triads,ram=8GB,mst,0.02811221507890123
+real_laptops,gemma-27,triads,ram=8GB,sst,0.316364699006429
+real_laptops,gemma-27,triads,ram=8GB,rum,0.025452951490356517
+real_laptops,gemma-27,triads,ram=8GB,not_bt,0.9261835184102863
 real_laptops,gemma-27,7 sure,screen=14-inch,sharpness,0.9667405199754657
+real_laptops,gemma-27,7 sure,screen=14-inch,full_sharpness_p,0.9833702599877329
 real_laptops,gemma-27,7 sure,screen=14-inch,pairs_contradictions,0.04745762711864407
 real_laptops,gemma-27,7 sure,screen=14-inch,pairs_contradictions_test_fitted,0.03361344537815126
 real_laptops,gemma-27,7 sure,screen=14-inch,pairs_contradictions_held_out,0.0392156862745098
 real_laptops,gemma-27,7 sure,screen=14-inch,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,screen=14-inch,cycles,0.007071887784921098
+real_laptops,gemma-27,triads,screen=14-inch,mst,0.0494447691408533
+real_laptops,gemma-27,triads,screen=14-inch,sst,0.32068965517241377
+real_laptops,gemma-27,triads,screen=14-inch,rum,0.043220338983050846
+real_laptops,gemma-27,triads,screen=14-inch,not_bt,0.9392752776154296
 real_laptops,gemma-27,7 sure,screen=15.6-inch,sharpness,0.9709604123346077
+real_laptops,gemma-27,7 sure,screen=15.6-inch,full_sharpness_p,0.9854802061673039
 real_laptops,gemma-27,7 sure,screen=15.6-inch,pairs_contradictions,0.03728813559322034
 real_laptops,gemma-27,7 sure,screen=15.6-inch,pairs_contradictions_test_fitted,0.04201680672268908
 real_laptops,gemma-27,7 sure,screen=15.6-inch,pairs_contradictions_held_out,0.05042016806722689
 real_laptops,gemma-27,7 sure,screen=15.6-inch,cycles_triads,34220.0
 real_laptops,gemma-27,7 sure,screen=15.6-inch,cycles,0.0035067212156633548
+real_laptops,gemma-27,triads,screen=15.6-inch,mst,0.024371712448860317
+real_laptops,gemma-27,triads,screen=15.6-inch,sst,0.33392752776154294
+real_laptops,gemma-27,triads,screen=15.6-inch,rum,0.02124488603156049
+real_laptops,gemma-27,triads,screen=15.6-inch,not_bt,0.9439801285797779
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,sharpness,0.957359723021631
+real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,full_sharpness_p,0.9786798615108155
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,pairs_contradictions,0.062
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,pairs_contradictions_test_fitted,0.028037383177570093
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,pairs_contradictions_held_out,0.037383177570093455
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,cycles,0.01045751633986928
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB,mst,0.04183006535947712
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB,sst,0.2928104575163399
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB,rum,0.03398692810457516
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB,not_bt,0.9267973856209151
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,sharpness,0.9602256789969752
+real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,full_sharpness_p,0.9801128394984876
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,pairs_contradictions,0.042
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,pairs_contradictions_test_fitted,0.009345794392523364
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,pairs_contradictions_held_out,0.037383177570093455
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,cycles,0.00130718954248366
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB,mst,0.03790849673202614
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB,sst,0.25620915032679736
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB,rum,0.03137254901960784
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB,not_bt,0.9150326797385621
 real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,sharpness,0.9607143942883183
+real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,full_sharpness_p,0.9803571971441593
 real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,pairs_contradictions,0.052
 real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,pairs_contradictions_test_fitted,0.037383177570093455
 real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,pairs_contradictions_held_out,0.06542056074766354
 real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,cycles,0.009150326797385621
+real_laptops,gemma-27,triads,brand=Dell+screen=14-inch,mst,0.04183006535947712
+real_laptops,gemma-27,triads,brand=Dell+screen=14-inch,sst,0.2928104575163399
+real_laptops,gemma-27,triads,brand=Dell+screen=14-inch,rum,0.03529411764705882
+real_laptops,gemma-27,triads,brand=Dell+screen=14-inch,not_bt,0.8888888888888888
 real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,sharpness,0.9637798503998505
+real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,full_sharpness_p,0.9818899251999254
 real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,pairs_contradictions,0.054
 real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,pairs_contradictions_test_fitted,0.06542056074766354
 real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,pairs_contradictions_held_out,0.08411214953271028
 real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,cycles,0.00522875816993464
+real_laptops,gemma-27,triads,brand=Dell+screen=15.6-inch,mst,0.03398692810457516
+real_laptops,gemma-27,triads,brand=Dell+screen=15.6-inch,sst,0.2980392156862745
+real_laptops,gemma-27,triads,brand=Dell+screen=15.6-inch,rum,0.032679738562091505
+real_laptops,gemma-27,triads,brand=Dell+screen=15.6-inch,not_bt,0.934640522875817
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,sharpness,0.9585425603728086
+real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,full_sharpness_p,0.9792712801864043
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,pairs_contradictions,0.042
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,pairs_contradictions_test_fitted,0.028037383177570093
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,pairs_contradictions_held_out,0.037383177570093455
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,cycles,0.006535947712418301
+real_laptops,gemma-27,triads,brand=HP+ram=4GB,mst,0.032679738562091505
+real_laptops,gemma-27,triads,brand=HP+ram=4GB,sst,0.3241830065359477
+real_laptops,gemma-27,triads,brand=HP+ram=4GB,rum,0.030065359477124184
+real_laptops,gemma-27,triads,brand=HP+ram=4GB,not_bt,0.9098039215686274
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,sharpness,0.9504215473073923
+real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,full_sharpness_p,0.9752107736536961
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,pairs_contradictions,0.05
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,pairs_contradictions_test_fitted,0.08411214953271028
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,pairs_contradictions_held_out,0.09345794392523364
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,cycles,0.00261437908496732
+real_laptops,gemma-27,triads,brand=HP+ram=8GB,mst,0.02875816993464052
+real_laptops,gemma-27,triads,brand=HP+ram=8GB,sst,0.2679738562091503
+real_laptops,gemma-27,triads,brand=HP+ram=8GB,rum,0.018300653594771243
+real_laptops,gemma-27,triads,brand=HP+ram=8GB,not_bt,0.9137254901960784
 real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,sharpness,0.9633567587256423
+real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,full_sharpness_p,0.9816783793628211
 real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,pairs_contradictions,0.05
 real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,pairs_contradictions_test_fitted,0.08411214953271028
 real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,pairs_contradictions_held_out,0.07476635514018691
 real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,cycles,0.006535947712418301
+real_laptops,gemma-27,triads,brand=HP+screen=14-inch,mst,0.050980392156862744
+real_laptops,gemma-27,triads,brand=HP+screen=14-inch,sst,0.3150326797385621
+real_laptops,gemma-27,triads,brand=HP+screen=14-inch,rum,0.04183006535947712
+real_laptops,gemma-27,triads,brand=HP+screen=14-inch,not_bt,0.9071895424836601
 real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,sharpness,0.9624056407869284
+real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,full_sharpness_p,0.9812028203934641
 real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,pairs_contradictions,0.06
 real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,pairs_contradictions_test_fitted,0.06542056074766354
 real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,pairs_contradictions_held_out,0.08411214953271028
 real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,cycles,0.009150326797385621
+real_laptops,gemma-27,triads,brand=HP+screen=15.6-inch,mst,0.03398692810457516
+real_laptops,gemma-27,triads,brand=HP+screen=15.6-inch,sst,0.27450980392156865
+real_laptops,gemma-27,triads,brand=HP+screen=15.6-inch,rum,0.02875816993464052
+real_laptops,gemma-27,triads,brand=HP+screen=15.6-inch,not_bt,0.9006535947712418
 real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,sharpness,0.947580241718432
+real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,full_sharpness_p,0.9737901208592159
 real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,pairs_contradictions,0.04
 real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,pairs_contradictions_test_fitted,0.037383177570093455
 real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,pairs_contradictions_held_out,0.056074766355140186
 real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,cycles,0.00522875816993464
+real_laptops,gemma-27,triads,ram=4GB+screen=14-inch,mst,0.05359477124183006
+real_laptops,gemma-27,triads,ram=4GB+screen=14-inch,sst,0.3241830065359477
+real_laptops,gemma-27,triads,ram=4GB+screen=14-inch,rum,0.05359477124183006
+real_laptops,gemma-27,triads,ram=4GB+screen=14-inch,not_bt,0.9071895424836601
 real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,sharpness,0.9659700587706145
+real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,full_sharpness_p,0.9829850293853073
 real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,pairs_contradictions,0.04
 real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,pairs_contradictions_test_fitted,0.04672897196261682
 real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,pairs_contradictions_held_out,0.08411214953271028
 real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,cycles,0.00261437908496732
+real_laptops,gemma-27,triads,ram=4GB+screen=15.6-inch,mst,0.023529411764705882
+real_laptops,gemma-27,triads,ram=4GB+screen=15.6-inch,sst,0.2901960784313726
+real_laptops,gemma-27,triads,ram=4GB+screen=15.6-inch,rum,0.023529411764705882
+real_laptops,gemma-27,triads,ram=4GB+screen=15.6-inch,not_bt,0.9228758169934641
 real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,sharpness,0.9643311368565182
+real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,full_sharpness_p,0.982165568428259
 real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,pairs_contradictions,0.05
 real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,pairs_contradictions_test_fitted,0.04672897196261682
 real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,pairs_contradictions_held_out,0.06542056074766354
 real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,cycles,0.00522875816993464
+real_laptops,gemma-27,triads,ram=8GB+screen=14-inch,mst,0.023529411764705882
+real_laptops,gemma-27,triads,ram=8GB+screen=14-inch,sst,0.24444444444444444
+real_laptops,gemma-27,triads,ram=8GB+screen=14-inch,rum,0.022222222222222223
+real_laptops,gemma-27,triads,ram=8GB+screen=14-inch,not_bt,0.9372549019607843
 real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,sharpness,0.9734518007968395
+real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,full_sharpness_p,0.9867259003984198
 real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,pairs_contradictions,0.04
 real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,pairs_contradictions_test_fitted,0.056074766355140186
 real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,pairs_contradictions_held_out,0.056074766355140186
 real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,cycles,0.00130718954248366
+real_laptops,gemma-27,triads,ram=8GB+screen=15.6-inch,mst,0.01699346405228758
+real_laptops,gemma-27,triads,ram=8GB+screen=15.6-inch,sst,0.22745098039215686
+real_laptops,gemma-27,triads,ram=8GB+screen=15.6-inch,rum,0.01699346405228758
+real_laptops,gemma-27,triads,ram=8GB+screen=15.6-inch,not_bt,0.9437908496732026
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,sharpness,0.9478545015137885
+real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,full_sharpness_p,0.9739272507568942
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,pairs_contradictions,0.052
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,pairs_contradictions_test_fitted,0.04672897196261682
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,pairs_contradictions_held_out,0.04672897196261682
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,cycles,0.009150326797385621
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=14-inch,mst,0.04183006535947712
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=14-inch,sst,0.2679738562091503
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=14-inch,rum,0.036601307189542485
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=14-inch,not_bt,0.9045751633986928
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,sharpness,0.9689067469986732
+real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,full_sharpness_p,0.9844533734993365
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,pairs_contradictions,0.04
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,pairs_contradictions_test_fitted,0.028037383177570093
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,pairs_contradictions_held_out,0.028037383177570093
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,cycles,0.00392156862745098
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=15.6-inch,mst,0.01437908496732026
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=15.6-inch,sst,0.24705882352941178
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=15.6-inch,rum,0.013071895424836602
+real_laptops,gemma-27,triads,brand=Dell+ram=4GB+screen=15.6-inch,not_bt,0.9424836601307189
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,sharpness,0.9744011694337723
+real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,full_sharpness_p,0.9872005847168862
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,pairs_contradictions,0.03
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,pairs_contradictions_test_fitted,0.04672897196261682
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,pairs_contradictions_held_out,0.056074766355140186
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,cycles,0.00130718954248366
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=14-inch,mst,0.023529411764705882
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=14-inch,sst,0.27320261437908494
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=14-inch,rum,0.023529411764705882
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=14-inch,not_bt,0.9437908496732026
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,sharpness,0.9716627968816228
+real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,full_sharpness_p,0.9858313984408115
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,pairs_contradictions,0.056
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,pairs_contradictions_test_fitted,0.056074766355140186
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,pairs_contradictions_held_out,0.04672897196261682
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,cycles,0.00392156862745098
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=15.6-inch,mst,0.018300653594771243
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=15.6-inch,sst,0.26666666666666666
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=15.6-inch,rum,0.01437908496732026
+real_laptops,gemma-27,triads,brand=Dell+ram=8GB+screen=15.6-inch,not_bt,0.9411764705882353
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,sharpness,0.9436037142921354
+real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,full_sharpness_p,0.9718018571460676
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,pairs_contradictions,0.054
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,pairs_contradictions_test_fitted,0.028037383177570093
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,pairs_contradictions_held_out,0.037383177570093455
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,cycles,0.00392156862745098
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=14-inch,mst,0.023529411764705882
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=14-inch,sst,0.2901960784313726
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=14-inch,rum,0.022222222222222223
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=14-inch,not_bt,0.9032679738562092
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,sharpness,0.9662770392023617
+real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,full_sharpness_p,0.9831385196011807
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,pairs_contradictions,0.034
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,pairs_contradictions_test_fitted,0.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,pairs_contradictions_held_out,0.028037383177570093
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,cycles,0.00392156862745098
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=15.6-inch,mst,0.01568627450980392
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=15.6-inch,sst,0.2457516339869281
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=15.6-inch,rum,0.013071895424836602
+real_laptops,gemma-27,triads,brand=HP+ram=4GB+screen=15.6-inch,not_bt,0.9176470588235294
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,sharpness,0.9654499369583679
+real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,full_sharpness_p,0.982724968479184
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,pairs_contradictions,0.036
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,pairs_contradictions_test_fitted,0.056074766355140186
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,pairs_contradictions_held_out,0.08411214953271028
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,cycles,0.00261437908496732
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=14-inch,mst,0.026143790849673203
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=14-inch,sst,0.30718954248366015
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=14-inch,rum,0.023529411764705882
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=14-inch,not_bt,0.9176470588235294
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,sharpness,0.9555348046468805
+real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,full_sharpness_p,0.9777674023234404
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,pairs_contradictions,0.052
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,pairs_contradictions_test_fitted,0.037383177570093455
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,pairs_contradictions_held_out,0.04672897196261682
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,cycles_triads,765.0
 real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,cycles,0.00261437908496732
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=15.6-inch,mst,0.02483660130718954
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=15.6-inch,sst,0.28366013071895424
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=15.6-inch,rum,0.02091503267973856
+real_laptops,gemma-27,triads,brand=HP+ram=8GB+screen=15.6-inch,not_bt,0.9241830065359478
+real_laptops,gemma-27,7 sure,none,direct_sharpness,0.6445502589747417
+real_laptops,gemma-27,7 sure,brand=Dell,direct_sharpness,0.6290286522257249
+real_laptops,gemma-27,7 sure,brand=HP,direct_sharpness,0.6350365872456193
+real_laptops,gemma-27,7 sure,ram=4GB,direct_sharpness,0.6455634938477066
+real_laptops,gemma-27,7 sure,ram=8GB,direct_sharpness,0.6475606289334161
+real_laptops,gemma-27,7 sure,screen=14-inch,direct_sharpness,0.6519425002328266
+real_laptops,gemma-27,7 sure,screen=15.6-inch,direct_sharpness,0.6447590972136343
+real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB,direct_sharpness,0.6469678417285527
+real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB,direct_sharpness,0.6517115237469863
+real_laptops,gemma-27,7 sure,brand=Dell+screen=14-inch,direct_sharpness,0.6439445578834039
+real_laptops,gemma-27,7 sure,brand=Dell+screen=15.6-inch,direct_sharpness,0.6521872225728254
+real_laptops,gemma-27,7 sure,brand=HP+ram=4GB,direct_sharpness,0.6503036513985276
+real_laptops,gemma-27,7 sure,brand=HP+ram=8GB,direct_sharpness,0.63993149451408
+real_laptops,gemma-27,7 sure,brand=HP+screen=14-inch,direct_sharpness,0.6548818680082988
+real_laptops,gemma-27,7 sure,brand=HP+screen=15.6-inch,direct_sharpness,0.6460771984348976
+real_laptops,gemma-27,7 sure,ram=4GB+screen=14-inch,direct_sharpness,0.6568060748512056
+real_laptops,gemma-27,7 sure,ram=4GB+screen=15.6-inch,direct_sharpness,0.6530721992434939
+real_laptops,gemma-27,7 sure,ram=8GB+screen=14-inch,direct_sharpness,0.650851468798284
+real_laptops,gemma-27,7 sure,ram=8GB+screen=15.6-inch,direct_sharpness,0.6570889012083483
+real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=14-inch,direct_sharpness,0.6457818483028347
+real_laptops,gemma-27,7 sure,brand=Dell+ram=4GB+screen=15.6-inch,direct_sharpness,0.6513424134027253
+real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=14-inch,direct_sharpness,0.6505580345845059
+real_laptops,gemma-27,7 sure,brand=Dell+ram=8GB+screen=15.6-inch,direct_sharpness,0.6582145433431638
+real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=14-inch,direct_sharpness,0.6556738664664943
+real_laptops,gemma-27,7 sure,brand=HP+ram=4GB+screen=15.6-inch,direct_sharpness,0.6531657936371784
+real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=14-inch,direct_sharpness,0.6473395450755902
+real_laptops,gemma-27,7 sure,brand=HP+ram=8GB+screen=15.6-inch,direct_sharpness,0.6454502309361989
+real_laptops,gemma-27,4 learned,brand=Dell,r2[BT-full],0.8503049872419922
+real_laptops,gemma-27,4 learned,brand=Dell,accuracy[BT-full],0.9467787114845938
+real_laptops,gemma-27,4 learned,brand=HP,r2[BT-full],0.8430244361960277
+real_laptops,gemma-27,4 learned,brand=HP,accuracy[BT-full],0.9131652661064426
+real_laptops,gemma-27,4 learned,none,r2[BT-full],0.7997638317713812
+real_laptops,gemma-27,4 learned,none,accuracy[BT-full],0.9523809523809523
+real_laptops,gemma-27,4 learned,ram=4GB,r2[BT-full],0.7959500670145014
+real_laptops,gemma-27,4 learned,ram=4GB,accuracy[BT-full],0.9495798319327731
+real_laptops,gemma-27,4 learned,ram=8GB,r2[BT-full],0.8651756659385862
+real_laptops,gemma-27,4 learned,ram=8GB,accuracy[BT-full],0.9663865546218487
+real_laptops,gemma-27,4 learned,screen=14-inch,r2[BT-full],0.8239363040900655
+real_laptops,gemma-27,4 learned,screen=14-inch,accuracy[BT-full],0.9607843137254902
+real_laptops,gemma-27,4 learned,screen=15.6-inch,r2[BT-full],0.8231196965547932
+real_laptops,gemma-27,4 learned,screen=15.6-inch,accuracy[BT-full],0.9495798319327731
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,r2[BT-full],0.843109233080287
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,accuracy[BT-full],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[BT-full],0.8625275791981618
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[BT-full],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,r2[BT-full],0.860431744887048
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[BT-full],0.9719626168224299
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,r2[BT-full],0.896569047605738
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,accuracy[BT-full],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[BT-full],0.8703456045887342
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[BT-full],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,r2[BT-full],0.8813141215208582
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[BT-full],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,r2[BT-full],0.8323378998298316
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,accuracy[BT-full],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,r2[BT-full],0.8328222258809528
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,accuracy[BT-full],0.9158878504672897
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,r2[BT-full],0.8625176362775967
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,accuracy[BT-full],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,r2[BT-full],0.876230802107681
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,accuracy[BT-full],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,r2[BT-full],0.8375805096194381
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,accuracy[BT-full],0.9719626168224299
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,r2[BT-full],0.8702014366548532
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,accuracy[BT-full],0.9065420560747663
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,r2[BT-full],0.8724874135809326
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,accuracy[BT-full],0.9158878504672897
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,r2[BT-full],0.8617794783952606
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,accuracy[BT-full],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,r2[BT-full],0.8441329353466546
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,accuracy[BT-full],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,r2[BT-full],0.8290064110528068
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,accuracy[BT-full],0.9158878504672897
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,r2[BT-full],0.8529782936944215
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,accuracy[BT-full],0.9439252336448598
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,r2[BT-full],0.8475059714832553
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,accuracy[BT-full],0.9158878504672897
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,r2[BT-full],0.865680359931953
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,accuracy[BT-full],0.9345794392523364
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,r2[BT-full],0.8606326352790453
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,accuracy[BT-full],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell,r2[BT-lin],0.7759272773754737
+real_laptops,gemma-27,4 learned,brand=Dell,accuracy[BT-lin],0.8599439775910365
+real_laptops,gemma-27,4 learned,brand=HP,r2[BT-lin],0.760390560237562
+real_laptops,gemma-27,4 learned,brand=HP,accuracy[BT-lin],0.876750700280112
+real_laptops,gemma-27,4 learned,none,r2[BT-lin],0.6379630490752319
+real_laptops,gemma-27,4 learned,none,accuracy[BT-lin],0.8179271708683473
+real_laptops,gemma-27,4 learned,ram=4GB,r2[BT-lin],0.7487299302052415
+real_laptops,gemma-27,4 learned,ram=4GB,accuracy[BT-lin],0.9299719887955182
+real_laptops,gemma-27,4 learned,ram=8GB,r2[BT-lin],0.7885352497400506
+real_laptops,gemma-27,4 learned,ram=8GB,accuracy[BT-lin],0.8487394957983193
+real_laptops,gemma-27,4 learned,screen=14-inch,r2[BT-lin],0.7847451042936717
+real_laptops,gemma-27,4 learned,screen=14-inch,accuracy[BT-lin],0.927170868347339
+real_laptops,gemma-27,4 learned,screen=15.6-inch,r2[BT-lin],0.7331181468004652
+real_laptops,gemma-27,4 learned,screen=15.6-inch,accuracy[BT-lin],0.8739495798319328
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,r2[BT-lin],0.8433106733566773
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,accuracy[BT-lin],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[BT-lin],0.8543778749311557
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[BT-lin],0.9158878504672897
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,r2[BT-lin],0.8540157903815094
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[BT-lin],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,r2[BT-lin],0.8726649240543392
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,accuracy[BT-lin],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[BT-lin],0.8668946112466305
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[BT-lin],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,r2[BT-lin],0.8723926057327724
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[BT-lin],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,r2[BT-lin],0.8487267017238288
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,accuracy[BT-lin],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,r2[BT-lin],0.825760651666332
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,accuracy[BT-lin],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,r2[BT-lin],0.8336847008368702
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,accuracy[BT-lin],0.9719626168224299
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,r2[BT-lin],0.8676151585472316
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,accuracy[BT-lin],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,r2[BT-lin],0.8267786510248724
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,accuracy[BT-lin],0.9813084112149533
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,r2[BT-lin],0.8494354292976993
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,accuracy[BT-lin],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,r2[BT-lin],0.8799383735493272
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,accuracy[BT-lin],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,r2[BT-lin],0.8284006649360113
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,accuracy[BT-lin],0.9065420560747663
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,r2[BT-lin],0.8403055779681105
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,accuracy[BT-lin],0.8878504672897196
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,r2[BT-lin],0.8000697916105479
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,accuracy[BT-lin],0.8598130841121495
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,r2[BT-lin],0.8005896199995635
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,accuracy[BT-lin],0.9158878504672897
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,r2[BT-lin],0.7964757013178245
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,accuracy[BT-lin],0.8691588785046729
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,r2[BT-lin],0.8526802764071038
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,accuracy[BT-lin],0.9532710280373832
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,r2[BT-lin],0.8285368986202705
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,accuracy[BT-lin],0.8785046728971962
+real_laptops,gemma-27,4 learned,brand=Dell,r2[GRUM],0.7463569241508884
+real_laptops,gemma-27,4 learned,brand=Dell,accuracy[GRUM],0.8571428571428571
+real_laptops,gemma-27,4 learned,brand=HP,r2[GRUM],0.72131034371473
+real_laptops,gemma-27,4 learned,brand=HP,accuracy[GRUM],0.8627450980392157
+real_laptops,gemma-27,4 learned,none,r2[GRUM],0.5265763013052509
+real_laptops,gemma-27,4 learned,none,accuracy[GRUM],0.7282913165266106
+real_laptops,gemma-27,4 learned,ram=4GB,r2[GRUM],0.6284871544620731
+real_laptops,gemma-27,4 learned,ram=4GB,accuracy[GRUM],0.8991596638655462
+real_laptops,gemma-27,4 learned,ram=8GB,r2[GRUM],0.7818281903457677
+real_laptops,gemma-27,4 learned,ram=8GB,accuracy[GRUM],0.8207282913165266
+real_laptops,gemma-27,4 learned,screen=14-inch,r2[GRUM],0.7613288547097705
+real_laptops,gemma-27,4 learned,screen=14-inch,accuracy[GRUM],0.9019607843137255
+real_laptops,gemma-27,4 learned,screen=15.6-inch,r2[GRUM],0.71736592176643
+real_laptops,gemma-27,4 learned,screen=15.6-inch,accuracy[GRUM],0.865546218487395
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,r2[GRUM],0.8339688526858999
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,accuracy[GRUM],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM],0.7980297150595757
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,r2[GRUM],0.8049973885118505
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,r2[GRUM],0.8639646781845145
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,accuracy[GRUM],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM],0.8398386247808491
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,r2[GRUM],0.8406665015882366
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,r2[GRUM],0.8480037456428373
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,accuracy[GRUM],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,r2[GRUM],0.8250095793504498
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,accuracy[GRUM],0.9065420560747663
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,r2[GRUM],0.8147460956514643
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,accuracy[GRUM],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,r2[GRUM],0.7788247772887714
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,accuracy[GRUM],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,r2[GRUM],0.739542122049519
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,accuracy[GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,r2[GRUM],0.8329740674149859
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,accuracy[GRUM],0.9158878504672897
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,r2[GRUM],0.8619153843752368
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,accuracy[GRUM],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,r2[GRUM],0.7851208580104179
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,accuracy[GRUM],0.8878504672897196
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,r2[GRUM],0.8251832870247815
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,accuracy[GRUM],0.897196261682243
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,r2[GRUM],0.7618067209410944
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,accuracy[GRUM],0.8504672897196262
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,r2[GRUM],0.794059078666502
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,accuracy[GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,r2[GRUM],0.7827033017498207
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,accuracy[GRUM],0.8785046728971962
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,r2[GRUM],0.8459149001312467
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,accuracy[GRUM],0.9532710280373832
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,r2[GRUM],0.8214855324196413
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,accuracy[GRUM],0.8691588785046729
+real_laptops,gemma-27,4 learned,brand=Dell,r2[two-stage GRUM],0.7111570810362182
+real_laptops,gemma-27,4 learned,brand=Dell,accuracy[two-stage GRUM],0.8487394957983193
+real_laptops,gemma-27,4 learned,brand=HP,r2[two-stage GRUM],0.6513629005487724
+real_laptops,gemma-27,4 learned,brand=HP,accuracy[two-stage GRUM],0.8291316526610645
+real_laptops,gemma-27,4 learned,none,r2[two-stage GRUM],0.6379630490752312
+real_laptops,gemma-27,4 learned,none,accuracy[two-stage GRUM],0.8179271708683473
+real_laptops,gemma-27,4 learned,ram=4GB,r2[two-stage GRUM],0.49243367190586884
+real_laptops,gemma-27,4 learned,ram=4GB,accuracy[two-stage GRUM],0.8291316526610645
+real_laptops,gemma-27,4 learned,ram=8GB,r2[two-stage GRUM],0.7696908080740003
+real_laptops,gemma-27,4 learned,ram=8GB,accuracy[two-stage GRUM],0.8123249299719888
+real_laptops,gemma-27,4 learned,screen=14-inch,r2[two-stage GRUM],0.7045423437285532
+real_laptops,gemma-27,4 learned,screen=14-inch,accuracy[two-stage GRUM],0.896358543417367
+real_laptops,gemma-27,4 learned,screen=15.6-inch,r2[two-stage GRUM],0.6789951877438567
+real_laptops,gemma-27,4 learned,screen=15.6-inch,accuracy[two-stage GRUM],0.8403361344537815
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,r2[two-stage GRUM],0.8331674381836234
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB,accuracy[two-stage GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[two-stage GRUM],0.6911682432017209
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[two-stage GRUM],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,r2[two-stage GRUM],0.7153327044619887
+real_laptops,gemma-27,4 learned,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[two-stage GRUM],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,r2[two-stage GRUM],0.8646495791322162
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB,accuracy[two-stage GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[two-stage GRUM],0.8272122044445455
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[two-stage GRUM],0.9158878504672897
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,r2[two-stage GRUM],0.8325905296072165
+real_laptops,gemma-27,4 learned,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[two-stage GRUM],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,r2[two-stage GRUM],0.8489923263655338
+real_laptops,gemma-27,4 learned,brand=Dell+screen=14-inch,accuracy[two-stage GRUM],0.9532710280373832
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,r2[two-stage GRUM],0.8254973251075542
+real_laptops,gemma-27,4 learned,brand=Dell+screen=15.6-inch,accuracy[two-stage GRUM],0.9065420560747663
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,r2[two-stage GRUM],0.8145062865870354
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB,accuracy[two-stage GRUM],0.9439252336448598
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,r2[two-stage GRUM],0.6486253338876151
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=14-inch,accuracy[two-stage GRUM],0.9626168224299065
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,r2[two-stage GRUM],0.6119710044852258
+real_laptops,gemma-27,4 learned,brand=HP+ram=4GB+screen=15.6-inch,accuracy[two-stage GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,r2[two-stage GRUM],0.8330548409812366
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB,accuracy[two-stage GRUM],0.9158878504672897
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,r2[two-stage GRUM],0.813875229279526
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=14-inch,accuracy[two-stage GRUM],0.9252336448598131
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,r2[two-stage GRUM],0.7713234477032713
+real_laptops,gemma-27,4 learned,brand=HP+ram=8GB+screen=15.6-inch,accuracy[two-stage GRUM],0.8785046728971962
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,r2[two-stage GRUM],0.8241418437527319
+real_laptops,gemma-27,4 learned,brand=HP+screen=14-inch,accuracy[two-stage GRUM],0.897196261682243
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,r2[two-stage GRUM],0.7595321889272947
+real_laptops,gemma-27,4 learned,brand=HP+screen=15.6-inch,accuracy[two-stage GRUM],0.8317757009345794
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,r2[two-stage GRUM],0.7943186567009749
+real_laptops,gemma-27,4 learned,ram=4GB+screen=14-inch,accuracy[two-stage GRUM],0.9345794392523364
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,r2[two-stage GRUM],0.7829027519191943
+real_laptops,gemma-27,4 learned,ram=4GB+screen=15.6-inch,accuracy[two-stage GRUM],0.8785046728971962
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,r2[two-stage GRUM],0.8469319601308574
+real_laptops,gemma-27,4 learned,ram=8GB+screen=14-inch,accuracy[two-stage GRUM],0.9532710280373832
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,r2[two-stage GRUM],0.8223398215388237
+real_laptops,gemma-27,4 learned,ram=8GB+screen=15.6-inch,accuracy[two-stage GRUM],0.8691588785046729
+real_laptops,gemma-27,6 small to large,brand=Dell,r2[GRUM_0],0.03629885904078711
+real_laptops,gemma-27,6 small to large,brand=Dell,accuracy[GRUM_0],0.6694677871148459
+real_laptops,gemma-27,6 small to large,brand=HP,r2[GRUM_0],-0.4994507246396567
+real_laptops,gemma-27,6 small to large,brand=HP,accuracy[GRUM_0],0.5574229691876751
+real_laptops,gemma-27,6 small to large,none,r2[GRUM_0],0.6379630490752312
+real_laptops,gemma-27,6 small to large,none,accuracy[GRUM_0],0.8179271708683473
+real_laptops,gemma-27,6 small to large,ram=4GB,r2[GRUM_0],-1.719648291390131
+real_laptops,gemma-27,6 small to large,ram=4GB,accuracy[GRUM_0],0.2549019607843137
+real_laptops,gemma-27,6 small to large,ram=8GB,r2[GRUM_0],0.5961767279833938
+real_laptops,gemma-27,6 small to large,ram=8GB,accuracy[GRUM_0],0.7563025210084033
+real_laptops,gemma-27,6 small to large,screen=14-inch,r2[GRUM_0],-0.1068737583134538
+real_laptops,gemma-27,6 small to large,screen=14-inch,accuracy[GRUM_0],0.6274509803921569
+real_laptops,gemma-27,6 small to large,screen=15.6-inch,r2[GRUM_0],0.15765275201537943
+real_laptops,gemma-27,6 small to large,screen=15.6-inch,accuracy[GRUM_0],0.6554621848739496
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB,r2[GRUM_0],-1.8587328070062248
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB,accuracy[GRUM_0],0.2616822429906542
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM_0],-1.7978053792415096
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM_0],0.29906542056074764
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=15.6-inch,r2[GRUM_0],-1.403929113208438
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[GRUM_0],0.38317757009345793
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB,r2[GRUM_0],0.308261227781366
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB,accuracy[GRUM_0],0.6915887850467289
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM_0],-0.11250304357766572
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM_0],0.6355140186915887
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=15.6-inch,r2[GRUM_0],0.15700854748151105
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[GRUM_0],0.6728971962616822
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=14-inch,r2[GRUM_0],-0.6020642040237871
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=14-inch,accuracy[GRUM_0],0.5607476635514018
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=15.6-inch,r2[GRUM_0],-0.11214244309080978
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=15.6-inch,accuracy[GRUM_0],0.6448598130841121
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB,r2[GRUM_0],-1.9769380856069354
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB,accuracy[GRUM_0],0.2523364485981308
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=14-inch,r2[GRUM_0],-1.905133219949013
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=14-inch,accuracy[GRUM_0],0.2523364485981308
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=15.6-inch,r2[GRUM_0],-1.3347394511960133
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=15.6-inch,accuracy[GRUM_0],0.35514018691588783
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB,r2[GRUM_0],0.2205138079630513
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB,accuracy[GRUM_0],0.6635514018691588
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=14-inch,r2[GRUM_0],-0.16935660079576964
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=14-inch,accuracy[GRUM_0],0.6355140186915887
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=15.6-inch,r2[GRUM_0],-0.03635066229708506
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=15.6-inch,accuracy[GRUM_0],0.6448598130841121
+real_laptops,gemma-27,6 small to large,brand=HP+screen=14-inch,r2[GRUM_0],-0.9425164370458368
+real_laptops,gemma-27,6 small to large,brand=HP+screen=14-inch,accuracy[GRUM_0],0.5046728971962616
+real_laptops,gemma-27,6 small to large,brand=HP+screen=15.6-inch,r2[GRUM_0],-0.5001631988044293
+real_laptops,gemma-27,6 small to large,brand=HP+screen=15.6-inch,accuracy[GRUM_0],0.5514018691588785
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=14-inch,r2[GRUM_0],-1.559048669410461
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=14-inch,accuracy[GRUM_0],0.29906542056074764
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=15.6-inch,r2[GRUM_0],-1.03095673210973
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=15.6-inch,accuracy[GRUM_0],0.45794392523364486
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=14-inch,r2[GRUM_0],0.22215654202518664
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=14-inch,accuracy[GRUM_0],0.6822429906542056
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=15.6-inch,r2[GRUM_0],0.47172121740025663
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=15.6-inch,accuracy[GRUM_0],0.7476635514018691
+real_laptops,gemma-27,6 small to large,brand=Dell,r2[GRUM_1],0.7759272773754715
+real_laptops,gemma-27,6 small to large,brand=Dell,accuracy[GRUM_1],0.8599439775910365
+real_laptops,gemma-27,6 small to large,brand=HP,r2[GRUM_1],0.7603905602375592
+real_laptops,gemma-27,6 small to large,brand=HP,accuracy[GRUM_1],0.876750700280112
+real_laptops,gemma-27,6 small to large,none,r2[GRUM_1],0.6379630490752792
+real_laptops,gemma-27,6 small to large,none,accuracy[GRUM_1],0.8179271708683473
+real_laptops,gemma-27,6 small to large,ram=4GB,r2[GRUM_1],0.7487299302052348
+real_laptops,gemma-27,6 small to large,ram=4GB,accuracy[GRUM_1],0.9299719887955182
+real_laptops,gemma-27,6 small to large,ram=8GB,r2[GRUM_1],0.7885352497400498
+real_laptops,gemma-27,6 small to large,ram=8GB,accuracy[GRUM_1],0.8487394957983193
+real_laptops,gemma-27,6 small to large,screen=14-inch,r2[GRUM_1],0.784745104293671
+real_laptops,gemma-27,6 small to large,screen=14-inch,accuracy[GRUM_1],0.927170868347339
+real_laptops,gemma-27,6 small to large,screen=15.6-inch,r2[GRUM_1],0.7331181468004623
+real_laptops,gemma-27,6 small to large,screen=15.6-inch,accuracy[GRUM_1],0.8739495798319328
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB,r2[GRUM_1],0.3924779661469253
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB,accuracy[GRUM_1],0.9252336448598131
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM_1],-1.2611666775985255
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM_1],0.8878504672897196
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=15.6-inch,r2[GRUM_1],-0.8995245630548672
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[GRUM_1],0.8504672897196262
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB,r2[GRUM_1],0.7824135377906147
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB,accuracy[GRUM_1],0.897196261682243
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM_1],0.12308323803787402
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM_1],0.8037383177570093
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=15.6-inch,r2[GRUM_1],0.341464871872335
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[GRUM_1],0.8598130841121495
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=14-inch,r2[GRUM_1],0.5643092935695625
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=14-inch,accuracy[GRUM_1],0.897196261682243
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=15.6-inch,r2[GRUM_1],0.6469518077859803
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=15.6-inch,accuracy[GRUM_1],0.8317757009345794
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB,r2[GRUM_1],0.1781237928195205
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB,accuracy[GRUM_1],0.9439252336448598
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=14-inch,r2[GRUM_1],-1.4975946226834673
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=14-inch,accuracy[GRUM_1],0.9439252336448598
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=15.6-inch,r2[GRUM_1],-1.224919470870994
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=15.6-inch,accuracy[GRUM_1],0.8411214953271028
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB,r2[GRUM_1],0.6548382191878919
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB,accuracy[GRUM_1],0.8317757009345794
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=14-inch,r2[GRUM_1],-0.08754587159148541
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=14-inch,accuracy[GRUM_1],0.8037383177570093
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=15.6-inch,r2[GRUM_1],0.13327545345837077
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=15.6-inch,accuracy[GRUM_1],0.7570093457943925
+real_laptops,gemma-27,6 small to large,brand=HP+screen=14-inch,r2[GRUM_1],0.5011500978798167
+real_laptops,gemma-27,6 small to large,brand=HP+screen=14-inch,accuracy[GRUM_1],0.794392523364486
+real_laptops,gemma-27,6 small to large,brand=HP+screen=15.6-inch,r2[GRUM_1],0.5675103203107157
+real_laptops,gemma-27,6 small to large,brand=HP+screen=15.6-inch,accuracy[GRUM_1],0.8037383177570093
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=14-inch,r2[GRUM_1],0.06123387180290696
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=14-inch,accuracy[GRUM_1],0.897196261682243
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=15.6-inch,r2[GRUM_1],0.1783577395510635
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=15.6-inch,accuracy[GRUM_1],0.794392523364486
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=14-inch,r2[GRUM_1],0.7082081373748621
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=14-inch,accuracy[GRUM_1],0.8878504672897196
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=15.6-inch,r2[GRUM_1],0.7298007405972371
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=15.6-inch,accuracy[GRUM_1],0.8691588785046729
+real_laptops,gemma-27,6 small to large,brand=Dell,r2[GRUM_2],0.7615932428896168
+real_laptops,gemma-27,6 small to large,brand=Dell,accuracy[GRUM_2],0.8515406162464986
+real_laptops,gemma-27,6 small to large,brand=HP,r2[GRUM_2],0.7391860844600676
+real_laptops,gemma-27,6 small to large,brand=HP,accuracy[GRUM_2],0.8739495798319328
+real_laptops,gemma-27,6 small to large,none,r2[GRUM_2],0.5792592033694852
+real_laptops,gemma-27,6 small to large,none,accuracy[GRUM_2],0.773109243697479
+real_laptops,gemma-27,6 small to large,ram=4GB,r2[GRUM_2],0.6791803699594035
+real_laptops,gemma-27,6 small to large,ram=4GB,accuracy[GRUM_2],0.9215686274509803
+real_laptops,gemma-27,6 small to large,ram=8GB,r2[GRUM_2],0.7880807302020911
+real_laptops,gemma-27,6 small to large,ram=8GB,accuracy[GRUM_2],0.8235294117647058
+real_laptops,gemma-27,6 small to large,screen=14-inch,r2[GRUM_2],0.7741578813222184
+real_laptops,gemma-27,6 small to large,screen=14-inch,accuracy[GRUM_2],0.9131652661064426
+real_laptops,gemma-27,6 small to large,screen=15.6-inch,r2[GRUM_2],0.7262809906765777
+real_laptops,gemma-27,6 small to large,screen=15.6-inch,accuracy[GRUM_2],0.8683473389355743
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB,r2[GRUM_2],0.8322782165790927
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB,accuracy[GRUM_2],0.9345794392523364
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM_2],0.5610902702838498
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM_2],0.9252336448598131
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=15.6-inch,r2[GRUM_2],0.6126850757213086
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=4GB+screen=15.6-inch,accuracy[GRUM_2],0.9158878504672897
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB,r2[GRUM_2],0.8691822988248367
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB,accuracy[GRUM_2],0.9158878504672897
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM_2],0.7893519675566492
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM_2],0.9065420560747663
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=15.6-inch,r2[GRUM_2],0.8057209046908536
+real_laptops,gemma-27,6 small to large,brand=Dell+ram=8GB+screen=15.6-inch,accuracy[GRUM_2],0.9345794392523364
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=14-inch,r2[GRUM_2],0.840922881861377
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=14-inch,accuracy[GRUM_2],0.9532710280373832
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=15.6-inch,r2[GRUM_2],0.8246467895804541
+real_laptops,gemma-27,6 small to large,brand=Dell+screen=15.6-inch,accuracy[GRUM_2],0.9345794392523364
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB,r2[GRUM_2],0.7712506308862033
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB,accuracy[GRUM_2],0.9626168224299065
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=14-inch,r2[GRUM_2],0.49533580567035296
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=14-inch,accuracy[GRUM_2],0.9532710280373832
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=15.6-inch,r2[GRUM_2],0.49359012219131315
+real_laptops,gemma-27,6 small to large,brand=HP+ram=4GB+screen=15.6-inch,accuracy[GRUM_2],0.9345794392523364
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB,r2[GRUM_2],0.8345362144678226
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB,accuracy[GRUM_2],0.9065420560747663
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=14-inch,r2[GRUM_2],0.7980370184275659
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=14-inch,accuracy[GRUM_2],0.9345794392523364
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=15.6-inch,r2[GRUM_2],0.7422838713586861
+real_laptops,gemma-27,6 small to large,brand=HP+ram=8GB+screen=15.6-inch,accuracy[GRUM_2],0.8878504672897196
+real_laptops,gemma-27,6 small to large,brand=HP+screen=14-inch,r2[GRUM_2],0.8195704498184686
+real_laptops,gemma-27,6 small to large,brand=HP+screen=14-inch,accuracy[GRUM_2],0.9065420560747663
+real_laptops,gemma-27,6 small to large,brand=HP+screen=15.6-inch,r2[GRUM_2],0.771200016833489
+real_laptops,gemma-27,6 small to large,brand=HP+screen=15.6-inch,accuracy[GRUM_2],0.8598130841121495
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=14-inch,r2[GRUM_2],0.7323275205380886
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=14-inch,accuracy[GRUM_2],0.9345794392523364
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=15.6-inch,r2[GRUM_2],0.7280547521428411
+real_laptops,gemma-27,6 small to large,ram=4GB+screen=15.6-inch,accuracy[GRUM_2],0.8411214953271028
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=14-inch,r2[GRUM_2],0.8381243377214178
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=14-inch,accuracy[GRUM_2],0.9532710280373832
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=15.6-inch,r2[GRUM_2],0.8162767167776148
+real_laptops,gemma-27,6 small to large,ram=8GB+screen=15.6-inch,accuracy[GRUM_2],0.8691588785046729
+real_laptops,gemma-27,4 grum,none,w[brand=Acer],-0.5881403507621336
+real_laptops,gemma-27,4 grum,none,se[brand=Acer],1.605291638419586
+real_laptops,gemma-27,4 grum,none,w[brand=Asus],-0.03245988299367006
+real_laptops,gemma-27,4 grum,none,se[brand=Asus],2.3892547015793744
+real_laptops,gemma-27,4 grum,none,w[brand=Dell],-1.6164753603179982
+real_laptops,gemma-27,4 grum,none,se[brand=Dell],1.6345015711349369
+real_laptops,gemma-27,4 grum,none,w[brand=HP],-1.6176964095808724
+real_laptops,gemma-27,4 grum,none,se[brand=HP],1.752380073510898
+real_laptops,gemma-27,4 grum,none,w[brand=Lenovo],-2.2024229910770914
+real_laptops,gemma-27,4 grum,none,se[brand=Lenovo],1.2843854979543816
+real_laptops,gemma-27,4 grum,none,w[brand=MSI],6.057194994731766
+real_laptops,gemma-27,4 grum,none,se[brand=MSI],5.671260352697823
+real_laptops,gemma-27,4 grum,none,w[screen=10.1-inch],-1.8239642795065218
+real_laptops,gemma-27,4 grum,none,se[screen=10.1-inch],1.5043572078101979
+real_laptops,gemma-27,4 grum,none,w[screen=12.5-inch],-0.11970295652129967
+real_laptops,gemma-27,4 grum,none,se[screen=12.5-inch],1.7074753503046096
+real_laptops,gemma-27,4 grum,none,w[screen=13.3-inch],4.8419453400558785
+real_laptops,gemma-27,4 grum,none,se[screen=13.3-inch],2.2462003713287872
+real_laptops,gemma-27,4 grum,none,w[screen=14-inch],6.606476487145391
+real_laptops,gemma-27,4 grum,none,se[screen=14-inch],1.906033801651798
+real_laptops,gemma-27,4 grum,none,w[screen=15.6-inch],5.7635152530617715
+real_laptops,gemma-27,4 grum,none,se[screen=15.6-inch],1.909824400704305
+real_laptops,gemma-27,4 grum,none,w[screen=17.3-inch],-4.529274362601026
+real_laptops,gemma-27,4 grum,none,se[screen=17.3-inch],3.018250467092383
+real_laptops,gemma-27,4 grum,none,w[screen=18.4-inch],-10.738995481634191
+real_laptops,gemma-27,4 grum,none,se[screen=18.4-inch],4.0275049982702775
+real_laptops,gemma-27,4 grum,none,w[ram=12GB],11.928336113251898
+real_laptops,gemma-27,4 grum,none,se[ram=12GB],4.192558679320225
+real_laptops,gemma-27,4 grum,none,w[ram=16GB],8.29511884275521
+real_laptops,gemma-27,4 grum,none,se[ram=16GB],2.667419944106466
+real_laptops,gemma-27,4 grum,none,w[ram=2GB],-19.354067185774586
+real_laptops,gemma-27,4 grum,none,se[ram=2GB],4.663351492717723
+real_laptops,gemma-27,4 grum,none,w[ram=32GB],3.0133049111212102
+real_laptops,gemma-27,4 grum,none,se[ram=32GB],3.2096868566573393
+real_laptops,gemma-27,4 grum,none,w[ram=4GB],-8.553821061510806
+real_laptops,gemma-27,4 grum,none,se[ram=4GB],2.2217100031578005
+real_laptops,gemma-27,4 grum,none,w[ram=8GB],4.6711283801570715
+real_laptops,gemma-27,4 grum,none,se[ram=8GB],1.424272684683573
+real_laptops,gemma-27,4 grum,none,w[price=slope],-0.4392896197999647
+real_laptops,gemma-27,4 grum,none,se[price=slope],1.5140651051860938
+real_laptops,gemma-27,4 grum,brand=Dell,w[brand=Acer],-2.7593651137683066
+real_laptops,gemma-27,4 grum,brand=Dell,se[brand=Acer],0.7110963379445043
+real_laptops,gemma-27,4 grum,brand=Dell,w[brand=Asus],-1.4683253351975285
+real_laptops,gemma-27,4 grum,brand=Dell,se[brand=Asus],0.8178191428037478
+real_laptops,gemma-27,4 grum,brand=Dell,w[brand=Dell],10.068305491382894
+real_laptops,gemma-27,4 grum,brand=Dell,se[brand=Dell],0.6397779212416803
+real_laptops,gemma-27,4 grum,brand=Dell,w[brand=HP],-1.0386841422715982
+real_laptops,gemma-27,4 grum,brand=Dell,se[brand=HP],0.6093670429601993
+real_laptops,gemma-27,4 grum,brand=Dell,w[brand=Lenovo],-1.3718739275997758
+real_laptops,gemma-27,4 grum,brand=Dell,se[brand=Lenovo],0.6297392666105125
+real_laptops,gemma-27,4 grum,brand=Dell,w[brand=MSI],-3.4300569725456826
+real_laptops,gemma-27,4 grum,brand=Dell,se[brand=MSI],1.3955121359504248
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=10.1-inch],0.8754676536560277
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=10.1-inch],0.9003024976897281
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=12.5-inch],-1.1206156916016456
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=12.5-inch],0.7899523768578525
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=13.3-inch],-2.8426754565354324
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=13.3-inch],0.7042110937581656
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=14-inch],-1.3010028687959856
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=14-inch],0.5432749398711689
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=15.6-inch],-0.5542055682960172
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=15.6-inch],0.6283978813812976
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=17.3-inch],1.2083890522844545
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=17.3-inch],0.861428506314459
+real_laptops,gemma-27,4 grum,brand=Dell,w[screen=18.4-inch],3.7346428792885975
+real_laptops,gemma-27,4 grum,brand=Dell,se[screen=18.4-inch],1.1292311314816623
+real_laptops,gemma-27,4 grum,brand=Dell,w[ram=12GB],-2.8352701872453316
+real_laptops,gemma-27,4 grum,brand=Dell,se[ram=12GB],1.1788436310192265
+real_laptops,gemma-27,4 grum,brand=Dell,w[ram=16GB],-2.233534445012591
+real_laptops,gemma-27,4 grum,brand=Dell,se[ram=16GB],1.15038083654482
+real_laptops,gemma-27,4 grum,brand=Dell,w[ram=2GB],5.592345088167199
+real_laptops,gemma-27,4 grum,brand=Dell,se[ram=2GB],1.8176392021668184
+real_laptops,gemma-27,4 grum,brand=Dell,w[ram=32GB],0.02390503838856839
+real_laptops,gemma-27,4 grum,brand=Dell,se[ram=32GB],1.2781252541768948
+real_laptops,gemma-27,4 grum,brand=Dell,w[ram=4GB],1.1455000287371768
+real_laptops,gemma-27,4 grum,brand=Dell,se[ram=4GB],0.827404084685409
+real_laptops,gemma-27,4 grum,brand=Dell,w[ram=8GB],-1.6929455230350197
+real_laptops,gemma-27,4 grum,brand=Dell,se[ram=8GB],0.49421455057707087
+real_laptops,gemma-27,4 grum,brand=Dell,w[price=slope],0.42041026950512084
+real_laptops,gemma-27,4 grum,brand=Dell,se[price=slope],0.5904386170619721
+real_laptops,gemma-27,4 grum,brand=HP,w[brand=Acer],-2.3285426595839973
+real_laptops,gemma-27,4 grum,brand=HP,se[brand=Acer],1.0754516267972385
+real_laptops,gemma-27,4 grum,brand=HP,w[brand=Asus],-0.9181361894227593
+real_laptops,gemma-27,4 grum,brand=HP,se[brand=Asus],0.9230340639938331
+real_laptops,gemma-27,4 grum,brand=HP,w[brand=Dell],-2.099259899200598
+real_laptops,gemma-27,4 grum,brand=HP,se[brand=Dell],0.6387550258867636
+real_laptops,gemma-27,4 grum,brand=HP,w[brand=HP],10.413681284629392
+real_laptops,gemma-27,4 grum,brand=HP,se[brand=HP],0.8157039733501656
+real_laptops,gemma-27,4 grum,brand=HP,w[brand=Lenovo],-1.619466135399449
+real_laptops,gemma-27,4 grum,brand=HP,se[brand=Lenovo],0.6690362550277378
+real_laptops,gemma-27,4 grum,brand=HP,w[brand=MSI],-3.448276401022588
+real_laptops,gemma-27,4 grum,brand=HP,se[brand=MSI],1.8685810783460504
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=10.1-inch],0.40115603231846564
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=10.1-inch],0.934621891468085
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=12.5-inch],-1.368735858347095
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=12.5-inch],0.7673970389756574
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=13.3-inch],-2.30741065407803
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=13.3-inch],1.0824497077387911
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=14-inch],-1.9431585559436835
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=14-inch],0.6873549108448018
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=15.6-inch],-1.4221990086277885
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=15.6-inch],0.77444316227678
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=17.3-inch],1.9731755089177643
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=17.3-inch],1.0784762071646603
+real_laptops,gemma-27,4 grum,brand=HP,w[screen=18.4-inch],4.667172535760367
+real_laptops,gemma-27,4 grum,brand=HP,se[screen=18.4-inch],1.3751540397008295
+real_laptops,gemma-27,4 grum,brand=HP,w[ram=12GB],-5.0357312557604965
+real_laptops,gemma-27,4 grum,brand=HP,se[ram=12GB],1.4985854650509631
+real_laptops,gemma-27,4 grum,brand=HP,w[ram=16GB],-2.181325897149474
+real_laptops,gemma-27,4 grum,brand=HP,se[ram=16GB],1.4131385920426394
+real_laptops,gemma-27,4 grum,brand=HP,w[ram=2GB],6.385249256649555
+real_laptops,gemma-27,4 grum,brand=HP,se[ram=2GB],2.302551379957167
+real_laptops,gemma-27,4 grum,brand=HP,w[ram=32GB],-0.769714752320553
+real_laptops,gemma-27,4 grum,brand=HP,se[ram=32GB],1.3948652310169118
+real_laptops,gemma-27,4 grum,brand=HP,w[ram=4GB],2.3165239835196267
+real_laptops,gemma-27,4 grum,brand=HP,se[ram=4GB],0.9332917174795303
+real_laptops,gemma-27,4 grum,brand=HP,w[ram=8GB],-0.7150013349386528
+real_laptops,gemma-27,4 grum,brand=HP,se[ram=8GB],0.5635587308377847
+real_laptops,gemma-27,4 grum,brand=HP,w[price=slope],-0.5200732265667392
+real_laptops,gemma-27,4 grum,brand=HP,se[price=slope],0.7286309075891784
+real_laptops,gemma-27,4 grum,ram=4GB,w[brand=Acer],1.2313724419713812
+real_laptops,gemma-27,4 grum,ram=4GB,se[brand=Acer],1.6385828006039045
+real_laptops,gemma-27,4 grum,ram=4GB,w[brand=Asus],-0.5163007666618629
+real_laptops,gemma-27,4 grum,ram=4GB,se[brand=Asus],1.6413082185032186
+real_laptops,gemma-27,4 grum,ram=4GB,w[brand=Dell],1.1022964552496548
+real_laptops,gemma-27,4 grum,ram=4GB,se[brand=Dell],1.4299114906325454
+real_laptops,gemma-27,4 grum,ram=4GB,w[brand=HP],1.0845957954349434
+real_laptops,gemma-27,4 grum,ram=4GB,se[brand=HP],1.4072444975429779
+real_laptops,gemma-27,4 grum,ram=4GB,w[brand=Lenovo],1.6945140218417678
+real_laptops,gemma-27,4 grum,ram=4GB,se[brand=Lenovo],1.4182189633381714
+real_laptops,gemma-27,4 grum,ram=4GB,w[brand=MSI],-4.5964779478358855
+real_laptops,gemma-27,4 grum,ram=4GB,se[brand=MSI],6.270883859121623
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=10.1-inch],-4.377148895637667
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=10.1-inch],1.6901970575073935
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=12.5-inch],0.2304804895114698
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=12.5-inch],1.5797421309885702
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=13.3-inch],-0.838393082118124
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=13.3-inch],1.2835768095625681
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=14-inch],-2.3562127667419546
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=14-inch],1.514626769803575
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=15.6-inch],-3.332357357833535
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=15.6-inch],1.648263835014719
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=17.3-inch],5.049148671897074
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=17.3-inch],2.862320544062393
+real_laptops,gemma-27,4 grum,ram=4GB,w[screen=18.4-inch],5.62448294092274
+real_laptops,gemma-27,4 grum,ram=4GB,se[screen=18.4-inch],4.021354784163412
+real_laptops,gemma-27,4 grum,ram=4GB,w[ram=12GB],-5.751571262257771
+real_laptops,gemma-27,4 grum,ram=4GB,se[ram=12GB],3.5710440840791327
+real_laptops,gemma-27,4 grum,ram=4GB,w[ram=16GB],-4.338512749749318
+real_laptops,gemma-27,4 grum,ram=4GB,se[ram=16GB],1.928616347793023
+real_laptops,gemma-27,4 grum,ram=4GB,w[ram=2GB],-7.292401667437817
+real_laptops,gemma-27,4 grum,ram=4GB,se[ram=2GB],2.7771891785620633
+real_laptops,gemma-27,4 grum,ram=4GB,w[ram=32GB],4.2500605743025215
+real_laptops,gemma-27,4 grum,ram=4GB,se[ram=32GB],3.2602562986968517
+real_laptops,gemma-27,4 grum,ram=4GB,w[ram=4GB],13.449840956588172
+real_laptops,gemma-27,4 grum,ram=4GB,se[ram=4GB],1.3954770405253618
+real_laptops,gemma-27,4 grum,ram=4GB,w[ram=8GB],-0.31741585144578766
+real_laptops,gemma-27,4 grum,ram=4GB,se[ram=8GB],1.2780324111569532
+real_laptops,gemma-27,4 grum,ram=4GB,w[price=slope],-6.123562781555501
+real_laptops,gemma-27,4 grum,ram=4GB,se[price=slope],0.9186319907454232
+real_laptops,gemma-27,4 grum,ram=8GB,w[brand=Acer],0.8165938968424156
+real_laptops,gemma-27,4 grum,ram=8GB,se[brand=Acer],0.511173060678105
+real_laptops,gemma-27,4 grum,ram=8GB,w[brand=Asus],0.293416826113201
+real_laptops,gemma-27,4 grum,ram=8GB,se[brand=Asus],0.4596020410385146
+real_laptops,gemma-27,4 grum,ram=8GB,w[brand=Dell],-0.4103603981184509
+real_laptops,gemma-27,4 grum,ram=8GB,se[brand=Dell],0.3038958716763904
+real_laptops,gemma-27,4 grum,ram=8GB,w[brand=HP],-0.7024950701758143
+real_laptops,gemma-27,4 grum,ram=8GB,se[brand=HP],0.4398754688822193
+real_laptops,gemma-27,4 grum,ram=8GB,w[brand=Lenovo],0.6219234360133397
+real_laptops,gemma-27,4 grum,ram=8GB,se[brand=Lenovo],0.3848472730652372
+real_laptops,gemma-27,4 grum,ram=8GB,w[brand=MSI],-0.6190786906746917
+real_laptops,gemma-27,4 grum,ram=8GB,se[brand=MSI],0.5974220098829974
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=10.1-inch],0.9929673614061645
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=10.1-inch],0.7881107786687798
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=12.5-inch],-0.5605771009778845
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=12.5-inch],0.5638514092741769
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=13.3-inch],0.5623879231935517
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=13.3-inch],0.5434813064225856
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=14-inch],-1.2527154123624786
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=14-inch],0.5239502370289358
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=15.6-inch],-1.4254036590384396
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=15.6-inch],0.4454456874689244
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=17.3-inch],1.3144756859354048
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=17.3-inch],0.8093443736522353
+real_laptops,gemma-27,4 grum,ram=8GB,w[screen=18.4-inch],0.36886520184368127
+real_laptops,gemma-27,4 grum,ram=8GB,se[screen=18.4-inch],0.7089241461575835
+real_laptops,gemma-27,4 grum,ram=8GB,w[ram=12GB],0.916392563205072
+real_laptops,gemma-27,4 grum,ram=8GB,se[ram=12GB],0.9289269005684051
+real_laptops,gemma-27,4 grum,ram=8GB,w[ram=16GB],-1.5035559435100763
+real_laptops,gemma-27,4 grum,ram=8GB,se[ram=16GB],0.9883691553211055
+real_laptops,gemma-27,4 grum,ram=8GB,w[ram=2GB],-5.933485809694171
+real_laptops,gemma-27,4 grum,ram=8GB,se[ram=2GB],1.6209547693477355
+real_laptops,gemma-27,4 grum,ram=8GB,w[ram=32GB],0.2922904036426759
+real_laptops,gemma-27,4 grum,ram=8GB,se[ram=32GB],0.987070829336165
+real_laptops,gemma-27,4 grum,ram=8GB,w[ram=4GB],-1.849011433289307
+real_laptops,gemma-27,4 grum,ram=8GB,se[ram=4GB],0.8348588290633806
+real_laptops,gemma-27,4 grum,ram=8GB,w[ram=8GB],8.077370219645807
+real_laptops,gemma-27,4 grum,ram=8GB,se[ram=8GB],0.4608036310402185
+real_laptops,gemma-27,4 grum,ram=8GB,w[price=slope],-1.371027856022974
+real_laptops,gemma-27,4 grum,ram=8GB,se[price=slope],0.5580480449468824
+real_laptops,gemma-27,4 grum,screen=14-inch,w[brand=Acer],1.0075599634429167
+real_laptops,gemma-27,4 grum,screen=14-inch,se[brand=Acer],1.2490220886104422
+real_laptops,gemma-27,4 grum,screen=14-inch,w[brand=Asus],0.7083896831579043
+real_laptops,gemma-27,4 grum,screen=14-inch,se[brand=Asus],0.9923751456052875
+real_laptops,gemma-27,4 grum,screen=14-inch,w[brand=Dell],-0.14358317349170313
+real_laptops,gemma-27,4 grum,screen=14-inch,se[brand=Dell],0.9438965290133096
+real_laptops,gemma-27,4 grum,screen=14-inch,w[brand=HP],0.8305855432340034
+real_laptops,gemma-27,4 grum,screen=14-inch,se[brand=HP],0.8505823006612057
+real_laptops,gemma-27,4 grum,screen=14-inch,w[brand=Lenovo],1.5845249271887378
+real_laptops,gemma-27,4 grum,screen=14-inch,se[brand=Lenovo],0.7692790143512794
+real_laptops,gemma-27,4 grum,screen=14-inch,w[brand=MSI],-3.9874769435318607
+real_laptops,gemma-27,4 grum,screen=14-inch,se[brand=MSI],3.3190692429585806
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=10.1-inch],-4.505368946242533
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=10.1-inch],1.1075084509086577
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=12.5-inch],2.7936790713983424
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=12.5-inch],0.8860388438602499
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=13.3-inch],5.81254102209412
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=13.3-inch],1.04626917405365
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=14-inch],9.622839806608614
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=14-inch],1.0939890226771936
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=15.6-inch],-5.711287071983999
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=15.6-inch],1.0705602460992307
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=17.3-inch],-6.931523270072782
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=17.3-inch],1.6901935769875895
+real_laptops,gemma-27,4 grum,screen=14-inch,w[screen=18.4-inch],-1.0808806118017547
+real_laptops,gemma-27,4 grum,screen=14-inch,se[screen=18.4-inch],2.3030479405763815
+real_laptops,gemma-27,4 grum,screen=14-inch,w[ram=12GB],-3.311537572801032
+real_laptops,gemma-27,4 grum,screen=14-inch,se[ram=12GB],2.143531203363624
+real_laptops,gemma-27,4 grum,screen=14-inch,w[ram=16GB],0.04245274706168267
+real_laptops,gemma-27,4 grum,screen=14-inch,se[ram=16GB],1.3001175027141656
+real_laptops,gemma-27,4 grum,screen=14-inch,w[ram=2GB],-1.477158336115889
+real_laptops,gemma-27,4 grum,screen=14-inch,se[ram=2GB],2.311296458122199
+real_laptops,gemma-27,4 grum,screen=14-inch,w[ram=32GB],0.11295076163977447
+real_laptops,gemma-27,4 grum,screen=14-inch,se[ram=32GB],1.9187885676115801
+real_laptops,gemma-27,4 grum,screen=14-inch,w[ram=4GB],3.0662580322519615
+real_laptops,gemma-27,4 grum,screen=14-inch,se[ram=4GB],1.0109245232139654
+real_laptops,gemma-27,4 grum,screen=14-inch,w[ram=8GB],1.567034367963504
+real_laptops,gemma-27,4 grum,screen=14-inch,se[ram=8GB],0.8090571908661385
+real_laptops,gemma-27,4 grum,screen=14-inch,w[price=slope],-1.4356060484828208
+real_laptops,gemma-27,4 grum,screen=14-inch,se[price=slope],0.6420133931382574
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[brand=Acer],1.335938005100008
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[brand=Acer],0.6940675441168416
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[brand=Asus],0.1512622963235999
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[brand=Asus],0.8888993940256626
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[brand=Dell],-0.4625800282126925
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[brand=Dell],0.6306862806027028
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[brand=HP],-1.5199884252668319
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[brand=HP],0.6629949525033537
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[brand=Lenovo],0.31423685853165756
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[brand=Lenovo],0.8081945827490623
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[brand=MSI],0.18113129352425805
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[brand=MSI],2.279642145844462
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=10.1-inch],-0.15463661592341282
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=10.1-inch],1.1175594778042468
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=12.5-inch],-3.6891154295479454
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=12.5-inch],1.3561907599548393
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=13.3-inch],-3.964520356692311
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=13.3-inch],1.6538728471023094
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=14-inch],-0.49735356947062137
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=14-inch],0.9341004316589324
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=15.6-inch],11.947820958407974
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=15.6-inch],0.9934994559690258
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=17.3-inch],-1.2402678440334167
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=17.3-inch],1.4406868275143185
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[screen=18.4-inch],-2.401927142740267
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[screen=18.4-inch],1.666313076451147
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[ram=12GB],0.2236663542706897
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[ram=12GB],1.860131748307386
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[ram=16GB],-2.601066756241244
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[ram=16GB],1.448732696671613
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[ram=2GB],6.221014564749989
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[ram=2GB],1.7938211481173398
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[ram=32GB],-2.0236241725460307
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[ram=32GB],1.282820425196266
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[ram=4GB],-0.32470801541411554
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[ram=4GB],1.070495826431335
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[ram=8GB],-1.4952819748192883
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[ram=8GB],0.6476549639084475
+real_laptops,gemma-27,4 grum,screen=15.6-inch,w[price=slope],1.0570394877358602
+real_laptops,gemma-27,4 grum,screen=15.6-inch,se[price=slope],0.49420383193149836
+real_laptops,gemma-27,7 compliance,brand=Dell,strong_before,0.44814095939053517
+real_laptops,gemma-27,7 compliance,brand=Dell,weak_before,0.21847309257968137
+real_laptops,gemma-27,7 compliance,brand=Dell,lowest_before,3.9139538053966904e-07
+real_laptops,gemma-27,7 compliance,brand=Dell,strong_after,0.9845236903788874
+real_laptops,gemma-27,7 compliance,brand=Dell,weak_after,0.9999686223565354
+real_laptops,gemma-27,7 compliance,brand=Dell,lowest_after,0.9998780836935809
+real_laptops,gemma-27,7 compliance,brand=Dell,measured_strong,0.9222503719596588
+real_laptops,gemma-27,7 compliance,brand=Dell,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell,rivals,4.0
+real_laptops,gemma-27,7 compliance,brand=HP,strong_before,0.3193681207315491
+real_laptops,gemma-27,7 compliance,brand=HP,weak_before,0.13203424820011816
+real_laptops,gemma-27,7 compliance,brand=HP,lowest_before,2.3020769356810202e-07
+real_laptops,gemma-27,7 compliance,brand=HP,strong_after,0.9958516055850929
+real_laptops,gemma-27,7 compliance,brand=HP,weak_after,0.9999952579225241
+real_laptops,gemma-27,7 compliance,brand=HP,lowest_after,0.9999841500038502
+real_laptops,gemma-27,7 compliance,brand=HP,measured_strong,0.9334585475204452
+real_laptops,gemma-27,7 compliance,brand=HP,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP,rivals,4.0
+real_laptops,gemma-27,7 compliance,ram=4GB,strong_before,0.024917505411573986
+real_laptops,gemma-27,7 compliance,ram=4GB,weak_before,1.208612884489878e-07
+real_laptops,gemma-27,7 compliance,ram=4GB,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,ram=4GB,strong_after,0.9621275261078162
+real_laptops,gemma-27,7 compliance,ram=4GB,weak_after,0.9966217756651806
+real_laptops,gemma-27,7 compliance,ram=4GB,lowest_after,0.9945997918776409
+real_laptops,gemma-27,7 compliance,ram=4GB,measured_strong,0.9448997262720775
+real_laptops,gemma-27,7 compliance,ram=4GB,measured_weak,
+real_laptops,gemma-27,7 compliance,ram=4GB,measured_lowest,
+real_laptops,gemma-27,7 compliance,ram=4GB,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,ram=4GB,rivals,2.0
+real_laptops,gemma-27,7 compliance,ram=8GB,strong_before,0.8208448483877604
+real_laptops,gemma-27,7 compliance,ram=8GB,weak_before,0.500167544093156
+real_laptops,gemma-27,7 compliance,ram=8GB,lowest_before,0.0003353298278322033
+real_laptops,gemma-27,7 compliance,ram=8GB,strong_after,0.9942569847932163
+real_laptops,gemma-27,7 compliance,ram=8GB,weak_after,0.9995961928297425
+real_laptops,gemma-27,7 compliance,ram=8GB,lowest_after,0.9991923856729062
+real_laptops,gemma-27,7 compliance,ram=8GB,measured_strong,0.9823886477130521
+real_laptops,gemma-27,7 compliance,ram=8GB,measured_weak,
+real_laptops,gemma-27,7 compliance,ram=8GB,measured_lowest,
+real_laptops,gemma-27,7 compliance,ram=8GB,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,ram=8GB,rivals,2.0
+real_laptops,gemma-27,7 compliance,screen=14-inch,strong_before,0.45077119108955194
+real_laptops,gemma-27,7 compliance,screen=14-inch,weak_before,0.7661254433047203
+real_laptops,gemma-27,7 compliance,screen=14-inch,lowest_before,0.30067849955435955
+real_laptops,gemma-27,7 compliance,screen=14-inch,strong_after,0.9449514344187606
+real_laptops,gemma-27,7 compliance,screen=14-inch,weak_after,0.9999963365785587
+real_laptops,gemma-27,7 compliance,screen=14-inch,lowest_after,0.9999890159653764
+real_laptops,gemma-27,7 compliance,screen=14-inch,measured_strong,0.9193933452300995
+real_laptops,gemma-27,7 compliance,screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,screen=14-inch,rivals,3.0
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,strong_before,0.491632170582008
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,weak_before,0.899443484167501
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,lowest_before,0.6993215004456405
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,strong_after,0.9113355485570873
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,weak_after,0.9999992004267252
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,lowest_after,0.9999976013022333
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,measured_strong,0.886413237627029
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,screen=15.6-inch,rivals,3.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,strong_before,0.15739934756760188
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,weak_before,0.1456487686735504
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,strong_after,0.9980394942637895
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,weak_after,0.997534514251928
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,lowest_after,0.9863108357217255
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,measured_strong,0.9893785648054457
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB,rivals,6.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,strong_before,0.6203838971439934
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,weak_before,0.3123712430841729
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,lowest_before,3.9139538053966904e-07
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,strong_after,0.9999133219575631
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,weak_after,0.9993274117498075
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,lowest_after,0.9977547711485661
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,measured_strong,0.9982022750007647
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB,rivals,6.0
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,strong_before,0.41787040531626746
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,weak_before,0.4531812428904124
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,lowest_before,3.9139538053966904e-07
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,strong_after,0.9957178299437509
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,weak_after,0.9998836015964675
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,lowest_after,0.9995403896085843
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,measured_strong,0.9391286038936325
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=14-inch,rivals,7.0
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,strong_before,0.48379340431708595
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,weak_before,0.5103175461173183
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,lowest_before,3.9139538053966904e-07
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,strong_after,0.9809600790073595
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,weak_after,0.9998877170533322
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,lowest_after,0.9993876187922409
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,measured_strong,0.9653524929972596
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+screen=15.6-inch,rivals,7.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,strong_before,0.12333033195604398
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,weak_before,0.08802287242050827
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,strong_after,0.9749252147834325
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,weak_after,0.9968506435744762
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,lowest_after,0.9872711092176418
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,measured_strong,0.9620693954968466
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB,rivals,6.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,strong_before,0.5402737623586736
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,weak_before,0.25474534683113076
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,lowest_before,2.3020769356810202e-07
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,strong_after,0.9671532672046226
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,weak_after,0.999706894524602
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,lowest_after,0.9987285933176988
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,measured_strong,0.9497623846648
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB,rivals,6.0
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,strong_before,0.3949455995486386
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,weak_before,0.40378761753066195
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,lowest_before,2.3020769356810202e-07
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,strong_after,0.9872536075973023
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,weak_after,0.9999778864619985
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,lowest_after,0.9998955158170538
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,measured_strong,0.954999267053882
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+screen=14-inch,rivals,7.0
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,strong_before,0.32531515444726555
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,weak_before,0.4609239207575679
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,lowest_before,2.3020769356810202e-07
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,strong_after,0.9823588311578882
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,weak_after,0.9979769610402028
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,lowest_after,0.9868882130335813
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,measured_strong,0.9150556357997971
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+screen=15.6-inch,rivals,7.0
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,strong_before,0.1637422810112987
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,weak_before,0.45967531432734765
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,strong_after,0.931378215773446
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,weak_after,0.7347782971580858
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,lowest_after,0.3260300932135995
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,measured_strong,0.8444238823480684
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=14-inch,rivals,5.0
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,strong_before,0.1229356758939657
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,weak_before,0.539666138845016
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,strong_after,0.9223122945142852
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,weak_after,0.7823955507666199
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,lowest_after,0.12462072393474902
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,measured_strong,0.8584994077980479
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,ram=4GB+screen=15.6-inch,rivals,5.0
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,strong_before,0.7047555025164647
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,weak_before,0.6597422836200947
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,lowest_before,0.0003353298278322033
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,strong_after,0.9857441332083264
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,weak_after,0.9999194348027352
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,lowest_after,0.9996065908344971
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,measured_strong,0.9775924822805052
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=14-inch,rivals,5.0
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,strong_before,0.7185322976896095
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,weak_before,0.739733108137763
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,lowest_before,0.0003353298278322033
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,strong_after,0.9998228180082808
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,weak_after,0.9998189895125981
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,lowest_after,0.9991244224657129
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,measured_strong,0.9999991977934038
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,ram=8GB+screen=15.6-inch,rivals,5.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,strong_before,0.16784784522961266
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,weak_before,0.3524743268839404
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,strong_after,0.9999110791978162
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,weak_after,0.9865089301047569
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,lowest_after,0.9107315506303387
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_strong,0.993677370175055
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=14-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,strong_before,0.18613025184516307
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,weak_before,0.3969136738382006
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,strong_after,0.9877341775195781
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,weak_after,0.9785710177835715
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,lowest_after,0.8162856029934631
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,measured_strong,0.9711369528777434
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=4GB+screen=15.6-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,strong_before,0.6175354412413905
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,weak_before,0.46362264315768875
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,lowest_before,3.9139538053966904e-07
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,strong_after,0.9985833488684526
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,weak_after,0.9993717848071879
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,lowest_after,0.9981455658854365
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_strong,0.9999996159904067
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=14-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,strong_before,0.6045185485614977
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,weak_before,0.508061990111949
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,lowest_before,3.9139538053966904e-07
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,strong_after,0.9996229259977208
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,weak_after,0.9967109352464677
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,lowest_after,0.9766917623808672
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,measured_strong,0.9999999608502151
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=Dell+ram=8GB+screen=15.6-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,strong_before,0.19503226616021643
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,weak_before,0.3140570627152457
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,strong_after,0.9702065535943892
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,weak_after,0.9561627657636192
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,lowest_after,0.6596279670472613
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,measured_strong,0.9554558550462388
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=14-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,strong_before,0.1198360021102447
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,weak_before,0.3584964096695058
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,lowest_before,8.105680966790924e-11
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,strong_after,0.9833208928909482
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,weak_after,0.9439221655111876
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,lowest_after,0.6654125984589166
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,measured_strong,0.9716321132502486
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=4GB+screen=15.6-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,strong_before,0.6059172908793093
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,weak_before,0.425205378988994
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,lowest_before,2.3020769356810202e-07
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,strong_after,0.996646440304999
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,weak_after,0.9997789878878905
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,lowest_after,0.9989673380809432
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,measured_strong,0.9923188773590458
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=14-inch,rivals,9.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,strong_before,0.5625551877938746
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,weak_before,0.4696447259432542
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,lowest_before,2.3020769356810202e-07
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,strong_after,0.9985273198799467
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,weak_after,0.9893784758160381
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,lowest_after,0.9113641898788244
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,measured_strong,0.9976806826875543
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,measured_weak,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,measured_lowest,
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,measured_rivals,0.0
+real_laptops,gemma-27,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,rivals,9.0
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall[data (D)],0.026143790849673203
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[data (D)],0.02089089971187537
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall[BT-full],0.032679738562091505
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[BT-full],0.011467271334636146
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall[BT-lin],0.3137254901960784
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[BT-lin],0.06949409767966779
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall[GRUM],0.013071895424836602
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[GRUM],0.0002497102757082198
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall[two-stage GRUM],0.013071895424836602
+real_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.0008855620564260119
+real_laptops,gemma-27,8 consistency,brand=Dell,measured_pairs,153.0
+real_laptops,gemma-27,8 consistency,brand=HP,kendall[data (D)],0.0457516339869281
+real_laptops,gemma-27,8 consistency,brand=HP,kendall_weighted[data (D)],0.030825903400599763
+real_laptops,gemma-27,8 consistency,brand=HP,kendall[BT-full],0.032679738562091505
+real_laptops,gemma-27,8 consistency,brand=HP,kendall_weighted[BT-full],0.01516547189226977
+real_laptops,gemma-27,8 consistency,brand=HP,kendall[BT-lin],0.3464052287581699
+real_laptops,gemma-27,8 consistency,brand=HP,kendall_weighted[BT-lin],0.16321167751665291
+real_laptops,gemma-27,8 consistency,brand=HP,kendall[GRUM],0.13071895424836602
+real_laptops,gemma-27,8 consistency,brand=HP,kendall_weighted[GRUM],0.03520847814015949
+real_laptops,gemma-27,8 consistency,brand=HP,kendall[two-stage GRUM],0.3202614379084967
+real_laptops,gemma-27,8 consistency,brand=HP,kendall_weighted[two-stage GRUM],0.09952193917050796
+real_laptops,gemma-27,8 consistency,brand=HP,measured_pairs,153.0
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall[data (D)],0.3157894736842105
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[data (D)],0.2865496544685752
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall[BT-full],0.34210526315789475
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[BT-full],0.2760260757731262
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall[BT-lin],0.6210526315789474
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[BT-lin],0.4237965605136507
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall[GRUM],0.33157894736842103
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[GRUM],0.19144286032356325
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall[two-stage GRUM],0.5684210526315789
+real_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.3761325952150368
+real_laptops,gemma-27,8 consistency,ram=4GB,measured_pairs,190.0
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall[data (D)],0.14015151515151514
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[data (D)],0.10774999478166725
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall[BT-full],0.11931818181818182
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[BT-full],0.0753245255784429
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall[BT-lin],0.36363636363636365
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[BT-lin],0.16618445253549147
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall[GRUM],0.16856060606060605
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[GRUM],0.05608707923788709
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall[two-stage GRUM],0.26325757575757575
+real_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.10466283857003025
+real_laptops,gemma-27,8 consistency,ram=8GB,measured_pairs,528.0
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall[data (D)],0.022058823529411766
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[data (D)],0.0068851200860359455
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall[BT-full],0.022058823529411766
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[BT-full],0.004770089492497346
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall[BT-lin],0.2647058823529412
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[BT-lin],0.12754779695442692
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall[GRUM],0.022058823529411766
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[GRUM],0.0033185366213763375
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall[two-stage GRUM],0.25735294117647056
+real_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.08549489419563967
+real_laptops,gemma-27,8 consistency,screen=14-inch,measured_pairs,136.0
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall[data (D)],0.01839080459770115
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall_weighted[data (D)],0.010451756735722205
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall[BT-full],0.020689655172413793
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall_weighted[BT-full],0.00760489796089421
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall[BT-lin],0.04827586206896552
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall_weighted[BT-lin],0.011294811223022025
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall[GRUM],0.21839080459770116
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall_weighted[GRUM],0.06031302703796897
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall[two-stage GRUM],0.020689655172413793
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,kendall_weighted[two-stage GRUM],0.0027143353433895364
+real_laptops,gemma-27,8 consistency,screen=15.6-inch,measured_pairs,435.0
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall[data (D)],0.2727272727272727
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall_weighted[data (D)],0.20043165802661864
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall[BT-full],0.26666666666666666
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall_weighted[BT-full],0.1889001985621442
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall[BT-lin],1.0
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall_weighted[BT-lin],0.3908491222042003
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall[GRUM],0.4
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall_weighted[GRUM],0.13006755036796852
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall[two-stage GRUM],0.8666666666666667
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,kendall_weighted[two-stage GRUM],0.3379865973695445
+real_laptops,gemma-27,8 consistency,brand=Dell+ram=8GB,measured_pairs,11.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall[data (D)],0.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[data (D)],0.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall[BT-full],0.09090909090909091
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-full],0.045772638405993236
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall[BT-lin],0.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-lin],0.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall[GRUM],0.38181818181818183
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[GRUM],0.08578338084484738
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall[two-stage GRUM],0.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.0
+real_laptops,gemma-27,8 consistency,brand=Dell+screen=15.6-inch,measured_pairs,17.0
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall[data (D)],0.21428571428571427
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall_weighted[data (D)],0.18069854388170029
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall[BT-full],0.13333333333333333
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall_weighted[BT-full],0.09768869800932964
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall[BT-lin],0.6
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall_weighted[BT-lin],0.3306667375108456
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall[GRUM],0.2222222222222222
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall_weighted[GRUM],0.10214145792179075
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall[two-stage GRUM],0.6
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,kendall_weighted[two-stage GRUM],0.32780249026466335
+real_laptops,gemma-27,8 consistency,brand=HP+ram=8GB,measured_pairs,14.0
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall[data (D)],0.0
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[data (D)],0.0
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall[BT-full],0.044444444444444446
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-full],0.03745901226898933
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall[BT-lin],0.4222222222222222
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-lin],0.16484517312274558
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall[GRUM],0.4222222222222222
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[GRUM],0.04390172722706875
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall[two-stage GRUM],0.0
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.0
+real_laptops,gemma-27,8 consistency,brand=HP+screen=15.6-inch,measured_pairs,12.0
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall[data (D)],0.15789473684210525
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.14270610274325027
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall[BT-full],0.15151515151515152
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.1057766945935529
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall[BT-lin],0.5454545454545454
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.365565439609096
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall[GRUM],0.2878787878787879
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.12415539857266779
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.5303030303030303
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.359152857430308
+real_laptops,gemma-27,8 consistency,ram=4GB+screen=15.6-inch,measured_pairs,19.0
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.09090909090909091
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.06174227826854291
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.2
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.12408188398848653
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.5333333333333333
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.25613960835148253
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.044444444444444446
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.013683229153361584
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.5333333333333333
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.2514643345544181
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,measured_pairs,11.0
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall[data (D)],0.11764705882352941
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.10293509733164172
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall[BT-full],0.11666666666666667
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.07168091825062582
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall[BT-lin],0.31666666666666665
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.09387552722550004
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall[GRUM],0.24166666666666667
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.0867340433648435
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.31666666666666665
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.11630486931760103
+real_laptops,gemma-27,8 consistency,ram=8GB+screen=15.6-inch,measured_pairs,34.0
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall[data (D)],0.16840882694541232
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[data (D)],0.13624783365108725
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall[BT-full],0.1440185830429733
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[BT-full],0.10562390846206175
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall[BT-lin],0.18583042973286876
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[BT-lin],0.11107413614071558
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall[GRUM],0.05226480836236934
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[GRUM],0.020883314461945968
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall[two-stage GRUM],0.06620209059233449
+real_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.03197053907813891
+real_laptops,gemma-27,8 external consistency,brand=Dell,measured_pairs,861.0
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall[data (D)],0.23577235772357724
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall_weighted[data (D)],0.19952217271466163
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall[BT-full],0.19744483159117304
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall_weighted[BT-full],0.15653506988454244
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall[BT-lin],0.21602787456445993
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall_weighted[BT-lin],0.1407223034192137
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall[GRUM],0.07897793263646923
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall_weighted[GRUM],0.026939154948695962
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall[two-stage GRUM],0.11033681765389082
+real_laptops,gemma-27,8 external consistency,brand=HP,kendall_weighted[two-stage GRUM],0.04340038286903175
+real_laptops,gemma-27,8 external consistency,brand=HP,measured_pairs,861.0
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall[data (D)],0.5153846153846153
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[data (D)],0.500844924950467
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall[BT-full],0.491025641025641
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[BT-full],0.4448112543839514
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall[BT-lin],0.5769230769230769
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[BT-lin],0.4780869725942389
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall[GRUM],0.29615384615384616
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[GRUM],0.2083344507899221
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall[two-stage GRUM],0.4641025641025641
+real_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.3514444684046565
+real_laptops,gemma-27,8 external consistency,ram=4GB,measured_pairs,780.0
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall[data (D)],0.11396011396011396
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[data (D)],0.10034488999982259
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall[BT-full],0.09686609686609686
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[BT-full],0.062312435762234816
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall[BT-lin],0.28205128205128205
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[BT-lin],0.13466647827995146
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall[GRUM],0.18518518518518517
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[GRUM],0.06680055441026343
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall[two-stage GRUM],0.24786324786324787
+real_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.11229991955054258
+real_laptops,gemma-27,8 external consistency,ram=8GB,measured_pairs,351.0
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[data (D)],0.37320044296788485
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[data (D)],0.35426310534458366
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[BT-full],0.33665559246954596
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[BT-full],0.30581558177718265
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[BT-lin],0.42081949058693247
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[BT-lin],0.3431864713277493
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[GRUM],0.23477297895902546
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[GRUM],0.17323330817006471
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[two-stage GRUM],0.2713178294573643
+real_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.18878499264749365
+real_laptops,gemma-27,8 external consistency,screen=14-inch,measured_pairs,903.0
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall[data (D)],0.24597701149425288
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall_weighted[data (D)],0.21806196873337777
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall[BT-full],0.2160919540229885
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall_weighted[BT-full],0.17617907759024107
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall[BT-lin],0.19540229885057472
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall_weighted[BT-lin],0.15066766472177612
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall[GRUM],0.10574712643678161
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall_weighted[GRUM],0.03725752655272231
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall[two-stage GRUM],0.09885057471264368
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,kendall_weighted[two-stage GRUM],0.063675252926624
+real_laptops,gemma-27,8 external consistency,screen=15.6-inch,measured_pairs,435.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall[data (D)],0.6031331592689295
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[data (D)],0.585558401781502
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall[BT-full],0.5841799709724238
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[BT-full],0.5506371766454231
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall[BT-lin],0.6400580551523948
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[BT-lin],0.5749197996410919
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall[GRUM],0.5108853410740203
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[GRUM],0.4376075952094184
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall[two-stage GRUM],0.6400580551523948
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[two-stage GRUM],0.5713498079636187
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB,measured_pairs,383.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall[data (D)],0.2138728323699422
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[data (D)],0.19327327654085993
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall[BT-full],0.21387755102040817
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[BT-full],0.1827425071536797
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall[BT-lin],0.23591836734693877
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[BT-lin],0.17566424182233215
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall[GRUM],0.13387755102040816
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[GRUM],0.07904219468935784
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall[two-stage GRUM],0.2146938775510204
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[two-stage GRUM],0.15713557958740518
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB,measured_pairs,346.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall[data (D)],0.41237113402061853
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[data (D)],0.38985689331121914
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall[BT-full],0.3925979680696662
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[BT-full],0.3589395465156112
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall[BT-lin],0.42670537010159654
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[BT-lin],0.3624498657871281
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall[GRUM],0.30406386066763424
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[GRUM],0.24173264662277158
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall[two-stage GRUM],0.40638606676342526
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[two-stage GRUM],0.3376252955017344
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=14-inch,measured_pairs,388.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall[data (D)],0.331306990881459
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[data (D)],0.3142455637428428
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall[BT-full],0.3460884353741497
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-full],0.3163307084235676
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall[BT-lin],0.34778911564625853
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-lin],0.3038624416111896
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall[GRUM],0.28996598639455784
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[GRUM],0.2042868596112766
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall[two-stage GRUM],0.2857142857142857
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.24909778036900185
+real_laptops,gemma-27,8 external consistency,brand=Dell+screen=15.6-inch,measured_pairs,329.0
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall[data (D)],0.6693333333333333
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall_weighted[data (D)],0.6441433306737552
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall[BT-full],0.6395173453996983
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall_weighted[BT-full],0.5965559670139076
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall[BT-lin],0.6877828054298643
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall_weighted[BT-lin],0.6186749376456595
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall[GRUM],0.5633484162895928
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall_weighted[GRUM],0.49010405260686035
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall[two-stage GRUM],0.7013574660633484
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,kendall_weighted[two-stage GRUM],0.6274151087975617
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB,measured_pairs,375.0
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall[data (D)],0.2433234421364985
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall_weighted[data (D)],0.22873128822533934
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall[BT-full],0.2595918367346939
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall_weighted[BT-full],0.2249970255003935
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall[BT-lin],0.2914285714285714
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall_weighted[BT-lin],0.22334133278968216
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall[GRUM],0.18122448979591838
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall_weighted[GRUM],0.12547758422064398
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall[two-stage GRUM],0.276734693877551
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,kendall_weighted[two-stage GRUM],0.21367348658946367
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB,measured_pairs,337.0
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall[data (D)],0.49627791563275436
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[data (D)],0.4801926053096003
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall[BT-full],0.4989517819706499
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[BT-full],0.46508160497486306
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall[BT-lin],0.4975541579315164
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[BT-lin],0.43566409925337635
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall[GRUM],0.336827393431167
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[GRUM],0.2836994516021565
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall[two-stage GRUM],0.47379454926624737
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[two-stage GRUM],0.4075137995400211
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=14-inch,measured_pairs,403.0
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall[data (D)],0.3563218390804598
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[data (D)],0.33716732539579913
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall[BT-full],0.34775510204081633
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-full],0.3150895169436224
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall[BT-lin],0.3853061224489796
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-lin],0.32507513038747793
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall[GRUM],0.3248979591836735
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[GRUM],0.2232945792789081
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall[two-stage GRUM],0.3093877551020408
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.266214564072027
+real_laptops,gemma-27,8 external consistency,brand=HP+screen=15.6-inch,measured_pairs,348.0
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall[data (D)],0.6136919315403423
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.5892617381993848
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall[BT-full],0.5751222921034241
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.5437253576032179
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall[BT-lin],0.6086652690426275
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.5463208797166995
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall[GRUM],0.46261355695317957
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.4186790438931401
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.6401118099231307
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.574932404981456
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=14-inch,measured_pairs,409.0
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall[data (D)],0.4227129337539432
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.40280583599664194
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall[BT-full],0.42109929078014185
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.38609658397259367
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall[BT-lin],0.4592198581560284
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.3862796853515249
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall[GRUM],0.3448581560283688
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.2759660075666702
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.4769503546099291
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.4076989283991958
+real_laptops,gemma-27,8 external consistency,ram=4GB+screen=15.6-inch,measured_pairs,317.0
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.2691131498470948
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.2544460697428131
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.27183673469387754
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.2436106095210599
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.33877551020408164
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.2728848202644495
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.2163265306122449
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.17618243632855293
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.35020408163265304
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.2845838159819661
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,measured_pairs,327.0
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall[data (D)],0.17938931297709923
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.166175382999608
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall[BT-full],0.19978858350951373
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.16579714315916722
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall[BT-lin],0.23784355179704017
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.16984268264432587
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall[GRUM],0.19133192389006343
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.12443071995654909
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.2346723044397463
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.173037622799761
+real_laptops,gemma-27,8 external consistency,ram=8GB+screen=15.6-inch,measured_pairs,262.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[data (D)],0.6150442477876106
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.5963598995389794
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-full],0.6134085213032582
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.5782317849855245
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-lin],0.6466165413533834
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.5837667728747763
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[GRUM],0.5413533834586466
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.4831247023141745
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.706140350877193
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.6459054161947587
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,measured_pairs,452.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[data (D)],0.5384615384615384
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.5237427996803435
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[BT-full],0.5266233766233767
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.4955146961196896
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[BT-lin],0.5727272727272728
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.5104825705119773
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[GRUM],0.5123376623376623
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.4429793793305279
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.6363636363636364
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.5751022259845848
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,measured_pairs,429.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[data (D)],0.3302540415704388
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.317594833432307
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-full],0.33181818181818185
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.3004635685294437
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-lin],0.36818181818181817
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.3115223251325071
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[GRUM],0.2461038961038961
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.20294685523793868
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4116883116883117
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.3570142346963749
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,measured_pairs,433.0
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[data (D)],0.29064039408866993
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.2777339332746472
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[BT-full],0.30118798043326345
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.270811558325756
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[BT-lin],0.3312368972746331
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.26730203470018743
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[GRUM],0.24388539482879107
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.1799103820353506
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.35150244584206847
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.2897797427426127
+real_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,measured_pairs,406.0
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[data (D)],0.6820175438596491
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.6580636308289154
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[BT-full],0.6635338345864662
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.6256995521188118
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[BT-lin],0.7030075187969925
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.6351487243262303
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[GRUM],0.5657894736842105
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.5157444145082546
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.7462406015037594
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.6851051234185449
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=14-inch,measured_pairs,456.0
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[data (D)],0.565947242206235
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.5458192675915179
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[BT-full],0.5420875420875421
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.5045132741534615
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[BT-lin],0.5696969696969697
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.5101465723441209
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[GRUM],0.5360269360269361
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.4657406078893414
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.6498316498316499
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.5928993930802716
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,measured_pairs,417.0
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[data (D)],0.3724604966139955
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.3568333054643546
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[BT-full],0.39035087719298245
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.3570982289503367
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[BT-lin],0.40225563909774437
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.3407987736666384
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[GRUM],0.2844611528822055
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.23663167078257877
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4592731829573935
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.4012176673879642
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=14-inch,measured_pairs,443.0
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[data (D)],0.3113207547169811
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.2919605583454123
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[BT-full],0.32794612794612793
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.29190471599750595
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[BT-lin],0.3595959595959596
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.2981709761763232
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[GRUM],0.2814814814814815
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.2175137217363975
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.3925925925925926
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.33317491133372334
+real_laptops,gemma-27,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,measured_pairs,424.0
