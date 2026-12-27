@@ -383,9 +383,9 @@ survives a contract?
     **Compliance is closed (Lotan, 12-24 (8))**: strong, weak (CP) and lowest, read from BT-lin and not from the data; section 7 of the
     report. Known blind spot: BT-lin sees 5 of the 15 contracts whose hardest rival wins in the data (synthetic laptops, RAM).
     **Consistency is in the report (Lotan, 12-25)**: the Kendall tau distance between the order of the items that meet the contract with and without it, and the
-    same weighted by probability (only swapped pairs count; getting less sure is not inconsistency). All the sources are shown, no
-    single number to quote for now (Lotan, 12-25). Not a
-    refit on the pairs that both meet the contract (Lotan); without it BT-lin and both GRUMs show almost twice the swaps of the data, BT-full is the closest (21 against 15). In the report since 12-25 (`8_consistency`:
+    same weighted by probability (only swapped pairs count; getting less sure is not inconsistency). All the sources are in the text;
+    the figure is three bars from BT-full (12-27). Not a
+    refit on the pairs that both meet the contract (Lotan); without it BT-lin and both GRUMs show almost twice the swaps of the data, BT-full is the closest (21 against 15). In the report since 12-25 (the text:
     the data beside the four learned models). Why the GRUM
     exaggerates (12-25): the free features keep their full weight only when both items meet the contract (109%; neither meets 46%, one meets 24%), and a GRUM has one
     set of weights for all; in larger contracts the rows also add up past 100%. A second row of B for the items that do not meet the requirement: not tried (Lotan: no). Then all the reports are rebuilt.
@@ -396,7 +396,9 @@ survives a contract?
     3. ~~Sharpness on consecutive pairs~~ - in the report 12-26 as the direct sharpness, from BT-full over the whole order (progress 12-26 (4)). Open: compare domains on the same number of items?
     4. ~~External consistency~~ (the items that do not meet the contract) - in the report 12-26, the same Kendall tau measures (`8_external`, progress 12-26 (6)). On all
        the pairs of items that do not meet it, not only the ones with the same level in the features the contract names (Lotan, 12-26: no).
-    5. One global score per model for compliance and consistency: in the paper, next. Without the stocks: 3 models (gemma-27, olmo-32, qwen-72) x 5 domains; qwen-32 has only chairs and rugs.
+    5. One global score per model for compliance and consistency: in the paper, next. In a report each is now three single numbers (Lotan, 12-27; progress 12-27 (3)): compliance = full,
+       direct, hardest rival; consistency (1 = consistent, 0 = not) = pairs that kept their order, the same weighted by probability, the pair that moved the most. The hardest rival is from the data where
+       identical pairs exist (Lotan, 12-27; progress 12-27 (4)): all the rivals in the synthetic laptops, 32 of 143 in cars, 68 of 83 in chairs, 169 of 393 in rugs, none in the real laptops (there from BT-lin). Without the stocks: 3 models (gemma-27, olmo-32, qwen-72) x 5 domains; qwen-32 has only chairs, rugs and synthetic laptops.
     6. Consistency in the stocks: 98 to 100% of the swaps go toward what the contract asked for (12-26 (7)), so the 52 to 58% there is compliance, not inconsistency.
        **On the side (Lotan, 12-26): contracts on continuous features are not touched for now**, so the stocks stay out of the global score.
     7. ~~Rebuild the other 20 reports~~ - done 12-26, all 21 have the new content (progress 12-26 (7)).

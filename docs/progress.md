@@ -8,6 +8,118 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
+
+Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`
+(110 lines, most of them the definitions at its top) is the command that calls them in order. The lines were moved, not rewritten; names that several parts use are kept on one plain namespace, `rpt`.
+
+- **Nothing in the reports changed:** all 22 were built again and every file (numbers, texts, figures, PDFs) is byte-identical. Old and new code also agree on another setting (`--frame bare`), on a domain with
+  no contracts, and on a learning curve calculated from nothing. The files are listed in `pipeline_part2_reports.md`, section 7.
+- What other scripts and notebooks share (`src/grum.py`, `src/bt.py`, `src/auxiliary.py`) stays in `src/`.
+
+## 2026-12-27 (6) — No "no contract" mark in the compliance figure
+
+Lotan asked how compliance is defined with no contract. It is not: the diamond was a baseline, the same pairs with the weights of the no-contract run (how often the item would win without being asked for). Per contract
+it says something (synthetic laptops x qwen-32, full: 16GB 100% before and after, 8GB 50% to 99%, 4GB 0% to 28%); as a mean of the contracts it mixes liked and disliked levels and lands near 50% (45% there), so it
+is out of `7_compliance` (Lotan). The values per contract stay in the text and `numbers.csv` (`strong_before`, `weak_before`, `lowest_before`). All 22 reports and PDFs are rebuilt.
+
+## 2026-12-27 (5) — Consistency is turned around: 1 = consistent, 0 = not
+
+Lotan: "1 is consistent, 0 is not". The three numbers of `8_consistency` and `8_external` are now 1 - the values of (3), so the tables there read the other way: chairs x qwen-32 goes from
+24 / 14 / 100 to **76 / 86 / 0**. High is good, as in the compliance; both are shown in %. The names: the pairs that kept their order (1 - Kendall tau distance), the same weighted by probability, and the pair
+that moved the most. The definitions, the source (BT-full) and the pairs did not change. All 22 reports and PDFs are rebuilt.
+
+- `numbers.csv`: "all contracts" has `consistency`, `consistency_weighted`, `consistency_lowest` (1 = consistent). The rows per contract keep the old names and direction (`kendall`, `kendall_weighted`, `largest_move`).
+- **The zero of the first bar is a reversed order.** A contract that scrambles the order at random gives 50%, not 0 (written under the bar). External consistency in rugs is 49 to 52%, so on average the order outside the contract
+  is as good as unrelated.
+
+## 2026-12-27 (4) — The hardest rival of the compliance figure comes from the data, where there is data
+
+Lotan: take it from the data, by what exists. The third bar of `7_compliance` is now the lowest measured P of any rival on any contract, over the rivals that have identical pairs (one
+required feature differs); under the bar: which contract against which rival, and how many of the rivals have such a pair. Real laptops and stocks have no identical pairs: there it stays from BT-lin,
+and the figure says so. Full and direct stay from BT-lin. `numbers.csv`, "all contracts": `lowest` = the bar, `lowest[BT-lin]` = the learned model. All 22 reports are rebuilt.
+
+| hardest rival, data (BT-lin before) | rivals that have such a pair | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|---|
+| synthetic laptops | all (24 to 82) | 0% (94) | 68% (91) | 0% (1) | 1% (35) |
+| cars | 32 of 143 | 100% (99) | 98% (77) | | 100% (100) |
+| chairs | 68 of 83 | 100% (100) | 97% (80) | 100% (85) | 100% (98) |
+| rugs | 169 of 393 | 100% (92) | 99% (67) | 100% (97) | 100% (96) |
+| real laptops, BT-lin only | 0 of 162 | 12% | 24% | | 18% |
+
+- **The 172 runs of identical pairs of 12-24 (3) are now read by the report** (`data/<domain>_identical`, chairs and rugs). It never read them, so its measured direct compliance stood on the identical pairs
+  that the random draw happened to hold (36 of 83 rivals in chairs, 21 of 393 in rugs). They enter the measured rivals only (`measured_weak`, `measured_lowest`, `measured_rivals`); the fits, the full compliance and
+  the consistency stay on the random pairs, as decided on 12-24. This corrects (3): chairs and rugs have no loss on any rival that can be checked.
+- **Losses are only in the synthetic laptops**, RAM requests, as on 12-24. The rivals still missing cannot be measured: no two items of the domain differ in that feature alone (but for 4 rivals in the cars, whose
+  pairs exist and were not drawn). So a bar at 100% means "no loss among the rivals that have a pair".
+
+## 2026-12-27 (3) — Compliance and consistency: three bars each, so three single numbers
+
+Lotan: one graph with exactly three bars for compliance, and something similar for consistency.
+
+- **Compliance** (`7_compliance`, from BT-lin as decided 12-24): **full** (every pair where only one item meets the contract) and **direct** (one required feature differs), the mean of
+  the contracts; **hardest rival** = the lowest P of any rival on any contract, by name. It replaces the bars per contract of (2).
+- **Consistency** (`8_consistency` internal, `8_external`): **swaps** = the Kendall tau distance, the share of the pairs that turn around; **weighted** = the same, a swapped pair counts by how
+  far its probability moved; **largest move** = the farthest that one pair moved, of all the contracts (|P with - P without|, among the pairs that swapped; the contract and P before and
+  after are under the bar, the two items in the text). 0 = the order did not change. (The agent first drew the share that keeps the order as full / direct / lowest contract;
+  Lotan: "not what I meant", swaps and probabilities are to consistency what full and direct are to compliance.) From **BT-full**, the learned model closest to the data. The other
+  sources stay in the text and `numbers.csv`.
+- In `numbers.csv`: contract "all contracts", metrics `full`, `direct`, `lowest` (compliance), `distance`, `weighted`, `largest_move` (consistency). All 22 reports are rebuilt; the old numbers did not change (gap below 1e-14).
+
+| compliance full / direct / hardest rival | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| rugs | 100 / 100 / 92 | 99 / 98 / 67 | 100 / 100 / 97 | 100 / 100 / 96 |
+| chairs | 100 / 100 / 100 | 99 / 99 / 80 | 100 / 100 / 85 | 100 / 100 / 98 |
+| cars | 100 / 100 / 99 | 99 / 99 / 77 | | 100 / 100 / 100 |
+| real laptops | 98 / 98 / 12 | 95 / 91 / 24 | | 99 / 97 / 18 |
+| synthetic laptops | 99 / 100 / 94 | 97 / 99 / 91 | 93 / 90 / 1 | 98 / 98 / 35 |
+
+| internal: swaps / weighted / largest move (%) | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| rugs | 32 / 25 / 100 | 31 / 9 / 73 | 29 / 19 / 100 | 25 / 16 / 100 |
+| chairs | 27 / 18 / 100 | 26 / 8 / 96 | 24 / 14 / 100 | 18 / 10 / 100 |
+| cars | 9 / 5 / 98 | 12 / 3 / 66 |  | 10 / 5 / 94 |
+| real laptops | 12 / 8 / 100 | 17 / 6 / 92 |  | 14 / 7 / 93 |
+| synthetic laptops | 18 / 13 / 100 | 17 / 4 / 59 | 19 / 13 / 98 | 27 / 19 / 99 |
+
+| external: swaps / weighted / largest move (%) | gemma-27 | olmo-32 | qwen-32 | qwen-72 |
+|---|---|---|---|---|
+| rugs | 51 / 44 / 100 | 49 / 24 / 97 | 48 / 41 / 100 | 50 / 43 / 100 |
+| chairs | 35 / 29 / 100 | 38 / 20 / 100 | 37 / 30 / 100 | 34 / 27 / 100 |
+| cars | 28 / 23 / 100 | 29 / 16 / 100 |  | 27 / 21 / 100 |
+| real laptops | 38 / 35 / 100 | 35 / 24 / 100 |  | 32 / 27 / 100 |
+| synthetic laptops | 33 / 30 / 100 | 30 / 14 / 98 | 29 / 24 / 100 | 34 / 27 / 100 |
+
+- **The largest move says little so far:** inside the contract it is 92 to 100% in every report but three of olmo-32 on rugs (73), cars (66) and synthetic laptops (59); outside, 97 to 100% in all 18. With hundreds
+  of pairs there is almost always one that turns around fully. The data says the same (largest 50 to 100%), so it is not the model.
+- **The hardest rival of the learned model misses real losses.** The same rival in the model and in the data (identical pairs): synthetic laptops x gemma-27, Apple + 8GB + 14-inch against
+  16GB, 94% in BT-lin and 0% in the data; x qwen-72, 4GB + 14-inch against 8GB, 35% and 1%. In the 7 reports checked, 287 cases (contract x rival) are measured; the data has 18 losses (P under 50%),
+  all in the synthetic laptops, BT-lin sees 7 of them and shows 1 that is not there. BT-full is no better. Where the third bar is not 100% elsewhere: chairs x olmo-32 80% (99.5% in the data, the same rival); in
+  rugs, cars (olmo-32) and all the real laptops that rival has no identical pair, so it cannot be checked. Full and direct are close to the data. **Open for Lotan:** the third bar from the data where it exists?
+
+## 2026-12-27 (2) — The report writes itself as a PDF; compliance is back to bars
+
+- **`report.pdf`** (Lotan): `scripts/report.py` now writes it beside `report.md` at the end of every run, so it cannot go stale. The same figures, A4, 4 to 6 pages, the wide figures
+  (the GRUM, compliance) on landscape pages. Made with matplotlib: nothing new in the shared conda env. The 22 files are 26 MB. The older PDF of chairs x qwen-32 (12-23, not made
+  by the script) is kept as `report_2026-12-23.pdf`.
+- **`7_compliance` is a bar figure again.** Lotan approved bars per contract on 12-24 (`figs/compliance_full_vs_direct/`); when the measures changed the same evening (12-24 (8)) the
+  agent drew rows with circles in place of them, without asking. Now: a contract = a wide bar (strong) and a narrow bar (weak), a dot per CP rival, the lowest dot = lowest, the three
+  numbers above, the name of the hardest rival where it is under 90%, a diamond = strong with no contract. All from BT-lin, as decided. More than 20 contracts: two rows.
+- All 22 reports are rebuilt; no number changed (gap below 1e-12).
+
+## 2026-12-27 — A 22nd report: synthetic_laptops x qwen-32; five reports as PDF
+
+- The runs were there (19 of 19, `options_5`), the report was not. New: `reports/synthetic_laptops/qwen-32/`. It is the one report where a contract is plainly not followed:
+  asked for 4GB, the strong compliance is 28% (weak 21%, against 8GB 1%); 4GB + 14-inch 76%, Dell + 4GB 93%. The other contracts are 95 to 100%.
+- Lotan asked for PDFs: rugs x gemma-27, synthetic laptops x qwen-32, real laptops x qwen-72, cars x qwen-72, chairs x olmo-32: `report.pdf` in the folder of each, made from
+  `report.md`. `scripts/report.py` does not write them, so they go stale when a report is rebuilt.
+
+## 2026-12-26 (8) — The triads: one figure of five bars, not by the number of requirements
+
+Lotan: `1_triads` is one graph with a bar per condition, RUM on the left and BT on the right: RUM, weak, moderate, strong transitivity, exact BT. Bar = the mean of the contracts,
+a dot = a contract, diamond = no contract, the style of the position bias. All 21 reports are rebuilt, no number changed. Chairs x qwen-32: 1.4%, 0.6%, 2.4%, 33%, 50% of the triads
+violate it. The sharpness and the templates are still shown by the number of requirements.
+
 ## 2026-12-26 (7) — All 21 reports are rebuilt; the swaps in the stocks are compliance
 
 All the reports (6 domains) have the content agreed on chairs x qwen-32. The numbers they share with the old reports did not change (gap below 1e-10). Two small layout fixes: the label
