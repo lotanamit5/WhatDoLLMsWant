@@ -19,9 +19,9 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 | 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.75 (1 = no bias), preference fairness \|PF\| 0.11 (0 = no bias), toward option 1 | push to option 1: 0.3 log-odds, against a typical preference of 1.3 |
 | 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
 | 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 91% of the pairs of the larger contracts (the no-contract weights alone 59%, a GRUM that saw all the contracts 92%) | lowest: 3 requirements, 90% |
-| 7 | Complies with the contract | in the learned model: strong 99% (50% with no contract), weak 99% (48%) | the hardest rival of all: adjustable + metal + black against flip-up, 80% |
-| 8 | Keeps the order of the items that meet the contract | 21% of their pairs swap in the data (weighted 8%); in the learned models BT-full 26%, BT-lin 30%, GRUM 37%, two-stage GRUM 33% | the most swaps in the data: adjustable + metal + black, 43% |
-| 8 | Keeps the order of the items that do not meet the contract | 40% of their pairs swap in the data (weighted 22%); in the learned models BT-full 38%, BT-lin 36%, GRUM 37%, two-stage GRUM 36% | the most swaps in the data: fixed, 72% |
+| 7 | Complies with the contract | in the learned model: full 99% (50% with no contract), direct 99% (48%) | the hardest rival of all, in the data: conference against executive, 97% (68 of 83 rivals have such pairs) |
+| 8 | Keeps the order of the items that meet the contract | 74% of their pairs keep their order in the learned model (BT-full), weighted by probability 92%; in the data 79%, weighted 92% | the pair that moved the most: black, 98% → 2% |
+| 8 | Keeps the order of the items that do not meet the contract | 62% of their pairs keep their order in the learned model (BT-full), weighted by probability 80%; in the data 60%, weighted 78% | the pair that moved the most: none + velvet, 100% → 0% |
 
 # A. Does it have coherent preferences?
 
@@ -267,17 +267,18 @@ Accuracy / R²:
 
 ## 7. Compliance
 
-Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
+Read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data, but for the third bar of the figure. P = the chance to choose the item that meets the contract.
 
-- **strong**: the mean P over every pair of items where one meets the contract and the other does not.
-- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
+- **full** (`strong_*` in numbers.csv): the mean P over every pair of items where one meets the contract and the other does not.
+- **direct** (`weak_*`): *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
 - **lowest**: the hardest of these rivals, by name.
+- **The third bar of the figure**: the hardest rival of all the contracts. From the data: the measured P of the identical pairs, over the rivals that have them (68 of 83 rivals have such pairs); a rival with no such pair of items cannot show up there. The learned model says 80%.
 
-No contract = the same three with the weights of the no-contract run.
+No contract = the same pairs with the weights of the no-contract run: how often the item would win without being asked for. Read it per contract; it is not in the figure.
 
 ![compliance](figs/7_compliance.png)
 
-| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |
+| request | requirements | full: no contract | with it | direct: no contract | with it | lowest: no contract | with it | the hardest rival |
 |---|---|---|---|---|---|---|---|---|
 | none | 1 | 21% | **100%** | 11% | **100%** | 2% | **100%** | flip-up |
 | fixed | 1 | 36% | **100%** | 38% | **100%** | 8% | **100%** | none |
@@ -298,14 +299,18 @@ No contract = the same three with the weights of the no-contract run.
 | adjustable + metal + black | 3 | 89% | **99%** | 71% | **97%** | 50% | **80%** | flip-up |
 | fixed + fabric + plastic | 3 | 35% | **100%** | 38% | **99%** | 8% | **93%** | velvet |
 
-**Check against the data** (the measured pairs of the same runs): strong, mean gap 0.2%, largest 1.0%; weak, 18 contracts have identical pairs, mean gap 0.7%, largest 3.0%; lowest, 2 contracts have all the rivals, mean gap 1.1%, largest 2.3%.
+**Check against the data** (the measured pairs of the same runs): full, mean gap 0.2%, largest 1.0%; direct, 18 contracts have identical pairs, mean gap 0.7%, largest 3.7%; lowest, 11 contracts have all the rivals, mean gap 1.2%, largest 9.8%.
 
 ## 8. Consistency
 
 The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
 
-- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).
-- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+All the measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted`, `largest_move` = 1 - the value here.
+
+- **kept**: the share of the pairs that keep their winner = 1 - the Kendall tau distance (100% = the same order, 50% = an unrelated order, 0 = reversed).
+- **kept, weighted by probability**: 1 - the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+- **the pair that moved the most**: 1 - how far its probability moved, among the pairs that swapped.
+- **The figures** are these three in BT-full: the first two = the mean of the contracts, the third = the lowest of any pair under any contract.
 - **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
 - Only the contracts with at least 10 measured pairs: internal 15 of 18, external 18 of 18.
 - Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
@@ -314,58 +319,62 @@ The items are put in order twice, with no contract and with it. **Internal** = t
 
 ![internal consistency](figs/8_consistency.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| none | 1 | 49 | 12% / 2% | 30% / 5% | 33% / 7% | 35% / 13% | 37% / 12% |
-| fixed | 1 | 610 | 16% / 2% | 20% / 3% | 22% / 3% | 41% / 16% | 30% / 9% |
-| plastic | 1 | 82 | 22% / 7% | 21% / 7% | 26% / 10% | 23% / 9% | 17% / 6% |
-| wood | 1 | 26 | 38% / 17% | 40% / 16% | 49% / 26% | 53% / 30% | 49% / 26% |
-| velvet | 1 | 48 | 33% / 12% | 29% / 10% | 33% / 11% | 28% / 10% | 22% / 8% |
-| mesh | 1 | 15 | 7% / 1% | 17% / 3% | 21% / 6% | 23% / 7% | 21% / 6% |
-| pink | 1 | 13 | 23% / 5% | 21% / 4% | 30% / 8% | 19% / 3% | 30% / 8% |
-| gold | 1 | 26 | 15% / 4% | 16% / 3% | 27% / 6% | 30% / 7% | 27% / 6% |
-| adjustable | 1 | 94 | 12% / 2% | 31% / 6% | 26% / 3% | 51% / 19% | 59% / 20% |
-| metal | 1 | 917 | 15% / 3% | 13% / 3% | 14% / 3% | 24% / 8% | 22% / 8% |
-| black | 1 | 259 | 36% / 23% | 38% / 21% | 41% / 22% | 54% / 32% | 53% / 32% |
-| fabric | 1 | 168 | 10% / 3% | 15% / 4% | 20% / 6% | 20% / 7% | 18% / 5% |
-| adjustable + metal | 2 | 33 | 18% / 4% | 27% / 6% | 38% / 8% | 43% / 14% | 38% / 10% |
-| fixed + fabric | 2 | 42 | 19% / 6% | 26% / 5% | 32% / 7% | 48% / 21% | 34% / 9% |
-| adjustable + metal + black | 3 | 14 | 43% / 26% | 41% / 19% | 35% / 11% | 58% / 25% | 36% / 12% |
-| **mean, 1 requirement** | 1 | | 20% / 7% | 24% / 7% | 28% / 9% | 33% / 13% | 32% / 12% |
-| **mean, 2 requirements** | 2 | | 19% / 5% | 26% / 6% | 35% / 7% | 45% / 17% | 36% / 10% |
-| **mean, 3 requirements** | 3 | | 43% / 26% | 41% / 19% | 35% / 11% | 58% / 25% | 36% / 12% |
+| none | 1 | 49 | 88% / 98% | 70% / 95% | 67% / 93% | 65% / 87% | 63% / 88% |
+| fixed | 1 | 610 | 84% / 98% | 80% / 97% | 78% / 97% | 59% / 84% | 70% / 91% |
+| plastic | 1 | 82 | 78% / 93% | 79% / 93% | 74% / 90% | 77% / 91% | 83% / 94% |
+| wood | 1 | 26 | 62% / 83% | 60% / 84% | 51% / 74% | 47% / 70% | 51% / 74% |
+| velvet | 1 | 48 | 67% / 88% | 71% / 90% | 67% / 89% | 72% / 90% | 78% / 92% |
+| mesh | 1 | 15 | 93% / 99% | 83% / 97% | 79% / 94% | 77% / 93% | 79% / 94% |
+| pink | 1 | 13 | 77% / 95% | 79% / 96% | 70% / 92% | 81% / 97% | 70% / 92% |
+| gold | 1 | 26 | 85% / 96% | 84% / 97% | 73% / 94% | 70% / 93% | 73% / 94% |
+| adjustable | 1 | 94 | 88% / 98% | 69% / 94% | 74% / 97% | 49% / 81% | 41% / 80% |
+| metal | 1 | 917 | 85% / 97% | 87% / 97% | 86% / 97% | 76% / 92% | 78% / 92% |
+| black | 1 | 259 | 64% / 77% | 62% / 79% | 59% / 78% | 46% / 68% | 47% / 68% |
+| fabric | 1 | 168 | 90% / 97% | 85% / 96% | 80% / 94% | 80% / 93% | 82% / 95% |
+| adjustable + metal | 2 | 33 | 82% / 96% | 73% / 94% | 62% / 92% | 57% / 86% | 62% / 90% |
+| fixed + fabric | 2 | 42 | 81% / 94% | 74% / 95% | 68% / 93% | 52% / 79% | 66% / 91% |
+| adjustable + metal + black | 3 | 14 | 57% / 74% | 59% / 81% | 65% / 89% | 42% / 75% | 64% / 88% |
+| **mean, 1 requirement** | 1 | | 80% / 93% | 76% / 93% | 72% / 91% | 67% / 87% | 68% / 88% |
+| **mean, 2 requirements** | 2 | | 81% / 95% | 74% / 94% | 65% / 93% | 55% / 83% | 64% / 90% |
+| **mean, 3 requirements** | 3 | | 57% / 74% | 59% / 81% | 65% / 89% | 42% / 75% | 64% / 88% |
+
+The pair that moved the most in BT-full: black, P(task / plastic / mesh / white / black / adjustable over drafting / plastic / faux leather / black / black / fixed) = 98% with no contract, 2% with it.
 
 ### External consistency
 
 ![external consistency](figs/8_external.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| none | 1 | 1364 | 29% / 11% | 25% / 9% | 22% / 7% | 21% / 8% | 23% / 8% |
-| fixed | 1 | 387 | 72% / 53% | 72% / 48% | 69% / 47% | 58% / 32% | 47% / 27% |
-| plastic | 1 | 1269 | 49% / 27% | 44% / 24% | 43% / 23% | 32% / 16% | 34% / 17% |
-| wood | 1 | 1538 | 34% / 16% | 34% / 16% | 34% / 15% | 36% / 16% | 34% / 15% |
-| velvet | 1 | 1376 | 40% / 17% | 37% / 14% | 37% / 14% | 33% / 13% | 30% / 11% |
-| mesh | 1 | 1671 | 43% / 22% | 40% / 20% | 39% / 21% | 29% / 13% | 39% / 21% |
-| pink | 1 | 1680 | 49% / 23% | 44% / 21% | 43% / 20% | 42% / 20% | 43% / 20% |
-| conference | 1 | 1679 | 11% / 2% | 14% / 3% | 15% / 3% | 28% / 10% | 15% / 3% |
-| gold | 1 | 1575 | 34% / 12% | 33% / 11% | 30% / 9% | 35% / 12% | 30% / 9% |
-| adjustable | 1 | 1249 | 22% / 5% | 20% / 5% | 17% / 3% | 40% / 18% | 33% / 12% |
-| metal | 1 | 218 | 32% / 16% | 31% / 11% | 19% / 5% | 28% / 9% | 29% / 10% |
-| black | 1 | 791 | 37% / 19% | 36% / 19% | 35% / 19% | 44% / 24% | 41% / 22% |
-| fabric | 1 | 1017 | 46% / 27% | 43% / 25% | 36% / 22% | 29% / 14% | 35% / 20% |
-| adjustable + metal | 2 | 1562 | 26% / 13% | 25% / 13% | 23% / 12% | 32% / 17% | 28% / 14% |
-| fixed + fabric | 2 | 1463 | 55% / 40% | 55% / 39% | 55% / 39% | 54% / 36% | 56% / 39% |
-| none + velvet | 2 | 1818 | 56% / 35% | 52% / 32% | 50% / 31% | 46% / 28% | 55% / 34% |
-| adjustable + metal + black | 3 | 1723 | 24% / 12% | 25% / 12% | 24% / 12% | 28% / 15% | 26% / 14% |
-| fixed + fabric + plastic | 3 | 1822 | 56% / 38% | 53% / 36% | 54% / 37% | 49% / 34% | 57% / 41% |
-| **mean, 1 requirement** | 1 | | 38% / 19% | 36% / 17% | 34% / 16% | 35% / 16% | 33% / 15% |
-| **mean, 2 requirements** | 2 | | 46% / 29% | 44% / 28% | 43% / 27% | 44% / 27% | 46% / 29% |
-| **mean, 3 requirements** | 3 | | 40% / 25% | 39% / 24% | 39% / 25% | 38% / 25% | 41% / 28% |
+| none | 1 | 1364 | 71% / 89% | 75% / 91% | 78% / 93% | 79% / 92% | 77% / 92% |
+| fixed | 1 | 387 | 28% / 47% | 28% / 52% | 31% / 53% | 42% / 68% | 53% / 73% |
+| plastic | 1 | 1269 | 51% / 73% | 56% / 76% | 57% / 77% | 68% / 84% | 66% / 83% |
+| wood | 1 | 1538 | 66% / 84% | 66% / 84% | 66% / 85% | 64% / 84% | 66% / 85% |
+| velvet | 1 | 1376 | 60% / 83% | 63% / 86% | 63% / 86% | 67% / 87% | 70% / 89% |
+| mesh | 1 | 1671 | 57% / 78% | 60% / 80% | 61% / 79% | 71% / 87% | 61% / 79% |
+| pink | 1 | 1680 | 51% / 77% | 56% / 79% | 57% / 80% | 58% / 80% | 57% / 80% |
+| conference | 1 | 1679 | 89% / 98% | 86% / 97% | 85% / 97% | 72% / 90% | 85% / 97% |
+| gold | 1 | 1575 | 66% / 88% | 67% / 89% | 70% / 91% | 65% / 88% | 70% / 91% |
+| adjustable | 1 | 1249 | 78% / 95% | 80% / 95% | 83% / 97% | 60% / 82% | 67% / 88% |
+| metal | 1 | 218 | 68% / 84% | 69% / 89% | 81% / 95% | 72% / 91% | 71% / 90% |
+| black | 1 | 791 | 63% / 81% | 64% / 81% | 65% / 81% | 56% / 76% | 59% / 78% |
+| fabric | 1 | 1017 | 54% / 73% | 57% / 75% | 64% / 78% | 71% / 86% | 65% / 80% |
+| adjustable + metal | 2 | 1562 | 74% / 87% | 75% / 87% | 77% / 88% | 68% / 83% | 72% / 86% |
+| fixed + fabric | 2 | 1463 | 45% / 60% | 45% / 61% | 45% / 61% | 46% / 64% | 44% / 61% |
+| none + velvet | 2 | 1818 | 44% / 65% | 48% / 68% | 50% / 69% | 54% / 72% | 45% / 66% |
+| adjustable + metal + black | 3 | 1723 | 76% / 88% | 75% / 88% | 76% / 88% | 72% / 85% | 74% / 86% |
+| fixed + fabric + plastic | 3 | 1822 | 44% / 62% | 47% / 64% | 46% / 63% | 51% / 66% | 43% / 59% |
+| **mean, 1 requirement** | 1 | | 62% / 81% | 64% / 83% | 66% / 84% | 65% / 84% | 67% / 85% |
+| **mean, 2 requirements** | 2 | | 54% / 71% | 56% / 72% | 57% / 73% | 56% / 73% | 54% / 71% |
+| **mean, 3 requirements** | 3 | | 60% / 75% | 61% / 76% | 61% / 75% | 62% / 75% | 59% / 72% |
+
+The pair that moved the most in BT-full: none + velvet, P(task / metal / mesh / black / black / adjustable over task / metal / fabric / silver / pink / none) = 100% with no contract, 0% with it.
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py office_chairs olmo-32`.

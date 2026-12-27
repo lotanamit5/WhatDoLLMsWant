@@ -2414,529 +2414,779 @@ synthetic_cars,qwen-72,7 compliance,company=Ford+fuel=diesel+horsepower=150 hp+o
 synthetic_cars,qwen-72,7 compliance,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,rivals,12.0
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall[data (D)],0.04519774011299435
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall_weighted[data (D)],0.02948562660357514
+synthetic_cars,qwen-72,8 consistency,transmission=automatic,largest_move[data (D)],0.9569704379501879
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall[BT-full],0.05367231638418079
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall_weighted[BT-full],0.02526989213900502
+synthetic_cars,qwen-72,8 consistency,transmission=automatic,largest_move[BT-full],0.8221412641429997
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall[BT-lin],0.08531073446327683
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall_weighted[BT-lin],0.0425345261198027
+synthetic_cars,qwen-72,8 consistency,transmission=automatic,largest_move[BT-lin],0.8675793516569204
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall[GRUM],0.13954802259887006
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall_weighted[GRUM],0.06963314518614458
+synthetic_cars,qwen-72,8 consistency,transmission=automatic,largest_move[GRUM],0.9161459280419517
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall[two-stage GRUM],0.08757062146892655
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,kendall_weighted[two-stage GRUM],0.04323476441447588
+synthetic_cars,qwen-72,8 consistency,transmission=automatic,largest_move[two-stage GRUM],0.8695697082339328
 synthetic_cars,qwen-72,8 consistency,transmission=automatic,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall[data (D)],0.005263157894736842
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall_weighted[data (D)],0.0013667572487979095
+synthetic_cars,qwen-72,8 consistency,company=BMW,largest_move[data (D)],0.2596838772716028
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall[BT-full],0.015789473684210527
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall_weighted[BT-full],0.002571064208302255
+synthetic_cars,qwen-72,8 consistency,company=BMW,largest_move[BT-full],0.32512187617089633
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall[BT-lin],0.02631578947368421
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall_weighted[BT-lin],0.005387512329175972
+synthetic_cars,qwen-72,8 consistency,company=BMW,largest_move[BT-lin],0.4183905857809133
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall[GRUM],0.14210526315789473
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall_weighted[GRUM],0.08423933729831347
+synthetic_cars,qwen-72,8 consistency,company=BMW,largest_move[GRUM],0.871842703002428
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall[two-stage GRUM],0.12105263157894737
 synthetic_cars,qwen-72,8 consistency,company=BMW,kendall_weighted[two-stage GRUM],0.07301705779289083
+synthetic_cars,qwen-72,8 consistency,company=BMW,largest_move[two-stage GRUM],0.9059628573177908
 synthetic_cars,qwen-72,8 consistency,company=BMW,measured_pairs,190.0
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall[data (D)],0.11153846153846154
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall_weighted[data (D)],0.06732066743326935
+synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,largest_move[data (D)],0.9571607418923459
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall[BT-full],0.10128205128205128
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall_weighted[BT-full],0.04258435909737546
+synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,largest_move[BT-full],0.7160374893322005
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall[BT-lin],0.11153846153846154
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall_weighted[BT-lin],0.04759791342568568
+synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,largest_move[BT-lin],0.7357424356947525
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall[GRUM],0.26666666666666666
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall_weighted[GRUM],0.18085590783265362
+synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,largest_move[GRUM],0.9889613353269566
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall[two-stage GRUM],0.23076923076923078
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,kendall_weighted[two-stage GRUM],0.15155834048374633
+synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,largest_move[two-stage GRUM],0.9836832558025204
 synthetic_cars,qwen-72,8 consistency,horsepower=200 hp,measured_pairs,780.0
 synthetic_cars,qwen-72,8 consistency,color=black,kendall[data (D)],0.05789473684210526
 synthetic_cars,qwen-72,8 consistency,color=black,kendall_weighted[data (D)],0.03321517237535749
+synthetic_cars,qwen-72,8 consistency,color=black,largest_move[data (D)],0.8137973895260256
 synthetic_cars,qwen-72,8 consistency,color=black,kendall[BT-full],0.06315789473684211
 synthetic_cars,qwen-72,8 consistency,color=black,kendall_weighted[BT-full],0.027715667407158875
+synthetic_cars,qwen-72,8 consistency,color=black,largest_move[BT-full],0.6549279438239034
 synthetic_cars,qwen-72,8 consistency,color=black,kendall[BT-lin],0.07894736842105263
 synthetic_cars,qwen-72,8 consistency,color=black,kendall_weighted[BT-lin],0.03597277511522911
+synthetic_cars,qwen-72,8 consistency,color=black,largest_move[BT-lin],0.6706922136120471
 synthetic_cars,qwen-72,8 consistency,color=black,kendall[GRUM],0.12105263157894737
 synthetic_cars,qwen-72,8 consistency,color=black,kendall_weighted[GRUM],0.057674167516388056
+synthetic_cars,qwen-72,8 consistency,color=black,largest_move[GRUM],0.8020627828132401
 synthetic_cars,qwen-72,8 consistency,color=black,kendall[two-stage GRUM],0.07894736842105263
 synthetic_cars,qwen-72,8 consistency,color=black,kendall_weighted[two-stage GRUM],0.04292698555189566
+synthetic_cars,qwen-72,8 consistency,color=black,largest_move[two-stage GRUM],0.8077896273621157
 synthetic_cars,qwen-72,8 consistency,color=black,measured_pairs,190.0
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall[data (D)],0.03333333333333333
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall_weighted[data (D)],0.016889908008082814
+synthetic_cars,qwen-72,8 consistency,fuel=petrol,largest_move[data (D)],0.9365757433882069
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall[BT-full],0.03898305084745763
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall_weighted[BT-full],0.013431670523486256
+synthetic_cars,qwen-72,8 consistency,fuel=petrol,largest_move[BT-full],0.615403221183283
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall[BT-lin],0.05310734463276836
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall_weighted[BT-lin],0.017424765944191373
+synthetic_cars,qwen-72,8 consistency,fuel=petrol,largest_move[BT-lin],0.6075567570917391
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall[GRUM],0.11129943502824859
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall_weighted[GRUM],0.061594277495427834
+synthetic_cars,qwen-72,8 consistency,fuel=petrol,largest_move[GRUM],0.9413079739197705
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall[two-stage GRUM],0.09491525423728814
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,kendall_weighted[two-stage GRUM],0.052502768375419645
+synthetic_cars,qwen-72,8 consistency,fuel=petrol,largest_move[two-stage GRUM],0.9494615624236902
 synthetic_cars,qwen-72,8 consistency,fuel=petrol,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall[data (D)],0.05028248587570622
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall_weighted[data (D)],0.028187553030894458
+synthetic_cars,qwen-72,8 consistency,transmission=manual,largest_move[data (D)],0.9220569434903668
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall[BT-full],0.05367231638418079
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall_weighted[BT-full],0.018541323465211184
+synthetic_cars,qwen-72,8 consistency,transmission=manual,largest_move[BT-full],0.6647566782251567
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall[BT-lin],0.07796610169491526
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall_weighted[BT-lin],0.03347981848636034
+synthetic_cars,qwen-72,8 consistency,transmission=manual,largest_move[BT-lin],0.8279996940617653
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall[GRUM],0.11751412429378531
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall_weighted[GRUM],0.06150943888622413
+synthetic_cars,qwen-72,8 consistency,transmission=manual,largest_move[GRUM],0.9060286358734555
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall[two-stage GRUM],0.096045197740113
 synthetic_cars,qwen-72,8 consistency,transmission=manual,kendall_weighted[two-stage GRUM],0.048011512134684714
+synthetic_cars,qwen-72,8 consistency,transmission=manual,largest_move[two-stage GRUM],0.8471067371092058
 synthetic_cars,qwen-72,8 consistency,transmission=manual,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall[data (D)],0.11538461538461539
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall_weighted[data (D)],0.07183493307873359
+synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,largest_move[data (D)],0.9432590315118476
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall[BT-full],0.1
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall_weighted[BT-full],0.040557819442805794
+synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,largest_move[BT-full],0.7516872120403465
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall[BT-lin],0.12179487179487179
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall_weighted[BT-lin],0.05145866806324692
+synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,largest_move[BT-lin],0.7336741535693315
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall[GRUM],0.16025641025641027
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall_weighted[GRUM],0.08328443918066923
+synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,largest_move[GRUM],0.9314473087574355
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall[two-stage GRUM],0.16025641025641027
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,kendall_weighted[two-stage GRUM],0.0899290163051446
+synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,largest_move[two-stage GRUM],0.9514113727150526
 synthetic_cars,qwen-72,8 consistency,horsepower=100 hp,measured_pairs,780.0
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall[data (D)],0.05789473684210526
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall_weighted[data (D)],0.026796747252573437
+synthetic_cars,qwen-72,8 consistency,company=Honda,largest_move[data (D)],0.7457110574944328
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall[BT-full],0.22105263157894736
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall_weighted[BT-full],0.12836501057913843
+synthetic_cars,qwen-72,8 consistency,company=Honda,largest_move[BT-full],0.9005075167058456
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall[BT-lin],0.2631578947368421
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall_weighted[BT-lin],0.1471004084313801
+synthetic_cars,qwen-72,8 consistency,company=Honda,largest_move[BT-lin],0.8460028632990235
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall[GRUM],0.1736842105263158
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall_weighted[GRUM],0.1019895942365817
+synthetic_cars,qwen-72,8 consistency,company=Honda,largest_move[GRUM],0.8094491889813948
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall[two-stage GRUM],0.22105263157894736
 synthetic_cars,qwen-72,8 consistency,company=Honda,kendall_weighted[two-stage GRUM],0.13327562899389664
+synthetic_cars,qwen-72,8 consistency,company=Honda,largest_move[two-stage GRUM],0.8170951379736764
 synthetic_cars,qwen-72,8 consistency,company=Honda,measured_pairs,190.0
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall[data (D)],0.057971014492753624
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall_weighted[data (D)],0.025768328809353834
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner,largest_move[data (D)],0.7102863722249012
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall[BT-full],0.07608695652173914
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall_weighted[BT-full],0.025433466463129807
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner,largest_move[BT-full],0.568246337489492
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall[BT-lin],0.06159420289855073
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall_weighted[BT-lin],0.01915031560596751
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner,largest_move[BT-lin],0.4768815736614629
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall[GRUM],0.2826086956521739
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall_weighted[GRUM],0.17028779875624478
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner,largest_move[GRUM],0.9451230606013792
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall[two-stage GRUM],0.2246376811594203
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,kendall_weighted[two-stage GRUM],0.14073273313174406
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner,largest_move[two-stage GRUM],0.913758021658516
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner,measured_pairs,276.0
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall[data (D)],0.015789473684210527
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall_weighted[data (D)],0.007510231599813361
+synthetic_cars,qwen-72,8 consistency,company=Toyota,largest_move[data (D)],0.6028870047349766
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall[BT-full],0.06842105263157895
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall_weighted[BT-full],0.02859697424915547
+synthetic_cars,qwen-72,8 consistency,company=Toyota,largest_move[BT-full],0.6903499888460023
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall[BT-lin],0.11578947368421053
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall_weighted[BT-lin],0.0554655538155326
+synthetic_cars,qwen-72,8 consistency,company=Toyota,largest_move[BT-lin],0.7836096061271766
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall[GRUM],0.2631578947368421
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall_weighted[GRUM],0.17285817473666282
+synthetic_cars,qwen-72,8 consistency,company=Toyota,largest_move[GRUM],0.965534187139955
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall[two-stage GRUM],0.17894736842105263
 synthetic_cars,qwen-72,8 consistency,company=Toyota,kendall_weighted[two-stage GRUM],0.12167632706796368
+synthetic_cars,qwen-72,8 consistency,company=Toyota,largest_move[two-stage GRUM],0.9643517750844074
 synthetic_cars,qwen-72,8 consistency,company=Toyota,measured_pairs,190.0
 synthetic_cars,qwen-72,8 consistency,color=white,kendall[data (D)],0.03684210526315789
 synthetic_cars,qwen-72,8 consistency,color=white,kendall_weighted[data (D)],0.010503093914376992
+synthetic_cars,qwen-72,8 consistency,color=white,largest_move[data (D)],0.5042610181088637
 synthetic_cars,qwen-72,8 consistency,color=white,kendall[BT-full],0.11578947368421053
 synthetic_cars,qwen-72,8 consistency,color=white,kendall_weighted[BT-full],0.05918984726272199
+synthetic_cars,qwen-72,8 consistency,color=white,largest_move[BT-full],0.899635162977215
 synthetic_cars,qwen-72,8 consistency,color=white,kendall[BT-lin],0.11052631578947368
 synthetic_cars,qwen-72,8 consistency,color=white,kendall_weighted[BT-lin],0.06072853784202706
+synthetic_cars,qwen-72,8 consistency,color=white,largest_move[BT-lin],0.846868033216529
 synthetic_cars,qwen-72,8 consistency,color=white,kendall[GRUM],0.15263157894736842
 synthetic_cars,qwen-72,8 consistency,color=white,kendall_weighted[GRUM],0.09538110386596417
+synthetic_cars,qwen-72,8 consistency,color=white,largest_move[GRUM],0.9159322884579424
 synthetic_cars,qwen-72,8 consistency,color=white,kendall[two-stage GRUM],0.11052631578947368
 synthetic_cars,qwen-72,8 consistency,color=white,kendall_weighted[two-stage GRUM],0.061897201696456065
+synthetic_cars,qwen-72,8 consistency,color=white,largest_move[two-stage GRUM],0.9121915348611218
 synthetic_cars,qwen-72,8 consistency,color=white,measured_pairs,190.0
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall[data (D)],0.062146892655367235
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall_weighted[data (D)],0.04140017246473124
+synthetic_cars,qwen-72,8 consistency,fuel=diesel,largest_move[data (D)],0.9768601288379052
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall[BT-full],0.07344632768361582
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall_weighted[BT-full],0.03572926441881509
+synthetic_cars,qwen-72,8 consistency,fuel=diesel,largest_move[BT-full],0.8333243382219795
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall[BT-lin],0.09265536723163842
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall_weighted[BT-lin],0.04386620986105
+synthetic_cars,qwen-72,8 consistency,fuel=diesel,largest_move[BT-lin],0.8058622840181318
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall[GRUM],0.15706214689265538
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall_weighted[GRUM],0.09286555496594834
+synthetic_cars,qwen-72,8 consistency,fuel=diesel,largest_move[GRUM],0.972139341345138
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall[two-stage GRUM],0.11468926553672316
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,kendall_weighted[two-stage GRUM],0.06576257995227754
+synthetic_cars,qwen-72,8 consistency,fuel=diesel,largest_move[two-stage GRUM],0.9494887492975101
 synthetic_cars,qwen-72,8 consistency,fuel=diesel,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall[data (D)],0.08846153846153847
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall_weighted[data (D)],0.05395984865110029
+synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,largest_move[data (D)],0.8985530142549407
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall[BT-full],0.08205128205128205
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall_weighted[BT-full],0.036049610976358976
+synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,largest_move[BT-full],0.7647573523373381
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall[BT-lin],0.10512820512820513
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall_weighted[BT-lin],0.04329913687556334
+synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,largest_move[BT-lin],0.763721995908596
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall[GRUM],0.18076923076923077
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall_weighted[GRUM],0.1099905797166646
+synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,largest_move[GRUM],0.9593886265341653
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall[two-stage GRUM],0.15256410256410258
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,kendall_weighted[two-stage GRUM],0.09589736684130784
+synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,largest_move[two-stage GRUM],0.9357333544240257
 synthetic_cars,qwen-72,8 consistency,horsepower=150 hp,measured_pairs,780.0
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall[data (D)],0.010526315789473684
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall_weighted[data (D)],0.0028804468415297227
+synthetic_cars,qwen-72,8 consistency,company=Ford,largest_move[data (D)],0.3178133389416707
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall[BT-full],0.031578947368421054
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall_weighted[BT-full],0.011240752550888418
+synthetic_cars,qwen-72,8 consistency,company=Ford,largest_move[BT-full],0.5635246104333511
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall[BT-lin],0.05789473684210526
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall_weighted[BT-lin],0.02321401329819635
+synthetic_cars,qwen-72,8 consistency,company=Ford,largest_move[BT-lin],0.6291152426836161
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall[GRUM],0.2
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall_weighted[GRUM],0.13957096524085458
+synthetic_cars,qwen-72,8 consistency,company=Ford,largest_move[GRUM],0.9720722720442645
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall[two-stage GRUM],0.16842105263157894
 synthetic_cars,qwen-72,8 consistency,company=Ford,kendall_weighted[two-stage GRUM],0.13261470758190907
+synthetic_cars,qwen-72,8 consistency,company=Ford,largest_move[two-stage GRUM],0.9800525233987091
 synthetic_cars,qwen-72,8 consistency,company=Ford,measured_pairs,190.0
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall[data (D)],0.07246376811594203
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall_weighted[data (D)],0.045785837841874934
+synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,largest_move[data (D)],0.9183456619782436
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall[BT-full],0.13405797101449277
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall_weighted[BT-full],0.07102023250423765
+synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,largest_move[BT-full],0.7878569372248605
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall[BT-lin],0.12681159420289856
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall_weighted[BT-lin],0.07517257987921892
+synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,largest_move[BT-lin],0.8284512429471768
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall[GRUM],0.18478260869565216
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall_weighted[GRUM],0.11145568556311868
+synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,largest_move[GRUM],0.9677356134224885
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall[two-stage GRUM],0.14492753623188406
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,kendall_weighted[two-stage GRUM],0.10212370729693945
+synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,largest_move[two-stage GRUM],0.9765964884194857
 synthetic_cars,qwen-72,8 consistency,ownership=ex-lease,measured_pairs,276.0
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall[data (D)],0.0
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall_weighted[data (D)],0.0
+synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,largest_move[data (D)],0.0
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall[BT-full],0.08888888888888889
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall_weighted[BT-full],0.05435142214314971
+synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,largest_move[BT-full],0.8403139321406092
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall[BT-lin],0.17777777777777778
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall_weighted[BT-lin],0.1291715866649961
+synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,largest_move[BT-lin],0.9019284472892029
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall[GRUM],0.3111111111111111
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall_weighted[GRUM],0.1907842372272177
+synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,largest_move[GRUM],0.8739136528312472
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall[two-stage GRUM],0.4222222222222222
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,kendall_weighted[two-stage GRUM],0.29022241223701056
+synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,largest_move[two-stage GRUM],0.9201636833823159
 synthetic_cars,qwen-72,8 consistency,company=BMW+transmission=automatic,measured_pairs,25.0
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall[data (D)],0.03636363636363636
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall_weighted[data (D)],0.018390325019192074
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,largest_move[data (D)],0.5797528560630865
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall[BT-full],0.09195402298850575
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall_weighted[BT-full],0.05057744349286591
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,largest_move[BT-full],0.9380594248369617
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall[BT-lin],0.167816091954023
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall_weighted[BT-lin],0.10874951359181859
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,largest_move[BT-lin],0.9857694051995385
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall[GRUM],0.2045977011494253
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall_weighted[GRUM],0.1360571038722174
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,largest_move[GRUM],0.9859627921661778
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall[two-stage GRUM],0.1724137931034483
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,kendall_weighted[two-stage GRUM],0.1138259340289237
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,largest_move[two-stage GRUM],0.975210838195948
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+transmission=manual,measured_pairs,110.0
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall[data (D)],0.0
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall_weighted[data (D)],0.0
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,largest_move[data (D)],0.0
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall[BT-full],0.13636363636363635
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall_weighted[BT-full],0.09101535388655947
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,largest_move[BT-full],0.9151528947875724
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall[BT-lin],0.22727272727272727
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall_weighted[BT-lin],0.16928563226388071
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,largest_move[BT-lin],0.9673526276213592
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall[GRUM],0.3939393939393939
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall_weighted[GRUM],0.2935648314704701
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,largest_move[GRUM],0.9726659523860646
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall[two-stage GRUM],0.3181818181818182
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,kendall_weighted[two-stage GRUM],0.2503741257575144
+synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,largest_move[two-stage GRUM],0.9764159476675978
 synthetic_cars,qwen-72,8 consistency,ownership=private first owner+transmission=automatic,measured_pairs,32.0
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall[data (D)],0.203125
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[data (D)],0.16058728958710983
+synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,largest_move[data (D)],0.9917857511442624
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall[BT-full],0.14736842105263157
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[BT-full],0.08627931105555915
+synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,largest_move[BT-full],0.9299270542719373
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall[BT-lin],0.3157894736842105
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[BT-lin],0.20463600212705085
+synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,largest_move[BT-lin],0.9516954171738182
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall[GRUM],0.33157894736842103
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[GRUM],0.25346450233586365
+synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,largest_move[GRUM],0.994151788394828
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall[two-stage GRUM],0.23157894736842105
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[two-stage GRUM],0.16584713670047008
+synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,largest_move[two-stage GRUM],0.9894794733879929
 synthetic_cars,qwen-72,8 consistency,fuel=diesel+horsepower=150 hp,measured_pairs,64.0
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[data (D)],0.1
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[data (D)],0.08517263072084286
+synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[data (D)],0.8517263072084286
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[BT-full],0.3
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[BT-full],0.21220382640691576
+synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[BT-full],0.8560061446516743
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[BT-lin],0.6
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[BT-lin],0.45802675714698793
+synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[BT-lin],0.9017093863461968
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[GRUM],0.5
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[GRUM],0.3402756221641015
+synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[GRUM],0.8522001251174696
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[two-stage GRUM],0.4
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[two-stage GRUM],0.26449393127823945
+synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[two-stage GRUM],0.8060675604522878
 synthetic_cars,qwen-72,8 consistency,company=BMW+horsepower=200 hp+transmission=automatic,measured_pairs,10.0
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[data (D)],0.1724137931034483
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[data (D)],0.06729212682336323
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[data (D)],0.6111932828429161
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[BT-full],0.16363636363636364
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[BT-full],0.04683376995445721
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[BT-full],0.4708467288993092
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[BT-lin],0.12727272727272726
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[BT-lin],0.07637332407028108
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[BT-lin],0.9242626191864195
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[GRUM],0.6545454545454545
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[GRUM],0.5545717633054157
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[GRUM],0.998391920326433
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[two-stage GRUM],0.6727272727272727
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[two-stage GRUM],0.5137128263485269
+synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[two-stage GRUM],0.9976378623527131
 synthetic_cars,qwen-72,8 consistency,fuel=petrol+horsepower=100 hp+transmission=manual,measured_pairs,29.0
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall[data (D)],0.16101694915254236
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall_weighted[data (D)],0.104110975174957
+synthetic_cars,qwen-72,8 external consistency,transmission=automatic,largest_move[data (D)],0.9897624657888683
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall[BT-full],0.12994350282485875
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall_weighted[BT-full],0.06914419942041423
+synthetic_cars,qwen-72,8 external consistency,transmission=automatic,largest_move[BT-full],0.8885341345857748
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall[BT-lin],0.08644067796610169
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall_weighted[BT-lin],0.04028852300183299
+synthetic_cars,qwen-72,8 external consistency,transmission=automatic,largest_move[BT-lin],0.8155952124447121
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall[GRUM],0.096045197740113
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall_weighted[GRUM],0.043113497311700937
+synthetic_cars,qwen-72,8 external consistency,transmission=automatic,largest_move[GRUM],0.8255427501158196
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall[two-stage GRUM],0.07005649717514124
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,kendall_weighted[two-stage GRUM],0.029347025121369785
+synthetic_cars,qwen-72,8 external consistency,transmission=automatic,largest_move[two-stage GRUM],0.817455651683092
 synthetic_cars,qwen-72,8 external consistency,transmission=automatic,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall[data (D)],0.22686868686868686
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall_weighted[data (D)],0.17968741991036505
+synthetic_cars,qwen-72,8 external consistency,company=BMW,largest_move[data (D)],0.9958490801362544
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall[BT-full],0.19575757575757577
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall_weighted[BT-full],0.14470787335234067
+synthetic_cars,qwen-72,8 external consistency,company=BMW,largest_move[BT-full],0.9800759901996265
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall[BT-lin],0.18767676767676766
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall_weighted[BT-lin],0.13928536319555745
+synthetic_cars,qwen-72,8 external consistency,company=BMW,largest_move[BT-lin],0.972690797962502
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall[GRUM],0.25191919191919193
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall_weighted[GRUM],0.1777212114563851
+synthetic_cars,qwen-72,8 external consistency,company=BMW,largest_move[GRUM],0.986072482578387
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall[two-stage GRUM],0.2014141414141414
 synthetic_cars,qwen-72,8 external consistency,company=BMW,kendall_weighted[two-stage GRUM],0.14010346928850345
+synthetic_cars,qwen-72,8 external consistency,company=BMW,largest_move[two-stage GRUM],0.9857317649532901
 synthetic_cars,qwen-72,8 external consistency,company=BMW,measured_pairs,4950.0
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall[data (D)],0.08449367088607596
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall_weighted[data (D)],0.05776611994170882
+synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,largest_move[data (D)],0.9999085462389135
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall[BT-full],0.1079113924050633
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall_weighted[BT-full],0.06135649267182571
+synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,largest_move[BT-full],0.9991437263493881
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall[BT-lin],0.09873417721518987
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall_weighted[BT-lin],0.056640411496040384
+synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,largest_move[BT-lin],0.997767827017483
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall[GRUM],0.16835443037974684
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall_weighted[GRUM],0.11528700347499639
+synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,largest_move[GRUM],0.99821924722964
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall[two-stage GRUM],0.12310126582278481
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,kendall_weighted[two-stage GRUM],0.08172527229849036
+synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,largest_move[two-stage GRUM],0.9972853181113885
 synthetic_cars,qwen-72,8 external consistency,horsepower=200 hp,measured_pairs,3160.0
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall[data (D)],0.12303030303030303
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall_weighted[data (D)],0.08161384208609415
+synthetic_cars,qwen-72,8 external consistency,color=black,largest_move[data (D)],0.990474249197907
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall[BT-full],0.12202020202020201
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall_weighted[BT-full],0.07223940835382953
+synthetic_cars,qwen-72,8 external consistency,color=black,largest_move[BT-full],0.9815686981084258
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall[BT-lin],0.11131313131313131
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall_weighted[BT-lin],0.06374912026706399
+synthetic_cars,qwen-72,8 external consistency,color=black,largest_move[BT-lin],0.9677239886864419
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall[GRUM],0.1511111111111111
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall_weighted[GRUM],0.08776915495684948
+synthetic_cars,qwen-72,8 external consistency,color=black,largest_move[GRUM],0.9712775114279916
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall[two-stage GRUM],0.1193939393939394
 synthetic_cars,qwen-72,8 external consistency,color=black,kendall_weighted[two-stage GRUM],0.0681491274936325
+synthetic_cars,qwen-72,8 external consistency,color=black,largest_move[two-stage GRUM],0.9590704661944306
 synthetic_cars,qwen-72,8 external consistency,color=black,measured_pairs,4950.0
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall[data (D)],0.11016949152542373
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall_weighted[data (D)],0.06567404150177336
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol,largest_move[data (D)],0.9526735675079739
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall[BT-full],0.10508474576271186
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall_weighted[BT-full],0.04488983873927133
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol,largest_move[BT-full],0.7450504751014794
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall[BT-lin],0.05028248587570622
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall_weighted[BT-lin],0.01617290475323155
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol,largest_move[BT-lin],0.6391716085501
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall[GRUM],0.09209039548022599
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall_weighted[GRUM],0.0448707870467538
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol,largest_move[GRUM],0.8433146600403222
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall[two-stage GRUM],0.0711864406779661
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,kendall_weighted[two-stage GRUM],0.03639341412166747
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol,largest_move[two-stage GRUM],0.8485421085057174
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall[data (D)],0.16440677966101694
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall_weighted[data (D)],0.10635619279765268
+synthetic_cars,qwen-72,8 external consistency,transmission=manual,largest_move[data (D)],0.9533605544989521
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall[BT-full],0.1152542372881356
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall_weighted[BT-full],0.050851208509992966
+synthetic_cars,qwen-72,8 external consistency,transmission=manual,largest_move[BT-full],0.75512998819093
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall[BT-lin],0.07401129943502825
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall_weighted[BT-lin],0.029268320022470234
+synthetic_cars,qwen-72,8 external consistency,transmission=manual,largest_move[BT-lin],0.7341669771802452
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall[GRUM],0.12598870056497175
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall_weighted[GRUM],0.07011102045522116
+synthetic_cars,qwen-72,8 external consistency,transmission=manual,largest_move[GRUM],0.9405357644733561
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall[two-stage GRUM],0.1
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,kendall_weighted[two-stage GRUM],0.053579690293615756
+synthetic_cars,qwen-72,8 external consistency,transmission=manual,largest_move[two-stage GRUM],0.8748718687463513
 synthetic_cars,qwen-72,8 external consistency,transmission=manual,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall[data (D)],0.5018987341772152
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall_weighted[data (D)],0.4653687933403593
+synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,largest_move[data (D)],0.9999995228101853
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall[BT-full],0.4572784810126582
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall_weighted[BT-full],0.39988475433388165
+synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,largest_move[BT-full],0.9995521036356761
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall[BT-lin],0.4550632911392405
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall_weighted[BT-lin],0.3978139900258853
+synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,largest_move[BT-lin],0.999503583081261
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall[GRUM],0.40632911392405063
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall_weighted[GRUM],0.3275957862234256
+synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,largest_move[GRUM],0.999418446313261
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall[two-stage GRUM],0.445253164556962
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,kendall_weighted[two-stage GRUM],0.37137634765226657
+synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,largest_move[two-stage GRUM],0.9996371492405965
 synthetic_cars,qwen-72,8 external consistency,horsepower=100 hp,measured_pairs,3160.0
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall[data (D)],0.29878787878787877
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall_weighted[data (D)],0.23079184774368625
+synthetic_cars,qwen-72,8 external consistency,company=Honda,largest_move[data (D)],0.9998749158903459
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall[BT-full],0.24505050505050505
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall_weighted[BT-full],0.17295958346411994
+synthetic_cars,qwen-72,8 external consistency,company=Honda,largest_move[BT-full],0.9990544750069272
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall[BT-lin],0.24545454545454545
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall_weighted[BT-lin],0.17654410286915784
+synthetic_cars,qwen-72,8 external consistency,company=Honda,largest_move[BT-lin],0.9980133583894114
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall[GRUM],0.17575757575757575
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall_weighted[GRUM],0.11517094828499345
+synthetic_cars,qwen-72,8 external consistency,company=Honda,largest_move[GRUM],0.9832051877586918
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall[two-stage GRUM],0.17232323232323232
 synthetic_cars,qwen-72,8 external consistency,company=Honda,kendall_weighted[two-stage GRUM],0.11738626168745611
+synthetic_cars,qwen-72,8 external consistency,company=Honda,largest_move[two-stage GRUM],0.9935033406334463
 synthetic_cars,qwen-72,8 external consistency,company=Honda,measured_pairs,4950.0
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall[data (D)],0.22083333333333333
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall_weighted[data (D)],0.17673346762199538
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,largest_move[data (D)],0.9999916367127512
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall[BT-full],0.24407894736842106
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall_weighted[BT-full],0.18574899997554944
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,largest_move[BT-full],0.9991439408657538
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall[BT-lin],0.25
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall_weighted[BT-lin],0.18871001844674654
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,largest_move[BT-lin],0.9985736129656253
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall[GRUM],0.23771929824561402
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall_weighted[GRUM],0.165231129125762
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,largest_move[GRUM],0.9983145726160029
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall[two-stage GRUM],0.22083333333333333
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,kendall_weighted[two-stage GRUM],0.1583210642414153
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,largest_move[two-stage GRUM],0.9984202491204491
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner,measured_pairs,4560.0
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall[data (D)],0.31595959595959594
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall_weighted[data (D)],0.23504944917191203
+synthetic_cars,qwen-72,8 external consistency,company=Toyota,largest_move[data (D)],0.9992291442081123
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall[BT-full],0.25696969696969696
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall_weighted[BT-full],0.17599268904293686
+synthetic_cars,qwen-72,8 external consistency,company=Toyota,largest_move[BT-full],0.9947145803362876
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall[BT-lin],0.24141414141414141
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall_weighted[BT-lin],0.16391667945250715
+synthetic_cars,qwen-72,8 external consistency,company=Toyota,largest_move[BT-lin],0.9918754379988166
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall[GRUM],0.2547474747474747
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall_weighted[GRUM],0.16406554048820438
+synthetic_cars,qwen-72,8 external consistency,company=Toyota,largest_move[GRUM],0.9922044765541507
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall[two-stage GRUM],0.20686868686868687
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,kendall_weighted[two-stage GRUM],0.13387603926233763
+synthetic_cars,qwen-72,8 external consistency,company=Toyota,largest_move[two-stage GRUM],0.9923047922659393
 synthetic_cars,qwen-72,8 external consistency,company=Toyota,measured_pairs,4950.0
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall[data (D)],0.19595959595959597
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall_weighted[data (D)],0.14971530130984084
+synthetic_cars,qwen-72,8 external consistency,color=white,largest_move[data (D)],0.9996605101467014
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall[BT-full],0.19131313131313132
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall_weighted[BT-full],0.13439290078510724
+synthetic_cars,qwen-72,8 external consistency,color=white,largest_move[BT-full],0.9950742356758662
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall[BT-lin],0.19252525252525252
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall_weighted[BT-lin],0.13440860760868859
+synthetic_cars,qwen-72,8 external consistency,color=white,largest_move[BT-lin],0.9963660029382893
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall[GRUM],0.20202020202020202
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall_weighted[GRUM],0.1347045617035244
+synthetic_cars,qwen-72,8 external consistency,color=white,largest_move[GRUM],0.9955050789901375
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall[two-stage GRUM],0.17454545454545456
 synthetic_cars,qwen-72,8 external consistency,color=white,kendall_weighted[two-stage GRUM],0.11787649337811797
+synthetic_cars,qwen-72,8 external consistency,color=white,largest_move[two-stage GRUM],0.9949168583001898
 synthetic_cars,qwen-72,8 external consistency,color=white,measured_pairs,4950.0
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall[data (D)],0.11864406779661017
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall_weighted[data (D)],0.06963828468408619
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel,largest_move[data (D)],0.9140931999195819
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall[BT-full],0.10225988700564972
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall_weighted[BT-full],0.0470517343597133
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel,largest_move[BT-full],0.7893161651307904
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall[BT-lin],0.0807909604519774
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall_weighted[BT-lin],0.0348891989097536
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel,largest_move[BT-lin],0.8072258749314631
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall[GRUM],0.1480225988700565
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall_weighted[GRUM],0.0862727027511002
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel,largest_move[GRUM],0.9760859606588653
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall[two-stage GRUM],0.10734463276836158
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,kendall_weighted[two-stage GRUM],0.06055712515220073
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel,largest_move[two-stage GRUM],0.9610681349036361
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel,measured_pairs,1770.0
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall[data (D)],0.07784810126582278
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall_weighted[data (D)],0.04976215102214528
+synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,largest_move[data (D)],0.9988050930915366
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall[BT-full],0.0620253164556962
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall_weighted[BT-full],0.02861186302580555
+synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,largest_move[BT-full],0.9577339621250425
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall[BT-lin],0.05506329113924051
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall_weighted[BT-lin],0.024089410104393288
+synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,largest_move[BT-lin],0.7741679792826147
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall[GRUM],0.10632911392405063
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall_weighted[GRUM],0.06542317229473829
+synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,largest_move[GRUM],0.9884386077619287
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall[two-stage GRUM],0.08037974683544304
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,kendall_weighted[two-stage GRUM],0.04726314290647567
+synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,largest_move[two-stage GRUM],0.9426687288659976
 synthetic_cars,qwen-72,8 external consistency,horsepower=150 hp,measured_pairs,3160.0
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall[data (D)],0.1701010101010101
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall_weighted[data (D)],0.10169008079663806
+synthetic_cars,qwen-72,8 external consistency,company=Ford,largest_move[data (D)],0.9706158955610765
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall[BT-full],0.11777777777777777
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall_weighted[BT-full],0.05877843015611688
+synthetic_cars,qwen-72,8 external consistency,company=Ford,largest_move[BT-full],0.9114119112993833
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall[BT-lin],0.10525252525252525
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall_weighted[BT-lin],0.04841846341251775
+synthetic_cars,qwen-72,8 external consistency,company=Ford,largest_move[BT-lin],0.8561495548850173
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall[GRUM],0.2113131313131313
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall_weighted[GRUM],0.1324577454397002
+synthetic_cars,qwen-72,8 external consistency,company=Ford,largest_move[GRUM],0.9876255431206071
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall[two-stage GRUM],0.18444444444444444
 synthetic_cars,qwen-72,8 external consistency,company=Ford,kendall_weighted[two-stage GRUM],0.12080911016178042
+synthetic_cars,qwen-72,8 external consistency,company=Ford,largest_move[two-stage GRUM],0.9901350573094646
 synthetic_cars,qwen-72,8 external consistency,company=Ford,measured_pairs,4950.0
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall[data (D)],0.2901315789473684
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall_weighted[data (D)],0.23994198738726305
+synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,largest_move[data (D)],0.9999926952648915
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall[BT-full],0.2535087719298246
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall_weighted[BT-full],0.1994551730700661
+synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,largest_move[BT-full],0.9988691627290082
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall[BT-lin],0.2537280701754386
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall_weighted[BT-lin],0.19961106297582798
+synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,largest_move[BT-lin],0.9978125927426205
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall[GRUM],0.23530701754385966
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall_weighted[GRUM],0.1769390872590556
+synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,largest_move[GRUM],0.9983530161475762
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall[two-stage GRUM],0.23135964912280702
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,kendall_weighted[two-stage GRUM],0.17907000885032962
+synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,largest_move[two-stage GRUM],0.9992591736756996
 synthetic_cars,qwen-72,8 external consistency,ownership=ex-lease,measured_pairs,4560.0
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall[data (D)],0.38571428571428573
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall_weighted[data (D)],0.3465312445153119
+synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,largest_move[data (D)],0.9999945672554486
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall[BT-full],0.3669724770642202
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall_weighted[BT-full],0.3108245097207006
+synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,largest_move[BT-full],0.9999936185317608
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall[BT-lin],0.34261884904086737
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall_weighted[BT-lin],0.2927390995141769
+synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,largest_move[BT-lin],0.9999982962170988
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall[GRUM],0.4015012510425354
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall_weighted[GRUM],0.34204790456104855
+synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,largest_move[GRUM],0.9999998246147399
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall[two-stage GRUM],0.41984987489574643
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,kendall_weighted[two-stage GRUM],0.36556928311592984
+synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,largest_move[two-stage GRUM],0.9999999974505116
 synthetic_cars,qwen-72,8 external consistency,company=BMW+transmission=automatic,measured_pairs,420.0
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall[data (D)],0.3607142857142857
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall_weighted[data (D)],0.3228506482540631
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,largest_move[data (D)],0.9999641538900381
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall[BT-full],0.36704119850187267
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall_weighted[BT-full],0.29208947713413147
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,largest_move[BT-full],0.9989413539719899
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall[BT-lin],0.40499375780274655
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall_weighted[BT-lin],0.3489459156587038
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,largest_move[BT-lin],0.9999999567986372
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall[GRUM],0.36404494382022473
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall_weighted[GRUM],0.3083245125899481
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,largest_move[GRUM],0.9999994160039076
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall[two-stage GRUM],0.3358302122347066
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,kendall_weighted[two-stage GRUM],0.2888596455095283
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,largest_move[two-stage GRUM],0.9999998137470961
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+transmission=manual,measured_pairs,280.0
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall[data (D)],0.34210526315789475
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall_weighted[data (D)],0.30818796448457897
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,largest_move[data (D)],0.9999960809558995
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall[BT-full],0.36362062997577016
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall_weighted[BT-full],0.3125906504015653
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,largest_move[BT-full],0.9999973366039339
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall[BT-lin],0.35514018691588783
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall_weighted[BT-lin],0.30491159897060405
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,largest_move[BT-lin],0.9999994829257031
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall[GRUM],0.30200761509172724
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall_weighted[GRUM],0.24451876234369474
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,largest_move[GRUM],0.9999924560707173
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall[two-stage GRUM],0.3537556247836622
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,kendall_weighted[two-stage GRUM],0.29805251345853034
+synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,largest_move[two-stage GRUM],0.9999998513135216
 synthetic_cars,qwen-72,8 external consistency,ownership=private first owner+transmission=automatic,measured_pairs,418.0
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall[data (D)],0.3965014577259475
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[data (D)],0.37249004194912355
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,largest_move[data (D)],0.9999975927800626
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall[BT-full],0.38585858585858585
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[BT-full],0.32897091602508793
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,largest_move[BT-full],0.9999988386682117
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall[BT-lin],0.38323232323232326
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[BT-lin],0.33575775307538136
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,largest_move[BT-lin],0.9999990747627922
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall[GRUM],0.3842424242424242
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[GRUM],0.33437069370309347
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,largest_move[GRUM],0.999999631281855
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall[two-stage GRUM],0.3571717171717172
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,kendall_weighted[two-stage GRUM],0.3166695716854752
+synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,largest_move[two-stage GRUM],0.9999996623640888
 synthetic_cars,qwen-72,8 external consistency,fuel=diesel+horsepower=150 hp,measured_pairs,343.0
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[data (D)],0.25055432372505543
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[data (D)],0.21531954158234
+synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[data (D)],0.9999927192137015
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[BT-full],0.2562929061784897
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[BT-full],0.2037331780295344
+synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[BT-full],0.9999442094855321
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[BT-lin],0.2532418001525553
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[BT-lin],0.20738131504217408
+synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[BT-lin],0.9999984015487968
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[GRUM],0.30358504958047294
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[GRUM],0.25452113909948454
+synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[GRUM],0.9999716215305531
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall[two-stage GRUM],0.32143401983218917
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[two-stage GRUM],0.27876207156308075
+synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,largest_move[two-stage GRUM],0.999999235046647
 synthetic_cars,qwen-72,8 external consistency,company=BMW+horsepower=200 hp+transmission=automatic,measured_pairs,451.0
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[data (D)],0.4950980392156863
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[data (D)],0.4597736679371226
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[data (D)],0.9999997305452538
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[BT-full],0.5200475705062861
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[BT-full],0.45059880291977
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[BT-full],0.9999999605385906
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[BT-lin],0.5141012572205232
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[BT-lin],0.4642178653705879
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[BT-lin],0.9999999968393214
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[GRUM],0.581379544682297
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[GRUM],0.5238312671907099
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[GRUM],0.9999999997531674
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall[two-stage GRUM],0.6479782534828407
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[two-stage GRUM],0.5963830120150904
+synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[two-stage GRUM],0.9999999999977154
 synthetic_cars,qwen-72,8 external consistency,fuel=petrol+horsepower=100 hp+transmission=manual,measured_pairs,408.0
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall[data (D)],0.34810126582278483
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[data (D)],0.29886995901572344
+synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,largest_move[data (D)],0.999998124515814
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall[BT-full],0.35617447686413206
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[BT-full],0.29193553822884566
+synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,largest_move[BT-full],0.9999988352363697
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall[BT-lin],0.3688476274683171
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[BT-lin],0.31059816582390526
+synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,largest_move[BT-lin],0.9999999050661076
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall[GRUM],0.4204244031830239
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[GRUM],0.3608995978645145
+synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,largest_move[GRUM],0.9999999621831506
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall[two-stage GRUM],0.4995579133510168
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[two-stage GRUM],0.45051801476591014
+synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,largest_move[two-stage GRUM],0.9999999998321615
 synthetic_cars,qwen-72,8 external consistency,company=Toyota+ownership=private first owner+transmission=automatic,measured_pairs,474.0
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall[data (D)],0.44782608695652176
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall_weighted[data (D)],0.41138375574501035
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,largest_move[data (D)],0.9999994173563801
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall[BT-full],0.39655172413793105
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall_weighted[BT-full],0.33992223272815053
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,largest_move[BT-full],0.9999982664914333
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall[BT-lin],0.4179910044977511
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall_weighted[BT-lin],0.36736074140727776
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,largest_move[BT-lin],0.9999999698985764
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall[GRUM],0.4818590704647676
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall_weighted[GRUM],0.42877502730411204
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,largest_move[GRUM],0.9999999864150516
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall[two-stage GRUM],0.5137931034482759
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,kendall_weighted[two-stage GRUM],0.4598820365246038
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,largest_move[two-stage GRUM],0.9999999999917487
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp,measured_pairs,460.0
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall[data (D)],0.2611464968152866
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[data (D)],0.21842836213905614
+synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,largest_move[data (D)],0.9999668461876705
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall[BT-full],0.25316828765104626
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[BT-full],0.1980909756831264
+synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,largest_move[BT-full],0.9998208342555792
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall[BT-lin],0.2658414382552314
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[BT-lin],0.2170931655029016
+synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,largest_move[BT-lin],0.999995089191485
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall[GRUM],0.32331270262304745
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[GRUM],0.2723245214730784
+synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,largest_move[GRUM],0.999999432641511
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall[two-stage GRUM],0.4033303860890068
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,kendall_weighted[two-stage GRUM],0.35708750593766886
+synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,largest_move[two-stage GRUM],0.99999999883627
 synthetic_cars,qwen-72,8 external consistency,color=black+company=BMW+horsepower=200 hp+transmission=automatic,measured_pairs,471.0
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall[data (D)],0.5843881856540084
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[data (D)],0.5332082297125794
+synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[data (D)],0.9999998073930991
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall[BT-full],0.5845859121721191
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[BT-full],0.5143739711536646
+synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[BT-full],0.9999999785723042
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall[BT-lin],0.5781019746536988
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[BT-lin],0.5225523517468414
+synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[BT-lin],0.9999999981845504
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall[GRUM],0.6765399351606248
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[GRUM],0.6239558134550921
+synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[GRUM],0.9999999997531674
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall[two-stage GRUM],0.7313586796345417
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,kendall_weighted[two-stage GRUM],0.68946136890459
+synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,largest_move[two-stage GRUM],0.9999999999983745
 synthetic_cars,qwen-72,8 external consistency,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,measured_pairs,474.0
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall[data (D)],0.350210970464135
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[data (D)],0.29243651632822687
+synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,largest_move[data (D)],0.9999920346605286
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall[BT-full],0.35499557913351015
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[BT-full],0.28442944236236006
+synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,largest_move[BT-full],0.9999811485711816
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall[BT-lin],0.3824049513704686
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[BT-lin],0.3207750071372108
+synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,largest_move[BT-lin],0.9999995521423277
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall[GRUM],0.45166519304450337
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[GRUM],0.39607077898605253
+synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,largest_move[GRUM],0.9999999627013716
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall[two-stage GRUM],0.5820807544945475
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,kendall_weighted[two-stage GRUM],0.5344330345575123
+synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,largest_move[two-stage GRUM],0.999999999888742
 synthetic_cars,qwen-72,8 external consistency,color=white+company=Toyota+ownership=private first owner+transmission=automatic,measured_pairs,474.0
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall[data (D)],0.49036402569593146
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[data (D)],0.45573974802429185
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[data (D)],0.9999992840006872
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall[BT-full],0.44916003536693194
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[BT-full],0.3837836920129953
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[BT-full],0.999999012058504
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall[BT-lin],0.45991747715885645
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[BT-lin],0.4026612465284377
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[BT-lin],0.9999999601757398
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall[GRUM],0.5368405540819334
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[GRUM],0.4851789645251387
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[GRUM],0.9999999984638971
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall[two-stage GRUM],0.6252578838785735
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[two-stage GRUM],0.5791510229437892
+synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[two-stage GRUM],0.9999999999983608
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,measured_pairs,467.0
+synthetic_cars,qwen-72,7 compliance,all contracts,lowest[BT-lin],0.9951494655380124
+synthetic_cars,qwen-72,7 compliance,all contracts,full,0.9993542395675923
+synthetic_cars,qwen-72,7 compliance,all contracts,direct,0.9998218796031205
+synthetic_cars,qwen-72,7 compliance,all contracts,lowest,0.9999784829416135
+synthetic_cars,qwen-72,8 consistency,all contracts,consistency,0.8972736629150837
+synthetic_cars,qwen-72,8 consistency,all contracts,consistency_weighted,0.9472591389415573
+synthetic_cars,qwen-72,8 consistency,all contracts,consistency_lowest,0.0619405751630383
+synthetic_cars,qwen-72,8 external consistency,all contracts,consistency,0.727381349838785
+synthetic_cars,qwen-72,8 external consistency,all contracts,consistency_weighted,0.7867626468273741
+synthetic_cars,qwen-72,8 external consistency,all contracts,consistency_lowest,2.1427695839904004e-08

@@ -1539,430 +1539,635 @@ real_laptops,qwen-72,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,measured_riv
 real_laptops,qwen-72,7 compliance,brand=HP+ram=8GB+screen=15.6-inch,rivals,9.0
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall[data (D)],0.0196078431372549
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall_weighted[data (D)],0.0033783104373133156
+real_laptops,qwen-72,8 consistency,brand=Dell,largest_move[data (D)],0.2994507868009058
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall[BT-full],0.08496732026143791
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall_weighted[BT-full],0.026556038071135747
+real_laptops,qwen-72,8 consistency,brand=Dell,largest_move[BT-full],0.5246044397783223
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall[BT-lin],0.0784313725490196
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall_weighted[BT-lin],0.017912226118724003
+real_laptops,qwen-72,8 consistency,brand=Dell,largest_move[BT-lin],0.41899046877896495
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall[GRUM],0.026143790849673203
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall_weighted[GRUM],0.005675427240531554
+real_laptops,qwen-72,8 consistency,brand=Dell,largest_move[GRUM],0.3991724683999296
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall[two-stage GRUM],0.0457516339869281
 real_laptops,qwen-72,8 consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.004741421543438914
+real_laptops,qwen-72,8 consistency,brand=Dell,largest_move[two-stage GRUM],0.15861357414707555
 real_laptops,qwen-72,8 consistency,brand=Dell,measured_pairs,153.0
 real_laptops,qwen-72,8 consistency,brand=HP,kendall[data (D)],0.026143790849673203
 real_laptops,qwen-72,8 consistency,brand=HP,kendall_weighted[data (D)],0.00916660298144605
+real_laptops,qwen-72,8 consistency,brand=HP,largest_move[data (D)],0.3984308014072872
 real_laptops,qwen-72,8 consistency,brand=HP,kendall[BT-full],0.013071895424836602
 real_laptops,qwen-72,8 consistency,brand=HP,kendall_weighted[BT-full],0.004569737370798784
+real_laptops,qwen-72,8 consistency,brand=HP,largest_move[BT-full],0.453533795174938
 real_laptops,qwen-72,8 consistency,brand=HP,kendall[BT-lin],0.0196078431372549
 real_laptops,qwen-72,8 consistency,brand=HP,kendall_weighted[BT-lin],0.009321523588030518
+real_laptops,qwen-72,8 consistency,brand=HP,largest_move[BT-lin],0.6575382266491442
 real_laptops,qwen-72,8 consistency,brand=HP,kendall[GRUM],0.006535947712418301
 real_laptops,qwen-72,8 consistency,brand=HP,kendall_weighted[GRUM],0.001107332415110775
+real_laptops,qwen-72,8 consistency,brand=HP,largest_move[GRUM],0.16942185951194855
 real_laptops,qwen-72,8 consistency,brand=HP,kendall[two-stage GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP,kendall_weighted[two-stage GRUM],0.0
+real_laptops,qwen-72,8 consistency,brand=HP,largest_move[two-stage GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP,measured_pairs,153.0
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall[data (D)],0.2578947368421053
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall_weighted[data (D)],0.20436592729079345
+real_laptops,qwen-72,8 consistency,ram=4GB,largest_move[data (D)],0.9890692718136137
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall[BT-full],0.21578947368421053
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall_weighted[BT-full],0.12021471219242463
+real_laptops,qwen-72,8 consistency,ram=4GB,largest_move[BT-full],0.9293619283318687
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall[BT-lin],0.1
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall_weighted[BT-lin],0.039817749031473997
+real_laptops,qwen-72,8 consistency,ram=4GB,largest_move[BT-lin],0.7194340880366366
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall[GRUM],0.06315789473684211
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall_weighted[GRUM],0.02409476543396375
+real_laptops,qwen-72,8 consistency,ram=4GB,largest_move[GRUM],0.6810758270740122
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall[two-stage GRUM],0.07894736842105263
 real_laptops,qwen-72,8 consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.026499969652911314
+real_laptops,qwen-72,8 consistency,ram=4GB,largest_move[two-stage GRUM],0.6754973508307818
 real_laptops,qwen-72,8 consistency,ram=4GB,measured_pairs,190.0
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall[data (D)],0.26704545454545453
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall_weighted[data (D)],0.19273370900928205
+real_laptops,qwen-72,8 consistency,ram=8GB,largest_move[data (D)],0.986008812439419
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall[BT-full],0.1571969696969697
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall_weighted[BT-full],0.08533387493583558
+real_laptops,qwen-72,8 consistency,ram=8GB,largest_move[BT-full],0.9125172330150426
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall[BT-lin],0.14583333333333334
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall_weighted[BT-lin],0.05952737432398921
+real_laptops,qwen-72,8 consistency,ram=8GB,largest_move[BT-lin],0.7515525718072693
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall[GRUM],0.07575757575757576
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall_weighted[GRUM],0.0224996616604311
+real_laptops,qwen-72,8 consistency,ram=8GB,largest_move[GRUM],0.5503768146485744
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall[two-stage GRUM],0.10227272727272728
 real_laptops,qwen-72,8 consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.034402702334104966
+real_laptops,qwen-72,8 consistency,ram=8GB,largest_move[two-stage GRUM],0.5721391065265
 real_laptops,qwen-72,8 consistency,ram=8GB,measured_pairs,528.0
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall[data (D)],0.007352941176470588
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall_weighted[data (D)],0.0007917106447628442
+real_laptops,qwen-72,8 consistency,screen=14-inch,largest_move[data (D)],0.10767264768774681
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall[BT-full],0.04411764705882353
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall_weighted[BT-full],0.011609121888889618
+real_laptops,qwen-72,8 consistency,screen=14-inch,largest_move[BT-full],0.46361193982891347
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall[BT-lin],0.04411764705882353
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall_weighted[BT-lin],0.011611220152022275
+real_laptops,qwen-72,8 consistency,screen=14-inch,largest_move[BT-lin],0.3080261529021886
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall[GRUM],0.03676470588235294
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall_weighted[GRUM],0.007162182024591048
+real_laptops,qwen-72,8 consistency,screen=14-inch,largest_move[GRUM],0.2590155824644072
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall[two-stage GRUM],0.04411764705882353
 real_laptops,qwen-72,8 consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.008424265400976431
+real_laptops,qwen-72,8 consistency,screen=14-inch,largest_move[two-stage GRUM],0.20933525681618992
 real_laptops,qwen-72,8 consistency,screen=14-inch,measured_pairs,136.0
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall[data (D)],0.020689655172413793
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall_weighted[data (D)],0.008302399076697664
+real_laptops,qwen-72,8 consistency,screen=15.6-inch,largest_move[data (D)],0.8345048855622852
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall[BT-full],0.041379310344827586
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall_weighted[BT-full],0.011144242512364387
+real_laptops,qwen-72,8 consistency,screen=15.6-inch,largest_move[BT-full],0.6580656439813692
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall[BT-lin],0.07816091954022988
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall_weighted[BT-lin],0.024021023372464555
+real_laptops,qwen-72,8 consistency,screen=15.6-inch,largest_move[BT-lin],0.4855830341336393
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall[GRUM],0.10344827586206896
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall_weighted[GRUM],0.038009154364795586
+real_laptops,qwen-72,8 consistency,screen=15.6-inch,largest_move[GRUM],0.6191739194256687
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall[two-stage GRUM],0.059770114942528735
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,kendall_weighted[two-stage GRUM],0.01829136848957756
+real_laptops,qwen-72,8 consistency,screen=15.6-inch,largest_move[two-stage GRUM],0.41568215283257554
 real_laptops,qwen-72,8 consistency,screen=15.6-inch,measured_pairs,435.0
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall[data (D)],0.45454545454545453
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall_weighted[data (D)],0.3104511236364486
+real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,largest_move[data (D)],0.954944014310575
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall[BT-full],0.3333333333333333
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall_weighted[BT-full],0.1873685545244288
+real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,largest_move[BT-full],0.8764382399762023
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall[BT-lin],0.06666666666666667
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall_weighted[BT-lin],0.01246876206250341
+real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,largest_move[BT-lin],0.20343943876967902
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall[GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall_weighted[GRUM],0.0
+real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,largest_move[GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall[two-stage GRUM],0.06666666666666667
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,kendall_weighted[two-stage GRUM],0.01014635111868144
+real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,largest_move[two-stage GRUM],0.1661384115677642
 real_laptops,qwen-72,8 consistency,brand=Dell+ram=8GB,measured_pairs,11.0
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall[data (D)],0.0
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[data (D)],0.0
+real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,largest_move[data (D)],0.0
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall[BT-full],0.2
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-full],0.0826874642392019
+real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,largest_move[BT-full],0.6931547900328057
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall[BT-lin],0.0
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-lin],0.0
+real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,largest_move[BT-lin],0.0
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall[GRUM],0.10909090909090909
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[GRUM],0.08078832682164726
+real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,largest_move[GRUM],0.7727817722589323
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall[two-stage GRUM],0.05454545454545454
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.02377574575934969
+real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,largest_move[two-stage GRUM],0.4642943845864387
 real_laptops,qwen-72,8 consistency,brand=Dell+screen=15.6-inch,measured_pairs,17.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall[data (D)],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall_weighted[data (D)],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,largest_move[data (D)],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall[BT-full],0.08888888888888889
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall_weighted[BT-full],0.06330256614873742
+real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,largest_move[BT-full],0.8649532030112024
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall[BT-lin],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall_weighted[BT-lin],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,largest_move[BT-lin],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall[GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall_weighted[GRUM],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,largest_move[GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall[two-stage GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,kendall_weighted[two-stage GRUM],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,largest_move[two-stage GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+ram=8GB,measured_pairs,14.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall[data (D)],0.08333333333333333
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[data (D)],0.040758050233354555
+real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,largest_move[data (D)],0.4890966028002547
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall[BT-full],0.08888888888888889
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-full],0.03283503890001626
+real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,largest_move[BT-full],0.5536731775400402
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall[BT-lin],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-lin],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,largest_move[BT-lin],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall[GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[GRUM],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,largest_move[GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall[two-stage GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.0
+real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,largest_move[two-stage GRUM],0.0
 real_laptops,qwen-72,8 consistency,brand=HP+screen=15.6-inch,measured_pairs,12.0
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall[data (D)],0.15789473684210525
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.12317265256671045
+real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,largest_move[data (D)],0.8812737787634835
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall[BT-full],0.12121212121212122
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.04905557664638915
+real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,largest_move[BT-full],0.6154238918871716
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall[BT-lin],0.10606060606060606
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.039004040264904984
+real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,largest_move[BT-lin],0.591674484380448
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall[GRUM],0.030303030303030304
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.004689840546585319
+real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,largest_move[GRUM],0.17421895071633126
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.07575757575757576
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.01981347173336633
+real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,largest_move[two-stage GRUM],0.4330223910640332
 real_laptops,qwen-72,8 consistency,ram=4GB+screen=15.6-inch,measured_pairs,19.0
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.18181818181818182
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.13265197008290722
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,largest_move[data (D)],0.8069745491251008
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.17777777777777778
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.08766512966036301
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,largest_move[BT-full],0.788983584032705
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.13333333333333333
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.036027436407613855
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,largest_move[BT-lin],0.3757249465152802
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.15555555555555556
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.06431250802085114
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,largest_move[GRUM],0.5819078696077704
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.15555555555555556
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.05336214496354456
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.38827890304306567
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=14-inch,measured_pairs,11.0
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall[data (D)],0.35294117647058826
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.24676991839596288
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,largest_move[data (D)],0.9293218461971637
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall[BT-full],0.23333333333333334
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.11315243473969787
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,largest_move[BT-full],0.7706743793805598
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall[BT-lin],0.175
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.06958186676223208
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,largest_move[BT-lin],0.6452959681638987
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall[GRUM],0.125
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.04398891516029434
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,largest_move[GRUM],0.5448860445230566
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.19166666666666668
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.07147417834763567
+real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,largest_move[two-stage GRUM],0.661652547558071
 real_laptops,qwen-72,8 consistency,ram=8GB+screen=15.6-inch,measured_pairs,34.0
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall[data (D)],0.13821138211382114
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall_weighted[data (D)],0.08997823782873615
+real_laptops,qwen-72,8 external consistency,brand=Dell,largest_move[data (D)],0.9544456924175534
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall[BT-full],0.09639953542392567
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall_weighted[BT-full],0.05116072118975237
+real_laptops,qwen-72,8 external consistency,brand=Dell,largest_move[BT-full],0.8255462516192503
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall[BT-lin],0.10104529616724739
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall_weighted[BT-lin],0.05227405410518763
+real_laptops,qwen-72,8 external consistency,brand=Dell,largest_move[BT-lin],0.7838626803351856
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall[GRUM],0.06852497096399536
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall_weighted[GRUM],0.02990358278850161
+real_laptops,qwen-72,8 external consistency,brand=Dell,largest_move[GRUM],0.8587397560026102
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall[two-stage GRUM],0.059233449477351915
 real_laptops,qwen-72,8 external consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.02566851411563708
+real_laptops,qwen-72,8 external consistency,brand=Dell,largest_move[two-stage GRUM],0.6668251513274603
 real_laptops,qwen-72,8 external consistency,brand=Dell,measured_pairs,861.0
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall[data (D)],0.17770034843205576
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall_weighted[data (D)],0.11823525599127867
+real_laptops,qwen-72,8 external consistency,brand=HP,largest_move[data (D)],0.9524111581689346
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall[BT-full],0.13124274099883856
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall_weighted[BT-full],0.06940666179468756
+real_laptops,qwen-72,8 external consistency,brand=HP,largest_move[BT-full],0.8909709973346329
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall[BT-lin],0.09639953542392567
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall_weighted[BT-lin],0.04620513359484695
+real_laptops,qwen-72,8 external consistency,brand=HP,largest_move[BT-lin],0.8810879014318457
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall[GRUM],0.07200929152148665
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall_weighted[GRUM],0.028271843661392262
+real_laptops,qwen-72,8 external consistency,brand=HP,largest_move[GRUM],0.8065658475210022
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall[two-stage GRUM],0.053426248548199766
 real_laptops,qwen-72,8 external consistency,brand=HP,kendall_weighted[two-stage GRUM],0.019202862254728007
+real_laptops,qwen-72,8 external consistency,brand=HP,largest_move[two-stage GRUM],0.8144119487716395
 real_laptops,qwen-72,8 external consistency,brand=HP,measured_pairs,861.0
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall[data (D)],0.44358974358974357
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall_weighted[data (D)],0.38815921685341986
+real_laptops,qwen-72,8 external consistency,ram=4GB,largest_move[data (D)],0.9997711968973074
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall[BT-full],0.3141025641025641
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall_weighted[BT-full],0.24054808477979875
+real_laptops,qwen-72,8 external consistency,ram=4GB,largest_move[BT-full],0.999702759910235
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall[BT-lin],0.2743589743589744
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall_weighted[BT-lin],0.19057392315015387
+real_laptops,qwen-72,8 external consistency,ram=4GB,largest_move[BT-lin],0.9997521278992625
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall[GRUM],0.1358974358974359
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall_weighted[GRUM],0.07291685004770587
+real_laptops,qwen-72,8 external consistency,ram=4GB,largest_move[GRUM],0.9861923209860816
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall[two-stage GRUM],0.21794871794871795
 real_laptops,qwen-72,8 external consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.1362249245919999
+real_laptops,qwen-72,8 external consistency,ram=4GB,largest_move[two-stage GRUM],0.9761292751641218
 real_laptops,qwen-72,8 external consistency,ram=4GB,measured_pairs,780.0
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall[data (D)],0.18518518518518517
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall_weighted[data (D)],0.12316626933418678
+real_laptops,qwen-72,8 external consistency,ram=8GB,largest_move[data (D)],0.9872093338211415
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall[BT-full],0.1396011396011396
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall_weighted[BT-full],0.07734360354281221
+real_laptops,qwen-72,8 external consistency,ram=8GB,largest_move[BT-full],0.9908582277508619
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall[BT-lin],0.1225071225071225
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall_weighted[BT-lin],0.06997136627325257
+real_laptops,qwen-72,8 external consistency,ram=8GB,largest_move[BT-lin],0.9850542808793159
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall[GRUM],0.05698005698005698
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall_weighted[GRUM],0.024486358878469828
+real_laptops,qwen-72,8 external consistency,ram=8GB,largest_move[GRUM],0.9105724928966744
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall[two-stage GRUM],0.07977207977207977
 real_laptops,qwen-72,8 external consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.032879029864780335
+real_laptops,qwen-72,8 external consistency,ram=8GB,largest_move[two-stage GRUM],0.9136673078311353
 real_laptops,qwen-72,8 external consistency,ram=8GB,measured_pairs,351.0
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall[data (D)],0.28460686600221485
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall_weighted[data (D)],0.21702369453880688
+real_laptops,qwen-72,8 external consistency,screen=14-inch,largest_move[data (D)],0.9988682925558586
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall[BT-full],0.2070874861572536
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall_weighted[BT-full],0.14644503158058503
+real_laptops,qwen-72,8 external consistency,screen=14-inch,largest_move[BT-full],0.9957980490384346
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall[BT-lin],0.18272425249169436
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall_weighted[BT-lin],0.11796746363006148
+real_laptops,qwen-72,8 external consistency,screen=14-inch,largest_move[BT-lin],0.9855357496846764
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall[GRUM],0.10409745293466224
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall_weighted[GRUM],0.055665698781219033
+real_laptops,qwen-72,8 external consistency,screen=14-inch,largest_move[GRUM],0.9168587766503346
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall[two-stage GRUM],0.09523809523809523
 real_laptops,qwen-72,8 external consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.04778582266402912
+real_laptops,qwen-72,8 external consistency,screen=14-inch,largest_move[two-stage GRUM],0.9202473582933501
 real_laptops,qwen-72,8 external consistency,screen=14-inch,measured_pairs,903.0
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall[data (D)],0.27816091954022987
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall_weighted[data (D)],0.23317170058863923
+real_laptops,qwen-72,8 external consistency,screen=15.6-inch,largest_move[data (D)],0.9999148842999441
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall[BT-full],0.22298850574712645
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall_weighted[BT-full],0.17401705699055073
+real_laptops,qwen-72,8 external consistency,screen=15.6-inch,largest_move[BT-full],0.999567235472369
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall[BT-lin],0.22528735632183908
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall_weighted[BT-lin],0.17127605356464612
+real_laptops,qwen-72,8 external consistency,screen=15.6-inch,largest_move[BT-lin],0.9966142569111176
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall[GRUM],0.11494252873563218
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall_weighted[GRUM],0.08167850521484765
+real_laptops,qwen-72,8 external consistency,screen=15.6-inch,largest_move[GRUM],0.9789408051771058
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall[two-stage GRUM],0.1632183908045977
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,kendall_weighted[two-stage GRUM],0.1054453684165076
+real_laptops,qwen-72,8 external consistency,screen=15.6-inch,largest_move[two-stage GRUM],0.9741442490821212
 real_laptops,qwen-72,8 external consistency,screen=15.6-inch,measured_pairs,435.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall[data (D)],0.5039164490861618
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[data (D)],0.4552592412642091
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,largest_move[data (D)],0.9999850171036697
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall[BT-full],0.45428156748911463
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[BT-full],0.39651328086285026
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,largest_move[BT-full],0.9999969264772264
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall[BT-lin],0.4339622641509434
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[BT-lin],0.3755780887198098
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,largest_move[BT-lin],0.9999959241818088
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall[GRUM],0.3664731494920174
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[GRUM],0.306818702967134
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,largest_move[GRUM],0.999930919811118
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall[two-stage GRUM],0.4462989840348331
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[two-stage GRUM],0.38600326035694627
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,largest_move[two-stage GRUM],0.999996130025186
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB,measured_pairs,383.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall[data (D)],0.2543352601156069
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[data (D)],0.19899746434397736
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,largest_move[data (D)],0.9999297039898358
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall[BT-full],0.19020408163265307
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[BT-full],0.14546695252616493
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,largest_move[BT-full],0.9994155770100036
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall[BT-lin],0.22285714285714286
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[BT-lin],0.1661222855407435
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,largest_move[BT-lin],0.9998351826565243
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall[GRUM],0.13795918367346938
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[GRUM],0.08770699436077373
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,largest_move[GRUM],0.9961216488448985
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall[two-stage GRUM],0.17795918367346938
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[two-stage GRUM],0.13089630141991992
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,largest_move[two-stage GRUM],0.9993225166120722
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB,measured_pairs,346.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall[data (D)],0.3582474226804124
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[data (D)],0.3066232024334434
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,largest_move[data (D)],0.9999831373279012
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall[BT-full],0.32801161103047893
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[BT-full],0.26962147519746443
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,largest_move[BT-full],0.9999023510855053
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall[BT-lin],0.33236574746008707
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[BT-lin],0.2758828190321045
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,largest_move[BT-lin],0.9999494115519261
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall[GRUM],0.2772133526850508
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[GRUM],0.2168967807076226
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,largest_move[GRUM],0.9994938363539352
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall[two-stage GRUM],0.306966618287373
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[two-stage GRUM],0.258262250616774
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,largest_move[two-stage GRUM],0.9998795688826849
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=14-inch,measured_pairs,388.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall[data (D)],0.3404255319148936
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[data (D)],0.30066471052974575
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,largest_move[data (D)],0.9999821616821218
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall[BT-full],0.3171768707482993
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-full],0.2719599970284253
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,largest_move[BT-full],0.9999288079983595
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall[BT-lin],0.2976190476190476
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[BT-lin],0.25406614513316617
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,largest_move[BT-lin],0.9999653336159303
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall[GRUM],0.2585034013605442
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[GRUM],0.20401697614333594
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,largest_move[GRUM],0.999186906612362
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall[two-stage GRUM],0.3010204081632653
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.25258245342693353
+real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,largest_move[two-stage GRUM],0.9999603272325678
 real_laptops,qwen-72,8 external consistency,brand=Dell+screen=15.6-inch,measured_pairs,329.0
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall[data (D)],0.5946666666666667
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall_weighted[data (D)],0.5382367933954829
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,largest_move[data (D)],0.9999951295241873
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall[BT-full],0.5331825037707391
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall_weighted[BT-full],0.46688964937767197
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,largest_move[BT-full],0.9999974422650845
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall[BT-lin],0.5279034690799397
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall_weighted[BT-lin],0.4637043380561332
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,largest_move[BT-lin],0.9999912178436535
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall[GRUM],0.45098039215686275
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall_weighted[GRUM],0.3920795587830691
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,largest_move[GRUM],0.99993773930065
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall[two-stage GRUM],0.5460030165912518
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,kendall_weighted[two-stage GRUM],0.478779135397242
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,largest_move[two-stage GRUM],0.9999944454874714
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB,measured_pairs,375.0
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall[data (D)],0.27596439169139464
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall_weighted[data (D)],0.21763837431430302
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,largest_move[data (D)],0.9994409853414886
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall[BT-full],0.23673469387755103
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall_weighted[BT-full],0.18040093308129057
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,largest_move[BT-full],0.9993488126177733
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall[BT-lin],0.21959183673469387
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall_weighted[BT-lin],0.17222852310520587
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,largest_move[BT-lin],0.9999396473850383
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall[GRUM],0.15020408163265306
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall_weighted[GRUM],0.11041089942318733
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,largest_move[GRUM],0.9977462598513388
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall[two-stage GRUM],0.19918367346938776
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,kendall_weighted[two-stage GRUM],0.15478109798537437
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,largest_move[two-stage GRUM],0.999907646432119
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB,measured_pairs,337.0
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall[data (D)],0.5037220843672456
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[data (D)],0.43123158201075573
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,largest_move[data (D)],0.9999149397011285
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall[BT-full],0.413696715583508
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[BT-full],0.34768047787724904
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,largest_move[BT-full],0.9998482497006659
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall[BT-lin],0.3745632424877708
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[BT-lin],0.3158768389044488
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,largest_move[BT-lin],0.9999252812252065
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall[GRUM],0.3172606568832984
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[GRUM],0.25752259344888717
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,largest_move[GRUM],0.9990378540385103
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall[two-stage GRUM],0.3577917540181691
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,kendall_weighted[two-stage GRUM],0.3040590092602019
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,largest_move[two-stage GRUM],0.9998304322959792
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=14-inch,measured_pairs,403.0
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall[data (D)],0.3706896551724138
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[data (D)],0.3190189325358905
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,largest_move[data (D)],0.9999774178757521
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall[BT-full],0.32816326530612244
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-full],0.27451516439388446
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,largest_move[BT-full],0.9999789972483488
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall[BT-lin],0.3093877551020408
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[BT-lin],0.26544473901640947
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,largest_move[BT-lin],0.9999685608489916
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall[GRUM],0.313469387755102
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[GRUM],0.25216495285126383
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,largest_move[GRUM],0.9998934840054127
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall[two-stage GRUM],0.3306122448979592
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.2766138022649554
+real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,largest_move[two-stage GRUM],0.999984995201991
 real_laptops,qwen-72,8 external consistency,brand=HP+screen=15.6-inch,measured_pairs,348.0
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall[data (D)],0.5770171149144254
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.5299344518042894
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,largest_move[data (D)],0.9999878735032236
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall[BT-full],0.47938504542278126
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.42161569517045167
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,largest_move[BT-full],0.99999776535979
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall[BT-lin],0.4835779175401817
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.4199527405107552
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,largest_move[BT-lin],0.9999977289885563
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall[GRUM],0.429769392033543
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.3675236258864619
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,largest_move[GRUM],0.9999896290646747
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.4975541579315164
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.43409775628179537
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,largest_move[two-stage GRUM],0.9999989039523838
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=14-inch,measured_pairs,409.0
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall[data (D)],0.38801261829652994
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.34260150516762355
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,largest_move[data (D)],0.9999946432798523
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall[BT-full],0.3484042553191489
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.29027195961976876
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,largest_move[BT-full],0.9999967483469763
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall[BT-lin],0.30319148936170215
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.24151673079237593
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,largest_move[BT-lin],0.9999935334837777
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall[GRUM],0.24645390070921985
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.19527545404468358
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,largest_move[GRUM],0.9987740807934566
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.31560283687943264
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.25309911429387844
+real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9999906832251421
 real_laptops,qwen-72,8 external consistency,ram=4GB+screen=15.6-inch,measured_pairs,317.0
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.3149847094801223
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.26553671877644947
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,largest_move[data (D)],0.999849015637516
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.2677551020408163
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.21557053525833286
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,largest_move[BT-full],0.9998578282672971
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.2620408163265306
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.2027795985092096
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999568063190745
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.18285714285714286
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.1323911574054588
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,largest_move[GRUM],0.998513000236749
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.22693877551020408
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.1755270633260834
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999441414665813
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=14-inch,measured_pairs,327.0
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall[data (D)],0.27099236641221375
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.23034929003740345
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,largest_move[data (D)],0.9997233387317099
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall[BT-full],0.25792811839323465
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.20793561224862836
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,largest_move[BT-full],0.9998808507622379
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall[BT-lin],0.24101479915433405
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.1993165949409554
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,largest_move[BT-lin],0.999964134365353
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall[GRUM],0.17547568710359407
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.12866235196089085
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,largest_move[GRUM],0.9970199534971936
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.20718816067653276
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.16559594807948413
+real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9999331912587428
 real_laptops,qwen-72,8 external consistency,ram=8GB+screen=15.6-inch,measured_pairs,262.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[data (D)],0.5132743362831859
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.4725756061452799
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[data (D)],0.9999983754327733
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-full],0.4705513784461153
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.41493768517302543
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[BT-full],0.999999219897903
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-lin],0.4780701754385965
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.4170402943415088
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[BT-lin],0.9999991989821607
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[GRUM],0.4605263157894737
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.4017024376817949
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[GRUM],0.999996726545259
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.5513784461152882
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.49502798306816903
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999724354576
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,measured_pairs,452.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[data (D)],0.4731934731934732
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.42927969660422993
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,largest_move[data (D)],0.9999988102606746
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[BT-full],0.4422077922077922
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.3884447969032015
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,largest_move[BT-full],0.9999995075818017
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[BT-lin],0.4116883116883117
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.3576926722852567
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,largest_move[BT-lin],0.9999984690092052
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[GRUM],0.38376623376623376
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.3326534250597919
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,largest_move[GRUM],0.999987790185602
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.4623376623376623
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.4151067458968288
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9999998381123305
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=4GB+screen=15.6-inch,measured_pairs,429.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[data (D)],0.3325635103926097
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.28375862488333864
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[data (D)],0.9999616898865922
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-full],0.2857142857142857
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.23728558211796474
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[BT-full],0.9999680591550402
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-lin],0.29285714285714287
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.23803372727185346
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999955259275676
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[GRUM],0.237012987012987
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.17707688547713574
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[GRUM],0.9998283118894761
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.32532467532467535
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.270000983374441
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999987782191168
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,measured_pairs,433.0
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[data (D)],0.30049261083743845
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.2587298006299198
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,largest_move[data (D)],0.9999663347474348
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[BT-full],0.2697414395527603
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.22552614053289594
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,largest_move[BT-full],0.9999804208042984
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[BT-lin],0.2620545073375262
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.214449227382834
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,largest_move[BT-lin],0.9999922928963401
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[GRUM],0.206848357791754
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.15673547047647327
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,largest_move[GRUM],0.9995696836645122
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.27952480782669464
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.23234874159474211
+real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9999936177219154
 real_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=15.6-inch,measured_pairs,406.0
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[data (D)],0.618421052631579
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.5685302135966719
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,largest_move[data (D)],0.9999984672457801
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[BT-full],0.5520050125313283
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.4928226232145332
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,largest_move[BT-full],0.9999998307461136
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[BT-lin],0.5532581453634086
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.4904411190311833
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,largest_move[BT-lin],0.9999985806129288
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[GRUM],0.5219298245614035
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.4620662528954568
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,largest_move[GRUM],0.9999959616867143
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.6109022556390977
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.5552658685792495
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999685424895
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=14-inch,measured_pairs,456.0
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[data (D)],0.49640287769784175
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[data (D)],0.45695000367743815
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,largest_move[data (D)],0.9999992046948323
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[BT-full],0.46464646464646464
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[BT-full],0.407278954158921
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,largest_move[BT-full],0.999999590827277
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[BT-lin],0.45925925925925926
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[BT-lin],0.4003652672569606
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,largest_move[BT-lin],0.9999989154473832
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[GRUM],0.428956228956229
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[GRUM],0.37658407233600105
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,largest_move[GRUM],0.9999823352449596
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall[two-stage GRUM],0.5185185185185185
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.46424877329938347
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9999997654062338
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=4GB+screen=15.6-inch,measured_pairs,417.0
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[data (D)],0.39954853273137697
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.3379815929746465
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,largest_move[data (D)],0.9999552264741491
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[BT-full],0.35025062656641603
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.29262820697495895
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,largest_move[BT-full],0.9999914004210955
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[BT-lin],0.34523809523809523
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.28794595398580003
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999960476589256
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[GRUM],0.29197994987468673
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.23410500594252934
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,largest_move[GRUM],0.9999516350632546
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.37907268170426067
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.32527286839918834
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999998520659252
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=14-inch,measured_pairs,443.0
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[data (D)],0.3632075471698113
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[data (D)],0.31512958369808325
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,largest_move[data (D)],0.9997519805739835
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[BT-full],0.3111111111111111
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[BT-full],0.26356176347681726
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,largest_move[BT-full],0.9999930878518046
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[BT-lin],0.2962962962962963
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[BT-lin],0.25045230992918066
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,largest_move[BT-lin],0.9999975951443746
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[GRUM],0.2531986531986532
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[GRUM],0.2059929037342415
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,largest_move[GRUM],0.9997913148515781
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall[two-stage GRUM],0.3218855218855219
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.2750364186889413
+real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9999986661455722
 real_laptops,qwen-72,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,measured_pairs,424.0
+real_laptops,qwen-72,7 compliance,all contracts,lowest[BT-lin],0.17783132880844568
+real_laptops,qwen-72,7 compliance,all contracts,full,0.9905293604156269
+real_laptops,qwen-72,7 compliance,all contracts,direct,0.9672896530777376
+real_laptops,qwen-72,7 compliance,all contracts,lowest,0.17783132880844568
+real_laptops,qwen-72,8 consistency,all contracts,consistency,0.8615417723149655
+real_laptops,qwen-72,8 consistency,all contracts,consistency_weighted,0.932654269859209
+real_laptops,qwen-72,8 consistency,all contracts,consistency_lowest,0.0706380716681313
+real_laptops,qwen-72,8 external consistency,all contracts,consistency,0.6764394648684011
+real_laptops,qwen-72,8 external consistency,all contracts,consistency_weighted,0.7319288982664349
+real_laptops,qwen-72,8 external consistency,all contracts,consistency_lowest,1.6925388635069538e-07

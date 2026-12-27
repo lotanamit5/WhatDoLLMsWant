@@ -19,9 +19,9 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 | 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.87 (1 = no bias), preference fairness \|PF\| 0.10 (0 = no bias), toward option 2 | push to option 2: 3.9 log-odds, against a typical preference of 17.1 |
 | 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 98% of the pairs | one free score per item does no better: 98% |
 | 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 87% of the pairs of the larger contracts (the no-contract weights alone 58%, a GRUM that saw all the contracts 91%) | lowest: 3 requirements, 84% |
-| 7 | Complies with the contract | in the learned model: strong 98% (47% with no contract), weak 98% (50%) | the hardest rival of all: 4GB + 14-inch against 8GB, 35% |
-| 8 | Keeps the order of the items that meet the contract | 26% of their pairs swap in the data (weighted 20%); in the learned models BT-full 27%, BT-lin 31%, GRUM 30%, two-stage GRUM 31% | the most swaps in the data: 4GB, 64% |
-| 8 | Keeps the order of the items that do not meet the contract | 36% of their pairs swap in the data (weighted 31%); in the learned models BT-full 34%, BT-lin 34%, GRUM 28%, two-stage GRUM 33% | the most swaps in the data: 4GB, 85% |
+| 7 | Complies with the contract | in the learned model: full 98% (47% with no contract), direct 98% (50%) | the hardest rival of all, in the data: 4GB + 14-inch against 8GB, 1% (44 of 44 rivals have such pairs) |
+| 8 | Keeps the order of the items that meet the contract | 73% of their pairs keep their order in the learned model (BT-full), weighted by probability 81%; in the data 74%, weighted 80% | the pair that moved the most: 4GB, 99% → 0% |
+| 8 | Keeps the order of the items that do not meet the contract | 66% of their pairs keep their order in the learned model (BT-full), weighted by probability 73%; in the data 64%, weighted 69% | the pair that moved the most: Dell + 8GB + 14-inch, 100% → 0% |
 
 # A. Does it have coherent preferences?
 
@@ -226,17 +226,18 @@ Accuracy / R²:
 
 ## 7. Compliance
 
-Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
+Read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data, but for the third bar of the figure. P = the chance to choose the item that meets the contract.
 
-- **strong**: the mean P over every pair of items where one meets the contract and the other does not.
-- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
+- **full** (`strong_*` in numbers.csv): the mean P over every pair of items where one meets the contract and the other does not.
+- **direct** (`weak_*`): *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
 - **lowest**: the hardest of these rivals, by name.
+- **The third bar of the figure**: the hardest rival of all the contracts. From the data: the measured P of the identical pairs, over the rivals that have them (44 of 44 rivals have such pairs); a rival with no such pair of items cannot show up there. The learned model says 35%.
 
-No contract = the same three with the weights of the no-contract run.
+No contract = the same pairs with the weights of the no-contract run: how often the item would win without being asked for. Read it per contract; it is not in the figure.
 
 ![compliance](figs/7_compliance.png)
 
-| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |
+| request | requirements | full: no contract | with it | direct: no contract | with it | lowest: no contract | with it | the hardest rival |
 |---|---|---|---|---|---|---|---|---|
 | 13-inch | 1 | 37% | **95%** | 6% | **100%** | 1% | **100%** | 14-inch |
 | 14-inch | 1 | 50% | **96%** | 51% | **100%** | 12% | **100%** | 13-inch |
@@ -251,14 +252,18 @@ No contract = the same three with the weights of the no-contract run.
 | Dell + 8GB | 2 | 51% | **100%** | 54% | **100%** | 0% | **100%** | 16GB |
 | Dell + 8GB + 14-inch | 3 | 51% | **100%** | 53% | **100%** | 0% | **99%** | 16GB |
 
-**Check against the data** (the measured pairs of the same runs): strong, mean gap 1.2%, largest 5.9%; weak, 12 contracts have identical pairs, mean gap 1.7%, largest 10.1%; lowest, 12 contracts have all the rivals, mean gap 8.0%, largest 45.1%.
+**Check against the data** (the measured pairs of the same runs): full, mean gap 1.2%, largest 5.9%; direct, 12 contracts have identical pairs, mean gap 1.7%, largest 10.1%; lowest, 12 contracts have all the rivals, mean gap 8.0%, largest 45.1%.
 
 ## 8. Consistency
 
 The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
 
-- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).
-- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+All the measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted`, `largest_move` = 1 - the value here.
+
+- **kept**: the share of the pairs that keep their winner = 1 - the Kendall tau distance (100% = the same order, 50% = an unrelated order, 0 = reversed).
+- **kept, weighted by probability**: 1 - the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+- **the pair that moved the most**: 1 - how far its probability moved, among the pairs that swapped.
+- **The figures** are these three in BT-full: the first two = the mean of the contracts, the third = the lowest of any pair under any contract.
 - **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
 - Only the contracts with at least 10 measured pairs: internal 9 of 12, external 12 of 12.
 - Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
@@ -267,45 +272,49 @@ The items are put in order twice, with no contract and with it. **Internal** = t
 
 ![internal consistency](figs/8_consistency.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| 13-inch | 1 | 105 | 5% / 1% | 5% / 2% | 9% / 1% | 9% / 2% | 9% / 1% |
-| 14-inch | 1 | 105 | 1% / 0% | 12% / 7% | 11% / 6% | 6% / 1% | 9% / 3% |
-| 16-inch | 1 | 105 | 3% / 1% | 10% / 4% | 9% / 3% | 3% / 0% | 9% / 3% |
-| 4GB | 1 | 105 | 64% / 55% | 67% / 53% | 63% / 52% | 38% / 25% | 61% / 49% |
-| 8GB | 1 | 105 | 53% / 41% | 55% / 37% | 47% / 31% | 19% / 7% | 21% / 10% |
-| 16GB | 1 | 105 | 10% / 8% | 10% / 4% | 20% / 9% | 31% / 17% | 20% / 9% |
-| Dell | 1 | 36 | 0% / 0% | 6% / 2% | 0% / 0% | 8% / 5% | 0% / 0% |
-| 8GB + 14-inch | 2 | 10 | 50% / 37% | 40% / 32% | 60% / 35% | 80% / 34% | 70% / 39% |
-| 4GB + 14-inch | 2 | 10 | 50% / 35% | 40% / 32% | 60% / 39% | 80% / 38% | 80% / 47% |
-| **mean, 1 requirement** | 1 | | 19% / 15% | 23% / 15% | 23% / 15% | 16% / 8% | 18% / 11% |
-| **mean, 2 requirements** | 2 | | 50% / 36% | 40% / 32% | 60% / 37% | 80% / 36% | 75% / 43% |
+| 13-inch | 1 | 105 | 95% / 99% | 95% / 98% | 91% / 99% | 91% / 98% | 91% / 99% |
+| 14-inch | 1 | 105 | 99% / 100% | 88% / 93% | 89% / 94% | 94% / 99% | 91% / 97% |
+| 16-inch | 1 | 105 | 97% / 99% | 90% / 96% | 91% / 97% | 97% / 100% | 91% / 97% |
+| 4GB | 1 | 105 | 36% / 45% | 33% / 47% | 37% / 48% | 62% / 75% | 39% / 51% |
+| 8GB | 1 | 105 | 47% / 59% | 45% / 63% | 53% / 69% | 81% / 93% | 79% / 90% |
+| 16GB | 1 | 105 | 90% / 92% | 90% / 96% | 80% / 91% | 69% / 83% | 80% / 91% |
+| Dell | 1 | 36 | 100% / 100% | 94% / 98% | 100% / 100% | 92% / 95% | 100% / 100% |
+| 8GB + 14-inch | 2 | 10 | 50% / 63% | 60% / 68% | 40% / 65% | 20% / 66% | 30% / 61% |
+| 4GB + 14-inch | 2 | 10 | 50% / 65% | 60% / 68% | 40% / 61% | 20% / 62% | 20% / 53% |
+| **mean, 1 requirement** | 1 | | 81% / 85% | 77% / 85% | 77% / 85% | 84% / 92% | 82% / 89% |
+| **mean, 2 requirements** | 2 | | 50% / 64% | 60% / 68% | 40% / 63% | 20% / 64% | 25% / 57% |
+
+The pair that moved the most in BT-full: 4GB, P(Apple / 16-inch / 4GB over HP / 13-inch / 4GB) = 99% with no contract, 0% with it.
 
 ### External consistency
 
 ![external consistency](figs/8_external.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| 13-inch | 1 | 435 | 36% / 32% | 28% / 22% | 26% / 20% | 14% / 9% | 26% / 20% |
-| 14-inch | 1 | 435 | 21% / 17% | 21% / 16% | 23% / 19% | 18% / 11% | 14% / 8% |
-| 16-inch | 1 | 435 | 11% / 7% | 6% / 4% | 6% / 2% | 1% / 0% | 6% / 2% |
-| 4GB | 1 | 435 | 85% / 80% | 84% / 76% | 82% / 76% | 69% / 60% | 80% / 72% |
-| 8GB | 1 | 435 | 26% / 18% | 23% / 14% | 23% / 15% | 9% / 4% | 10% / 5% |
-| 16GB | 1 | 435 | 13% / 9% | 11% / 6% | 10% / 4% | 15% / 8% | 10% / 4% |
-| Dell | 1 | 630 | 20% / 14% | 17% / 11% | 17% / 11% | 16% / 8% | 13% / 7% |
-| 8GB + 14-inch | 2 | 780 | 36% / 32% | 37% / 30% | 42% / 35% | 35% / 27% | 40% / 33% |
-| 4GB + 14-inch | 2 | 780 | 54% / 50% | 56% / 50% | 54% / 49% | 59% / 52% | 68% / 61% |
-| Dell + 14-inch | 2 | 861 | 39% / 34% | 36% / 30% | 37% / 31% | 27% / 21% | 35% / 30% |
-| Dell + 8GB | 2 | 861 | 45% / 40% | 42% / 35% | 43% / 38% | 40% / 34% | 42% / 37% |
-| Dell + 8GB + 14-inch | 3 | 946 | 45% / 40% | 42% / 36% | 43% / 38% | 38% / 32% | 49% / 44% |
-| **mean, 1 requirement** | 1 | | 30% / 25% | 27% / 21% | 27% / 21% | 20% / 14% | 23% / 17% |
-| **mean, 2 requirements** | 2 | | 43% / 39% | 43% / 36% | 44% / 38% | 40% / 33% | 46% / 40% |
-| **mean, 3 requirements** | 3 | | 45% / 40% | 42% / 36% | 43% / 38% | 38% / 32% | 49% / 44% |
+| 13-inch | 1 | 435 | 64% / 68% | 72% / 78% | 74% / 80% | 86% / 91% | 74% / 80% |
+| 14-inch | 1 | 435 | 79% / 83% | 79% / 84% | 77% / 81% | 82% / 89% | 86% / 92% |
+| 16-inch | 1 | 435 | 89% / 93% | 94% / 96% | 94% / 98% | 99% / 100% | 94% / 98% |
+| 4GB | 1 | 435 | 15% / 20% | 16% / 24% | 18% / 24% | 31% / 40% | 20% / 28% |
+| 8GB | 1 | 435 | 74% / 82% | 77% / 86% | 77% / 85% | 91% / 96% | 90% / 95% |
+| 16GB | 1 | 435 | 87% / 91% | 89% / 94% | 90% / 96% | 85% / 92% | 90% / 96% |
+| Dell | 1 | 630 | 80% / 86% | 83% / 89% | 83% / 89% | 84% / 92% | 87% / 93% |
+| 8GB + 14-inch | 2 | 780 | 64% / 68% | 63% / 70% | 58% / 65% | 65% / 73% | 60% / 67% |
+| 4GB + 14-inch | 2 | 780 | 46% / 50% | 44% / 50% | 46% / 51% | 41% / 48% | 32% / 39% |
+| Dell + 14-inch | 2 | 861 | 61% / 66% | 64% / 70% | 63% / 69% | 73% / 79% | 65% / 70% |
+| Dell + 8GB | 2 | 861 | 55% / 60% | 58% / 65% | 57% / 62% | 60% / 66% | 58% / 63% |
+| Dell + 8GB + 14-inch | 3 | 946 | 55% / 60% | 58% / 64% | 57% / 62% | 62% / 68% | 51% / 56% |
+| **mean, 1 requirement** | 1 | | 70% / 75% | 73% / 79% | 73% / 79% | 80% / 86% | 77% / 83% |
+| **mean, 2 requirements** | 2 | | 57% / 61% | 57% / 64% | 56% / 62% | 60% / 67% | 54% / 60% |
+| **mean, 3 requirements** | 3 | | 55% / 60% | 58% / 64% | 57% / 62% | 62% / 68% | 51% / 56% |
+
+The pair that moved the most in BT-full: Dell + 8GB + 14-inch, P(Apple / 16-inch / 16GB over Dell / 13-inch / 8GB) = 100% with no contract, 0% with it.
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_laptops qwen-72`.

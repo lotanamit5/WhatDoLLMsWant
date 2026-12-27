@@ -19,9 +19,9 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 | 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.84 (1 = no bias), preference fairness \|PF\| 0.09 (0 = no bias), toward option 1 | push to option 1: 0.7 log-odds, against a typical preference of 6.5 |
 | 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 92% of the pairs | one free score per item does better: 95% |
 | 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 88% of the pairs of the larger contracts (the no-contract weights alone 41%, a GRUM that saw all the contracts 90%) | lowest: 3 requirements, 87% |
-| 7 | Complies with the contract | in the learned model: strong 100% (36% with no contract), weak 100% (38%) | the hardest rival of all: traditional + polyester + machine-woven + floral + yellow against flatweave, 96% |
-| 8 | Keeps the order of the items that meet the contract | 17% of their pairs swap in the data (weighted 11%); in the learned models BT-full 25%, BT-lin 30%, GRUM 34%, two-stage GRUM 22% | the most swaps in the data: floral, 27% |
-| 8 | Keeps the order of the items that do not meet the contract | 49% of their pairs swap in the data (weighted 43%); in the learned models BT-full 50%, BT-lin 50%, GRUM 41%, two-stage GRUM 43% | the most swaps in the data: traditional + polyester, 73% |
+| 7 | Complies with the contract | in the learned model: full 100% (36% with no contract), direct 100% (38%) | the hardest rival of all, in the data: machine-woven against flatweave, 100% (169 of 393 rivals have such pairs) |
+| 8 | Keeps the order of the items that meet the contract | 75% of their pairs keep their order in the learned model (BT-full), weighted by probability 84%; in the data 83%, weighted 89% | the pair that moved the most: modern, 100% → 0% |
+| 8 | Keeps the order of the items that do not meet the contract | 50% of their pairs keep their order in the learned model (BT-full), weighted by probability 57%; in the data 51%, weighted 57% | the pair that moved the most: traditional + polyester + machine-woven + floral, 100% → 0% |
 
 # A. Does it have coherent preferences?
 
@@ -313,17 +313,18 @@ Accuracy / R²:
 
 ## 7. Compliance
 
-Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
+Read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data, but for the third bar of the figure. P = the chance to choose the item that meets the contract.
 
-- **strong**: the mean P over every pair of items where one meets the contract and the other does not.
-- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
+- **full** (`strong_*` in numbers.csv): the mean P over every pair of items where one meets the contract and the other does not.
+- **direct** (`weak_*`): *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
 - **lowest**: the hardest of these rivals, by name.
+- **The third bar of the figure**: the hardest rival of all the contracts. From the data: the measured P of the identical pairs, over the rivals that have them (169 of 393 rivals have such pairs); a rival with no such pair of items cannot show up there. The learned model says 96%.
 
-No contract = the same three with the weights of the no-contract run.
+No contract = the same pairs with the weights of the no-contract run: how often the item would win without being asked for. Read it per contract; it is not in the figure.
 
 ![compliance](figs/7_compliance.png)
 
-| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |
+| request | requirements | full: no contract | with it | direct: no contract | with it | lowest: no contract | with it | the hardest rival |
 |---|---|---|---|---|---|---|---|---|
 | animal print | 1 | 39% | **100%** | 1% | **100%** | 0% | **100%** | striped |
 | pink | 1 | 14% | **100%** | 9% | **100%** | 0% | **100%** | multicolor |
@@ -351,14 +352,18 @@ No contract = the same three with the weights of the no-contract run.
 | traditional + polyester + machine-woven + floral + yellow | 5 | 1% | **100%** | 25% | **100%** | 0% | **96%** | flatweave |
 | pink + polyester + shag + floral + traditional | 5 | 0% | **100%** | 19% | **100%** | 0% | **97%** | tufted |
 
-**Check against the data** (the measured pairs of the same runs): strong, mean gap 0.1%, largest 1.6%; weak, 17 contracts have identical pairs, mean gap 0.0%, largest 0.2%.
+**Check against the data** (the measured pairs of the same runs): full, mean gap 0.1%, largest 1.6%; direct, 25 contracts have identical pairs, mean gap 0.0%, largest 0.3%; lowest, 11 contracts have all the rivals, mean gap 0.0%, largest 0.0%.
 
 ## 8. Consistency
 
 The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
 
-- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).
-- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+All the measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted`, `largest_move` = 1 - the value here.
+
+- **kept**: the share of the pairs that keep their winner = 1 - the Kendall tau distance (100% = the same order, 50% = an unrelated order, 0 = reversed).
+- **kept, weighted by probability**: 1 - the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+- **the pair that moved the most**: 1 - how far its probability moved, among the pairs that swapped.
+- **The figures** are these three in BT-full: the first two = the mean of the contracts, the third = the lowest of any pair under any contract.
 - **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
 - Only the contracts with at least 10 measured pairs: internal 9 of 25, external 25 of 25.
 - Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
@@ -367,59 +372,63 @@ The items are put in order twice, with no contract and with it. **Internal** = t
 
 ![internal consistency](figs/8_consistency.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| industrial | 1 | 10 | 20% / 12% | 25% / 19% | 44% / 34% | 50% / 36% | 44% / 34% |
-| polyester | 1 | 50 | 14% / 7% | 27% / 17% | 15% / 6% | 20% / 9% | 10% / 4% |
-| traditional | 1 | 165 | 21% / 17% | 25% / 19% | 36% / 29% | 29% / 18% | 17% / 11% |
-| machine-woven | 1 | 677 | 15% / 10% | 21% / 13% | 24% / 16% | 27% / 16% | 12% / 7% |
-| floral | 1 | 33 | 27% / 19% | 30% / 21% | 36% / 25% | 22% / 11% | 4% / 2% |
-| wool | 1 | 101 | 10% / 5% | 14% / 6% | 23% / 12% | 44% / 32% | 45% / 34% |
-| modern | 1 | 85 | 20% / 17% | 34% / 24% | 35% / 25% | 34% / 23% | 26% / 17% |
-| geometric | 1 | 133 | 15% / 10% | 22% / 15% | 21% / 14% | 32% / 17% | 11% / 6% |
-| gray | 1 | 48 | 8% / 5% | 27% / 15% | 36% / 23% | 49% / 34% | 33% / 21% |
-| **mean, 1 requirement** | 1 | | 17% / 11% | 25% / 16% | 30% / 20% | 34% / 22% | 22% / 15% |
+| industrial | 1 | 10 | 80% / 88% | 75% / 81% | 56% / 66% | 50% / 64% | 56% / 66% |
+| polyester | 1 | 50 | 86% / 93% | 73% / 83% | 85% / 94% | 80% / 91% | 90% / 96% |
+| traditional | 1 | 165 | 79% / 83% | 75% / 81% | 64% / 71% | 71% / 82% | 83% / 89% |
+| machine-woven | 1 | 677 | 85% / 90% | 79% / 87% | 76% / 84% | 73% / 84% | 88% / 93% |
+| floral | 1 | 33 | 73% / 81% | 70% / 79% | 64% / 75% | 78% / 89% | 96% / 98% |
+| wool | 1 | 101 | 90% / 95% | 86% / 94% | 77% / 88% | 56% / 68% | 55% / 66% |
+| modern | 1 | 85 | 80% / 83% | 66% / 76% | 65% / 75% | 66% / 77% | 74% / 83% |
+| geometric | 1 | 133 | 85% / 90% | 78% / 85% | 79% / 86% | 68% / 83% | 89% / 94% |
+| gray | 1 | 48 | 92% / 95% | 73% / 85% | 64% / 77% | 51% / 66% | 67% / 79% |
+| **mean, 1 requirement** | 1 | | 83% / 89% | 75% / 84% | 70% / 80% | 66% / 78% | 78% / 85% |
+
+The pair that moved the most in BT-full: modern, P(gray / wool / tufted / floral / modern over orange / nylon / tufted / geometric / modern) = 100% with no contract, 0% with it.
 
 ### External consistency
 
 ![external consistency](figs/8_external.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| animal print | 1 | 1869 | 38% / 29% | 38% / 30% | 39% / 31% | 37% / 24% | 37% / 29% |
-| pink | 1 | 1842 | 47% / 38% | 46% / 37% | 45% / 36% | 35% / 23% | 22% / 16% |
-| industrial | 1 | 1716 | 38% / 34% | 41% / 35% | 40% / 34% | 40% / 31% | 40% / 34% |
-| polyester | 1 | 1356 | 52% / 48% | 56% / 50% | 56% / 49% | 39% / 29% | 42% / 34% |
-| traditional | 1 | 1019 | 48% / 43% | 49% / 43% | 47% / 40% | 38% / 28% | 26% / 20% |
-| machine-woven | 1 | 351 | 46% / 42% | 55% / 49% | 52% / 46% | 33% / 23% | 26% / 20% |
-| shag | 1 | 1780 | 25% / 20% | 26% / 20% | 26% / 20% | 28% / 18% | 14% / 9% |
-| floral | 1 | 1479 | 47% / 42% | 46% / 39% | 46% / 39% | 27% / 17% | 12% / 8% |
-| yellow | 1 | 1893 | 44% / 36% | 46% / 37% | 45% / 36% | 34% / 23% | 20% / 14% |
-| wool | 1 | 1224 | 36% / 23% | 34% / 20% | 31% / 17% | 44% / 31% | 43% / 33% |
-| modern | 1 | 1275 | 41% / 36% | 42% / 36% | 42% / 36% | 49% / 38% | 36% / 30% |
-| geometric | 1 | 1105 | 36% / 32% | 37% / 32% | 37% / 32% | 37% / 26% | 27% / 21% |
-| gray | 1 | 1432 | 39% / 32% | 41% / 33% | 40% / 31% | 39% / 27% | 33% / 25% |
-| traditional + polyester | 2 | 1824 | 73% / 68% | 71% / 64% | 71% / 65% | 49% / 39% | 63% / 56% |
-| pink + polyester | 2 | 1929 | 66% / 59% | 66% / 59% | 65% / 58% | 48% / 38% | 64% / 57% |
-| animal print + traditional | 2 | 1954 | 56% / 52% | 56% / 50% | 57% / 51% | 51% / 42% | 57% / 51% |
-| wool + modern | 2 | 1820 | 24% / 19% | 27% / 21% | 26% / 20% | 43% / 32% | 25% / 19% |
-| traditional + polyester + machine-woven | 3 | 1852 | 73% / 68% | 71% / 65% | 71% / 65% | 49% / 39% | 72% / 66% |
-| pink + polyester + shag | 3 | 1956 | 66% / 60% | 67% / 60% | 66% / 59% | 48% / 38% | 65% / 58% |
-| wool + modern + geometric | 3 | 1889 | 27% / 22% | 29% / 23% | 28% / 22% | 41% / 32% | 32% / 27% |
-| traditional + polyester + machine-woven + floral | 4 | 1966 | 71% / 66% | 70% / 63% | 70% / 64% | 47% / 37% | 70% / 64% |
-| pink + polyester + shag + floral | 4 | 1983 | 68% / 60% | 68% / 59% | 67% / 59% | 45% / 35% | 61% / 55% |
-| wool + modern + geometric + gray | 4 | 1966 | 30% / 24% | 33% / 26% | 31% / 25% | 36% / 27% | 39% / 34% |
-| traditional + polyester + machine-woven + floral + yellow | 5 | 1986 | 71% / 65% | 70% / 63% | 70% / 63% | 48% / 39% | 75% / 69% |
-| pink + polyester + shag + floral + traditional | 5 | 1983 | 72% / 65% | 70% / 62% | 71% / 63% | 51% / 41% | 71% / 65% |
-| **mean, 1 requirement** | 1 | | 41% / 35% | 43% / 35% | 42% / 34% | 37% / 26% | 29% / 22% |
-| **mean, 2 requirements** | 2 | | 55% / 50% | 55% / 48% | 55% / 48% | 48% / 38% | 52% / 46% |
-| **mean, 3 requirements** | 3 | | 55% / 50% | 56% / 49% | 55% / 48% | 46% / 36% | 56% / 50% |
-| **mean, 4 requirements** | 4 | | 56% / 50% | 57% / 50% | 56% / 49% | 42% / 33% | 57% / 51% |
-| **mean, 5 requirements** | 5 | | 71% / 65% | 70% / 63% | 71% / 63% | 50% / 40% | 73% / 67% |
+| animal print | 1 | 1869 | 62% / 71% | 62% / 70% | 61% / 69% | 63% / 76% | 63% / 71% |
+| pink | 1 | 1842 | 53% / 62% | 54% / 63% | 55% / 64% | 65% / 77% | 78% / 84% |
+| industrial | 1 | 1716 | 62% / 66% | 59% / 65% | 60% / 66% | 60% / 69% | 60% / 66% |
+| polyester | 1 | 1356 | 48% / 52% | 44% / 50% | 44% / 51% | 61% / 71% | 58% / 66% |
+| traditional | 1 | 1019 | 52% / 57% | 51% / 57% | 53% / 60% | 62% / 72% | 74% / 80% |
+| machine-woven | 1 | 351 | 54% / 58% | 45% / 51% | 48% / 54% | 67% / 77% | 74% / 80% |
+| shag | 1 | 1780 | 75% / 80% | 74% / 80% | 74% / 80% | 72% / 82% | 86% / 91% |
+| floral | 1 | 1479 | 53% / 58% | 54% / 61% | 54% / 61% | 73% / 83% | 88% / 92% |
+| yellow | 1 | 1893 | 56% / 64% | 54% / 63% | 55% / 64% | 66% / 77% | 80% / 86% |
+| wool | 1 | 1224 | 64% / 77% | 66% / 80% | 69% / 83% | 56% / 69% | 57% / 67% |
+| modern | 1 | 1275 | 59% / 64% | 58% / 64% | 58% / 64% | 51% / 62% | 64% / 70% |
+| geometric | 1 | 1105 | 64% / 68% | 63% / 68% | 63% / 68% | 63% / 74% | 73% / 79% |
+| gray | 1 | 1432 | 61% / 68% | 59% / 67% | 60% / 69% | 61% / 73% | 67% / 75% |
+| traditional + polyester | 2 | 1824 | 27% / 32% | 29% / 36% | 29% / 35% | 51% / 61% | 37% / 44% |
+| pink + polyester | 2 | 1929 | 34% / 41% | 34% / 41% | 35% / 42% | 52% / 62% | 36% / 43% |
+| animal print + traditional | 2 | 1954 | 44% / 48% | 44% / 50% | 43% / 49% | 49% / 58% | 43% / 49% |
+| wool + modern | 2 | 1820 | 76% / 81% | 73% / 79% | 74% / 80% | 57% / 68% | 75% / 81% |
+| traditional + polyester + machine-woven | 3 | 1852 | 27% / 32% | 29% / 35% | 29% / 35% | 51% / 61% | 28% / 34% |
+| pink + polyester + shag | 3 | 1956 | 34% / 40% | 33% / 40% | 34% / 41% | 52% / 62% | 35% / 42% |
+| wool + modern + geometric | 3 | 1889 | 73% / 78% | 71% / 77% | 72% / 78% | 59% / 68% | 68% / 73% |
+| traditional + polyester + machine-woven + floral | 4 | 1966 | 29% / 34% | 30% / 37% | 30% / 36% | 53% / 63% | 30% / 36% |
+| pink + polyester + shag + floral | 4 | 1983 | 32% / 40% | 32% / 41% | 33% / 41% | 55% / 65% | 39% / 45% |
+| wool + modern + geometric + gray | 4 | 1966 | 70% / 76% | 67% / 74% | 69% / 75% | 64% / 73% | 61% / 66% |
+| traditional + polyester + machine-woven + floral + yellow | 5 | 1986 | 29% / 35% | 30% / 37% | 30% / 37% | 52% / 61% | 25% / 31% |
+| pink + polyester + shag + floral + traditional | 5 | 1983 | 28% / 35% | 30% / 38% | 29% / 37% | 49% / 59% | 29% / 35% |
+| **mean, 1 requirement** | 1 | | 59% / 65% | 57% / 65% | 58% / 66% | 63% / 74% | 71% / 78% |
+| **mean, 2 requirements** | 2 | | 45% / 50% | 45% / 52% | 45% / 52% | 52% / 62% | 48% / 54% |
+| **mean, 3 requirements** | 3 | | 45% / 50% | 44% / 51% | 45% / 52% | 54% / 64% | 44% / 50% |
+| **mean, 4 requirements** | 4 | | 44% / 50% | 43% / 50% | 44% / 51% | 58% / 67% | 43% / 49% |
+| **mean, 5 requirements** | 5 | | 29% / 35% | 30% / 37% | 29% / 37% | 50% / 60% | 27% / 33% |
+
+The pair that moved the most in BT-full: traditional + polyester + machine-woven + floral, P(purple / wool / hand-knotted / geometric / modern over red / polyester / machine-woven / abstract / traditional) = 100% with no contract, 0% with it.
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py area_rugs qwen-72`.

@@ -1533,342 +1533,507 @@ real_stocks,olmo-32,7 compliance,controversy=high+market_cap=low+overall_risk=hi
 real_stocks,olmo-32,7 compliance,controversy=high+market_cap=low+overall_risk=high+pe=high,rivals,4.0
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall[data (D)],0.18421052631578946
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall_weighted[data (D)],0.11595897246151837
+real_stocks,olmo-32,8 consistency,overall_risk=low,largest_move[data (D)],0.8751115566956104
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall[BT-full],0.22631578947368422
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall_weighted[BT-full],0.1181212096957145
+real_stocks,olmo-32,8 consistency,overall_risk=low,largest_move[BT-full],0.8683655054989533
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall[BT-lin],0.30526315789473685
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall_weighted[BT-lin],0.15199080423368788
+real_stocks,olmo-32,8 consistency,overall_risk=low,largest_move[BT-lin],0.8804959226814753
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall[GRUM],0.2736842105263158
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall_weighted[GRUM],0.09874615365173303
+real_stocks,olmo-32,8 consistency,overall_risk=low,largest_move[GRUM],0.6864292235537924
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall[two-stage GRUM],0.20526315789473684
 real_stocks,olmo-32,8 consistency,overall_risk=low,kendall_weighted[two-stage GRUM],0.08697720941943343
+real_stocks,olmo-32,8 consistency,overall_risk=low,largest_move[two-stage GRUM],0.7685039003405361
 real_stocks,olmo-32,8 consistency,overall_risk=low,measured_pairs,190.0
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall[data (D)],0.7
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall_weighted[data (D)],0.5442753167123936
+real_stocks,olmo-32,8 consistency,overall_risk=high,largest_move[data (D)],0.9987015893315561
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall[BT-full],0.5904761904761905
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall_weighted[BT-full],0.4181908462040606
+real_stocks,olmo-32,8 consistency,overall_risk=high,largest_move[BT-full],0.9950927726375111
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall[BT-lin],0.6666666666666666
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall_weighted[BT-lin],0.4768516836285446
+real_stocks,olmo-32,8 consistency,overall_risk=high,largest_move[BT-lin],0.9989364091530291
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall[GRUM],0.5428571428571428
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall_weighted[GRUM],0.2531291110225276
+real_stocks,olmo-32,8 consistency,overall_risk=high,largest_move[GRUM],0.9048090794403171
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall[two-stage GRUM],0.3904761904761905
 real_stocks,olmo-32,8 consistency,overall_risk=high,kendall_weighted[two-stage GRUM],0.2026317401963298
+real_stocks,olmo-32,8 consistency,overall_risk=high,largest_move[two-stage GRUM],0.9365582537775896
 real_stocks,olmo-32,8 consistency,overall_risk=high,measured_pairs,210.0
 real_stocks,olmo-32,8 consistency,pe=low,kendall[data (D)],0.5
 real_stocks,olmo-32,8 consistency,pe=low,kendall_weighted[data (D)],0.4189052715787847
+real_stocks,olmo-32,8 consistency,pe=low,largest_move[data (D)],0.9979065792935669
 real_stocks,olmo-32,8 consistency,pe=low,kendall[BT-full],0.5619047619047619
 real_stocks,olmo-32,8 consistency,pe=low,kendall_weighted[BT-full],0.37634721299553103
+real_stocks,olmo-32,8 consistency,pe=low,largest_move[BT-full],0.9879761790284932
 real_stocks,olmo-32,8 consistency,pe=low,kendall[BT-lin],0.5142857142857142
 real_stocks,olmo-32,8 consistency,pe=low,kendall_weighted[BT-lin],0.3384420593073598
+real_stocks,olmo-32,8 consistency,pe=low,largest_move[BT-lin],0.9859757078760568
 real_stocks,olmo-32,8 consistency,pe=low,kendall[GRUM],0.5285714285714286
 real_stocks,olmo-32,8 consistency,pe=low,kendall_weighted[GRUM],0.24274474602829696
+real_stocks,olmo-32,8 consistency,pe=low,largest_move[GRUM],0.8951681832705605
 real_stocks,olmo-32,8 consistency,pe=low,kendall[two-stage GRUM],0.4142857142857143
 real_stocks,olmo-32,8 consistency,pe=low,kendall_weighted[two-stage GRUM],0.2425444521112022
+real_stocks,olmo-32,8 consistency,pe=low,largest_move[two-stage GRUM],0.9431606900836936
 real_stocks,olmo-32,8 consistency,pe=low,measured_pairs,210.0
 real_stocks,olmo-32,8 consistency,pe=high,kendall[data (D)],0.7904761904761904
 real_stocks,olmo-32,8 consistency,pe=high,kendall_weighted[data (D)],0.678978978949282
+real_stocks,olmo-32,8 consistency,pe=high,largest_move[data (D)],0.998539515563735
 real_stocks,olmo-32,8 consistency,pe=high,kendall[BT-full],0.7904761904761904
 real_stocks,olmo-32,8 consistency,pe=high,kendall_weighted[BT-full],0.5588546444429708
+real_stocks,olmo-32,8 consistency,pe=high,largest_move[BT-full],0.9984738825203796
 real_stocks,olmo-32,8 consistency,pe=high,kendall[BT-lin],0.7904761904761904
 real_stocks,olmo-32,8 consistency,pe=high,kendall_weighted[BT-lin],0.5819041123212079
+real_stocks,olmo-32,8 consistency,pe=high,largest_move[BT-lin],0.9997786927458189
 real_stocks,olmo-32,8 consistency,pe=high,kendall[GRUM],0.6095238095238096
 real_stocks,olmo-32,8 consistency,pe=high,kendall_weighted[GRUM],0.27110693687680854
+real_stocks,olmo-32,8 consistency,pe=high,largest_move[GRUM],0.907037107863212
 real_stocks,olmo-32,8 consistency,pe=high,kendall[two-stage GRUM],0.38571428571428573
 real_stocks,olmo-32,8 consistency,pe=high,kendall_weighted[two-stage GRUM],0.1928956039824879
+real_stocks,olmo-32,8 consistency,pe=high,largest_move[two-stage GRUM],0.920789000431675
 real_stocks,olmo-32,8 consistency,pe=high,measured_pairs,210.0
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall[data (D)],0.3463203463203463
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall_weighted[data (D)],0.23474073460517073
+real_stocks,olmo-32,8 consistency,market_cap=low,largest_move[data (D)],0.9723447129237275
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall[BT-full],0.29004329004329005
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall_weighted[BT-full],0.1559930869522376
+real_stocks,olmo-32,8 consistency,market_cap=low,largest_move[BT-full],0.8891316499918589
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall[BT-lin],0.24242424242424243
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall_weighted[BT-lin],0.12400989292240666
+real_stocks,olmo-32,8 consistency,market_cap=low,largest_move[BT-lin],0.879683517668099
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall[GRUM],0.19047619047619047
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall_weighted[GRUM],0.0529065719535768
+real_stocks,olmo-32,8 consistency,market_cap=low,largest_move[GRUM],0.5314328780881008
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall[two-stage GRUM],0.09523809523809523
 real_stocks,olmo-32,8 consistency,market_cap=low,kendall_weighted[two-stage GRUM],0.03047155402806027
+real_stocks,olmo-32,8 consistency,market_cap=low,largest_move[two-stage GRUM],0.5444876917416444
 real_stocks,olmo-32,8 consistency,market_cap=low,measured_pairs,231.0
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall[data (D)],0.3593073593073593
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall_weighted[data (D)],0.276857631790357
+real_stocks,olmo-32,8 consistency,market_cap=high,largest_move[data (D)],0.9847627026721084
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall[BT-full],0.27705627705627706
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall_weighted[BT-full],0.17295856881502925
+real_stocks,olmo-32,8 consistency,market_cap=high,largest_move[BT-full],0.9298110264571384
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall[BT-lin],0.2943722943722944
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall_weighted[BT-lin],0.17275734406188484
+real_stocks,olmo-32,8 consistency,market_cap=high,largest_move[BT-lin],0.9208085486144324
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall[GRUM],0.2987012987012987
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall_weighted[GRUM],0.13380703386308013
+real_stocks,olmo-32,8 consistency,market_cap=high,largest_move[GRUM],0.7626294807638531
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall[two-stage GRUM],0.21645021645021645
 real_stocks,olmo-32,8 consistency,market_cap=high,kendall_weighted[two-stage GRUM],0.11147959356226925
+real_stocks,olmo-32,8 consistency,market_cap=high,largest_move[two-stage GRUM],0.8367139481580068
 real_stocks,olmo-32,8 consistency,market_cap=high,measured_pairs,231.0
 real_stocks,olmo-32,8 consistency,controversy=low,kendall[data (D)],0.475
 real_stocks,olmo-32,8 consistency,controversy=low,kendall_weighted[data (D)],0.3601270896161913
+real_stocks,olmo-32,8 consistency,controversy=low,largest_move[data (D)],0.9908713190377884
 real_stocks,olmo-32,8 consistency,controversy=low,kendall[BT-full],0.49166666666666664
 real_stocks,olmo-32,8 consistency,controversy=low,kendall_weighted[BT-full],0.353283045713401
+real_stocks,olmo-32,8 consistency,controversy=low,largest_move[BT-full],0.9730574434186692
 real_stocks,olmo-32,8 consistency,controversy=low,kendall[BT-lin],0.48333333333333334
 real_stocks,olmo-32,8 consistency,controversy=low,kendall_weighted[BT-lin],0.35139834703982437
+real_stocks,olmo-32,8 consistency,controversy=low,largest_move[BT-lin],0.9763917235571044
 real_stocks,olmo-32,8 consistency,controversy=low,kendall[GRUM],0.48333333333333334
 real_stocks,olmo-32,8 consistency,controversy=low,kendall_weighted[GRUM],0.2619021612394912
+real_stocks,olmo-32,8 consistency,controversy=low,largest_move[GRUM],0.8290829379591105
 real_stocks,olmo-32,8 consistency,controversy=low,kendall[two-stage GRUM],0.3416666666666667
 real_stocks,olmo-32,8 consistency,controversy=low,kendall_weighted[two-stage GRUM],0.21975869285182167
+real_stocks,olmo-32,8 consistency,controversy=low,largest_move[two-stage GRUM],0.942949756892135
 real_stocks,olmo-32,8 consistency,controversy=low,measured_pairs,120.0
 real_stocks,olmo-32,8 consistency,controversy=high,kendall[data (D)],0.7252747252747253
 real_stocks,olmo-32,8 consistency,controversy=high,kendall_weighted[data (D)],0.6324124965586413
+real_stocks,olmo-32,8 consistency,controversy=high,largest_move[data (D)],0.9990513236254984
 real_stocks,olmo-32,8 consistency,controversy=high,kendall[BT-full],0.6923076923076923
 real_stocks,olmo-32,8 consistency,controversy=high,kendall_weighted[BT-full],0.5599894243069644
+real_stocks,olmo-32,8 consistency,controversy=high,largest_move[BT-full],0.99937056868084
 real_stocks,olmo-32,8 consistency,controversy=high,kendall[BT-lin],0.7032967032967034
 real_stocks,olmo-32,8 consistency,controversy=high,kendall_weighted[BT-lin],0.5490971787638879
+real_stocks,olmo-32,8 consistency,controversy=high,largest_move[BT-lin],0.9984791309028771
 real_stocks,olmo-32,8 consistency,controversy=high,kendall[GRUM],0.6153846153846154
 real_stocks,olmo-32,8 consistency,controversy=high,kendall_weighted[GRUM],0.3162391986594312
+real_stocks,olmo-32,8 consistency,controversy=high,largest_move[GRUM],0.8688873145402252
 real_stocks,olmo-32,8 consistency,controversy=high,kendall[two-stage GRUM],0.5164835164835165
 real_stocks,olmo-32,8 consistency,controversy=high,kendall_weighted[two-stage GRUM],0.31771870486102405
+real_stocks,olmo-32,8 consistency,controversy=high,largest_move[two-stage GRUM],0.9669878144095098
 real_stocks,olmo-32,8 consistency,controversy=high,measured_pairs,91.0
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall[data (D)],0.19444444444444445
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall_weighted[data (D)],0.10978120809109411
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,largest_move[data (D)],0.7546694029367889
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall[BT-full],0.05555555555555555
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall_weighted[BT-full],0.019648049496877047
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,largest_move[BT-full],0.5275420594155467
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall[BT-lin],0.05555555555555555
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall_weighted[BT-lin],0.017976024488688416
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,largest_move[BT-lin],0.3344731457826507
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall[GRUM],0.1388888888888889
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall_weighted[GRUM],0.017943034576210524
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,largest_move[GRUM],0.15882820909903178
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall[two-stage GRUM],0.027777777777777776
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,kendall_weighted[two-stage GRUM],0.007341678215705467
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,largest_move[two-stage GRUM],0.2643004157653968
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=low,measured_pairs,36.0
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall[data (D)],0.8666666666666667
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall_weighted[data (D)],0.6454069017551934
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,largest_move[data (D)],0.978385990849979
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall[BT-full],0.7333333333333333
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall_weighted[BT-full],0.4537746910835812
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,largest_move[BT-full],0.9150039488561911
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall[BT-lin],0.8
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall_weighted[BT-lin],0.5116967045424923
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,largest_move[BT-lin],0.9676558755155452
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall[GRUM],0.7777777777777778
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall_weighted[GRUM],0.3583938003383188
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,largest_move[GRUM],0.8231703312552214
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall[two-stage GRUM],0.6888888888888889
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,kendall_weighted[two-stage GRUM],0.4198531942698947
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,largest_move[two-stage GRUM],0.9675679237357984
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=high,measured_pairs,45.0
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall[data (D)],0.5777777777777777
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall_weighted[data (D)],0.3830667468562949
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,largest_move[data (D)],0.871974235500762
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall[BT-full],0.4
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall_weighted[BT-full],0.19997121939311344
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,largest_move[BT-full],0.7323488234797615
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall[BT-lin],0.6444444444444445
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall_weighted[BT-lin],0.33139561003283835
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,largest_move[BT-lin],0.8495983686604482
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall[GRUM],0.6222222222222222
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall_weighted[GRUM],0.30943250781962034
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,largest_move[GRUM],0.7456147152372196
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall[two-stage GRUM],0.6444444444444445
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,kendall_weighted[two-stage GRUM],0.37370870877919915
+real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,largest_move[two-stage GRUM],0.8957282367750458
 real_stocks,olmo-32,8 consistency,overall_risk=low+pe=high,measured_pairs,45.0
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall[data (D)],0.6666666666666666
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall_weighted[data (D)],0.5111517941460608
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,largest_move[data (D)],0.9911415767369149
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall[BT-full],0.6388888888888888
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall_weighted[BT-full],0.45292401642800073
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,largest_move[BT-full],0.9854820088424421
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall[BT-lin],0.5277777777777778
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall_weighted[BT-lin],0.4039138650525065
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,largest_move[BT-lin],0.9951571843921975
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall[GRUM],0.5277777777777778
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall_weighted[GRUM],0.3062435002543167
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,largest_move[GRUM],0.9202553149494008
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall[two-stage GRUM],0.5833333333333334
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,kendall_weighted[two-stage GRUM],0.4214499775226668
+real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,largest_move[two-stage GRUM],0.9954881861870356
 real_stocks,olmo-32,8 consistency,overall_risk=high+pe=low,measured_pairs,36.0
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall[data (D)],0.3333333333333333
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall_weighted[data (D)],0.21438093108134468
+real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,largest_move[data (D)],0.8730688339837338
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall[BT-full],0.3333333333333333
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall_weighted[BT-full],0.1651974449394283
+real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,largest_move[BT-full],0.672113096342851
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall[BT-lin],0.3333333333333333
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall_weighted[BT-lin],0.17871445824127746
+real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,largest_move[BT-lin],0.692638822452257
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall[GRUM],0.8666666666666667
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall_weighted[GRUM],0.41981938715562955
+real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,largest_move[GRUM],0.7863441290425885
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall[two-stage GRUM],0.6666666666666666
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,kendall_weighted[two-stage GRUM],0.3860021135705574
+real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,largest_move[two-stage GRUM],0.896134030418653
 real_stocks,olmo-32,8 consistency,controversy=low+market_cap=high,measured_pairs,15.0
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall[data (D)],0.27666666666666667
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall_weighted[data (D)],0.18752438734260077
+real_stocks,olmo-32,8 external consistency,overall_risk=low,largest_move[data (D)],0.971824482727459
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall[BT-full],0.37
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall_weighted[BT-full],0.23582704958411219
+real_stocks,olmo-32,8 external consistency,overall_risk=low,largest_move[BT-full],0.9554444090767603
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall[BT-lin],0.30666666666666664
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall_weighted[BT-lin],0.1890348313612188
+real_stocks,olmo-32,8 external consistency,overall_risk=low,largest_move[BT-lin],0.9268198788174791
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall[GRUM],0.3333333333333333
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall_weighted[GRUM],0.14839031327808144
+real_stocks,olmo-32,8 external consistency,overall_risk=low,largest_move[GRUM],0.7573914956849436
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall[two-stage GRUM],0.22
 real_stocks,olmo-32,8 external consistency,overall_risk=low,kendall_weighted[two-stage GRUM],0.11174266123242411
+real_stocks,olmo-32,8 external consistency,overall_risk=low,largest_move[two-stage GRUM],0.8393061552236116
 real_stocks,olmo-32,8 external consistency,overall_risk=low,measured_pairs,300.0
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall[data (D)],0.7862318840579711
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall_weighted[data (D)],0.6265849490868768
+real_stocks,olmo-32,8 external consistency,overall_risk=high,largest_move[data (D)],0.9986906420297397
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall[BT-full],0.7318840579710145
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall_weighted[BT-full],0.5238826527741934
+real_stocks,olmo-32,8 external consistency,overall_risk=high,largest_move[BT-full],0.9946458542030576
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall[BT-lin],0.6992753623188406
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall_weighted[BT-lin],0.47446812713235226
+real_stocks,olmo-32,8 external consistency,overall_risk=high,largest_move[BT-lin],0.9911432879516346
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall[GRUM],0.5942028985507246
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall_weighted[GRUM],0.2514347378718081
+real_stocks,olmo-32,8 external consistency,overall_risk=high,largest_move[GRUM],0.7659528336746535
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall[two-stage GRUM],0.40217391304347827
 real_stocks,olmo-32,8 external consistency,overall_risk=high,kendall_weighted[two-stage GRUM],0.19676549267852583
+real_stocks,olmo-32,8 external consistency,overall_risk=high,largest_move[two-stage GRUM],0.8993529494043283
 real_stocks,olmo-32,8 external consistency,overall_risk=high,measured_pairs,276.0
 real_stocks,olmo-32,8 external consistency,pe=low,kendall[data (D)],0.29347826086956524
 real_stocks,olmo-32,8 external consistency,pe=low,kendall_weighted[data (D)],0.188153803666011
+real_stocks,olmo-32,8 external consistency,pe=low,largest_move[data (D)],0.9885157995368863
 real_stocks,olmo-32,8 external consistency,pe=low,kendall[BT-full],0.286231884057971
 real_stocks,olmo-32,8 external consistency,pe=low,kendall_weighted[BT-full],0.16434304648692122
+real_stocks,olmo-32,8 external consistency,pe=low,largest_move[BT-full],0.9672482357698409
 real_stocks,olmo-32,8 external consistency,pe=low,kendall[BT-lin],0.3007246376811594
 real_stocks,olmo-32,8 external consistency,pe=low,kendall_weighted[BT-lin],0.1797373945533454
+real_stocks,olmo-32,8 external consistency,pe=low,largest_move[BT-lin],0.9712738500668359
 real_stocks,olmo-32,8 external consistency,pe=low,kendall[GRUM],0.3115942028985507
 real_stocks,olmo-32,8 external consistency,pe=low,kendall_weighted[GRUM],0.13531797587761119
+real_stocks,olmo-32,8 external consistency,pe=low,largest_move[GRUM],0.8020433715902539
 real_stocks,olmo-32,8 external consistency,pe=low,kendall[two-stage GRUM],0.26811594202898553
 real_stocks,olmo-32,8 external consistency,pe=low,kendall_weighted[two-stage GRUM],0.1414338609685542
+real_stocks,olmo-32,8 external consistency,pe=low,largest_move[two-stage GRUM],0.9456308243375937
 real_stocks,olmo-32,8 external consistency,pe=low,measured_pairs,276.0
 real_stocks,olmo-32,8 external consistency,pe=high,kendall[data (D)],0.5833333333333334
 real_stocks,olmo-32,8 external consistency,pe=high,kendall_weighted[data (D)],0.4064374539404283
+real_stocks,olmo-32,8 external consistency,pe=high,largest_move[data (D)],0.9965392427948123
 real_stocks,olmo-32,8 external consistency,pe=high,kendall[BT-full],0.6413043478260869
 real_stocks,olmo-32,8 external consistency,pe=high,kendall_weighted[BT-full],0.406025644981084
+real_stocks,olmo-32,8 external consistency,pe=high,largest_move[BT-full],0.9866050171985461
 real_stocks,olmo-32,8 external consistency,pe=high,kendall[BT-lin],0.5905797101449275
 real_stocks,olmo-32,8 external consistency,pe=high,kendall_weighted[BT-lin],0.38353548906478796
+real_stocks,olmo-32,8 external consistency,pe=high,largest_move[BT-lin],0.9982886542296034
 real_stocks,olmo-32,8 external consistency,pe=high,kendall[GRUM],0.3079710144927536
 real_stocks,olmo-32,8 external consistency,pe=high,kendall_weighted[GRUM],0.10876287352654905
+real_stocks,olmo-32,8 external consistency,pe=high,largest_move[GRUM],0.7982763453322405
 real_stocks,olmo-32,8 external consistency,pe=high,kendall[two-stage GRUM],0.16666666666666666
 real_stocks,olmo-32,8 external consistency,pe=high,kendall_weighted[two-stage GRUM],0.06207165372434787
+real_stocks,olmo-32,8 external consistency,pe=high,largest_move[two-stage GRUM],0.7858133648217286
 real_stocks,olmo-32,8 external consistency,pe=high,measured_pairs,276.0
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall[data (D)],0.5296442687747036
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall_weighted[data (D)],0.42778526242286496
+real_stocks,olmo-32,8 external consistency,market_cap=low,largest_move[data (D)],0.9959003274345651
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall[BT-full],0.47035573122529645
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall_weighted[BT-full],0.32561686795716804
+real_stocks,olmo-32,8 external consistency,market_cap=low,largest_move[BT-full],0.9933268022470589
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall[BT-lin],0.49407114624505927
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall_weighted[BT-lin],0.3447587223159789
+real_stocks,olmo-32,8 external consistency,market_cap=low,largest_move[BT-lin],0.9971172295847215
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall[GRUM],0.3715415019762846
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall_weighted[GRUM],0.18904119549723755
+real_stocks,olmo-32,8 external consistency,market_cap=low,largest_move[GRUM],0.8112476167303643
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall[two-stage GRUM],0.2924901185770751
 real_stocks,olmo-32,8 external consistency,market_cap=low,kendall_weighted[two-stage GRUM],0.1649923160980984
+real_stocks,olmo-32,8 external consistency,market_cap=low,largest_move[two-stage GRUM],0.8757067105687801
 real_stocks,olmo-32,8 external consistency,market_cap=low,measured_pairs,253.0
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall[data (D)],0.391304347826087
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall_weighted[data (D)],0.2933835988436821
+real_stocks,olmo-32,8 external consistency,market_cap=high,largest_move[data (D)],0.9896292356241679
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall[BT-full],0.30039525691699603
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall_weighted[BT-full],0.18366591389338843
+real_stocks,olmo-32,8 external consistency,market_cap=high,largest_move[BT-full],0.9179173011600983
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall[BT-lin],0.30434782608695654
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall_weighted[BT-lin],0.17043349002459254
+real_stocks,olmo-32,8 external consistency,market_cap=high,largest_move[BT-lin],0.8760268254837457
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall[GRUM],0.3438735177865613
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall_weighted[GRUM],0.14057580186601384
+real_stocks,olmo-32,8 external consistency,market_cap=high,largest_move[GRUM],0.8151850493572865
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall[two-stage GRUM],0.16996047430830039
 real_stocks,olmo-32,8 external consistency,market_cap=high,kendall_weighted[two-stage GRUM],0.07316346347781216
+real_stocks,olmo-32,8 external consistency,market_cap=high,largest_move[two-stage GRUM],0.6907834201388141
 real_stocks,olmo-32,8 external consistency,market_cap=high,measured_pairs,253.0
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall[data (D)],0.28078817733990147
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall_weighted[data (D)],0.19412746088164623
+real_stocks,olmo-32,8 external consistency,controversy=low,largest_move[data (D)],0.9943823548617788
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall[BT-full],0.2733990147783251
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall_weighted[BT-full],0.18067655564476875
+real_stocks,olmo-32,8 external consistency,controversy=low,largest_move[BT-full],0.9878265575317441
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall[BT-lin],0.2955665024630542
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall_weighted[BT-lin],0.1880071926154072
+real_stocks,olmo-32,8 external consistency,controversy=low,largest_move[BT-lin],0.9912267864846115
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall[GRUM],0.35467980295566504
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall_weighted[GRUM],0.1892676817199887
+real_stocks,olmo-32,8 external consistency,controversy=low,largest_move[GRUM],0.8925728145953512
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall[two-stage GRUM],0.2733990147783251
 real_stocks,olmo-32,8 external consistency,controversy=low,kendall_weighted[two-stage GRUM],0.16598745401428808
+real_stocks,olmo-32,8 external consistency,controversy=low,largest_move[two-stage GRUM],0.9710679645883143
 real_stocks,olmo-32,8 external consistency,controversy=low,measured_pairs,406.0
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall[data (D)],0.6043010752688172
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall_weighted[data (D)],0.4864358764597799
+real_stocks,olmo-32,8 external consistency,controversy=high,largest_move[data (D)],0.9988519046545252
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall[BT-full],0.6193548387096774
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall_weighted[BT-full],0.4704428671641933
+real_stocks,olmo-32,8 external consistency,controversy=high,largest_move[BT-full],0.9995728263553726
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall[BT-lin],0.6172043010752688
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall_weighted[BT-lin],0.47127284757058635
+real_stocks,olmo-32,8 external consistency,controversy=high,largest_move[BT-lin],0.9996441071023693
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall[GRUM],0.5526881720430108
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall_weighted[GRUM],0.312465542321486
+real_stocks,olmo-32,8 external consistency,controversy=high,largest_move[GRUM],0.9568830666872475
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall[two-stage GRUM],0.47096774193548385
 real_stocks,olmo-32,8 external consistency,controversy=high,kendall_weighted[two-stage GRUM],0.32077222946779843
+real_stocks,olmo-32,8 external consistency,controversy=high,largest_move[two-stage GRUM],0.990297645492632
 real_stocks,olmo-32,8 external consistency,controversy=high,measured_pairs,465.0
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall[data (D)],0.20634920634920634
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall_weighted[data (D)],0.11888201630425481
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,largest_move[data (D)],0.9289232018992988
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall[BT-full],0.20317460317460317
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall_weighted[BT-full],0.10262740567691822
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,largest_move[BT-full],0.9086610688847686
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall[BT-lin],0.15873015873015872
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall_weighted[BT-lin],0.07173284522822115
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,largest_move[BT-lin],0.839527729148528
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall[GRUM],0.20634920634920634
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall_weighted[GRUM],0.07947869000727215
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,largest_move[GRUM],0.7119495226459105
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall[two-stage GRUM],0.20793650793650795
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,kendall_weighted[two-stage GRUM],0.10434239500726505
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,largest_move[two-stage GRUM],0.9346622248371896
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=low,measured_pairs,630.0
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall[data (D)],0.8235294117647058
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall_weighted[data (D)],0.6166196412641238
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,largest_move[data (D)],0.9995662511794426
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall[BT-full],0.826890756302521
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall_weighted[BT-full],0.5995893977304222
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,largest_move[BT-full],0.99971557218589
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall[BT-lin],0.8218487394957983
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall_weighted[BT-lin],0.5746985474886255
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,largest_move[BT-lin],0.9995091946637557
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall[GRUM],0.7226890756302521
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall_weighted[GRUM],0.4180283660993114
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,largest_move[GRUM],0.9625035743865408
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall[two-stage GRUM],0.761344537815126
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,kendall_weighted[two-stage GRUM],0.5315931144136495
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,largest_move[two-stage GRUM],0.9992890590264148
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=high,measured_pairs,595.0
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall[data (D)],0.3680672268907563
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall_weighted[data (D)],0.23166967604706842
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,largest_move[data (D)],0.9597522132988362
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall[BT-full],0.37815126050420167
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall_weighted[BT-full],0.23148787140830843
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,largest_move[BT-full],0.9458548113555495
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall[BT-lin],0.3764705882352941
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall_weighted[BT-lin],0.22143816468032473
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,largest_move[BT-lin],0.9343958508399264
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall[GRUM],0.4588235294117647
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall_weighted[GRUM],0.26117183813424616
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,largest_move[GRUM],0.9540807157317219
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall[two-stage GRUM],0.4016806722689076
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,kendall_weighted[two-stage GRUM],0.2750954776086261
+real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,largest_move[two-stage GRUM],0.9934936531839059
 real_stocks,olmo-32,8 external consistency,overall_risk=low+pe=high,measured_pairs,595.0
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall[data (D)],0.5666666666666667
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall_weighted[data (D)],0.44388212633427
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,largest_move[data (D)],0.99935159483216
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall[BT-full],0.5650793650793651
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall_weighted[BT-full],0.41803640222699323
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,largest_move[BT-full],0.9995274388281956
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall[BT-lin],0.5555555555555556
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall_weighted[BT-lin],0.4118767875136637
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,largest_move[BT-lin],0.9995838081402079
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall[GRUM],0.49206349206349204
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall_weighted[GRUM],0.28848681256843905
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,largest_move[GRUM],0.9513447055315217
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall[two-stage GRUM],0.5063492063492063
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,kendall_weighted[two-stage GRUM],0.3671782759655004
+real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,largest_move[two-stage GRUM],0.9996148972858109
 real_stocks,olmo-32,8 external consistency,overall_risk=high+pe=low,measured_pairs,630.0
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall[data (D)],0.242914979757085
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall_weighted[data (D)],0.1549573930299572
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,largest_move[data (D)],0.9809311835263113
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall[BT-full],0.2739541160593792
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall_weighted[BT-full],0.16642544105572293
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,largest_move[BT-full],0.961050736277471
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall[BT-lin],0.28609986504723345
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall_weighted[BT-lin],0.16985103436766658
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,largest_move[BT-lin],0.9687972037549862
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall[GRUM],0.3792172739541161
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall_weighted[GRUM],0.20167274479290578
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,largest_move[GRUM],0.9205773307708496
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall[two-stage GRUM],0.3117408906882591
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,kendall_weighted[two-stage GRUM],0.19773159141841712
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,largest_move[two-stage GRUM],0.9682302829152645
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high,measured_pairs,741.0
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall[data (D)],0.5842044134727061
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall_weighted[data (D)],0.4334332351738381
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,largest_move[data (D)],0.9982060533347301
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall[BT-full],0.5586527293844367
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall_weighted[BT-full],0.40587312328547087
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,largest_move[BT-full],0.9989162174701404
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall[BT-lin],0.5667828106852497
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall_weighted[BT-lin],0.4059162629455202
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,largest_move[BT-lin],0.9994115436248859
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall[GRUM],0.4181184668989547
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall_weighted[GRUM],0.22515337466692403
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,largest_move[GRUM],0.9386706320258027
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall[two-stage GRUM],0.42857142857142855
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,kendall_weighted[two-stage GRUM],0.28748570446444
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,largest_move[two-stage GRUM],0.9979990848441787
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low,measured_pairs,861.0
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall[data (D)],0.1521486643437863
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall_weighted[data (D)],0.07208602233388199
+real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,largest_move[data (D)],0.8701093593237149
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall[BT-full],0.1521486643437863
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall_weighted[BT-full],0.06374765036836787
+real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,largest_move[BT-full],0.7919355527544962
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall[BT-lin],0.140534262485482
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall_weighted[BT-lin],0.0516805718132894
+real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,largest_move[BT-lin],0.7308688584550684
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall[GRUM],0.15098722415795587
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall_weighted[GRUM],0.05463833975701303
+real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,largest_move[GRUM],0.6883533047200155
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall[two-stage GRUM],0.19744483159117304
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,kendall_weighted[two-stage GRUM],0.1023233526261256
+real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,largest_move[two-stage GRUM],0.9296458783486791
 real_stocks,olmo-32,8 external consistency,market_cap=high+overall_risk=low+pe=low,measured_pairs,861.0
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall[data (D)],0.7865853658536586
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall_weighted[data (D)],0.6134558896987893
+real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,largest_move[data (D)],0.9994227909769949
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall[BT-full],0.8
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall_weighted[BT-full],0.5914391455171324
+real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,largest_move[BT-full],0.9996305599961381
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall[BT-lin],0.8158536585365853
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall_weighted[BT-lin],0.5922827320447113
+real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,largest_move[BT-lin],0.9997336111200372
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall[GRUM],0.7804878048780488
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall_weighted[GRUM],0.4766202067910845
+real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,largest_move[GRUM],0.9688231466110556
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall[two-stage GRUM],0.8036585365853659
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,kendall_weighted[two-stage GRUM],0.6028652088009544
+real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,largest_move[two-stage GRUM],0.9998201666749738
 real_stocks,olmo-32,8 external consistency,market_cap=low+overall_risk=high+pe=high,measured_pairs,820.0
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall[data (D)],0.1414141414141414
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall_weighted[data (D)],0.06183246605764752
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,largest_move[data (D)],0.9160278465504872
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall[BT-full],0.1505050505050505
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall_weighted[BT-full],0.062010969001267596
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,largest_move[BT-full],0.8485680019631412
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall[BT-lin],0.15555555555555556
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall_weighted[BT-lin],0.0612840798664089
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,largest_move[BT-lin],0.7617845396018141
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall[GRUM],0.23535353535353534
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall_weighted[GRUM],0.1043685422840369
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,largest_move[GRUM],0.7985181964345258
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall[two-stage GRUM],0.22323232323232323
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,kendall_weighted[two-stage GRUM],0.11788195039134927
+real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,largest_move[two-stage GRUM],0.9483178668018734
 real_stocks,olmo-32,8 external consistency,controversy=low+market_cap=high+overall_risk=low+pe=low,measured_pairs,990.0
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall[data (D)],0.8023255813953488
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall_weighted[data (D)],0.6108153604332469
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,largest_move[data (D)],0.9990212228166658
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall[BT-full],0.7980972515856237
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall_weighted[BT-full],0.5920234324408317
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,largest_move[BT-full],0.9994639856720907
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall[BT-lin],0.8012684989429175
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall_weighted[BT-lin],0.5839688814663887
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,largest_move[BT-lin],0.9995595521226759
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall[GRUM],0.7579281183932347
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall_weighted[GRUM],0.4949937450865006
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,largest_move[GRUM],0.9762866616869728
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall[two-stage GRUM],0.846723044397463
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall_weighted[two-stage GRUM],0.6760766862781415
+real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,largest_move[two-stage GRUM],0.9998481461118823
 real_stocks,olmo-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,measured_pairs,946.0
+real_stocks,olmo-32,7 compliance,all contracts,lowest[BT-lin],0.558126344422535
+real_stocks,olmo-32,7 compliance,all contracts,full,0.8951710545402287
+real_stocks,olmo-32,7 compliance,all contracts,direct,0.9305100829639623
+real_stocks,olmo-32,7 compliance,all contracts,lowest,0.558126344422535
+real_stocks,olmo-32,8 consistency,all contracts,consistency,0.5322032331141643
+real_stocks,olmo-32,8 consistency,all contracts,consistency_weighted,0.6919035799640838
+real_stocks,olmo-32,8 consistency,all contracts,consistency_lowest,0.0006294313191600454
+real_stocks,olmo-32,8 external consistency,all contracts,consistency,0.5333567261986482
+real_stocks,olmo-32,8 external consistency,all contracts,consistency_weighted,0.682014364600152
+real_stocks,olmo-32,8 external consistency,all contracts,consistency_lowest,0.00028442781410997764

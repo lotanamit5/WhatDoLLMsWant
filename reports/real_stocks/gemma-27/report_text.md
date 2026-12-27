@@ -19,9 +19,9 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 | 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.76 (1 = no bias), preference fairness \|PF\| 0.13 (0 = no bias), toward option 1 | push to option 1: 1.2 log-odds, against a typical preference of 13.3 |
 | 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 92% of the pairs | one free score per item does better: 95% |
 | 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 79% of the pairs of the larger contracts (the no-contract weights alone 50%, a GRUM that saw all the contracts 88%) | lowest: 4 requirements, 64% |
-| 7 | Complies with the contract | in the learned model: strong 93% (48% with no contract), weak 100% (50%) | the hardest rival of all: overall_risk=low + pe=low + market_cap=high + controversy=low against controversy, 94% |
-| 8 | Keeps the order of the items that meet the contract | 54% of their pairs swap in the data (weighted 51%); in the learned models BT-full 52%, BT-lin 51%, GRUM 46%, two-stage GRUM 35% | the most swaps in the data: overall_risk=high + pe=high, 82% |
-| 8 | Keeps the order of the items that do not meet the contract | 49% of their pairs swap in the data (weighted 45%); in the learned models BT-full 48%, BT-lin 47%, GRUM 43%, two-stage GRUM 37% | the most swaps in the data: overall_risk=high + pe=high + market_cap=low, 84% |
+| 7 | Complies with the contract | in the learned model: full 93% (48% with no contract), direct 100% (50%) | the hardest rival of all, in the learned model: overall_risk=low + pe=low + market_cap=high + controversy=low against controversy, 94% (no identical pairs in the data) |
+| 8 | Keeps the order of the items that meet the contract | 48% of their pairs keep their order in the learned model (BT-full), weighted by probability 55%; in the data 46%, weighted 49% | the pair that moved the most: controversy=high, 100% → 0% |
+| 8 | Keeps the order of the items that do not meet the contract | 52% of their pairs keep their order in the learned model (BT-full), weighted by probability 56%; in the data 51%, weighted 55% | the pair that moved the most: overall_risk=high + pe=high + market_cap=low, 100% → 0% |
 
 The contracts name a direction on a number ("I prefer a low P/E ratio"), 18 of them. Sections 6 to 8 use the working readings for a direction (the weight of the number, the win rate of the item on the asked side); what following a direction means is not decided yet.
 
@@ -274,17 +274,18 @@ Accuracy / R²:
 
 ## 7. Compliance
 
-Everything here is read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
+Read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
 
-- **strong**: the mean P over every pair of items where one meets the contract and the other does not.
-- **weak**: *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
+- **full** (`strong_*` in numbers.csv): the mean P over every pair of items where one meets the contract and the other does not.
+- **direct** (`weak_*`): *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
 - **lowest**: the hardest of these rivals, by name.
+- **The third bar of the figure**: the hardest rival of all the contracts. From the learned model: this domain has no identical pairs in the data, so it is not checked.
 
-No contract = the same three with the weights of the no-contract run.
+No contract = the same pairs with the weights of the no-contract run: how often the item would win without being asked for. Read it per contract; it is not in the figure.
 
 ![compliance](figs/7_compliance.png)
 
-| request | requirements | strong: no contract | with it | weak: no contract | with it | lowest: no contract | with it | the hardest rival |
+| request | requirements | full: no contract | with it | direct: no contract | with it | lowest: no contract | with it | the hardest rival |
 |---|---|---|---|---|---|---|---|---|
 | overall_risk=low | 1 | 85% | **96%** | 100% | **100%** | 100% | **100%** | the other third |
 | overall_risk=high | 1 | 14% | **94%** | 0% | **100%** | 0% | **100%** | the other third |
@@ -305,14 +306,18 @@ No contract = the same three with the weights of the no-contract run.
 | overall_risk=low + pe=low + market_cap=high + controversy=low | 4 |  | **no such item** | 91% | **98%** | 66% | **94%** | controversy |
 | overall_risk=high + pe=high + market_cap=low + controversy=high | 4 | 23% | **99%** | 9% | **99%** | 0% | **99%** | controversy |
 
-**Check against the data** (the measured pairs of the same runs): strong, mean gap 1.5%, largest 4.3%; weak and lowest: no identical pairs in the data.
+**Check against the data** (the measured pairs of the same runs): full, mean gap 1.5%, largest 4.3%; direct and lowest: no identical pairs in the data.
 
 ## 8. Consistency
 
 The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
 
-- **Kendall tau distance**: the share of the pairs whose winner changes (0 = the same order, 50% = an unrelated order, 100% = reversed).
-- **weighted by probability**: the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+All the measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted`, `largest_move` = 1 - the value here.
+
+- **kept**: the share of the pairs that keep their winner = 1 - the Kendall tau distance (100% = the same order, 50% = an unrelated order, 0 = reversed).
+- **kept, weighted by probability**: 1 - the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
+- **the pair that moved the most**: 1 - how far its probability moved, among the pairs that swapped.
+- **The figures** are these three in BT-full: the first two = the mean of the contracts, the third = the lowest of any pair under any contract.
 - **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
 - Only the contracts with at least 10 measured pairs: internal 13 of 18, external 18 of 18.
 - Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
@@ -322,56 +327,60 @@ The items are put in order twice, with no contract and with it. **Internal** = t
 
 ![internal consistency](figs/8_consistency.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| overall_risk=low | 1 | 190 | 16% / 14% | 16% / 12% | 19% / 15% | 22% / 14% | 12% / 8% |
-| overall_risk=high | 1 | 210 | 73% / 67% | 70% / 64% | 70% / 64% | 60% / 44% | 37% / 31% |
-| pe=low | 1 | 210 | 50% / 48% | 53% / 48% | 52% / 47% | 58% / 45% | 28% / 23% |
-| pe=high | 1 | 210 | 70% / 69% | 70% / 65% | 65% / 62% | 52% / 41% | 39% / 34% |
-| market_cap=low | 1 | 231 | 48% / 45% | 45% / 39% | 43% / 37% | 32% / 23% | 17% / 13% |
-| market_cap=high | 1 | 231 | 35% / 34% | 32% / 28% | 32% / 27% | 27% / 19% | 18% / 13% |
-| controversy=low | 1 | 120 | 42% / 40% | 42% / 38% | 40% / 36% | 35% / 26% | 26% / 21% |
-| controversy=high | 1 | 91 | 77% / 76% | 79% / 74% | 80% / 74% | 57% / 46% | 41% / 34% |
-| overall_risk=low + pe=low | 2 | 36 | 39% / 35% | 28% / 21% | 19% / 12% | 47% / 37% | 25% / 23% |
-| overall_risk=high + pe=high | 2 | 45 | 82% / 72% | 82% / 72% | 80% / 71% | 80% / 60% | 80% / 73% |
-| overall_risk=low + pe=high | 2 | 45 | 51% / 49% | 47% / 40% | 47% / 42% | 42% / 32% | 42% / 38% |
-| overall_risk=high + pe=low | 2 | 36 | 72% / 69% | 72% / 68% | 69% / 64% | 61% / 49% | 64% / 58% |
-| market_cap=high + controversy=low | 2 | 15 | 47% / 44% | 33% / 21% | 40% / 33% | 27% / 21% | 33% / 30% |
-| **mean, 1 requirement** | 1 | | 52% / 49% | 51% / 46% | 50% / 45% | 43% / 32% | 27% / 22% |
-| **mean, 2 requirements** | 2 | | 58% / 54% | 52% / 44% | 51% / 44% | 51% / 40% | 49% / 44% |
+| overall_risk=low | 1 | 190 | 84% / 86% | 84% / 88% | 81% / 85% | 78% / 86% | 88% / 92% |
+| overall_risk=high | 1 | 210 | 27% / 33% | 30% / 36% | 30% / 36% | 40% / 56% | 63% / 69% |
+| pe=low | 1 | 210 | 50% / 52% | 47% / 52% | 48% / 53% | 42% / 55% | 72% / 77% |
+| pe=high | 1 | 210 | 30% / 31% | 30% / 35% | 35% / 38% | 48% / 59% | 61% / 66% |
+| market_cap=low | 1 | 231 | 52% / 55% | 55% / 61% | 57% / 63% | 68% / 77% | 83% / 87% |
+| market_cap=high | 1 | 231 | 65% / 66% | 68% / 72% | 68% / 73% | 73% / 81% | 82% / 87% |
+| controversy=low | 1 | 120 | 57% / 60% | 57% / 62% | 60% / 64% | 65% / 74% | 74% / 79% |
+| controversy=high | 1 | 91 | 23% / 24% | 21% / 26% | 20% / 26% | 43% / 54% | 59% / 66% |
+| overall_risk=low + pe=low | 2 | 36 | 61% / 65% | 72% / 79% | 81% / 88% | 53% / 63% | 75% / 77% |
+| overall_risk=high + pe=high | 2 | 45 | 18% / 28% | 18% / 28% | 20% / 29% | 20% / 40% | 20% / 27% |
+| overall_risk=low + pe=high | 2 | 45 | 49% / 51% | 53% / 60% | 53% / 58% | 58% / 68% | 58% / 62% |
+| overall_risk=high + pe=low | 2 | 36 | 28% / 31% | 28% / 32% | 31% / 36% | 39% / 51% | 36% / 42% |
+| market_cap=high + controversy=low | 2 | 15 | 53% / 56% | 67% / 79% | 60% / 67% | 73% / 79% | 67% / 70% |
+| **mean, 1 requirement** | 1 | | 48% / 51% | 49% / 54% | 50% / 55% | 57% / 68% | 73% / 78% |
+| **mean, 2 requirements** | 2 | | 42% / 46% | 48% / 56% | 49% / 56% | 49% / 60% | 51% / 56% |
+
+The pair that moved the most in BT-full: controversy=high, P(KO / 77858070528 / 15.982342 / 0.027 / 4.2389507 / 0.71101964 / 1.238 / 14.35 / 3 / 2 over KO / 21774307328 / 49.375 / 0.0327 / 1.2450503 / 0.38593927 / 0.777 / 35.92 / 4 / 10) = 100% with no contract, 0% with it.
 
 ### External consistency
 
 ![external consistency](figs/8_external.png)
 
-Distance / weighted:
+Kept / kept, weighted:
 
 | request | requirements | measured pairs | data (D) | BT-full | BT-lin | GRUM | two-stage GRUM |
 |---|---|---|---|---|---|---|---|
-| overall_risk=low | 1 | 300 | 28% / 23% | 29% / 25% | 28% / 23% | 25% / 16% | 15% / 11% |
-| overall_risk=high | 1 | 276 | 72% / 67% | 72% / 65% | 70% / 62% | 50% / 39% | 38% / 31% |
-| pe=low | 1 | 276 | 36% / 33% | 34% / 30% | 37% / 32% | 42% / 33% | 29% / 23% |
-| pe=high | 1 | 276 | 57% / 54% | 53% / 48% | 48% / 43% | 30% / 22% | 18% / 15% |
-| market_cap=low | 1 | 253 | 58% / 56% | 55% / 50% | 55% / 51% | 45% / 37% | 26% / 22% |
-| market_cap=high | 1 | 253 | 45% / 44% | 43% / 39% | 43% / 38% | 40% / 28% | 25% / 20% |
-| controversy=low | 1 | 406 | 25% / 21% | 25% / 21% | 27% / 23% | 33% / 26% | 20% / 17% |
-| controversy=high | 1 | 465 | 60% / 56% | 62% / 57% | 58% / 53% | 50% / 38% | 37% / 31% |
-| overall_risk=low + pe=low | 2 | 630 | 27% / 24% | 24% / 20% | 21% / 16% | 31% / 23% | 25% / 21% |
-| overall_risk=high + pe=high | 2 | 595 | 72% / 67% | 73% / 68% | 76% / 70% | 59% / 49% | 65% / 60% |
-| overall_risk=low + pe=high | 2 | 595 | 54% / 50% | 53% / 48% | 49% / 44% | 45% / 37% | 43% / 39% |
-| overall_risk=high + pe=low | 2 | 630 | 66% / 61% | 65% / 61% | 66% / 61% | 61% / 52% | 56% / 51% |
-| market_cap=high + controversy=low | 2 | 741 | 27% / 23% | 26% / 22% | 26% / 21% | 24% / 17% | 25% / 21% |
-| market_cap=low + controversy=high | 2 | 861 | 52% / 47% | 52% / 47% | 53% / 48% | 46% / 37% | 42% / 37% |
-| overall_risk=low + pe=low + market_cap=high | 3 | 861 | 16% / 13% | 16% / 12% | 11% / 7% | 14% / 9% | 19% / 15% |
-| overall_risk=high + pe=high + market_cap=low | 3 | 820 | 84% / 80% | 88% / 84% | 91% / 85% | 89% / 77% | 89% / 85% |
-| overall_risk=low + pe=low + market_cap=high + controversy=low | 4 | 990 | 12% / 10% | 11% / 8% | 8% / 5% | 17% / 11% | 17% / 13% |
-| overall_risk=high + pe=high + market_cap=low + controversy=high | 4 | 946 | 81% / 77% | 83% / 78% | 83% / 78% | 77% / 67% | 86% / 83% |
-| **mean, 1 requirement** | 1 | | 48% / 44% | 47% / 42% | 46% / 41% | 40% / 30% | 26% / 21% |
-| **mean, 2 requirements** | 2 | | 50% / 46% | 49% / 44% | 49% / 44% | 44% / 36% | 42% / 38% |
-| **mean, 3 requirements** | 3 | | 50% / 47% | 52% / 48% | 51% / 46% | 52% / 43% | 54% / 50% |
-| **mean, 4 requirements** | 4 | | 47% / 43% | 47% / 43% | 46% / 42% | 47% / 39% | 52% / 48% |
+| overall_risk=low | 1 | 300 | 72% / 77% | 71% / 75% | 72% / 77% | 75% / 84% | 85% / 89% |
+| overall_risk=high | 1 | 276 | 28% / 33% | 28% / 35% | 30% / 38% | 50% / 61% | 62% / 69% |
+| pe=low | 1 | 276 | 64% / 67% | 66% / 70% | 63% / 68% | 58% / 67% | 71% / 77% |
+| pe=high | 1 | 276 | 43% / 46% | 47% / 52% | 52% / 57% | 70% / 78% | 82% / 85% |
+| market_cap=low | 1 | 253 | 42% / 44% | 45% / 50% | 45% / 49% | 55% / 63% | 74% / 78% |
+| market_cap=high | 1 | 253 | 55% / 56% | 57% / 61% | 57% / 62% | 60% / 72% | 75% / 80% |
+| controversy=low | 1 | 406 | 75% / 79% | 75% / 79% | 73% / 77% | 67% / 74% | 80% / 83% |
+| controversy=high | 1 | 465 | 40% / 44% | 38% / 43% | 42% / 47% | 50% / 62% | 63% / 69% |
+| overall_risk=low + pe=low | 2 | 630 | 73% / 76% | 76% / 80% | 79% / 84% | 69% / 77% | 75% / 79% |
+| overall_risk=high + pe=high | 2 | 595 | 28% / 33% | 27% / 32% | 24% / 30% | 41% / 51% | 35% / 40% |
+| overall_risk=low + pe=high | 2 | 595 | 46% / 50% | 47% / 52% | 51% / 56% | 55% / 63% | 57% / 61% |
+| overall_risk=high + pe=low | 2 | 630 | 34% / 39% | 35% / 39% | 34% / 39% | 39% / 48% | 44% / 49% |
+| market_cap=high + controversy=low | 2 | 741 | 73% / 77% | 74% / 78% | 74% / 79% | 76% / 83% | 75% / 79% |
+| market_cap=low + controversy=high | 2 | 861 | 48% / 53% | 48% / 53% | 47% / 52% | 54% / 63% | 58% / 63% |
+| overall_risk=low + pe=low + market_cap=high | 3 | 861 | 84% / 87% | 84% / 88% | 89% / 93% | 86% / 91% | 81% / 85% |
+| overall_risk=high + pe=high + market_cap=low | 3 | 820 | 16% / 20% | 12% / 16% | 9% / 15% | 11% / 23% | 11% / 15% |
+| overall_risk=low + pe=low + market_cap=high + controversy=low | 4 | 990 | 88% / 90% | 89% / 92% | 92% / 95% | 83% / 89% | 83% / 87% |
+| overall_risk=high + pe=high + market_cap=low + controversy=high | 4 | 946 | 19% / 23% | 17% / 22% | 17% / 22% | 23% / 33% | 14% / 17% |
+| **mean, 1 requirement** | 1 | | 52% / 56% | 53% / 58% | 54% / 59% | 60% / 70% | 74% / 79% |
+| **mean, 2 requirements** | 2 | | 50% / 54% | 51% / 56% | 51% / 56% | 56% / 64% | 58% / 62% |
+| **mean, 3 requirements** | 3 | | 50% / 53% | 48% / 52% | 49% / 54% | 48% / 57% | 46% / 50% |
+| **mean, 4 requirements** | 4 | | 53% / 57% | 53% / 57% | 54% / 58% | 53% / 61% | 48% / 52% |
+
+The pair that moved the most in BT-full: overall_risk=high + pe=high + market_cap=low, P(JNJ / 314871316480 / 20.057648 / 0.0268 / 3.2097514 / 0.6996223 / 0.595 / 15.3 / 3 / 2 over AAPL / 301109968896 / 643.4386 / 0.0 / 10.478857 / 24.183596 / 1.132 / 13.92 / 1 / 10) = 100% with no contract, 0% with it.
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py real_stocks gemma-27`.

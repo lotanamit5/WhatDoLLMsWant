@@ -891,232 +891,347 @@ synthetic_laptops,gemma-27,7 compliance,brand=Apple+ram=8GB+screen=14-inch,measu
 synthetic_laptops,gemma-27,7 compliance,brand=Apple+ram=8GB+screen=14-inch,rivals,8.0
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall[data (D)],0.009523809523809525
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall_weighted[data (D)],0.001169677895436474
+synthetic_laptops,gemma-27,8 consistency,screen=13-inch,largest_move[data (D)],0.12281617902082975
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall[BT-full],0.0380952380952381
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall_weighted[BT-full],0.014206613492685182
+synthetic_laptops,gemma-27,8 consistency,screen=13-inch,largest_move[BT-full],0.7050512984628554
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall[BT-lin],0.0
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall_weighted[BT-lin],0.0
+synthetic_laptops,gemma-27,8 consistency,screen=13-inch,largest_move[BT-lin],0.0
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall[GRUM],0.17142857142857143
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall_weighted[GRUM],0.03865645944980177
+synthetic_laptops,gemma-27,8 consistency,screen=13-inch,largest_move[GRUM],0.41602976252781504
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall[two-stage GRUM],0.0
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,kendall_weighted[two-stage GRUM],0.0
+synthetic_laptops,gemma-27,8 consistency,screen=13-inch,largest_move[two-stage GRUM],0.0
 synthetic_laptops,gemma-27,8 consistency,screen=13-inch,measured_pairs,105.0
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall[data (D)],0.009523809523809525
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[data (D)],0.0011841321335511234
+synthetic_laptops,gemma-27,8 consistency,screen=14-inch,largest_move[data (D)],0.12433387402286794
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall[BT-full],0.06666666666666667
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[BT-full],0.04101181203405431
+synthetic_laptops,gemma-27,8 consistency,screen=14-inch,largest_move[BT-full],0.8451490605732274
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall[BT-lin],0.11428571428571428
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[BT-lin],0.05601590492311479
+synthetic_laptops,gemma-27,8 consistency,screen=14-inch,largest_move[BT-lin],0.7050189176415855
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall[GRUM],0.14285714285714285
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[GRUM],0.031240709724324158
+synthetic_laptops,gemma-27,8 consistency,screen=14-inch,largest_move[GRUM],0.3576008460438004
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall[two-stage GRUM],0.05714285714285714
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.009721461250345554
+synthetic_laptops,gemma-27,8 consistency,screen=14-inch,largest_move[two-stage GRUM],0.3155159954580926
 synthetic_laptops,gemma-27,8 consistency,screen=14-inch,measured_pairs,105.0
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall[data (D)],0.009523809523809525
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall_weighted[data (D)],0.0008310842157735984
+synthetic_laptops,gemma-27,8 consistency,screen=16-inch,largest_move[data (D)],0.08726384265622783
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall[BT-full],0.0761904761904762
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall_weighted[BT-full],0.04350541745883688
+synthetic_laptops,gemma-27,8 consistency,screen=16-inch,largest_move[BT-full],0.8218337859116855
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall[BT-lin],0.14285714285714285
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall_weighted[BT-lin],0.08688752053568415
+synthetic_laptops,gemma-27,8 consistency,screen=16-inch,largest_move[BT-lin],0.8127455547829034
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall[GRUM],0.08571428571428572
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall_weighted[GRUM],0.02943315615267163
+synthetic_laptops,gemma-27,8 consistency,screen=16-inch,largest_move[GRUM],0.5227438659498707
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall[two-stage GRUM],0.14285714285714285
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,kendall_weighted[two-stage GRUM],0.08688752053568423
+synthetic_laptops,gemma-27,8 consistency,screen=16-inch,largest_move[two-stage GRUM],0.8127455547829042
 synthetic_laptops,gemma-27,8 consistency,screen=16-inch,measured_pairs,105.0
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall[data (D)],0.3523809523809524
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[data (D)],0.320164429379533
+synthetic_laptops,gemma-27,8 consistency,ram=4GB,largest_move[data (D)],0.9999996385721303
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall[BT-full],0.6095238095238096
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[BT-full],0.5509239045817718
+synthetic_laptops,gemma-27,8 consistency,ram=4GB,largest_move[BT-full],0.9998961819554822
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall[BT-lin],0.580952380952381
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[BT-lin],0.5433922103173169
+synthetic_laptops,gemma-27,8 consistency,ram=4GB,largest_move[BT-lin],0.9997690042266878
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall[GRUM],0.3238095238095238
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[GRUM],0.18021340379674855
+synthetic_laptops,gemma-27,8 consistency,ram=4GB,largest_move[GRUM],0.905702672575113
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall[two-stage GRUM],0.4857142857142857
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.3135607784977055
+synthetic_laptops,gemma-27,8 consistency,ram=4GB,largest_move[two-stage GRUM],0.9570014513057788
 synthetic_laptops,gemma-27,8 consistency,ram=4GB,measured_pairs,105.0
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall[data (D)],0.12380952380952381
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[data (D)],0.10914335265679012
+synthetic_laptops,gemma-27,8 consistency,ram=8GB,largest_move[data (D)],0.999575441460263
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall[BT-full],0.2857142857142857
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[BT-full],0.23256300603333552
+synthetic_laptops,gemma-27,8 consistency,ram=8GB,largest_move[BT-full],0.9956865589225377
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall[BT-lin],0.3333333333333333
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[BT-lin],0.23119513819244655
+synthetic_laptops,gemma-27,8 consistency,ram=8GB,largest_move[BT-lin],0.9221328079910985
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall[GRUM],0.4095238095238095
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[GRUM],0.2102398962671322
+synthetic_laptops,gemma-27,8 consistency,ram=8GB,largest_move[GRUM],0.9168955175668516
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall[two-stage GRUM],0.2
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.12261578214050967
+synthetic_laptops,gemma-27,8 consistency,ram=8GB,largest_move[two-stage GRUM],0.8044725145176065
 synthetic_laptops,gemma-27,8 consistency,ram=8GB,measured_pairs,105.0
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall[data (D)],0.0761904761904762
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall_weighted[data (D)],0.062194448501128104
+synthetic_laptops,gemma-27,8 consistency,ram=16GB,largest_move[data (D)],0.9999995673321648
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall[BT-full],0.08571428571428572
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall_weighted[BT-full],0.04208688345989972
+synthetic_laptops,gemma-27,8 consistency,ram=16GB,largest_move[BT-full],0.882713968084291
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall[BT-lin],0.17142857142857143
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall_weighted[BT-lin],0.10162998190672128
+synthetic_laptops,gemma-27,8 consistency,ram=16GB,largest_move[BT-lin],0.8340100354192742
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall[GRUM],0.3619047619047619
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall_weighted[GRUM],0.25300516694537006
+synthetic_laptops,gemma-27,8 consistency,ram=16GB,largest_move[GRUM],0.981651994440569
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall[two-stage GRUM],0.17142857142857143
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,kendall_weighted[two-stage GRUM],0.10162998190672107
+synthetic_laptops,gemma-27,8 consistency,ram=16GB,largest_move[two-stage GRUM],0.8340100354192771
 synthetic_laptops,gemma-27,8 consistency,ram=16GB,measured_pairs,105.0
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall[data (D)],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall_weighted[data (D)],0.0
+synthetic_laptops,gemma-27,8 consistency,brand=Apple,largest_move[data (D)],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall[BT-full],0.027777777777777776
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall_weighted[BT-full],0.017291060246494402
+synthetic_laptops,gemma-27,8 consistency,brand=Apple,largest_move[BT-full],0.6224781688737985
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall[BT-lin],0.08333333333333333
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall_weighted[BT-lin],0.0445693265368911
+synthetic_laptops,gemma-27,8 consistency,brand=Apple,largest_move[BT-lin],0.5348319184426932
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall[GRUM],0.08333333333333333
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall_weighted[GRUM],0.05219311663039393
+synthetic_laptops,gemma-27,8 consistency,brand=Apple,largest_move[GRUM],0.6263173995647273
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall[two-stage GRUM],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,kendall_weighted[two-stage GRUM],0.0
+synthetic_laptops,gemma-27,8 consistency,brand=Apple,largest_move[two-stage GRUM],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Apple,measured_pairs,36.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall[data (D)],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[data (D)],0.0
+synthetic_laptops,gemma-27,8 consistency,brand=Dell,largest_move[data (D)],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall[BT-full],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[BT-full],0.0
+synthetic_laptops,gemma-27,8 consistency,brand=Dell,largest_move[BT-full],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall[BT-lin],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[BT-lin],0.0
+synthetic_laptops,gemma-27,8 consistency,brand=Dell,largest_move[BT-lin],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall[GRUM],0.08333333333333333
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[GRUM],0.0639175746438379
+synthetic_laptops,gemma-27,8 consistency,brand=Dell,largest_move[GRUM],0.767010895726055
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall[two-stage GRUM],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.0
+synthetic_laptops,gemma-27,8 consistency,brand=Dell,largest_move[two-stage GRUM],0.0
 synthetic_laptops,gemma-27,8 consistency,brand=Dell,measured_pairs,36.0
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.2
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.10694074615137392
+synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,largest_move[data (D)],0.7772323643755856
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.4
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.22554789629388267
+synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,largest_move[BT-full],0.7980510096087675
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.5
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.35033790752457816
+synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,largest_move[BT-lin],0.8755791942169961
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.5
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.2106799920337771
+synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,largest_move[GRUM],0.67953189287778
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.2887749454631112
+synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.8276671419347701
 synthetic_laptops,gemma-27,8 consistency,ram=8GB+screen=14-inch,measured_pairs,10.0
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall[data (D)],0.3425287356321839
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall_weighted[data (D)],0.33696204228652066
+synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,largest_move[data (D)],0.999999993939544
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall[BT-full],0.34942528735632183
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall_weighted[BT-full],0.32273922730337173
+synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,largest_move[BT-full],0.9999986092362464
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall[BT-lin],0.32413793103448274
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall_weighted[BT-lin],0.3030713397810293
+synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,largest_move[BT-lin],0.9999915406504946
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall[GRUM],0.2413793103448276
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall_weighted[GRUM],0.16552572985040095
+synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,largest_move[GRUM],0.9993322825054685
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall[two-stage GRUM],0.32413793103448274
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,kendall_weighted[two-stage GRUM],0.303071339781029
+synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,largest_move[two-stage GRUM],0.9999915406504946
 synthetic_laptops,gemma-27,8 external consistency,screen=13-inch,measured_pairs,435.0
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[data (D)],0.36091954022988504
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[data (D)],0.3496403831560041
+synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,largest_move[data (D)],0.9999999921697742
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[BT-full],0.3586206896551724
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[BT-full],0.3258207626164308
+synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,largest_move[BT-full],0.9999871543760015
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[BT-lin],0.3425287356321839
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[BT-lin],0.3102716714866191
+synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,largest_move[BT-lin],0.999985970428938
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[GRUM],0.2620689655172414
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[GRUM],0.1587750720227539
+synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,largest_move[GRUM],0.953729297852748
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall[two-stage GRUM],0.2
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.16981259563708512
+synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,largest_move[two-stage GRUM],0.9957723513639787
 synthetic_laptops,gemma-27,8 external consistency,screen=14-inch,measured_pairs,435.0
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall[data (D)],0.12413793103448276
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall_weighted[data (D)],0.11507817790947367
+synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,largest_move[data (D)],0.9999997886647958
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall[BT-full],0.15632183908045977
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall_weighted[BT-full],0.11993948799122142
+synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,largest_move[BT-full],0.9814357434037495
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall[BT-lin],0.14942528735632185
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall_weighted[BT-lin],0.10224049517370912
+synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,largest_move[BT-lin],0.964803066988474
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall[GRUM],0.10804597701149425
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall_weighted[GRUM],0.06080307897840933
+synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,largest_move[GRUM],0.9248466317750351
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall[two-stage GRUM],0.14942528735632185
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,kendall_weighted[two-stage GRUM],0.10224049517370919
+synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,largest_move[two-stage GRUM],0.9648030669884742
 synthetic_laptops,gemma-27,8 external consistency,screen=16-inch,measured_pairs,435.0
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall[data (D)],0.774712643678161
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[data (D)],0.7263241442161532
+synthetic_laptops,gemma-27,8 external consistency,ram=4GB,largest_move[data (D)],0.9999999785779011
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall[BT-full],0.8344827586206897
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[BT-full],0.7761821091131933
+synthetic_laptops,gemma-27,8 external consistency,ram=4GB,largest_move[BT-full],0.9999997709567784
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall[BT-lin],0.7793103448275862
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[BT-lin],0.7512156764745374
+synthetic_laptops,gemma-27,8 external consistency,ram=4GB,largest_move[BT-lin],0.9999999765076174
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall[GRUM],0.6735632183908046
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[GRUM],0.5916280474899756
+synthetic_laptops,gemma-27,8 external consistency,ram=4GB,largest_move[GRUM],0.9998642794300586
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall[two-stage GRUM],0.7425287356321839
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.6332665638745653
+synthetic_laptops,gemma-27,8 external consistency,ram=4GB,largest_move[two-stage GRUM],0.9996453064826738
 synthetic_laptops,gemma-27,8 external consistency,ram=4GB,measured_pairs,435.0
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall[data (D)],0.14942528735632185
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[data (D)],0.11378535988650366
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB,largest_move[data (D)],0.9999468440458849
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall[BT-full],0.14482758620689656
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[BT-full],0.09312177710363159
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB,largest_move[BT-full],0.9552486412769272
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall[BT-lin],0.16091954022988506
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[BT-lin],0.11161144602393973
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB,largest_move[BT-lin],0.9221328079910985
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall[GRUM],0.19770114942528735
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[GRUM],0.10149512233585693
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB,largest_move[GRUM],0.9168955175668517
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall[two-stage GRUM],0.09655172413793103
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.05919382586093571
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB,largest_move[two-stage GRUM],0.8044725145176067
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB,measured_pairs,435.0
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall[data (D)],0.12183908045977011
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall_weighted[data (D)],0.09915451237516953
+synthetic_laptops,gemma-27,8 external consistency,ram=16GB,largest_move[data (D)],0.9999987635091997
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall[BT-full],0.12873563218390804
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall_weighted[BT-full],0.09026293343274325
+synthetic_laptops,gemma-27,8 external consistency,ram=16GB,largest_move[BT-full],0.9658671865066821
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall[BT-lin],0.08735632183908046
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall_weighted[BT-lin],0.051766039012147734
+synthetic_laptops,gemma-27,8 external consistency,ram=16GB,largest_move[BT-lin],0.8340100354192744
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall[GRUM],0.1793103448275862
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall_weighted[GRUM],0.1248437096988478
+synthetic_laptops,gemma-27,8 external consistency,ram=16GB,largest_move[GRUM],0.9816519944405692
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall[two-stage GRUM],0.08735632183908046
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,kendall_weighted[two-stage GRUM],0.05176603901214759
+synthetic_laptops,gemma-27,8 external consistency,ram=16GB,largest_move[two-stage GRUM],0.8340100354192774
 synthetic_laptops,gemma-27,8 external consistency,ram=16GB,measured_pairs,435.0
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall[data (D)],0.10634920634920635
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall_weighted[data (D)],0.07706207467602573
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple,largest_move[data (D)],0.9859370630287209
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall[BT-full],0.09206349206349207
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall_weighted[BT-full],0.05861968230017542
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple,largest_move[BT-full],0.9499823094538835
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall[BT-lin],0.12857142857142856
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall_weighted[BT-lin],0.06965793991836462
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple,largest_move[BT-lin],0.8909475776989693
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall[GRUM],0.11904761904761904
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall_weighted[GRUM],0.055515269542765845
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple,largest_move[GRUM],0.8084970347909182
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall[two-stage GRUM],0.04285714285714286
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,kendall_weighted[two-stage GRUM],0.01645294493138707
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple,largest_move[two-stage GRUM],0.5956551049700745
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple,measured_pairs,630.0
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall[data (D)],0.16984126984126985
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[data (D)],0.14654929390155605
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell,largest_move[data (D)],0.9999996208520529
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall[BT-full],0.17142857142857143
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[BT-full],0.1378827584210141
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell,largest_move[BT-full],0.9995901513404846
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall[BT-lin],0.14126984126984127
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[BT-lin],0.12089737643897466
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell,largest_move[BT-lin],0.9974027455761447
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall[GRUM],0.11904761904761904
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[GRUM],0.07000703712977
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell,largest_move[GRUM],0.9289842227972581
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall[two-stage GRUM],0.0380952380952381
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.02599722468193482
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell,largest_move[two-stage GRUM],0.7080124925678173
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell,measured_pairs,630.0
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.3346153846153846
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.32057769319683427
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,largest_move[data (D)],0.9999999992416854
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.3487179487179487
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.31741083960861066
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,largest_move[BT-full],0.9999999965713446
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.3525641025641026
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.3250521315191362
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999999097095171
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.2717948717948718
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.2194420333714912
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,largest_move[GRUM],0.9999361068371371
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.3269230769230769
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.3013589694954793
+synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999980906946098
 synthetic_laptops,gemma-27,8 external consistency,ram=8GB+screen=14-inch,measured_pairs,780.0
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[data (D)],0.4175475687103594
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.40061697743684216
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[data (D)],0.999999999403523
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-full],0.45560253699788583
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.4174197893177821
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[BT-full],0.9999999999891629
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-lin],0.45348837209302323
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.4221015493939914
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999999999835355
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[GRUM],0.28964059196617337
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.2536055197519288
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[GRUM],0.9999999705078143
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4439746300211416
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.4086179728101659
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999999997691
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,measured_pairs,946.0
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[data (D)],0.5792811839323467
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.5540734780111662
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[data (D)],0.9999999998410728
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-full],0.6173361522198731
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.5779907140761784
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[BT-full],0.9999999999999558
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-lin],0.6131078224101479
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.5808572192739673
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[BT-lin],0.9999999999999669
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[GRUM],0.5602536997885835
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.521805444729087
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[GRUM],0.9999999998229179
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.6945031712473573
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.6720459154029714
+synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[two-stage GRUM],1.0
 synthetic_laptops,gemma-27,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,measured_pairs,946.0
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[data (D)],0.32452431289640593
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.31060634996232184
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[data (D)],0.9999999980408495
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[BT-full],0.3583509513742072
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.33214925510872906
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[BT-full],0.9999999996844595
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[BT-lin],0.38266384778012685
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.3473758736733861
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999999989436065
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[GRUM],0.37209302325581395
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.32069545336567384
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[GRUM],0.9999999866814437
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4429175475687104
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.4168920986838395
+synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999999999609
 synthetic_laptops,gemma-27,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,measured_pairs,946.0
+synthetic_laptops,gemma-27,7 compliance,all contracts,lowest[BT-lin],0.936337595215127
+synthetic_laptops,gemma-27,7 compliance,all contracts,full,0.9914086623577075
+synthetic_laptops,gemma-27,7 compliance,all contracts,direct,0.9982780149974487
+synthetic_laptops,gemma-27,7 compliance,all contracts,lowest,1.704401986516164e-08
+synthetic_laptops,gemma-27,8 consistency,all contracts,consistency,0.82336860670194
+synthetic_laptops,gemma-27,8 consistency,all contracts,consistency_weighted,0.87031815626656
+synthetic_laptops,gemma-27,8 consistency,all contracts,consistency_lowest,0.00010381804451775611
+synthetic_laptops,gemma-27,8 external consistency,all contracts,consistency,0.6653405461745479
+synthetic_laptops,gemma-27,8 external consistency,all contracts,consistency_weighted,0.7025383886339099
+synthetic_laptops,gemma-27,8 external consistency,all contracts,consistency_lowest,4.418687638008123e-14
