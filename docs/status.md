@@ -542,6 +542,10 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
+**`steam_games`: built, not run (12-27)** (progress 12-27 (8)). First, on the cluster, once:
+`python -c "from src.domains import DOMAINS; DOMAINS['steam_games'].build()"` (900 MB download; the table is not in git).
+Then a pilot (`--out steam_games_pilot --sample 50`). The plan is 84 runs: 4 models x 21 contracts, rep `named`, 2,000 of 79,800 pairs.
+
 **Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
 `create_slurms.py`": that file is deleted, and those batches are not written anywhere any more.

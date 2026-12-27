@@ -235,3 +235,9 @@ data/abxlab_lenses/design/source/
 
 # area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
 data/area_rugs/design/source/
+
+# Steam games: the public copy of the store (550 MB) and the table made from it stay out of git (Steam's terms do not
+# clearly allow passing them on). build() of SteamGames downloads the pinned copy and makes the table from appids.csv.
+data/steam_games*/design/source/
+data/steam_games*/design/items.csv
+data/steam_games*/design/filter_flow.png

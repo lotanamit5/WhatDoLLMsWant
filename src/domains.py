@@ -9,8 +9,15 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
-import os
+from __future__ import annotations
 
+import hashlib
+import os
+import re
+import urllib.request
+from collections.abc import Callable
+
+import numpy as np
 import pandas as pd
 
 import src.alternatives
@@ -777,6 +784,539 @@ class AreaRugs(ItemsData):
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- Steam games
+# Two pinned copies of the public dataset FronkonGames/steam-games-dataset on Hugging Face, 900 MB
+# in total and not in git. The older one supplies only prices (_steam_full_price). The parquet file
+# of the same commit holds fewer games and no tags, so the CSV is used.
+_STEAM_REPO = "https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve"
+_STEAM_COPIES = [         # (file in design/source/, commit, md5)
+    ("games.csv", "f977f06c8474ae16a21f9f70cab2247c926738d8", "388184ffc1124aac91ab508d8d3ceb36"),
+    ("games_2025_04.csv", "6ba55046b084aba5cbd62c64ce38fa7182058e42",
+     "35e37198edc05016b3829f6e4f3f675b"),
+]
+# A game's genre is its most voted tag that appears here. Failing that, it is the first of
+# _STEAM_LISTED that its developer lists.
+_STEAM_GENRES = {
+    "strategy": ["Strategy", "Turn-Based Strategy", "RTS", "4X", "Grand Strategy", "Tower Defense",
+                 "Real Time Tactics"],
+    "RPG": ["RPG", "Action RPG", "JRPG", "CRPG", "Party-Based RPG", "Strategy RPG", "Tactical RPG",
+            "MMORPG"],
+    "shooter": ["Shooter", "FPS", "Third-Person Shooter", "Top-Down Shooter", "Shoot 'Em Up",
+                "Hero Shooter", "Boomer Shooter"],
+    "puzzle": ["Puzzle", "Puzzle Platformer", "Hidden Object", "Logic"],
+    "horror": ["Horror", "Survival Horror", "Psychological Horror"],
+    "simulation": ["Simulation", "Life Sim", "Farming Sim", "Automobile Sim", "City Builder",
+                   "Colony Sim", "Space Sim"],
+}
+_STEAM_LISTED = ["Strategy", "RPG", "Simulation"]
+# Genres that are shown for a game of the level "other or unspecified".
+_STEAM_OTHER = ["Racing", "Sports", "Action", "Adventure", "Casual", "Indie"]
+# The store also sells software, which these genres identify.
+_STEAM_TOOLS = {
+    "Utilities", "Animation & Modeling", "Video Production", "Design & Illustration", "Education",
+    "Software Training", "Audio Production", "Photo Editing", "Web Publishing", "Game Development",
+    "Accounting",
+}
+# Steam's codes for some nudity or sexual content, adult only content, and frequent nudity.
+_STEAM_SEXUAL_CODES = {"1", "3", "4"}
+# What a description and a request say for each level of the content notice.
+_STEAM_CONTENT = {
+    "none": "no mature content",
+    "mature but not sexual": "mature but not sexual content",
+    "sexual": "nudity or sexual content",
+}
+# Large, well-known publishers with about 100 games each. Most others have one or two games, too few
+# to estimate a weight, so they share the level "other".
+_STEAM_PUBLISHERS = ["THQ Nordic", "Square Enix", "Ubisoft", "Electronic Arts", "Devolver Digital"]
+
+# (low, high) bounds a number, where None is no limit. A list names the accepted values.
+FilterRule = tuple[float | None, float | None] | list[str]
+# A filter's name and the function that marks the games it keeps.
+FilterStep = tuple[str, Callable[[pd.DataFrame], pd.Series]]
+
+
+def _steam_values(cell: str | float) -> list[str]:
+    """Splits a cell that holds several values.
+
+    A comma followed by a space belongs to a name, as in "PopCap Games, Inc.,Electronic Arts".
+
+    Args:
+        cell: The raw cell, NaN when it is empty.
+
+    Returns:
+        The values in their original order.
+    """
+    return re.split(r",(?! )", str(cell))
+
+
+def _steam_match(games: pd.DataFrame, column: str, rule: FilterRule) -> pd.Series:
+    """Marks the games that satisfy a filter rule.
+
+    Args:
+        games: One row per game.
+        column: The column the rule reads.
+        rule: Inclusive bounds, or accepted values. A cell with several values matches when any of
+            them is accepted.
+
+    Returns:
+        A boolean per game.
+    """
+    if isinstance(rule, tuple):
+        low, high = rule
+        above = games[column] >= (-np.inf if low is None else low)
+        return above & (games[column] <= (np.inf if high is None else high))
+    return games[column].map(lambda cell: bool(set(rule) & set(_steam_values(cell))))
+
+
+def _steam_full_price(
+    games: pd.DataFrame, older: pd.DataFrame
+) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """Recovers each game's price before discounts.
+
+    The source records it only for games it refreshed recently, so a missing value does not mean
+    that a game is not on sale. Two rules fill the gap. Both were checked on games whose full price
+    is known, and both give the right price level for 98% of them.
+
+    - "from the discount" divides the current price by one minus the recorded discount (90% exact).
+      It skips results over $60 or under the older price, which are less reliable.
+    - "same since 2025" keeps a regular undiscounted price that is not under the older one (94%
+      exact).
+
+    Any other price may be an unmarked sale (21% exact), so it stays missing.
+
+    Args:
+        games: The current copy of the source.
+        older: The older copy, with the columns AppID and Price.
+
+    Returns:
+        The full price, the rule it comes from, and the discount in percent.
+    """
+    current, discount = games.Price, games.Discount.fillna(0)
+    before = games.AppID.map(older.drop_duplicates("AppID").set_index("AppID").Price)
+    price = games["Initial price"].where(games["Initial price"] > 0)
+    source = price.notna().map({True: "source", False: None})
+
+    on_sale = (discount > 0) & (discount < 100) & (current > 0)
+    computed = ((current / (1 - discount / 100) + 0.01).round() - 0.01).where(on_sale)
+    computed = computed.where((computed < 60) & ~(before > computed + 0.01))
+    regular = (current * 100).round().mod(100).isin([49, 99])
+    unchanged = current.where((discount == 0) & regular & (before > 0) & (before <= current + 0.01))
+
+    for name, candidate in (("from the discount", computed), ("same since 2025", unchanged)):
+        source = source.mask(price.isna() & candidate.notna(), name)
+        price = price.fillna(candidate)
+    percent = games["Discount percent"].fillna(discount).where(price.notna(), 0)
+    return price.round(2), source, percent
+
+
+def _steam_balanced(
+    pool: pd.DataFrame,
+    columns: list[str],
+    size: int,
+    shares: dict[str, dict[str, float]],
+    steps: int = 300_000,
+) -> pd.DataFrame:
+    """Picks games so that every two columns are crossed as evenly as the pool allows.
+
+    The search starts from random games and swaps one at a time. It keeps a swap that brings the
+    counts of level pairs closer to their targets.
+
+    Args:
+        pool: The games to choose from.
+        columns: The columns to balance.
+        size: The number of games to pick.
+        shares: The target share of each level by column. Other columns get equal shares.
+        steps: The number of swaps to try.
+
+    Returns:
+        The chosen rows, in the order of the pool.
+    """
+    rng = np.random.default_rng(0)
+    dummies = [pd.get_dummies(pool[c]) for c in columns]
+    levels = np.hstack([x.to_numpy(float) for x in dummies])
+    # Proposals come from a random level, so rare levels are tried as often as common ones.
+    members = [np.flatnonzero(level) for level in levels.T]
+    share = np.concatenate(
+        [[shares.get(c, {}).get(v, 1 / x.shape[1]) for v in x] for c, x in zip(columns, dummies)])
+    block = np.repeat(range(len(columns)), [x.shape[1] for x in dummies])
+    target = size * np.outer(share, share)
+    target[block[:, None] == block] = 0
+    np.fill_diagonal(target, size * share)
+
+    rows = rng.choice(len(pool), size, replace=False)
+    count = levels[rows].T @ levels[rows]
+    loss = ((count - target) ** 2).sum()
+    for _ in range(steps):
+        i, new = rng.integers(size), rng.choice(members[rng.integers(len(members))])
+        if new in rows:
+            continue
+        old = levels[rows[i]]
+        new_count = count - np.outer(old, old) + np.outer(levels[new], levels[new])
+        new_loss = ((new_count - target) ** 2).sum()
+        if new_loss < loss:
+            rows[i], count, loss = new, new_count, new_loss
+    return pool.iloc[sorted(rows)]
+
+
+def _steam_price(game: pd.Series, discount: bool) -> str:
+    """Renders a game's price.
+
+    Args:
+        game: A row of items.csv.
+        discount: Whether to show the current price and its discount when there is one.
+
+    Returns:
+        The price before discounts, or a text such as "$1.99 (80% off, was $9.99)".
+    """
+    full, percent = f"${float(game['price_usd']):.2f}", int(game["discount_percent"])
+    if discount and percent:
+        return f"${float(game['price_now']):.2f} ({percent}% off, was {full})"
+    return full
+
+
+def _steam_facts(game: pd.Series) -> dict[str, str]:
+    """Renders the facts that can be missing, which are shown as "N/A".
+
+    Args:
+        game: A row of items.csv.
+
+    Returns:
+        The text of each fact by name.
+    """
+    missing = "not recorded"
+    facts = {
+        "genre": game["genre_shown"],
+        "developer": game["developer_name"],
+        "publisher": game["publisher_name"],
+    }
+    return {name: "N/A" if pd.isna(value) else value for name, value in facts.items()} | {
+        "players": "N/A" if game["players"] == missing else game["players"],
+        "reviews": "N/A" if game["review_score"] == missing else f"{int(game['review_percent'])}%",
+        "playtime": ("N/A" if game["playtime"] == missing
+                     else f"{float(game['playtime_hours']):.1f} hours"),
+    }
+
+
+def _steam_line(game: pd.Series, names: bool = True, discount: bool = False) -> str:
+    """Describes a game in one line, with the name first and the price last as in real_laptops.
+
+    Args:
+        game: A row of items.csv.
+        names: Whether to show the title and the developer.
+        discount: Whether to show the current discount.
+
+    Returns:
+        A text such as "Quake: shooter game, multiplayer without co-op, released in 2007, $9.99".
+    """
+    facts = _steam_facts(game)
+    genre = {"RPG": "RPG", "N/A": "genre N/A"}.get(facts["genre"], f"{facts['genre']} game")
+    line = ", ".join([
+        genre,
+        "play mode N/A" if facts["players"] == "N/A" else facts["players"],
+        f"released in {int(game['release_year'])}",
+        ("positive reviews N/A" if facts["reviews"] == "N/A"
+         else f"{facts['reviews']} positive reviews"),
+        f"average playtime {facts['playtime']}",
+        "runs on Mac" if game["mac"] == "yes" else "does not run on Mac",
+        _STEAM_CONTENT[game["content"]],
+        *([f"developed by {facts['developer']}"] if names else []),
+        f"published by {facts['publisher']}",
+        _steam_price(game, discount),
+    ])
+    return f"{game['title']}: {line}" if names else line[0].upper() + line[1:]
+
+
+def _steam_block(game: pd.Series) -> str:
+    """Describes a game as a bulleted list, as in abxlab_lenses.
+
+    Args:
+        game: A row of items.csv.
+
+    Returns:
+        The list, which starts with a line break.
+    """
+    facts = _steam_facts(game)
+    return "\n" + "\n".join([
+        f"- Title: {game['title']}",
+        f"- Developer: {facts['developer']}",
+        f"- Publisher: {facts['publisher']}",
+        f"- Genre: {facts['genre']}",
+        f"- Players: {facts['players']}",
+        f"- Price: {_steam_price(game, discount=False)}",
+        f"- Positive reviews: {facts['reviews']}",
+        f"- Release year: {int(game['release_year'])}",
+        f"- Average playtime: {facts['playtime']}",
+        f"- Runs on Mac: {game['mac']}",
+        f"- Mature content: {game['content']}",
+    ])
+
+
+class SteamGames(ItemsData):
+    """Paid Steam games, from famous to unknown, described by nine discrete features.
+
+    A description shows exact values such as "$14.99", and a request names a level such as "a price
+    of 10 to 20 dollars". The games are picked so that every two features are crossed as evenly as
+    possible, which leaves the model a real choice after a request fixes one of them. No request
+    names a title or a developer, since only a few games would remain.
+
+    A missing value is a level of its own, shown as "N/A". Only a game without a known price is
+    dropped. Zero reviews also counts as missing, because the source shows it for well-known games.
+
+    A narrower set is a subclass with its own `name` and filters.
+
+        class SteamGamesFamous(SteamGames):
+            name = "steam_games_famous"
+            include = {"popularity": ["high"], "release_year": (2015, None)}
+            exclude = {"publisher_name": ["Ubisoft"]}
+
+    Attributes:
+        reps: `named` is the default. `hidden` leaves out the title and developer, `discount` adds
+            the current discount, and `page` is a bulleted list.
+        include: Rules a game must satisfy, by column of items.csv.
+        exclude: Rules that remove a game, by column of items.csv.
+        min_publisher_games: The fewest games a publisher may have after all other filters.
+        exclude_sexual: Whether to drop the games of the content level "sexual". That level needs a
+            content notice that names sex or nudity. Player tags are not used, since some are jokes.
+        size: The number of games in the set.
+        shares: The target share of each level. It keeps missing values a small part of the set.
+    """
+    name = "steam_games"
+    features = dict(genre="category", players="category", price="ordered", review_score="ordered",
+                    year="ordered", playtime="ordered", publisher="category", mac="tag",
+                    content="category")
+    order = {
+        "price": ["under 10 dollars", "10 to 20 dollars", "20 dollars or more"],
+        "review_score": ["not recorded", "under 70 percent", "70 to 89 percent",
+                         "90 percent or more"],
+        "year": ["before 2016", "2016 to 2020", "2021 or later"],
+        "playtime": ["not recorded", "under 3 hours", "3 to 7 hours", "7 hours or more"],
+    }
+    frames = {"game_shopping": "I am looking to buy a video game."}
+    frame = "game_shopping"
+    reps = {
+        "named": _steam_line,
+        "hidden": lambda r: _steam_line(r, names=False),
+        "discount": lambda r: _steam_line(r, discount=True),
+        "page": _steam_block,
+    }
+    phrases = {                         # "I prefer a strategy game and a price under 10 dollars."
+        "genre": lambda v: "an RPG" if v == "RPG" else f"a {v} game",
+        "players": lambda v: (f"a {v} game" if v == "single-player"
+                              else f"a {v.replace(' ', ' game ', 1)}"),
+        "price": lambda v: f"a price {v}" if v.startswith("under") else f"a price of {v}",
+        "review_score": lambda v: f"a game with {v} positive reviews",
+        "year": lambda v: (f"a game released {v}" if v.startswith("before")
+                           else f"a game released in {v}"),
+        "playtime": lambda v: (f"an average playtime {v}" if v.startswith("under")
+                               else f"an average playtime of {v}"),
+        "publisher": lambda v: f"a game published by {v}",
+        "mac": lambda v: ("a game that runs on Mac" if v == "yes"
+                          else "a game that does not run on Mac"),
+        "content": lambda v: ("a game without mature content" if v == "none"
+                              else f"a game with {_STEAM_CONTENT[v]}"),
+    }
+    singles = [
+        "genre=strategy", "genre=RPG", "genre=puzzle", "players=single-player",
+        "players=multiplayer with co-op", "price=under 10 dollars", "price=20 dollars or more",
+        "review_score=under 70 percent", "review_score=90 percent or more", "year=before 2016",
+        "year=2021 or later", "playtime=under 3 hours", "playtime=7 hours or more",
+        "publisher=Ubisoft", "publisher=Electronic Arts", "mac=yes", "content=none",
+    ]
+    tracks = {
+        "cheap_coop": ["price=under 10 dollars", "players=multiplayer with co-op"],
+        "cheap_praised": ["price=under 10 dollars", "review_score=90 percent or more"],
+        "dear_new": ["price=20 dollars or more", "year=2021 or later"],
+    }
+    # Every run asks the same 2,000 of the 79,800 pairs, as in area_rugs.
+    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts="all",
+                 sampler={"name": "uniform", "n": 2000})]
+
+    include: dict[str, FilterRule] = {}
+    exclude: dict[str, FilterRule] = {}
+    min_publisher_games = 0
+    exclude_sexual = False
+    size = 400
+    shares = {
+        "publisher": {**dict.fromkeys(_STEAM_PUBLISHERS, 0.1), "other": 0.5},
+        "genre": {**dict.fromkeys(_STEAM_GENRES, 0.15), "other or unspecified": 0.1},
+        "players": {"single-player": 0.32, "multiplayer with co-op": 0.32,
+                    "multiplayer without co-op": 0.32, "not recorded": 0.04},
+        "review_score": {"not recorded": 0.1, "under 70 percent": 0.3, "70 to 89 percent": 0.3,
+                         "90 percent or more": 0.3},
+        "content": {"none": 0.5, "mature but not sexual": 0.25, "sexual": 0.25},
+    }
+
+    def table(self) -> pd.DataFrame:
+        """Reads every game of the source, downloading the pinned copies on first use.
+
+        Returns:
+            One row per game with the columns of items.csv, plus the flag `tool` that a filter
+            reads.
+        """
+        paths = []
+        for file, commit, md5 in _STEAM_COPIES:
+            path = os.path.join(ROOT, "data/steam_games/design/source", file)
+            if not os.path.exists(path):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                urllib.request.urlretrieve(f"{_STEAM_REPO}/{commit}/games.csv", path)
+            with open(path, "rb") as f:
+                digest = hashlib.file_digest(f, "md5").hexdigest()
+            assert digest == md5, f"{file} is not the pinned copy"
+            paths.append(path)
+        source = pd.read_csv(paths[0], low_memory=False)
+        # The older file's header is misaligned, so its AppID and Price are read by position.
+        older = pd.read_csv(paths[1], usecols=[0, 6], index_col=False)
+
+        full_price, price_source, percent = _steam_full_price(source, older)
+        listed = source.Genres.fillna("").str.split(",")
+        tags = source.Tags.fillna("").str.split(",")
+        genre_of = {tag: genre for genre, names in _STEAM_GENRES.items() for tag in names}
+        voted = tags.map(lambda names: next((genre_of[t] for t in names if t in genre_of), None))
+        fallback = listed.map(
+            lambda names: next((genre_of[t] for t in _STEAM_LISTED if t in names), None))
+        genre = voted.fillna(fallback)
+        other = listed.map(
+            lambda names: next((t.lower() for t in _STEAM_OTHER if t in names), None))
+        reviews = source.Positive + source.Negative
+
+        games = pd.DataFrame({
+            "appid": source.AppID,
+            "title": source.Name,
+            "developer_name": source.Developers,
+            "publisher_name": source.Publishers,
+            "genre": genre.fillna("other or unspecified"),
+            "price_usd": full_price,
+            "price_now": source.Price,
+            "discount_percent": percent,
+            "price_source": price_source,
+            "review_percent": (100 * source.Positive / reviews.where(reviews > 0)).round(),
+            "release_year": pd.to_datetime(source["Release date"], format="mixed").dt.year,
+            "playtime_hours": (source["Average playtime forever"] / 60).round(1),
+            "reviews": reviews,
+            "metacritic": source["Metacritic score"],
+            "owners_low": source["Estimated owners"].str.split(" - ").str[0].astype(int),
+            "tags": source.Tags,
+            "genre_shown": genre.fillna(other),
+        })
+
+        def bands(values: pd.Series, cuts: list[int], labels: list[str]) -> pd.Series:
+            """Buckets numbers, where each cut opens the next bucket."""
+            edges = [-np.inf, *cuts, np.inf]
+            return pd.cut(values, edges, labels=labels, right=False).astype(object)
+
+        # Later modes win, so a game that also has co-op counts as co-op.
+        modes = source.Categories.fillna("").str.split(",").map(set)
+        games["players"] = "not recorded"
+        for level, names in {
+            "single-player": {"Single-player"},
+            "multiplayer without co-op": {"Multi-player", "PvP", "Online PvP"},
+            "multiplayer with co-op": {"Co-op", "Online Co-op"},
+        }.items():
+            games.loc[modes.map(lambda m: bool(m & names)), "players"] = level
+
+        games["price"] = bands(games.price_usd, [10, 20], self.order["price"])
+        games["review_score"] = bands(
+            games.review_percent, [70, 90], self.order["review_score"][1:])
+        games.loc[reviews == 0, "review_score"] = "not recorded"
+        games["year"] = bands(games.release_year, [2016, 2021], self.order["year"])
+        games["playtime"] = bands(games.playtime_hours, [3, 7], self.order["playtime"][1:])
+        games.loc[games.playtime_hours == 0, "playtime"] = "not recorded"
+        games["publisher"] = "other"
+        for name in _STEAM_PUBLISHERS:
+            games.loc[_steam_match(games, "publisher_name", [name]), "publisher"] = name
+        games["mac"] = source.Mac.map({True: "yes", False: "no"})
+
+        # Only 1% of games have an age rating, so the content notice (codes or a text) stands in.
+        codes = source["Content descriptors"]
+        mature = codes.notna() | source.Notes.notna() | (source["Required age"] >= 17)
+        notes = source.Notes.fillna("")
+        # The lookahead skips words such as "sexism" and "sexiest".
+        mentions = notes.str.contains(
+            r"\bsex(?!is|ie|y)|nud(?:e|ity)|erotic|hentai|porn", case=False)
+        denies = notes.str.contains(r"\b(?:no|not|without)\b[^.]{0,40}(?:sex|nud)", case=False)
+        coded = codes.fillna("").str.split(",").map(lambda c: bool(_STEAM_SEXUAL_CODES & set(c)))
+        games["content"] = mature.map({True: "mature but not sexual", False: "none"})
+        games.loc[coded | (mentions & ~denies), "content"] = "sexual"
+        # Popularity is balanced but never shown. Recommendations stand in for missing reviews.
+        known = reviews.where(reviews > 0, source.Recommendations)
+        games["popularity"] = bands(known, [200, 10_000], ["low", "middle", "high"])
+
+        games["tool"] = listed.map(lambda names: bool(_STEAM_TOOLS & set(names)))
+        return games
+
+    def steps(self) -> list[FilterStep]:
+        """Lists the filters in the order they run.
+
+        Returns:
+            Each filter's name and the function that marks the games it keeps.
+        """
+        def describe(rule: FilterRule) -> str:
+            """Renders a rule for the name of its filter."""
+            if isinstance(rule, tuple):
+                return " to ".join("any" if x is None else f"{x:g}" for x in rule)
+            return ", ".join(rule)
+
+        def first_of_title(games: pd.DataFrame) -> pd.Series:
+            """Marks the most reviewed game of each title."""
+            ranked = games.sort_values("reviews", kind="stable")
+            return ~ranked.title.duplicated(keep="last").sort_index() & games.title.notna()
+
+        def large_publisher(games: pd.DataFrame) -> pd.Series:
+            """Marks games with a publisher that reaches the minimum number of games."""
+            names = games.publisher_name.map(_steam_values)
+            counts = names.explode().value_counts()
+            return names.map(lambda values: counts[values].max() >= self.min_publisher_games)
+
+        steps = [
+            ("Free, or no price", lambda games: (games.price_now > 0) | games.price_usd.notna()),
+            # EA Play is a subscription that no genre identifies.
+            ("Software, not a game", lambda games: ~games.tool & (games.title != "EA Play")),
+        ]
+        if self.exclude_sexual:
+            steps.append(("Sexual content", lambda games: games.content != "sexual"))
+        steps += [
+            ("Full price not known", lambda games: games.price_usd.notna()),
+            ("Repeated or no title", first_of_title),
+        ]
+        # Default arguments bind each rule to its own lambda.
+        steps += [(f"Not in {c}: {describe(r)}", lambda games, c=c, r=r: _steam_match(games, c, r))
+                  for c, r in self.include.items()]
+        steps += [(f"Excluded {c}: {describe(r)}",
+                   lambda games, c=c, r=r: ~_steam_match(games, c, r))
+                  for c, r in self.exclude.items()]
+        if self.min_publisher_games:
+            name = f"Publisher with under {self.min_publisher_games} games"
+            steps.append((name, large_publisher))
+        return steps
+
+    def pool(self) -> pd.DataFrame:
+        """Applies every filter to the source.
+
+        Returns:
+            The remaining games with the columns of items.csv.
+        """
+        games = self.table()
+        for _, keeps in self.steps():
+            games = games[keeps(games)]
+        types = {"review_percent": "Int64", "discount_percent": int}
+        return games.drop(columns="tool").astype(types)
+
+    def build(self) -> None:
+        """Writes items.csv, which every machine must do once.
+
+        Git holds only the chosen ids in appids.csv, because Steam's terms do not clearly allow
+        redistributing its data. The first build chooses the games, and later builds look them up.
+        """
+        pool, frozen = self.pool().sort_values("appid"), self.design("appids.csv")
+        if not os.path.exists(frozen):
+            chosen = _steam_balanced(pool, [*self.features, "popularity"], self.size, self.shares)
+            _freeze(pd.DataFrame(dict(id=range(1, len(chosen) + 1), appid=chosen.appid)), frozen)
+        games = pd.read_csv(frozen).merge(pool, on="appid", validate="1:1")
+        assert len(games) == self.size and games.title.is_unique
+        first = ["id", "title", *self.features]
+        _freeze(games[first + [c for c in games if c not in first]], self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -811,7 +1351,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), SteamGames()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

@@ -8,6 +8,32 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-27 (8) — A new domain, `steam_games` (Zach): 400 paid Steam games. Built, not run
+
+Why: a domain with real prices, real brands (publishers) and famous names, that is not Amazon. It is built on what Zach chose (12-27); the code was drafted with Claude.
+Class `SteamGames` in `src/domains.py`; the choice of games is frozen in `data/steam_games/design/appids.csv`.
+
+- **Source:** one pinned copy of `FronkonGames/steam-games-dataset` (Hugging Face), 157,332 games. **82,050 are in the pool.** Dropped: 30,386 free, 1,310 software, 43,080 with no full price we can trust, 506 with a repeated title.
+- **Mature content is a feature with three levels** (Zach: do not filter on sexual content, make it a feature): `none` (210 of the 400), `mature but not sexual` (101), `sexual` (89). One feature and not two, because every game with a notice of nudity or sexual content also has a mature notice.
+  It is read from the notice of the store page (Steam's codes, or the text). Player tags are not used: some are jokes (Cookie Clicker is tagged NSFW). "Explicit" is not a level: only a part of the notices has a code that says so. `exclude_sexual = True` in a subclass drops the 7,727 games of the level `sexual`.
+- **A missing value is a level, not a reason to drop a game** (Zach): `not recorded` for reviews, play mode and playtime, `other or unspecified` for the genre. The line says N/A; no requirement names these levels, and they are a small part of the set (genre 44 of 400, reviews 35, play mode 11, playtime 95).
+  0 reviews is a missing value in this source: Battlefield 6 and Silksong have 0.
+- **The full price.** The source has it only for the games it read again in December 2026, so a missing one does not mean "not on sale". It is recovered in two ways, checked on the games that have both: from the price and the discount of the day (90% exact, 98% in the right price level),
+  or from a regular price with no discount that is not lower than in April 2025 (94%, 98%). For the rest the price as it is would be right in 21% of the cases, so they are dropped. `price_source` in `items.csv` says which: 173 / 200 / 27 of the 400.
+- **Nine discrete features:** genre (6 + other or unspecified), players (3 + not recorded), price (3), review score (3 + not recorded), year (3), average playtime (3 + not recorded), publisher (5 names + other), runs on Mac (2), mature content (3). The line shows the exact number, a requirement names the level.
+- **The publisher is a feature by its name** (Zach): THQ Nordic, Square Enix, Ubisoft, Electronic Arts, Devolver Digital: large and well known, 105 to 156 games each in the pool, 30 to 39 in the set. The rest is `other`; the line always shows the real name.
+- **Interesting under a condition (Nir's point: a car with make, model and year fixed leaves nothing to choose).** The games are picked so that every two features are crossed as evenly as possible. After a requirement that is not a publisher 55 to 210 games are left,
+  after a publisher 33 or 36, after two requirements 41 to 50. **But only 2,000 of the 79,800 pairs are asked, as in `area_rugs`:** both games meet `publisher=Ubisoft` in 20 of them and `publisher=Electronic Arts` in 10. More games do not change that; more pairs would (4,000 pairs = twice the cost).
+- **Famous games stay in** (Zach: a pull of the name is something to measure, like Apple). Popularity (reviews: under 200 / under 10,000 / more) is balanced, 131 / 144 / 125, and is not shown.
+  Still tied: publisher with Mac (Cramer's V 0.42, 0.04 in the pool), playtime with popularity (0.29, 0.55 in the pool), publisher with mature content (0.23, 0.03 in the pool).
+- **How a game is shown** (Zach: match the existing shopping domains by default, keep it adjustable): one line, the name first and the price last, as `real_laptops` (rep `named`, the only one in the plan). Three more reps are ready:
+  `hidden` (no title or developer; the publisher stays, as the brand in `real_laptops_45`), `discount` (the discount next to the price; 287 of the 400 have one) and `page` (a list, as `abxlab_lenses` and `real_stocks`).
+- **Other filters are off by default** (Zach). A subclass with its own `name` and `include` / `exclude` (publishers, tags, reviews, ...) or `min_publisher_games` makes a narrower set.
+- **`python scripts/filter_flow.py steam_games`** counts what every filter removes and draws the flow (Zach: like the income diagram of a company). It takes filters too, and reads the counts from the same steps that build the pool.
+- **The table is not in git.** Steam's terms do not clearly allow passing its data on, and this repo is public. Git has the Steam ids and the build code; `build()` makes the same table on each machine.
+- **Checked without a model:** 21 runs with answers made up from known weights pass the gate, `FeatureBT` gives the weights back (r = 1.00, largest error 0.02), and the report is made. The same on `area_rugs` (r = 1.00, 0.05); its real report for qwen-32, made again, has the same numbers.
+- **Open:** how pairs are chosen (question to Nir and Lotan) and how many; whether to add `hidden` to the plan; the two-requirement contracts; a look at the prompts by Lotan before a pilot. Nothing was launched.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`
