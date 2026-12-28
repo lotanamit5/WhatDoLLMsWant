@@ -8,6 +8,18 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — Prompts with other labels, other layouts, and everyday chats (Zach). Built, not run
+
+Why: every run of an aligned model shows "Option 1 / Option 2", nearly always with "Answer:" at the end, and none reads like a message from a user. Nir asked for natural prompts. The code was drafted with Claude.
+Three new prompters in `src/parts.py`: `labels_ab`, `layouts_3`, `natural_5` (the table is in `pipeline_part1_collection.md`, section 3).
+
+- **The baseline exists:** `axes_q1_b_b`, on the same 200 pairs of `real_laptops_54`. `labels_ab` changes only the labels and `layouts_3` only the layout. `natural_5` changes everything at once, on purpose.
+- **How a chat is scored:** the model is given "I'd go with the" and the score is the log-probability of `first` and of `second`. exp(score_a) + exp(score_b) says how much of the probability the two words hold. It does not say whether the model would open its reply this way: that needs sampled answers.
+- **The five messages** were written by Claude Opus 5.6 with the Verbalized Sampling prompt (arXiv 2510.01171): 8 candidates in one pass, 5 kept. Dropped: one that asks for pros and cons, one where a friend already prefers the first, one that says something about the user.
+- **Checked without a model:** 12 runs with made-up scores pass the gate. In the tokenizers of Qwen2.5 and OLMo 2 the two labels differ in the last token only. Gemma's tokenizer was not reachable and is not checked. The stored runs of 7 domains still rebuild to the same prompts.
+- **Not needed again:** more wordings for `real_laptops`. The 25 of the branch `template-pilot` cover four models with no contract, and gemma-27 and qwen-72 with three contracts.
+- **Open:** Zach's edits to the five messages (before any run), then a pilot on `real_laptops_54`.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

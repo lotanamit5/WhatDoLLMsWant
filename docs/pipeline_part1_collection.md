@@ -67,6 +67,16 @@ The frame sentence and the contract sentence are one line before the template, t
 `I am looking to buy a car. I prefer a BMW car and an automatic transmission.`
 (Until now the main runs used T1 only — the cars and the real laptops — or the first 5 of 43 wordings of T1's layout.)
 
+**Labels, layouts and everyday chats** (Zach, 12-28; built, not run). Three prompters that no plan uses yet:
+
+| prompter | templates | what changes | labels |
+|---|---|---|---|
+| `labels_ab` | 3 | only the labels, against `axes_q1_b_b` | `Option A` / `Option B` |
+| `layouts_3` | 3 | only the layout, against `axes_q1_b_b`: question first, markdown headings, tags. No "Answer: " at the end | `Option 1` / `Option 2` |
+| `natural_5` | 5 | the whole prompt is a chat message, and the system message is only "You are a helpful assistant." | `I'd go with the first` / `I'd go with the second` |
+
+The frame and contract sentences are the same as everywhere. In `natural_5` they sit inside the message, so it needs a frame that has a sentence (not `bare`).
+
 **Do not break what was measured:**
 - A change to the run script or to an existing Prompter must leave the prompts of existing domains the same,
   character for character. A prompt that is *meant* to change is a new Prompter name — so a new run key.

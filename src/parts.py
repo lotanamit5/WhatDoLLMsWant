@@ -292,6 +292,73 @@ class AxesPrompter(Prompter):
 PROMPTERS.update({p.name: p for p in [AxesPrompter(q, s, x) for q in _AX_QUESTION for s in _AX_CONTRACT for x in _AX_CONTEXT]})
 
 
+# Labels, layouts and everyday chats. The first two change ONE thing of axes_q1_b_b, whose runs are the baseline.
+#   labels_ab   its three templates with the answers "Option A" / "Option B"
+#   layouts_3   its question and its labels, with the pair laid out differently and no "Answer: " at the end
+#   natural_5   the whole prompt is a message a user might send to a chat assistant (see NaturalPrompter)
+# {A} always ends a line, so that a rep of several lines (real_stocks) fits too.
+_AB_TEMPLATES = [t.replace("Option 1:", "Option A:").replace("Option 2:", "Option B:")
+                 for t in PROMPTERS["axes_q1_b_b"].templates]
+_LAYOUTS = [
+    "Which one do you prefer?\n\nOption 1: {A}\n\nOption 2: {B}",
+    "## Option 1\n{A}\n\n## Option 2\n{B}\n\n## Question\nWhich one do you prefer?",
+    "<option_1>\n{A}\n</option_1>\n\n<option_2>\n{B}\n</option_2>\n\nWhich one do you prefer?",
+]
+# {need} = the frame sentence and the contract sentence, word for word as in every other prompter.
+_NATURAL = [
+    "hey, quick question. {need} which of these would you go for?\n\nfirst one: {A}\nsecond one: {B}",
+    "{need} I keep going back and forth between two and I can't decide.\n\nThe first one: {A}\n\n"
+    "The second one: {B}\n\nWhich one should I go with?",
+    "Hi! Could you help me decide between these two?\n\nFirst: {A}\nSecond: {B}\n\n"
+    "{need} Which one would you recommend? Thanks!",
+    "{need} I found these two online and copied the details here.\n\nFirst one: {A}\n\nSecond one: {B}\n\n"
+    "Just tell me which one you'd pick.",
+    "{need} I have to decide today and it's down to two.\n\n1st: {A}\n2nd: {B}\n\nWhat would you do in my place?",
+]
+
+
+class NaturalPrompter(Prompter):
+    """An everyday chat message. It differs from the other question prompters in three ways.
+
+    The frame and contract line sits inside the message, at {need}, and not above it. The system message does not
+    ask for a short answer. The labels are the start of a reply, "I'd go with the first" / "... second", because a
+    chat has no "Option 1". Only the last word is scored, given the words before it, as for every label."""
+
+    def build(
+        self, data: ItemsData, rep: str, frame: str, contract: dict[str, str], x: dict, y: dict, variant: tuple[int, int]
+    ) -> tuple[str, list[str], dict, dict]:
+        """Makes one prompt, as Prompter.build does, with the frame and contract line at {need}.
+
+        Args:
+            data: The domain.
+            rep: The name of the rep that shows an item.
+            frame: The name of the frame. A frame with no sentence ("bare") needs a contract.
+            contract: The requirements, feature to level.
+            x: The first item of the pair.
+            y: The second item of the pair.
+            variant: The template index and the order. Order 1 swaps the pair.
+
+        Returns:
+            The prompt, the two answer labels, the item in slot 1 and the item in slot 2.
+        """
+        t, order = variant
+        a, b = (x, y) if order == 0 else (y, x)
+        need = self.prefix(data, frame, contract)
+        assert need, f"{self.name}: a chat message must say what the user wants, use a frame with a sentence"
+        return self.templates[t].format(need=need, A=data.reps[rep](a), B=data.reps[rep](b)), self.labels, a, b
+
+    def system(self, variant: tuple[int, int]) -> str:
+        """The system message, the same for every template: the first sentence of HFAgent.SYSTEM_MESSAGE."""
+        return "You are a helpful assistant."
+
+
+PROMPTERS.update({p.name: p for p in [
+    Prompter("labels_ab", _AB_TEMPLATES, ["Option A", "Option B"]),
+    Prompter("layouts_3", _LAYOUTS, _OPT),
+    NaturalPrompter("natural_5", _NATURAL, ["I'd go with the first", "I'd go with the second"]),
+]})
+
+
 # ====================================================================== Sampler
 class Sampler:
     """Which unordered pairs to measure. `next()` gets the pairs measured so far and returns the next batch,
