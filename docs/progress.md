@@ -8,6 +8,20 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (2) — The classic fit works for the GRUM too (branch `text-sampling`)
+
+Lotan's question. The GRUM is the same regression with the columns (1, x) ⊗ Δz and one position bias per run, so it can be fitted on the 0/1 choices by logistic regression. A side script, **not** in `src/`; same answers and held-out pairs as our GRUM (`grum.fit`), tested on the exact D. Runs with 4 contracts: olmo-32 on synthetic_laptops, and 10 models on each of the two small sets (without qwen-0.5 and olmo-1).
+
+| R² (accuracy) | 1 answer, ours | 1 answer, classic | 1000 answers, ours | 1000, classic | our fit, exact logits |
+|---|---|---|---|---|---|
+| synthetic_laptops, olmo-32 | .27 (.906) | .86 (.924) | .91 (.887) | .85 (.926) | .93 (.903) |
+| real_laptops_54, median | .11 (.911) | .57 (.921) | .57 (.918) | .59 (.924) | .83 (.924) |
+| synthetic_cars small, median | .10 (.913) | .45 (.916) | .57 (.922) | .65 (.912) | .91 (.928) |
+
+- **As with BT:** the accuracy is about the same, the size comes back from one answer per question.
+- **It explodes more easily:** a named requirement decides almost every choice, so its B runs to infinity: R² below 0 in 7 of the 20 small-set fits with one answer. A weak prior on the weights (a ridge of 0.1) removes all of them (.59 and .59 in place of .57 and .45).
+- **A contract that was not fitted** (ram=8GB+screen=14-inch from none and the two singles; one model, one domain): with 1 answer R² .63 against .34, with 50 answers .64 against .79; accuracy .80–.81 against .82–.85. So here classic is not better once there are enough answers. One case only.
+
 ## 2026-12-28 — The classic Bradley-Terry on the text answers (branch `text-sampling`)
 
 Lotan's question: classic BT is fitted on the binary choices themselves (maximum likelihood = logistic regression). We turn the counts into a logit per question and fit least squares. Is it the same? A side script, the fit is **not** in `src/`: same answers, same design matrix, same held-out pairs, tested on the exact logits. 151 runs without qwen-0.5 and olmo-1; the table is the 6 big sets (48 runs), medians.
