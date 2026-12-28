@@ -8,17 +8,37 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
-## 2026-12-28 — Prompts with other labels, other layouts, and everyday chats (Zach). Built, not run
+## 2026-12-28 — Prompts with other labels, other layouts, and everyday chats (Zach). Built; a pilot of the first two
 
 Why: every run of an aligned model shows "Option 1 / Option 2", nearly always with "Answer:" at the end, and none reads like a message from a user. Nir asked for natural prompts. The code was drafted with Claude.
 Three new prompters in `src/parts.py`: `labels_ab`, `layouts_3`, `natural_5` (the table is in `pipeline_part1_collection.md`, section 3).
 
-- **The baseline exists:** `axes_q1_b_b`, on the same 200 pairs of `real_laptops_54`. `labels_ab` changes only the labels and `layouts_3` only the layout. `natural_5` changes everything at once, on purpose.
-- **How a chat is scored:** the model is given "I'd go with the" and the score is the log-probability of `first` and of `second`. exp(score_a) + exp(score_b) says how much of the probability the two words hold. It does not say whether the model would open its reply this way: that needs sampled answers.
+- **The baseline exists:** `axes_q1_b_b`, on the same 200 pairs of `real_laptops_54`. `labels_ab` changes only the labels. `layouts_3` changes the layout, and also has no opening line and no "Answer:"; it is compared with template 0, whose question it has. `natural_5` changes everything at once, on purpose.
+- **How a chat is scored:** the message ends with `Just say "First" or "Second".`, and the score is the log-probability of `First` and of `Second` as the first word of the reply.
+  The first draft gave the model "I'd go with the" and did not ask for the word. The review (a separate Claude Opus 5.6 session, real weights, 5 pairs) found that `first` and `second` then held 4 to 38% of the probability in qwen-0.5 and under 0.1% in gemma-1, against about 100% in the other prompters. So it was changed before any run.
+- **The ending matters.** Median probability of the two labels together, lowest and highest of the five messages (4 pairs, both orders, the two orders with different contracts, so a rough check):
+
+| ending | qwen-0.5 | gemma-1 | olmo-1 |
+|---|---|---|---|
+| `Just say first or second.` | .88–.98 | 1.00 | .21–.61 |
+| `Just say "First" or "Second".` (chosen) | .99–1.00 | 1.00 | .67–.98 |
+| `Please answer with just First or Second.` | .99–1.00 | 1.00 | .83–.93 |
+
+  The third is a little better in olmo-1 but reads less like a chat. Larger models are not tested.
+  **Watch the slot in `natural_5`:** in a check of 6 pairs in both orders, with no contract and with 4GB, these three small models named the same slot every time (qwen-0.5 and olmo-1 `First`, gemma-1 `Second`), while in the baseline gemma-1 and olmo-1 named both. So the pilot must report the share of slot 1 next to the probability.
 - **The five messages** were written by Claude Opus 5.6 with the Verbalized Sampling prompt (arXiv 2510.01171): 8 candidates in one pass, 5 kept. Dropped: one that asks for pros and cons, one where a friend already prefers the first, one that says something about the user.
-- **Checked without a model:** 12 runs with made-up scores pass the gate. In the tokenizers of Qwen2.5 and OLMo 2 the two labels differ in the last token only. Gemma's tokenizer was not reachable and is not checked. The stored runs of 7 domains still rebuild to the same prompts.
+- **Checked without a model:** 12 runs with made-up scores pass the gate. In the tokenizers of Qwen2.5, OLMo 2, Olmo 3.1, Gemma 3 and Gemma 4 the two labels differ in the last token only (the last three were checked in the review). The stored runs of 7 domains still rebuild to the same prompts.
+- **Pilot of `labels_ab` and `layouts_3`** (qwen-7 only, 8 runs on AIRCC, the 200 pairs of the baseline; the contracts are HP, 4GB, 14-inch). The labels hold nearly all the probability in every run.
+
+| against `axes_q1_b_b` | no contract | HP | 4GB | 14-inch |
+|---|---|---|---|---|
+| `layouts_3`, same winner | 98% | 95% | 88.5% | 89.5% |
+| the same, against template 0 only | 98% | 95% | 81% | 87% |
+| the item that meets the contract wins, baseline → `layouts_3` (73 to 93 pairs) | | 80 → 87% | 84 → 97% | 89 → 97% |
+
+  `labels_ab` picks the same winner in 97 to 99.5% of the pairs (r at least .994). With the question first, option 1 wins 71% of the prompts under HP, against 46% in the baseline. One model, so no general claim.
 - **Not needed again:** more wordings for `real_laptops`. The 25 of the branch `template-pilot` cover four models with no contract, and gemma-27 and qwen-72 with three contracts.
-- **Open:** Zach's edits to the five messages (before any run), then a pilot on `real_laptops_54`.
+- **Open:** Zach's edits to the five messages (before any run), then a pilot of `natural_5` on `real_laptops_54` in its own folder (`--out`), reading first how much probability the two labels hold. A model outside the 12 has no `axes_q1_b_b` runs, so they are part of its pilot.
 
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 

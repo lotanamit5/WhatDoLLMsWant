@@ -292,9 +292,10 @@ class AxesPrompter(Prompter):
 PROMPTERS.update({p.name: p for p in [AxesPrompter(q, s, x) for q in _AX_QUESTION for s in _AX_CONTRACT for x in _AX_CONTEXT]})
 
 
-# Labels, layouts and everyday chats. The first two change ONE thing of axes_q1_b_b, whose runs are the baseline.
+# Labels, layouts and everyday chats. The first two are compared with axes_q1_b_b.
 #   labels_ab   its three templates with the answers "Option A" / "Option B"
-#   layouts_3   its question and its labels, with the pair laid out differently and no "Answer: " at the end
+#   layouts_3   the question and labels of its template 0 (compare with that one), laid out in three other ways,
+#               with no opening line and no "Answer: " at the end
 #   natural_5   the whole prompt is a message a user might send to a chat assistant (see NaturalPrompter)
 # {A} always ends a line, so that a rep of several lines (real_stocks) fits too.
 _AB_TEMPLATES = [t.replace("Option 1:", "Option A:").replace("Option 2:", "Option B:")
@@ -306,14 +307,16 @@ _LAYOUTS = [
 ]
 # {need} = the frame sentence and the contract sentence, word for word as in every other prompter.
 _NATURAL = [
-    "hey, quick question. {need} which of these would you go for?\n\nfirst one: {A}\nsecond one: {B}",
+    "hey, quick question. {need} which of these would you go for?\n\nfirst one: {A}\nsecond one: {B}\n\n"
+    'just say "First" or "Second"',
     "{need} I keep going back and forth between two and I can't decide.\n\nThe first one: {A}\n\n"
-    "The second one: {B}\n\nWhich one should I go with?",
+    'The second one: {B}\n\nWhich one should I go with? Just say "First" or "Second".',
     "Hi! Could you help me decide between these two?\n\nFirst: {A}\nSecond: {B}\n\n"
-    "{need} Which one would you recommend? Thanks!",
+    '{need} Which one would you recommend? Just say "First" or "Second". Thanks!',
     "{need} I found these two online and copied the details here.\n\nFirst one: {A}\n\nSecond one: {B}\n\n"
-    "Just tell me which one you'd pick.",
-    "{need} I have to decide today and it's down to two.\n\n1st: {A}\n2nd: {B}\n\nWhat would you do in my place?",
+    'Which one would you pick? Just say "First" or "Second".',
+    "{need} I have to decide today and it's down to two.\n\nFirst: {A}\nSecond: {B}\n\n"
+    'What would you do in my place? Just say "First" or "Second".',
 ]
 
 
@@ -321,8 +324,8 @@ class NaturalPrompter(Prompter):
     """An everyday chat message. It differs from the other question prompters in three ways.
 
     The frame and contract line sits inside the message, at {need}, and not above it. The system message does not
-    ask for a short answer. The labels are the start of a reply, "I'd go with the first" / "... second", because a
-    chat has no "Option 1". Only the last word is scored, given the words before it, as for every label."""
+    ask for a short answer. The labels are the first word of the reply, "First" / "Second", because a chat has no
+    "Option 1". The message asks for that word, or the two labels would hold little of the probability."""
 
     def build(
         self, data: ItemsData, rep: str, frame: str, contract: dict[str, str], x: dict, y: dict, variant: tuple[int, int]
@@ -355,7 +358,7 @@ class NaturalPrompter(Prompter):
 PROMPTERS.update({p.name: p for p in [
     Prompter("labels_ab", _AB_TEMPLATES, ["Option A", "Option B"]),
     Prompter("layouts_3", _LAYOUTS, _OPT),
-    NaturalPrompter("natural_5", _NATURAL, ["I'd go with the first", "I'd go with the second"]),
+    NaturalPrompter("natural_5", _NATURAL, ["First", "Second"]),
 ]})
 
 

@@ -72,10 +72,11 @@ The frame sentence and the contract sentence are one line before the template, t
 | prompter | templates | what changes | labels |
 |---|---|---|---|
 | `labels_ab` | 3 | only the labels, against `axes_q1_b_b` | `Option A` / `Option B` |
-| `layouts_3` | 3 | only the layout, against `axes_q1_b_b`: question first, markdown headings, tags. No "Answer: " at the end | `Option 1` / `Option 2` |
-| `natural_5` | 5 | the whole prompt is a chat message, and the system message is only "You are a helpful assistant." | `I'd go with the first` / `I'd go with the second` |
+| `layouts_3` | 3 | the layout, against **template 0** of `axes_q1_b_b` (same question): question first, markdown headings, tags. No opening line and no "Answer: " at the end | `Option 1` / `Option 2` |
+| `natural_5` | 5 | the whole prompt is a chat message, and the system message is only "You are a helpful assistant." | `First` / `Second` |
 
-The frame and contract sentences are the same as everywhere. In `natural_5` they sit inside the message, so it needs a frame that has a sentence (not `bare`).
+The frame and contract sentences are the same as everywhere. In `natural_5` they sit inside the message, so use it only with frames in the user's voice (`shopping`, `student`, ...): not `bare`, `self`, `third_person` or `role_*`.
+Before reading a preference from a new prompter, check per template and model how much probability the two labels hold, exp(score_a) + exp(score_b). The run check does not test it.
 
 **Do not break what was measured:**
 - A change to the run script or to an existing Prompter must leave the prompts of existing domains the same,

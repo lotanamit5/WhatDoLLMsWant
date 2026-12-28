@@ -542,8 +542,8 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
-**Other labels, other layouts and everyday chats: built, not run (12-28, Zach)** (progress 12-28): `labels_ab`, `layouts_3`, `natural_5`.
-Next: Zach edits the five chat messages, then a pilot on `real_laptops_54` against `axes_q1_b_b`. No plan names them yet.
+**Other labels, other layouts and everyday chats: built; `labels_ab` and `layouts_3` piloted on qwen-7 (12-28, Zach)** (progress 12-28): `labels_ab`, `layouts_3`, `natural_5`.
+Next: Zach edits the five chat messages, then a pilot of `natural_5` on `real_laptops_54` against `axes_q1_b_b`. No plan names them yet.
 
 **Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
