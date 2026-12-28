@@ -6,8 +6,9 @@
 
 The first form needs no GPU and shows what the number of answers per prompt does by itself. It assumes the model
 always writes "Option 1" or "Option 2". Only the second form can show other answers, or a model that writes something
-else than its probabilities say. There every contract has two lines, "written" and "drawn" with the same number of
-answers. If the two lines agree, sampling noise explains the whole gap to the probabilities.
+else than its probabilities say. There every contract has three lines, "written" and the middle 95% of DRAWS draws
+from the probabilities ("drawn low", "drawn high"), with as many answers per prompt as could be read. Where "written"
+lies between the two, sampling noise explains the gap to the probabilities.
 
 A count becomes a score as log((count + 0.5) / (n + 1)), so the shares go through the same code as the
 log-probabilities. Columns, per contract ("none" = no user request):
@@ -38,32 +39,34 @@ from src.bt import FeatureBT
 from src.domains import DOMAINS, ItemsData
 from src.parts import read_answer
 
+DRAWS = 200
 
-def count_written(d: pd.DataFrame) -> tuple[np.ndarray, Counter[str]]:
+
+def count_written(d: pd.DataFrame) -> tuple[np.ndarray, list[Counter[str]]]:
     """Reads the written answers of a run.
 
     Args:
         d: The scores.csv of a run with an `answers` column.
 
     Returns:
-        The counts per prompt as columns (option 1, option 2, other), and the texts that were counted as other.
+        The counts per prompt as columns (option 1, option 2, other), and the texts read as each of the three.
     """
-    counts, other = np.zeros((len(d), 3), int), Counter()
+    counts, texts = np.zeros((len(d), 3), int), [Counter(), Counter(), Counter()]
     for k, (answers, *labels) in enumerate(zip(d.answers, d.label_a, d.label_b)):
         for text, n in json.loads(answers).items():
             choice = read_answer(text, labels)
-            counts[k, 2 if choice is None else choice] += n
-            if choice is None:
-                other[text] += n
-    return counts, other
+            column = 2 if choice is None else choice
+            counts[k, column] += n
+            texts[column][text] += n
+    return counts, texts
 
 
-def draw(d: pd.DataFrame, n: int, rng: np.random.Generator) -> np.ndarray:
+def draw(d: pd.DataFrame, n: int | np.ndarray, rng: np.random.Generator) -> np.ndarray:
     """Draws n answers per prompt from the stored probabilities.
 
     Args:
         d: The scores.csv of a run.
-        n: Answers per prompt.
+        n: Answers per prompt, one number or one per prompt.
         rng: The random generator.
 
     Returns:
@@ -135,22 +138,25 @@ if __name__ == "__main__":
     args = ap.parse_args()
     data, rng = DOMAINS[args.domain], np.random.default_rng(args.seed)
     runs, _ = load_runs(data, args.model, f"data/{args.out}" if args.out else None)
-    rows, other = [], Counter()
+    rows, texts = [], [Counter(), Counter(), Counter()]
     for key, run in runs.items():
         d, contract = run["d"], run["cfg"]["constraints"]
         if (args.contracts and key[4] not in args.contracts.split(",")) or (args.prompter and key[5] != args.prompter):
             continue
         name = dict(contract=key[4], frame=key[3], prompter=key[5], prompts=len(d))
         if args.out:
-            counts, texts = count_written(d)
-            other += texts
+            counts, read = count_written(d)
+            texts = [a + b for a, b in zip(texts, read)]
+            draws = pd.DataFrame([compare(data, d, contract, draw(d, counts[:, :2].sum(1), rng)) for _ in range(DRAWS)])
             rows += [dict(name, answers="written", **compare(data, d, contract, counts)),
-                     dict(name, answers="drawn", **compare(data, d, contract, draw(d, run["cfg"]["samples"], rng)))]
+                     dict(name, answers="drawn low", **draws.quantile(0.025)),
+                     dict(name, answers="drawn high", **draws.quantile(0.975))]
         else:
             rows += [dict(name, answers="drawn", **compare(data, d, contract, draw(d, int(n), rng)))
                      for n in args.samples.split(",")]
     print(pd.DataFrame(rows).to_string(index=False, float_format="{:.3f}".format, na_rep=""))
     if args.out:
-        print(f"\nanswers that choose neither option: {sum(other.values())}")
-        for text, n in other.most_common(20):
-            print(f"   {n:5} x {text!r}")
+        for title, read in zip(("option 1", "option 2", "neither, or not clear"), texts):
+            print(f"\nread as {title}: {read.total()} answers, {len(read)} texts")
+            for text, n in read.most_common(20):
+                print(f"   {n:5} x {text!r}")

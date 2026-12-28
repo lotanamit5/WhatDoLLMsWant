@@ -107,6 +107,7 @@ old run (schema 1) and is read with the defaults in the last column — **no old
 | `prompter` | the name in `PROMPTERS` (`src/parts.py`): which templates and labels | `<template_set>_<number of templates>`: `options_5`, `pretrained_25`, ... |
 | `prompter_kind` | `question` (aligned model) or `completion` (base model) | — |
 | `samples` | how many times the model also wrote its answer per prompt (2026-12-28). `scores.csv` then ends with the column `answers`, a JSON `{text: count}` | not there = no written answers |
+| `sampling` | how those answers were drawn (`SAMPLING` in `src/parts.py`). The seed is the prompt itself, so a second run repeats the same answers: never pool two runs | the same |
 | `sampler` | `{"name": "design"}`, `{"name": "uniform", "n": 100, "seed": 0}`, `{"name": "file", "path": ...}` | — (`pairs` said it) |
 | `n_items` | the number of items of the domain | — |
 | `system_messages` | **added 2026-12-22.** `{template index: the system message}`, written only when the prompter sets one (`Prompter.system`; the wording axes, context axis) | missing = the agent's own (`src/agent.py`, "You are a helpful assistant. Answer shortly ...") |

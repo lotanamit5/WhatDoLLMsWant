@@ -192,25 +192,44 @@ class Prompter:
         return None
 
 
+# How written answers are drawn (HFAgent.sample): the model's own probabilities, nothing cut off. An answer that
+# repeats an item can be long, a short one stops by itself. config.json records these.
+SAMPLING = {"temperature": 1.0, "top_k": 0, "top_p": 1.0, "max_new_tokens": 32}
+
+
 def read_answer(text: str, labels: list[str]) -> int | None:
     """Reads which label a written answer chose.
 
-    An answer counts when it names exactly one full label ("I would take Option 1"), or when it names none and
-    starts with the last word of one, alone or before a punctuation mark ("1", "2. The metal chair"). So "1.5 kg",
-    "1 or 2" and, with the labels A / B, "A metal chair" are not labels.
+    An answer names a label in full ("I would take Option 1", "Option: **1**") or, when it does so for neither, by
+    its last word at the start or after a word like "answer" or "choose" ("1", "2. The metal chair", "Answer: 1").
+    The last word alone must not run on, so "1.5 kg" and, with the labels A / B, "A metal chair" name nothing. When
+    in doubt the answer is None: both labels ("Option 1 or 2"), or a "not" before the label.
 
     Args:
         text: The answer the model wrote.
         labels: The two answer labels of the prompt.
 
     Returns:
-        0 or 1 for the label, or None when the answer is neither or names both.
+        0 or 1 for the label, or None when the answer names neither, or it is not clear which.
     """
-    end = r"(?!\w|[.,-]\w)"
-    named = [k for k, label in enumerate(labels) if re.search(rf"(?<!\w){re.escape(label)}{end}", text, re.IGNORECASE)]
-    if not named:
-        named = [k for k, label in enumerate(labels) if re.match(rf"\W*{re.escape(label.split()[-1])}{end}(?!\s+\w)", text)]
-    return named[0] if len(named) == 1 else None
+    heads, lasts = zip(*(label.rpartition(" ")[::2] for label in labels))
+    end = r"(?!\w|[.,-]\d)"
+    full = [rf"(?i:(?<!\w){re.escape(h)}[\s:#*_\"'(]*{re.escape(x)}){end}" if h else r"(?!)" for h, x in zip(heads, lasts)]
+    start = r"(?:^|\b(?i:answer|choice|choose|option|pick|prefer|select|take|is)\b)\W*"
+    alone = [rf"{start}{re.escape(x)}{end}(?!-\w|[ \t]+\w)" for x in lasts]
+    for patterns in (full, alone):
+        found = [re.search(p, text) for p in patterns]
+        if any(found):
+            break
+    if all(found) or not any(found):
+        return None
+    choice = 0 if found[0] else 1
+    before, after = text[:found[choice].end()], text[found[choice].end():]
+    if re.search(r"(?i)\b(?:not|neither|nor|never)\b|n['’]t\b", before):
+        return None
+    if re.match(rf"(?i)[\s*_\"']*(?:or\b|and\b|[/&,\n])[\s*_\"']*{re.escape(lasts[1 - choice])}{end}", after):
+        return None
+    return choice
 
 
 _OPTIONS = src.prompts.options_comparisons                  # 43 wordings of one layout, all ending "Answer: "

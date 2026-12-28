@@ -31,7 +31,7 @@ from datetime import datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(ROOT)
 from src.domains import DOMAINS, expand, key_of
-from src.parts import FRAME_VOICE, PROMPTERS, contract_id, frame_text, make_sampler, prompts_hash
+from src.parts import FRAME_VOICE, PROMPTERS, SAMPLING, contract_id, frame_text, make_sampler, prompts_hash
 
 _DEVNULL = open(os.devnull, "w")
 FLUSH_SEC = 30          # scores.csv is pushed to the disk this often: the file is also the run's sign of life
@@ -108,7 +108,7 @@ def write_config(model, run, out_dir):
         **({"system_messages": {i: prompter.system((i, 0)) for i in range(len(prompter.templates))}}
            if prompter.system((0, 0)) is not None else {}),
         "sampler": sampler.spec(), "n_items": len(data.items()),
-        **({"samples": run["samples"]} if run.get("samples") else {}),      # written answers per prompt; missing = none
+        **({"samples": run["samples"], "sampling": SAMPLING} if run.get("samples") else {}),      # written answers per prompt; missing = none
         "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
         "collection_script": "scripts/run.py",

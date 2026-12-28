@@ -27,6 +27,7 @@ run (medians over 18 contracts for "request").
 - **30% of gemma's pairs stay tied**: it answers by the slot, and the two orders cancel. The log-probabilities still order these pairs.
 - **Why real answers are needed:** the stored score is read after the words "Option " are given to the model. A model that writes freely may answer "1", the name of the item, or nothing useful. The stored data cannot
   show how often. The settings the models ship with (Qwen2.5: top_p 0.8, a repetition penalty) are switched off for the sampling.
+- **The seed is the prompt:** a second run repeats the same answers, so two runs of 20 are not 40 answers.
 
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
