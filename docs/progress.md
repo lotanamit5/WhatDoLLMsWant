@@ -8,6 +8,28 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — `airbnb_la` after the review: a price range, one contract less, the 400 homes chosen again
+
+A second session reviewed the domain before any full run. This entry replaces the numbers of the entry below. The homes and the prompts changed, so runs of the first version (a pilot) do not mix with new ones.
+
+| | Before | Now |
+|---|---|---|
+| Contracts, runs | 20, 80 | 19, 76 |
+| Homes in the pool | 14,998 | 14,980 |
+| Homes left of 400 after one requirement | 38 to 200 | 39 to 199 |
+| Homes left after the four contracts with two requirements | 40 to 60 | 37 to 60 |
+| Pairs of the 2,000 where both homes meet Santa Monica, Venice | 20, 17 | 28, 20 |
+| Highest and lowest price in the set | $11,412, $23 | $6,427, $86 |
+
+- **`guests=1 to 2` is out of the plan.** "A home for 1 to 2 guests" does not rule out a larger home, but `meets()` counted one as breaking the request. `guests=7 or more` stays, worded as a property of the home ("a home that sleeps 7 or more").
+- **A price range:** $10 to $1,500 per night for each guest the home sleeps (`guest_price_range`). It drops 11 homes, such as a tiny home for one at $11,412 and a camper for 16 at $16. It is per guest because large villas really cost thousands. It is a default filter, like "no price per night", because these prices look like mistakes.
+- **Hotel rooms** that the source files under whole homes are dropped (34 in the source, 7 of them in the old pool).
+- **Wording:** "Camper/RV" keeps its capitals, and a home of type "place" is a "Place", not a "Home".
+- **Two homes with the same line** can no longer both be chosen (62 repeats in the pool).
+- **Errors that say what to do:** a missing `items.csv` names the `build()` command, a filter value that does not exist stops, and `items.sha256` (in git) refuses a table that differs from the frozen one.
+- **On a machine with the first version:** delete `data/airbnb_la/design/items.csv` and run `build()` again.
+- **Checked without a model:** the 19 contracts with made-up answers pass the gate, `FeatureBT` gives the known weights back (r = 1.00, largest error 0.002), and the report is made. The run check of `area_rugs` still passes 104 of 104.
+
 ## 2026-12-28 — A new domain, `airbnb_la` (Zach): 400 homes in Los Angeles. Built, not run
 
 Why: a service and not a product, with real prices and well-known places, where many homes are left after a request. Zach chose it (12-28); the code was drafted with Claude.

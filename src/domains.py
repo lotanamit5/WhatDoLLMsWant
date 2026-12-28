@@ -862,7 +862,7 @@ def _matches_rule(items: pd.DataFrame, column: str, rule: FilterRule) -> pd.Seri
         low, high = rule
         above = items[column] >= (-np.inf if low is None else low)
         return above & (items[column] <= (np.inf if high is None else high))
-    return items[column].isin(rule)
+    return items[column].astype(str).isin(map(str, rule))
 
 
 def _pick_balanced(
@@ -1002,9 +1002,10 @@ class AirbnbLA(ItemsData):
     crossed as evenly as possible, which leaves the model a real choice after a request fixes one of
     them.
 
-    A missing value is a level of its own, as in "no reviews" or "not listed". A home is dropped
-    only when it has no price per night, since a price for a whole month is a different offer. The
-    title, the host, the link, and the coordinates of a home never enter items.csv.
+    A missing value is a level of its own, as in "no reviews" or "not listed". A home without a
+    price per night is dropped, since a price for a whole month is a different offer. So is a home
+    with an implausible price, such as $11,412 for a tiny home that sleeps one. The title, the host,
+    the link, and the coordinates of a home never enter items.csv.
 
     A narrower set is a subclass with its own `name` and filters.
 
@@ -1017,6 +1018,8 @@ class AirbnbLA(ItemsData):
         reps: `default` is one line. `no_area` leaves out the area, and `page` is a bulleted list.
         include: Rules a home must satisfy, by column of items.csv.
         exclude: Rules that remove a home, by column of items.csv.
+        guest_price_range: The lowest and highest plausible price per night for each guest a home
+            sleeps, in dollars. It is per guest because a villa for 16 may well cost $10,000.
         size: The number of homes in the set.
         shares: The target share of each level. It keeps missing values a small part of the set.
     """
@@ -1039,7 +1042,8 @@ class AirbnbLA(ItemsData):
     phrases = {                         # "I prefer a home in Venice and a pool."
         "home_type": lambda v: _a(v),
         "area": lambda v: f"a home in {v}",
-        "guests": lambda v: f"a home for {v} guests",
+        # "A home for 1 to 2 guests" would not rule out a larger one.
+        "guests": lambda v: f"a home that sleeps {'only ' if v == '1 to 2' else ''}{v}",
         "price": lambda v: f"a price {'' if v.startswith('under') else 'of '}{v} per night",
         "rating": lambda v: f"a rating {'' if v.startswith('under') else 'of '}{v} out of 5",
         "parking": lambda v: {"free on site": "free parking on site"}[v],
@@ -1049,7 +1053,7 @@ class AirbnbLA(ItemsData):
     }
     singles = [
         "area=Santa Monica", "area=Venice", "home_type=house", "home_type=apartment",
-        "home_type=guesthouse", "guests=1 to 2", "guests=7 or more", "price=under 250 dollars",
+        "home_type=guesthouse", "guests=7 or more", "price=under 250 dollars",
         "price=450 dollars or more", "rating=under 4.8", "rating=4.95 or more",
         "parking=free on site", "outdoor_space=private", "pool=listed", "pets=listed",
     ]
@@ -1065,6 +1069,7 @@ class AirbnbLA(ItemsData):
 
     include: dict[str, FilterRule] = {}
     exclude: dict[str, FilterRule] = {}
+    guest_price_range = (10, 1500)
     size = 400
     shares = {
         "area": {**dict.fromkeys(_AIRBNB_AREAS, 0.1), "other": 0.5},
@@ -1074,6 +1079,21 @@ class AirbnbLA(ItemsData):
         "outdoor_space": {"private": 0.4, "shared or unspecified": 0.3, "not listed": 0.3},
         "popularity": {"none": 0.1, "low": 0.3, "middle": 0.3, "high": 0.3},
     }
+
+    def read_items(self) -> pd.DataFrame:
+        """Reads items.csv, which is not in git.
+
+        Returns:
+            One row per chosen home.
+        """
+        path = self.design("items.csv")
+        command = (f"python -c \"from src.domains import DOMAINS; "
+                   f"DOMAINS['{self.name}'].build()\"")
+        assert os.path.exists(path), f"{path} is missing. Make it once per machine with {command}"
+        with open(path, "rb") as f, open(self.design("items.sha256")) as g:
+            assert hashlib.sha256(f.read()).hexdigest() == g.read().strip(), (
+                f"{path} is from another version. Delete it and make it again with {command}")
+        return super().read_items()
 
     def table(self) -> pd.DataFrame:
         """Reads every listing of the source, downloading the pinned copy on first use.
@@ -1088,6 +1108,7 @@ class AirbnbLA(ItemsData):
         source = pd.read_csv(path, low_memory=False)
 
         kind = source.property_type.str.removeprefix("Entire ")
+        shown = kind.replace({"home": "house", "rental unit": "apartment"})
         type_of = {name: level for level, names in _AIRBNB_TYPES.items() for name in names}
         area = source.neighbourhood_cleansed
         price = source.price_quote_raw.map(_airbnb_nightly_price)
@@ -1107,8 +1128,7 @@ class AirbnbLA(ItemsData):
             # The bands read the rounded price, which is the one a description shows.
             "price": bands(price.round(), [250, 450], self.order["price"]),
             "rating": bands(score, [4.8, 4.95], self.order["rating"][1:]).fillna("no reviews"),
-            "type_shown": kind.replace(
-                {"home": "house", "rental unit": "apartment", "place": "home"}).str.capitalize(),
+            "type_shown": shown.str[0].str.upper() + shown.str[1:],
             "area_shown": area,
             "sleeps": source.accommodates,
             "price_usd": price,
@@ -1122,7 +1142,9 @@ class AirbnbLA(ItemsData):
             "quote_checkin": source.price_quote_checkin_date,
             "quote_nights": (pd.to_datetime(source.price_quote_checkout_date)
                              - pd.to_datetime(source.price_quote_checkin_date)).dt.days,
-            "whole_home": source.room_type == "Entire home/apt",
+            # The source also counts some hotel rooms as whole homes.
+            "whole_home": ((source.room_type == "Entire home/apt")
+                           & ~source.property_type.str.startswith("Room")),
             "min_nights": source.minimum_nights,
         })
         amenities = source.amenities.map(json.loads)
@@ -1132,6 +1154,10 @@ class AirbnbLA(ItemsData):
             for level, pattern in reversed(levels.items()):
                 match = re.compile(pattern, re.IGNORECASE).match
                 homes.loc[amenities.map(lambda texts: any(map(match, texts))), column] = level
+        for column, rule in [*self.include.items(), *self.exclude.items()]:
+            unknown = set() if isinstance(rule, tuple) else (
+                set(map(str, rule)) - set(homes[column].astype(str)))
+            assert not unknown, f"{column} has no value {unknown}, so its filter has a typo"
         return homes
 
     def steps(self) -> list[FilterStep]:
@@ -1150,6 +1176,8 @@ class AirbnbLA(ItemsData):
             ("Not a whole home", lambda homes: homes.whole_home),
             ("Stays of 30 nights or more only", lambda homes: ~(homes.min_nights >= 30)),
             ("No price per night", lambda homes: homes.price_usd.notna()),
+            ("Implausible price", lambda homes: (homes.price_usd / homes.sleeps).between(
+                *self.guest_price_range)),
         ]
         # Default arguments bind each rule to its own lambda.
         steps += [(f"Not in {c}: {describe(r)}", lambda homes, c=c, r=r: _matches_rule(homes, c, r))
@@ -1174,18 +1202,29 @@ class AirbnbLA(ItemsData):
         """Writes items.csv, which every machine must do once.
 
         Git holds only the chosen rows of the source in rows.csv, because Inside Airbnb asks not to
-        republish its data. The first build chooses the homes, and later builds look them up.
+        republish its data. The first build chooses the homes, and later builds look them up. The
+        checksum in items.sha256 shows that every machine has made the same table.
         """
         pool, frozen = self.pool(), self.design("rows.csv")
         if not os.path.exists(frozen):
-            chosen = _pick_balanced(pool, [*self.features, "popularity"], self.size, self.shares)
+            # Two equal descriptions in a pair would be no question.
+            distinct = pool[~pool.apply(_airbnb_line, axis=1).duplicated()]
+            chosen = _pick_balanced(
+                distinct, [*self.features, "popularity"], self.size, self.shares)
             _freeze(pd.DataFrame(dict(id=range(1, len(chosen) + 1), source_row=chosen.source_row)),
                     frozen)
         homes = pd.read_csv(frozen).merge(pool, on="source_row", validate="1:1")
-        # Two equal descriptions in a pair would be no question.
         assert len(homes) == self.size and homes.apply(_airbnb_line, axis=1).is_unique
         first = ["id", *self.features]
-        _freeze(homes[first + [c for c in homes if c not in first]], self.design("items.csv"))
+        homes = homes[first + [c for c in homes if c not in first]]
+        digest = hashlib.sha256(homes.to_csv(index=False).encode()).hexdigest()
+        checksum = self.design("items.sha256")
+        if not os.path.exists(checksum):
+            with open(checksum, "w") as f:
+                f.write(digest + "\n")
+        with open(checksum) as f:
+            assert f.read().strip() == digest, "the table differs from the one that was frozen"
+        _freeze(homes, self.design("items.csv"))
 
 
 # ---------------------------------------------------------------------- the simple domains
