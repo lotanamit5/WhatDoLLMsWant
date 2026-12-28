@@ -235,3 +235,7 @@ data/abxlab_lenses/design/source/
 
 # area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
 data/area_rugs/design/source/
+
+# PriceBench hotels: "released for research use", built from booking sites, so the source files and the tables made
+# from them stay out of git. build() downloads the pinned copy and makes the same table on every machine.
+data/pricebench_*/design/

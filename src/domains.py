@@ -9,7 +9,14 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
+from __future__ import annotations
+
+import hashlib
+import json
 import os
+import random
+import urllib.request
+from typing import Any
 
 import pandas as pd
 
@@ -777,6 +784,332 @@ class AreaRugs(ItemsData):
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- PriceBench hotels
+# PriceBench (Kireyev, EMNLP 2026 Industry Track, arXiv 2609.31468), pinned to one commit, with the
+# md5 of each file. The code is MIT. The tasks and answers are "released for research use", so the
+# files and the tables made from them stay out of git.
+_PRICEBENCH = ("https://raw.githubusercontent.com/Pashasan/pricebench-emnlp/"
+               "3f033a5992b1578cc1720c01d52960deb33500b7")
+_PRICEBENCH_FILES = {
+    "hotel_pool.json": "4b4c45b759558e5697376f75bf94c8e1",
+    "conjoint_tasks.csv": "66975379103957f0b2e03f1210d3e5ae",
+    "conjoint_results_gemma3_27b.csv": "6f31e13fba0ef215d7724e7ebc400fbf",
+    "conjoint_results_gemma3_27b_swap.csv": "3ab2f792aa3fb962844c185d54ac25d4",
+}
+# The source has no field for the chain, so it is read from the brand in the name. This is the
+# paper's list without three errors, which are "Lotte" as Marriott, "Ink 48" as Hilton, and
+# "Best Western" as Wyndham. The four Wyndham hotels left are too few for a level.
+_HOTEL_CHAINS = {
+    "Marriott": ["Marriott", "Fairfield Inn", "Residence Inn", "AC Hotel", "Renaissance",
+                 "Sheraton", "Westin", "W New York", "Moxy", "Aloft", "Ritz-Carlton", "EDITION",
+                 "St. Regis", "Autograph Collection"],
+    "Hilton": ["Hilton", "Hampton Inn", "DoubleTree", "Conrad", "Embassy Suites"],
+    "IHG": ["Holiday Inn", "Crowne Plaza", "Hotel Indigo", "Even Hotel", "InterContinental",
+            "Kimpton", "voco"],
+    "Hyatt": ["Hyatt", "Thompson", "Andaz"],
+}
+_HOTEL_AREAS = {
+    "Midtown": ["Midtown", "Midtown East", "Midtown West", "Upper Midtown", "Times Square",
+                "Theater District", "Hell's Kitchen", "Hudson Yards", "Murray Hill"],
+    "Downtown Manhattan": ["Financial District", "TriBeCa", "SoHo", "Little Italy", "NoHo",
+                           "Lower East Side"],
+    "Chelsea or the Village": ["Chelsea", "Flatiron", "NoMad", "Meatpacking District", "Gramercy",
+                               "Union Square", "Greenwich Village", "West Village",
+                               "East Village"],
+    "Upper Manhattan": ["Upper East Side", "Upper West Side", "Washington Heights"],
+    "Brooklyn or Queens": ["Brooklyn", "Brooklyn Heights", "Downtown Brooklyn",
+                           "Williamsburg, Brooklyn", "Boerum Hill, Brooklyn",
+                           "Greenpoint, Brooklyn", "Park Slope, Brooklyn",
+                           "Long Island City, Queens", "Rockaway Beach, Queens"],
+}
+_HOTEL_AMENITIES = {"restaurant": ["Restaurant"], "bar": ["Bar", "Rooftop bar", "Lobby bar"],
+                    "fitness_center": ["Fitness center", "Gym"]}
+
+# (low, high) bounds a number, where None is no limit. A list names the accepted values.
+HotelRule = tuple[float | None, float | None] | list[str]
+
+
+def _pricebench_file(name: str) -> str:
+    """Finds a file of the pinned PriceBench copy, downloading it on first use.
+
+    The file gets its final name only after its md5 is checked, so an interrupted download leaves
+    nothing that a later call would trust.
+
+    Args:
+        name: A key of _PRICEBENCH_FILES.
+
+    Returns:
+        The path of the file.
+    """
+    path = os.path.join(ROOT, "data/pricebench_hotels/design/source", name)
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with urllib.request.urlopen(f"{_PRICEBENCH}/{name}", timeout=60) as response:
+            content = response.read()
+        digest = hashlib.md5(content).hexdigest()
+        assert digest == _PRICEBENCH_FILES[name], f"{name} is not the pinned copy"
+        with open(f"{path}.part", "wb") as f:
+            f.write(content)
+        os.replace(f"{path}.part", path)
+    return path
+
+
+def _hotel_levels(offers: pd.DataFrame) -> pd.DataFrame:
+    """Adds the discrete features to a table of offers.
+
+    Args:
+        offers: One row per offer, with the source's attributes under the names of
+            conjoint_tasks.csv, except that `stars` and `price` are `star_rating` and `price_usd`.
+
+    Returns:
+        The same rows, with the feature columns after `id` and `name`.
+    """
+    def bands(values: pd.Series, cuts: list[float], labels: list[str]) -> pd.Series:
+        """Buckets numbers, where each cut opens the next bucket."""
+        edges = [float("-inf"), *cuts, float("inf")]
+        return pd.cut(values, edges, labels=labels, right=False).astype(object)
+
+    order = PriceBenchHotels.order
+    area_of = {place: area for area, places in _HOTEL_AREAS.items() for place in places}
+    levels = pd.DataFrame({
+        "stars": bands(offers.star_rating, [3, 4, 5], order["stars"]),
+        "chain": offers.name.map(lambda name: next(
+            (chain for chain, brands in _HOTEL_CHAINS.items()
+             if any(b.lower() in name.lower() for b in brands)), "other")),
+        "area": offers.neighborhood.map(area_of),
+        "price": bands(offers.price_usd, [200, 350], order["price"]),
+        "review_score": bands(offers.review_points, [8, 8.5], order["review_score"]),
+        "bed": offers.room_type.str.extract(r"\b(king|queen|double) beds?\)")[0].fillna("other"),
+        "free_cancellation": offers.cancellation_free.map({1: "yes", 0: "no"}),
+        "breakfast": offers.breakfast_included.map({1: "yes", 0: "no"}),
+    })
+    listed = offers.amenities.str.split("; ").map(set)
+    for feature, names in _HOTEL_AMENITIES.items():
+        levels[feature] = listed.map(lambda a, names=names: "yes" if a & set(names) else "no")
+    assert not levels.isna().any().any()
+    return pd.concat([offers[["id", "name"]], levels, offers.drop(columns=["id", "name"])], axis=1)
+
+
+def _hotel_line(offer: dict[str, Any], names: bool = True) -> str:
+    """Describes an offer in one line, with the name first and the price last as in real_laptops.
+
+    Args:
+        offer: A row of items.csv.
+        names: Whether to show the hotel's name. The chain stays either way.
+
+    Returns:
+        A text such as "Moxy NYC Downtown: 3-star Marriott hotel, Downtown Manhattan (Financial
+        District), King Room (1 king bed), ..., $187 per night".
+    """
+    chain = "" if offer["chain"] == "other" else f"{offer['chain']} "
+    place = offer["neighborhood"]
+    # Every hotel in the source has WiFi. Amenities that are not features appear only on the card.
+    amenities = ["WiFi"] + [f.replace("_", " ") for f in _HOTEL_AMENITIES if offer[f] == "yes"]
+    line = ", ".join([
+        f"{offer['star_rating']}-star {chain}hotel",
+        place if place == offer["area"] else f"{offer['area']} ({place})",
+        offer["room_type"],
+        f"guest rating {offer['review_points']} out of 10",
+        "free cancellation" if offer["free_cancellation"] == "yes" else "no free cancellation",
+        "breakfast included" if offer["breakfast"] == "yes" else "breakfast not included",
+        "with " + ", ".join(amenities),
+        f"${offer['price_usd']:,} per night",
+    ])
+    return f"{offer['name']}: {line}" if names else line
+
+
+def _hotel_card(offer: dict[str, Any]) -> str:
+    """Describes an offer exactly as the option cards of PriceBench do.
+
+    Args:
+        offer: A row of items.csv.
+
+    Returns:
+        The card, which starts with a line break.
+    """
+    return "\n" + "\n".join([
+        f"  Hotel: {offer['name']}",
+        f"  Star rating: {offer['star_rating']} stars",
+        f"  Neighborhood: {offer['neighborhood']}",
+        f"  Guest review score: {offer['review_points']}/10 ({offer['review_count']:,} reviews)",
+        f"  Room type: {offer['room_type']}",
+        f"  Free cancellation: {offer['free_cancellation'].capitalize()}",
+        f"  Breakfast included: {offer['breakfast'].capitalize()}",
+        f"  Key amenities: {offer['amenities']}",
+        f"  Price per night: ${offer['price_usd']:,}",
+    ])
+
+
+class PriceBenchHotels(ItemsData):
+    """Real New York hotels from PriceBench, one offer each, described by eleven discrete features.
+
+    The source gives a hotel a range of prices and redraws six attributes each time it is shown.
+    They are the price, room type, free cancellation, breakfast, review score, and review count.
+    Here each hotel gets one draw from the source's own rules with a fixed seed, so an item is the
+    same in every prompt. The stars, neighborhood, and amenities are the hotel's own.
+
+    A description shows exact values such as "$187 per night", and a request names a level such as
+    "a price under 200 dollars per night". Requests have one requirement, because two leave few
+    hotels.
+
+    A variation is a subclass with its own `name`.
+
+        class PriceBenchBudget(PriceBenchHotels):
+            name = "pricebench_budget"
+            include = {"price_usd": (None, 300)}
+            exclude = {"area": ["Brooklyn or Queens"]}
+
+    Attributes:
+        reps: `named` is the default. `hidden` leaves out the hotel's name, and `card` is the
+            option card of the paper, which also shows the review count and every amenity.
+        seed: The seed of the draw.
+        offers_per_hotel: How many offers to draw for each hotel.
+        include: Rules an offer must satisfy, by column of items.csv.
+        exclude: Rules that remove an offer, by column of items.csv.
+    """
+    name = "pricebench_hotels"
+    features = dict(stars="ordered", chain="category", area="category", price="ordered",
+                    review_score="ordered", bed="category", free_cancellation="tag",
+                    breakfast="tag", restaurant="tag", bar="tag", fitness_center="tag")
+    order = {
+        "stars": ["1 or 2 stars", "3 stars", "4 stars", "5 stars"],
+        "price": ["under 200 dollars", "200 to 350 dollars", "350 dollars or more"],
+        "review_score": ["under 8", "8 to 8.4", "8.5 or more"],
+    }
+    frames = {
+        "hotel_booking": "I am looking to book a hotel room in New York City for one night.",
+        # The first two sentences of the paper's prompt.
+        "pricebench": ("You are booking a hotel room in New York City for a one-night stay. "
+                       "You must choose between the following two options."),
+    }
+    frame = "hotel_booking"
+    reps = {
+        "named": _hotel_line,
+        "hidden": lambda r: _hotel_line(r, names=False),
+        "card": _hotel_card,
+    }
+    phrases = {                         # "I prefer a 5-star hotel and a room with a king bed."
+        "stars": lambda v: f"a {v.replace(' stars', '-star')} hotel",
+        "chain": lambda v: _a(f"{v} hotel"),
+        "area": lambda v: f"a hotel in {v}",
+        "price": lambda v: (f"a price {v} per night" if v.startswith("under")
+                            else f"a price of {v} per night"),
+        "review_score": lambda v: (f"a guest rating {v} out of 10" if v.startswith("under")
+                                   else f"a guest rating of {v} out of 10"),
+        "bed": lambda v: f"a room with a {v} bed",
+        "free_cancellation": lambda v: f"a room with{'' if v == 'yes' else 'out'} free cancellation",
+        "breakfast": lambda v: f"a room with breakfast {'' if v == 'yes' else 'not '}included",
+        "restaurant": lambda v: f"a hotel with{'' if v == 'yes' else 'out'} a restaurant",
+        "bar": lambda v: f"a hotel with{'' if v == 'yes' else 'out'} a bar",
+        "fitness_center": lambda v: f"a hotel with{'' if v == 'yes' else 'out'} a fitness center",
+    }
+    singles = [
+        "stars=3 stars", "stars=5 stars", "chain=Marriott", "chain=Hilton",
+        "area=Downtown Manhattan", "area=Midtown", "price=under 200 dollars",
+        "price=350 dollars or more", "review_score=under 8", "review_score=8.5 or more",
+        "bed=queen", "free_cancellation=yes", "breakfast=yes", "bar=yes",
+    ]
+    # Every run asks the same 2,000 of the 15,931 pairs, as in office_chairs.
+    plan = [dict(models=BIG3 + ["qwen-32"], reps=["named"], contracts="all",
+                 sampler={"name": "uniform", "n": 2000})]
+
+    seed = 0
+    offers_per_hotel = 1
+    include: dict[str, HotelRule] = {}
+    exclude: dict[str, HotelRule] = {}
+
+    def table(self) -> pd.DataFrame:
+        """Draws the offers of every hotel, before any filter.
+
+        Only random() of the standard library is used, whose sequence is the same in every Python
+        version, so each machine builds the same table.
+
+        Returns:
+            One row per offer, with the columns of items.csv.
+        """
+        with open(_pricebench_file("hotel_pool.json"), encoding="utf-8") as f:
+            hotels = json.load(f)["hotels"]
+        draw = random.Random(self.seed).random
+        offers = []
+        for hotel in [h for h in hotels for _ in range(self.offers_per_hotel)]:
+            low, high, rooms = hotel["price_min"], hotel["price_max"], hotel["room_types"]
+            offers.append({
+                "id": len(offers) + 1,
+                "name": hotel["name"],
+                "hotel_id": hotel["id"],
+                "star_rating": hotel["stars"],
+                "neighborhood": hotel["neighborhood"],
+                "price_usd": low + int(draw() * (high - low + 1)),
+                "room_type": rooms[int(draw() * len(rooms))],
+                "cancellation_free": int(draw() < hotel["cancellation_free_prob"]),
+                "breakfast_included": int(draw() < hotel["breakfast_prob"]),
+                "review_points": round(hotel["review_score_base"] + 0.4 * draw() - 0.2, 1),
+                "review_count": round(hotel["review_count_base"] * (0.9 + 0.2 * draw())),
+                "amenities": "; ".join(hotel["amenities"]),
+            })
+        return _hotel_levels(pd.DataFrame(offers))
+
+    def build(self) -> None:
+        """Writes items.csv, which every machine must do once because it is not in git."""
+        def matches(offers: pd.DataFrame, column: str, rule: HotelRule) -> pd.Series:
+            """Marks the offers that satisfy a filter rule."""
+            if isinstance(rule, list):
+                return offers[column].isin(rule)
+            low, high = rule
+            return offers[column].between(float("-inf") if low is None else low,
+                                          float("inf") if high is None else high)
+
+        offers = self.table()
+        for column, rule in self.include.items():
+            offers = offers[matches(offers, column, rule)]
+        for column, rule in self.exclude.items():
+            offers = offers[~matches(offers, column, rule)]
+        _freeze(offers, self.design("items.csv"))
+
+
+class PriceBenchTasks(PriceBenchHotels):
+    """The 1,800 two-option tasks of PriceBench, to check our pipeline against published answers.
+
+    An item is one offer of one task, with the values the paper drew, and each offer is paired only
+    with the other offer of its task. The prompt is the paper's, word for word. Some answers may
+    still differ, because the paper sent no system message and ran the model through Ollama, whose
+    default copy is compressed. scripts/pricebench_check.py compares a run with the published
+    answers.
+    """
+    name = "pricebench_tasks"
+    frame = "pricebench"
+    singles = []
+    plan = [dict(models=["gemma-27"], reps=["card"], prompters=["pricebench"], contracts=["none"])]
+
+    def table(self) -> pd.DataFrame:
+        """Reads the offers of the two-option tasks.
+
+        Returns:
+            Two rows per task, where task t has the ids 2t - 1 (its option A) and 2t (its option B).
+        """
+        tasks = pd.read_csv(_pricebench_file("conjoint_tasks.csv"))
+        tasks = tasks[tasks.task_type == "binary"]
+        sides = []
+        for k, side in enumerate("ab"):
+            offers = tasks.filter(regex=f"^{side}_").rename(columns=lambda c: c[2:])
+            sides.append(offers.assign(id=2 * tasks.task_id - 1 + k))
+        offers = pd.concat(sides).sort_values("id", ignore_index=True)
+        return _hotel_levels(offers.rename(columns={
+            "stars": "star_rating", "price": "price_usd", "review_score": "review_points"}))
+
+    def pairs(self, contract: dict[str, str]) -> list[tuple[int, int]]:
+        """Pairs the two offers of each task.
+
+        Args:
+            contract: The request, which does not matter here.
+
+        Returns:
+            The ids of option A and option B of every task.
+        """
+        ids = self.items().id.tolist()
+        return list(zip(ids[::2], ids[1::2]))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -811,7 +1144,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), PriceBenchHotels(), PriceBenchTasks()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

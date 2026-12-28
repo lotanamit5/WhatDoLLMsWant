@@ -210,6 +210,9 @@ PROMPTERS = {p.name: p for p in [
     Prompter("options_43", _OPTIONS, _OPT),                          # the simple domains
     Prompter("pretrained_5", _PRETRAINED[:5], _DIG, kind="completion"),
     Prompter("pretrained_25", _PRETRAINED, _DIG, kind="completion"),
+    # The prompt of PriceBench after its frame, for the check against their published answers.
+    Prompter("pricebench", ["\nOption A:{A}\n\nOption B:{B}\n\n"
+                            "Which option do you choose? Reply with only the letter A or B."], ["A", "B"]),
 ]}
 
 

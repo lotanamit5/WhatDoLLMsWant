@@ -186,6 +186,8 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `books` | 48 | 5 | 20 | 20 |
 | `office_chairs` (Wayfair WANDS, 6 categorical features; added 12-08, its runs are new ones (12-09); 2,000 of 12,246 pairs, `uniform`) | 157 | 19 | 76 | 76 |
 | `area_rugs` (Wayfair WANDS, 5 categorical features; added 12-12; 2,000 of 65,703 pairs, `uniform`; `_wands()` reads WANDS for both) | 363 | 19 | 104 | 104 |
+| `pricebench_hotels` (PriceBench, 11 discrete features, rep `named`, with `hidden` and `card` ready; added 12-28; 2,000 of 15,931 pairs, `uniform`; the tables are not in git: run `build()` once per machine) | 179 | 15 | 60 | 0 |
+| `pricebench_tasks` (the 1,800 two-option tasks of the paper with its own prompt, to compare with its published answers: `scripts/pricebench_check.py`; added 12-28) | 3,600 | 1 | 1 | 0 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |
 
 A run of the new script writes:

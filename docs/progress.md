@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — A new domain, `pricebench_hotels` (Zach): 179 real New York hotels. Built, not run
+
+Source: PriceBench (Kireyev, EMNLP 2026, arXiv 2609.31468), pinned. The paper measures default preferences. Our new part is requests about one feature.
+
+- **What the paper redraws every time a hotel is shown:** price (uniform in the hotel's range, whose top is about twice its bottom), room type, free cancellation, breakfast, review score (±0.2) and review count (±10%). Fixed: stars, neighborhood, amenities.
+  **Here every hotel gets one draw, by the same rules, with a fixed seed**, so an item never changes between prompts. `offers_per_hotel` in a subclass draws more.
+- **Eleven discrete features:** stars, chain, area, price, review score, bed, free cancellation, breakfast, restaurant, bar, fitness center. The line shows exact values, a requirement names the level.
+- **The chain is read from the name.** The paper's list has three errors that are fixed here: Lotte as Marriott, Ink 48 as Hilton, Best Western as Wyndham. Hotels of no big chain are `other`, and the line says nothing about a chain.
+- **What is left after a request:** 23 (Hilton) to 91 (free cancellation) of 179. Over all levels the median is 53.5 after one requirement and 13 after two, so the 14 requests have one requirement each. Both hotels meet the request in 32 to 499 of the 2,000 pairs.
+- **Features that go together:** stars with price (Cramer's V 0.66), stars with restaurant (0.59), chain with fitness center (0.56).
+- **The check against the paper:** `pricebench_tasks` asks its 1,800 two-option tasks in both orders. The 3,600 prompts are the paper's, character for character. `scripts/pricebench_check.py` compares our gemma-27 with its published answers.
+  A yardstick: when the paper itself changed the format of the card, Gemma 3 27B kept 85% (other order of the lines) and 86% (JSON) of its answers.
+- **A flaw of the source:** in 115 of the 1,800 tasks a card lists breakfast among the amenities and says "Breakfast included: No". The line of `named` does not show the amenity, so it cannot contradict itself. The rep `card` keeps it, as in the paper.
+- **Not in git:** the code of PriceBench is MIT, but its data is "released for research use" and comes from booking sites. `build()` makes the same tables on each machine (2 MB).
+- **Checked without a model:** made-up answers pass the gate, and `FeatureBT` gives the made-up weights back. The published answers, fed in as if they were ours, come out as 100% agreement.
+- **Open:** a look at the prompts before a pilot. Nothing was launched.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`
