@@ -8,6 +8,26 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — Four newer models can be used: one of about 30B per provider (added, not run from this branch)
+
+Amir, in the questions doc: vary the provider and keep the size fixed. Zach puts Qwen4 and Muse-Glimmer first.
+
+| name | model | provider | how it answers without thinking | files | transformers |
+|---|---|---|---|---|---|
+| `qwen4-35` | Qwen4-35B-A3B | Alibaba | `reasoning_effort="off"` | 114 GB | 5.26 |
+| `muse-30` | Muse-Glimmer-1.5-30B | Meta | cannot be off: `"low"`, and the prompt goes on to ` to=user<\|message\|>`, after the private reasoning | 60 GB | 5.15 |
+| `gemma4-31` | gemma-4-31B-it | Google | `enable_thinking=False` | 63 GB | 5.5 |
+| `olmo3-32` | Olmo-3.1-32B-Instruct | Ai2 | this version never thinks | 129 GB (32-bit, loaded in 16) | 4.57 |
+
+- **The shared env cannot load `qwen4-35` and `muse-30`:** it had transformers 5.8.0 when last written down (11-13). The last column is the version in each
+  model's own files. They need a separate env, because the shared one must not change while jobs run, and `scripts/job.sh` activates the shared one.
+- **Muse writes today's date in its prompt.** It is fixed to 2026-12-28, so that runs of different days get the same prompt.
+- **`qwen4-35` has 35B parameters but uses 3B per token** (mixture of experts), so "the same size" is about the total.
+- Checked on CPU, with the real tokenizers and tiny random models: the scored token is the "1" / "2" right after the empty thinking part, in 1,440 prompts of five domains; the scores are the model's
+  own. The 24 older models get the same model ids and arguments, and the same chat text and scores in the two tokenizers tried.
+- **Not checked: the real weights through this code.** An earlier copy of it ran `qwen4-35` and `muse-30` on 1,200 laptop prompts on another cluster.
+- No plan names them yet, so nothing new is sent. To use them: `models=RECENT4` in the plan of a domain (`src/domains.py`).
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

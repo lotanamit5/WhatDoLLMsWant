@@ -42,8 +42,11 @@ SERVERS = {
     "plotinus1": dict(gpus=16, gpu_gb=24, cache_gb=400),
     "plotinus2": dict(gpus=16, gpu_gb=24, cache_gb=400),
 }
-CACHE_GB = {"qwen-72": 139, "olmo-32": 65, "gemma-27": 55}    # measured 2026-11-13; the rest: 2.1 GB per billion parameters
-SPEED = {"qwen-72": 7.0, "gemma-27": 14.8, "olmo-32": 13.3}   # prompts per second on heraclitus; the rest: a guess
+CACHE_GB = {"qwen-72": 139, "olmo-32": 65, "gemma-27": 55,    # measured 2026-11-13; the rest: 2.1 GB per billion parameters
+            "qwen4-35": 114, "muse-30": 60, "gemma4-31": 63, "olmo3-32": 129}    # the size of the files on Hugging Face
+GPU_GB = {"olmo3-32": 65}                  # its files are 32-bit and it is loaded in 16; the others: the same as CACHE_GB
+SPEED = {"qwen-72": 7.0, "gemma-27": 14.8, "olmo-32": 13.3,   # prompts per second on heraclitus; the rest: a guess
+         "qwen4-35": 8.0, "muse-30": 16.0}                    # these two: on one B200, another cluster
 SPEED_GUESS = 15.0
 
 
@@ -54,7 +57,7 @@ def cache_gb(model):
 
 def gpus_for(model, server):
     """Weights + a quarter for the activations, in whole GPUs. heraclitus: qwen-72 -> 2, gemma-27 and olmo-32 -> 1."""
-    return math.ceil(cache_gb(model) * 1.25 / SERVERS[server]["gpu_gb"])
+    return math.ceil(GPU_GB.get(model, cache_gb(model)) * 1.25 / SERVERS[server]["gpu_gb"])
 
 
 def minutes(model, prompts):
