@@ -164,12 +164,21 @@ def weights_figure(rpt):
     save(rpt, fig, "4_weights")
 
 
+def no_r2(ax):
+    """The R2 half of a figure, for a model that gave only text: its exact log-odds are not known (grum.metrics)."""
+    ax.axis("off")
+    ax.text(0.5, 0.5, "R²: not measured\n(text answers, the exact log-odds are not known)", ha="center", va="center", fontsize=9, color=INK2, transform=ax.transAxes)
+
+
 def learned_models_figure(rpt):
     """Stage 4 (Lotan, 12-24). Every model: bar = the mean of the contracts, a dot = one contract, diamond = no contract."""
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.9))
     _rng = np.random.default_rng(0)
     for ax, (m, title, base) in zip(axes, (("acc", "accuracy: the winner of a pair is predicted\n(the axis starts at 50% = a coin)", 0.5),
                                            ("r2", "R² of the log-odds\n(0 = no better than \"no preference\")", 0.0))):
+        if m == "r2" and rpt.TEXT:
+            no_r2(ax)
+            continue
         for k, line in enumerate(rpt.MODELS):
             g = rpt.FIT[rpt.FIT.line == line]
             v, v0 = g.loc[g.depth > 0, m], g.loc[g.contract == "none", m].iloc[0]
@@ -247,6 +256,9 @@ def fit_curve_figure(rpt):
            "GRUM, draws weighted 1 / (requirements + 1)": dict(color="#8e44ad", ls="--")}
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.9))
     for ax, (metric, ylabel) in zip(axes, (("r2", "R² on D, held-out pairs"), ("acc", "accuracy on D, held-out pairs"))):
+        if metric == "r2" and rpt.TEXT:
+            no_r2(ax)
+            continue
         for _l, _st in STY.items():
             _g = rpt.CURVE[rpt.CURVE.line == _l].groupby("n")[metric]
             ax.plot(_g.mean().index, _g.mean().values, marker="o", ms=4, label=_l, **_st)
@@ -258,7 +270,7 @@ def fit_curve_figure(rpt):
         ax.set_ylim(max(-0.2, _lo - 0.05) if metric == "r2" else max(0.45, _lo - 0.03), 1)
     axes[0].set_title("How well the models fit, as they get more examples")
     fig.tight_layout()
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8.5)
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8.5)
     save(rpt, fig, "6_fit_curve")
 
 
@@ -273,6 +285,9 @@ def small_to_large_figure(rpt):
     fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.4))
     for ax, (m, title, base) in zip(axes, (("acc", "accuracy: the winner of a pair is predicted (0.5 = a coin)", 0.5),
                                            ("r2", "R² of the log-odds (0 = no better than \"no preference\")", 0.0))):
+        if m == "r2" and rpt.TEXT:
+            no_r2(ax)
+            continue
         low = (T[m]["mean"] - T[m]["sem"].fillna(0)).min()
         lo = max(min(base, low) - 0.05, 0 if m == "acc" else -1)                 # a mean below the axis: a triangle on its edge
         for i, (line, st) in enumerate(sty.items()):

@@ -8,6 +8,18 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (3) — The classic fit is in the pipeline, for text answers only (branch `text-sampling`)
+
+Lotan's decision: closed models are fitted by the classic Bradley-Terry; exact logits keep the least squares. main was merged into the branch first (the new report, `reports/helpers/`).
+
+- **Collection: no change.** The counts were already in `scores.csv`.
+- **Fits:** `fit_counts` in `src/bt.py`, used by `FeatureBT` and by `grum.fit`. They choose it by themselves when the run has counts. Every learned model of the report goes through them.
+- **The prior:** 0.01 on the spread of the item utilities, chosen on 151 runs without qwen-0.5 and olmo-1, tested on the exact logits. Median R² of BT-lin / BT-full / GRUM: 1 answer .64 / .65 / .64, 10 answers .71 / .71 / .70. R² below 0: 0 of 151 for BT-lin at 1 answer (8 with almost no prior), 0 for BT-full (46). A weaker prior (.001) gives .71 at 1 answer but goes below 0 in up to 6 runs.
+- **Exact logits did not move:** three reports built again (olmo-32 on synthetic_laptops, qwen-32 on real_stocks, gemma-27 on synthetic_cars), 6,271 numbers, largest difference 4e-12.
+- **A report on text answers works:** olmo-32 on synthetic_laptops, 4 contracts. Its GRUM weights against the ones from the logits: r = .965 with 1 and with 1000 answers per prompt, 0.7 of their size. Direct compliance in the learned model with 1 answer .94-.98 (logits .98-1.00).
+- **Open: the numbers read from the data itself.** With 1 answer per prompt the measured compliance reads .72-.75 where the logits say .99, because a win rate made from a logit per prompt is at most 75%. The learned models do not have this. The report says it on its first lines; the definition is not changed.
+- Seen on the way, not from this change: the report stops on a set where some item was never measured (synthetic_cars, `axes_q1_b_b`, exact logits too).
+
 ## 2026-12-28 (2) — The classic fit works for the GRUM too (branch `text-sampling`)
 
 Lotan's question. The GRUM is the same regression with the columns (1, x) ⊗ Δz and one position bias per run, so it can be fitted on the 0/1 choices by logistic regression. A side script, **not** in `src/`; same answers and held-out pairs as our GRUM (`grum.fit`), tested on the exact D. Runs with 4 contracts: olmo-32 on synthetic_laptops, and 10 models on each of the two small sets (without qwen-0.5 and olmo-1).

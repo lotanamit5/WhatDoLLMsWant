@@ -177,7 +177,7 @@ Stages 1–4 exist as code, and the pilot launch passed on 2026-12-01 (section 1
 | `scripts/launch.py` | the plan minus what exists → the run manager |
 | `scripts/managers/newton.py` | the run manager: `launch(runs, mode)` |
 | `scripts/managers/diogenes.py` | the run manager of the lab workstation, the same function (12-23) |
-| `src/agent.py`, `TextAgent` | 12-23, POC on the branch `text-sampling`: a model that gives only text (a closed model). It asks a prompt n times and estimates the logits from the counts. A new closed model writes one method, `sample()`. `HFTextAgent` = an open model asked the same way, with the exact logits beside (`olmo-text-32`; `olmo-text-t2-32` = at temperature 2) |
+| `src/agent.py`, `TextAgent` | 12-23, POC on the branch `text-sampling`: a model that gives only text (a closed model). It asks a prompt n times and keeps the counts (`n_a`, `n_b`, `n_other`); `score_a`, `score_b` are the logits estimated from them. **Since 12-28 the models are fitted on the counts, not on these logits** (part 2, section 2); the collection did not change. 1 to 10 answers per prompt are enough for that fit; `n_samples` is still 1000, the test of the method. A new closed model writes one method, `sample()`. `HFTextAgent` = an open model asked the same way, with the exact logits beside (`olmo-text-32`; `olmo-text-t2-32` = at temperature 2) |
 | `scripts/job.sh` | the SLURM job the manager sends (environment, logs, model cache) → `scripts/run.py` |
 
 The domains defined, and their old runs as the new code reads them (all prompts rebuilt and compared):

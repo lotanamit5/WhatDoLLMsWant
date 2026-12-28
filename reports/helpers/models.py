@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from src import grum
+from src.bt import PRIOR
 from reports.helpers.common import MIN_LEVEL_ITEMS, num, sig
 
 
@@ -18,6 +19,8 @@ LINES = [("BT-full", "uniform", "BT-full (baseline)"), ("BT-lin", "uniform", "BT
 def two_stage(Z, tr):
     """The GRUM in two stages (Lotan, 12-20 (2)): a from the no-contract run alone, frozen; then B on the contracts."""
     a = grum.fit(Z, [tr["none"]])[0]
+    if tr["none"][3].ndim == 2:                          # text answers
+        return grum.fit_answers(Z, [t for cid, t in tr.items() if cid != "none"], base=a)[:2]
     q, K = Z.shape[1], len(tr["none"][0])
     G, h = np.zeros((K * q,) * 2), np.zeros(K * q)
     for cid, (x, i, j, y) in tr.items():
@@ -47,7 +50,7 @@ def learned(rpt, tr):
 # A level that fewer than MIN_LEVEL_ITEMS items have is never marked.
 def grum_parameters(rpt):
     """One row per (row of the GRUM, level): est, se, clear. A row = "none" (the base) or a requirement."""
-    a, B = grum.fit(rpt.Z, list(rpt.PAIRS.values()))
+    a, B, slot = grum.fit_answers(rpt.Z, list(rpt.PAIRS.values())) if rpt.TEXT else (*grum.fit(rpt.Z, list(rpt.PAIRS.values())), None)
     W, (K, q) = np.vstack([a, B]), B.shape
     _, zf, zl = grum.encode(rpt.ITEMS, rpt.data.features)
     lev, C = [], []
@@ -63,19 +66,28 @@ def grum_parameters(rpt):
             C += [-mean] + [np.eye(q)[k] - mean for k in ix]
     C = np.array(C)
     G, S, parts = np.zeros(((K + 1) * q,) * 2), np.zeros((rpt.NI, (K + 1) * q)), []
-    for x, i, j, y in rpt.PAIRS.values():
+    if rpt.TEXT:
+        Zc = np.unique(rpt.Z, axis=0)
+        G += np.kron(np.eye(K + 1), PRIOR * (Zc - Zc.mean(0)).T @ (Zc - Zc.mean(0)))
+    for r, (x, i, j, y) in enumerate(rpt.PAIRS.values()):
         x, dz = np.r_[1.0, x], rpt.Z[i] - rpt.Z[j]
-        e = np.einsum("k,nq->nkq", x, (y - dz @ (W.T @ x))[:, None] * dz).reshape(len(i), -1)
+        d, h = dz @ (W.T @ x), np.ones(len(i))
+        if rpt.TEXT:                                                          # the same, one Newton step: the error of the counts, and their weight
+            n1, n2, p1, p2 = y[:, 0] + y[:, 1], y[:, 2] + y[:, 3], sig(d + slot[r]), sig(d - slot[r])
+            err, h = y[:, 0] - n1 * p1 + y[:, 2] - n2 * p2, n1 * p1 * (1 - p1) + n2 * p2 * (1 - p2)
+        else:
+            err = y - d
+        e = np.einsum("k,nq->nkq", x, err[:, None] * dz).reshape(len(i), -1)
         np.add.at(S, i, e)
         np.add.at(S, j, e)
-        G += np.kron(np.outer(x, x), dz.T @ dz)
-        parts.append((x, i, j, dz))
+        G += np.kron(np.outer(x, x), (dz * h[:, None]).T @ dz)
+        parts.append((x, i, j, dz, h))
     move = np.zeros((rpt.NI, (K + 1) * len(C)))
     for n in range(rpt.NI):
         Gn = G + 1e-9 * np.trace(G) / len(G) * np.eye(len(G))
-        for x, i, j, dz in parts:
-            d = dz[(i == n) | (j == n)]
-            Gn -= np.kron(np.outer(x, x), d.T @ d)
+        for x, i, j, dz, h in parts:
+            m = (i == n) | (j == n)
+            Gn -= np.kron(np.outer(x, x), (dz[m] * h[m][:, None]).T @ dz[m])
         move[n] = -(np.linalg.solve(Gn, S[n]).reshape(K + 1, q) @ C.T).ravel()
     se = np.sqrt((rpt.NI - 1) / rpt.NI * ((move - move.mean(0)) ** 2).sum(0)).reshape(K + 1, -1)
     est = W @ C.T
@@ -89,14 +101,14 @@ def learning_curve(rpt):
     """Step: the fit, as it gets more examples (section 6). Slow, so it is kept in learning_curve.csv until the runs change."""
     rpt.HAS_CURVE = len(rpt.R) >= 2                      # a contract run: the GRUM has something to learn B from
     if rpt.HAS_CURVE:
-        _key = hashlib.md5("\n".join(sorted(c["folder"] for c in rpt.R.values()) + [str(CURVE_DRAWS), str(rpt.data.features)])
+        _key = hashlib.md5("\n".join(sorted(c["folder"] for c in rpt.R.values()) + [str(CURVE_DRAWS), str(rpt.data.features)] + ["classic"] * rpt.TEXT)
                            .encode()).hexdigest()[:12]
         _fn = f"{rpt.OUT}/learning_curve.csv"
         LC = pd.read_csv(_fn) if os.path.isfile(_fn) else None
         if LC is None or LC.runs.iloc[0] != _key:
             print(f"section 6: the learning curve of {len(rpt.R)} runs (slow; kept in {_fn})")
             LC = grum.learning_curve(grum.encode(rpt.ITEMS, rpt.data.features)[0], rpt.ITEMS, rpt.data.features,
-                                     {cid: dict(con=c["con"], D=c["D"], d=c["d"]) for cid, c in rpt.R.items()},
+                                     {cid: dict(con=c["con"], D=c["D"], d=c["d"], W=c["W"]) for cid, c in rpt.R.items()},
                                      draws=CURVE_DRAWS, log=lambda m: print(f"  {m}", flush=True)).assign(runs=_key)
             LC.to_csv(_fn, index=False)
         rpt.CURVE = pd.concat([LC[(LC.method == m) & (LC.policy == p)].assign(line=lab) for m, p, lab in LINES])
@@ -113,7 +125,7 @@ def learned_models(rpt):
     rpt.Z, rpt.REQS = grum.encode(rpt.ITEMS, rpt.data.features)[0], grum.requirements(c["con"] for c in rpt.R.values())
     TRAIN, TEST, rpt.PAIRS = {}, {}, {}
     for cid, c in rpt.R.items():
-        _i, _j, _y, _t = grum.pairs(c["D"], rpt.TEST_PAIRS)
+        _i, _j, _y, _t = grum.pairs(c["D"], rpt.TEST_PAIRS, c["W"])
         _x = grum.x_of(c["con"], rpt.REQS)
         TRAIN[cid], TEST[cid], rpt.PAIRS[cid] = (_x, _i[~_t], _j[~_t], _y[~_t]), (_i[_t], _j[_t], _y[_t]), (_x, _i, _j, _y)
 

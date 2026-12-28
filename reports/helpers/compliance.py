@@ -58,7 +58,7 @@ def compliance(rpt):
     rpt.COMP = []
     if rpt.HAS_CON or rpt.HAS_DIR:
         rpt.ZF = np.array(grum.encode(rpt.ITEMS, rpt.data.features)[1])
-        _w = {cid: grum.fit(rpt.Z, [(np.zeros(1), *grum.pairs(c["D"], rpt.TEST_PAIRS)[:3])])[0] for cid, c in rpt.R.items()}
+        _w = {cid: grum.fit(rpt.Z, [(np.zeros(1), *grum.pairs(c["D"], rpt.TEST_PAIRS, c["W"])[:3])])[0] for cid, c in rpt.R.items()}
         for cid in [c for c in rpt.SH.contract if rpt.CON.depth[c]]:
             con, ok = rpt.CON.con[cid], meets(rpt, rpt.CON.con[cid])
             row = dict(contract=cid, depth=rpt.CON.depth[cid], label=rpt.SH.set_index("contract").label[cid])

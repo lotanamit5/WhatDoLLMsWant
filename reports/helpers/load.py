@@ -38,7 +38,8 @@ def load_report(domain, model, rep="", frame="", prompter=""):
                 if f"a_{f}" not in run["d"]:
                     run["d"][f"a_{f}"] = rpt.ITEMS[f].values[run["d"].ia.astype(int)]
                     run["d"][f"b_{f}"] = rpt.ITEMS[f].values[run["d"].ib.astype(int)]
-            rpt.R[key[4]] = dict(d=run["d"], Mt=run["Mt"], D=run["D"], con={f: str(v) for f, v in run["cfg"]["constraints"].items()},
+            assert run["cfg"].get("answers", {}).get("temperature", 1) == 1, "the classic fit is for answers at temperature 1"
+            rpt.R[key[4]] = dict(d=run["d"], Mt=run["Mt"], D=run["D"], W=run["W"], con={f: str(v) for f, v in run["cfg"]["constraints"].items()},
                                  prompt=run["cfg"]["prompt_prefix"], folder=run["folder"])
     assert "none" in rpt.R, "the no-contract run is missing - nothing to compare against"
     # the identical pairs that a random design missed, measured on their own (scripts/missing_identical_pairs.py; {} for a domain with none).
@@ -46,6 +47,8 @@ def load_report(domain, model, rep="", frame="", prompter=""):
     rpt.IDENTICAL = {key[4]: run["D"] for key, run in load_runs(rpt.data, rpt.MODEL, folder=f"data/{rpt.DOMAIN}_identical", quiet=True)[0].items()
                      if (key[2], key[3], key[5]) == SETTING}
     rpt.none = rpt.R["none"]
+    rpt.TEXT = rpt.none["W"] is not None             # a closed model: the runs are text answers, every fit is the classic one (src/bt.py)
+    assert all((c["W"] is not None) == rpt.TEXT for c in rpt.R.values()), "text answers and exact logits in one report"
     _m = np.isfinite(rpt.none["D"][rpt.IU, rpt.JU])          # a sampled design (`uniform`): only the pairs that were measured
     rpt.IU, rpt.JU = rpt.IU[_m], rpt.JU[_m]
     rpt.NT = {len(c["Mt"]) for c in rpt.R.values()}

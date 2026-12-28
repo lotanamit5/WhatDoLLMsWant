@@ -215,7 +215,9 @@ def load_run(data, folder):
     """One run as margins. Items are named by their position in data.items(), whatever the run called them.
         d    scores.csv, with ia / ib = the position of the item in slot 1 / slot 2
         Mt   Mt[t, i, j] = score_a - score_b of template t with item i in slot 1 and item j in slot 2 (nan: not asked)
-        D    D[i, j] = the preference for i over j: the templates and the two orders averaged"""
+        D    D[i, j] = the preference for i over j: the templates and the two orders averaged
+        W    only a run of text answers (None = exact logits): W[i, j] = how many answers chose i and how many chose j, with
+             item i in slot 1 and item j in slot 2, all the templates together. What the classic fit gets (src/bt.py)"""
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     cfg = json.load(open(os.path.join(root, folder, "config.json")))
     d = pd.read_csv(os.path.join(root, folder, "scores.csv"))
@@ -233,7 +235,11 @@ def load_run(data, folder):
     k = d[known]
     Mt[k.template_idx.factorize()[0], k.ia.astype(int), k.ib.astype(int)] = (k.score_a - k.score_b).values
     M = Mt.mean(0)
-    return dict(folder=folder, cfg=cfg, d=d, Mt=Mt, D=(M - M.T) / 2)
+    W = None
+    if "n_a" in d:
+        W = np.zeros((n, n, 2))
+        np.add.at(W, (k.ia.astype(int), k.ib.astype(int)), k[["n_a", "n_b"]].values)
+    return dict(folder=folder, cfg=cfg, d=d, Mt=Mt, D=(M - M.T) / 2, W=W)
 
 
 def check_run(data, run):

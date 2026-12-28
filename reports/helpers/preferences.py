@@ -7,16 +7,21 @@ from src import grum
 from reports.helpers.common import dir_label, num, sig
 
 
+def scores(d):
+    """What the fit gets: the scores, and the counts of a run of text answers (then the fit is the classic one)."""
+    return ["score_a", "score_b"] + [c for c in ("n_a", "n_b") if c in d]
+
+
 def feat_fit(rpt, d):
     """BT-feat: FeatureBT on the features; a numeric feature gets one slope."""
     fs = [f for f in rpt.FEATS if f"a_{f}" in d]
-    return FeatureBT(r2_warn=None).fit(d[[f"{p}_{f}" for p in "ab" for f in fs] + ["score_a", "score_b"]], kinds=rpt.data.features)
+    return FeatureBT(r2_warn=None).fit(d[[f"{p}_{f}" for p in "ab" for f in fs] + scores(d)], kinds=rpt.data.features)
 
 
 def full_fit(d):
     """BT-full: FeatureBT on the item itself (its position in the item table)."""
     return FeatureBT(r2_warn=None).fit(pd.DataFrame(dict(a_item=d.ia.astype(int).astype(str), b_item=d.ib.astype(int).astype(str),
-                                                         score_a=d.score_a, score_b=d.score_b)))
+                                                         **{c: d[c] for c in scores(d)})))
 
 
 def full_scores(rpt, full):

@@ -372,6 +372,16 @@ the model for every pair. Nothing is hidden, so it is ordinary least squares.
 
 ---
 
+### 3.2 A closed model: the same model, fitted on the choices (2026-12-28)
+
+A closed model gives text, so $y$ is not known; we only see how often each option was chosen. The model is the same, and is fitted by maximum
+likelihood, as the classic Bradley-Terry:
+
+$$P(\text{option 1}) \;=\; \sigma\bigl(\gamma_i + (a + B^\top x_i)^{\top} \Delta z\bigr)$$
+
+A requirement that decides every choice would get an infinite weight (section 10), so there is a weak prior on the spread of the item
+utilities: minus $\tfrac{0.01}{2}\sum_{\text{items}} (u - \bar u)^2$ for $a$ and for every row of $B$. Code: `fit_answers` in `src/grum.py`.
+
 ## 4. Two choices that make the model work
 
 ### 4.1 "No constraint" is a zero, not a category

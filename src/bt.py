@@ -23,12 +23,47 @@ fitted by OLS on the margins. Two things about the result are easy to get wrong:
    after PMI was turned off (2026-08-12), C is 0 and the two coincide.
 
 Full notation and a worked synthetic example: Notebooks/explainer_metrics.ipynb.
+
+Two fits, one per kind of data (Lotan, 2026-12-28):
+- exact logits (every open model): the least squares above, on score_a - score_b.
+- text answers (a closed model; the rows have the counts n_a, n_b): the CLASSIC Bradley-Terry, maximum likelihood on the
+  choices themselves, P(a) = sigmoid(beta0 + sum_f [...]). Not least squares on the estimated logits: a logit made from a few
+  answers to one question has a ceiling, and the size of the weights is lost (R2 .10 against .60 from one answer).
 """
 import warnings
 
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+
+
+PRIOR = 0.01
+
+
+def fit_counts(X, won, lost, spread, offset=0.0):
+    """The classic fit: b that maximises the likelihood of `won` and `lost` (answers for and against, per row of X) under
+    P(won) = sigmoid(offset + X b), minus PRIOR / 2 x b' spread b.
+    spread = Zc' Zc, Zc = the design of the items, centred: then the second part is the sum over the items of (u - mean u)^2, the
+    same whatever level is dropped. It is a weak prior (an item is off the mean by 10 log-odds or so): without it a feature that
+    decides every choice gets an infinite weight."""
+    n, b, last = won + lost, np.zeros(X.shape[1]), -np.inf
+
+    def gain(b):
+        eta = offset + X @ b
+        return (won * eta - n * np.logaddexp(0, eta)).sum() - PRIOR / 2 * b @ spread @ b
+
+    for _ in range(200):
+        p = 1 / (1 + np.exp(-np.clip(offset + X @ b, -500, 500)))
+        H = (X * (n * p * (1 - p))[:, None]).T @ X + PRIOR * spread
+        H += 1e-9 * max(np.trace(H) / len(b), 1e-9) * np.eye(len(b))
+        step, t = np.linalg.solve(H, X.T @ (won - n * p) - PRIOR * spread @ b), 1.0
+        while (now := gain(b + t * step)) < last - 1e-9 and t > 1e-6:
+            t /= 2
+        b = b + t * step
+        if abs(now - last) < 1e-10 * (abs(now) + 1):
+            return b
+        last = now
+    raise RuntimeError("fit_counts did not converge")
 
 
 class FeatureBT:
@@ -79,7 +114,9 @@ class FeatureBT:
         fitted with ONE weight, a slope: the value (its log for "log") is standardised over the rows, so the slope
         reads "per one standard deviation" and slopes of different features can be compared. A missing value - and,
         for "log", a value of 0 or less - sits at the mean and gets a weight of its own (`missing_`). Every other
-        feature is categories, as before."""
+        feature is categories, as before.
+        A df with the columns n_a and n_b (text answers) gets the classic fit; score_a and score_b are then not used, and
+        r2_, resid_sd_ and pvalues_ are nan (they belong to least squares)."""
         n = len(df)
         Y = (df[score_a_col] - df[score_b_col]).values
 
@@ -113,16 +150,23 @@ class FeatureBT:
         dummies = pd.concat([dummies, slopes], axis=1)
         X = sm.add_constant(dummies.iloc[:n].values - dummies.iloc[n:].values)
 
-        self.result_ = sm.OLS(Y, X).fit()
-        self.beta0_ = self.result_.params[0]
+        if {"n_a", "n_b"} <= set(df.columns):
+            Zc = np.unique(dummies.values, axis=0)
+            Zc = np.c_[np.zeros(len(Zc)), Zc - Zc.mean(0)]                      # no prior on the intercept
+            params, pvalues = fit_counts(X, df.n_a.values.astype(float), df.n_b.values.astype(float), Zc.T @ Zc), np.full(X.shape[1], np.nan)
+            self.result_, self.r2_, self.resid_sd_ = None, np.nan, np.nan
+        else:
+            self.result_ = sm.OLS(Y, X).fit()
+            params, pvalues = self.result_.params, self.result_.pvalues
+            self.r2_ = self.result_.rsquared
+            self.resid_sd_ = float(np.std(self.result_.resid))
+        self.beta0_ = params[0]
         self.gamma_ = self.beta0_ + self.pmi_c
-        self.r2_ = self.result_.rsquared
-        self.resid_sd_ = float(np.std(self.result_.resid))
         self.n_obs_ = n
 
         names = dummies.columns.tolist()
-        raw = dict(zip(names, self.result_.params[1:]))
-        self.pvalues_ = dict(zip(names, self.result_.pvalues[1:]))
+        raw = dict(zip(names, params[1:]))
+        self.pvalues_ = dict(zip(names, pvalues[1:]))
 
         self.slopes_ = {f: raw[f"{f}_slope"] for f in self.numbers_}
         self.missing_ = {f: raw[f"{f}_missing"] for f in self.numbers_ if f"{f}_missing" in raw}

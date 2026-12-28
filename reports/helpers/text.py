@@ -81,6 +81,10 @@ def dataset(rpt):
                    + f" per run, each in both orders × {rpt.NT} question template{'s' if rpt.NT > 1 else ''}",
                    f"- **Runs:** {len(rpt.R)}: no contract" + (f" + {_nr} contract{'s' if _nr > 1 else ''} (up to {rpt.CON.depth.max()} "
                    f"requirements)" if _nr else "") + f"; {sum(len(c['d']) for c in rpt.R.values()):,} prompts in all"]
+    if rpt.TEXT:
+        _k = np.mean([c["W"].sum() / len(c["d"]) for c in rpt.R.values()])
+        rpt.DATASET.append(f"- **Answers:** text, {_k:.3g} clear answers per prompt; every model is fitted on the choices themselves (classic Bradley-Terry), so there is no R². "
+                           f"The numbers read from the data itself (win rates, full sharpness, \"in the data\") cannot be above {(2 * _k + 1) / (2 * _k + 2):.2f}: with few answers trust the learned models")
 
 
 def head(rpt):
