@@ -8,6 +8,41 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (2) — Real written answers: the choice matches the probabilities, but "Neither" is hidden
+
+The first runs with `--samples 20`: `office_chairs`, `three_questions`, the same 200 pairs (1,200 prompts per contract), no contract and two contracts. Collected on another cluster (AIRCC); the runs are not in `data/`.
+
+**How often an answer refuses** ("Neither", "None ..."), on the pairs where no chair meets the contract:
+
+| | qwen-7 | qwen-32 | qwen-72 | olmo-32 (OLMo 2) | Olmo-3.1-32B | gemma-4-31B |
+|---|---|---|---|---|---|---|
+| armrests=fixed (36 of 200 pairs) | 0.2% | 42.7% | 53.6% | 0.2% | 30.2% | 63.0% |
+| upholstery=velvet (144 of 200 pairs) | 0.4% | 90.5% | 71.9% | 0.01% | 50.5% | 98.1% |
+
+Where one or both chairs meet the contract: 0.0% in all six. With no contract: 0%, only Olmo-3.1 has 0.12%.
+
+**Same winner as the probabilities / tied pairs.** The first number leaves the tied pairs out (the answers name no winner there):
+
+| | qwen-7 | qwen-32 | qwen-72 | olmo-32 (OLMo 2) | Olmo-3.1-32B | gemma-4-31B |
+|---|---|---|---|---|---|---|
+| no contract | 93.8% / 3.0% | 98.4% / 6.0% | 100% / 1.0% | 97.5% / 0% | 99.0% / 0.5% | 99.0% / 1.0% |
+| armrests=fixed | 100% / 22.5% | 97.8% / 10.0% | 98.2% / 15.0% | 99.0% / 3.0% | 98.5% / 0% | 99.4% / 14.5% |
+| upholstery=velvet | 97.4% / 5.0% | 97.7% / 36.0% | 92.5% / 6.5% | 95.0% / 0.5% | 97.0% / 0% | 100% / 57.0% |
+
+- **When an answer names an option, it mostly agrees with the probabilities:** the same winner in 92.5% to 100% of the pairs that are not tied. Up to 57% are tied (gemma-4, velvet).
+- **The probabilities hide the refusals.** We score after the words "Option " are given, so a prompt that the model would refuse still gets a winner.
+- **Models refuse only when neither item meets the contract**, where "Neither" is a reasonable answer to "I prefer ...". qwen-32 and qwen-72, two models of our reports, do it often; qwen-7 and OLMo 2 almost never.
+- **What it can touch in the reports of qwen-32 and qwen-72, under a contract.** The list is traced in the code of the report (`reports/helpers/`); how much the numbers move is not measured. The refusals were
+  measured on `office_chairs` with two single contracts; for other domains and longer contracts they are an inference.
+  - Directly, because they use the pairs where neither item meets the contract: external consistency, sharpness, template agreement and template noise, PC and |PF|, all the triad conditions, pairs-contradictions, the held-out accuracy and R².
+  - Indirectly, through a fit on every pair: the weights, the GRUM, full and direct compliance (BT-lin), and internal consistency in the figure (BT-full).
+  - Not: the runs with no contract, internal consistency from the data, and the hardest rival where it comes from the data.
+- **Option 1 under velvet, qwen-72:** no difference on the same prompts. Where the model writes at least one choice (779 of 1,200 prompts), option 1 gets 44.2% of the written choices (mean per prompt) and 44.4% by the probabilities. The columns of `scripts/sampled_answers.py` show 46% and 56%, because they cover all prompts and `slot1` counts a fully refused prompt as 50%.
+- **`p_gap` has the same problem:** it also counts a fully refused prompt as 50%, so where refusals are common it is not a clean measure of disagreement (0.185 for qwen-32 under velvet). The script is not changed yet.
+- **Limits:** one domain, two contracts, gemma-3 not run. Refusals are found by simple text matching: "Neither, but if I must choose, Option 2" counts as a refusal (about 760 of the 14,738 refusals
+  of qwen-72 name an option in this way), and "None match. However, ... Option 2" counts as a choice.
+- **Open (Zach, Lotan):** whether "neither" becomes an outcome of its own.
+
 ## 2026-12-28 — Written answers as an option, for closed models later
 
 Closed models may give no probabilities, so we would count written answers. A run can now also let the model write its answer n times per prompt (`--samples n`, always with `--out`), next to the probabilities it

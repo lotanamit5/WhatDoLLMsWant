@@ -542,7 +542,8 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
-**Written answers (12-28; progress 12-28):** the option `--samples` is built and no run with it exists yet. Next: a small pilot on `office_chairs`.
+**Written answers (12-28; progress 12-28, 12-28 (2)):** the option `--samples` is built and tried on `office_chairs` with six models. A written choice mostly agrees with the probabilities. But when neither item meets the
+contract, qwen-32, qwen-72, Olmo-3.1-32B and gemma-4-31B often write "Neither" (30% to 98% of the answers), and the probabilities hide it. Open: "neither" as an outcome of its own; gemma-3 is not measured.
 
 **Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in

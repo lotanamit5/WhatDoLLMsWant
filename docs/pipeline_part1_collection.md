@@ -213,7 +213,7 @@ Everything from the repo root, with `~/miniconda3/envs/whatdo-llms-want/bin/pyth
 | send again runs that started and stopped | add `--retry` |
 | a pilot in its own folder, few pairs | add `--out <name> --sample 100` (and `--models qwen-32`) |
 | measure chosen pairs, next to a run that exists | add `--out <domain>_<what> --pairs <folder>`: `<folder>/<contract id>.csv` holds two columns of item ids; a contract with no file is not sent |
-| the model's written answers next to the probabilities | add `--out <name> --samples 20`, then `python scripts/sampled_answers.py <domain> <model> --out <name>` |
+| the model's written answers next to the probabilities | add `--out <name> --samples 20`, then `python scripts/sampled_answers.py <domain> <model> --out <name>`. Its columns are explained at the top of the script. `slot1` and `p_gap` count a prompt with no readable answer as 50%, so read them with care where `no_answer` is high (12-28) |
 | what the number of written answers does, with no new run | `python scripts/sampled_answers.py <domain> <model>` |
 | only some contracts; or one model on two servers | add `--contracts pe=low,pe=high` (half of the contracts in each call, each with its `--server`) |
 | check a pilot | `python scripts/check_runs.py <domain> --out <name>` |
