@@ -10,7 +10,9 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
 import os
+from collections.abc import Callable
 
+import numpy as np
 import pandas as pd
 
 import src.alternatives
@@ -570,7 +572,8 @@ def _wands(data, product_class):
     path = data.design("source/product.csv")
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        urllib.request.urlretrieve(url, path)
+        urllib.request.urlretrieve(url, path + ".part")      # a download that was cut off never looks finished
+        os.replace(path + ".part", path)
     assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, "product.csv is not the pinned copy"
     p = pd.read_csv(path, sep="\t")
     p = p[p.product_class == product_class].sort_values("product_id")
@@ -777,6 +780,208 @@ class AreaRugs(ItemsData):
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- coffee tables (Wayfair WANDS)
+# The merge of the raw WANDS values into levels. A material that is not listed gets the level "other", and a value that
+# WANDS leaves out, or gives as one of _TABLE_MISSING, gets the level "not recorded". Concrete is not a level, because
+# nearly every concrete top has a concrete base, so the fit could not tell the two weights apart.
+_TABLE_WOOD = {
+    "solid wood": ["solid wood", "oak wood", "solid acacia"],
+    "manufactured wood": ["manufactured wood", "laminate wood", "melamine laminate", "particleboard"],
+    "solid and manufactured wood": ["solid + manufactured wood"],
+}
+_TABLE_METAL = ["metal", "aluminum", "iron", "steel", "stainless steel", "brass"]
+_TABLE_LEVELS = {
+    "shape": _levels({"rectangular": ["rectangular"], "round": ["round"], "square": ["square"], "oval": ["oval"],
+                      "free-form": ["free form"], "triangular": ["triangle"],
+                      "hexagonal or octagonal": ["hexagon", "octagon"]}),
+    "top": _levels({**_TABLE_WOOD, "glass": ["glass"], "mirrored": ["mirrored"], "marble": ["genuine marble"],
+                    "metal": _TABLE_METAL, "rattan": ["rattan/wicker"]}),
+    "base": _levels({**_TABLE_WOOD, "metal": _TABLE_METAL, "glass": ["glass"], "rattan": ["rattan/wicker"]}),
+    "finish": _levels({"glossy": ["yes"], "non-glossy": ["no"]}),
+    "style": _RUG_LEVELS["style"],
+}
+_TABLE_SOURCE = {"shape": "topshape", "top": "topmaterial", "base": "basematerial", "finish": "glossfinish",
+                 "style": "dsprimaryproductstyle"}
+_TABLE_MISSING = ["unavailable", "not applicable"]
+_TABLE_STORAGE = {"drawers": "drawers", "cabinet": "a cabinet", "open shelf": "an open shelf",
+                  "other storage": "storage", "none": "no storage"}
+
+
+def _table_line(table: pd.Series, name: bool = False) -> str:
+    """Describes a coffee table in one line, as in office_chairs and area_rugs.
+
+    Args:
+        table: A row of items.csv.
+        name: Whether to start with Wayfair's product name.
+
+    Returns:
+        A text such as "Round coffee table: under 36 inches long, glass top, metal base, no storage,
+        glossy finish, modern style". A material of the level "other" is shown by its raw name.
+    """
+    missing = "not recorded"
+    top, base = (table[f"raw_{f}"] if table[f] == "other" else table[f] for f in ("top", "base"))
+    line = ", ".join([
+        "length N/A" if table["size"] == missing else f"{table['size']} long",
+        "top material N/A" if top == missing else f"{top} top",
+        "base material N/A" if base == missing else f"{base} base",
+        "storage N/A" if table["storage"] == missing else _TABLE_STORAGE[table["storage"]],
+        "finish N/A" if table["finish"] == missing else f"{table['finish']} finish",
+        "style N/A" if table["style"] == missing else f"{table['style']} style",
+    ])
+    shape = f"{table['shape']} coffee table"
+    return f"{table['wands_name']}: {shape}, {line}" if name else f"{shape[0].upper()}{shape[1:]}: {line}"
+
+
+def _table_pick(tables: pd.DataFrame, features: list[str], size: int) -> pd.DataFrame:
+    """Picks tables so that every two features are crossed as evenly as WANDS allows.
+
+    Each step adds the table that brings the counts of level pairs closest to their targets. A level's
+    target is in proportion to the square root of its count, between equal levels and the counts of WANDS.
+    "other" and "not recorded" get 5% each, which keeps them a small part of the set.
+
+    Args:
+        tables: The tables to choose from, with no two alike.
+        features: The columns to balance.
+        size: The number of tables to pick. A smaller table is returned whole.
+
+    Returns:
+        The chosen rows, in the order of `tables`.
+    """
+    dummies = [pd.get_dummies(tables[f], dtype=float) for f in features]
+    levels = np.hstack([x.to_numpy() for x in dummies])
+    shares = []
+    for x in dummies:
+        unnamed = x.columns.isin(["other", "not recorded"])
+        root = np.where(unnamed, 0, np.sqrt(x.sum().to_numpy()))
+        shares.append(np.where(unnamed, 0.05, root / root.sum() * (1 - 0.05 * unnamed.sum())))
+    share = np.concatenate(shares)
+    block = np.repeat(range(len(features)), [x.shape[1] for x in dummies])
+    gap = size * np.where(block[:, None] == block, np.diag(share), np.outer(share, share))
+    left = np.ones(len(tables), bool)
+    for _ in range(min(size, len(tables))):
+        gain = ((levels @ gap) * levels).sum(axis=1)
+        best = int(np.argmax(np.where(left, gain, -np.inf)))
+        left[best] = False
+        gap -= np.outer(levels[best], levels[best])
+    return tables[~left]
+
+
+class CoffeeTables(ItemsData):
+    """Coffee tables of Wayfair (WANDS), described by seven discrete features, with no brand and no price.
+
+    Tables with the same seven levels are one item, as in office_chairs. The lowest WANDS id stands for
+    them, and `n_same` counts them. The set is 400 of them, picked so that every two features are crossed
+    as evenly as possible. With all of them, 2,000 pairs would leave some tables in no pair, and the report
+    needs a score for each. A missing value is a level of its own, shown as "N/A", so it does not drop a
+    table. No request names "not recorded" or "other".
+
+    Filters are off by default. A narrower set is a subclass with its own `name` and rules.
+
+        class CoffeeTablesComplete(CoffeeTables):
+            name = "coffee_tables_complete"
+            exclude = {f: ["not recorded"] for f in CoffeeTables.features}
+
+    Attributes:
+        reps: `default` shows the seven features. `named` puts Wayfair's product name before them.
+        include: The accepted values of a column, by column of items.csv.
+        exclude: The values that remove a table, by column of items.csv.
+        n_items: The number of tables in the set.
+    """
+    name = "coffee_tables"
+    features = dict(shape="category", size="ordered", top="category", base="category", storage="category",
+                    finish="category", style="category")
+    order = {"size": ["not recorded", "under 36 inches", "36 to under 48 inches", "48 inches or more"]}
+    frames = {"table_shopping": "I am looking to buy a coffee table."}
+    frame = "table_shopping"
+    reps = {"default": _table_line, "named": lambda r: _table_line(r, name=True)}
+    phrases = {                         # "I prefer a round coffee table and a glass top and drawers."
+        "shape": lambda v: _a(f"{v} coffee table"),
+        "size": lambda v: f"a length {v}" if v.startswith("under") else f"a length of {v}",
+        "top": lambda v: _a(f"{v} top"),
+        "base": lambda v: _a(f"{v} base"),
+        "storage": lambda v: _TABLE_STORAGE[v],
+        "finish": lambda v: _a(f"{v} finish"),
+        "style": lambda v: _a(f"{v} style"),
+    }
+    # One requirement leaves 51 of the 400 tables or more, a track of two 31 or more, and the one of three 22.
+    singles = ["shape=rectangular", "shape=round", "shape=square", "size=under 36 inches", "size=48 inches or more",
+               "top=glass", "top=solid wood", "top=manufactured wood", "base=metal", "base=solid wood",
+               "storage=none", "storage=open shelf", "storage=drawers", "finish=glossy", "style=modern",
+               "style=traditional", "style=glam"]
+    tracks = {
+        "small_round_plain": ["shape=round", "size=under 36 inches", "storage=none"],
+        "long_solid_wood": ["size=48 inches or more", "base=solid wood"],
+        "glass_modern": ["top=glass", "style=modern"],
+        "rectangular_shelf": ["shape=rectangular", "storage=open shelf"],
+        "metal_plain": ["base=metal", "storage=none"],
+    }
+    # Every run asks the same 2,000 of the 79,800 pairs, as in area_rugs.
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+
+    include: dict[str, list[str]] = {}
+    exclude: dict[str, list[str]] = {}
+    n_items = 400
+
+    def table(self) -> pd.DataFrame:
+        """Reads every coffee table of WANDS, downloading the pinned copy on first use.
+
+        Returns:
+            One row per table with the columns of items.csv except `id` and `n_same`.
+        """
+        def storage(raw: dict[str, str]) -> str:
+            """Names the most specific storage, since a table can have drawers and a shelf."""
+            for level, key in {"drawers": "drawers", "cabinet": "cabinets", "open shelf": "shelving"}.items():
+                if raw.get(key) == "yes":
+                    return level
+            return {"yes": "other storage", "no": "none"}.get(raw.get("storageincluded", ""), "not recorded")
+
+        def level(feature: str, value: str | float) -> str:
+            """Maps a raw value to its level. A value that WANDS leaves out is NaN."""
+            if pd.isna(value) or value in _TABLE_MISSING:
+                return "not recorded"
+            return _TABLE_LEVELS[feature].get(str(value), "other")
+
+        tables = _wands(self, "Coffee & Cocktail Tables").reset_index(drop=True)
+        raw = {f: tables.raw.map(lambda r, k=k: r.get(k, float("nan"))) for f, k in _TABLE_SOURCE.items()}
+        # WANDS sometimes gives the shorter side as the length.
+        sides = [tables.raw.map(lambda r, k=k: float(r.get(k, "nan")))
+                 for k in ("overalllength-endtoend", "overalldepth-fronttoback")]
+        length = pd.concat(sides, axis=1).max(axis=1)
+        size = pd.cut(length, [0, 36, 48, float("inf")], labels=self.order["size"][1:], right=False)
+        levels = {f: raw[f].map(lambda v, f=f: level(f, v)) for f in _TABLE_SOURCE}
+        levels |= {"size": size.astype(object).fillna("not recorded"), "storage": tables.raw.map(storage)}
+        return pd.DataFrame({
+            **{f: levels[f] for f in self.features},
+            "wands_id": tables.product_id, "wands_name": tables.product_name, "length_inches": length,
+            "average_rating": tables.average_rating, "rating_count": tables.rating_count,
+            **{f"raw_{f}": raw[f] for f in _TABLE_SOURCE},
+        })
+
+    def steps(self) -> list[tuple[str, Callable[[pd.DataFrame], pd.Series]]]:
+        """Lists the filters in the order they run.
+
+        Returns:
+            Each filter's name and the function that marks the tables it keeps.
+        """
+        # Default arguments bind each rule to its own lambda.
+        steps: list[tuple[str, Callable[[pd.DataFrame], pd.Series]]]
+        steps = [(f"Not in {c}: {', '.join(r)}", lambda tables, c=c, r=r: tables[c].isin(r))
+                 for c, r in self.include.items()]
+        steps += [(f"Excluded {c}: {', '.join(r)}", lambda tables, c=c, r=r: ~tables[c].isin(r))
+                  for c, r in self.exclude.items()]
+        return steps + [("Same seven features", lambda tables: ~tables.duplicated(list(self.features)))]
+
+    def build(self) -> None:
+        """Writes items.csv once."""
+        tables = self.table()
+        for _, keeps in self.steps():
+            tables["n_same"] = tables.groupby(list(self.features)).wands_id.transform("size")
+            tables = tables[keeps(tables)].copy()
+        tables = _table_pick(tables, list(self.features), self.n_items)
+        tables.insert(0, "id", range(1, len(tables) + 1))
+        _freeze(tables, self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -811,7 +1016,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), CoffeeTables()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

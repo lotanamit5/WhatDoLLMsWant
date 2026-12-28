@@ -542,6 +542,9 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
+**`coffee_tables`: built, not run (12-28)** (progress 12-28). The plan is 96 runs: 4 models x 24 contracts, 2,000 of 79,800 pairs.
+First a pilot (`--out coffee_tables_pilot --sample 50`). Open for Nir: is a shopping domain with no price and no brand good enough.
+
 **Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
 `create_slurms.py`": that file is deleted, and those batches are not written anywhere any more.

@@ -8,6 +8,28 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — A new domain, `coffee_tables` (Zach): 400 coffee tables of Wayfair. Built, not run
+
+The third domain from WANDS, after the chairs and the rugs, in the same format. Class `CoffeeTables` in `src/domains.py`; the code was drafted with Claude. **WANDS has no price and no brand, and none is made up.**
+
+| step | tables |
+|---|---|
+| class "Coffee & Cocktail Tables" | 1,085 |
+| the same seven levels as another table: one item | 806 left |
+| picked so that every two features are crossed as evenly as possible | **400** |
+
+- **Seven features:** shape (7 levels), length (3), top material (8 + other), base material (6 + other), storage (5), gloss (2), style (8, Wayfair's label, the same merge as the rugs). The length is the longer side.
+- **A missing value is a level, shown as N/A** (Zach). Style is missing for 323 of the 1,085, and for 59 of the 400. No contract names a missing value.
+- **Why 400 and not all 806:** with 2,000 pairs some of the 806 are in no pair, and the report stops there (it needs a score per item). In the 400 every table is asked.
+- **Room after a requirement (Nir's point):** one leaves 51 to 206 tables (median 88), two leave 19 (median over all pairs of the 17 requirements). The two-step contracts of the plan leave 31 to 55, the one of three steps 22.
+  Pairs where both tables meet the contract, of the 2,000: 29 to 509 for one requirement, 7 to 31 for two.
+- **Concrete is not a level:** nearly every concrete top has a concrete base, so the fit cannot tell the two weights apart. It is in `other`; the line still says "concrete top".
+- **Still tied:** top with base (Cramer's V 0.41). Every other two features: 0.26 or less.
+- **Filters are off by default.** `include` / `exclude` in a subclass. Without any table that has a missing value 698 are left, 507 after merging the same ones.
+- `_wands()` now downloads to a `.part` file and renames it at the end, so a cut download is never read as a complete one. The tables of chairs and rugs it builds are still identical to the frozen ones.
+- **Checked without a model:** 24 runs with made-up answers pass the gate, `FeatureBT` gives the weights back (r = 1.00, largest error 0.01), and the report is made.
+- **Open:** is a domain with no price and no brand good enough (Nir); a look at the prompts before a pilot.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`
