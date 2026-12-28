@@ -8,6 +8,24 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — The classic Bradley-Terry on the text answers (branch `text-sampling`)
+
+Lotan's question: classic BT is fitted on the binary choices themselves (maximum likelihood = logistic regression). We turn the counts into a logit per question and fit least squares. Is it the same? A side script, the fit is **not** in `src/`: same answers, same design matrix, same held-out pairs, tested on the exact logits. 151 runs without qwen-0.5 and olmo-1; the table is the 6 big sets (48 runs), medians.
+
+| answers per question | R², ours | R², classic | accuracy, ours | accuracy, classic |
+|---|---|---|---|---|
+| 1 | .10 | .60 | .897 | .892 |
+| 10 | .27 | .65 | .901 | .891 |
+| 50 | .38 | .67 | .898 | .891 |
+| 1000 | .56 | .67 | .898 | .892 |
+
+- **The winner is the same** (the two agree on 96–98% of the test pairs). **The size is not:** classic gets most of its R² from one answer per question, because it never makes a logit for a single question, so it has no ceiling of log(2n+1).
+- **This corrects 12-24 (2):** "the loss of R² is the counting" is true for our fit only. The information is in the answers; the step "a logit per question" loses it.
+- **If BT were exactly true** (simulated from the weights of one run, as a check of the two fits) both reach the truth; classic has R² .995 from one answer, ours .56.
+- **It does not reach the logits:** also with the exact probabilities (no sampling) classic has a median R² of .70 (no contract) against .86. BT is not exactly true, and classic gives little weight to the pairs with an almost certain winner, so its sizes are about 1.6 times too small. R² is also what least squares optimises.
+- **It can explode:** when a feature decides (almost) every choice its weight runs to infinity. With one answer R² is below 0 in 18 of 151 runs, 12 of them in the two small sets (200 pairs).
+- **Not checked:** the budget figure of R² (12-24 (4), (7)) with the classic fit. Its advice "few questions, many answers" probably does not hold there.
+
 ## 2026-12-25 — All the text runs are complete, qwen-72 is in every domain (branch `text-sampling`)
 
 175 of 175 runs. The last ones (qwen-72: books fantasy=yes, the small cars, real_laptops_54) match the stored logit runs (r ≥ .9995, same winner in 98-100% of the prompts). The notebook was run again; 57 lines (domain × model) without qwen-0.5 and olmo-1.

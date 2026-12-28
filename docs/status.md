@@ -19,7 +19,8 @@
   the contract (with a contract: qwen-32 33%, gemma-27 26%, qwen-72 20% of the answers; olmo-32 almost never). The loss of R² is the counting, not the model (12-24 (2)). With a fixed budget, one answer to every question gives the
   accuracy of the logits; many answers to few questions give R² but lose 3-4 points (12-24 (4), (7)).
   Exception: gemma-27 on the cars stays 3.3 points under the logits at any budget; it answers with the brand, and the brand then weighs more (12-24 (7)). All 175 text runs are complete (12-25). **Open:** how to read a refusal, the parser error of "Neither, ... a ...".
-  Next: a closed model. Open for Lotan: a fit on the counts, for the size.
+  Next: a closed model. **Classic BT on the counts (12-28):** same winners, and R² .60 against .10 from one answer per question (.67 at most; the exact logits .86);
+  so the loss of R² above is of our fit, not of the text. Open for Lotan: use it for closed models (it is not in `src/`).
 - **Part 2 — data → a report** (metrics, preference models, the report): **started 2026-12-02.** Lotan's list of
   13 issues is closed. `scripts/report.py` reads the domain and the runs through the pipeline, and its first part,
   the base preferences (no contract), is made for every domain; the first ones are the four models on `real_stocks`.
