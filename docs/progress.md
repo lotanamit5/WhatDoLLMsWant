@@ -8,6 +8,22 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (5) — When to stop asking: a rule per question saves answers for one pair but harms the weights; a rule for the whole run works (branch `text-sampling`)
+
+Steps 3 and 4 of the plan, and one more: a stopping rule for a run. Real stored answers in a random order, no GPU. `Notebooks/how_many_answers.ipynb`, part 2.
+
+- **The winner of one question** (stop at a posterior chance of 95%, at most 200 answers): 4-18 answers on average, and a fixed number needs 4 to 22 times more for the same share of wrong winners (no contract, 9 runs). Olmo-32 on the synthetic laptops: 11 answers, 1.4% wrong; a fixed 11 gives about 4%. The 95% is not a guarantee for close questions: under p = .7 the wrong winners are 10-13% (the always-valid version 5.5-7.6%, for about 2.5 times the answers).
+- **A pair** (both orders, templates in turn, counts pooled): the same rule needs 21-45 answers, where a fixed number needs 100-200 for the same error (olmo-32, qwen-72). With position bias the pooled share sits near 1/2, so a cap is needed.
+- **The logit** (stop when both options were seen r times): the error becomes the same for close and for sure questions (.51 and .52 at r = 5), but no answers are saved: 106 on average for .52, where a fixed 100 gives .45.
+- **The weights: do not stop question by question.** Same 3,000 answers: the error is about 3 times that of one answer per question (median of 9 runs: no contract 3.1, one contract 3.0), and R² falls by up to .15. Reason: close questions get more answers, and the fit moves to the Bradley-Terry that is best for them. Weighting each question by 1 does not repair it (3.4 / 2.6).
+- **The whole run: works.** One answer per question in a random order; after each step the run estimates its own share of wrong pairs, mean Phi(-|u|/se), se from the sandwich. Stop at 5%: the true share is 4.5% on average (90% of the runs under 6.5%), 151 runs, 10 sets, 10 models. "True" = against the same model on all 1,000 answers. Answers needed: median 182 (synthetic laptops) to 1,103 (books), rugs 7,850; about 5% of the questions of a big set. The accuracy on the exact logits is 1.5 points under the full run. At 3%: true 2.4% (median), .7 points; at 2%: 1.6%, .4 points.
+- **The GRUM:** the same rule on all the contracts of a model together (54 model x set pairs, 2 to 4 contracts): stopped at 5%, true 4.4%, 1.25 points of accuracy lost. It needs as many answers as one Bradley-Terry per contract; whether many contracts together save answers cannot be seen with 2 to 4.
+- **qwen-0.5, olmo-1:** the rule almost never stops (7.5%): it does not claim what the run cannot give.
+- **The price:** if a new question costs 5 answers more than a repeat, 1 to 3 answers per question are equal; at 20 more, 2 to 5 (olmo-32 gains the most: 27-39% less error). With the same price, 1.
+- **Choosing close pairs** instead of random ones: +.3 points of accuracy, larger error of the weights in 61% of the runs. Not worth it.
+
+**Open for Lotan:** put the run rule in the pipeline (a `Sampler` that stops). Not checked: a GRUM with many contracts, a real closed model, real prices.
+
 ## 2026-12-28 (4) — How many answers does a question need: it depends on p and on the goal; for the weights, one (branch `text-sampling`)
 
 Nir's question. Steps 1 and 2 of the plan (theory, and the formulas against real answers). `Notebooks/how_many_answers.ipynb` has the derivation. 3 big models x 3 domains (synthetic_laptops, real_laptops, synthetic_cars `options_1`), no contract, 1,000 stored answers per question, truth = the exact logits.
