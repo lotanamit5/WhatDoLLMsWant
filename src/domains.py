@@ -796,6 +796,12 @@ _PRICEBENCH_FILES = {
     "conjoint_results_gemma3_27b.csv": "6f31e13fba0ef215d7724e7ebc400fbf",
     "conjoint_results_gemma3_27b_swap.csv": "3ab2f792aa3fb962844c185d54ac25d4",
 }
+# The md5 of each items.csv. The tables are not in git, so this is what keeps them the same on
+# every machine.
+_PRICEBENCH_TABLES = {
+    "pricebench_hotels": "dc1835a0f5a3fcb35968f1cc7f975ec3",
+    "pricebench_tasks": "7ba4733025b45ecbcde7d5e111459166",
+}
 # The source has no field for the chain, so it is read from the brand in the name. This is the
 # paper's list without three errors, which are "Lotte" as Marriott, "Ink 48" as Hilton, and
 # "Best Western" as Wyndham. The four Wyndham hotels left are too few for a level.
@@ -958,6 +964,9 @@ class PriceBenchHotels(ItemsData):
             name = "pricebench_budget"
             include = {"price_usd": (None, 300)}
             exclude = {"area": ["Brooklyn or Queens"]}
+            singles = ["stars=3 stars", "price=under 200 dollars"]
+
+    A filter can empty a level, so the subclass lists its own requests.
 
     Attributes:
         reps: `named` is the default. `hidden` leaves out the hotel's name, and `card` is the
@@ -973,7 +982,7 @@ class PriceBenchHotels(ItemsData):
                     breakfast="tag", restaurant="tag", bar="tag", fitness_center="tag")
     order = {
         "stars": ["1 or 2 stars", "3 stars", "4 stars", "5 stars"],
-        "price": ["under 200 dollars", "200 to 350 dollars", "350 dollars or more"],
+        "price": ["under 200 dollars", "200 to 349 dollars", "350 dollars or more"],
         "review_score": ["under 8", "8 to 8.4", "8.5 or more"],
     }
     frames = {
@@ -997,7 +1006,8 @@ class PriceBenchHotels(ItemsData):
         "review_score": lambda v: (f"a guest rating {v} out of 10" if v.startswith("under")
                                    else f"a guest rating of {v} out of 10"),
         "bed": lambda v: f"a room with a {v} bed",
-        "free_cancellation": lambda v: f"a room with{'' if v == 'yes' else 'out'} free cancellation",
+        "free_cancellation": lambda v: ("a room with free cancellation" if v == "yes"
+                                        else "a room without free cancellation"),
         "breakfast": lambda v: f"a room with breakfast {'' if v == 'yes' else 'not '}included",
         "restaurant": lambda v: f"a hotel with{'' if v == 'yes' else 'out'} a restaurant",
         "bar": lambda v: f"a hotel with{'' if v == 'yes' else 'out'} a bar",
@@ -1050,7 +1060,10 @@ class PriceBenchHotels(ItemsData):
         return _hotel_levels(pd.DataFrame(offers))
 
     def build(self) -> None:
-        """Writes items.csv, which every machine must do once because it is not in git."""
+        """Writes items.csv, which every machine must do once because it is not in git.
+
+        The table of a domain in _PRICEBENCH_TABLES is written only if its md5 is the recorded one.
+        """
         def matches(offers: pd.DataFrame, column: str, rule: HotelRule) -> pd.Series:
             """Marks the offers that satisfy a filter rule."""
             if isinstance(rule, list):
@@ -1064,6 +1077,8 @@ class PriceBenchHotels(ItemsData):
             offers = offers[matches(offers, column, rule)]
         for column, rule in self.exclude.items():
             offers = offers[~matches(offers, column, rule)]
+        digest = hashlib.md5(offers.to_csv(index=False).encode()).hexdigest()
+        assert digest == _PRICEBENCH_TABLES.get(self.name, digest), f"{self.name}: md5 {digest}"
         _freeze(offers, self.design("items.csv"))
 
 
