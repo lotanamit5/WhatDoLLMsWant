@@ -128,8 +128,8 @@ Server facts the manager has to know (2026-11-13):
 - Never put model caches in `/dev/shm`: they are deleted when any job of the user ends on the node.
 - Measured on heraclitus: gemma-27 14.8 prompts/s (1 GPU), olmo-32 13.3 (1 GPU), qwen-72 7.0 (2 GPUs). More GPUs
   do not make a job faster. Cache sizes: qwen-72 139 GB, olmo-32 65 GB, gemma-27 55 GB.
-  The newer models (`RECENT4`, 12-28), not measured there: qwen4-35 114 GB, olmo3-32 129, gemma4-31 63, muse-30 60. qwen4-35 and muse-30
-  need a newer transformers than the shared env has (progress 12-28).
+  The newer models (`RECENT4`, 12-28), not measured there: qwen4-35 114 GB, olmo3-32 65, gemma4-31 63, muse-30 60. The manager
+  refuses qwen4-35 and muse-30: the shared env cannot load them (progress 12-28). qwen4-35 also needs 48 GB per GPU, so heraclitus only.
 - **The speed depends on the length of the prompt.** The stock prompts (two blocks of 11 lines) on plotinus, per
   job: qwen-72 0.5 prompts/s (8 GPUs), gemma-27 1.3 (3), olmo-32 1.1 (4), qwen-32 1.2 (4) — a run of 5,940 prompts
   takes 3.3 h for qwen-72 and about 1.4 h for the others. The manager's time estimate uses the heraclitus speeds of

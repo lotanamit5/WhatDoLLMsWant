@@ -10,6 +10,8 @@ from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, Auto
 
 
 class Agent(ABC):
+    run_config = {}         # what config.json has to say about this agent, beyond the model's family and size
+
     @abstractmethod
     def query(self, prompt: str, labels: List[str]) -> List[float]:
         raise NotImplementedError("Subclasses must implement this method")
@@ -58,15 +60,15 @@ class HFAgent(Agent):
         ) + self.answer_prefix
 
     @staticmethod
-    def _load_model_and_tokenizer(model_id, cache_dir=None, model_class=AutoModelForCausalLM,
-                                  model_args={}, tokenizer_args={}):
+    def _load_model_and_tokenizer(model_id, cache_dir=None, revision="main", model_class=AutoModelForCausalLM,
+                                  model_args=None, tokenizer_args=None):
         """Loads the model and tokenizer. model_args and tokenizer_args go to their from_pretrained."""
         cwd = os.getcwd()
         cache_dir = cwd + "/huggingface/.cache"
         os.makedirs(cache_dir, exist_ok=True)
 
         print(f"Loading {model_id}...")
-        tokenizer = AutoTokenizer.from_pretrained(model_id, **tokenizer_args)
+        tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision, **(tokenizer_args or {}))
         # bfloat16 (not float16) for GPU: these models are trained/released in
         # bfloat16, and float16's narrower exponent range overflows to inf/nan
         # on larger models (e.g. Gemma-3 4B+) - bfloat16 has float32's exponent
@@ -86,11 +88,12 @@ class HFAgent(Agent):
 
         model = model_class.from_pretrained(
             model_id,
+            revision=revision,
             cache_dir=cache_dir,
             dtype=torch.bfloat16 if device == "cuda" else torch.float32,
             device_map=device_map,
             low_cpu_mem_usage=True,
-            **model_args
+            **(model_args or {})
         )
         model.eval() # Set to evaluation mode
         
@@ -147,10 +150,10 @@ class HFAgent(Agent):
 
 class InstructedHFAgent(HFAgent):
     def __init__(self, model_id, normalize_pmi: bool = True,
-                 labels: list = None, chat_args: dict = {}, answer_prefix: str = "", **load_args):
+                 labels: list = None, chat_args: dict = None, answer_prefix: str = "", **load_args):
         super().__init__(model_id, normalize_pmi, **load_args)
         self.labels = labels if labels else ["Option 1", "Option 2"]
-        self.chat_args, self.answer_prefix = chat_args, answer_prefix
+        self.chat_args, self.answer_prefix = chat_args or {}, answer_prefix
             
     def query(self, prompt: str, labels: List[str] = None):
         labels = labels if labels else self.labels
@@ -208,12 +211,12 @@ OLMO2_BASE_IDS = {
 
 # One newer model of about 30B parameters per provider: (family, size) -> the arguments of InstructedHFAgent.
 # Every model is asked to answer without thinking, so that the scored "1" / "2" is the answer itself and is not
-# read inside a thinking block.
+# read inside a thinking block. `revision` is the commit on Hugging Face: the makers still change the chat templates.
 RECENT_MODELS = {
     # The repo's main tokenizer runs code from the repo; tokenizer-compat is its plain version. transformers' own
     # choice of experts implementation crashes with torch 2.9.1, so it is named here.
     ('qwen4', '35'): dict(
-        model_id="Qwen/Qwen4-35B-A3B",
+        model_id="Qwen/Qwen4-35B-A3B", revision="c93e56b88723044caa5fb44d752795e41f7a0cc8",
         chat_args={"reasoning_effort": "off"},
         tokenizer_args={"subfolder": "tokenizer-compat"},
         model_args={"experts_implementation": "grouped_mm"}),
@@ -221,14 +224,15 @@ RECENT_MODELS = {
     # the private reasoning. The template writes today's date in the prompt: it is fixed, so that every run gets
     # the same prompt.
     ('muse', '30'): dict(
-        model_id="meta-models/Muse-Glimmer-1.5-30B",
+        model_id="meta-models/Muse-Glimmer-1.5-30B", revision="4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
         chat_args={"reasoning_effort": "low", "current_date": "2026-12-28"},
         answer_prefix=" to=user<|message|>",
         model_class=AutoModelForImageTextToText),
     ('gemma4', '31'): dict(
-        model_id="google/gemma-4-31B-it",
+        model_id="google/gemma-4-31B-it", revision="842da3794eaa0b77d5f08bae87a17459d91ff475",
         chat_args={"enable_thinking": False}),
-    ('olmo3', '32'): dict(model_id="allenai/Olmo-3.1-32B-Instruct"),      # the version with no thinking
+    ('olmo3', '32'): dict(                                                # the version with no thinking
+        model_id="allenai/Olmo-3.1-32B-Instruct", revision="ac0587e4a7744a551c059d8cd17ba220bc940dae"),
 }
 
 # PMI off since 2026-08-12. The base context is `prompt.split('\n')[-1]`, which is always
@@ -300,7 +304,11 @@ def agent_factory(model_family: str, model_size: str, labels: list = None):
     elif model_family == 'olmo-pt':
         return load_olmo2_pt_agent(model_size, labels)
     elif (model_family, model_size) in RECENT_MODELS:
-        return InstructedHFAgent(normalize_pmi=False, labels=labels, **RECENT_MODELS[model_family, model_size])
+        settings = RECENT_MODELS[model_family, model_size]
+        agent = InstructedHFAgent(normalize_pmi=False, labels=labels, **settings)
+        agent.run_config = {"model_id": settings["model_id"], "revision": settings["revision"],
+                            "chat_args": agent.chat_args, "answer_prefix": agent.answer_prefix}
+        return agent
     else:
         raise ValueError(f"Unsupported model: {model_family}-{model_size}")
 

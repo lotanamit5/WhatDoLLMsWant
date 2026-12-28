@@ -109,6 +109,7 @@ old run (schema 1) and is read with the defaults in the last column — **no old
 | `sampler` | `{"name": "design"}`, `{"name": "uniform", "n": 100, "seed": 0}`, `{"name": "file", "path": ...}` | — (`pairs` said it) |
 | `n_items` | the number of items of the domain | — |
 | `system_messages` | **added 2026-12-22.** `{template index: the system message}`, written only when the prompter sets one (`Prompter.system`; the wording axes, context axis) | missing = the agent's own (`src/agent.py`, "You are a helpful assistant. Answer shortly ...") |
+| `agent` | **added 2026-12-28.** `{model_id, revision, chat_args, answer_prefix}`: the commit on Hugging Face, the arguments of the chat template and the text put before the answer. Written only for the models of `RECENT_MODELS` (`src/agent.py`) | missing = the model that the family and size name, with its chat template as it is |
 
 Gone from a new run: `alternatives`, `template_set`, `pairs`, `n_rows`. Still there, unchanged: `model_family`,
 `model_size`, `frame`, `constraints`, `constraints_id`, `constraints_text`, `prompt_prefix`, `labels`, `templates`,

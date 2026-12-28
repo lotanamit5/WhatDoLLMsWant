@@ -43,8 +43,10 @@ SERVERS = {
     "plotinus2": dict(gpus=16, gpu_gb=24, cache_gb=400),
 }
 CACHE_GB = {"qwen-72": 139, "olmo-32": 65, "gemma-27": 55,    # measured 2026-11-13; the rest: 2.1 GB per billion parameters
-            "qwen4-35": 114, "muse-30": 60, "gemma4-31": 63, "olmo3-32": 129}    # the size of the files on Hugging Face
-GPU_GB = {"olmo3-32": 65}                  # its files are 32-bit and it is loaded in 16; the others: the same as CACHE_GB
+            "qwen4-35": 114, "muse-30": 60, "gemma4-31": 63, "olmo3-32": 65}    # the size of the files on Hugging Face
+MIN_GPU_GB = {"qwen4-35": 48}              # one of its layers is 43 GB, and a layer has to be on one GPU
+NOT_IN_ENV = {"qwen4-35", "muse-30"}       # the env that scripts/job.sh activates has a transformers without them. Take a
+                                           # model out of here when its jobs get an env that can load it
 SPEED = {"qwen-72": 7.0, "gemma-27": 14.8, "olmo-32": 13.3,   # prompts per second on heraclitus; the rest: a guess
          "qwen4-35": 8.0, "muse-30": 16.0}                    # these two: on one B200, another cluster
 SPEED_GUESS = 15.0
@@ -57,7 +59,7 @@ def cache_gb(model):
 
 def gpus_for(model, server):
     """Weights + a quarter for the activations, in whole GPUs. heraclitus: qwen-72 -> 2, gemma-27 and olmo-32 -> 1."""
-    return math.ceil(GPU_GB.get(model, cache_gb(model)) * 1.25 / SERVERS[server]["gpu_gb"])
+    return math.ceil(cache_gb(model) * 1.25 / SERVERS[server]["gpu_gb"])
 
 
 def minutes(model, prompts):
@@ -118,6 +120,13 @@ def server_state(server):
 def launch(runs, mode="all", server="heraclitus", min_minutes=30, out=""):
     assert mode in ("all", "free", "dry"), mode
     S = SERVERS[server]
+    models = {r["model"] for r in runs}
+    if models & NOT_IN_ENV:
+        raise SystemExit(f"nothing sent: the env of scripts/job.sh cannot load {', '.join(sorted(models & NOT_IN_ENV))} "
+                         "(NOT_IN_ENV in scripts/managers/newton.py). Name the other models with --models.")
+    small = sorted(m for m in models if MIN_GPU_GB.get(m, 0) > S["gpu_gb"])
+    if small:
+        raise SystemExit(f"nothing sent: a layer of {', '.join(small)} does not fit on one GPU of {server}.")
     used, state = server_state(server)
     print(f"{server}: {S['gpus']} GPUs" + ("" if used is None else f", {used} in use now") + f". mode = {mode}.")
     print(state)
