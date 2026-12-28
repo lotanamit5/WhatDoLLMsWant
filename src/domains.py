@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import shutil
 import urllib.request
 from collections.abc import Callable
 
@@ -874,15 +875,13 @@ def _steam_full_price(
     """Recovers each game's price before discounts.
 
     The source records it only for games it refreshed recently, so a missing value does not mean
-    that a game is not on sale. Two rules fill the gap. Both were checked on games whose full price
-    is known, and both give the right price level for 98% of them.
+    that a game is not on sale. Two rules fill the gap, and docs/progress.md has their accuracy.
 
-    - "from the discount" divides the current price by one minus the recorded discount (90% exact).
-      It skips results over $60 or under the older price, which are less reliable.
-    - "same since 2025" keeps a regular undiscounted price that is not under the older one (94%
-      exact).
+    - "from the discount" divides the current price by one minus the recorded discount. It skips
+      results over $60 or under the older price, which are less reliable.
+    - "same since 2025" keeps a regular undiscounted price that is not under the older one.
 
-    Any other price may be an unmarked sale (21% exact), so it stays missing.
+    Any other price may be an unmarked sale, so it stays missing.
 
     Args:
         games: The current copy of the source.
@@ -974,6 +973,24 @@ def _steam_price(game: pd.Series, discount: bool) -> str:
     return full
 
 
+def _steam_names(cell: str | float) -> str | float:
+    """Joins the companies of a cell into readable text.
+
+    Studios that only ported the game to Mac or Linux are left out, since they would tell the model
+    about platforms.
+
+    Args:
+        cell: The raw cell, NaN when it is empty.
+
+    Returns:
+        A text such as "PopCap Games, Inc. and Electronic Arts", or NaN for an empty cell.
+    """
+    if pd.isna(cell):
+        return cell
+    names = [name for name in _steam_values(cell) if not name.endswith(("(Mac)", "(Linux)"))]
+    return " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+
+
 def _steam_facts(game: pd.Series) -> dict[str, str]:
     """Renders the facts that can be missing, which are shown as "N/A".
 
@@ -986,8 +1003,8 @@ def _steam_facts(game: pd.Series) -> dict[str, str]:
     missing = "not recorded"
     facts = {
         "genre": game["genre_shown"],
-        "developer": game["developer_name"],
-        "publisher": game["publisher_name"],
+        "developer": _steam_names(game["developer_name"]),
+        "publisher": _steam_names(game["publisher_name"]),
     }
     return {name: "N/A" if pd.isna(value) else value for name, value in facts.items()} | {
         "players": "N/A" if game["players"] == missing else game["players"],
@@ -1066,8 +1083,8 @@ class SteamGames(ItemsData):
 
         class SteamGamesFamous(SteamGames):
             name = "steam_games_famous"
-            include = {"popularity": ["high"], "release_year": (2015, None)}
-            exclude = {"publisher_name": ["Ubisoft"]}
+            include = {"reviews": (10_000, None)}
+            exclude = {"tags": ["Early Access"]}
 
     Attributes:
         reps: `named` is the default. `hidden` leaves out the title and developer, `discount` adds
@@ -1143,6 +1160,8 @@ class SteamGames(ItemsData):
                     "multiplayer without co-op": 0.32, "not recorded": 0.04},
         "review_score": {"not recorded": 0.1, "under 70 percent": 0.3, "70 to 89 percent": 0.3,
                          "90 percent or more": 0.3},
+        "playtime": {"not recorded": 0.1, "under 3 hours": 0.3, "3 to 7 hours": 0.3,
+                     "7 hours or more": 0.3},
         "content": {"none": 0.5, "mature but not sexual": 0.25, "sexual": 0.25},
     }
 
@@ -1158,10 +1177,14 @@ class SteamGames(ItemsData):
             path = os.path.join(ROOT, "data/steam_games/design/source", file)
             if not os.path.exists(path):
                 os.makedirs(os.path.dirname(path), exist_ok=True)
-                urllib.request.urlretrieve(f"{_STEAM_REPO}/{commit}/games.csv", path)
-            with open(path, "rb") as f:
-                digest = hashlib.file_digest(f, "md5").hexdigest()
-            assert digest == md5, f"{file} is not the pinned copy"
+                # An interrupted download must not leave a file that later builds would read.
+                url, part = f"{_STEAM_REPO}/{commit}/games.csv", path + ".part"
+                with urllib.request.urlopen(url, timeout=60) as response, open(part, "wb") as f:
+                    shutil.copyfileobj(response, f)
+                with open(part, "rb") as f:
+                    digest = hashlib.file_digest(f, "md5").hexdigest()
+                assert digest == md5, f"{file} is incomplete or not the pinned copy, build again"
+                os.replace(part, path)
             paths.append(path)
         source = pd.read_csv(paths[0], low_memory=False)
         # The older file's header is misaligned, so its AppID and Price are read by position.
@@ -1304,8 +1327,9 @@ class SteamGames(ItemsData):
     def build(self) -> None:
         """Writes items.csv, which every machine must do once.
 
-        Git holds only the chosen ids in appids.csv, because Steam's terms do not clearly allow
-        redistributing its data. The first build chooses the games, and later builds look them up.
+        Git holds only the chosen ids in appids.csv and the checksum of the table in items.md5,
+        because Steam's terms do not clearly allow redistributing its data. The first build chooses
+        the games, and later builds look them up.
         """
         pool, frozen = self.pool().sort_values("appid"), self.design("appids.csv")
         if not os.path.exists(frozen):
@@ -1315,6 +1339,26 @@ class SteamGames(ItemsData):
         assert len(games) == self.size and games.title.is_unique
         first = ["id", "title", *self.features]
         _freeze(games[first + [c for c in games if c not in first]], self.design("items.csv"))
+        if not os.path.exists(self.design("items.md5")):
+            with open(self.design("items.md5"), "w") as f:
+                f.write(self._checksum() + "\n")
+        self.read_items()
+
+    def read_items(self) -> pd.DataFrame:
+        """Reads items.csv, after checking that it is the same table as on every other machine.
+
+        Returns:
+            One row per game of the set.
+        """
+        with open(self.design("items.md5")) as f:
+            assert self._checksum() == f.read().strip(), (
+                f"{self.design('items.csv')} differs from the table in git, delete it and build again")
+        return super().read_items()
+
+    def _checksum(self) -> str:
+        """Computes the md5 of items.csv."""
+        with open(self.design("items.csv"), "rb") as f:
+            return hashlib.file_digest(f, "md5").hexdigest()
 
 
 # ---------------------------------------------------------------------- the simple domains

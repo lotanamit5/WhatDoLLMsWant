@@ -75,9 +75,13 @@ def main() -> None:
     args = parser.parse_args()
 
     domain = DOMAINS[args.domain]
-    domain.include = {**domain.include, **dict(args.include)}
-    domain.exclude = {**domain.exclude, **dict(args.exclude)}
-    domain.min_publisher_games = args.min_publisher_games or domain.min_publisher_games
+    # Set only what was asked for, since a domain with steps() may not have these settings.
+    if args.include:
+        domain.include = {**domain.include, **dict(args.include)}
+    if args.exclude:
+        domain.exclude = {**domain.exclude, **dict(args.exclude)}
+    if args.min_publisher_games:
+        domain.min_publisher_games = args.min_publisher_games
     items, steps = domain.table(), domain.steps()
     rows, left = run_steps(items, steps)
 
