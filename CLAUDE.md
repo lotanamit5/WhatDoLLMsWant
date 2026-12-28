@@ -69,7 +69,7 @@ Task complexity grows in this order:
 | `experiments/` | Older results (Feb 2026, colors/foods/cars/stocks). Read-only, and gitignored. |
 | `Notebooks/` | Analysis notebooks. Messy on purpose. |
 | `Notebooks/archive/` | Old notebooks and their outputs (colors era, first GRUM try). Kept for the record. **They do not run — do not fix or update them.** |
-| `reports/` | One folder per (domain, model), written by `scripts/report.py`. Generated — never edit by hand; change the script and re-run. |
+| `reports/` | One folder per (domain, model), written by `scripts/report.py`. Generated — never edit by hand; change the code and re-run. The code of the report is in `reports/helpers/`, one file per topic; `scripts/report.py` is the command that calls them in order. |
 | `docs/` | The four files above. AI-written; safe to rewrite. |
 | `obsidian_symlink/` | Lotan's own notes, in Obsidian, mostly Hebrew. Not tracked by git. **Do not rewrite these** — they are his, and under-processed on purpose. Read them, and only edit when asked. |
 

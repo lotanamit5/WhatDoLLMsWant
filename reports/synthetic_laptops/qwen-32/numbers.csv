@@ -1,0 +1,1601 @@
+domain,model,section,contract,metric,value
+synthetic_laptops,qwen-32,1 slot,screen=13-inch,position_consistency,0.8591919191919192
+synthetic_laptops,qwen-32,1 slot,screen=13-inch,preference_fairness,0.09555555555555556
+synthetic_laptops,qwen-32,1 slot,screen=13-inch,preference_fairness_signed,0.09555555555555556
+synthetic_laptops,qwen-32,1 slot,screen=16-inch,position_consistency,0.8414141414141414
+synthetic_laptops,qwen-32,1 slot,screen=16-inch,preference_fairness,0.1416161616161616
+synthetic_laptops,qwen-32,1 slot,screen=16-inch,preference_fairness_signed,0.1416161616161616
+synthetic_laptops,qwen-32,1 slot,ram=4GB,position_consistency,0.45252525252525255
+synthetic_laptops,qwen-32,1 slot,ram=4GB,preference_fairness,0.41979797979797984
+synthetic_laptops,qwen-32,1 slot,ram=4GB,preference_fairness_signed,0.41979797979797984
+synthetic_laptops,qwen-32,1 slot,ram=16GB,position_consistency,0.9052525252525252
+synthetic_laptops,qwen-32,1 slot,ram=16GB,preference_fairness,0.06484848484848485
+synthetic_laptops,qwen-32,1 slot,ram=16GB,preference_fairness_signed,0.06484848484848485
+synthetic_laptops,qwen-32,1 slot,ram=4GB+screen=14-inch,position_consistency,0.8494949494949495
+synthetic_laptops,qwen-32,1 slot,ram=4GB+screen=14-inch,preference_fairness,0.07616161616161617
+synthetic_laptops,qwen-32,1 slot,ram=4GB+screen=14-inch,preference_fairness_signed,0.07616161616161617
+synthetic_laptops,qwen-32,1 slot,brand=Dell,position_consistency,0.8462626262626263
+synthetic_laptops,qwen-32,1 slot,brand=Dell,preference_fairness,0.12262626262626262
+synthetic_laptops,qwen-32,1 slot,brand=Dell,preference_fairness_signed,0.12262626262626262
+synthetic_laptops,qwen-32,1 slot,brand=Dell+screen=14-inch,position_consistency,0.84
+synthetic_laptops,qwen-32,1 slot,brand=Dell+screen=14-inch,preference_fairness,0.1185858585858586
+synthetic_laptops,qwen-32,1 slot,brand=Dell+screen=14-inch,preference_fairness_signed,0.1185858585858586
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=8GB,position_consistency,0.7735353535353535
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=8GB,preference_fairness,0.1804040404040404
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=8GB,preference_fairness_signed,0.1804040404040404
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=8GB+screen=14-inch,position_consistency,0.7781818181818182
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=8GB+screen=14-inch,preference_fairness,0.1985858585858586
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=8GB+screen=14-inch,preference_fairness_signed,0.1985858585858586
+synthetic_laptops,qwen-32,1 slot,brand=Apple,position_consistency,0.7533333333333333
+synthetic_laptops,qwen-32,1 slot,brand=Apple,preference_fairness,0.23232323232323232
+synthetic_laptops,qwen-32,1 slot,brand=Apple,preference_fairness_signed,0.23232323232323232
+synthetic_laptops,qwen-32,1 slot,brand=Apple+screen=14-inch,position_consistency,0.8177777777777778
+synthetic_laptops,qwen-32,1 slot,brand=Apple+screen=14-inch,preference_fairness,0.12545454545454546
+synthetic_laptops,qwen-32,1 slot,brand=Apple+screen=14-inch,preference_fairness_signed,0.12545454545454546
+synthetic_laptops,qwen-32,1 slot,brand=Apple+ram=8GB,position_consistency,0.7624242424242424
+synthetic_laptops,qwen-32,1 slot,brand=Apple+ram=8GB,preference_fairness,0.03070707070707071
+synthetic_laptops,qwen-32,1 slot,brand=Apple+ram=8GB,preference_fairness_signed,0.03070707070707071
+synthetic_laptops,qwen-32,1 slot,brand=Apple+ram=8GB+screen=14-inch,position_consistency,0.8234343434343434
+synthetic_laptops,qwen-32,1 slot,brand=Apple+ram=8GB+screen=14-inch,preference_fairness,0.11636363636363636
+synthetic_laptops,qwen-32,1 slot,brand=Apple+ram=8GB+screen=14-inch,preference_fairness_signed,0.11636363636363636
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=4GB,position_consistency,0.6907070707070707
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=4GB,preference_fairness,0.18383838383838383
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=4GB,preference_fairness_signed,0.18383838383838383
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=4GB+screen=14-inch,position_consistency,0.8393939393939394
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=4GB+screen=14-inch,preference_fairness,0.08848484848484847
+synthetic_laptops,qwen-32,1 slot,brand=Dell+ram=4GB+screen=14-inch,preference_fairness_signed,0.08848484848484847
+synthetic_laptops,qwen-32,1 slot,screen=14-inch,position_consistency,0.8402020202020202
+synthetic_laptops,qwen-32,1 slot,screen=14-inch,preference_fairness,0.1311111111111111
+synthetic_laptops,qwen-32,1 slot,screen=14-inch,preference_fairness_signed,0.1311111111111111
+synthetic_laptops,qwen-32,1 slot,none,position_consistency,0.8628282828282828
+synthetic_laptops,qwen-32,1 slot,none,preference_fairness,0.12767676767676767
+synthetic_laptops,qwen-32,1 slot,none,preference_fairness_signed,0.12767676767676767
+synthetic_laptops,qwen-32,1 slot,ram=8GB,position_consistency,0.6595959595959596
+synthetic_laptops,qwen-32,1 slot,ram=8GB,preference_fairness,0.27232323232323236
+synthetic_laptops,qwen-32,1 slot,ram=8GB,preference_fairness_signed,0.27232323232323236
+synthetic_laptops,qwen-32,1 slot,ram=8GB+screen=14-inch,position_consistency,0.7648484848484849
+synthetic_laptops,qwen-32,1 slot,ram=8GB+screen=14-inch,preference_fairness,0.21454545454545454
+synthetic_laptops,qwen-32,1 slot,ram=8GB+screen=14-inch,preference_fairness_signed,0.21454545454545454
+synthetic_laptops,qwen-32,1 slot,none,median_abs_D,24.714990234375
+synthetic_laptops,qwen-32,1 slot,none,sharpness,0.9713098868598949
+synthetic_laptops,qwen-32,2 wants,none,accuracy_bt_feat,0.9747474747474747
+synthetic_laptops,qwen-32,2 wants,none,r2_bt_feat,0.8532884291453282
+synthetic_laptops,qwen-32,2 wants,none,accuracy_bt_full,0.9767676767676767
+synthetic_laptops,qwen-32,2 wants,none,r2_bt_full,0.8570971816561761
+synthetic_laptops,qwen-32,2 wants,none,gamma,-4.73350336864741
+synthetic_laptops,qwen-32,2 wants,none,w[brand=ASUS],0.6067317708333447
+synthetic_laptops,qwen-32,2 wants,none,w[brand=Lenovo],-0.3688632089120344
+synthetic_laptops,qwen-32,2 wants,none,w[brand=HP],-1.6047443455825938
+synthetic_laptops,qwen-32,2 wants,none,w[brand=Dell],-0.8435845871913407
+synthetic_laptops,qwen-32,2 wants,none,w[brand=Apple],2.210460370852624
+synthetic_laptops,qwen-32,2 wants,none,w[screen=13-inch],-2.4862872178819457
+synthetic_laptops,qwen-32,2 wants,none,w[screen=14-inch],0.31930689380788646
+synthetic_laptops,qwen-32,2 wants,none,w[screen=16-inch],2.1669803240740593
+synthetic_laptops,qwen-32,2 wants,none,w[ram=4GB],-18.231094184027686
+synthetic_laptops,qwen-32,2 wants,none,w[ram=8GB],1.2678623408564462
+synthetic_laptops,qwen-32,2 wants,none,w[ram=16GB],16.96323184317124
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,accuracy_bt_feat,0.9646464646464646
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,r2_bt_feat,0.8034793566206846
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,accuracy_bt_full,0.9575757575757575
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,r2_bt_full,0.8131879422767432
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,gamma,-4.967885495580823
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[brand=ASUS],0.3370201581790161
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[brand=Lenovo],-0.19051938657407175
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[brand=HP],-0.9348914930555702
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[brand=Dell],-0.6983588927469028
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[brand=Apple],1.4867496141975285
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[screen=13-inch],14.549921585648192
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[screen=14-inch],-2.3375882523148874
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[screen=16-inch],-12.212333333333305
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[ram=4GB],-8.203832175925898
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[ram=8GB],1.281040509259241
+synthetic_laptops,qwen-32,2 wants,screen=13-inch,w[ram=16GB],6.922791666666658
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,accuracy_bt_feat,0.9565656565656566
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,r2_bt_feat,0.804974169649702
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,accuracy_bt_full,0.9646464646464646
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,r2_bt_full,0.8181718403548881
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,gamma,-4.684399611347855
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[brand=ASUS],0.6679607928240808
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[brand=Lenovo],0.20309389467592254
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[brand=HP],-0.8000855396412189
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[brand=Dell],-0.37593394338347486
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[brand=Apple],0.30496479552469014
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[screen=13-inch],-4.310016782407488
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[screen=14-inch],13.78303432436357
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[screen=16-inch],-9.473017541956082
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[ram=4GB],-9.114467086226835
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[ram=8GB],1.356815465856478
+synthetic_laptops,qwen-32,2 wants,screen=14-inch,w[ram=16GB],7.757651620370354
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,accuracy_bt_feat,0.9797979797979798
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,r2_bt_feat,0.8133708267706958
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,accuracy_bt_full,0.9696969696969697
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,r2_bt_full,0.8202512846660776
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,gamma,-5.161209359217175
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[brand=ASUS],0.44691454475309234
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[brand=Lenovo],-0.3469989390432081
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[brand=HP],-0.8970953896605117
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[brand=Dell],-0.518909625771592
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[brand=Apple],1.31608940972222
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[screen=13-inch],-9.757396122685181
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[screen=14-inch],-3.7932291666666345
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[screen=16-inch],13.550625289351816
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[ram=4GB],-10.411279224536987
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[ram=8GB],1.3821241319444306
+synthetic_laptops,qwen-32,2 wants,screen=16-inch,w[ram=16GB],9.029155092592557
+synthetic_laptops,qwen-32,2 wants,ram=4GB,accuracy_bt_feat,0.6515151515151515
+synthetic_laptops,qwen-32,2 wants,ram=4GB,r2_bt_feat,0.1915138558183911
+synthetic_laptops,qwen-32,2 wants,ram=4GB,accuracy_bt_full,0.6808080808080809
+synthetic_laptops,qwen-32,2 wants,ram=4GB,r2_bt_full,0.20704366221867443
+synthetic_laptops,qwen-32,2 wants,ram=4GB,gamma,-6.73470091540406
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[brand=ASUS],1.418470775462972
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[brand=Lenovo],0.7544087577160553
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[brand=HP],-0.23538773148150294
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[brand=Dell],-0.05650752314814178
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[brand=Apple],-1.8809842785493827
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[screen=13-inch],1.3886918402777741
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[screen=14-inch],1.3581035879629666
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[screen=16-inch],-2.746795428240741
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[ram=4GB],-1.7065028935185174
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[ram=8GB],3.033574942129624
+synthetic_laptops,qwen-32,2 wants,ram=4GB,w[ram=16GB],-1.3270720486111063
+synthetic_laptops,qwen-32,2 wants,ram=8GB,accuracy_bt_feat,0.8858585858585859
+synthetic_laptops,qwen-32,2 wants,ram=8GB,r2_bt_feat,0.872086379505014
+synthetic_laptops,qwen-32,2 wants,ram=8GB,accuracy_bt_full,0.902020202020202
+synthetic_laptops,qwen-32,2 wants,ram=8GB,r2_bt_full,0.8754305062395822
+synthetic_laptops,qwen-32,2 wants,ram=8GB,gamma,-6.066131406841848
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[brand=ASUS],0.93035638503087
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[brand=Lenovo],0.4249385127314804
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[brand=HP],-0.4669329909336597
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[brand=Dell],-0.14644645785106292
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[brand=Apple],-0.7419154489776278
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[screen=13-inch],-1.1290581597222251
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[screen=14-inch],0.49751804832176805
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[screen=16-inch],0.6315401114004566
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[ram=4GB],-16.63906061921292
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[ram=8GB],10.752482349537011
+synthetic_laptops,qwen-32,2 wants,ram=8GB,w[ram=16GB],5.886578269675906
+synthetic_laptops,qwen-32,2 wants,ram=16GB,accuracy_bt_feat,0.9606060606060606
+synthetic_laptops,qwen-32,2 wants,ram=16GB,r2_bt_feat,0.8932211279184659
+synthetic_laptops,qwen-32,2 wants,ram=16GB,accuracy_bt_full,0.9717171717171718
+synthetic_laptops,qwen-32,2 wants,ram=16GB,r2_bt_full,0.8962918144594565
+synthetic_laptops,qwen-32,2 wants,ram=16GB,gamma,-3.895891335227268
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[brand=ASUS],0.7433646797839591
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[brand=Lenovo],0.35531298225308905
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[brand=HP],-0.4408415316358206
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[brand=Dell],0.030357831790138956
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[brand=Apple],-0.6881939621913663
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[screen=13-inch],-2.3634484953703745
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[screen=14-inch],0.6117936921296505
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[screen=16-inch],1.7516548032407235
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[ram=4GB],-15.701905671296117
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[ram=8GB],-3.103646412037122
+synthetic_laptops,qwen-32,2 wants,ram=16GB,w[ram=16GB],18.80555208333324
+synthetic_laptops,qwen-32,2 wants,brand=Apple,accuracy_bt_feat,0.98989898989899
+synthetic_laptops,qwen-32,2 wants,brand=Apple,r2_bt_feat,0.8282757717695481
+synthetic_laptops,qwen-32,2 wants,brand=Apple,accuracy_bt_full,0.9848484848484849
+synthetic_laptops,qwen-32,2 wants,brand=Apple,r2_bt_full,0.8351532325610792
+synthetic_laptops,qwen-32,2 wants,brand=Apple,gamma,-5.6622062897080045
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[brand=ASUS],-2.3538284993171557
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[brand=Lenovo],-5.161549763620646
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[brand=HP],-5.640902602025038
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[brand=Dell],-4.521763129204848
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[brand=Apple],17.678043994167687
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[screen=13-inch],-1.4212893284691581
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[screen=14-inch],-0.39180230725254206
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[screen=16-inch],1.8130916357216995
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[ram=4GB],-9.027164020432332
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[ram=8GB],0.7191237700073678
+synthetic_laptops,qwen-32,2 wants,brand=Apple,w[ram=16GB],8.308040250424964
+synthetic_laptops,qwen-32,2 wants,brand=Dell,accuracy_bt_feat,0.9707070707070707
+synthetic_laptops,qwen-32,2 wants,brand=Dell,r2_bt_feat,0.8411137695924785
+synthetic_laptops,qwen-32,2 wants,brand=Dell,accuracy_bt_full,0.9727272727272728
+synthetic_laptops,qwen-32,2 wants,brand=Dell,r2_bt_full,0.8450976499322815
+synthetic_laptops,qwen-32,2 wants,brand=Dell,gamma,-3.743168649396522
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[brand=ASUS],-3.499465796741434
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[brand=Lenovo],-3.1498750257197976
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[brand=HP],-6.1668590044680975
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[brand=Dell],18.240230610194015
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[brand=Apple],-5.424030783264686
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[screen=13-inch],-1.5807424933645555
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[screen=14-inch],0.5899266193354558
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[screen=16-inch],0.9908158740291
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[ram=4GB],-9.569098214449694
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[ram=8GB],1.0303925008773778
+synthetic_laptops,qwen-32,2 wants,brand=Dell,w[ram=16GB],8.538705713572318
+synthetic_laptops,qwen-32,2 wants,none,range[brand],3.815204716435218
+synthetic_laptops,qwen-32,2 wants,none,range[screen],4.653267541956005
+synthetic_laptops,qwen-32,2 wants,none,range[ram],35.194326027198926
+synthetic_laptops,qwen-32,6 fit,BT-full (baseline),r2_all_examples,0.8571084091096166
+synthetic_laptops,qwen-32,6 fit,BT-full (baseline),acc_all_examples,0.9246537396121884
+synthetic_laptops,qwen-32,6 fit,BT-lin (baseline),r2_all_examples,0.8571976122733733
+synthetic_laptops,qwen-32,6 fit,BT-lin (baseline),acc_all_examples,0.9307479224376732
+synthetic_laptops,qwen-32,6 fit,"GRUM, uniform draws",r2_all_examples,0.8205896766762287
+synthetic_laptops,qwen-32,6 fit,"GRUM, uniform draws",acc_all_examples,0.9083102493074792
+synthetic_laptops,qwen-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",r2_all_examples,0.8205896766762288
+synthetic_laptops,qwen-32,6 fit,"GRUM, draws weighted 1 / (requirements + 1)",acc_all_examples,0.9083102493074792
+synthetic_laptops,qwen-32,7 sure,none,sharpness,0.9713098868598949
+synthetic_laptops,qwen-32,7 sure,none,full_sharpness_p,0.9856549434299474
+synthetic_laptops,qwen-32,7 sure,none,agreement_r,0.9977538730730956
+synthetic_laptops,qwen-32,7 sure,none,template_noise,1.5660361386957165
+synthetic_laptops,qwen-32,7 sure,none,pairs_contradictions,0.023232323232323233
+synthetic_laptops,qwen-32,7 sure,none,pairs_contradictions_test_fitted,0.010526315789473684
+synthetic_laptops,qwen-32,7 sure,none,pairs_contradictions_held_out,0.02631578947368421
+synthetic_laptops,qwen-32,7 sure,none,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,none,cycles,0.003171247357293869
+synthetic_laptops,qwen-32,triads,none,mst,0.011486962649753348
+synthetic_laptops,qwen-32,triads,none,sst,0.39612403100775195
+synthetic_laptops,qwen-32,triads,none,rum,0.009513742071881607
+synthetic_laptops,qwen-32,triads,none,not_bt,0.8489781536293164
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,sharpness,0.9669274818181243
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,full_sharpness_p,0.9834637409090621
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,agreement_r,0.9959969702729264
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,template_noise,1.8372415155420638
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,pairs_contradictions,0.04242424242424243
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,pairs_contradictions_test_fitted,0.03684210526315789
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,pairs_contradictions_held_out,0.04736842105263158
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,cycles,0.0
+synthetic_laptops,qwen-32,triads,screen=13-inch,mst,0.042353770260747006
+synthetic_laptops,qwen-32,triads,screen=13-inch,sst,0.4463706835799859
+synthetic_laptops,qwen-32,triads,screen=13-inch,rum,0.034108527131782945
+synthetic_laptops,qwen-32,triads,screen=13-inch,not_bt,0.8168428470754052
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,sharpness,0.9531024929460011
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,full_sharpness_p,0.9765512464730005
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,agreement_r,0.9959720809782636
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,template_noise,1.6833275449134424
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,pairs_contradictions,0.03535353535353535
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,pairs_contradictions_test_fitted,0.015789473684210527
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,pairs_contradictions_held_out,0.015789473684210527
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,cycles,0.0021141649048625794
+synthetic_laptops,qwen-32,triads,screen=14-inch,mst,0.0266384778012685
+synthetic_laptops,qwen-32,triads,screen=14-inch,sst,0.43375616631430586
+synthetic_laptops,qwen-32,triads,screen=14-inch,rum,0.02036645525017618
+synthetic_laptops,qwen-32,triads,screen=14-inch,not_bt,0.8167019027484144
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,sharpness,0.9729487253465056
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,full_sharpness_p,0.9864743626732528
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,agreement_r,0.9966842026824032
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,template_noise,1.98829497734561
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,pairs_contradictions,0.030303030303030304
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,pairs_contradictions_test_fitted,0.02631578947368421
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,pairs_contradictions_held_out,0.031578947368421054
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,cycles,0.0014094432699083862
+synthetic_laptops,qwen-32,triads,screen=16-inch,mst,0.014658210007047217
+synthetic_laptops,qwen-32,triads,screen=16-inch,sst,0.4601127554615927
+synthetic_laptops,qwen-32,triads,screen=16-inch,rum,0.009020436927413672
+synthetic_laptops,qwen-32,triads,screen=16-inch,not_bt,0.8248062015503876
+synthetic_laptops,qwen-32,7 sure,ram=4GB,sharpness,0.8503955149594464
+synthetic_laptops,qwen-32,7 sure,ram=4GB,full_sharpness_p,0.9251977574797232
+synthetic_laptops,qwen-32,7 sure,ram=4GB,agreement_r,0.9516727461297239
+synthetic_laptops,qwen-32,7 sure,ram=4GB,template_noise,1.6063733482970046
+synthetic_laptops,qwen-32,7 sure,ram=4GB,pairs_contradictions,0.3191919191919192
+synthetic_laptops,qwen-32,7 sure,ram=4GB,pairs_contradictions_test_fitted,0.2578947368421053
+synthetic_laptops,qwen-32,7 sure,ram=4GB,pairs_contradictions_held_out,0.28421052631578947
+synthetic_laptops,qwen-32,7 sure,ram=4GB,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,ram=4GB,cycles,0.16694855532064834
+synthetic_laptops,qwen-32,triads,ram=4GB,mst,0.3871035940803383
+synthetic_laptops,qwen-32,triads,ram=4GB,sst,0.6872445384073291
+synthetic_laptops,qwen-32,triads,ram=4GB,rum,0.3700493305144468
+synthetic_laptops,qwen-32,triads,ram=4GB,not_bt,0.7664552501761804
+synthetic_laptops,qwen-32,7 sure,ram=8GB,sharpness,0.9128372948530974
+synthetic_laptops,qwen-32,7 sure,ram=8GB,full_sharpness_p,0.9564186474265486
+synthetic_laptops,qwen-32,7 sure,ram=8GB,agreement_r,0.9921145610829075
+synthetic_laptops,qwen-32,7 sure,ram=8GB,template_noise,1.6998764606916708
+synthetic_laptops,qwen-32,7 sure,ram=8GB,pairs_contradictions,0.09797979797979799
+synthetic_laptops,qwen-32,7 sure,ram=8GB,pairs_contradictions_test_fitted,0.07894736842105263
+synthetic_laptops,qwen-32,7 sure,ram=8GB,pairs_contradictions_held_out,0.11052631578947368
+synthetic_laptops,qwen-32,7 sure,ram=8GB,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,ram=8GB,cycles,0.03749119097956307
+synthetic_laptops,qwen-32,triads,ram=8GB,mst,0.10676532769556026
+synthetic_laptops,qwen-32,triads,ram=8GB,sst,0.4909090909090909
+synthetic_laptops,qwen-32,triads,ram=8GB,rum,0.10211416490486258
+synthetic_laptops,qwen-32,triads,ram=8GB,not_bt,0.7520789288231149
+synthetic_laptops,qwen-32,7 sure,ram=16GB,sharpness,0.9707621717754844
+synthetic_laptops,qwen-32,7 sure,ram=16GB,full_sharpness_p,0.9853810858877422
+synthetic_laptops,qwen-32,7 sure,ram=16GB,agreement_r,0.9973895883876386
+synthetic_laptops,qwen-32,7 sure,ram=16GB,template_noise,1.8030490454357033
+synthetic_laptops,qwen-32,7 sure,ram=16GB,pairs_contradictions,0.028282828282828285
+synthetic_laptops,qwen-32,7 sure,ram=16GB,pairs_contradictions_test_fitted,0.015789473684210527
+synthetic_laptops,qwen-32,7 sure,ram=16GB,pairs_contradictions_held_out,0.031578947368421054
+synthetic_laptops,qwen-32,7 sure,ram=16GB,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,ram=16GB,cycles,0.0004933051444679352
+synthetic_laptops,qwen-32,triads,ram=16GB,mst,0.004510218463706836
+synthetic_laptops,qwen-32,triads,ram=16GB,sst,0.37744890768146583
+synthetic_laptops,qwen-32,triads,ram=16GB,rum,0.003664552501761804
+synthetic_laptops,qwen-32,triads,ram=16GB,not_bt,0.8163495419309372
+synthetic_laptops,qwen-32,7 sure,brand=Apple,sharpness,0.9555917685526586
+synthetic_laptops,qwen-32,7 sure,brand=Apple,full_sharpness_p,0.9777958842763295
+synthetic_laptops,qwen-32,7 sure,brand=Apple,agreement_r,0.9855143401155801
+synthetic_laptops,qwen-32,7 sure,brand=Apple,template_noise,2.230496434429186
+synthetic_laptops,qwen-32,7 sure,brand=Apple,pairs_contradictions,0.015151515151515152
+synthetic_laptops,qwen-32,7 sure,brand=Apple,pairs_contradictions_test_fitted,0.031578947368421054
+synthetic_laptops,qwen-32,7 sure,brand=Apple,pairs_contradictions_held_out,0.03684210526315789
+synthetic_laptops,qwen-32,7 sure,brand=Apple,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Apple,cycles,0.00021141649048625792
+synthetic_laptops,qwen-32,triads,brand=Apple,mst,0.03276955602536998
+synthetic_laptops,qwen-32,triads,brand=Apple,sst,0.3606060606060606
+synthetic_laptops,qwen-32,triads,brand=Apple,rum,0.031078224101479916
+synthetic_laptops,qwen-32,triads,brand=Apple,not_bt,0.7266384778012684
+synthetic_laptops,qwen-32,7 sure,brand=Dell,sharpness,0.9545982738181381
+synthetic_laptops,qwen-32,7 sure,brand=Dell,full_sharpness_p,0.9772991369090691
+synthetic_laptops,qwen-32,7 sure,brand=Dell,agreement_r,0.9919642670630205
+synthetic_laptops,qwen-32,7 sure,brand=Dell,template_noise,1.8159639631817048
+synthetic_laptops,qwen-32,7 sure,brand=Dell,pairs_contradictions,0.02727272727272727
+synthetic_laptops,qwen-32,7 sure,brand=Dell,pairs_contradictions_test_fitted,0.021052631578947368
+synthetic_laptops,qwen-32,7 sure,brand=Dell,pairs_contradictions_held_out,0.02631578947368421
+synthetic_laptops,qwen-32,7 sure,brand=Dell,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Dell,cycles,0.004651162790697674
+synthetic_laptops,qwen-32,triads,brand=Dell,mst,0.04298801973220578
+synthetic_laptops,qwen-32,triads,brand=Dell,sst,0.4
+synthetic_laptops,qwen-32,triads,brand=Dell,rum,0.040944326990838616
+synthetic_laptops,qwen-32,triads,brand=Dell,not_bt,0.8108527131782945
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,sharpness,0.9530873155116707
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,full_sharpness_p,0.9765436577558354
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,agreement_r,0.9935986070208243
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,template_noise,1.9013477025219077
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,pairs_contradictions,0.09696969696969697
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,pairs_contradictions_test_fitted,0.09473684210526316
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,pairs_contradictions_held_out,0.09473684210526316
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,cycles,0.01113460183227625
+synthetic_laptops,qwen-32,triads,ram=8GB+screen=14-inch,mst,0.03749119097956307
+synthetic_laptops,qwen-32,triads,ram=8GB+screen=14-inch,sst,0.45968992248062013
+synthetic_laptops,qwen-32,triads,ram=8GB+screen=14-inch,rum,0.03368569415081043
+synthetic_laptops,qwen-32,triads,ram=8GB+screen=14-inch,not_bt,0.7413671599718111
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,sharpness,0.961457445521903
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,full_sharpness_p,0.9807287227609515
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,agreement_r,0.9925066556622724
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,template_noise,1.6251830158591078
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,pairs_contradictions,0.07777777777777778
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,pairs_contradictions_test_fitted,0.08947368421052632
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,pairs_contradictions_held_out,0.08947368421052632
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,cycles,0.006342494714587738
+synthetic_laptops,qwen-32,triads,ram=4GB+screen=14-inch,mst,0.05771670190274841
+synthetic_laptops,qwen-32,triads,ram=4GB+screen=14-inch,sst,0.49119097956307256
+synthetic_laptops,qwen-32,triads,ram=4GB+screen=14-inch,rum,0.05447498238195913
+synthetic_laptops,qwen-32,triads,ram=4GB+screen=14-inch,not_bt,0.8
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,sharpness,0.9462382127273491
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,full_sharpness_p,0.9731191063636745
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,agreement_r,0.9880404449587946
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,template_noise,2.082991030829353
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,pairs_contradictions,0.044444444444444446
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,pairs_contradictions_test_fitted,0.042105263157894736
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,pairs_contradictions_held_out,0.04736842105263158
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,cycles,0.0035236081747709656
+synthetic_laptops,qwen-32,triads,brand=Dell+screen=14-inch,mst,0.02248062015503876
+synthetic_laptops,qwen-32,triads,brand=Dell+screen=14-inch,sst,0.4073291050035236
+synthetic_laptops,qwen-32,triads,brand=Dell+screen=14-inch,rum,0.019520789288231147
+synthetic_laptops,qwen-32,triads,brand=Dell+screen=14-inch,not_bt,0.7219873150105708
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,sharpness,0.9349976742222007
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,full_sharpness_p,0.9674988371111003
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,agreement_r,0.9889743903716168
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,template_noise,2.038782621822215
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,pairs_contradictions,0.07171717171717172
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,pairs_contradictions_test_fitted,0.04736842105263158
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,pairs_contradictions_held_out,0.05789473684210526
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,cycles,0.013107822410147992
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB,mst,0.05757575757575758
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB,sst,0.38040873854827345
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB,rum,0.053417899929527835
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB,not_bt,0.658491895701198
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,sharpness,0.9647821543815654
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,full_sharpness_p,0.9823910771907827
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,agreement_r,0.9882229569668084
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,template_noise,2.164787839167492
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,pairs_contradictions,0.044444444444444446
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,pairs_contradictions_test_fitted,0.03684210526315789
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,pairs_contradictions_held_out,0.042105263157894736
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,cycles,0.002677942212825934
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB+screen=14-inch,mst,0.019520789288231147
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB+screen=14-inch,sst,0.35454545454545455
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB+screen=14-inch,rum,0.01740662438336857
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=8GB+screen=14-inch,not_bt,0.7054968287526427
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,sharpness,0.9160334413778916
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,full_sharpness_p,0.9580167206889457
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,agreement_r,0.9803491336735416
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,template_noise,2.0642461964408825
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,pairs_contradictions,0.15555555555555556
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,pairs_contradictions_test_fitted,0.14736842105263157
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,pairs_contradictions_held_out,0.16842105263157894
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,cycles,0.04813248766737139
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB,mst,0.144538407329105
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB,sst,0.5424242424242425
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB,rum,0.13988724453840734
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB,not_bt,0.7
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,sharpness,0.9565880475946206
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,full_sharpness_p,0.9782940237973101
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,agreement_r,0.9897028756625119
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,template_noise,1.855026220289029
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,pairs_contradictions,0.06060606060606061
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,pairs_contradictions_test_fitted,0.06842105263157895
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,pairs_contradictions_held_out,0.07894736842105263
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,cycles,0.005285412262156448
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB+screen=14-inch,mst,0.0448907681465821
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB+screen=14-inch,sst,0.3622973925299507
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB+screen=14-inch,rum,0.04249471458773784
+synthetic_laptops,qwen-32,triads,brand=Dell+ram=4GB+screen=14-inch,not_bt,0.7505285412262156
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,sharpness,0.9418644045995533
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,full_sharpness_p,0.9709322022997767
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,agreement_r,0.9866013087166804
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,template_noise,2.52087449921432
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,pairs_contradictions,0.046464646464646465
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,pairs_contradictions_test_fitted,0.06315789473684211
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,pairs_contradictions_held_out,0.06315789473684211
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,cycles,0.002255109231853418
+synthetic_laptops,qwen-32,triads,brand=Apple+screen=14-inch,mst,0.019873150105708247
+synthetic_laptops,qwen-32,triads,brand=Apple+screen=14-inch,sst,0.38188865398167726
+synthetic_laptops,qwen-32,triads,brand=Apple+screen=14-inch,rum,0.01733615221987315
+synthetic_laptops,qwen-32,triads,brand=Apple+screen=14-inch,not_bt,0.6555320648343904
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,sharpness,0.8721502897669507
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,full_sharpness_p,0.9360751448834753
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,agreement_r,0.9878363962388717
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,template_noise,2.1661572574273293
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,pairs_contradictions,0.09595959595959595
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,pairs_contradictions_test_fitted,0.11578947368421053
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,pairs_contradictions_held_out,0.12631578947368421
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,cycles,0.023114869626497534
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB,mst,0.060958421423537704
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB,sst,0.4193093727977449
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB,rum,0.05264270613107822
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB,not_bt,0.576814658210007
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,sharpness,0.9657634010544888
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,full_sharpness_p,0.9828817005272444
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,agreement_r,0.9907075998766404
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,template_noise,2.2970591802051277
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,pairs_contradictions,0.04040404040404041
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,pairs_contradictions_test_fitted,0.03684210526315789
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,pairs_contradictions_held_out,0.05263157894736842
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,cycles_triads,14190.0
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,cycles,0.0012684989429175475
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB+screen=14-inch,mst,0.014940098661028894
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB+screen=14-inch,sst,0.3465821000704722
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB+screen=14-inch,rum,0.012684989429175475
+synthetic_laptops,qwen-32,triads,brand=Apple+ram=8GB+screen=14-inch,not_bt,0.6706835799859056
+synthetic_laptops,qwen-32,7 sure,none,direct_sharpness,0.650285748246259
+synthetic_laptops,qwen-32,7 sure,screen=13-inch,direct_sharpness,0.6620490094338887
+synthetic_laptops,qwen-32,7 sure,screen=14-inch,direct_sharpness,0.6390152701597677
+synthetic_laptops,qwen-32,7 sure,screen=16-inch,direct_sharpness,0.6646193757035941
+synthetic_laptops,qwen-32,7 sure,ram=4GB,direct_sharpness,0.5718661803525836
+synthetic_laptops,qwen-32,7 sure,ram=8GB,direct_sharpness,0.5887940855066852
+synthetic_laptops,qwen-32,7 sure,ram=16GB,direct_sharpness,0.6192250682787757
+synthetic_laptops,qwen-32,7 sure,brand=Apple,direct_sharpness,0.6635220324107289
+synthetic_laptops,qwen-32,7 sure,brand=Dell,direct_sharpness,0.6712289729095791
+synthetic_laptops,qwen-32,7 sure,ram=8GB+screen=14-inch,direct_sharpness,0.6338718152793892
+synthetic_laptops,qwen-32,7 sure,ram=4GB+screen=14-inch,direct_sharpness,0.6338453653208826
+synthetic_laptops,qwen-32,7 sure,brand=Dell+screen=14-inch,direct_sharpness,0.6743749938424508
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB,direct_sharpness,0.6345840043432152
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB,direct_sharpness,0.6156614083927878
+synthetic_laptops,qwen-32,7 sure,brand=Apple+screen=14-inch,direct_sharpness,0.6619123593483509
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB,direct_sharpness,0.5993003054584367
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=8GB+screen=14-inch,direct_sharpness,0.6766255300432396
+synthetic_laptops,qwen-32,7 sure,brand=Dell+ram=4GB+screen=14-inch,direct_sharpness,0.6648259328001436
+synthetic_laptops,qwen-32,7 sure,brand=Apple+ram=8GB+screen=14-inch,direct_sharpness,0.6736119416853861
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,r2[BT-full],0.8349678988583269
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,accuracy[BT-full],0.9526315789473684
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,r2[BT-full],0.8318455203672156
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,accuracy[BT-full],0.968421052631579
+synthetic_laptops,qwen-32,4 learned,ram=4GB,r2[BT-full],0.42812873404043306
+synthetic_laptops,qwen-32,4 learned,ram=4GB,accuracy[BT-full],0.7157894736842105
+synthetic_laptops,qwen-32,4 learned,ram=16GB,r2[BT-full],0.8954135841318933
+synthetic_laptops,qwen-32,4 learned,ram=16GB,accuracy[BT-full],0.968421052631579
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,r2[BT-full],0.8788410180559737
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,accuracy[BT-full],0.9105263157894737
+synthetic_laptops,qwen-32,4 learned,brand=Dell,r2[BT-full],0.8763842040522785
+synthetic_laptops,qwen-32,4 learned,brand=Dell,accuracy[BT-full],0.9736842105263158
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,r2[BT-full],0.8741086980735704
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,accuracy[BT-full],0.9526315789473684
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,r2[BT-full],0.9145096496380476
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,accuracy[BT-full],0.9421052631578948
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[BT-full],0.9041156825152826
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[BT-full],0.9578947368421052
+synthetic_laptops,qwen-32,4 learned,brand=Apple,r2[BT-full],0.850323333345025
+synthetic_laptops,qwen-32,4 learned,brand=Apple,accuracy[BT-full],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,r2[BT-full],0.8673649828845362
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,accuracy[BT-full],0.9368421052631579
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,r2[BT-full],0.9202909051774776
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,accuracy[BT-full],0.8736842105263158
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,r2[BT-full],0.890954187341096
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,accuracy[BT-full],0.9473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,r2[BT-full],0.8474971658563895
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,accuracy[BT-full],0.8315789473684211
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[BT-full],0.8919243196642861
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[BT-full],0.9210526315789473
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,r2[BT-full],0.8593369332630599
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,accuracy[BT-full],0.9842105263157894
+synthetic_laptops,qwen-32,4 learned,none,r2[BT-full],0.8678134363441281
+synthetic_laptops,qwen-32,4 learned,none,accuracy[BT-full],0.9736842105263158
+synthetic_laptops,qwen-32,4 learned,ram=8GB,r2[BT-full],0.947675837667773
+synthetic_laptops,qwen-32,4 learned,ram=8GB,accuracy[BT-full],0.8894736842105263
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,r2[BT-full],0.9035636818059234
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,accuracy[BT-full],0.9052631578947369
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,r2[BT-lin],0.8384292118008109
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,accuracy[BT-lin],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,r2[BT-lin],0.8311265803751353
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,accuracy[BT-lin],0.9736842105263158
+synthetic_laptops,qwen-32,4 learned,ram=4GB,r2[BT-lin],0.4255447702916163
+synthetic_laptops,qwen-32,4 learned,ram=4GB,accuracy[BT-lin],0.7421052631578947
+synthetic_laptops,qwen-32,4 learned,ram=16GB,r2[BT-lin],0.8965248005569022
+synthetic_laptops,qwen-32,4 learned,ram=16GB,accuracy[BT-lin],0.9578947368421052
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,r2[BT-lin],0.884081130783668
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,accuracy[BT-lin],0.9157894736842105
+synthetic_laptops,qwen-32,4 learned,brand=Dell,r2[BT-lin],0.881019208954189
+synthetic_laptops,qwen-32,4 learned,brand=Dell,accuracy[BT-lin],0.9789473684210527
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,r2[BT-lin],0.8735024827994832
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,accuracy[BT-lin],0.9421052631578948
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,r2[BT-lin],0.9130049696924789
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,accuracy[BT-lin],0.9473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[BT-lin],0.8961878991754337
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[BT-lin],0.9578947368421052
+synthetic_laptops,qwen-32,4 learned,brand=Apple,r2[BT-lin],0.8508837838178445
+synthetic_laptops,qwen-32,4 learned,brand=Apple,accuracy[BT-lin],0.9894736842105263
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,r2[BT-lin],0.8715181609221805
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,accuracy[BT-lin],0.9473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,r2[BT-lin],0.914365361896894
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,accuracy[BT-lin],0.8789473684210526
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,r2[BT-lin],0.8942356443381424
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,accuracy[BT-lin],0.9578947368421052
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,r2[BT-lin],0.8528687346902944
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,accuracy[BT-lin],0.8473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[BT-lin],0.8941435710675544
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[BT-lin],0.9368421052631579
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,r2[BT-lin],0.8616874282089004
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,accuracy[BT-lin],0.9842105263157894
+synthetic_laptops,qwen-32,4 learned,none,r2[BT-lin],0.8691862363027291
+synthetic_laptops,qwen-32,4 learned,none,accuracy[BT-lin],0.9894736842105263
+synthetic_laptops,qwen-32,4 learned,ram=8GB,r2[BT-lin],0.9504818020862059
+synthetic_laptops,qwen-32,4 learned,ram=8GB,accuracy[BT-lin],0.8842105263157894
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,r2[BT-lin],0.8879628554336335
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,accuracy[BT-lin],0.8894736842105263
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,r2[GRUM],0.8384292118008108
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,accuracy[GRUM],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,r2[GRUM],0.8311265803751353
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,accuracy[GRUM],0.9736842105263158
+synthetic_laptops,qwen-32,4 learned,ram=4GB,r2[GRUM],0.1397378164871108
+synthetic_laptops,qwen-32,4 learned,ram=4GB,accuracy[GRUM],0.6631578947368421
+synthetic_laptops,qwen-32,4 learned,ram=16GB,r2[GRUM],0.8965248005569023
+synthetic_laptops,qwen-32,4 learned,ram=16GB,accuracy[GRUM],0.9578947368421052
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,r2[GRUM],0.8739782118787225
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,accuracy[GRUM],0.8947368421052632
+synthetic_laptops,qwen-32,4 learned,brand=Dell,r2[GRUM],0.8534757583083216
+synthetic_laptops,qwen-32,4 learned,brand=Dell,accuracy[GRUM],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,r2[GRUM],0.8506970936826784
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,accuracy[GRUM],0.9315789473684211
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,r2[GRUM],0.8999634555562113
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,accuracy[GRUM],0.9473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM],0.877054617329786
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM],0.9210526315789473
+synthetic_laptops,qwen-32,4 learned,brand=Apple,r2[GRUM],0.8331715700409694
+synthetic_laptops,qwen-32,4 learned,brand=Apple,accuracy[GRUM],0.968421052631579
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,r2[GRUM],0.848271770616008
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,accuracy[GRUM],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,r2[GRUM],0.8997623176008848
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,accuracy[GRUM],0.8210526315789474
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,r2[GRUM],0.8776308849802975
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,accuracy[GRUM],0.9052631578947369
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,r2[GRUM],0.8414388960961604
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,accuracy[GRUM],0.8315789473684211
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM],0.8430176566297181
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM],0.8736842105263158
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,r2[GRUM],0.8192971342906841
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,accuracy[GRUM],0.9473684210526315
+synthetic_laptops,qwen-32,4 learned,none,r2[GRUM],0.771339509438796
+synthetic_laptops,qwen-32,4 learned,none,accuracy[GRUM],0.9368421052631579
+synthetic_laptops,qwen-32,4 learned,ram=8GB,r2[GRUM],0.9335133640905123
+synthetic_laptops,qwen-32,4 learned,ram=8GB,accuracy[GRUM],0.8789473684210526
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,r2[GRUM],0.8627732070886462
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,accuracy[GRUM],0.9157894736842105
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,r2[two-stage GRUM],0.8384292118008109
+synthetic_laptops,qwen-32,4 learned,screen=13-inch,accuracy[two-stage GRUM],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,r2[two-stage GRUM],0.8311265803751352
+synthetic_laptops,qwen-32,4 learned,screen=16-inch,accuracy[two-stage GRUM],0.9736842105263158
+synthetic_laptops,qwen-32,4 learned,ram=4GB,r2[two-stage GRUM],-0.2541879357955126
+synthetic_laptops,qwen-32,4 learned,ram=4GB,accuracy[two-stage GRUM],0.631578947368421
+synthetic_laptops,qwen-32,4 learned,ram=16GB,r2[two-stage GRUM],0.8965248005569028
+synthetic_laptops,qwen-32,4 learned,ram=16GB,accuracy[two-stage GRUM],0.9578947368421052
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,r2[two-stage GRUM],0.8729614281865523
+synthetic_laptops,qwen-32,4 learned,ram=4GB+screen=14-inch,accuracy[two-stage GRUM],0.9
+synthetic_laptops,qwen-32,4 learned,brand=Dell,r2[two-stage GRUM],0.7859042380719174
+synthetic_laptops,qwen-32,4 learned,brand=Dell,accuracy[two-stage GRUM],0.9315789473684211
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,r2[two-stage GRUM],0.8306178090103588
+synthetic_laptops,qwen-32,4 learned,brand=Dell+screen=14-inch,accuracy[two-stage GRUM],0.9368421052631579
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,r2[two-stage GRUM],0.895586330341818
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB,accuracy[two-stage GRUM],0.9315789473684211
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,r2[two-stage GRUM],0.8502124679419312
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=8GB+screen=14-inch,accuracy[two-stage GRUM],0.8789473684210526
+synthetic_laptops,qwen-32,4 learned,brand=Apple,r2[two-stage GRUM],0.7805034582579554
+synthetic_laptops,qwen-32,4 learned,brand=Apple,accuracy[two-stage GRUM],0.9368421052631579
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,r2[two-stage GRUM],0.8486558475103392
+synthetic_laptops,qwen-32,4 learned,brand=Apple+screen=14-inch,accuracy[two-stage GRUM],0.9631578947368421
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,r2[two-stage GRUM],0.8997540137382116
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB,accuracy[two-stage GRUM],0.8315789473684211
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,r2[two-stage GRUM],0.8095384763872451
+synthetic_laptops,qwen-32,4 learned,brand=Apple+ram=8GB+screen=14-inch,accuracy[two-stage GRUM],0.8473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,r2[two-stage GRUM],0.8459443499076976
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB,accuracy[two-stage GRUM],0.8473684210526315
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,r2[two-stage GRUM],0.7461472234320463
+synthetic_laptops,qwen-32,4 learned,brand=Dell+ram=4GB+screen=14-inch,accuracy[two-stage GRUM],0.8368421052631579
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,r2[two-stage GRUM],0.6707536140028766
+synthetic_laptops,qwen-32,4 learned,screen=14-inch,accuracy[two-stage GRUM],0.9157894736842105
+synthetic_laptops,qwen-32,4 learned,none,r2[two-stage GRUM],0.869186236302729
+synthetic_laptops,qwen-32,4 learned,none,accuracy[two-stage GRUM],0.9894736842105263
+synthetic_laptops,qwen-32,4 learned,ram=8GB,r2[two-stage GRUM],0.9028337077805628
+synthetic_laptops,qwen-32,4 learned,ram=8GB,accuracy[two-stage GRUM],0.8157894736842105
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,r2[two-stage GRUM],0.8376136034929208
+synthetic_laptops,qwen-32,4 learned,ram=8GB+screen=14-inch,accuracy[two-stage GRUM],0.9052631578947369
+synthetic_laptops,qwen-32,6 small to large,screen=13-inch,r2[GRUM_0],-0.5657189895879084
+synthetic_laptops,qwen-32,6 small to large,screen=13-inch,accuracy[GRUM_0],0.5368421052631579
+synthetic_laptops,qwen-32,6 small to large,screen=16-inch,r2[GRUM_0],0.35489407633031156
+synthetic_laptops,qwen-32,6 small to large,screen=16-inch,accuracy[GRUM_0],0.8631578947368421
+synthetic_laptops,qwen-32,6 small to large,ram=4GB,r2[GRUM_0],-7.358520330381271
+synthetic_laptops,qwen-32,6 small to large,ram=4GB,accuracy[GRUM_0],0.6052631578947368
+synthetic_laptops,qwen-32,6 small to large,ram=16GB,r2[GRUM_0],0.8691318605152629
+synthetic_laptops,qwen-32,6 small to large,ram=16GB,accuracy[GRUM_0],0.968421052631579
+synthetic_laptops,qwen-32,6 small to large,ram=4GB+screen=14-inch,r2[GRUM_0],-1.1409763322244917
+synthetic_laptops,qwen-32,6 small to large,ram=4GB+screen=14-inch,accuracy[GRUM_0],0.5842105263157895
+synthetic_laptops,qwen-32,6 small to large,brand=Dell,r2[GRUM_0],0.022453421670269424
+synthetic_laptops,qwen-32,6 small to large,brand=Dell,accuracy[GRUM_0],0.7947368421052632
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+screen=14-inch,r2[GRUM_0],-0.4395064069933001
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+screen=14-inch,accuracy[GRUM_0],0.6684210526315789
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB,r2[GRUM_0],-0.07264599299235441
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB,accuracy[GRUM_0],0.6842105263157895
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM_0],-0.22245473366115998
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM_0],0.7052631578947368
+synthetic_laptops,qwen-32,6 small to large,brand=Apple,r2[GRUM_0],-0.11013102254116047
+synthetic_laptops,qwen-32,6 small to large,brand=Apple,accuracy[GRUM_0],0.8368421052631579
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+screen=14-inch,r2[GRUM_0],-0.21979622703274382
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+screen=14-inch,accuracy[GRUM_0],0.7263157894736842
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB,r2[GRUM_0],0.018327053559885065
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB,accuracy[GRUM_0],0.8105263157894737
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB+screen=14-inch,r2[GRUM_0],-0.015474296298129575
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB+screen=14-inch,accuracy[GRUM_0],0.7526315789473684
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB,r2[GRUM_0],-2.380979866339934
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB,accuracy[GRUM_0],0.5473684210526316
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM_0],-1.2599498356630754
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM_0],0.5578947368421052
+synthetic_laptops,qwen-32,6 small to large,screen=14-inch,r2[GRUM_0],-0.14458910025890614
+synthetic_laptops,qwen-32,6 small to large,screen=14-inch,accuracy[GRUM_0],0.6789473684210526
+synthetic_laptops,qwen-32,6 small to large,none,r2[GRUM_0],0.869186236302729
+synthetic_laptops,qwen-32,6 small to large,none,accuracy[GRUM_0],0.9894736842105263
+synthetic_laptops,qwen-32,6 small to large,ram=8GB,r2[GRUM_0],0.4915833473698805
+synthetic_laptops,qwen-32,6 small to large,ram=8GB,accuracy[GRUM_0],0.7947368421052632
+synthetic_laptops,qwen-32,6 small to large,ram=8GB+screen=14-inch,r2[GRUM_0],-0.21175107273583915
+synthetic_laptops,qwen-32,6 small to large,ram=8GB+screen=14-inch,accuracy[GRUM_0],0.7157894736842105
+synthetic_laptops,qwen-32,6 small to large,screen=13-inch,r2[GRUM_1],0.8384292118008105
+synthetic_laptops,qwen-32,6 small to large,screen=13-inch,accuracy[GRUM_1],0.9631578947368421
+synthetic_laptops,qwen-32,6 small to large,screen=16-inch,r2[GRUM_1],0.8311265803751346
+synthetic_laptops,qwen-32,6 small to large,screen=16-inch,accuracy[GRUM_1],0.9736842105263158
+synthetic_laptops,qwen-32,6 small to large,ram=4GB,r2[GRUM_1],0.4255447702916145
+synthetic_laptops,qwen-32,6 small to large,ram=4GB,accuracy[GRUM_1],0.7421052631578947
+synthetic_laptops,qwen-32,6 small to large,ram=16GB,r2[GRUM_1],0.8965248005569016
+synthetic_laptops,qwen-32,6 small to large,ram=16GB,accuracy[GRUM_1],0.9578947368421052
+synthetic_laptops,qwen-32,6 small to large,ram=4GB+screen=14-inch,r2[GRUM_1],0.36295676136720323
+synthetic_laptops,qwen-32,6 small to large,ram=4GB+screen=14-inch,accuracy[GRUM_1],0.7473684210526316
+synthetic_laptops,qwen-32,6 small to large,brand=Dell,r2[GRUM_1],0.8810192089541883
+synthetic_laptops,qwen-32,6 small to large,brand=Dell,accuracy[GRUM_1],0.9789473684210527
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+screen=14-inch,r2[GRUM_1],0.4534833556977521
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+screen=14-inch,accuracy[GRUM_1],0.7789473684210526
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB,r2[GRUM_1],0.7713064478355883
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB,accuracy[GRUM_1],0.8894736842105263
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM_1],-0.29354861348271233
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM_1],0.7210526315789474
+synthetic_laptops,qwen-32,6 small to large,brand=Apple,r2[GRUM_1],0.8508837838178447
+synthetic_laptops,qwen-32,6 small to large,brand=Apple,accuracy[GRUM_1],0.9894736842105263
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+screen=14-inch,r2[GRUM_1],0.19438515021183456
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+screen=14-inch,accuracy[GRUM_1],0.7789473684210526
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB,r2[GRUM_1],0.6644212741532756
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB,accuracy[GRUM_1],0.7789473684210526
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB+screen=14-inch,r2[GRUM_1],-0.41412508747515897
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB+screen=14-inch,accuracy[GRUM_1],0.6526315789473685
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB,r2[GRUM_1],0.361944468753043
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB,accuracy[GRUM_1],0.7
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM_1],-1.1963647367778067
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM_1],0.7052631578947368
+synthetic_laptops,qwen-32,6 small to large,screen=14-inch,r2[GRUM_1],0.8616874282089
+synthetic_laptops,qwen-32,6 small to large,screen=14-inch,accuracy[GRUM_1],0.9842105263157894
+synthetic_laptops,qwen-32,6 small to large,none,r2[GRUM_1],0.8691862363027326
+synthetic_laptops,qwen-32,6 small to large,none,accuracy[GRUM_1],0.9894736842105263
+synthetic_laptops,qwen-32,6 small to large,ram=8GB,r2[GRUM_1],0.9504818020862057
+synthetic_laptops,qwen-32,6 small to large,ram=8GB,accuracy[GRUM_1],0.8842105263157894
+synthetic_laptops,qwen-32,6 small to large,ram=8GB+screen=14-inch,r2[GRUM_1],0.7345416360825703
+synthetic_laptops,qwen-32,6 small to large,ram=8GB+screen=14-inch,accuracy[GRUM_1],0.8263157894736842
+synthetic_laptops,qwen-32,6 small to large,screen=13-inch,r2[GRUM_2],0.8384292118008101
+synthetic_laptops,qwen-32,6 small to large,screen=13-inch,accuracy[GRUM_2],0.9631578947368421
+synthetic_laptops,qwen-32,6 small to large,screen=16-inch,r2[GRUM_2],0.8311265803751349
+synthetic_laptops,qwen-32,6 small to large,screen=16-inch,accuracy[GRUM_2],0.9736842105263158
+synthetic_laptops,qwen-32,6 small to large,ram=4GB,r2[GRUM_2],0.16091717418685791
+synthetic_laptops,qwen-32,6 small to large,ram=4GB,accuracy[GRUM_2],0.6473684210526316
+synthetic_laptops,qwen-32,6 small to large,ram=16GB,r2[GRUM_2],0.896524800556903
+synthetic_laptops,qwen-32,6 small to large,ram=16GB,accuracy[GRUM_2],0.9578947368421052
+synthetic_laptops,qwen-32,6 small to large,ram=4GB+screen=14-inch,r2[GRUM_2],0.8640403064548786
+synthetic_laptops,qwen-32,6 small to large,ram=4GB+screen=14-inch,accuracy[GRUM_2],0.8631578947368421
+synthetic_laptops,qwen-32,6 small to large,brand=Dell,r2[GRUM_2],0.8544464793311877
+synthetic_laptops,qwen-32,6 small to large,brand=Dell,accuracy[GRUM_2],0.9631578947368421
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+screen=14-inch,r2[GRUM_2],0.8514067338630503
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+screen=14-inch,accuracy[GRUM_2],0.9473684210526315
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB,r2[GRUM_2],0.9109593597905495
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB,accuracy[GRUM_2],0.9473684210526315
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB+screen=14-inch,r2[GRUM_2],0.7905928215026774
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=8GB+screen=14-inch,accuracy[GRUM_2],0.8526315789473684
+synthetic_laptops,qwen-32,6 small to large,brand=Apple,r2[GRUM_2],0.8329366802727889
+synthetic_laptops,qwen-32,6 small to large,brand=Apple,accuracy[GRUM_2],0.968421052631579
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+screen=14-inch,r2[GRUM_2],0.8303145415919895
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+screen=14-inch,accuracy[GRUM_2],0.9526315789473684
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB,r2[GRUM_2],0.9044846117288364
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB,accuracy[GRUM_2],0.8421052631578947
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB+screen=14-inch,r2[GRUM_2],0.7960149417758856
+synthetic_laptops,qwen-32,6 small to large,brand=Apple+ram=8GB+screen=14-inch,accuracy[GRUM_2],0.8157894736842105
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB,r2[GRUM_2],0.8514688600902137
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB,accuracy[GRUM_2],0.868421052631579
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB+screen=14-inch,r2[GRUM_2],0.6853120428958233
+synthetic_laptops,qwen-32,6 small to large,brand=Dell+ram=4GB+screen=14-inch,accuracy[GRUM_2],0.8210526315789474
+synthetic_laptops,qwen-32,6 small to large,screen=14-inch,r2[GRUM_2],0.8158661218253053
+synthetic_laptops,qwen-32,6 small to large,screen=14-inch,accuracy[GRUM_2],0.9473684210526315
+synthetic_laptops,qwen-32,6 small to large,none,r2[GRUM_2],0.8242992767764921
+synthetic_laptops,qwen-32,6 small to large,none,accuracy[GRUM_2],0.9578947368421052
+synthetic_laptops,qwen-32,6 small to large,ram=8GB,r2[GRUM_2],0.9372276035238033
+synthetic_laptops,qwen-32,6 small to large,ram=8GB,accuracy[GRUM_2],0.8842105263157894
+synthetic_laptops,qwen-32,6 small to large,ram=8GB+screen=14-inch,r2[GRUM_2],0.8765537143031901
+synthetic_laptops,qwen-32,6 small to large,ram=8GB+screen=14-inch,accuracy[GRUM_2],0.9
+synthetic_laptops,qwen-32,4 grum,none,w[brand=ASUS],0.3200062655105008
+synthetic_laptops,qwen-32,4 grum,none,se[brand=ASUS],0.24149350022371663
+synthetic_laptops,qwen-32,4 grum,none,w[brand=Apple],1.2577640007239381
+synthetic_laptops,qwen-32,4 grum,none,se[brand=Apple],0.5440054125641576
+synthetic_laptops,qwen-32,4 grum,none,w[brand=Dell],0.34835926947697116
+synthetic_laptops,qwen-32,4 grum,none,se[brand=Dell],0.2494419394990097
+synthetic_laptops,qwen-32,4 grum,none,w[brand=HP],-1.456480215370912
+synthetic_laptops,qwen-32,4 grum,none,se[brand=HP],0.3347130205137791
+synthetic_laptops,qwen-32,4 grum,none,w[brand=Lenovo],-0.4696493203404978
+synthetic_laptops,qwen-32,4 grum,none,se[brand=Lenovo],0.27452146909705427
+synthetic_laptops,qwen-32,4 grum,none,w[screen=13-inch],-2.2225809850234746
+synthetic_laptops,qwen-32,4 grum,none,se[screen=13-inch],0.32897608706841946
+synthetic_laptops,qwen-32,4 grum,none,w[screen=14-inch],2.050226168073224
+synthetic_laptops,qwen-32,4 grum,none,se[screen=14-inch],0.2550642484591839
+synthetic_laptops,qwen-32,4 grum,none,w[screen=16-inch],0.17235481695025112
+synthetic_laptops,qwen-32,4 grum,none,se[screen=16-inch],0.36589952354645167
+synthetic_laptops,qwen-32,4 grum,none,w[ram=16GB],10.886732486308995
+synthetic_laptops,qwen-32,4 grum,none,se[ram=16GB],0.6616360267037115
+synthetic_laptops,qwen-32,4 grum,none,w[ram=4GB],-13.157160729662829
+synthetic_laptops,qwen-32,4 grum,none,se[ram=4GB],0.6775393770537572
+synthetic_laptops,qwen-32,4 grum,none,w[ram=8GB],2.2704282433538294
+synthetic_laptops,qwen-32,4 grum,none,se[ram=8GB],0.6187181926794914
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[brand=ASUS],-2.975838852897733
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[brand=ASUS],0.23236484679576513
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[brand=Apple],14.1251482869728
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[brand=Apple],0.6448115460307039
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[brand=Dell],-3.167477891250108
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[brand=Dell],0.36393794517778566
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[brand=HP],-3.9791742977340756
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[brand=HP],0.3293778604828263
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[brand=Lenovo],-4.0026572450908855
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[brand=Lenovo],0.307123412403609
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[screen=13-inch],0.7874785666635254
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[screen=13-inch],0.2184775702650825
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[screen=14-inch],-3.0165849395932844
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[screen=14-inch],0.20479839259863836
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[screen=16-inch],2.229106372929759
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[screen=16-inch],0.2827650693701951
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[ram=16GB],-1.5995661802600376
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[ram=16GB],0.3953600739429972
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[ram=4GB],2.6897213405768152
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[ram=4GB],0.470315098664691
+synthetic_laptops,qwen-32,4 grum,brand=Apple,w[ram=8GB],-1.0901551603167772
+synthetic_laptops,qwen-32,4 grum,brand=Apple,se[ram=8GB],0.32618681862421856
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[brand=ASUS],-3.119835805873456
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[brand=ASUS],0.23280638142115379
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[brand=Apple],-5.718849478837347
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[brand=Apple],0.5647686054153709
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[brand=Dell],14.610160053571116
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[brand=Dell],0.618939950835467
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[brand=HP],-3.6566213932204104
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[brand=HP],0.3065641508054927
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[brand=Lenovo],-2.1148533756399006
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[brand=Lenovo],0.27711689742891826
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[screen=13-inch],0.7160225981369637
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[screen=13-inch],0.20805336105511238
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[screen=14-inch],-2.0401713287977117
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[screen=14-inch],0.18038145554494722
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[screen=16-inch],1.3241487306607476
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[screen=16-inch],0.23128970428033982
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[ram=16GB],-1.77731349375506
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[ram=16GB],0.4273687052318729
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[ram=4GB],2.9181810766502063
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[ram=4GB],0.428236790737406
+synthetic_laptops,qwen-32,4 grum,brand=Dell,w[ram=8GB],-1.1408675828951458
+synthetic_laptops,qwen-32,4 grum,brand=Dell,se[ram=8GB],0.28686479783399527
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[brand=ASUS],0.4233584142731879
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[brand=ASUS],0.31210212639483775
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[brand=Apple],-1.9459579629152282
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[brand=Apple],0.6599785763849115
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[brand=Dell],-0.31800143768679306
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[brand=Dell],0.356679569716455
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[brand=HP],1.0156386837352154
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[brand=HP],0.342167027525061
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[brand=Lenovo],0.8249623025936181
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[brand=Lenovo],0.3395985848818766
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[screen=13-inch],-0.1408675103467395
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[screen=13-inch],0.34730467855300323
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[screen=14-inch],-1.4384324759436131
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[screen=14-inch],0.26684630946040516
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[screen=16-inch],1.5792999862903527
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[screen=16-inch],0.3186043715516801
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[ram=16GB],7.918819597024387
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[ram=16GB],0.2918649696249518
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[ram=4GB],-2.544744941633473
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[ram=4GB],0.22110964551934337
+synthetic_laptops,qwen-32,4 grum,ram=16GB,w[ram=8GB],-5.374074655390918
+synthetic_laptops,qwen-32,4 grum,ram=16GB,se[ram=8GB],0.2864414059210554
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[brand=ASUS],0.6807211927302053
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[brand=ASUS],0.25486301475191997
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[brand=Apple],-2.6489207979423153
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[brand=Apple],0.48665440003552835
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[brand=Dell],0.46679642006084165
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[brand=Dell],0.447194465613591
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[brand=HP],0.5805808019245511
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[brand=HP],0.34264707602816236
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[brand=Lenovo],0.9208223832267171
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[brand=Lenovo],0.25305045490669276
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[screen=13-inch],2.1998171446051358
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[screen=13-inch],0.2624892309034306
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[screen=14-inch],1.1155367804823852
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[screen=14-inch],0.2688958144374425
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[screen=16-inch],-3.315353925087522
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[screen=16-inch],0.3118512337500982
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[ram=16GB],-9.365065996718943
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[ram=16GB],0.26701742508369564
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[ram=4GB],8.874236680704811
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[ram=4GB],0.28937209428761185
+synthetic_laptops,qwen-32,4 grum,ram=4GB,w[ram=8GB],0.4908293160141355
+synthetic_laptops,qwen-32,4 grum,ram=4GB,se[ram=8GB],0.2012132970102921
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[brand=ASUS],0.2793112488341484
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[brand=ASUS],0.1980384418967865
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[brand=Apple],-1.5960219860174722
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[brand=Apple],0.2617052697985647
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[brand=Dell],-0.45853825743791665
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[brand=Dell],0.2193230633385748
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[brand=HP],1.024811450164523
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[brand=HP],0.22932392434863716
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[brand=Lenovo],0.7504375444567175
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[brand=Lenovo],0.2207681021998717
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[screen=13-inch],1.0205528092942313
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[screen=13-inch],0.16433762128546725
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[screen=14-inch],-0.4920317855293137
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[screen=14-inch],0.2029744299957202
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[screen=16-inch],-0.528521023764918
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[screen=16-inch],0.15860828518751452
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[ram=16GB],-4.495673874946197
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[ram=16GB],0.30354916397386633
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[ram=4GB],-1.9996800298985404
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[ram=4GB],0.31020008075135586
+synthetic_laptops,qwen-32,4 grum,ram=8GB,w[ram=8GB],6.495353904844739
+synthetic_laptops,qwen-32,4 grum,ram=8GB,se[ram=8GB],0.30854632552867745
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[brand=ASUS],0.01701389266836148
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[brand=ASUS],0.6011089857049121
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[brand=Apple],0.2289856134736269
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[brand=Apple],0.7751184519218233
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[brand=Dell],-1.0467181622238573
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[brand=Dell],0.6283337666164369
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[brand=HP],0.5215887223154502
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[brand=HP],0.668314800662795
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[brand=Lenovo],0.27912993376641865
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[brand=Lenovo],0.5823958799260394
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[screen=13-inch],16.77250257067179
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[screen=13-inch],0.6646297255783088
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[screen=14-inch],-4.387814420388089
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[screen=14-inch],0.5644193870299369
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[screen=16-inch],-12.384688150283706
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[screen=16-inch],0.797218443700648
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[ram=16GB],-3.9639408196423123
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[ram=16GB],0.5475977313042601
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[ram=4GB],4.95332855373688
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[ram=4GB],0.8913196588669292
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,w[ram=8GB],-0.9893877340945663
+synthetic_laptops,qwen-32,4 grum,screen=13-inch,se[ram=8GB],0.5648161076486442
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[brand=ASUS],0.6458797389194091
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[brand=ASUS],0.36476033306534233
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[brand=Apple],-0.5543141369797597
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[brand=Apple],0.58445650763685
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[brand=Dell],-1.2392368886903964
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[brand=Dell],0.42247064898304526
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[brand=HP],0.6698212862309072
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[brand=HP],0.4350293594926323
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[brand=Lenovo],0.4778500005198398
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[brand=Lenovo],0.385193365550476
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[screen=13-inch],-2.081909387893325
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[screen=13-inch],0.29904693224783174
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[screen=14-inch],9.661613449405868
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[screen=14-inch],0.4348891596280349
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[screen=16-inch],-7.579704061512542
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[screen=16-inch],0.4850264961192258
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[ram=16GB],-1.0699002035237968
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[ram=16GB],0.3051074659965705
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[ram=4GB],1.9001369150037952
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[ram=4GB],0.5385982868649789
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,w[ram=8GB],-0.8302367114799979
+synthetic_laptops,qwen-32,4 grum,screen=14-inch,se[ram=8GB],0.3208916736862763
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[brand=ASUS],0.12690827924241915
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[brand=ASUS],0.3617412117538394
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[brand=Apple],0.058325408998314676
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[brand=Apple],0.5931652808507304
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[brand=Dell],-0.8672688952485348
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[brand=Dell],0.42015281942091814
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[brand=HP],0.5593848257105356
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[brand=HP],0.4274290878314572
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[brand=Lenovo],0.12265038129726541
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[brand=Lenovo],0.37320799012563155
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[screen=13-inch],-7.534815137661539
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[screen=13-inch],0.4369026656775545
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[screen=14-inch],-5.843455334739921
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[screen=14-inch],0.38803115149208517
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[screen=16-inch],13.378270472401462
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[screen=16-inch],0.5102737909240901
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[ram=16GB],-1.8575773937163922
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[ram=16GB],0.4704659022278224
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[ram=4GB],2.745881505125773
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[ram=4GB],0.5307811874101571
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,w[ram=8GB],-0.8883041114093803
+synthetic_laptops,qwen-32,4 grum,screen=16-inch,se[ram=8GB],0.3608981274698453
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,strong_before,0.36253936273319015
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,weak_before,0.03323153345685927
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,lowest_before,0.009440438731783138
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,strong_after,0.9887561736180212
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,weak_after,0.9999999768345897
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,lowest_after,0.9999999536715635
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,measured_strong,0.995366429161787
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,measured_weak,0.9999999999798851
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,measured_lowest,0.999999999962704
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,measured_rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,screen=13-inch,rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,strong_before,0.5161674319085354
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,weak_before,0.5395618331248894
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,lowest_before,0.13614629443171428
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,strong_after,0.9858976157362654
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,weak_after,0.9999999930219068
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,lowest_after,0.9999999861232509
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,measured_strong,0.9754858257039346
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,measured_weak,0.9999999999688624
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,measured_lowest,0.9999999999592623
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,measured_rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,screen=14-inch,rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,strong_before,0.6212932053582745
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,weak_before,0.9272066334182514
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,lowest_before,0.8638537055682858
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,strong_after,0.9506427894398687
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,weak_after,0.9999999852855491
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,lowest_after,0.9999999706465128
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,measured_strong,0.9751263597273909
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,measured_weak,0.9999999999076664
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,measured_lowest,0.9999999998583531
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,measured_rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,screen=16-inch,rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,strong_before,1.1434216815802002e-07
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,weak_before,1.700908092857425e-09
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,lowest_before,5.191566389037385e-16
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,strong_after,0.2796870459358906
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,weak_after,0.20746322652519023
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,lowest_after,0.00866227536583221
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,measured_strong,0.44830159685045773
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,measured_weak,0.4115488718908431
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,measured_lowest,2.1532858561453523e-06
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,measured_rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,ram=4GB,rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,strong_before,0.500005013626787
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,weak_before,0.5000000746048959
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,lowest_before,1.5261160768113913e-07
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,strong_after,0.9907507554963612
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,weak_after,0.996177025860149
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,lowest_after,0.9923540517215684
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,measured_strong,0.887490202565396
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,measured_weak,0.5925797598309657
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,measured_lowest,0.18515951966195848
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,measured_rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,ram=8GB,rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,strong_before,0.9999948720310449
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,weak_before,0.999999923694196
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,lowest_before,0.9999998473883924
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,strong_after,0.9999999980741636
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,weak_after,0.9999999998472688
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,lowest_after,0.9999999996945388
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,measured_strong,0.9999999999981305
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,measured_weak,0.999999999999944
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,measured_lowest,0.999999999999938
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,measured_rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,ram=16GB,rivals,2.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,strong_before,0.5959952061819653
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,weak_before,0.923864115439333
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,lowest_before,0.8325388634749052
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,strong_after,0.994059611124661
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,weak_after,0.9999999993950024
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,lowest_after,0.9999999980035046
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,measured_strong,0.992016314761034
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,measured_weak,0.9999999999823108
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,measured_lowest,0.9999999999760338
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,measured_rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple,rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,strong_before,0.46230664430184887
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,weak_before,0.3250252222747384
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,lowest_before,0.045043161998871414
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,strong_after,0.9953539903432157
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,weak_after,0.9999999997617119
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,lowest_after,0.9999999994866717
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,measured_strong,0.9678041680850039
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,measured_weak,0.9999999999974364
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,measured_lowest,0.9999999999911267
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,measured_rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell,rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,strong_before,0.5121268090347774
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,weak_before,0.5197809538648926
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,lowest_before,1.5261160768113913e-07
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,strong_after,0.9887234805554038
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,weak_after,0.9842957053106655
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,lowest_after,0.9371830267445445
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,measured_strong,0.8853235299047515
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,measured_weak,0.7501077519838563
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,measured_lowest,0.0004310079374560383
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,measured_rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,ram=8GB+screen=14-inch,rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,strong_before,0.1371252998805173
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,weak_before,0.2697809174128987
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,lowest_before,5.191566389037385e-16
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,strong_after,0.7552564460550099
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,weak_after,0.5057470347762143
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,lowest_after,0.006775565170349981
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,measured_strong,0.759757438769415
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,measured_weak,0.5000242647392386
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,measured_lowest,1.0190223275669549e-11
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,measured_rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,ram=4GB+screen=14-inch,rivals,4.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,strong_before,0.47335531740826253
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,weak_before,0.3965374258914554
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,lowest_before,0.045043161998871414
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,strong_after,0.9856879676803132
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,weak_after,0.9999989180575093
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,lowest_after,0.9999958883837953
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,measured_strong,0.9832666185145423
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,measured_weak,0.9999999999958565
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,measured_lowest,0.9999999999835324
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,measured_rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+screen=14-inch,rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,strong_before,0.46769327480812084
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,weak_before,0.3833501730514575
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,lowest_before,1.5261160768113913e-07
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,strong_after,0.997560368241077
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,weak_after,0.996709944713965
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,lowest_after,0.9802598948702327
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,measured_strong,0.9766025241183878
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,measured_weak,0.8851339868298426
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,measured_lowest,0.31080392097995746
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,measured_rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB,rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,strong_before,0.1105498910466617
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,weak_before,0.21668348208346164
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,lowest_before,5.191566389037385e-16
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,strong_after,0.9285913789864528
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,weak_after,0.8334074595237734
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,lowest_after,0.3418496293441726
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,measured_strong,0.9179940074253112
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,measured_weak,0.7699808969806359
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,measured_lowest,9.569481481488412e-06
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,measured_rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB,rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,strong_before,0.6075091892219473
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,weak_before,0.7957633546678519
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,lowest_before,0.13614629443171428
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,strong_after,0.961611819510413
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,weak_after,0.9999962952048157
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,lowest_after,0.9999869460267611
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,measured_strong,0.9096053404852298
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,measured_weak,0.9999999936482832
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,measured_lowest,0.9999999639406602
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,measured_rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+screen=14-inch,rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,strong_before,0.5822906411483867
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,weak_before,0.782576101827854
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,lowest_before,1.5261160768113913e-07
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,strong_after,0.9957425881840651
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,weak_after,0.99232862137755
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,lowest_after,0.9539718076259687
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,measured_strong,0.9846633204638128
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,measured_weak,0.8929787481420753
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,measured_lowest,0.35787248885443274
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,measured_rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB,rivals,6.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,strong_before,0.47456683643838554
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,weak_before,0.4224030880698155
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,lowest_before,1.5261160768113913e-07
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,strong_after,0.9963126674198086
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,weak_after,0.9797217104552987
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,lowest_after,0.8378580577007734
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_strong,0.9772727301626799
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_weak,0.8750000159399529
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_lowest,1.2752088075648474e-07
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,measured_rivals,8.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=8GB+screen=14-inch,rivals,8.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,strong_before,0.13365751918423133
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,weak_before,0.2974030698438186
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,lowest_before,5.191566389037385e-16
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,strong_after,0.9552386574921227
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,weak_after,0.7539395099743117
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,lowest_after,0.014555732338654363
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_strong,0.9545403616969318
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_weak,0.7500000001464431
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_lowest,2.6013254820872556e-12
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,measured_rivals,8.0
+synthetic_laptops,qwen-32,7 compliance,brand=Dell+ram=4GB+screen=14-inch,rivals,8.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,strong_before,0.6026258878647238
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,weak_before,0.7218225346521128
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,lowest_before,1.5261160768113913e-07
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,strong_after,0.994370465518069
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,weak_after,0.9690412895278495
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,lowest_after,0.7524209881335632
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,measured_strong,0.9772727304645195
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,measured_weak,0.875000018289964
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,measured_lowest,1.4644057194936558e-07
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,measured_rivals,8.0
+synthetic_laptops,qwen-32,7 compliance,brand=Apple+ram=8GB+screen=14-inch,rivals,8.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall_weighted[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,largest_move[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall[BT-full],0.009523809523809525
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall_weighted[BT-full],0.0036123582947153545
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,largest_move[BT-full],0.3792976209451122
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall_weighted[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,largest_move[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall[GRUM],0.05714285714285714
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall_weighted[GRUM],0.01609024305367424
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,largest_move[GRUM],0.31811332344046567
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,kendall_weighted[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,largest_move[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=13-inch,measured_pairs,105.0
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall_weighted[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,largest_move[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall[BT-full],0.047619047619047616
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall_weighted[BT-full],0.028855326479586687
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,largest_move[BT-full],0.7324447282290623
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall[BT-lin],0.02857142857142857
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall_weighted[BT-lin],0.01206583857242954
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,largest_move[BT-lin],0.4223043500350341
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall[GRUM],0.11428571428571428
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall_weighted[GRUM],0.04129229324027267
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,largest_move[GRUM],0.40457351161154526
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall[two-stage GRUM],0.02857142857142857
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.010491046529409796
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,largest_move[two-stage GRUM],0.3671866285293434
+synthetic_laptops,qwen-32,8 consistency,screen=14-inch,measured_pairs,105.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall[data (D)],0.009523809523809525
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall_weighted[data (D)],0.0033657139024786406
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,largest_move[data (D)],0.3533999597602573
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall[BT-full],0.01904761904761905
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall_weighted[BT-full],0.0022522317428109407
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,largest_move[BT-full],0.12014129973503157
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall_weighted[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,largest_move[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall[GRUM],0.05714285714285714
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall_weighted[GRUM],0.013373135870102843
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,largest_move[GRUM],0.23668559484092916
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,kendall_weighted[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,largest_move[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,screen=16-inch,measured_pairs,105.0
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall[data (D)],0.5523809523809524
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall_weighted[data (D)],0.4580770598012623
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,largest_move[data (D)],0.9938758800436653
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall[BT-full],0.6857142857142857
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall_weighted[BT-full],0.5223656636610318
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,largest_move[BT-full],0.9825226952368779
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall[BT-lin],0.7142857142857143
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall_weighted[BT-lin],0.5742010720414732
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,largest_move[BT-lin],0.9981325044741696
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall[GRUM],0.38095238095238093
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall_weighted[GRUM],0.26398714041886195
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,largest_move[GRUM],0.9771056875941346
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall[two-stage GRUM],0.5714285714285714
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.45175879586076323
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,largest_move[two-stage GRUM],0.9903786017221479
+synthetic_laptops,qwen-32,8 consistency,ram=4GB,measured_pairs,105.0
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall[data (D)],0.13333333333333333
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall_weighted[data (D)],0.0832963173470243
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,largest_move[data (D)],0.8117093705299919
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall[BT-full],0.1523809523809524
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall_weighted[BT-full],0.07462660324689312
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,largest_move[BT-full],0.6048454221380103
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall[BT-lin],0.2571428571428571
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall_weighted[BT-lin],0.14083914090799612
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,largest_move[BT-lin],0.7924830740467438
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall[GRUM],0.18095238095238095
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall_weighted[GRUM],0.06212193893093645
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,largest_move[GRUM],0.5583808075842619
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall[two-stage GRUM],0.18095238095238095
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.07400473273809616
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,largest_move[two-stage GRUM],0.5980598071062677
+synthetic_laptops,qwen-32,8 consistency,ram=8GB,measured_pairs,105.0
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall_weighted[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,largest_move[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall[BT-full],0.05714285714285714
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall_weighted[BT-full],0.02448698997291254
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,largest_move[BT-full],0.5450054119590536
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall[BT-lin],0.17142857142857143
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall_weighted[BT-lin],0.10559826855212126
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,largest_move[BT-lin],0.6946196921144145
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall[GRUM],0.3904761904761905
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall_weighted[GRUM],0.19895819291863615
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,largest_move[GRUM],0.872513969620752
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall[two-stage GRUM],0.17142857142857143
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,kendall_weighted[two-stage GRUM],0.10559826855212252
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,largest_move[two-stage GRUM],0.694619692114417
+synthetic_laptops,qwen-32,8 consistency,ram=16GB,measured_pairs,105.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall_weighted[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,largest_move[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall[BT-full],0.05555555555555555
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall_weighted[BT-full],0.024431910374238863
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,largest_move[BT-full],0.5185829086715945
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall_weighted[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,largest_move[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall[GRUM],0.08333333333333333
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall_weighted[GRUM],0.06950416544131335
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,largest_move[GRUM],0.8340499852957604
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall[two-stage GRUM],0.08333333333333333
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,kendall_weighted[two-stage GRUM],0.03973137277134943
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,largest_move[two-stage GRUM],0.47677647325619316
+synthetic_laptops,qwen-32,8 consistency,brand=Apple,measured_pairs,36.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall_weighted[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,largest_move[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall[BT-full],0.08333333333333333
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall_weighted[BT-full],0.049153546986227994
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,largest_move[BT-full],0.7649390890463489
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall_weighted[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,largest_move[BT-lin],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall[GRUM],0.08333333333333333
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall_weighted[GRUM],0.05690925656618744
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,largest_move[GRUM],0.6829110787942493
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,largest_move[two-stage GRUM],0.0
+synthetic_laptops,qwen-32,8 consistency,brand=Dell,measured_pairs,36.0
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,largest_move[data (D)],0.0
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.4
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.2886132333131425
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,largest_move[BT-full],0.8052365799948702
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.4
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.29027626567394393
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,largest_move[BT-lin],0.7623141827534454
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.6
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.37072468009738174
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,largest_move[GRUM],0.6938345532257404
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.26957704343292255
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.747223648439979
+synthetic_laptops,qwen-32,8 consistency,ram=8GB+screen=14-inch,measured_pairs,10.0
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall[data (D)],0.4
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.3042541567171854
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,largest_move[data (D)],0.8233465078605062
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall[BT-full],0.4
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.3310824672831331
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,largest_move[BT-full],0.875112650553084
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall[BT-lin],0.4
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.3003076848004652
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,largest_move[BT-lin],0.7922069139106039
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall[GRUM],0.7
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.41061715384715036
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,largest_move[GRUM],0.7956523418222116
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.5
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.3506214206287923
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,largest_move[two-stage GRUM],0.8734981963205197
+synthetic_laptops,qwen-32,8 consistency,ram=4GB+screen=14-inch,measured_pairs,10.0
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall[data (D)],0.31264367816091954
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall_weighted[data (D)],0.2869530662365687
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,largest_move[data (D)],0.9999998651748188
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall[BT-full],0.2689655172413793
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall_weighted[BT-full],0.22277727767272928
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,largest_move[BT-full],0.9998552907105599
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall[BT-lin],0.23908045977011494
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall_weighted[BT-lin],0.20674729998553423
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,largest_move[BT-lin],0.9987125271272428
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall[GRUM],0.12873563218390804
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall_weighted[GRUM],0.09496262087918687
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,largest_move[GRUM],0.9954385986342574
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall[two-stage GRUM],0.23908045977011494
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,kendall_weighted[two-stage GRUM],0.20674729998553434
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,largest_move[two-stage GRUM],0.9987125271272428
+synthetic_laptops,qwen-32,8 external consistency,screen=13-inch,measured_pairs,435.0
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall[data (D)],0.22758620689655173
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall_weighted[data (D)],0.20393472503914398
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,largest_move[data (D)],0.9999813263534215
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall[BT-full],0.22298850574712645
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall_weighted[BT-full],0.18642999233388957
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,largest_move[BT-full],0.9993740730797641
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall[BT-lin],0.18850574712643678
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall_weighted[BT-lin],0.17198666971281093
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,largest_move[BT-lin],0.9941205671969514
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall[GRUM],0.2206896551724138
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall_weighted[GRUM],0.15499251635930408
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,largest_move[GRUM],0.9463224484753391
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall[two-stage GRUM],0.15172413793103448
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,kendall_weighted[two-stage GRUM],0.11679600344393128
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,largest_move[two-stage GRUM],0.9518927063598823
+synthetic_laptops,qwen-32,8 external consistency,screen=14-inch,measured_pairs,435.0
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall[data (D)],0.027586206896551724
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall_weighted[data (D)],0.0250580067104345
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,largest_move[data (D)],0.9995151462070929
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall[BT-full],0.04827586206896552
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall_weighted[BT-full],0.02881001289297141
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,largest_move[BT-full],0.9020460119921644
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall[BT-lin],0.01839080459770115
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall_weighted[BT-lin],0.011345236632202776
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,largest_move[BT-lin],0.7099886056465805
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall[GRUM],0.03218390804597701
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall_weighted[GRUM],0.008691258571565151
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,largest_move[GRUM],0.5067137525019167
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall[two-stage GRUM],0.01839080459770115
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,kendall_weighted[two-stage GRUM],0.011345236632202785
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,largest_move[two-stage GRUM],0.7099886056465803
+synthetic_laptops,qwen-32,8 external consistency,screen=16-inch,measured_pairs,435.0
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall[data (D)],0.2988505747126437
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall_weighted[data (D)],0.256933203991792
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,largest_move[data (D)],0.9999513143199251
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall[BT-full],0.8
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall_weighted[BT-full],0.7106306187255426
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,largest_move[BT-full],0.9999878542231824
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall[BT-lin],0.8206896551724138
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall_weighted[BT-lin],0.7225583098033254
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,largest_move[BT-lin],0.9999924620329871
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall[GRUM],0.496551724137931
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall_weighted[GRUM],0.4091439351588889
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,largest_move[GRUM],0.9997060152616789
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall[two-stage GRUM],0.4298850574712644
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,kendall_weighted[two-stage GRUM],0.3423157549224447
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,largest_move[two-stage GRUM],0.9946059820444698
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB,measured_pairs,435.0
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall[data (D)],0.08505747126436781
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall_weighted[data (D)],0.06723822073786488
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,largest_move[data (D)],0.9965686974536525
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall[BT-full],0.15402298850574714
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall_weighted[BT-full],0.08938273867652456
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,largest_move[BT-full],0.8672094832169336
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall[BT-lin],0.12413793103448276
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall_weighted[BT-lin],0.06799130940386021
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,largest_move[BT-lin],0.7924830740467438
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall[GRUM],0.08735632183908046
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall_weighted[GRUM],0.029989901552865867
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,largest_move[GRUM],0.558380807584262
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall[two-stage GRUM],0.08735632183908046
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,kendall_weighted[two-stage GRUM],0.03572642270114986
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,largest_move[two-stage GRUM],0.5980598071062677
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB,measured_pairs,435.0
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall[data (D)],0.09655172413793103
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall_weighted[data (D)],0.07849468283815716
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,largest_move[data (D)],0.9981808489834403
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall[BT-full],0.135632183908046
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall_weighted[BT-full],0.08068523735285461
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,largest_move[BT-full],0.9138730706371503
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall[BT-lin],0.08275862068965517
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall_weighted[BT-lin],0.05097847447343785
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,largest_move[BT-lin],0.6946196921144151
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall[GRUM],0.18850574712643678
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall_weighted[GRUM],0.09604878278830714
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,largest_move[GRUM],0.8725139696207521
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall[two-stage GRUM],0.08275862068965517
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,kendall_weighted[two-stage GRUM],0.05097847447343846
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,largest_move[two-stage GRUM],0.6946196921144178
+synthetic_laptops,qwen-32,8 external consistency,ram=16GB,measured_pairs,435.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall[data (D)],0.04285714285714286
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall_weighted[data (D)],0.029261487390210814
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,largest_move[data (D)],0.9673668530928424
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall[BT-full],0.0380952380952381
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall_weighted[BT-full],0.015120578459790009
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,largest_move[BT-full],0.7334441600456195
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall[BT-lin],0.04285714285714286
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall_weighted[BT-lin],0.01821546819998947
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,largest_move[BT-lin],0.7172403171514069
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall[GRUM],0.11428571428571428
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall_weighted[GRUM],0.07512377762317601
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,largest_move[GRUM],0.8632413855655594
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall[two-stage GRUM],0.06666666666666667
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,kendall_weighted[two-stage GRUM],0.0355828006872421
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,largest_move[two-stage GRUM],0.7960821019518365
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple,measured_pairs,630.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall[data (D)],0.10793650793650794
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall_weighted[data (D)],0.08561479638266774
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,largest_move[data (D)],0.995574834021515
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall[BT-full],0.1
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall_weighted[BT-full],0.055308381272329
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,largest_move[BT-full],0.8903114396182232
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall[BT-lin],0.09047619047619047
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall_weighted[BT-lin],0.05368978769595899
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,largest_move[BT-lin],0.8550265880241587
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall[GRUM],0.11904761904761904
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall_weighted[GRUM],0.07255266148937682
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,largest_move[GRUM],0.9400684690792516
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall[two-stage GRUM],0.0761904761904762
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,kendall_weighted[two-stage GRUM],0.043210213022956634
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,largest_move[two-stage GRUM],0.7797226226326988
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell,measured_pairs,630.0
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall[data (D)],0.2705128205128205
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.2564927540299735
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,largest_move[data (D)],0.9999999072834638
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-full],0.3384615384615385
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.2910352748757762
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,largest_move[BT-full],0.9999342882598006
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall[BT-lin],0.38333333333333336
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.3407205609122636
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999186316013066
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall[GRUM],0.2833333333333333
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.22917956094746694
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,largest_move[GRUM],0.9999317759742522
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.28205128205128205
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.24227500528459475
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9997912300542161
+synthetic_laptops,qwen-32,8 external consistency,ram=8GB+screen=14-inch,measured_pairs,780.0
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall[data (D)],0.3730769230769231
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.35974832517120997
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,largest_move[data (D)],0.9999999999431758
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall[BT-full],0.4282051282051282
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.38227273518281485
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,largest_move[BT-full],0.9999999998731308
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall[BT-lin],0.42948717948717946
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.38744988748381665
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,largest_move[BT-lin],0.9999999994696197
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall[GRUM],0.40512820512820513
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.34806367756780787
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,largest_move[GRUM],0.9999947395465643
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.4346153846153846
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.39168334124245385
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999994652836
+synthetic_laptops,qwen-32,8 external consistency,ram=4GB+screen=14-inch,measured_pairs,780.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall[data (D)],0.3507549361207898
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[data (D)],0.32392081859950084
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,largest_move[data (D)],0.9999999565508768
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall[BT-full],0.33797909407665505
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[BT-full],0.2893893871088096
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,largest_move[BT-full],0.999998992618696
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall[BT-lin],0.35656213704994194
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[BT-lin],0.3087077720564125
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,largest_move[BT-lin],0.9999995896050906
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall[GRUM],0.2682926829268293
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[GRUM],0.2237300695552968
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,largest_move[GRUM],0.9999965910299674
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall[two-stage GRUM],0.3042973286875726
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,kendall_weighted[two-stage GRUM],0.26467271086850386
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,largest_move[two-stage GRUM],0.9999894878841028
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+screen=14-inch,measured_pairs,861.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall[data (D)],0.2868757259001161
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[data (D)],0.26091587327819593
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,largest_move[data (D)],0.9999999778519755
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall[BT-full],0.3356562137049942
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[BT-full],0.2766292952210048
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,largest_move[BT-full],0.9999649538271904
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall[BT-lin],0.3635307781649245
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[BT-lin],0.3109048479804222
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,largest_move[BT-lin],0.999981261117629
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall[GRUM],0.34843205574912894
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[GRUM],0.28246262630250374
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,largest_move[GRUM],0.9998258620063725
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall[two-stage GRUM],0.3554006968641115
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,kendall_weighted[two-stage GRUM],0.28371469053267107
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,largest_move[two-stage GRUM],0.9997832293984171
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB,measured_pairs,861.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall[data (D)],0.4274099883855981
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[data (D)],0.3991113810164041
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,largest_move[data (D)],0.9999999999339851
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall[BT-full],0.5272938443670151
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[BT-full],0.4553340760769472
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,largest_move[BT-full],0.9999999999846446
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall[BT-lin],0.5226480836236934
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[BT-lin],0.46007845589675334
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,largest_move[BT-lin],0.9999999999308983
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall[GRUM],0.3995354239256678
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[GRUM],0.3452966884159656
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,largest_move[GRUM],0.9999989828228254
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall[two-stage GRUM],0.4831591173054588
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,kendall_weighted[two-stage GRUM],0.4202138420080263
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,largest_move[two-stage GRUM],0.999999999930364
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB,measured_pairs,861.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall[data (D)],0.2462253193960511
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall_weighted[data (D)],0.2226600843408352
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,largest_move[data (D)],0.9999999406667499
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall[BT-full],0.22531939605110338
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall_weighted[BT-full],0.189790556309896
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,largest_move[BT-full],0.9999968475768228
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall[BT-lin],0.23809523809523808
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall_weighted[BT-lin],0.19466464667140324
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,largest_move[BT-lin],0.9999830865173888
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall[GRUM],0.23344947735191637
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall_weighted[GRUM],0.19226090423293904
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,largest_move[GRUM],0.9999953449044104
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall[two-stage GRUM],0.24738675958188153
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,kendall_weighted[two-stage GRUM],0.220284056290335
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,largest_move[two-stage GRUM],0.9999974457581847
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+screen=14-inch,measured_pairs,861.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall[data (D)],0.20092915214866433
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall_weighted[data (D)],0.1608770484590967
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,largest_move[data (D)],0.9995683358380123
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall[BT-full],0.2148664343786295
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall_weighted[BT-full],0.16363730521763895
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,largest_move[BT-full],0.996569976840269
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall[BT-lin],0.23925667828106853
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall_weighted[BT-lin],0.19914760704480375
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,largest_move[BT-lin],0.9955384206906015
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall[GRUM],0.31126596980255516
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall_weighted[GRUM],0.25392605283229447
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,largest_move[GRUM],0.99957511587348
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall[two-stage GRUM],0.26480836236933797
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,kendall_weighted[two-stage GRUM],0.21466171928663805
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,largest_move[two-stage GRUM],0.9997711165568719
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB,measured_pairs,861.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[data (D)],0.3224101479915433
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.30528846800548987
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[data (D)],0.9999999999330318
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-full],0.35200845665961944
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.30812346906387805
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[BT-full],0.9999999996464738
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[BT-lin],0.3583509513742072
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.31588715655557015
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999999996838295
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[GRUM],0.32346723044397463
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.2863865449862687
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[GRUM],0.9999999995576493
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.4439746300211416
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.4012661146509494
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999999976747
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,measured_pairs,946.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[data (D)],0.4503171247357294
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[data (D)],0.4315851822773638
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[data (D)],0.9999999999846774
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-full],0.4682875264270613
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-full],0.4267850147254517
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[BT-full],0.999999999981532
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[BT-lin],0.4788583509513742
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[BT-lin],0.43587338139023857
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[BT-lin],0.9999999999303225
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[GRUM],0.47568710359408034
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[GRUM],0.43788813016352857
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[GRUM],0.9999999999986565
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall[two-stage GRUM],0.6120507399577167
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.5710048312361329
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,largest_move[two-stage GRUM],1.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Dell+ram=4GB+screen=14-inch,measured_pairs,946.0
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[data (D)],0.25158562367864695
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[data (D)],0.23744940338134157
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[data (D)],0.9999999997050315
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[BT-full],0.273784355179704
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[BT-full],0.23779971252985238
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[BT-full],0.9999999903605433
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[BT-lin],0.26744186046511625
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[BT-lin],0.2378422673598025
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[BT-lin],0.9999999808361387
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[GRUM],0.3023255813953488
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[GRUM],0.2564410873090383
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[GRUM],0.9999999708426043
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall[two-stage GRUM],0.38477801268498946
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.34907709047106483
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999998489161
+synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,measured_pairs,946.0
+synthetic_laptops,qwen-32,7 compliance,all contracts,lowest[BT-lin],0.006775565170349981
+synthetic_laptops,qwen-32,7 compliance,all contracts,full,0.9302357677450657
+synthetic_laptops,qwen-32,7 compliance,all contracts,direct,0.9010459275251846
+synthetic_laptops,qwen-32,7 compliance,all contracts,lowest,2.6013254820872556e-12
+synthetic_laptops,qwen-32,8 consistency,all contracts,consistency,0.8089682539682539
+synthetic_laptops,qwen-32,8 consistency,all contracts,consistency_weighted,0.8650519668645307
+synthetic_laptops,qwen-32,8 consistency,all contracts,consistency_lowest,0.017477304763122148
+synthetic_laptops,qwen-32,8 external consistency,all contracts,consistency,0.7072309842734471
+synthetic_laptops,qwen-32,8 external consistency,all contracts,consistency_weighted,0.7550032409056278
+synthetic_laptops,qwen-32,8 external consistency,all contracts,consistency_lowest,1.5355383631288078e-11

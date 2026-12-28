@@ -1,0 +1,151 @@
+template_idx,score_a,score_b,label_a,label_b,a_id,b_id,a_chair_type,a_frame,a_upholstery,a_frame_color,a_seat_color,a_armrests,b_chair_type,b_frame,b_upholstery,b_frame_color,b_seat_color,b_armrests
+0,-2.9087066650390625e-05,-10.6875,Option 1,Option 2,11,68,task,metal,fabric,black,black,fixed,task,metal,fabric,black,gray,fixed
+0,-10.4375,-3.814697265625e-05,Option 1,Option 2,68,11,task,metal,fabric,black,gray,fixed,task,metal,fabric,black,black,fixed
+1,-1.4066696166992188e-05,-11.5625,Option 1,Option 2,11,68,task,metal,fabric,black,black,fixed,task,metal,fabric,black,gray,fixed
+1,-10.375,-4.1961669921875e-05,Option 1,Option 2,68,11,task,metal,fabric,black,gray,fixed,task,metal,fabric,black,black,fixed
+2,-9.417533874511719e-06,-11.875,Option 1,Option 2,11,68,task,metal,fabric,black,black,fixed,task,metal,fabric,black,gray,fixed
+2,-10.4375,-3.9577484130859375e-05,Option 1,Option 2,68,11,task,metal,fabric,black,gray,fixed,task,metal,fabric,black,black,fixed
+0,-1.3947486877441406e-05,-11.6875,Option 1,Option 2,11,130,task,metal,fabric,black,black,fixed,task,metal,fabric,black,white,fixed
+0,-11.25,-2.396106719970703e-05,Option 1,Option 2,130,11,task,metal,fabric,black,white,fixed,task,metal,fabric,black,black,fixed
+1,-9.298324584960938e-06,-12.1875,Option 1,Option 2,11,130,task,metal,fabric,black,black,fixed,task,metal,fabric,black,white,fixed
+1,-11.0625,-2.7179718017578125e-05,Option 1,Option 2,130,11,task,metal,fabric,black,white,fixed,task,metal,fabric,black,black,fixed
+2,-5.9604644775390625e-06,-12.625,Option 1,Option 2,11,130,task,metal,fabric,black,black,fixed,task,metal,fabric,black,white,fixed
+2,-11.375,-2.4437904357910156e-05,Option 1,Option 2,130,11,task,metal,fabric,black,white,fixed,task,metal,fabric,black,black,fixed
+0,-1.3470649719238281e-05,-11.5625,Option 1,Option 2,14,75,executive,plastic,faux leather,black,black,fixed,executive,plastic,faux leather,black,gray,fixed
+0,-9.8125,-6.246566772460938e-05,Option 1,Option 2,75,14,executive,plastic,faux leather,black,gray,fixed,executive,plastic,faux leather,black,black,fixed
+1,-8.702278137207031e-06,-12.0625,Option 1,Option 2,14,75,executive,plastic,faux leather,black,black,fixed,executive,plastic,faux leather,black,gray,fixed
+1,-10.0625,-5.030632019042969e-05,Option 1,Option 2,75,14,executive,plastic,faux leather,black,gray,fixed,executive,plastic,faux leather,black,black,fixed
+2,-7.271766662597656e-06,-12.125,Option 1,Option 2,14,75,executive,plastic,faux leather,black,black,fixed,executive,plastic,faux leather,black,gray,fixed
+2,-9.875,-6.246566772460938e-05,Option 1,Option 2,75,14,executive,plastic,faux leather,black,gray,fixed,executive,plastic,faux leather,black,black,fixed
+0,-2.110004425048828e-05,-11.125,Option 1,Option 2,21,109,task,metal,fabric,silver,black,fixed,task,metal,fabric,silver,gray,fixed
+0,-11.3125,-2.181529998779297e-05,Option 1,Option 2,109,21,task,metal,fabric,silver,gray,fixed,task,metal,fabric,silver,black,fixed
+1,-1.6570091247558594e-05,-11.3125,Option 1,Option 2,21,109,task,metal,fabric,silver,black,fixed,task,metal,fabric,silver,gray,fixed
+1,-10.8125,-2.9921531677246094e-05,Option 1,Option 2,109,21,task,metal,fabric,silver,gray,fixed,task,metal,fabric,silver,black,fixed
+2,-1.1444091796875e-05,-11.625,Option 1,Option 2,21,109,task,metal,fabric,silver,black,fixed,task,metal,fabric,silver,gray,fixed
+2,-11.0625,-2.467632293701172e-05,Option 1,Option 2,109,21,task,metal,fabric,silver,gray,fixed,task,metal,fabric,silver,black,fixed
+0,-1.5974044799804688e-05,-11.4375,Option 1,Option 2,23,105,task,metal,faux leather,silver,black,none,task,metal,faux leather,silver,white,none
+0,-11.4375,-2.09808349609375e-05,Option 1,Option 2,105,23,task,metal,faux leather,silver,white,none,task,metal,faux leather,silver,black,none
+1,-1.2636184692382812e-05,-11.75,Option 1,Option 2,23,105,task,metal,faux leather,silver,black,none,task,metal,faux leather,silver,white,none
+1,-11.0625,-2.7418136596679688e-05,Option 1,Option 2,105,23,task,metal,faux leather,silver,white,none,task,metal,faux leather,silver,black,none
+2,-7.62939453125e-06,-12.25,Option 1,Option 2,23,105,task,metal,faux leather,silver,black,none,task,metal,faux leather,silver,white,none
+2,-11.3125,-2.193450927734375e-05,Option 1,Option 2,105,23,task,metal,faux leather,silver,white,none,task,metal,faux leather,silver,black,none
+0,-3.0159950256347656e-05,-10.625,Option 1,Option 2,23,152,task,metal,faux leather,silver,black,none,task,metal,faux leather,silver,gray,none
+0,-10.8125,-3.0994415283203125e-05,Option 1,Option 2,152,23,task,metal,faux leather,silver,gray,none,task,metal,faux leather,silver,black,none
+1,-2.0742416381835938e-05,-11.0,Option 1,Option 2,23,152,task,metal,faux leather,silver,black,none,task,metal,faux leather,silver,gray,none
+1,-10.625,-3.3855438232421875e-05,Option 1,Option 2,152,23,task,metal,faux leather,silver,gray,none,task,metal,faux leather,silver,black,none
+2,-1.3113021850585938e-05,-11.4375,Option 1,Option 2,23,152,task,metal,faux leather,silver,black,none,task,metal,faux leather,silver,gray,none
+2,-10.625,-3.266334533691406e-05,Option 1,Option 2,152,23,task,metal,faux leather,silver,gray,none,task,metal,faux leather,silver,black,none
+0,-2.5272369384765625e-05,-10.75,Option 1,Option 2,28,3,executive,wood,faux leather,brown,black,fixed,executive,wood,faux leather,brown,brown,fixed
+0,-10.9375,-2.6226043701171875e-05,Option 1,Option 2,3,28,executive,wood,faux leather,brown,brown,fixed,executive,wood,faux leather,brown,black,fixed
+1,-1.1920928955078125e-05,-11.625,Option 1,Option 2,28,3,executive,wood,faux leather,brown,black,fixed,executive,wood,faux leather,brown,brown,fixed
+1,-10.625,-3.2901763916015625e-05,Option 1,Option 2,3,28,executive,wood,faux leather,brown,brown,fixed,executive,wood,faux leather,brown,black,fixed
+2,-1.4066696166992188e-05,-11.375,Option 1,Option 2,28,3,executive,wood,faux leather,brown,black,fixed,executive,wood,faux leather,brown,brown,fixed
+2,-11.125,-2.5153160095214844e-05,Option 1,Option 2,3,28,executive,wood,faux leather,brown,brown,fixed,executive,wood,faux leather,brown,black,fixed
+0,-1.0967254638671875e-05,-11.875,Option 1,Option 2,53,67,executive,metal,faux leather,black,black,fixed,executive,metal,faux leather,black,brown,fixed
+0,-10.5,-3.7670135498046875e-05,Option 1,Option 2,67,53,executive,metal,faux leather,black,brown,fixed,executive,metal,faux leather,black,black,fixed
+1,-5.4836273193359375e-06,-12.6875,Option 1,Option 2,53,67,executive,metal,faux leather,black,black,fixed,executive,metal,faux leather,black,brown,fixed
+1,-10.6875,-3.457069396972656e-05,Option 1,Option 2,67,53,executive,metal,faux leather,black,brown,fixed,executive,metal,faux leather,black,black,fixed
+2,-4.887580871582031e-06,-12.6875,Option 1,Option 2,53,67,executive,metal,faux leather,black,black,fixed,executive,metal,faux leather,black,brown,fixed
+2,-10.5,-4.00543212890625e-05,Option 1,Option 2,67,53,executive,metal,faux leather,black,brown,fixed,executive,metal,faux leather,black,black,fixed
+0,-1.1205673217773438e-05,-12.0,Option 1,Option 2,60,2,executive,metal,faux leather,silver,black,fixed,executive,metal,faux leather,silver,white,fixed
+0,-11.25,-2.2411346435546875e-05,Option 1,Option 2,2,60,executive,metal,faux leather,silver,white,fixed,executive,metal,faux leather,silver,black,fixed
+1,-6.9141387939453125e-06,-12.625,Option 1,Option 2,60,2,executive,metal,faux leather,silver,black,fixed,executive,metal,faux leather,silver,white,fixed
+1,-11.3125,-2.2172927856445312e-05,Option 1,Option 2,2,60,executive,metal,faux leather,silver,white,fixed,executive,metal,faux leather,silver,black,fixed
+2,-5.9604644775390625e-06,-12.75,Option 1,Option 2,60,2,executive,metal,faux leather,silver,black,fixed,executive,metal,faux leather,silver,white,fixed
+2,-11.4375,-2.0623207092285156e-05,Option 1,Option 2,2,60,executive,metal,faux leather,silver,white,fixed,executive,metal,faux leather,silver,black,fixed
+0,-1.7404556274414062e-05,-11.25,Option 1,Option 2,60,15,executive,metal,faux leather,silver,black,fixed,executive,metal,faux leather,silver,gray,fixed
+0,-10.8125,-2.9921531677246094e-05,Option 1,Option 2,15,60,executive,metal,faux leather,silver,gray,fixed,executive,metal,faux leather,silver,black,fixed
+1,-1.0728836059570312e-05,-11.8125,Option 1,Option 2,60,15,executive,metal,faux leather,silver,black,fixed,executive,metal,faux leather,silver,gray,fixed
+1,-10.75,-3.0517578125e-05,Option 1,Option 2,15,60,executive,metal,faux leather,silver,gray,fixed,executive,metal,faux leather,silver,black,fixed
+2,-9.5367431640625e-06,-11.8125,Option 1,Option 2,60,15,executive,metal,faux leather,silver,black,fixed,executive,metal,faux leather,silver,gray,fixed
+2,-10.875,-2.8133392333984375e-05,Option 1,Option 2,15,60,executive,metal,faux leather,silver,gray,fixed,executive,metal,faux leather,silver,black,fixed
+0,-1.0609626770019531e-05,-12.0625,Option 1,Option 2,69,136,task,metal,fabric,black,black,adjustable,task,metal,fabric,black,blue,adjustable
+0,-10.75,-3.0994415283203125e-05,Option 1,Option 2,136,69,task,metal,fabric,black,blue,adjustable,task,metal,fabric,black,black,adjustable
+1,-5.364418029785156e-06,-12.875,Option 1,Option 2,69,136,task,metal,fabric,black,black,adjustable,task,metal,fabric,black,blue,adjustable
+1,-11.0,-2.9206275939941406e-05,Option 1,Option 2,136,69,task,metal,fabric,black,blue,adjustable,task,metal,fabric,black,black,adjustable
+2,-4.410743713378906e-06,-12.875,Option 1,Option 2,69,136,task,metal,fabric,black,black,adjustable,task,metal,fabric,black,blue,adjustable
+2,-11.0625,-2.682209014892578e-05,Option 1,Option 2,136,69,task,metal,fabric,black,blue,adjustable,task,metal,fabric,black,black,adjustable
+0,-0.0001316070556640625,-9.0,Option 1,Option 2,82,55,task,plastic,mesh,white,black,adjustable,task,plastic,mesh,white,gray,adjustable
+0,-11.0,-2.7179718017578125e-05,Option 1,Option 2,55,82,task,plastic,mesh,white,gray,adjustable,task,plastic,mesh,white,black,adjustable
+1,-0.00011920928955078125,-9.125,Option 1,Option 2,82,55,task,plastic,mesh,white,black,adjustable,task,plastic,mesh,white,gray,adjustable
+1,-10.625,-3.6716461181640625e-05,Option 1,Option 2,55,82,task,plastic,mesh,white,gray,adjustable,task,plastic,mesh,white,black,adjustable
+2,-7.82012939453125e-05,-9.5,Option 1,Option 2,82,55,task,plastic,mesh,white,black,adjustable,task,plastic,mesh,white,gray,adjustable
+2,-10.75,-3.6716461181640625e-05,Option 1,Option 2,55,82,task,plastic,mesh,white,gray,adjustable,task,plastic,mesh,white,black,adjustable
+0,-1.811981201171875e-05,-11.125,Option 1,Option 2,83,73,executive,plastic,faux leather,brown,black,fixed,executive,plastic,faux leather,brown,brown,fixed
+0,-10.9375,-2.586841583251953e-05,Option 1,Option 2,73,83,executive,plastic,faux leather,brown,brown,fixed,executive,plastic,faux leather,brown,black,fixed
+1,-7.867813110351562e-06,-12.125,Option 1,Option 2,83,73,executive,plastic,faux leather,brown,black,fixed,executive,plastic,faux leather,brown,brown,fixed
+1,-10.75,-3.075599670410156e-05,Option 1,Option 2,73,83,executive,plastic,faux leather,brown,brown,fixed,executive,plastic,faux leather,brown,black,fixed
+2,-1.0728836059570312e-05,-11.75,Option 1,Option 2,83,73,executive,plastic,faux leather,brown,black,fixed,executive,plastic,faux leather,brown,brown,fixed
+2,-11.0625,-2.6226043701171875e-05,Option 1,Option 2,73,83,executive,plastic,faux leather,brown,brown,fixed,executive,plastic,faux leather,brown,black,fixed
+0,-1.621246337890625e-05,-11.375,Option 1,Option 2,90,96,task,wood,velvet,gold,black,fixed,task,wood,velvet,gold,brown,fixed
+0,-11.125,-2.4437904357910156e-05,Option 1,Option 2,96,90,task,wood,velvet,gold,brown,fixed,task,wood,velvet,gold,black,fixed
+1,-1.3232231140136719e-05,-11.5,Option 1,Option 2,90,96,task,wood,velvet,gold,black,fixed,task,wood,velvet,gold,brown,fixed
+1,-10.5625,-3.5762786865234375e-05,Option 1,Option 2,96,90,task,wood,velvet,gold,brown,fixed,task,wood,velvet,gold,black,fixed
+2,-8.225440979003906e-06,-12.0625,Option 1,Option 2,90,96,task,wood,velvet,gold,black,fixed,task,wood,velvet,gold,brown,fixed
+2,-10.9375,-3.0517578125e-05,Option 1,Option 2,96,90,task,wood,velvet,gold,brown,fixed,task,wood,velvet,gold,black,fixed
+0,-8.702278137207031e-06,-12.3125,Option 1,Option 2,99,48,task,metal,faux leather,silver,black,fixed,task,metal,faux leather,silver,white,fixed
+0,-11.4375,-2.0503997802734375e-05,Option 1,Option 2,48,99,task,metal,faux leather,silver,white,fixed,task,metal,faux leather,silver,black,fixed
+1,-7.271766662597656e-06,-12.5625,Option 1,Option 2,99,48,task,metal,faux leather,silver,black,fixed,task,metal,faux leather,silver,white,fixed
+1,-11.1875,-2.3126602172851562e-05,Option 1,Option 2,48,99,task,metal,faux leather,silver,white,fixed,task,metal,faux leather,silver,black,fixed
+2,-4.887580871582031e-06,-12.9375,Option 1,Option 2,99,48,task,metal,faux leather,silver,black,fixed,task,metal,faux leather,silver,white,fixed
+2,-11.375,-2.2649765014648438e-05,Option 1,Option 2,48,99,task,metal,faux leather,silver,white,fixed,task,metal,faux leather,silver,black,fixed
+0,-9.655952453613281e-06,-12.0625,Option 1,Option 2,99,91,task,metal,faux leather,silver,black,fixed,task,metal,faux leather,silver,brown,fixed
+0,-11.3125,-2.288818359375e-05,Option 1,Option 2,91,99,task,metal,faux leather,silver,brown,fixed,task,metal,faux leather,silver,black,fixed
+1,-6.318092346191406e-06,-12.5,Option 1,Option 2,99,91,task,metal,faux leather,silver,black,fixed,task,metal,faux leather,silver,brown,fixed
+1,-11.0625,-2.5391578674316406e-05,Option 1,Option 2,91,99,task,metal,faux leather,silver,brown,fixed,task,metal,faux leather,silver,black,fixed
+2,-5.125999450683594e-06,-12.6875,Option 1,Option 2,99,91,task,metal,faux leather,silver,black,fixed,task,metal,faux leather,silver,brown,fixed
+2,-11.0625,-2.6464462280273438e-05,Option 1,Option 2,91,99,task,metal,faux leather,silver,brown,fixed,task,metal,faux leather,silver,black,fixed
+0,-2.110004425048828e-05,-11.0,Option 1,Option 2,108,26,executive,metal,faux leather,brown,black,fixed,executive,metal,faux leather,brown,brown,fixed
+0,-11.0625,-2.4080276489257812e-05,Option 1,Option 2,26,108,executive,metal,faux leather,brown,brown,fixed,executive,metal,faux leather,brown,black,fixed
+1,-8.463859558105469e-06,-12.0625,Option 1,Option 2,108,26,executive,metal,faux leather,brown,black,fixed,executive,metal,faux leather,brown,brown,fixed
+1,-10.8125,-2.9921531677246094e-05,Option 1,Option 2,26,108,executive,metal,faux leather,brown,brown,fixed,executive,metal,faux leather,brown,black,fixed
+2,-1.1086463928222656e-05,-11.6875,Option 1,Option 2,108,26,executive,metal,faux leather,brown,black,fixed,executive,metal,faux leather,brown,brown,fixed
+2,-11.25,-2.3245811462402344e-05,Option 1,Option 2,26,108,executive,metal,faux leather,brown,brown,fixed,executive,metal,faux leather,brown,black,fixed
+0,-2.3126602172851562e-05,-10.9375,Option 1,Option 2,110,33,task,metal,faux leather,black,black,none,task,metal,faux leather,black,brown,none
+0,-10.25,-4.649162292480469e-05,Option 1,Option 2,33,110,task,metal,faux leather,black,brown,none,task,metal,faux leather,black,black,none
+1,-1.3113021850585938e-05,-11.5625,Option 1,Option 2,110,33,task,metal,faux leather,black,black,none,task,metal,faux leather,black,brown,none
+1,-10.375,-4.38690185546875e-05,Option 1,Option 2,33,110,task,metal,faux leather,black,brown,none,task,metal,faux leather,black,black,none
+2,-7.3909759521484375e-06,-12.0625,Option 1,Option 2,110,33,task,metal,faux leather,black,black,none,task,metal,faux leather,black,brown,none
+2,-10.3125,-4.458427429199219e-05,Option 1,Option 2,33,110,task,metal,faux leather,black,brown,none,task,metal,faux leather,black,black,none
+0,-1.71661376953125e-05,-11.4375,Option 1,Option 2,110,49,task,metal,faux leather,black,black,none,task,metal,faux leather,black,white,none
+0,-10.6875,-3.3855438232421875e-05,Option 1,Option 2,49,110,task,metal,faux leather,black,white,none,task,metal,faux leather,black,black,none
+1,-1.1444091796875e-05,-11.9375,Option 1,Option 2,110,49,task,metal,faux leather,black,black,none,task,metal,faux leather,black,white,none
+1,-10.6875,-3.409385681152344e-05,Option 1,Option 2,49,110,task,metal,faux leather,black,white,none,task,metal,faux leather,black,black,none
+2,-5.9604644775390625e-06,-12.4375,Option 1,Option 2,110,49,task,metal,faux leather,black,black,none,task,metal,faux leather,black,white,none
+2,-10.8125,-3.337860107421875e-05,Option 1,Option 2,49,110,task,metal,faux leather,black,white,none,task,metal,faux leather,black,black,none
+0,-1.5854835510253906e-05,-11.375,Option 1,Option 2,111,37,task,metal,faux leather,black,black,fixed,task,metal,faux leather,black,gray,fixed
+0,-9.4375,-8.869171142578125e-05,Option 1,Option 2,37,111,task,metal,faux leather,black,gray,fixed,task,metal,faux leather,black,black,fixed
+1,-9.179115295410156e-06,-12.0,Option 1,Option 2,111,37,task,metal,faux leather,black,black,fixed,task,metal,faux leather,black,gray,fixed
+1,-9.5625,-7.915496826171875e-05,Option 1,Option 2,37,111,task,metal,faux leather,black,gray,fixed,task,metal,faux leather,black,black,fixed
+2,-5.9604644775390625e-06,-12.375,Option 1,Option 2,111,37,task,metal,faux leather,black,black,fixed,task,metal,faux leather,black,gray,fixed
+2,-9.6875,-7.486343383789062e-05,Option 1,Option 2,37,111,task,metal,faux leather,black,gray,fixed,task,metal,faux leather,black,black,fixed
+0,-1.33514404296875e-05,-11.625,Option 1,Option 2,111,112,task,metal,faux leather,black,black,fixed,task,metal,faux leather,black,brown,fixed
+0,-10.1875,-4.744529724121094e-05,Option 1,Option 2,112,111,task,metal,faux leather,black,brown,fixed,task,metal,faux leather,black,black,fixed
+1,-6.794929504394531e-06,-12.375,Option 1,Option 2,111,112,task,metal,faux leather,black,black,fixed,task,metal,faux leather,black,brown,fixed
+1,-10.3125,-4.38690185546875e-05,Option 1,Option 2,112,111,task,metal,faux leather,black,brown,fixed,task,metal,faux leather,black,black,fixed
+2,-4.649162292480469e-06,-12.6875,Option 1,Option 2,111,112,task,metal,faux leather,black,black,fixed,task,metal,faux leather,black,brown,fixed
+2,-10.25,-4.792213439941406e-05,Option 1,Option 2,112,111,task,metal,faux leather,black,brown,fixed,task,metal,faux leather,black,black,fixed
+0,-1.3232231140136719e-05,-11.75,Option 1,Option 2,115,29,executive,metal,fabric,black,black,fixed,executive,metal,fabric,black,brown,fixed
+0,-10.875,-2.7894973754882812e-05,Option 1,Option 2,29,115,executive,metal,fabric,black,brown,fixed,executive,metal,fabric,black,black,fixed
+1,-7.748603820800781e-06,-12.375,Option 1,Option 2,115,29,executive,metal,fabric,black,black,fixed,executive,metal,fabric,black,brown,fixed
+1,-10.9375,-2.86102294921875e-05,Option 1,Option 2,29,115,executive,metal,fabric,black,brown,fixed,executive,metal,fabric,black,black,fixed
+2,-6.198883056640625e-06,-12.5,Option 1,Option 2,115,29,executive,metal,fabric,black,black,fixed,executive,metal,fabric,black,brown,fixed
+2,-11.0625,-2.574920654296875e-05,Option 1,Option 2,29,115,executive,metal,fabric,black,brown,fixed,executive,metal,fabric,black,black,fixed
+0,-1.5139579772949219e-05,-11.4375,Option 1,Option 2,122,149,executive,wood,faux leather,black,black,fixed,executive,wood,faux leather,black,gray,fixed
+0,-10.0,-5.555152893066406e-05,Option 1,Option 2,149,122,executive,wood,faux leather,black,gray,fixed,executive,wood,faux leather,black,black,fixed
+1,-7.748603820800781e-06,-12.25,Option 1,Option 2,122,149,executive,wood,faux leather,black,black,fixed,executive,wood,faux leather,black,gray,fixed
+1,-10.375,-4.029273986816406e-05,Option 1,Option 2,149,122,executive,wood,faux leather,black,gray,fixed,executive,wood,faux leather,black,black,fixed
+2,-7.152557373046875e-06,-12.1875,Option 1,Option 2,122,149,executive,wood,faux leather,black,black,fixed,executive,wood,faux leather,black,gray,fixed
+2,-10.0,-5.459785461425781e-05,Option 1,Option 2,149,122,executive,wood,faux leather,black,gray,fixed,executive,wood,faux leather,black,black,fixed
+0,-3.0994415283203125e-05,-10.5625,Option 1,Option 2,129,80,conference,metal,leather,brown,black,fixed,conference,metal,leather,brown,brown,fixed
+0,-11.3125,-2.110004425048828e-05,Option 1,Option 2,80,129,conference,metal,leather,brown,brown,fixed,conference,metal,leather,brown,black,fixed
+1,-1.3470649719238281e-05,-11.5,Option 1,Option 2,129,80,conference,metal,leather,brown,black,fixed,conference,metal,leather,brown,brown,fixed
+1,-10.625,-3.409385681152344e-05,Option 1,Option 2,80,129,conference,metal,leather,brown,brown,fixed,conference,metal,leather,brown,black,fixed
+2,-1.6927719116210938e-05,-11.1875,Option 1,Option 2,129,80,conference,metal,leather,brown,black,fixed,conference,metal,leather,brown,brown,fixed
+2,-11.4375,-1.7881393432617188e-05,Option 1,Option 2,80,129,conference,metal,leather,brown,brown,fixed,conference,metal,leather,brown,black,fixed
+0,-7.152557373046875e-06,-12.625,Option 1,Option 2,131,124,task,plastic,mesh,black,black,adjustable,task,plastic,mesh,black,pink,adjustable
+0,-10.875,-2.4318695068359375e-05,Option 1,Option 2,124,131,task,plastic,mesh,black,pink,adjustable,task,plastic,mesh,black,black,adjustable
+1,-5.245208740234375e-06,-12.8125,Option 1,Option 2,131,124,task,plastic,mesh,black,black,adjustable,task,plastic,mesh,black,pink,adjustable
+1,-10.875,-2.574920654296875e-05,Option 1,Option 2,124,131,task,plastic,mesh,black,pink,adjustable,task,plastic,mesh,black,black,adjustable
+2,-3.6954879760742188e-06,-13.125,Option 1,Option 2,131,124,task,plastic,mesh,black,black,adjustable,task,plastic,mesh,black,pink,adjustable
+2,-11.0,-2.181529998779297e-05,Option 1,Option 2,124,131,task,plastic,mesh,black,pink,adjustable,task,plastic,mesh,black,black,adjustable

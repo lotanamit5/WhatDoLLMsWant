@@ -1,0 +1,40 @@
+fitted,domain,kind,dots,r,error,sd_measured
+BT-lin,synthetic_cars,full,116,0.999,0.181,12.102
+BT-lin,synthetic_cars,direct,60,,0.493,0.263
+BT-lin,area_rugs,full,100,0.917,0.138,1.02
+BT-lin,area_rugs,direct,100,,0.46,0.027
+BT-lin,office_chairs,full,72,0.988,0.098,1.187
+BT-lin,office_chairs,direct,72,,0.204,0.203
+BT-lin,synthetic_laptops,full,107,0.987,2.38,20.629
+BT-lin,synthetic_laptops,direct,107,0.933,3.967,23.81
+BT-lin,real_laptops_54,full,48,0.994,1.894,25.364
+BT-lin,real_laptops_54,direct,24,0.985,2.321,27.327
+BT-lin,real_laptops,full,78,0.893,1.582,4.219
+BT-lin,real_stocks,full,68,0.93,1.997,6.148
+BT-lin,books,full,16,0.665,3.639,2.416
+GRUM,synthetic_cars,full,116,0.998,0.376,12.102
+GRUM,synthetic_cars,direct,60,,0.271,0.263
+GRUM,area_rugs,full,100,0.866,0.417,1.02
+GRUM,area_rugs,direct,100,,0.371,0.027
+GRUM,office_chairs,full,72,0.973,0.17,1.187
+GRUM,office_chairs,direct,72,,0.16,0.203
+GRUM,synthetic_laptops,full,107,0.972,2.912,20.629
+GRUM,synthetic_laptops,direct,107,0.919,4.628,23.81
+GRUM,real_laptops_54,full,48,0.994,1.894,25.364
+GRUM,real_laptops_54,direct,24,0.985,2.321,27.327
+GRUM,real_laptops,full,78,0.699,2.195,4.219
+GRUM,real_stocks,full,68,0.743,3.528,6.148
+GRUM,books,full,16,0.665,3.639,2.416
+two-stage GRUM,synthetic_cars,full,116,0.996,0.564,12.102
+two-stage GRUM,synthetic_cars,direct,60,,0.241,0.263
+two-stage GRUM,area_rugs,full,100,0.409,2.293,1.02
+two-stage GRUM,area_rugs,direct,100,,0.411,0.027
+two-stage GRUM,office_chairs,full,72,0.87,0.352,1.187
+two-stage GRUM,office_chairs,direct,72,,0.211,0.203
+two-stage GRUM,synthetic_laptops,full,107,0.954,3.607,20.629
+two-stage GRUM,synthetic_laptops,direct,107,0.93,4.298,23.81
+two-stage GRUM,real_laptops_54,full,48,0.994,1.894,25.364
+two-stage GRUM,real_laptops_54,direct,24,0.985,2.321,27.327
+two-stage GRUM,real_laptops,full,78,0.582,3.075,4.219
+two-stage GRUM,real_stocks,full,68,0.504,5.573,6.148
+two-stage GRUM,books,full,16,0.665,3.639,2.416
