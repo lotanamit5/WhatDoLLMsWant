@@ -542,6 +542,8 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
+**Written answers (12-28; progress 12-28):** the option `--samples` is built and no run with it exists yet. Next: a small pilot on `office_chairs`.
+
 **Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
 `create_slurms.py`": that file is deleted, and those batches are not written anywhere any more.

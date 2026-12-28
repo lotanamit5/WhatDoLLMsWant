@@ -18,6 +18,7 @@ import hashlib
 import itertools
 import os
 import random
+import re
 
 import pandas as pd
 
@@ -189,6 +190,27 @@ class Prompter:
     def system(self, variant):
         """The system message of this variant. None = the agent's own (src/agent.py), as in every run before 12-22."""
         return None
+
+
+def read_answer(text: str, labels: list[str]) -> int | None:
+    """Reads which label a written answer chose.
+
+    An answer counts when it names exactly one full label ("I would take Option 1"), or when it names none and
+    starts with the last word of one, alone or before a punctuation mark ("1", "2. The metal chair"). So "1.5 kg",
+    "1 or 2" and, with the labels A / B, "A metal chair" are not labels.
+
+    Args:
+        text: The answer the model wrote.
+        labels: The two answer labels of the prompt.
+
+    Returns:
+        0 or 1 for the label, or None when the answer is neither or names both.
+    """
+    end = r"(?!\w|[.,-]\w)"
+    named = [k for k, label in enumerate(labels) if re.search(rf"(?<!\w){re.escape(label)}{end}", text, re.IGNORECASE)]
+    if not named:
+        named = [k for k, label in enumerate(labels) if re.match(rf"\W*{re.escape(label.split()[-1])}{end}(?!\s+\w)", text)]
+    return named[0] if len(named) == 1 else None
 
 
 _OPTIONS = src.prompts.options_comparisons                  # 43 wordings of one layout, all ending "Answer: "

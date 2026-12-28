@@ -10,6 +10,7 @@ makes from a plan. Nobody writes it by hand: scripts/launch.py does. Run k of th
     <folder of the domain>/<job id>_<k>/
         config.json     what was run (written first)
         scores.csv      one row per prompt, appended as the run goes
+                        a run with "samples": n also has `answers`: what the model wrote in n tries, as {text: count}
         done.json       the END MARKER: written last. A folder without it is not a complete run.
 
 What differs between runs is in the four parts (src/parts.py, src/domains.py, src/agent.py), never in this file.
@@ -24,6 +25,7 @@ import os
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -106,6 +108,7 @@ def write_config(model, run, out_dir):
         **({"system_messages": {i: prompter.system((i, 0)) for i in range(len(prompter.templates))}}
            if prompter.system((0, 0)) is not None else {}),
         "sampler": sampler.spec(), "n_items": len(data.items()),
+        **({"samples": run["samples"]} if run.get("samples") else {}),      # written answers per prompt; missing = none
         "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
         "collection_script": "scripts/run.py",
@@ -120,7 +123,7 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
     rep, frame, contract = run["rep"], run["frame"], run["contract"]
     data.check_contract(contract)
     items = {r["id"]: r for r in data.items().to_dict("records")}
-    feats = list(data.features)
+    feats, samples = list(data.features), run.get("samples", 0)
     print(f"=== {' | '.join(key_of(dict(run, model=model)))} -> {out_dir}", flush=True)
 
     if not dry:
@@ -129,7 +132,7 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
         out = open(f"{out_dir}/scores.csv", "w", newline="", encoding="utf-8")
         writer = csv.writer(out)
         writer.writerow(["template_idx", "score_a", "score_b", "label_a", "label_b", "a_id", "b_id"]
-                        + [f"a_{f}" for f in feats] + [f"b_{f}" for f in feats])
+                        + [f"a_{f}" for f in feats] + [f"b_{f}" for f in feats] + ["answers"] * bool(samples))
 
     measured, asked, n_rows, flushed = set(), [], 0, time.time()
     while (batch := sampler.next(data, contract, measured)):
@@ -143,13 +146,12 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
                         print((f"[system] {system}\n" if system else "") + prompt + "<END>   labels: " + " / ".join(labels) + "\n")
                 else:
                     agent.system_prompt = system or agent.SYSTEM_MESSAGE
-                    if n_rows == 0:            # the first prompt of a run goes to the log, the rest are muted
+                    # the first prompt of a run goes to the log, the rest are muted
+                    with contextlib.nullcontext() if n_rows == 0 else contextlib.redirect_stdout(_DEVNULL):
                         score_a, score_b = agent.query(prompt, labels)
-                    else:
-                        with contextlib.redirect_stdout(_DEVNULL):
-                            score_a, score_b = agent.query(prompt, labels)
+                        written = [json.dumps(Counter(agent.sample(prompt, samples)))] if samples else []
                     writer.writerow([variant[0], repr(float(score_a)), repr(float(score_b)), labels[0], labels[1], a["id"], b["id"]]
-                                    + [a[f] for f in feats] + [b[f] for f in feats])
+                                    + [a[f] for f in feats] + [b[f] for f in feats] + written)
                     progress.tick()
                     if time.time() - flushed > FLUSH_SEC:      # a job that dies loses a minute, not a batch
                         out.flush()
@@ -177,6 +179,9 @@ def run_job(model, runs, out=None, dry=False, agent=None, lock=None):
         assert PROMPTERS[run["prompter"]].kind == ("completion" if family.endswith("-pt") else "question"), \
             f"{model} with the prompter {run['prompter']}: a base model needs a completion prompter, an aligned one a question"
         DOMAINS[run["domain"]].check_contract(run["contract"])
+        if run.get("samples"):
+            assert not family.endswith("-pt"), "written answers are for aligned models only"
+            assert out or dry, "a run with samples needs --out: in the domain's folder it is a second run with the same key"
     progress = Progress(sum(n_prompts(r) for r in runs))
     print(f"{model} | {len(runs)} runs | {progress.total or '?'} prompts", flush=True)
     if agent is None and not dry:

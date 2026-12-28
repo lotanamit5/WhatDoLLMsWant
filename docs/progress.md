@@ -8,6 +8,26 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — Written answers as an option, for closed models later
+
+Closed models may give no probabilities, so we would count written answers. A run can now also let the model write its answer n times per prompt (`--samples n`, always with `--out`), next to the probabilities it
+reads as before. `scripts/sampled_answers.py` compares the two. **No real answer was collected yet.** The numbers below draw answers from the stored probabilities of `office_chairs`, `three_questions`, 2,000 pairs per
+run (medians over 18 contracts for "request").
+
+| answers per prompt | 1 | 5 | 10 | 20 |
+|---|---|---|---|---|
+| r of the weights, no request (gemma-27 / olmo-32 / qwen-32) | .998 / .994 / .984 | .998 / .996 / .986 | .998 / .997 / .986 | .998 / .999 / .987 |
+| r of the weights, request | .986 / .985 / .961 | .986 / .986 / .962 | .986 / .989 / .963 | .986 / .991 / .964 |
+| pairs with no winner (tie), no request | 32% / 15% / 14% | 30% / 1% / 9% | 30% / 1% / 7% | 30% / 0% / 5% |
+| same winner on the other pairs, no request | 100% / 91% / 99% | 100% / 93% / 99% | 100% / 95% / 99% | 100% / 97% / 99% |
+
+- **One answer per prompt is enough for the weights, about 10 for the winner of a pair.** For the same 12,000 answers under one
+  requirement (median r), 2,000 pairs x 1 answer give .98 / .98 / .93 (gemma-27 / olmo-32 / qwen-32), and 100 pairs x 20 answers give .91 / .95 / .87.
+- **More answers do not close the gap under a request** (worst contract r = .88 for qwen-32). A count cannot tell 99% from 99.99%, and most answers there are that sure.
+- **30% of gemma's pairs stay tied**: it answers by the slot, and the two orders cancel. The log-probabilities still order these pairs.
+- **Why real answers are needed:** the stored score is read after the words "Option " are given to the model. A model that writes freely may answer "1", the name of the item, or nothing useful. The stored data cannot
+  show how often. The settings the models ship with (Qwen2.5: top_p 0.8, a repetition penalty) are switched off for the sampling.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

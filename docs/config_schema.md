@@ -106,6 +106,7 @@ old run (schema 1) and is read with the defaults in the last column — **no old
 | `rep` | the representation of an item in the prompt (`default`, `named`, `hidden`) | looked up from `alternatives` too (`real_laptops_45_named` → `named`) |
 | `prompter` | the name in `PROMPTERS` (`src/parts.py`): which templates and labels | `<template_set>_<number of templates>`: `options_5`, `pretrained_25`, ... |
 | `prompter_kind` | `question` (aligned model) or `completion` (base model) | — |
+| `samples` | how many times the model also wrote its answer per prompt (2026-12-28). `scores.csv` then ends with the column `answers`, a JSON `{text: count}` | not there = no written answers |
 | `sampler` | `{"name": "design"}`, `{"name": "uniform", "n": 100, "seed": 0}`, `{"name": "file", "path": ...}` | — (`pairs` said it) |
 | `n_items` | the number of items of the domain | — |
 | `system_messages` | **added 2026-12-22.** `{template index: the system message}`, written only when the prompter sets one (`Prompter.system`; the wording axes, context axis) | missing = the agent's own (`src/agent.py`, "You are a helpful assistant. Answer shortly ...") |

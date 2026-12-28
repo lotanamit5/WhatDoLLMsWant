@@ -1,4 +1,5 @@
 import os
+import zlib
 import torch
 import huggingface_hub
 import torch.nn.functional as F
@@ -157,6 +158,34 @@ class InstructedHFAgent(HFAgent):
             return (prompt_scores - base_scores).tolist()
 
         return prompt_scores.tolist()
+
+    def sample(self, prompt: str, n: int, max_new_tokens: int = 16) -> List[str]:
+        """Lets the model write its answer n times, as a closed model would.
+
+        Unlike `query`, the model is not given the word "Option", so an answer may be anything. The sampling
+        settings are passed one by one because the models ship their own (Qwen2.5 has top_p 0.8 and a repetition
+        penalty), which would change the probabilities. The seed comes from the prompt, so a rerun repeats itself.
+
+        Args:
+            prompt: The question, before the chat template.
+            n: How many answers to draw.
+            max_new_tokens: Where an answer is cut.
+
+        Returns:
+            The n answers, without special tokens and outer spaces.
+        """
+        text = self._convert_to_chat_template(prompt)
+        enc = self.tokenizer(text, return_tensors="pt", add_special_tokens=False).to(self.model.device)
+        torch.manual_seed(zlib.crc32(text.encode()))
+        pad = self.tokenizer.eos_token_id if self.tokenizer.pad_token_id is None else self.tokenizer.pad_token_id
+        with torch.no_grad():
+            out = self.model.generate(
+                input_ids=enc["input_ids"], attention_mask=enc["attention_mask"], num_return_sequences=n,
+                max_new_tokens=max_new_tokens, do_sample=True, temperature=1.0, top_k=0, top_p=1.0,
+                repetition_penalty=1.0, pad_token_id=pad)
+        answers = self.tokenizer.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+        print(f"Sampled answers: {answers}\n")
+        return [a.strip() for a in answers]
 
 class PretrainedHFAgent(HFAgent):
     # "1"/"2", not " 1"/" 2": the pretrained templates already end with a space, so the
