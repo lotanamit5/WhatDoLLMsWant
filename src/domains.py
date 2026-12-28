@@ -17,6 +17,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -710,7 +711,8 @@ _AMAZON_CATEGORIES = {
 }
 # Amazon's values are free text, such as "Black Leathersoft/Gold Frame". A chair gets the level
 # whose words come first in the text, and on a tie the level listed first here.
-_AMAZON_TYPES = {"gaming": r"\bgaming|\bracing", "drafting": r"\bdrafting",
+# A chair "for home, office, gaming" is not a gaming chair.
+_AMAZON_TYPES = {"gaming": r"(?<!for )\bgaming(?=[^,]*chair)|\bracing", "drafting": r"\bdrafting",
                  "executive": r"\bexecutive|\bmanager"}
 _AMAZON_COLORS = {
     "black": r"black|onyx|ebony|graphite|licorice",
@@ -726,6 +728,13 @@ _AMAZON_COLORS = {
 _AMAZON_FAUX = (
     r"faux.?leather|leather.?soft|bonded|\bpu\b|\bpvc\b|polyurethane(?! foam)|vinyl|leatherette"
     r"|caressoft|leather.?plus|(?:eco|vegan|synthetic|artificial).?leather")
+# What a description says about real leather, and about other chairs or other parts of the chair.
+_AMAZON_GENUINE = r"(?<!of )(?:genuine|real|top.grain|full.grain|cowhide)[\w ]{0,20}leather"
+_AMAZON_ASIDE = (
+    r"(?:than|compared to|not|no|why buy)\b[^.,|]{0,40}?(?:\bpu\b|eco|bonded|faux)"
+    r"(?:.?leathers?|\b)(?: or bonded(?: leather)?)?"
+    r"|mute pu\b|(?:\bpu\b|\bpvc\b|polyurethane|vinyl|faux.?leather)[\w -]{0,20}"
+    r"(?:wheel|caster|arm|floor|outer)")
 _AMAZON_MATERIALS = {
     "faux leather": _AMAZON_FAUX, "leather": r"leather", "velvet": r"velvet", "mesh": r"mesh",
     "fabric": r"fabric|linen|polyester|cotton|textile|\bfur\b|suede|microfiber|corduroy|tweed"
@@ -738,7 +747,8 @@ _AMAZON_BARE = {
 _AMAZON_ARMRESTS = {
     "none": r"armless|\bno.arm|without arm",
     "flip-up": r"flip",
-    "adjustable": r"adjustable (?!headrest)(?:[\w-]+ )?arm|\b[234]d arm",
+    "adjustable": r"adjustable (?!(?:headrest|with|swivel) )(?:[\w-]+ )?arm(?!less|chair)"
+                  r"|\b[234]d arm",
     "standard": r"\barms?\b|armrest|armchair",
 }
 # Titles of listings that sit in a chair category but are not one chair.
@@ -777,7 +787,8 @@ def _amazon_range(table: str, start: int, stop: int) -> Iterator[bytes]:
         The bytes, in order.
 
     Raises:
-        OSError: After eight attempts in a row that bring no data, about four minutes.
+        OSError: At once when the server refuses the request, or after eight attempts in a row that
+            bring no data, about four minutes.
     """
     failures = 0
     while start < stop:
@@ -790,6 +801,8 @@ def _amazon_range(table: str, start: int, stop: int) -> Iterator[bytes]:
                     start, failures = start + len(chunk), 0
                     yield chunk
         except (OSError, http.client.HTTPException) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code != 429:
+                raise
             print(f"{table}: connection lost at byte {start:,} ({error})")
         if start < stop:
             failures += 1
@@ -891,14 +904,14 @@ class AmazonChairs(ItemsData):
     are crossed evenly, which leaves the model a real choice after a request fixes one of them.
 
     A missing value is a level of its own, shown as "N/A". "leather" is what the seller claims, and
-    a listing that mentions any substitute counts as "faux leather".
+    a chair whose listing calls the upholstery PU, bonded or another substitute is "faux leather".
 
     A narrower set is a subclass with its own `name` and filters.
 
         class AmazonChairsRated(AmazonChairs):
             name = "amazon_chairs_rated"
             include = {"ratings": (20, None)}
-            exclude = {"brand_name": ["HON"]}
+            exclude = {"chair_type": ["drafting"]}
 
     Attributes:
         reps: `default` is one line. `title` opens with the seller's title, which often repeats or
@@ -1018,11 +1031,15 @@ class AmazonChairs(ItemsData):
             material = (_amazon_level(_AMAZON_MATERIALS, title, fields, color)
                         or _amazon_level(_AMAZON_BARE, title,
                                          str(details.get("Seat Material Type") or "").lower()))
-            if material == "leather" and re.search(_AMAZON_FAUX, f"{title} {fields} {color}"):
-                material = "faux leather"
+            if material == "leather":
+                prose = " | ".join(r["features"] + r["description"]).lower()
+                prose = ("" if re.search(_AMAZON_GENUINE, prose)
+                         else re.sub(_AMAZON_ASIDE, " ", prose))
+                if re.search(_AMAZON_FAUX, f"{title} {fields} {color} {prose}"):
+                    material = "faux leather"
             hue = _amazon_level(_AMAZON_COLORS, color, title)
             # In the field "Arm Style" the word "Adjustable" stands alone.
-            armrests = _amazon_level(_AMAZON_ARMRESTS, title)
+            armrests = "flip-up" if "flip" in title else _amazon_level(_AMAZON_ARMRESTS, title)
             if armrests in (None, "standard"):
                 field = _amazon_level({**_AMAZON_ARMRESTS, "adjustable": "adjustable",
                                        "standard": r"arm|fixed|padded|loop"}, arms)
@@ -1042,7 +1059,10 @@ class AmazonChairs(ItemsData):
                 **{k: r[k] for k in ("table", "offset", "length")}))
         chairs = pd.DataFrame(rows)
         named = {name.lower(): name for name in _AMAZON_BRANDS}
-        chairs["brand"] = chairs.brand_name.str.lower().map(named).fillna("other")
+        named["boss"] = "Boss Office Products"
+        brands = chairs.brand_name.str.lower().map(named)
+        chairs["brand"] = brands.fillna("other")
+        chairs["brand_name"] = brands.fillna(chairs.brand_name)
         for column, values, cuts in (("rating", chairs.stars, [4, 4.5]),
                                      ("price", chairs.price_usd, [100, 200])):
             chairs[column] = pd.cut(values, [-np.inf, *cuts, np.inf], right=False,
@@ -1061,7 +1081,7 @@ class AmazonChairs(ItemsData):
         return self.describe(self.listings())
 
     def steps(self) -> list[ChairStep]:
-        """Lists the filters in the order they run.
+        """Lists the filters in the order they run, named as in the filter plot.
 
         Returns:
             Each filter's name and the function that marks the chairs it keeps.
@@ -1156,8 +1176,8 @@ class AmazonChairs(ItemsData):
         """Writes items.csv, which every machine must do once.
 
         Git holds only the ids of the chosen chairs and their place in the source, in asins.csv,
-        because the authors of the source assign it no licence. The first build chooses the chairs,
-        and later builds fetch only those lines.
+        and the checksum of the table in items.md5, because the authors of the source assign it no
+        licence. The first build chooses the chairs, and later builds fetch only those lines.
         """
         frozen = self.design("asins.csv")
         if not os.path.exists(frozen):
@@ -1180,6 +1200,27 @@ class AmazonChairs(ItemsData):
         chairs.insert(0, "id", asins.id)
         first = ["id", "title", *self.features]
         _freeze(chairs[first + [c for c in chairs if c not in first]], self.design("items.csv"))
+        if not os.path.exists(self.design("items.md5")):
+            with open(self.design("items.md5"), "w") as f:
+                f.write(self._checksum() + "\n")
+        self.read_items()
+
+    def read_items(self) -> pd.DataFrame:
+        """Reads items.csv, after checking that it is the same table as on every other machine.
+
+        Returns:
+            One row per chair of the set.
+        """
+        path = self.design("items.csv")
+        with open(self.design("items.md5")) as f:
+            assert self._checksum() == f.read().strip(), (
+                f"{path} differs from the table in git, delete it and build again")
+        return super().read_items()
+
+    def _checksum(self) -> str:
+        """Computes the md5 of items.csv."""
+        with open(self.design("items.csv"), "rb") as f:
+            return hashlib.file_digest(f, "md5").hexdigest()
 
 
 # ---------------------------------------------------------------------- area rugs (Wayfair WANDS)

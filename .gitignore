@@ -238,6 +238,7 @@ data/area_rugs/design/source/
 
 # Amazon office chairs: the source has no licence, so its text and the table made from it stay out of git.
 # build() of AmazonChairs makes the table from asins.csv, and only a full scan (pool()) fills source/.
+# filter_flow.png is the plot that scripts/filter_flow.py draws (it comes with the branch steam-games).
 data/amazon_chairs*/design/source/
 data/amazon_chairs*/design/items.csv
 data/amazon_chairs*/design/filter_flow.png
