@@ -24,8 +24,10 @@ Three new prompters in `src/parts.py`: `labels_ab`, `layouts_3`, `natural_5` (th
 | `Just say "First" or "Second".` (chosen) | .99–1.00 | 1.00 | .67–.98 |
 | `Please answer with just First or Second.` | .99–1.00 | 1.00 | .83–.93 |
 
-  The third is a little better in olmo-1 but reads less like a chat. Larger models are not tested.
-  **Watch the slot in `natural_5`:** in a check of 6 pairs in both orders, with no contract and with 4GB, these three small models named the same slot every time (qwen-0.5 and olmo-1 `First`, gemma-1 `Second`), while in the baseline gemma-1 and olmo-1 named both. So the pilot must report the share of slot 1 next to the probability.
+  The third is a little better in olmo-1 but reads less like a chat.
+  **Watch the slot in `natural_5`:** in a check of 6 pairs in both orders, with no contract and with 4GB, these three small models named the same slot every time (qwen-0.5 and olmo-1 `First`, gemma-1 `Second`), while in the baseline gemma-1 and olmo-1 named both. 
+  The ending causes part of it (second review): with `Just say "Second" or "First".` qwen-0.5 went from slot 1 in 97 to 100% of the prompts to 0 to 9%, and gemma-1 from always `Second` to always `First`. In Qwen2.5-3B it is much weaker: the choice follows the item in 77% of the pairs with no contract and 58% with 4GB (baseline 100% and 61%), and the mean of both orders has the baseline's winner in 11 of 12 pairs.
+  The ending stays, because endings that do not name the two words left them little probability. `natural_5` is not for models of about 1B or smaller. The pilot reports three numbers first: the probability of the two labels, the share of slot 1, and the share of pairs whose choice follows the item when the order is swapped.
 - **The five messages** were written by Claude Opus 5.6 with the Verbalized Sampling prompt (arXiv 2510.01171): 8 candidates in one pass, 5 kept. Dropped: one that asks for pros and cons, one where a friend already prefers the first, one that says something about the user.
 - **Checked without a model:** 12 runs with made-up scores pass the gate. In the tokenizers of Qwen2.5, OLMo 2, Olmo 3.1, Gemma 3 and Gemma 4 the two labels differ in the last token only (the last three were checked in the review). The stored runs of 7 domains still rebuild to the same prompts.
 - **Pilot of `labels_ab` and `layouts_3`** (qwen-7 only, 8 runs on AIRCC, the 200 pairs of the baseline; the contracts are HP, 4GB, 14-inch). The labels hold nearly all the probability in every run.

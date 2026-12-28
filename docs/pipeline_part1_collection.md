@@ -77,6 +77,7 @@ The frame sentence and the contract sentence are one line before the template, t
 
 The frame and contract sentences are the same as everywhere. In `natural_5` they sit inside the message, so use it only with frames in the user's voice (`shopping`, `student`, ...): not `bare`, `self`, `third_person` or `role_*`.
 Before reading a preference from a new prompter, check per template and model how much probability the two labels hold, exp(score_a) + exp(score_b). The run check does not test it.
+`natural_5` is not for models of about 1B or smaller: they name one slot whatever the items are.
 
 **Do not break what was measured:**
 - A change to the run script or to an existing Prompter must leave the prompts of existing domains the same,
