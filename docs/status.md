@@ -542,6 +542,10 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
+**`camera_survey`: built, not run (12-28)** (progress 12-28). First, on the cluster, once:
+`python -c "from src.domains import DOMAINS; DOMAINS['camera_survey'].build()"`. Then a pilot (`--out camera_survey_pilot --sample 50`).
+The plan is 84 runs: 4 models x 21 contracts, 2,000 pairs. `python scripts/people_vs_models.py` compares the base runs with people.
+
 **Since 2026-12-01 a run is asked for by adding it to the `plan` of its domain in `src/domains.py`**, then
 `python scripts/launch.py <domain> dry`. Wherever the text below says a batch is "queued" or "commented out in
 `create_slurms.py`": that file is deleted, and those batches are not written anywhere any more.

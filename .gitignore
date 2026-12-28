@@ -235,3 +235,6 @@ data/abxlab_lenses/design/source/
 
 # area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
 data/area_rugs/design/source/
+
+# camera survey: made by build() of CameraSurvey from the R package bayesm (GPL), so its tables stay out of git.
+data/camera_survey/design/

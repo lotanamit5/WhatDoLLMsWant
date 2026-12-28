@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — A new domain, `camera_survey` (Zach): 426 cameras that people also chose between. Built, not run
+
+Why: it is the only candidate dataset with real human choices, so the default preferences of a model can be compared with people's. The code was drafted with Claude.
+Class `CameraSurvey` in `src/domains.py`, and `scripts/people_vs_models.py` for the comparison.
+
+- **Source:** `camera` in the R package bayesm 3.1-7, a survey of August 2013 (Allenby et al. 2014). 332 people, 16 questions each. They picked one of four cameras, then said whether they would buy it at its price. Only owners of a point-and-shoot camera could take part. **There are only 160 different questions**, each answered by 27 to 39 people.
+- **Seven discrete features:** brand (4), megapixels (10 / 16), zoom (4x / 10x), video (720p / 1080p with a microphone), swivel screen, WiFi, price (79 to 279 dollars, 5 levels). The package names the levels only as "higher" or "present"; the values are from the paper. It lists the video levels as "HD (720p), Full HD (1080p) & mike"; the microphone is read as a part of the higher level. No value is missing and no filter is needed.
+- **Interesting under a condition:** 86 to 218 of the 426 cameras are left after one requirement, 41 to 108 after the two-requirement contracts. In 26% of the survey pairs one camera is at least as good on everything but the brand, so 74% are a real trade-off.
+- **From four options to two.** An answer that names a camera says that it beats the other three. The four cameras of the 160 questions give 956 pairs. Every run asks these and 1,044 random ones, the same 2,000 for every model and contract.
+- **"None" (25% of the answers) is left out.** It is a refusal to buy, and the package does not keep the camera that person preferred. A conditional logit with and without "none" gives nearly the same weights (r = 0.9995), but it cannot show whether these people have other tastes. The weights are of the group, not of one person.
+- **People, same fit as the models** (`FeatureBT` on the log counts of each pair; R² 0.81; r = 0.997 with the conditional logit). Range of each feature as a share of the total: price 45%, zoom 13%, megapixels 12%, video 10%, WiFi 9%, brand 7%, swivel screen 5%.
+- **What to compare a model's agreement with people to:** at most 83.7% of the pairwise answers can be repeated (the more popular camera of every pair). The people's own weights repeat 81.8%, and the majority of the other people 80.7%.
+- **Caution on the brand:** the survey left out people who always picked the same brand (6 of 501 in the paper), so brand loyalty may be too low here. The package has 332 people and the paper kept 468; the package only says that people who seemed to answer at random were also left out.
+- **Not in git:** the package is GPL and this public repo has no licence. `build()` downloads 25 KB and makes the tables, once per machine.
+- **Checked without a model:** 21 runs with made-up answers pass the gate, the known weights come back, and the standard report is made.
+- **Open:** both cameras meet a price contract in only 34 to 37 of the 2,000 pairs, and a contract on price and megapixels in 4 to 10, so "keeps the rest" cannot be read there. Only 18 pairs differ in one feature, so direct compliance needs extra pairs (as `area_rugs_identical`). Same question as in the other domains: how pairs are chosen. Nothing was launched.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

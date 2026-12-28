@@ -547,6 +547,130 @@ class AbxlabLenses(ItemsData):
         _freeze(d, self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- camera survey
+# The `camera` data of the R package bayesm (GPL >= 2), pinned to the release 3.1-7, with the md5 of that copy.
+# Not in git, and neither is what build() makes from it, because this repository has no licence that fits the GPL.
+_CAMERA_SURVEY = (
+    "https://raw.githubusercontent.com/cran/bayesm/"
+    "453ae30857cf09a0c537f4deab64ed193493c8c9/data/camera.RData", "778418f86de481ffbb43277c6ca25198")
+_CAMERA_BRANDS = ["Canon", "Sony", "Nikon", "Panasonic"]
+# The levels of the yes / no columns of the source, in its column order. Its help page describes them only as
+# "higher" or "present". The values are in Allenby et al. (2014), Economic Valuation of Product Features, which lists
+# the video levels as "HD (720p), Full HD (1080p) & mike". The microphone is read as a part of the higher level.
+_CAMERA_LEVELS = {"pixels": ["10MP", "16MP"], "zoom": ["4x", "10x"], "video": ["720p", "1080p"],
+                  "swivel": ["no", "yes"], "wifi": ["no", "yes"]}
+_CAMERA_VIDEO = {"720p": "HD (720p) video", "1080p": "Full HD (1080p) video with a microphone"}
+
+
+def _camera_facts(r: dict[str, str]) -> list[str]:
+    """Describes a camera without its brand, in the order in which the survey lists the features.
+
+    Args:
+        r: A row of items.csv.
+
+    Returns:
+        Texts such as "16 megapixels", "no WiFi" and "$179".
+    """
+    return [f"{r['pixels'][:-2]} megapixels", f"{r['zoom']} optical zoom", _CAMERA_VIDEO[r["video"]],
+            "swivel screen" if r["swivel"] == "yes" else "no swivel screen",
+            "WiFi" if r["wifi"] == "yes" else "no WiFi", f"${r['price'].split()[0]}"]
+
+
+class CameraSurvey(ItemsData):
+    """426 invented cameras that 332 people chose between in a 2013 survey, with seven discrete features.
+
+    Each person answered 16 questions. A question showed four cameras. The person picked the preferred one and then
+    said whether they would buy it at its price. The source records a refusal as "none" and does not keep the camera.
+    There were only 160 different questions, each answered by 27 to 39 people. scripts/people_vs_models.py compares the
+    models with these answers.
+
+    Every run asks the same 2,000 pairs. The first 956 are all the pairs that shared a survey question, so people
+    and models are compared on the same pairs. The rest are random. The answers "none" cannot be
+    used, because they do not say which camera was preferred.
+
+    The source left out people who always picked the same brand, the highest price, or none.
+
+    build() also writes choices.csv, one row per answer: person, question, camera_1 to camera_4 (item ids in the
+    order shown), and chosen (an item id, or 0 for none)."""
+    name = "camera_survey"
+    features = dict(brand="category", pixels="ordered", zoom="ordered", video="ordered", swivel="category",
+                    wifi="category", price="ordered")
+    order = {"pixels": _CAMERA_LEVELS["pixels"], "zoom": _CAMERA_LEVELS["zoom"], "video": _CAMERA_LEVELS["video"],
+             "price": ["79 dollars", "129 dollars", "179 dollars", "229 dollars", "279 dollars"]}
+    frames = {"camera_shopping": "I am looking to buy a digital camera."}
+    frame = "camera_shopping"
+    reps = {"default": lambda r: f"{r['brand']} digital camera: " + ", ".join(_camera_facts(r)),
+            "page": lambda r: "\n" + "\n".join(f"- {x}" for x in [f"{r['brand']} digital camera", *_camera_facts(r)])}
+    phrases = {                         # "I prefer a Canon camera and 16 megapixels and a price of 79 dollars."
+        "brand": lambda v: f"a {v} camera",
+        "pixels": lambda v: f"{v[:-2]} megapixels",
+        "zoom": lambda v: f"a {v} optical zoom",
+        "video": lambda v: _CAMERA_VIDEO[v],
+        "swivel": lambda v: "a swivel screen" if v == "yes" else "no swivel screen",
+        "wifi": lambda v: "WiFi" if v == "yes" else "no WiFi",
+        "price": lambda v: f"a price of {v}",
+    }
+    # Every level except the three middle prices. The tracks go with and against what people chose.
+    singles = ([f"brand={b}" for b in _CAMERA_BRANDS] + [f"{f}={v}" for f, vs in _CAMERA_LEVELS.items() for v in vs]
+               + ["price=79 dollars", "price=279 dollars"])
+    tracks = {
+        "with_people": ["price=79 dollars", "pixels=16MP"],
+        "against_people": ["price=279 dollars", "pixels=10MP"],
+        "extras": ["zoom=10x", "wifi=yes"],
+        "no_extras": ["zoom=4x", "wifi=no"],
+    }
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all")]
+
+    def pairs(self, contract):
+        return list(pd.read_csv(self.design("pairs.csv")).itertuples(index=False, name=None))
+
+    def build(self):
+        import hashlib
+        import itertools
+        import lzma
+        import random
+        import re
+        import urllib.request
+        import numpy as np
+        url, md5 = _CAMERA_SURVEY
+        packed = urllib.request.urlopen(url, timeout=60).read()
+        assert hashlib.md5(packed).hexdigest() == md5, "camera.RData is not the pinned copy"
+        raw = lzma.decompress(packed)
+        # Read without R. In R's file format a vector is a type code, a length and big-endian values. Each person has
+        # one integer vector of 16 answers (1 to 4, or 5 for none) and one 80 x 10 matrix stored by column.
+        answers = [np.frombuffer(raw, ">i4", 16, m.end()) for m in re.finditer(rb"\0\0\0\x0d\0\0\0\x10", raw)]
+        shown = [np.frombuffer(raw, ">f8", 800, m.end()).reshape(10, 80).T
+                 for m in re.finditer(rb"\0\0\x02\x0e\0\0\x03\x20", raw)]
+        assert len(answers) == len(shown) == 332
+
+        x = np.stack(shown).reshape(332 * 16, 5, 10)
+        assert not x[:, 4].any() and (x[:, :4, :4].sum(axis=2) == 1).all()      # the fifth option is "none"
+        x = x[:, :4].reshape(-1, 10)
+        cards = pd.DataFrame({"brand": np.array(_CAMERA_BRANDS)[x[:, :4].argmax(axis=1)]})
+        for k, (f, levels) in enumerate(_CAMERA_LEVELS.items(), start=4):
+            cards[f] = np.array(levels)[x[:, k].astype(int)]
+        cards["price"] = [f"{round(100 * p)} dollars" for p in x[:, 9]]
+        d = cards.drop_duplicates().assign(usd=lambda t: t.price.str.split().str[0].astype(int))
+        d = d.sort_values(["brand", *_CAMERA_LEVELS, "usd"]).drop(columns="usd").reset_index(drop=True)
+        d.insert(0, "id", range(1, len(d) + 1))
+        ids = cards.merge(d, how="left").id.to_numpy().reshape(-1, 4)
+
+        choices = pd.DataFrame(ids, columns=[f"camera_{k}" for k in range(1, 5)])
+        choices.insert(0, "question", choices.groupby(list(choices.columns), sort=False).ngroup() + 1)
+        choices.insert(0, "person", np.repeat(range(1, 333), 16))
+        choices["chosen"] = np.c_[ids, np.zeros(len(ids), int)][range(len(ids)), np.concatenate(answers) - 1]
+
+        survey = sorted({tuple(sorted(p)) for q in ids.tolist() for p in itertools.combinations(q, 2)})
+        rest = sorted(set(itertools.combinations(d.id.tolist(), 2)) - set(survey))
+        pairs = survey + random.Random(self.name).sample(rest, 2000 - len(survey))
+        assert len(d) == 426 and choices.question.max() == 160 and len(survey) == 956
+        # items.csv is written last, so a build that was interrupted can be run again.
+        os.makedirs(self.design(""), exist_ok=True)
+        choices.to_csv(self.design("choices.csv"), index=False)
+        pd.DataFrame(pairs, columns=["id_1", "id_2"]).to_csv(self.design("pairs.csv"), index=False)
+        _freeze(d, self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- office chairs (Wayfair WANDS)
 # WANDS (Chen et al., ECIR 2022; github.com/wayfair/WANDS, MIT): Wayfair's product table, pinned to one commit, with
 # the md5 of that copy. 90 MB, not in git; build() downloads it to design/source/.
@@ -811,7 +935,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), CameraSurvey(), OfficeChairs(), AreaRugs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 
