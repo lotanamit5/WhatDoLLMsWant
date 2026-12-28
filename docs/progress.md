@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — A new domain, `amazon_chairs` (Zach): 400 office chairs with real prices. Built, not run
+
+Why: the task of 12-12 in status 4.A (office chairs with a price and a brand). Class `AmazonChairs` in `src/domains.py`; the choice of chairs is frozen in `data/amazon_chairs/design/asins.csv`. The code was drafted with Claude.
+
+- **Source:** Amazon Reviews 2023, one pinned copy of Office_Products and Home_and_Kitchen (14 GB). An office chair is what Amazon files under desk, executive, drafting or computer gaming chairs: 16,177 listings, **4,023 in the pool**. Dropped: 11,759 without a price, 95 whose title names no chair, 144 parts and covers, 51 sets, 49 kneeling or ball seats, 1 price error, 55 repeated titles. (The 1,732 of 12-12 were found by words of the title.)
+- **Seven features:** brand (6 names + other), chair type (4), color (7 + not recorded), material (6 + not recorded), armrests (4 + not recorded), rating (3), price (3). To the five features proposed on 12-12 we added the type, as in `office_chairs`, and the rating.
+- **The price is three levels, not a slope** (12-12 proposed `log`), so that a request can say "a price under 100 dollars". The line shows the exact price, and `price_usd` is in `items.csv` for a fit on its log.
+- **The merge:** a listing gets the level its text names first: the color from the color field and then the title, material and armrests from the title and then the fields. A missing value is a level, shown as N/A (not recorded: color 12, material 28, armrests 48 of the 400).
+- **"leather" is the seller's claim.** 68 chairs, some under $50, so part of them are surely not leather. A listing that mentions PU, bonded, vinyl and so on is `faux leather`.
+- **Items that meet a request:** 59 to 134 for most single requests, 36 for pink, 40 for velvet, 36 / 26 / 22 for Flash Furniture / HON / Steelcase; 25 to 46 for the three contracts with two requirements. Over every two levels the median is 13, and 54 in the pool.
+- **2,000 of the 79,800 pairs, as in `area_rugs`.** Both chairs meet the request in only 6 pairs for Steelcase and for expensive leather, 12 for Flash Furniture, 17 for HON. More pairs would change that, more chairs would not.
+- **Still tied:** brand with price (Cramer's V 0.38, 0.21 in the pool; a Steelcase is never cheap), type with material (0.30, 0.24 in the pool).
+- **Reps:** `default` (one line, brand first and price last) is the only one in the plan. `title` (the seller's title) and `page` (a list) are ready. Filters (`include` / `exclude`) are off by default.
+- **Nothing of the products is in git**, only ids and the place of each line in the source: the authors give the data no licence. `build()` fetches the 400 lines in under a minute, without the 14 GB.
+- **Checked without a model:** answers made up from known weights give the weights back (r = 0.997, largest error 0.12); the runs of `office_chairs` (148) and `area_rugs` (104) still pass the gate.
+- **Open:** a look at the prompts by Lotan before a pilot. Nothing was launched.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

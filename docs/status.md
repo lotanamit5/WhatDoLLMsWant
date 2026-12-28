@@ -574,14 +574,10 @@ Main finding so far (progress 12-23 (2)): what the model wants does not move; ho
 notebook was re-run on all of it. Findings: progress 12-23 (3) and (4) - "must have X" is heard as "at least X"
 (confirmed on the middle and top levels); olmo-7/13 lose firmness on all three domains; the chairs repeat the picture.
 
-**TASK (Lotan, 12-12): office chairs with real prices — a domain from Amazon Reviews 2023.** Not started. WANDS has
-no price (no column, none in the names or descriptions), so the 157 `office_chairs` cannot get one. Source: Amazon
-Reviews 2023 (McAuley Lab; HuggingFace `McAuley-Lab/Amazon-Reviews-2023`, `raw/meta_categories/`: Office_Products
-2.1 GB + Home_and_Kitchen 11.8 GB; the `price` and `details` fields). Scanned 12-12 (progress 12-12 (2)): 1,732 office
-chairs with a price (median $158, most $100–250), 930 of them with ≥ 20 ratings; brand 98%, color 95%, material
-~75% (`Material` or `Seat Material Type`), arms 43%; 455 have price + color + material + arms. Proposed features:
-price (log), brand (the ~8 most common), color, material, armrests; the values merged by hand as in WANDS. A new item
-set, not the WANDS chairs.
+**`amazon_chairs`: built, not run (12-28)** — the task of 12-12, office chairs with real prices (progress 12-28). First, on
+the cluster, once: `python -c "from src.domains import DOMAINS; DOMAINS['amazon_chairs'].build()"` (under a minute; the
+table is not in git). Then a pilot (`--out amazon_chairs_pilot --sample 50`). The plan is 84 runs: 4 models x 21 contracts,
+2,000 of 79,800 pairs.
 
 **Landed and analysed 2026-10-12: the books PILOT** — qwen-7B, 14 books, `none` + `fantasy=yes`,
 [books_pilot.ipynb](../Notebooks/books_pilot.ipynb). Pipeline clean; preference follows the Goodreads

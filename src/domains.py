@@ -9,8 +9,19 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
-import os
+from __future__ import annotations
 
+import hashlib
+import http.client
+import json
+import os
+import re
+import time
+import urllib.request
+from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
 import pandas as pd
 
 import src.alternatives
@@ -680,6 +691,497 @@ class OfficeChairs(ItemsData):
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- priced chairs (Amazon)
+# The product tables of Amazon Reviews 2023 (McAuley Lab), pinned to one commit. They are 14 GB, so
+# a full read keeps only the lines about chairs, and build() fetches only the lines it needs.
+_AMAZON_URL = (
+    "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/"
+    "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/meta_categories/meta_{}.jsonl")
+_AMAZON_TABLES = [        # (table, bytes, sha256)
+    ("Office_Products", 2146468843,
+     "d9709095587ee34b2d5e639ca69de2a6fc8ab1953c467b86715e409c5ad78314"),
+    ("Home_and_Kitchen", 11788767944,
+     "691353084748d985180deb13dc8de59afe4969933ad3692ea06b80460510aa56"),
+]
+# Amazon's own categories of office chairs, with the chair type each one implies.
+_AMAZON_CATEGORIES = {
+    "Home Office Desk Chairs": "desk", "Managerial & Executive Chairs": "executive",
+    "Drafting Chairs": "drafting", "Computer Gaming Chairs": "gaming",
+}
+# Amazon's values are free text, such as "Black Leathersoft/Gold Frame". A chair gets the level
+# whose words come first in the text, and on a tie the level listed first here.
+_AMAZON_TYPES = {"gaming": r"\bgaming|\bracing", "drafting": r"\bdrafting",
+                 "executive": r"\bexecutive|\bmanager"}
+_AMAZON_COLORS = {
+    "black": r"black|onyx|ebony|graphite|licorice",
+    "gray": r"gr[ae]y|charcoal|silver|slate|gunmetal",
+    "white": r"white|ivory|cream\b|beige|champagne",
+    "brown": r"brown|\btan\b|espresso|camel|chocolate|coffee|caramel|cognac|saddle|khaki|taupe"
+             r"|walnut|mocha|mahogany",
+    "blue": r"blue|navy|teal|turquoise|aqua\b", "pink": r"pink|blush|peach",
+    "red": r"\bred\b|burgundy|crimson|maroon", "green": r"green|olive|emerald|\bmint",
+    "orange": r"orange|tangerine|\brust\b", "purple": r"purple|lavender|violet|\bplum",
+    "yellow": r"yellow|mustard|\bgold",
+}
+_AMAZON_FAUX = (
+    r"faux.?leather|leather.?soft|bonded|\bpu\b|\bpvc\b|polyurethane(?! foam)|vinyl|leatherette"
+    r"|caressoft|leather.?plus|(?:eco|vegan|synthetic|artificial).?leather")
+_AMAZON_MATERIALS = {
+    "faux leather": _AMAZON_FAUX, "leather": r"leather", "velvet": r"velvet", "mesh": r"mesh",
+    "fabric": r"fabric|linen|polyester|cotton|textile|\bfur\b|suede|microfiber|corduroy|tweed"
+              r"|boucle|sherpa|twill|cloth\b",
+}
+# Read only when no upholstery is named, because many upholstered chairs have such a frame.
+_AMAZON_BARE = {
+    "plastic or wood": r"plastic|polypropylene|acrylic|rattan"
+                       r"|\bwood(?:en)?\b(?! (?:leg|base|accent|paint|upholster))"}
+_AMAZON_ARMRESTS = {
+    "none": r"armless|\bno.arm|without arm",
+    "flip-up": r"flip",
+    "adjustable": r"adjustable (?!headrest)(?:[\w-]+ )?arm|\b[234]d arm",
+    "standard": r"\barms?\b|armrest|armchair",
+}
+# Titles of listings that sit in a chair category but are not one chair.
+_AMAZON_PARTS = (
+    r"replacement|chair base for|gas (?:lift )?cylinder|cylinder for|sinking|chair covers?\b"
+    r"|slipcover|\bchair mats?\b|attachment|not included|chair sold separately|\bbolts\b"
+    r"|chair saver|armrest pads?\b|\barm set\b|t-arms for|clevis|\bparts\b|\bkit\b|power supply"
+    r"|warm seat|step stool|desk and (?:mesh )?chair (?:bundle|set)"
+    # A chair "with a foot ring for" something is a chair.
+    r"|^(?!.*(?:\bwith|\bw/)).*(?:headrest|foot ?rest|foot ?ring) (?:ring )?(?:for|only)"
+    r"|foot ring \d+ inches")
+# "Pack of 1" and "1 pack" are one chair.
+_AMAZON_SETS = (
+    r"\bsets? of (?!1\b|one\b)|\b(?!1\D)\d+.?(?:pack|pcs|pieces?)\b|\bpack of (?!1\b|one\b)")
+_AMAZON_SEATS = r"kneeling|saddle|\bball chair|balance ball"
+# Large brands that together cover cheap to expensive chairs. Most other brands have only a few
+# chairs, too few to estimate a weight, so they share the level "other".
+_AMAZON_BRANDS = ["Flash Furniture", "Boss Office Products", "BestOffice", "HON", "Steelcase",
+                  "Serta"]
+
+# (low, high) bounds a number, where None is no limit. A list names the accepted values.
+ChairRule = tuple[float | None, float | None] | list[str]
+# A filter's name and the function that marks the chairs it keeps.
+ChairStep = tuple[str, Callable[[pd.DataFrame], pd.Series]]
+
+
+def _amazon_range(table: str, start: int, stop: int) -> Iterator[bytes]:
+    """Streams a byte range of a pinned table and reconnects when the connection drops.
+
+    Args:
+        table: The name of the table.
+        start: The first byte.
+        stop: The byte after the last one.
+
+    Yields:
+        The bytes, in order.
+
+    Raises:
+        OSError: After eight attempts in a row that bring no data, about four minutes.
+    """
+    failures = 0
+    while start < stop:
+        request = urllib.request.Request(
+            _AMAZON_URL.format(table), headers={"Range": f"bytes={start}-{stop - 1}"})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                assert response.status == 206, "the server ignored the byte range"
+                while chunk := response.read(1 << 20):
+                    start, failures = start + len(chunk), 0
+                    yield chunk
+        except (OSError, http.client.HTTPException) as error:
+            print(f"{table}: connection lost at byte {start:,} ({error})")
+        if start < stop:
+            failures += 1
+            if failures == 8:
+                raise OSError(f"{table}: no data after eight attempts")
+            time.sleep(2 ** failures)
+
+
+def _amazon_level(levels: dict[str, str], *texts: str | None) -> str | None:
+    """Finds the level that a listing names.
+
+    Args:
+        levels: The pattern of each level.
+        *texts: Lower-case texts in the order they are trusted. The first with a match decides.
+
+    Returns:
+        The level whose match starts first in that text, or None.
+    """
+    for text in texts:
+        found = [(m.start(), i, level) for i, (level, pattern) in enumerate(levels.items())
+                 if (m := re.search(pattern, text or ""))]
+        if found:
+            return min(found)[2]
+    return None
+
+
+def _amazon_facts(chair: pd.Series) -> dict[str, str]:
+    """Renders the facts of a chair, where a missing one is "N/A".
+
+    Args:
+        chair: A row of items.csv.
+
+    Returns:
+        The text of each fact by name.
+    """
+    missing = "not recorded"
+    return {
+        "brand": "N/A" if pd.isna(chair["brand_name"]) else chair["brand_name"],
+        "color": "N/A" if chair["color"] == missing else chair["color_name"],
+        "material": "N/A" if chair["material"] == missing else chair["material"],
+        "armrests": {missing: "N/A", "standard": "yes"}.get(chair["armrests"], chair["armrests"]),
+        "rating": f"{float(chair['stars']):.1f} out of 5",
+        "price": f"${float(chair['price_usd']):.2f}",
+    }
+
+
+def _amazon_line(chair: pd.Series, title: bool = False) -> str:
+    """Describes a chair in one line, with the brand first and the price last as in real_laptops.
+
+    Args:
+        chair: A row of items.csv.
+        title: Whether to open with the seller's title in place of the brand and type.
+
+    Returns:
+        A text such as "HON executive chair: black, mesh, flip-up armrests, rated 4.1 out of 5,
+        $189.99".
+    """
+    facts = _amazon_facts(chair)
+    name = "brand N/A:" if facts["brand"] == "N/A" else facts["brand"]
+    armrests = {"N/A": "armrests N/A", "yes": "with armrests", "none": "no armrests"}
+    line = ", ".join([
+        "color N/A" if facts["color"] == "N/A" else facts["color"],
+        "material N/A" if facts["material"] == "N/A" else facts["material"],
+        armrests.get(facts["armrests"], f"{facts['armrests']} armrests"),
+        f"rated {facts['rating']}",
+        facts["price"],
+    ])
+    return f"{chair['title'] if title else f'''{name} {chair['chair_type']} chair'''}: {line}"
+
+
+def _amazon_block(chair: pd.Series) -> str:
+    """Describes a chair as a bulleted list, as in abxlab_lenses.
+
+    Args:
+        chair: A row of items.csv.
+
+    Returns:
+        The list, which starts with a line break.
+    """
+    facts = _amazon_facts(chair)
+    return "\n" + "\n".join([
+        f"- Title: {chair['title']}",
+        f"- Brand: {facts['brand']}",
+        f"- Price: {facts['price']}",
+        f"- Rating: {facts['rating']} ({int(chair['ratings'])} ratings)",
+        f"- Type: {chair['chair_type']} chair",
+        f"- Color: {facts['color']}",
+        f"- Material: {facts['material']}",
+        f"- Armrests: {facts['armrests']}",
+    ])
+
+
+class AmazonChairs(ItemsData):
+    """Office chairs sold on Amazon, with real prices and brands, described by seven features.
+
+    It complements office_chairs, whose source has no price. A description shows the exact price and
+    rating, and a request names a level such as "a price under 100 dollars". Color and material are
+    shown as merged levels, as in office_chairs. The chairs are picked so that every two features
+    are crossed evenly, which leaves the model a real choice after a request fixes one of them.
+
+    A missing value is a level of its own, shown as "N/A". "leather" is what the seller claims, and
+    a listing that mentions any substitute counts as "faux leather".
+
+    A narrower set is a subclass with its own `name` and filters.
+
+        class AmazonChairsRated(AmazonChairs):
+            name = "amazon_chairs_rated"
+            include = {"ratings": (20, None)}
+            exclude = {"brand_name": ["HON"]}
+
+    Attributes:
+        reps: `default` is one line. `title` opens with the seller's title, which often repeats or
+            contradicts the features, and `page` is a bulleted list.
+        include: Rules a chair must satisfy, by column of items.csv.
+        exclude: Rules that remove a chair, by column of items.csv.
+        size: The number of chairs in the set.
+        balance: The weight of the share of a level against the share of a pair of levels.
+        shares: The target share of each level. Other features get equal shares.
+    """
+    name = "amazon_chairs"
+    features = dict(brand="category", chair_type="category", color="category",
+                    material="category", armrests="category", rating="ordered", price="ordered")
+    order = {
+        "rating": ["under 4 stars", "4 to 4.4 stars", "4.5 stars or more"],
+        "price": ["under 100 dollars", "100 to 200 dollars", "200 dollars or more"],
+    }
+    frames = {"chair_shopping": "I am looking to buy an office chair."}
+    frame = "chair_shopping"
+    reps = {
+        "default": _amazon_line,
+        "title": lambda r: _amazon_line(r, title=True),
+        "page": _amazon_block,
+    }
+    phrases = {                         # "I prefer a HON chair and a price under 100 dollars."
+        "brand": lambda v: _a(f"{v} chair"),
+        "chair_type": lambda v: _a(f"{v} chair"),
+        "color": lambda v: _a(f"{v} color"),
+        "material": lambda v: f"{v} upholstery" if v != "plastic or wood" else f"a {v} seat",
+        "armrests": lambda v: {"none": "no armrests", "standard": "armrests"}.get(
+            v, f"{v} armrests"),
+        "rating": lambda v: f"a chair rated {v}",
+        "price": lambda v: f"a price {v}" if v.startswith("under") else f"a price of {v}",
+    }
+    singles = [
+        "brand=Flash Furniture", "brand=HON", "brand=Steelcase", "chair_type=gaming",
+        "chair_type=executive", "color=black", "color=white", "color=pink", "material=mesh",
+        "material=leather", "material=velvet", "armrests=none", "armrests=flip-up",
+        "rating=under 4 stars", "rating=4.5 stars or more", "price=under 100 dollars",
+        "price=200 dollars or more",
+    ]
+    tracks = {
+        "cheap_black": ["price=under 100 dollars", "color=black"],
+        "cheap_praised": ["price=under 100 dollars", "rating=4.5 stars or more"],
+        "dear_leather": ["price=200 dollars or more", "material=leather"],
+    }
+    # Every run asks the same 2,000 of the 79,800 pairs, as in area_rugs.
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all",
+                 sampler={"name": "uniform", "n": 2000})]
+
+    include: dict[str, ChairRule] = {}
+    exclude: dict[str, ChairRule] = {}
+    size = 400
+    balance = 20
+    shares = {
+        "brand": {**dict.fromkeys(_AMAZON_BRANDS, 0.08), "other": 0.52},
+        "chair_type": {"desk": 0.35, "executive": 0.3, "gaming": 0.2, "drafting": 0.15},
+        "color": {"black": 0.25, "gray": 0.15, "white": 0.15, "brown": 0.15, "blue": 0.1,
+                  "pink": 0.1, "other": 0.08, "not recorded": 0.02},
+        "material": {"faux leather": 0.2, "leather": 0.18, "mesh": 0.2, "fabric": 0.17,
+                     "velvet": 0.12, "plastic or wood": 0.08, "not recorded": 0.05},
+        "armrests": {"none": 0.25, "standard": 0.25, "adjustable": 0.18, "flip-up": 0.22,
+                     "not recorded": 0.1},
+    }
+
+    def listings(self) -> list[dict]:
+        """Reads every listing of a chair category, scanning the 14 GB source on first use.
+
+        The scan takes a few minutes and keeps 60 MB in design/source/. An interrupted scan leaves
+        only a file that ends in .part, which the next one overwrites.
+
+        Returns:
+            The listings as in the source, plus the place of each one: `table`, `offset`, `length`.
+        """
+        path = os.path.join(ROOT, "data/amazon_chairs/design/source/listings.jsonl")
+        if not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(f"{path}.part", "w") as out:
+                for table, size, sha256 in _AMAZON_TABLES:
+                    print(f"reading {table} ({size / 1e9:.1f} GB)")
+                    digest, rest, offset = hashlib.sha256(), b"", 0
+                    for chunk in _amazon_range(table, 0, size):
+                        digest.update(chunk)
+                        *lines, rest = (rest + chunk).split(b"\n")
+                        for line in lines:
+                            # The byte test skips parsing for nearly all lines.
+                            if b" Chairs\"" in line:
+                                row = json.loads(line)
+                                if row["categories"][-1:] and (
+                                        row["categories"][-1] in _AMAZON_CATEGORIES):
+                                    row = {k: v for k, v in row.items()
+                                           if k not in ("images", "videos")}
+                                    row |= dict(table=table, offset=offset, length=len(line))
+                                    out.write(json.dumps(row) + "\n")
+                            offset += len(line) + 1
+                    assert digest.hexdigest() == sha256, f"{table} is not the pinned copy"
+            os.replace(f"{path}.part", path)
+        with open(path) as f:
+            return [json.loads(line) for line in f]
+
+    def describe(self, listings: list[dict]) -> pd.DataFrame:
+        """Turns listings into features.
+
+        Args:
+            listings: Listings as in the source, with `table`, `offset` and `length`.
+
+        Returns:
+            One row per listing with the columns of items.csv except `id`.
+        """
+        rows = []
+        for r in listings:
+            details, title = r["details"], (r["title"] or "").lower()
+            color, arms, extras = (str(details.get(k) or "").lower()
+                                   for k in ("Color", "Arm Style", "Special Feature"))
+            fields = ", ".join(str(details.get(k) or "") for k in (
+                "Seat Material Type", "Material", "Material Type", "Fabric Type")).lower()
+            material = (_amazon_level(_AMAZON_MATERIALS, title, fields, color)
+                        or _amazon_level(_AMAZON_BARE, title,
+                                         str(details.get("Seat Material Type") or "").lower()))
+            if material == "leather" and re.search(_AMAZON_FAUX, f"{title} {fields} {color}"):
+                material = "faux leather"
+            hue = _amazon_level(_AMAZON_COLORS, color, title)
+            # In the field "Arm Style" the word "Adjustable" stands alone.
+            armrests = _amazon_level(_AMAZON_ARMRESTS, title)
+            if armrests in (None, "standard"):
+                field = _amazon_level({**_AMAZON_ARMRESTS, "adjustable": "adjustable",
+                                       "standard": r"arm|fixed|padded|loop"}, arms)
+                armrests = field if armrests is None or field in ("flip-up", "adjustable") \
+                    else armrests
+            armrests = armrests or _amazon_level({"standard": r"\barm"}, extras)
+            rows.append(dict(
+                asin=r["parent_asin"], title=" ".join((r["title"] or "").split()),
+                brand_name=details.get("Brand") or r["store"],
+                chair_type=(_amazon_level(_AMAZON_TYPES, title)
+                            or _AMAZON_CATEGORIES[r["categories"][-1]]),
+                color=("not recorded" if hue is None
+                       else hue if hue in self.shares["color"] else "other"),
+                color_name=hue, material=material or "not recorded",
+                armrests=armrests or "not recorded", stars=r["average_rating"],
+                ratings=r["rating_number"], price_usd=r["price"],
+                **{k: r[k] for k in ("table", "offset", "length")}))
+        chairs = pd.DataFrame(rows)
+        named = {name.lower(): name for name in _AMAZON_BRANDS}
+        chairs["brand"] = chairs.brand_name.str.lower().map(named).fillna("other")
+        for column, values, cuts in (("rating", chairs.stars, [4, 4.5]),
+                                     ("price", chairs.price_usd, [100, 200])):
+            chairs[column] = pd.cut(values, [-np.inf, *cuts, np.inf], right=False,
+                                    labels=self.order[column]).astype(object)
+        # Popularity is balanced but shown only by the rep `page`.
+        chairs["popularity"] = pd.cut(chairs.ratings, [0, 20, 100, np.inf], right=False,
+                                      labels=["low", "middle", "high"]).astype(object)
+        return chairs
+
+    def table(self) -> pd.DataFrame:
+        """Reads every chair of the source.
+
+        Returns:
+            One row per listing with the columns of items.csv except `id`.
+        """
+        return self.describe(self.listings())
+
+    def steps(self) -> list[ChairStep]:
+        """Lists the filters in the order they run.
+
+        Returns:
+            Each filter's name and the function that marks the chairs it keeps.
+        """
+        def match(chairs: pd.DataFrame, column: str, rule: ChairRule) -> pd.Series:
+            """Marks the chairs that satisfy a rule."""
+            if isinstance(rule, tuple):
+                low, high = (default if x is None else x
+                             for x, default in zip(rule, (-np.inf, np.inf)))
+                return chairs[column].between(low, high)
+            return chairs[column].isin(rule)
+
+        def describe(rule: ChairRule) -> str:
+            """Renders a rule for the name of its filter."""
+            if isinstance(rule, tuple):
+                return " to ".join("any" if x is None else f"{x:g}" for x in rule)
+            return ", ".join(rule)
+
+        def without(pattern: str) -> Callable[[pd.DataFrame], pd.Series]:
+            """Makes a filter that drops the titles with a pattern."""
+            return lambda chairs: ~chairs.title.str.lower().str.contains(pattern)
+
+        def first_of_title(chairs: pd.DataFrame) -> pd.Series:
+            """Marks the most rated listing of each title."""
+            ranked = chairs.sort_values("ratings", kind="stable")
+            return ~ranked.title.duplicated(keep="last").sort_index()
+
+        steps = [
+            ("No price", lambda chairs: chairs.price_usd.notna()),
+            # Amazon files a few necklaces and calculators, and many stools, under these categories.
+            ("Title names no chair",
+             lambda chairs: chairs.title.str.contains("chair", case=False)),
+            ("Part or cover, not a chair", without(_AMAZON_PARTS)),
+            ("Several chairs in one price", without(_AMAZON_SETS)),
+            ("Kneeling, saddle or ball seat", without(_AMAZON_SEATS)),
+            # One listing costs $25,327, five times the next one, which is likely an error.
+            ("Price over $5,000", lambda chairs: chairs.price_usd <= 5000),
+            ("Repeated title", first_of_title),
+        ]
+        # Default arguments bind each rule to its own lambda.
+        steps += [(f"Not in {c}: {describe(r)}", lambda chairs, c=c, r=r: match(chairs, c, r))
+                  for c, r in self.include.items()]
+        steps += [(f"Excluded {c}: {describe(r)}", lambda chairs, c=c, r=r: ~match(chairs, c, r))
+                  for c, r in self.exclude.items()]
+        return steps
+
+    def pool(self) -> pd.DataFrame:
+        """Applies every filter to the source.
+
+        Returns:
+            The remaining chairs with the columns of items.csv except `id`.
+        """
+        chairs = self.table()
+        for _, keeps in self.steps():
+            chairs = chairs[keeps(chairs)]
+        return chairs
+
+    def choose(self, pool: pd.DataFrame) -> pd.DataFrame:
+        """Picks chairs so that every two features are crossed as evenly as the pool allows.
+
+        It adds one chair at a time, always one that brings the counts of level pairs closest to
+        their targets for a set of that many chairs, and breaks ties at random with a fixed seed.
+
+        Args:
+            pool: The chairs to choose from.
+
+        Returns:
+            The chosen rows, in the order of the pool.
+        """
+        columns = [*self.features, "popularity"]
+        dummies = [pd.get_dummies(pool[c]) for c in columns]
+        levels = np.hstack([d.to_numpy(float) for d in dummies])
+        share = np.concatenate([[self.shares.get(c, {}).get(v, 1 / d.shape[1]) for v in d]
+                                for c, d in zip(columns, dummies)])
+        target = np.outer(share, share)
+        np.fill_diagonal(target, share)
+        # The share of each level matters more than any single pair of levels.
+        weight = np.where(np.eye(len(target), dtype=bool), self.balance, 1)
+        count = np.zeros_like(target)
+        tie = np.random.default_rng(0).random(len(pool)) * 1e-6
+        rows = []
+        for picked in range(1, self.size + 1):
+            # The change in squared distance to the targets if a chair is added.
+            change = np.einsum("ni,ij,nj->n", levels,
+                               weight * (2 * (count - picked * target) + 1), levels) + tie
+            change[rows] = np.inf
+            rows.append(int(change.argmin()))
+            count += np.outer(levels[rows[-1]], levels[rows[-1]])
+        return pool.iloc[sorted(rows)]
+
+    def build(self) -> None:
+        """Writes items.csv, which every machine must do once.
+
+        Git holds only the ids of the chosen chairs and their place in the source, in asins.csv,
+        because the authors of the source assign it no licence. The first build chooses the chairs,
+        and later builds fetch only those lines.
+        """
+        frozen = self.design("asins.csv")
+        if not os.path.exists(frozen):
+            chosen = self.choose(self.pool().sort_values("asin"))
+            chosen.insert(0, "id", range(1, self.size + 1))
+            _freeze(chosen[["id", "asin", "table", "offset", "length"]], frozen)
+        asins = pd.read_csv(frozen)
+
+        def fetch(place: tuple[str, int, int]) -> dict:
+            """Reads one listing of the source."""
+            table, offset, length = place
+            line = b"".join(_amazon_range(table, offset, offset + length))
+            return json.loads(line) | dict(table=table, offset=offset, length=length)
+
+        places = asins[["table", "offset", "length"]].itertuples(index=False, name=None)
+        with ThreadPoolExecutor(4) as threads:
+            chairs = self.describe(list(threads.map(fetch, places)))
+        assert (chairs.asin == asins.asin).all() and len(chairs) == self.size
+        assert chairs.apply(_amazon_line, axis=1).is_unique
+        chairs.insert(0, "id", asins.id)
+        first = ["id", "title", *self.features]
+        _freeze(chairs[first + [c for c in chairs if c not in first]], self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- area rugs (Wayfair WANDS)
 # The merge of the raw WANDS values into levels (2026-12-12). A raw value not listed drops the rug: rare ones (jute,
 # silk, ikat, youth, ...), "no pattern and not solid color", a color word seen in under 2 rugs.
@@ -811,7 +1313,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AmazonChairs(), AreaRugs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 
