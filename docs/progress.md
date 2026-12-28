@@ -23,10 +23,10 @@ The third domain from WANDS, after the chairs and the rugs, in the same format. 
 - **Why 400 and not all 806:** with 2,000 pairs some of the 806 are in no pair, and the report stops there (it needs a score per item). In the 400 every table is asked.
 - **Room after a requirement (Nir's point):** one leaves 51 to 206 tables (median 88), two leave 19 (median over all pairs of the 17 requirements). The two-step contracts of the plan leave 31 to 55, the one of three steps 22.
   Pairs where both tables meet the contract, of the 2,000: 29 to 509 for one requirement, 7 to 31 for two.
-- **Concrete is not a level:** nearly every concrete top has a concrete base, so the fit cannot tell the two weights apart. It is in `other`; the line still says "concrete top".
+- **Concrete is not a level:** in the 400, a table has a concrete top exactly when it has a concrete base (5 tables), so the fit cannot tell the two weights apart. It is in `other`; the line still says "concrete top".
 - **Still tied:** top with base (Cramer's V 0.41). Every other two features: 0.26 or less.
 - **Filters are off by default.** `include` / `exclude` in a subclass. Without any table that has a missing value 698 are left, 507 after merging the same ones.
-- `_wands()` now downloads to a `.part` file and renames it at the end, so a cut download is never read as a complete one. The tables of chairs and rugs it builds are still identical to the frozen ones.
+- `_wands()` now has a timeout, checks the md5 before it saves, and renames the file at the end, so a cut download is never read as a complete one. The tables of chairs and rugs it builds are still identical to the frozen ones.
 - **Checked without a model:** 24 runs with made-up answers pass the gate, `FeatureBT` gives the weights back (r = 1.00, largest error 0.01), and the report is made.
 - **Open:** is a domain with no price and no brand good enough (Nir); a look at the prompts before a pilot.
 

@@ -564,7 +564,7 @@ def _levels(groups):
 
 def _wands(data, product_class):
     """The products of one WANDS class, by id, with `raw` = their features as a dict. The pinned copy is downloaded
-    to the domain's design/source/ once, and its md5 checked. `product_features` is "key : value|key:value|...";
+    to the domain's design/source/ once, and its md5 checked before it gets its name. `product_features` is "key : value|key:value|...";
     the first value of a key counts."""
     import hashlib
     import urllib.request
@@ -572,7 +572,11 @@ def _wands(data, product_class):
     path = data.design("source/product.csv")
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        urllib.request.urlretrieve(url, path + ".part")      # a download that was cut off never looks finished
+        with urllib.request.urlopen(url, timeout=60) as r:       # the timeout is for a connection that stalls
+            content = r.read()
+        assert hashlib.md5(content).hexdigest() == md5, "the download is not the pinned copy"
+        with open(path + ".part", "wb") as f:                    # a file that was cut off never looks finished
+            f.write(content)
         os.replace(path + ".part", path)
     assert hashlib.md5(open(path, "rb").read()).hexdigest() == md5, "product.csv is not the pinned copy"
     p = pd.read_csv(path, sep="\t")
@@ -783,7 +787,7 @@ class AreaRugs(ItemsData):
 # ---------------------------------------------------------------------- coffee tables (Wayfair WANDS)
 # The merge of the raw WANDS values into levels. A material that is not listed gets the level "other", and a value that
 # WANDS leaves out, or gives as one of _TABLE_MISSING, gets the level "not recorded". Concrete is not a level, because
-# nearly every concrete top has a concrete base, so the fit could not tell the two weights apart.
+# in the set a table has a concrete top exactly when it has a concrete base, so the fit could not tell the two apart.
 _TABLE_WOOD = {
     "solid wood": ["solid wood", "oak wood", "solid acacia"],
     "manufactured wood": ["manufactured wood", "laminate wood", "melamine laminate", "particleboard"],
@@ -804,7 +808,7 @@ _TABLE_SOURCE = {"shape": "topshape", "top": "topmaterial", "base": "basemateria
                  "style": "dsprimaryproductstyle"}
 _TABLE_MISSING = ["unavailable", "not applicable"]
 _TABLE_STORAGE = {"drawers": "drawers", "cabinet": "a cabinet", "open shelf": "an open shelf",
-                  "other storage": "storage", "none": "no storage"}
+                  "other storage": "some storage", "none": "no storage"}
 
 
 def _table_line(table: pd.Series, name: bool = False) -> str:
@@ -816,7 +820,8 @@ def _table_line(table: pd.Series, name: bool = False) -> str:
 
     Returns:
         A text such as "Round coffee table: under 36 inches long, glass top, metal base, no storage,
-        glossy finish, modern style". A material of the level "other" is shown by its raw name.
+        glossy finish, modern style". A material of the level "other" is shown by its raw name, and
+        a table of the level "hexagonal or octagonal" by the shape it has.
     """
     missing = "not recorded"
     top, base = (table[f"raw_{f}"] if table[f] == "other" else table[f] for f in ("top", "base"))
@@ -828,7 +833,8 @@ def _table_line(table: pd.Series, name: bool = False) -> str:
         "finish N/A" if table["finish"] == missing else f"{table['finish']} finish",
         "style N/A" if table["style"] == missing else f"{table['style']} style",
     ])
-    shape = f"{table['shape']} coffee table"
+    sides = {"hexagon": "hexagonal", "octagon": "octagonal"}
+    shape = f"{sides.get(table['raw_shape'], table['shape'])} coffee table"
     return f"{table['wands_name']}: {shape}, {line}" if name else f"{shape[0].upper()}{shape[1:]}: {line}"
 
 
@@ -883,6 +889,7 @@ class CoffeeTables(ItemsData):
 
     Attributes:
         reps: `default` shows the seven features. `named` puts Wayfair's product name before them.
+            Some names contradict the features, such as "solid wood" for a table with another top.
         include: The accepted values of a column, by column of items.csv.
         exclude: The values that remove a table, by column of items.csv.
         n_items: The number of tables in the set.
@@ -925,6 +932,9 @@ class CoffeeTables(ItemsData):
     def table(self) -> pd.DataFrame:
         """Reads every coffee table of WANDS, downloading the pinned copy on first use.
 
+        The first value of a key counts, as in office_chairs, so a table listed in several sizes has the
+        length of the first one.
+
         Returns:
             One row per table with the columns of items.csv except `id` and `n_same`.
         """
@@ -947,6 +957,8 @@ class CoffeeTables(ItemsData):
         sides = [tables.raw.map(lambda r, k=k: float(r.get(k, "nan")))
                  for k in ("overalllength-endtoend", "overalldepth-fronttoback")]
         length = pd.concat(sides, axis=1).max(axis=1)
+        stored = {k: tables.raw.map(lambda r, k=k: r.get(k))
+                  for k in ("storageincluded", "drawers", "cabinets", "shelving")}
         size = pd.cut(length, [0, 36, 48, float("inf")], labels=self.order["size"][1:], right=False)
         levels = {f: raw[f].map(lambda v, f=f: level(f, v)) for f in _TABLE_SOURCE}
         levels |= {"size": size.astype(object).fillna("not recorded"), "storage": tables.raw.map(storage)}
@@ -955,6 +967,7 @@ class CoffeeTables(ItemsData):
             "wands_id": tables.product_id, "wands_name": tables.product_name, "length_inches": length,
             "average_rating": tables.average_rating, "rating_count": tables.rating_count,
             **{f"raw_{f}": raw[f] for f in _TABLE_SOURCE},
+            "raw_length": sides[0], "raw_depth": sides[1], **{f"raw_{k}": v for k, v in stored.items()},
         })
 
     def steps(self) -> list[tuple[str, Callable[[pd.DataFrame], pd.Series]]]:
