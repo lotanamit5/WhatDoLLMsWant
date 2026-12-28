@@ -8,6 +8,28 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (6) — The short report, everything against the exact logits; the run rule does not save answers (corrects (5)) (branch `text-sampling`)
+
+Lotan: nothing goes into the pipeline, this is an experiment on the smart way to sample a closed model; a report of 2 pages, 4 figures, the exact logits as the truth.
+`Notebooks/text_sampling_report/` (`calc.py` → `figs.py` → `build.py` → `text_sampling_report.pdf`). 48 runs: olmo-32, gemma-27, qwen-32, qwen-72 × 6 domains (no stocks) × no contract and one contract;
+learned on 80% of the pairs, tested on the exact logits of the other 20%. Means of the 48 runs:
+
+| the same 1,000 answers | questions | accuracy | R² |
+|---|---|---|---|
+| exact logits (all the questions, our fit) | about 8,400 | 88.5% | .81 |
+| one answer per question, classic | 1,000 | 86.6% | .54 |
+| one answer per question, a logit per question | 1,000 | 86.4% | .14 |
+| 10 answers per question, classic | 100 | 82.4% | .54 |
+| stop per question (95%, cap 200), classic | about 100 | 78.9% | .36 |
+| 100 answers per question, classic | 10 | 66.2% | under 0 |
+
+- **One answer per question** is best at every budget: 84.3 / 86.6 / 87.5 / 88.1% at 300 / 1,000 / 3,000 / 10,000 answers. At 1,000 it beats 10 answers per question in 48 of 48 runs (+4.2 points).
+- **This corrects (5), the run rule.** (5) compared it with the same model on all the answers and not with a fixed budget. At the same mean number of answers a fixed budget is as good or better at every threshold:
+  stopped at 5%, 1,929 answers and 86.6%, a fixed number 87.2%; at 3%, 3,425 and 87.5% against 87.6%. It spends much on the rugs and stops too early on the laptops. The estimate of 5% is of the sampling error only: against the logits 13% of the winners are wrong there, and 11.5% with the exact logits themselves (BT is not exactly true).
+- **One question** (no contract, 4 models): the rule needs 9.9 answers on average for 2.2% wrong winners, a fixed number about 67. In the closest questions (P under .6) 73 answers, and 22% are still wrong.
+- **R² stays low from text:** .64 also with all the 1,000 answers of every question.
+- **With a contract** the gap at 1,000 answers is 2.8 points, without 0.9; 25% of the answers with a contract choose no option.
+
 ## 2026-12-28 (5) — When to stop asking: a rule per question saves answers for one pair but harms the weights; a rule for the whole run works (branch `text-sampling`)
 
 Steps 3 and 4 of the plan, and one more: a stopping rule for a run. Real stored answers in a random order, no GPU. `Notebooks/how_many_answers.ipynb`, part 2.
