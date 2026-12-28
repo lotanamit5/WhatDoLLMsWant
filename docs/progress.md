@@ -8,6 +8,22 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (7) — A theorem for the paper: one answer per question; new pairs or more wordings (branch `text-sampling`)
+
+Lotan asked for a formal claim and proof. `Notebooks/text_sampling_report/one_answer_theorem.tex` (6 pages, English, compiles; checks in `theorem_check.py`).
+
+- **The claim.** A fixed budget of B answers, a Bradley-Terry fit that need not be exact. Var(w) = H^-1 [V + (1+a) D + b G] H^-1 / B: V = noise of an answer, D = of a question, G = the part of D that the versions (order x wording) of a pair share; a counts repeats of a question, b counts more versions of a pair.
+  (i) For every design there is one without repeats that is at least as good, with no condition. (ii) A new pair is better than another version of the same pair if and only if G is not negative in the direction of the preference.
+- **m answers to one question are worth m / (1 + (m-1) rho)**, rho = D/(V+D): median .88 gemma-27, .58 qwen-32, .53 qwen-72, .17 olmo-32.
+- **Two propositions:** a logit per question from one answer shrinks the preferences for any number of questions; stopping question by question aims at another target when Bradley-Terry is not exact.
+- **Against the data** (48 runs, B = 30,000): measured / predicted error 1.01, and 1.04 with 10 answers per question. The variance of 10 answers per question is 6.0 times that of one per pair (predicted 5.8), worse in 48 of 48 runs. At B = 3,000 it is 10.0 times and the formula says 6.4: too kind to repeats when there are few questions.
+- **The condition of (ii) is not always true:** G is positive on average in 44 of 48 runs; negative for olmo-32 on the cars (-.02, -.08) and close to 0 in two more. There both orders of a pair are a little better than a new pair.
+- **What it does not cover:** a budget that asks all the questions equally often (then the noise of the questions disappears), versions chosen on purpose (always both orders), designs that look at the answers.
+- **Known before:** the tools (White 1982, Kish 1965; from memory, not opened), the scalar case for the mean score (Miller 2024), one label per example for classifiers (Khetan et al. 2018). The two last were read. Not found: this statement for a misspecified Bradley-Terry.
+- **New pairs or more wordings?** 600 answers, 4 domains with several wordings, 32 runs (`pairs_or_wordings.py`): a new pair each time 85.6%, random questions 85.4%, about 80 pairs in all their versions 83.4%, about 80 questions asked again and again 81.1%.
+
+An independent agent checked the proof: no wrong formula; it found that the class of designs was not stated well and that two remarks were wrong. Fixed. **Not checked by a person yet.**
+
 ## 2026-12-28 (6) — The short report, everything against the exact logits; the run rule does not save answers (corrects (5)) (branch `text-sampling`)
 
 Lotan: nothing goes into the pipeline, this is an experiment on the smart way to sample a closed model; a report of 2 pages, 4 figures, the exact logits as the truth.

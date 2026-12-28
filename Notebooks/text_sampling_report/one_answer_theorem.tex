@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,lmodern,microtype}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}\newtheorem{assumption}{Assumption}\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb{E}}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hi}{H^{-1}}\newcommand{\T}{^{\top}}\newcommand{\hw}{\hat w}\newcommand{\ws}{w^{\star}}\newcommand{\Gam}{\Gamma}
+\title{One answer per question:\\ how to spend a fixed budget of answers}\author{}\date{Draft, 28 December 2026}
+\begin{document}\maketitle
+\vspace{-3em}
+%%% ---- the text for the paper starts here ----
+\section*{Setup}
+
+\paragraph{Questions.} A \emph{question} $q$ is a pair of items shown in one \emph{version}: an order of the two items and a wording. Every pair has the same number $K$ of versions. A \emph{random question} is a pair drawn from a distribution on the pairs, and one of its $K$ versions drawn uniformly. Expectations over $q$ refer to this draw. Asked $q$, the model picks the first option with probability $p_q$, and repeated answers to $q$ are independent Bernoulli$(p_q)$ variables.
+
+\paragraph{The fit.} Let $x_q\in\R^d$ be the difference of the features of the two items, with a constant for position bias, and $\sigma(t)=1/(1+e^{-t})$. The Bradley--Terry weights are fitted by maximum likelihood on all the answers $(q_t,Y_t)$, $t=1,\dots,B$:
+\begin{equation}\label{eq:fit}
+\hw=\arg\max_{w}\ \sum_{t=1}^{B}\Bigl[Y_t\,x_{q_t}\T w-\log\bigl(1+e^{x_{q_t}\T w}\bigr)\Bigr].
+\end{equation}
+We do \emph{not} assume that $p_q=\sigma(x_q\T w)$ for some $w$. The target is the best Bradley--Terry approximation of the model,
+\begin{equation}\label{eq:target}
+\ws=\arg\max_w M(w),\qquad M(w)=\E\bigl[p_q\,x_q\T w-\log(1+e^{x_q\T w})\bigr].
+\end{equation}
+
+\begin{assumption}\label{a:basic}
+$0<p_q<1$ for every $q$, the vectors $x_q$ are bounded, and $\E[x_qx_q\T]\succ0$.
+\end{assumption}
+
+\paragraph{Designs.} A \emph{design} with budget $B$ draws $n$ pairs independently. It asks the $i$-th pair in $k_i\le K$ different versions, drawn uniformly without replacement, and asks version $j$ of the $i$-th pair for $m_{ij}\ge1$ answers, with $\sum_{i,j}m_{ij}=B$. The numbers $n,k_i,m_{ij}$ do not depend on the pairs, the versions or the answers. The design \emph{has repeats} if some $m_{ij}>1$. \emph{One answer per pair} is the design $n=B$, $k_i=m_{i1}=1$. For statements about $B\to\infty$, a design is a sequence with one such allocation for every $B$, and its \emph{limiting covariance} is that of the limit law of $\sqrt B(\hw-\ws)$.
+
+\paragraph{Three kinds of noise.} Write $f_q=\sigma(x_q\T\ws)$ and let $\delta_q=(p_q-f_q)\,x_q$ be the deviation of question $q$ from the Bradley--Terry model. Define
+\begin{align*}
+H&=\E\bigl[f_q(1-f_q)\,x_qx_q\T\bigr], &&\\
+V&=\E\bigl[p_q(1-p_q)\,x_qx_q\T\bigr] &&\text{(noise of an answer)},\\
+D&=\E\bigl[\delta_q\delta_q\T\bigr] &&\text{(noise of a question)},\\
+\Gam&=\E\bigl[\delta_q\delta_{q'}\T\bigr] &&\text{(the part of it shared by the versions of a pair)},
+\end{align*}
+where $q,q'$ in $\Gam$ are two different versions of the same random pair, drawn uniformly. (If $K=1$ there is no such $q'$, and every term with $\Gam$ below is absent.) If the Bradley--Terry model is exact, $\delta_q=0$ and $D=\Gam=0$.
+
+\section*{The result}
+
+\begin{theorem}\label{thm:main}
+Let Assumption~\ref{a:basic} hold. Consider designs with $B\to\infty$ in which no draw of a pair gets more than a fixed number $\bar M$ of answers, and suppose that
+\[
+a=\lim\frac1B\sum_{i,j}m_{ij}(m_{ij}-1)\qquad\text{and}\qquad b=\lim\frac1B\sum_i\sum_{j\ne l}m_{ij}m_{il}
+\]
+exist. Then
+\begin{equation}\label{eq:clt}
+\sqrt B\,(\hw-\ws)\ \xrightarrow{\ d\ }\ \mathcal N\bigl(0,\ \Hi[\,V+(1+a)D+b\,\Gam\,]\Hi\bigr).
+\end{equation}
+All these designs have the same target $\ws$, and one answer per pair has $a=b=0$. Within this class of designs:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \textbf{Repeating a question never helps.} For every design there is a design without repeats, with the same budget, whose limiting covariance is at most as large in the Loewner order.
+\item \textbf{When a new pair is best.} Let $K\ge2$, $c\in\R^d$ and $\gamma_c=c\T\Hi\Gam\Hi c$. One answer per pair minimises the limiting variance of $c\T\hw$ over all designs if and only if $\gamma_c\ge0$. It minimises the whole covariance in the Loewner order if and only if $\Gam\succeq0$.
+\end{enumerate}
+\end{theorem}
+
+The utility difference of any two items is of the form $c\T w$, so the theorem covers every preference that the fit gives. The condition in (ii) says that two versions of one pair tend to push the estimate of $c\T w$ in the same direction. It can fail: a position bias that differs between pairs pushes the two orders of a pair in opposite directions, and then asking both orders cancels it.
+
+\begin{corollary}[What a repeat is worth]\label{cor:deff}
+Let every pair be asked in $k$ versions with $m$ answers each, and let $c\ne0$. Put $v_c=c\T\Hi V\Hi c$, $d_c=c\T\Hi D\Hi c$, $\rho_c=d_c/(v_c+d_c)$ and $g_c=\gamma_c/(v_c+d_c)$; here $v_c>0$, since $V\succ0$ by Assumption~\ref{a:basic}. The limiting variance of $c\T\hw$, divided by that of one answer per pair, is
+\[
+1+(m-1)\rho_c+m(k-1)g_c .
+\]
+In particular, $m$ answers to one question are worth $m/(1+(m-1)\rho_c)$ answers to different pairs, which is less than $1/\rho_c$ for every $m$ if $\rho_c>0$.
+\end{corollary}
+
+\begin{corollary}[The price of a question]\label{cor:cost}
+Suppose that a new question costs $c_{\mathrm q}\ge0$ and each answer to it costs $c_{\mathrm a}>0$, that one version per pair is asked, $m$ times, and that $0<\rho_c<1$. As the total cost $C$ grows, the variance of $c\T\hw$ is $\psi(m)/C$ to first order, and over real $m\ge1$ the function $\psi$ is smallest at
+$m=\max\bigl\{1,\ \sqrt{(c_{\mathrm q}/c_{\mathrm a})\,(1-\rho_c)/\rho_c}\,\bigr\}$. The best integer is one of its two neighbours.
+\end{corollary}
+
+\section*{Proof}
+
+\begin{lemma}\label{lem:target}
+Under Assumption~\ref{a:basic}, $\ws$ exists and is unique, $H\succ0$, and $\E[\delta_q]=0$.
+\end{lemma}
+\begin{proof}
+The term of $q$ in $M$ equals $p_q\log\sigma(x_q\T w)+(1-p_q)\log(1-\sigma(x_q\T w))\le0$, and it tends to $-\infty$ as $|x_q\T w|\to\infty$ because $0<p_q<1$. Fix $u\ne0$. Since $\E[(x_q\T u)^2]>0$, $x_q\T u\ne0$ with positive probability, so $M(su)\to-\infty$ as $s\to\infty$ by Fatou's lemma. A finite concave function that tends to $-\infty$ along every ray has bounded level sets $\{M\ge t\}$, so a maximiser exists. The Hessian is $-\E[\sigma(x_q\T w)(1-\sigma(x_q\T w))\,x_qx_q\T]$. The $x_q$ are bounded, so $\sigma(1-\sigma)$ is bounded below by a positive number for each $w$, and the Hessian is negative definite. So the maximiser is unique and $H\succ0$. Finally $\E[\delta_q]=\nabla M(\ws)=0$.
+\end{proof}
+
+\begin{lemma}[Exact covariance of the score]\label{lem:score}
+Let $S=\sum_t (Y_t-f_{q_t})\,x_{q_t}$ be the gradient of \eqref{eq:fit} at $\ws$. For every design and every $B$, $\E[S]=0$ and
+\begin{equation}\label{eq:score}
+\Cov(S)=B\,(V+D)+\sum_{i,j}m_{ij}(m_{ij}-1)\,D+\sum_i\sum_{j\ne l}m_{ij}m_{il}\,\Gam .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $S=\sum_i T_i$, where $T_i$ collects the answers of the $i$-th pair. The $T_i$ are independent. Let $q_{ij}$ be its version $j$. Given the questions,
+$\E[T_i\mid\cdot]=\sum_j m_{ij}\delta_{q_{ij}}$ and $\Cov(T_i\mid\cdot)=\sum_j m_{ij}\,p_{q_{ij}}(1-p_{q_{ij}})\,x_{q_{ij}}x_{q_{ij}}\T$.
+Each $q_{ij}$ is distributed as a random question, and $(q_{ij},q_{il})$, $j\ne l$, as two different versions of a random pair. So $\E[T_i]=0$ by Lemma~\ref{lem:target}, and the law of total covariance gives
+\begin{equation}\label{eq:Ti}
+\Cov(T_i)=\sum_j m_{ij}V+\sum_j m_{ij}^2D+\sum_{j\ne l}m_{ij}m_{il}\,\Gam .
+\end{equation}
+Sum over $i$ and use $m^2=m+m(m-1)$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:clt}]
+\emph{Consistency.} Let $L_B(w)$ be the sum in \eqref{eq:fit} divided by $B$. Every answer belongs to a question distributed as a random question, so $\E[L_B(w)]=M(w)$. The pairs are independent and each contributes at most $\bar M$ bounded terms, so $\Var(L_B(w))=O(\bar M/B)$. Thus $L_B(w)\to M(w)$ in probability for every $w$. The functions $L_B$ are concave, so the convergence is uniform on compact sets \cite{pollard1991}; since $M$ has a unique maximiser, $\hw$ exists with probability tending to one and $\hw\to\ws$ in probability.
+
+\emph{Expansion.} From $\nabla L_B(\hw)=0$ we get $S/B=\hat H_B(\hw-\ws)$ with $\hat H_B=-\int_0^1\nabla^2L_B(\ws+s(\hw-\ws))\,ds$. The Hessian of $L_B$ is Lipschitz in $w$, uniformly in $B$, because the $x_q$ are bounded, and $-\nabla^2L_B(\ws)\to H$ in probability by the same variance bound. Hence $\hat H_B\to H$ in probability and $\sqrt B(\hw-\ws)=(\Hi+o_p(1))\,B^{-1/2}S$.
+
+\emph{Limit of the score.} $S$ is a sum of $n\le B$ independent mean-zero vectors with $\|T_i\|\le \bar M\sup_q\|x_q\|$. By \eqref{eq:score}, $\Cov(S)/B\to\Omega:=V+(1+a)D+b\Gam$. Here $\Omega\succ0$: by \eqref{eq:Ti}, $\Cov(S)\succeq BV$, and $V\succ0$ since $\E[(x_q\T u)^2]>0$ and $p_q(1-p_q)>0$. For every $u\ne0$, Lyapunov's condition holds since $\sum_i\E|u\T T_i|^3/B^{3/2}=O(B^{-1/2})$. By the Cram\'er--Wold device $B^{-1/2}S\to\mathcal N(0,\Omega)$, and Slutsky's lemma gives \eqref{eq:clt}.
+\end{proof}
+
+\begin{proof}[Proof of (i)]
+Take a pair with $k$ versions and $m_1,\dots,m_k$ answers, $m=\sum_jm_j$. If $k=1$, replacing it by $m$ pairs with one answer each lowers the covariance of the score by $(m^2-m)D\succeq0$. Let $k\ge2$. Replace it by $\max_jm_j$ new pairs: the $r$-th is asked once in each of $k_r=\#\{j:m_j\ge r\}$ versions. This uses the same budget, $\sum_rk_r=m$, has no repeats, and gives no pair more answers than before. Put $U=D-\Gam$. By \eqref{eq:Ti}, the covariance of the score falls by
+\[
+\Delta=\alpha U+\beta\Gam,\qquad \alpha=\sum_jm_j^2-m,\qquad \beta=m^2-\sum_rk_r^2\ \ge 0 .
+\]
+Two matrices are positive semidefinite: $U=\tfrac12\E[(\delta_q-\delta_{q'})(\delta_q-\delta_{q'})\T]$, and $U+k\Gam=D+(k-1)\Gam=\tfrac1k\Cov\bigl(\sum_{j\le k}\delta_{q_j}\bigr)$, where $q_1,\dots,q_k$ are different versions of one random pair. Write
+\[
+\Delta=\bigl(\alpha-\tfrac{\beta}{k}\bigr)U+\tfrac{\beta}{k}\,(U+k\Gam).
+\]
+It remains to see that $k\alpha\ge\beta$. We have $k\sum_jm_j^2-m^2=\sum_{j<l}(m_j-m_l)^2$. Also $km-\sum_rk_r^2=\sum_rk_r(k-k_r)$ counts, for every $r$, the pairs of versions of which exactly one has $m_j\ge r$, so it equals $\sum_{j<l}|m_j-m_l|$. Therefore
+\[
+k\alpha-\beta=\sum_{j<l}\bigl[(m_j-m_l)^2-|m_j-m_l|\bigr]\ \ge\ 0,
+\]
+because the $m_j$ are integers. So $\Delta\succeq0$ for every pair. Do this for all the pairs and sum: for every $B$, the new allocation has $\Cov(S')\preceq\Cov(S)$.
+
+Let $b'_B$ be its value of $\frac1B\sum_i\sum_{j\ne l}m_{ij}m_{il}$, and $\bar k\le\min(K,\bar M)$ the largest number of versions that a pair can get. Then $0\le b'_B\le\bar k-1$, so $b'_B\to b'$ along a subsequence, and there $V+D+b'\Gam\preceq V+(1+a)D+b\Gam$. By \eqref{eq:clt} the limit depends on the design only through $(a,b)$. So take the design without repeats that spends a share $b'/(\bar k-1)$ of the budget on pairs asked once in each of $\bar k$ versions, and the rest on pairs with one answer (only the latter if $\bar k=1$). It has $a=0$ and $b=b'$. Multiplying by $\Hi$ on both sides keeps the order.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+By \eqref{eq:clt}, a design exceeds one answer per pair in the limiting variance of $c\T\hw$ by $a\,d_c+b\,\gamma_c$, where $a,b\ge0$ and $d_c=c\T\Hi D\Hi c\ge0$. If $\gamma_c\ge0$ this is never negative. If $\gamma_c<0$, ask each pair once in each of its $K$ versions: then $a=0$, $b=K-1$, and the difference is $(K-1)\gamma_c<0$. For the last claim, $\gamma_c\ge0$ for every $c$ if and only if $\Gam\succeq0$, since $\Hi$ is invertible.
+\end{proof}
+
+\begin{proof}[Proof of the corollaries]
+For $k$ versions with $m$ answers, $B=nkm$, so $a=nk\,m(m-1)/B=m-1$ and $b=n\,k(k-1)m^2/B=m(k-1)$; insert in \eqref{eq:clt} and divide by $v_c+d_c$. With $k=1$, $n$ questions have variance $(v_c/m+d_c)/n$ to first order and cost $C=n(c_{\mathrm q}+mc_{\mathrm a})$. So $\psi(m)=(c_{\mathrm q}+mc_{\mathrm a})(v_c/m+d_c)$, which is convex in $m>0$ with its minimum at $m^2=c_{\mathrm q}v_c/(c_{\mathrm a}d_c)$, and $v_c/d_c=(1-\rho_c)/\rho_c$.
+\end{proof}
+
+\section*{The two other methods}
+
+\begin{proposition}[A logit per question]\label{prop:logit}
+Ask $n$ random questions once each, set $z_q=\log\frac{Y+1/2}{3/2-Y}=\pm\log3$, and fit $z_q$ on $x_q$ by least squares. Let the Bradley--Terry model be exact, $p_q=\sigma(x_q\T w_0)$ with $w_0\ne0$, and let Assumption~\ref{a:basic} hold. Then \eqref{eq:fit} converges to $w_0$, but least squares converges to some $\tilde w$ with
+\[
+\langle\tilde w,w_0\rangle\ \le\ \tfrac{\log 3}{2}\,\langle w_0,w_0\rangle\ \approx\ 0.55\,\langle w_0,w_0\rangle,\qquad \langle u,w\rangle:=u\T\E[x_qx_q\T]\,w .
+\]
+Moreover $\E[(x_q\T\tilde w)^2]\le(\log3)^2$ for every $w_0$. So however strong the preferences are, the fitted log-odds stay near or below $1.1$ in size, and more questions do not change this.
+\end{proposition}
+\begin{proof}
+The first claim is Theorem~\ref{thm:main} with $\ws=w_0$. For the second, $\E[z_q\mid q]=(2p_q-1)\log3$, so by the law of large numbers $\tilde w=\E[x_qx_q\T]^{-1}\E[x_q(2p_q-1)\log3]$ and $\langle\tilde w,w_0\rangle=\log3\;\E[(2p_q-1)\,x_q\T w_0]$. With $s=x_q\T w_0$, $2p_q-1=\tanh(s/2)$ and $s\tanh(s/2)\le s^2/2$. Last, $x_q\T\tilde w$ is the $L^2$ projection of $(2p_q-1)\log3$ on the linear functions of $x_q$, and a projection does not increase the second moment.
+\end{proof}
+
+\begin{proposition}[Stopping question by question]\label{prop:stop}
+Draw random questions independently, and ask each until a stopping rule that looks only at its own answers says stop, after at most $\bar M$ answers. Let $\nu_q\geq 1$ be the expected number of answers to $q$. As the number of questions grows, \eqref{eq:fit} converges to the maximiser $w^{\nu}$ of $\E\bigl[\nu_q\,(p_q\,x_q\T w-\log(1+e^{x_q\T w}))\bigr]$. Moreover $w^{\nu}=\ws$ if and only if $\E[\nu_q\delta_q]=0$. This holds if the Bradley--Terry model is exact or if $\nu_q$ is constant. It can fail otherwise.
+\end{proposition}
+\begin{proof}
+By Wald's identity, the expected sum of the $Y_t$ over the answers to $q$ is $\nu_qp_q$. So the expected contribution of a question to \eqref{eq:fit} is $\nu_q(p_q\,x_q\T w-\log(1+e^{x_q\T w}))$, and convergence follows as in the proof of \eqref{eq:clt}. The limit is strictly concave with a unique maximiser, as in Lemma~\ref{lem:target}, and its gradient at $\ws$ is $\E[\nu_q\delta_q]$. For an example of failure, let $x_q=1$ and $p_q\in\{.5,.9\}$ with equal chances, and ask twice, and a third time if the two answers differ. Then $\nu_q=2.5$ and $2.18$, and the fitted probability tends to $.686$ and not to $.7$.
+\end{proof}
+Rules that stop when the winner is clear have a large $\nu_q$ for the close questions, so their target gives more weight to the close questions.
+
+\section*{Remarks}
+\begin{remark}[Scope]
+The designs in the theorem are fixed before the answers are seen, and choose pairs and versions at random. Three things are outside this class. (a) \emph{All the questions}: if the pairs are finitely many and the budget allows asking every question equally often, the noise of the questions disappears and the limiting covariance is $\Hi V\Hi$. The theorem is about budgets that cover a small part of the questions. (b) \emph{A chosen set of versions}, such as always both orders of the same wording. For such a scheme $\Gam$ is the average over the pairs of versions that it uses, and it can be negative in a direction $c$ even if $\gamma_c>0$ for random versions. (c) \emph{Designs that adapt} to the answers, as in Proposition~\ref{prop:stop}. Also, the theorem does not say that $\ws$ predicts every pair well; that part of the error is the same for all designs. A weak prior of fixed strength in \eqref{eq:fit} does not change the limit.
+\end{remark}
+\begin{remark}[Refusals]
+If an answer can be unclear, let $r_q$ be the chance of a clear one and $p_q$ the chance of a clear answer for the first option, $0<p_q<r_q\le1$. Unclear answers count in $B$ and add nothing to \eqref{eq:fit}. The target becomes $\ws=\arg\max_w\E[p_q\,x_q\T w-r_q\log(1+e^{x_q\T w})]$. With $f_q$ taken at this $\ws$, Theorem~\ref{thm:main} holds with $\delta_q=(p_q-r_qf_q)x_q$, $H=\E[r_qf_q(1-f_q)x_qx_q\T]$, and $V$ the mean, over $q$, of the covariance of the score of one answer given $q$, if $\inf_qr_q>0$.
+\end{remark}
+\begin{remark}[Pairs without replacement]
+Let the $n\le N$ pairs be a simple random sample from $N$ equally likely pairs, and let $A\succeq0$ be the covariance over pairs of the mean of $\delta_q$ over the $K$ versions. Two different pairs then have covariance $-A/(N-1)$, and Lemma~\ref{lem:score} changes to
+\[
+\Cov(S)=BV+\sum_{i,j}m_{ij}^2\Bigl(D+\tfrac{A}{N-1}\Bigr)+\sum_i\sum_{j\ne l}m_{ij}m_{il}\Bigl(\Gam+\tfrac{A}{N-1}\Bigr)-\tfrac{B^2}{N-1}A .
+\]
+The last term is the same for all designs. So for $B\le N$, one answer per pair minimises $\Cov(S)$ whenever $\Gam+A/(N-1)\succeq0$, which is weaker than $\Gam\succeq0$.
+\end{remark}
+
+\section*{Check on the data}
+48 runs (4 models $\times$ 6 domains $\times$ with and without a contract). For every run we compute $H,V,D,\Gam$ from the 1{,}000 stored answers per question, and compare with the error of fits on $B$ answers resampled from them. Pairs are drawn with replacement, as in the theorem. The variances $v_c$, $d_c$ and $\gamma_c$ are averaged over the preferences $c$ between all pairs of items, and $\rho$ and $g$ are ratios of these averages. The weak prior of the fit is included in the target and in $H$, and $\delta_q$ is centred accordingly. Unclear answers are treated as in the remark on refusals.
+
+\begin{center}\begin{tabular}{lcccc}\toprule
+ & & error & \multicolumn{2}{c}{variance relative to}\\
+ & & measured / & \multicolumn{2}{c}{one answer per pair}\\\cmidrule(l){4-5}
+Design, $B=30{,}000$ & runs & predicted & measured & predicted\\\midrule
+one answer per pair & 48 & 1.01 & 1 & 1\\
+10 answers per question & 48 & 1.04 & 6.0 & 5.8\\
+all versions of a pair, once each & 32 & 1.03 & 2.2 & 2.0\\\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item Ten answers per question are worse in 48 of 48 runs. The median $\rho$ is .88 for gemma-27, .58 for qwen-32, .53 for qwen-72 and .17 for olmo-32.
+\item The average of $\gamma_c$ is positive in 44 of 48 runs. It is negative for olmo-32 on the cars ($g=-.02$ and $-.08$) and, by very little ($g=-.004$ and $-.005$), for qwen-72 on the cars and gemma-27 on the real laptops, both with a contract. These domains have one wording ($K=2$), so there the formula favours asking a pair in both orders over a new pair, by 8\% of the variance at most.
+\item With a small budget the formula is too kind to repeats: at $B=3{,}000$, 10 answers per question (300 questions) have 10.0 times the variance, against 6.4 predicted.
+\end{itemize}
+The numbers in the table are medians of the runs; the error is the root of the mean squared error. The last row has the four domains with more than two versions per pair.
+
+\section*{What is already known}
+The tools are standard: the covariance of a misspecified maximum-likelihood fit \cite{white1982} and the design effect of cluster samples \cite{kish1965}, which is Corollary~\ref{cor:deff} with $k=1$. For the \emph{mean score} of an evaluation, Miller \cite{miller2024} gives the scalar version, $\Var=(\Var(x)+\E[\sigma_i^2]/K)/n$ with $K$ answers to each of $n$ questions. For training a classifier on crowd labels, Khetan et al.\ \cite{khetan2018} conclude from an upper bound on the risk that one label per example is optimal at a fixed budget when the workers are good enough. In our search we did not find the statement for a misspecified Bradley--Terry fit, with the split into question and pair and the condition on $\Gam$.
+
+{\small\begin{thebibliography}{9}
+\bibitem{khetan2018} A. Khetan, Z. C. Lipton, A. Anandkumar. Learning from noisy singly-labeled data. ICLR 2018. arXiv:1712.04577.
+\bibitem{kish1965} L. Kish. \emph{Survey Sampling}. Wiley, 1965.
+\bibitem{miller2024} E. Miller. Adding error bars to evals: a statistical approach to language model evaluations. arXiv:2411.00640, 2024.
+\bibitem{pollard1991} D. Pollard. Asymptotics for least absolute deviation regression estimators. \emph{Econometric Theory} 7, 1991.
+\bibitem{white1982} H. White. Maximum likelihood estimation of misspecified models. \emph{Econometrica} 50, 1982.
+\end{thebibliography}}
+\end{document}
