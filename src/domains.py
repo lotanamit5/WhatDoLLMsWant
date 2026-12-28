@@ -725,9 +725,11 @@ _AMAZON_COLORS = {
     "orange": r"orange|tangerine|\brust\b", "purple": r"purple|lavender|violet|\bplum",
     "yellow": r"yellow|mustard|\bgold",
 }
+# Includes trade names. SofThread, for one, is HON's bonded leather.
 _AMAZON_FAUX = (
-    r"faux.?leather|leather.?soft|bonded|\bpu\b|\bpvc\b|polyurethane(?! foam)|vinyl|leatherette"
-    r"|caressoft|leather.?plus|(?:eco|vegan|synthetic|artificial).?leather")
+    r"faux.?leather|leather.?(?:soft|look)|softhread|bi.?cast|bonded|\bpu\b|\bpvc\b"
+    r"|polyurethane(?! foam)|vinyl|leatherette|caressoft|leather.?plus"
+    r"|(?:eco|vegan|synthetic|artificial).?leather")
 # What a description says about real leather, and about other chairs or other parts of the chair.
 _AMAZON_GENUINE = r"(?<!of )(?:genuine|real|top.grain|full.grain|cowhide)[\w ]{0,20}leather"
 _AMAZON_ASIDE = (
@@ -827,6 +829,24 @@ def _amazon_level(levels: dict[str, str], *texts: str | None) -> str | None:
         if found:
             return min(found)[2]
     return None
+
+
+def _amazon_detail(details: dict[str, str | None], name: str) -> str:
+    """Reads a detail of a listing, also when the source broke it.
+
+    Many listings hold the value inside the key, as in {"Material Faux Leather": ""}, or the name
+    inside the value, as in {"": "Seat Material Type Foam"}.
+
+    Args:
+        details: The field `details` of the listing.
+        name: The name of the detail.
+
+    Returns:
+        The value in lower case, or an empty text when the listing does not have it.
+    """
+    broken = [*(k for k, v in details.items() if not v), details.get("") or ""]
+    return (details.get(name) or next(
+        (text[len(name) + 1:] for text in broken if text.startswith(f"{name} ")), "")).lower()
 
 
 def _amazon_facts(chair: pd.Series) -> dict[str, str]:
@@ -1024,18 +1044,19 @@ class AmazonChairs(ItemsData):
         rows = []
         for r in listings:
             details, title = r["details"], (r["title"] or "").lower()
-            color, arms, extras = (str(details.get(k) or "").lower()
+            color, arms, extras = (_amazon_detail(details, k)
                                    for k in ("Color", "Arm Style", "Special Feature"))
-            fields = ", ".join(str(details.get(k) or "") for k in (
-                "Seat Material Type", "Material", "Material Type", "Fabric Type")).lower()
+            seat, finish = (_amazon_detail(details, k)
+                            for k in ("Seat Material Type", "Finish Type"))
+            fields = ", ".join([seat, *(_amazon_detail(details, k) for k in (
+                "Fabric Type", "Material Type", "Material"))])
             material = (_amazon_level(_AMAZON_MATERIALS, title, fields, color)
-                        or _amazon_level(_AMAZON_BARE, title,
-                                         str(details.get("Seat Material Type") or "").lower()))
+                        or _amazon_level(_AMAZON_BARE, title, seat))
             if material == "leather":
                 prose = " | ".join(r["features"] + r["description"]).lower()
                 prose = ("" if re.search(_AMAZON_GENUINE, prose)
                          else re.sub(_AMAZON_ASIDE, " ", prose))
-                if re.search(_AMAZON_FAUX, f"{title} {fields} {color} {prose}"):
+                if re.search(_AMAZON_FAUX, f"{title} {fields} {finish} {color} {prose}"):
                     material = "faux leather"
             hue = _amazon_level(_AMAZON_COLORS, color, title)
             # In the field "Arm Style" the word "Adjustable" stands alone.
