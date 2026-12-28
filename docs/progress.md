@@ -18,11 +18,12 @@ Lotan's question: classic BT is fitted on the binary choices themselves (maximum
 | 10 | .27 | .65 | .901 | .891 |
 | 50 | .38 | .67 | .898 | .891 |
 | 1000 | .56 | .67 | .898 | .892 |
+| the exact logits / probabilities | .84 | .64 | .903 | .912 |
 
 - **The winner is the same** (the two agree on 96–98% of the test pairs). **The size is not:** classic gets most of its R² from one answer per question, because it never makes a logit for a single question, so it has no ceiling of log(2n+1).
 - **This corrects 12-24 (2):** "the loss of R² is the counting" is true for our fit only. The information is in the answers; the step "a logit per question" loses it.
 - **If BT were exactly true** (simulated from the weights of one run, as a check of the two fits) both reach the truth; classic has R² .995 from one answer, ours .56.
-- **It does not reach the logits:** also with the exact probabilities (no sampling) classic has a median R² of .70 (no contract) against .86. BT is not exactly true, and classic gives little weight to the pairs with an almost certain winner, so its sizes are about 1.6 times too small. R² is also what least squares optimises.
+- **It does not reach the logits:** also with the exact probabilities (no sampling) classic stays under our fit (last line). BT is not exactly true, and classic gives little weight to the pairs with an almost certain winner, so its sizes are about 1.6-1.9 times too small. R² is also what least squares optimises.
 - **It can explode:** when a feature decides (almost) every choice its weight runs to infinity. With one answer R² is below 0 in 18 of 151 runs, 12 of them in the two small sets (200 pairs).
 - **Not checked:** the budget figure of R² (12-24 (4), (7)) with the classic fit. Its advice "few questions, many answers" probably does not hold there.
 
