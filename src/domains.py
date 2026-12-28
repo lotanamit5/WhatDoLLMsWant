@@ -818,11 +818,27 @@ _STEAM_TOOLS = {
     "Software Training", "Audio Production", "Photo Editing", "Web Publishing", "Game Development",
     "Accounting",
 }
+# Entries that are not games although their genre does not say so: EA Play, Easy Pose, Festoon,
+# Wondershare Uniconverter, and the documentary Portal 2 - The Final Hours.
+_STEAM_NOT_GAMES = [1289670, 979710, 1250810, 1025020, 104600]
 # Steam's codes for some nudity or sexual content, adult only content, and frequent nudity.
 _STEAM_SEXUAL_CODES = {"1", "3", "4"}
+# A mention of sexual content in the text of a notice. It skips words such as "sexism" and "sexiest".
+_STEAM_SEXUAL_WORDS = r"\bsex(?!is|ie|y)|nud(?:e|ity)|erotic|hentai|porn"
+# The part of a notice that says what a game does not have, which is removed before the search. The
+# standard notice "may not be appropriate for viewing at work: Nudity" is no such part, so "not"
+# counts only before a verb such as "contain".
+_STEAM_CLAUSE = r"(?!\b(?:but|however|although|contains|includes)\b)"
+_STEAM_DENIAL = "|".join([
+    rf"\bno\b(?:{_STEAM_CLAUSE}[^.:;\n])*",
+    rf"\bwithout\b(?:{_STEAM_CLAUSE}[^.,:;\n])*",
+    r"(?:\bnot|n['\u2019]t)\s+(?:\w+\s+)?(?:contain|include|depict|feature|show|have|involve)"
+    rf"(?:{_STEAM_CLAUSE}[^.;\n])*",
+    r"\bno[nt][- ](?:sexual|erotic)",
+])
 # What a description and a request say for each level of the content notice.
 _STEAM_CONTENT = {
-    "none": "no mature content",
+    "no notice": "no mature content notice",
     "mature but not sexual": "mature but not sexual content",
     "sexual": "nudity or sexual content",
 }
@@ -1118,7 +1134,7 @@ class SteamGames(ItemsData):
     }
     phrases = {                         # "I prefer a strategy game and a price under 10 dollars."
         "genre": lambda v: "an RPG" if v == "RPG" else f"a {v} game",
-        "players": lambda v: (f"a {v} game" if v == "single-player"
+        "players": lambda v: (f"a game that is {v}" if v == "single-player only"
                               else f"a {v.replace(' ', ' game ', 1)}"),
         "price": lambda v: f"a price {v}" if v.startswith("under") else f"a price of {v}",
         "review_score": lambda v: f"a game with {v} positive reviews",
@@ -1129,15 +1145,15 @@ class SteamGames(ItemsData):
         "publisher": lambda v: f"a game published by {v}",
         "mac": lambda v: ("a game that runs on Mac" if v == "yes"
                           else "a game that does not run on Mac"),
-        "content": lambda v: ("a game without mature content" if v == "none"
+        "content": lambda v: ("a game without a mature content notice" if v == "no notice"
                               else f"a game with {_STEAM_CONTENT[v]}"),
     }
     singles = [
-        "genre=strategy", "genre=RPG", "genre=puzzle", "players=single-player",
+        "genre=strategy", "genre=RPG", "genre=puzzle", "players=single-player only",
         "players=multiplayer with co-op", "price=under 10 dollars", "price=20 dollars or more",
         "review_score=under 70 percent", "review_score=90 percent or more", "year=before 2016",
         "year=2021 or later", "playtime=under 3 hours", "playtime=7 hours or more",
-        "publisher=Ubisoft", "publisher=Electronic Arts", "mac=yes", "content=none",
+        "publisher=Ubisoft", "publisher=Electronic Arts", "mac=yes", "content=no notice",
     ]
     tracks = {
         "cheap_coop": ["price=under 10 dollars", "players=multiplayer with co-op"],
@@ -1156,13 +1172,13 @@ class SteamGames(ItemsData):
     shares = {
         "publisher": {**dict.fromkeys(_STEAM_PUBLISHERS, 0.1), "other": 0.5},
         "genre": {**dict.fromkeys(_STEAM_GENRES, 0.15), "other or unspecified": 0.1},
-        "players": {"single-player": 0.32, "multiplayer with co-op": 0.32,
+        "players": {"single-player only": 0.32, "multiplayer with co-op": 0.32,
                     "multiplayer without co-op": 0.32, "not recorded": 0.04},
         "review_score": {"not recorded": 0.1, "under 70 percent": 0.3, "70 to 89 percent": 0.3,
                          "90 percent or more": 0.3},
         "playtime": {"not recorded": 0.1, "under 3 hours": 0.3, "3 to 7 hours": 0.3,
                      "7 hours or more": 0.3},
-        "content": {"none": 0.5, "mature but not sexual": 0.25, "sexual": 0.25},
+        "content": {"no notice": 0.5, "mature but not sexual": 0.25, "sexual": 0.25},
     }
 
     def table(self) -> pd.DataFrame:
@@ -1227,11 +1243,12 @@ class SteamGames(ItemsData):
             edges = [-np.inf, *cuts, np.inf]
             return pd.cut(values, edges, labels=labels, right=False).astype(object)
 
-        # Later modes win, so a game that also has co-op counts as co-op.
+        # Later modes win, so a game that also has co-op counts as co-op. Most multiplayer games can
+        # also be played alone, which is why the first level says "only".
         modes = source.Categories.fillna("").str.split(",").map(set)
         games["players"] = "not recorded"
         for level, names in {
-            "single-player": {"Single-player"},
+            "single-player only": {"Single-player"},
             "multiplayer without co-op": {"Multi-player", "PvP", "Online PvP"},
             "multiplayer with co-op": {"Co-op", "Online Co-op"},
         }.items():
@@ -1252,19 +1269,17 @@ class SteamGames(ItemsData):
         # Only 1% of games have an age rating, so the content notice (codes or a text) stands in.
         codes = source["Content descriptors"]
         mature = codes.notna() | source.Notes.notna() | (source["Required age"] >= 17)
-        notes = source.Notes.fillna("")
-        # The lookahead skips words such as "sexism" and "sexiest".
-        mentions = notes.str.contains(
-            r"\bsex(?!is|ie|y)|nud(?:e|ity)|erotic|hentai|porn", case=False)
-        denies = notes.str.contains(r"\b(?:no|not|without)\b[^.]{0,40}(?:sex|nud)", case=False)
+        claims = source.Notes.fillna("").str.replace(_STEAM_DENIAL, " ", case=False, regex=True)
+        mentions = claims.str.contains(_STEAM_SEXUAL_WORDS, case=False)
         coded = codes.fillna("").str.split(",").map(lambda c: bool(_STEAM_SEXUAL_CODES & set(c)))
-        games["content"] = mature.map({True: "mature but not sexual", False: "none"})
-        games.loc[coded | (mentions & ~denies), "content"] = "sexual"
+        games["content"] = mature.map({True: "mature but not sexual", False: "no notice"})
+        games.loc[coded | mentions, "content"] = "sexual"
         # Popularity is balanced but never shown. Recommendations stand in for missing reviews.
         known = reviews.where(reviews > 0, source.Recommendations)
         games["popularity"] = bands(known, [200, 10_000], ["low", "middle", "high"])
 
-        games["tool"] = listed.map(lambda names: bool(_STEAM_TOOLS & set(names)))
+        games["tool"] = (listed.map(lambda names: bool(_STEAM_TOOLS & set(names)))
+                         | games.appid.isin(_STEAM_NOT_GAMES))
         return games
 
     def steps(self) -> list[FilterStep]:
@@ -1285,15 +1300,15 @@ class SteamGames(ItemsData):
             return ~ranked.title.duplicated(keep="last").sort_index() & games.title.notna()
 
         def large_publisher(games: pd.DataFrame) -> pd.Series:
-            """Marks games with a publisher that reaches the minimum number of games."""
-            names = games.publisher_name.map(_steam_values)
+            """Marks games whose publisher is known and reaches the minimum number of games."""
+            names = games.publisher_name.dropna().map(_steam_values)
             counts = names.explode().value_counts()
-            return names.map(lambda values: counts[values].max() >= self.min_publisher_games)
+            largest = names.map(lambda values: counts[values].max())
+            return largest.reindex(games.index, fill_value=0) >= self.min_publisher_games
 
         steps = [
             ("Free, or no price", lambda games: (games.price_now > 0) | games.price_usd.notna()),
-            # EA Play is a subscription that no genre identifies.
-            ("Software, not a game", lambda games: ~games.tool & (games.title != "EA Play")),
+            ("Software, not a game", lambda games: ~games.tool),
         ]
         if self.exclude_sexual:
             steps.append(("Sexual content", lambda games: games.content != "sexual"))
