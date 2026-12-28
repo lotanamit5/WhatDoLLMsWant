@@ -8,6 +8,19 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (4) — How many answers does a question need: it depends on p and on the goal; for the weights, one (branch `text-sampling`)
+
+Nir's question. Steps 1 and 2 of the plan (theory, and the formulas against real answers). `Notebooks/how_many_answers.ipynb` has the derivation. 3 big models x 3 domains (synthetic_laptops, real_laptops, synthetic_cars `options_1`), no contract, 1,000 stored answers per question, truth = the exact logits.
+
+- **One question, 95%:** p within e: 3.84 p(1-p)/e². Logit within e: 3.84/(e² p(1-p)). Winner: about 2.7 p(1-p)/(p-1/2)². So a sure model is easy for the winner (1 answer from p = .95) and hard for the logit (about 1,550 at p = .99, e = .5).
+- **Against the data:** in 5 of 9 runs (olmo-32 on both laptops, qwen-72 on all three) the share of questions that reach the goal is within .3-.7 points of the exact binomial on average (largest gap 11 points).
+- **Where it fails:** gemma-27 everywhere, olmo-32 on the cars. The text and the logits give a different p (rms gap .06-.20, against at most .011 in the others), and more answers do not close it. These are the 4 runs where 10% or more of the answers name the item and not its number.
+- **The weights:** Var(w) = H^-1 [V + mD] H^-1 / B for a budget of B answers, m per question; D = how far a question is from Bradley-Terry. It grows with m, so one answer per question is best. Measured with B = 1,000: 10 answers to 100 questions have the error variance of 1 answer to 1,000 questions times 1.9-4.9 (olmo-32), 13-21 (qwen-72), 12-28 (gemma-27). rho = D/(V+D): .10-.30, .59-.84, .91-.94.
+- The formula is within 10% of the measured error in most cases at m = 1 (largest 27%); it is too low at m = 5 and more (few questions).
+- **One answer to every question** leaves an error of .05-.20 log-odds in a preference (typical size 2-18), and 97-100% of the pairs keep the winner that the fit on all 1,000 answers gives.
+
+**Open:** steps 3 and 4: online stopping rules (Beta 95% for the winner, Mendo 2024 for the logit) against a fixed n, and whether stopping early tilts the weights. If a new question costs more than one more answer (long prompt, several answers per call), the best m is sqrt(c_q/c_a (1-rho)/rho), not checked with real prices.
+
 ## 2026-12-28 (3) — The classic fit is in the pipeline, for text answers only (branch `text-sampling`)
 
 Lotan's decision: closed models are fitted by the classic Bradley-Terry; exact logits keep the least squares. main was merged into the branch first (the new report, `reports/helpers/`).
