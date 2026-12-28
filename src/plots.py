@@ -1,4 +1,6 @@
 
+import textwrap
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -513,3 +515,64 @@ def plot_laptop_feature_weights(feature_results_by_run, run_order, item_feature_
     plt.tight_layout(rect=[0, 0.06, 1, 0.94])
     plt.show()
     return fig, axes
+
+
+def plot_filter_flow(
+    steps: list[tuple[str, int, int]],
+    start: tuple[str, int],
+    title: str,
+    subtitle: str = "",
+) -> plt.Figure:
+    """Draws what each filter removes, in the style of a company's income diagram.
+
+    The band shows the remaining items, and each filter takes a branch off it. Heights are to scale,
+    except that a very thin branch is drawn as a line so that it stays visible.
+
+    Args:
+        steps: The name, removed count, and remaining count of each filter, in the order they run.
+        start: The label and the number of items before any filter.
+        title: The figure's title.
+        subtitle: A line of explanation under the title.
+
+    Returns:
+        The figure.
+    """
+    kept, lost, ink, grey = "#257de0", "#ec4647", "#191919", "#666666"
+    first, total = start
+    bar, thinnest, drop = 0.08, 0.004, 0.1
+    t = np.linspace(0, 1, 60)
+    ease = t * t * (3 - 2 * t)
+    fig, ax = plt.subplots(figsize=(2.2 * (len(steps) + 1) + 0.6, 9))
+    for i, (_, removed, remaining) in enumerate(steps):
+        x, bottom = i + bar + t * (1 - bar), 1 - remaining / total
+        ax.fill_between(x, bottom, 1, color=kept, alpha=0.35, lw=0)
+        end = bottom - drop
+        if removed:
+            # The branch leaves the bottom of the band and falls to its own block.
+            height = max(removed / total, thinnest)
+            top = bottom - ease * drop
+            ax.fill_between(x, top - height, top, color=lost, alpha=0.35, lw=0)
+            ax.add_patch(plt.Rectangle((i + 1, end - height), bar, height, color=lost, lw=0))
+            end -= height
+        ax.text(i + 1 + bar / 2, end - 0.015, f"-{removed:,}", ha="center", va="top", fontsize=15,
+                color=ink)
+    counts = [total] + [remaining for _, _, remaining in steps]
+    for i, n in enumerate(counts):
+        ax.add_patch(plt.Rectangle((i, 1 - n / total), bar, n / total, color=kept, lw=0))
+        ax.text(i + bar / 2, 1.015, f"{n:,}", ha="center", va="bottom", fontsize=15, color=ink)
+    ax.text(len(steps) + bar / 2, 1.065, f"{counts[-1] / total:.0%} left", ha="center", va="bottom",
+            fontsize=13, color=grey)
+    ax.set_xlim(-0.5, len(steps) + 0.6)
+    ax.set_ylim(-0.19, 1.12)
+    names = [first] + [name for name, _, _ in steps]
+    ax.set_xticks([i + bar / 2 for i in range(len(names))],
+                  ["\n".join(textwrap.wrap(n, 13, break_long_words=False)) for n in names],
+                  fontsize=16, fontweight="bold", color=ink)
+    ax.tick_params(axis="x", length=6, color=grey, pad=8)
+    ax.set_yticks([])
+    ax.spines[["left", "right", "top"]].set_visible(False)
+    ax.spines["bottom"].set_color(grey)
+    fig.suptitle(title, x=0.03, y=0.975, ha="left", fontsize=20, color=ink, weight="bold")
+    fig.text(0.03, 0.905, subtitle, ha="left", fontsize=14, color=grey)
+    fig.subplots_adjust(left=0.02, right=0.99, top=0.88, bottom=0.2)
+    return fig

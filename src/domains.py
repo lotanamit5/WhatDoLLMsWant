@@ -9,8 +9,17 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
-import os
+from __future__ import annotations
 
+import hashlib
+import json
+import os
+import re
+import shutil
+import urllib.request
+from collections.abc import Callable
+
+import numpy as np
 import pandas as pd
 
 import src.alternatives
@@ -777,6 +786,408 @@ class AreaRugs(ItemsData):
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- Airbnb homes in Los Angeles
+# Inside Airbnb's detailed listings of Los Angeles, collected on 14 to 16 September 2026. The site
+# keeps a snapshot for 12 months. After that, the same file is on Hugging Face, unpacked, as
+# "Los Angeles/listings.csv" in BrianLeung/AirBnbListings at commit 472e96a5.
+_AIRBNB_LISTINGS = (
+    "https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/data/listings.csv.gz",
+    "83de2cb0188c058a839cc0533bef3d2725b59c51ac7e83c049dc2e2c69edf1bf")
+# Well-known areas with 250 to 550 homes each. The other areas share the level "other".
+_AIRBNB_AREAS = ["Santa Monica", "Venice", "Hollywood", "Beverly Hills", "Malibu"]
+# Airbnb's property types by level. A type that is not here, such as a boat, has the level "other".
+_AIRBNB_TYPES = {
+    "house": ["home", "townhouse", "villa", "bungalow", "cottage", "cabin", "vacation home"],
+    "apartment": ["rental unit", "condo", "loft", "serviced apartment"],
+    "guesthouse": ["guesthouse", "guest suite"],
+}
+# Hosts choose from thousands of amenity texts. A home gets the first level whose pattern matches
+# the start of any of its texts, and "not listed" when none does. The first four are features, and
+# the rest are there for filters.
+_AIRBNB_AMENITIES = {
+    "parking": {"free on site": r"free (?!street).*on premises",
+                "street or paid": r"free street parking|paid .*parking"},
+    "outdoor_space": {"private": r"private (?:patio|balcony|backyard)",
+                      "shared or unspecified": r"(?:shared )?(?:patio|balcony|backyard)"},
+    # Without the lookahead, a pool table or a view of a pool would count as a pool.
+    "pool": {"listed": r"(?:private |shared )?(?:indoor |outdoor )?pool\b(?! table| view)"},
+    "pets": {"listed": r"pets allowed"},
+    "hot_tub": {"listed": r"(?:private |shared )?hot tub"},
+    "elevator": {"listed": r"elevator"},
+    "workspace": {"listed": r"dedicated workspace"},
+    "self_check_in": {"listed": r"self check-in"},
+}
+
+# (low, high) bounds a number, where None is no limit. A list names the accepted values.
+FilterRule = tuple[float | None, float | None] | list[str]
+# A filter's name and the function that marks the items it keeps.
+FilterStep = tuple[str, Callable[[pd.DataFrame], pd.Series]]
+
+
+def _download(url: str, path: str, sha256: str) -> None:
+    """Downloads a pinned file, unless it is already there.
+
+    The data goes to a temporary name until its checksum is right, so an interrupted download never
+    leaves a broken file under the final name.
+
+    Args:
+        url: The address of the file.
+        path: Where to save it.
+        sha256: The checksum of the pinned copy.
+    """
+    if os.path.exists(path):
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    part = path + ".part"
+    with urllib.request.urlopen(url, timeout=60) as response, open(part, "wb") as f:
+        shutil.copyfileobj(response, f)
+    with open(part, "rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    assert digest == sha256, f"{url} is cut off or is not the pinned copy, so run build() again"
+    os.replace(part, path)
+
+
+def _matches_rule(items: pd.DataFrame, column: str, rule: FilterRule) -> pd.Series:
+    """Marks the items that satisfy a filter rule.
+
+    Args:
+        items: One row per item.
+        column: The column the rule reads.
+        rule: Inclusive bounds, or accepted values.
+
+    Returns:
+        A boolean per item.
+    """
+    if isinstance(rule, tuple):
+        low, high = rule
+        above = items[column] >= (-np.inf if low is None else low)
+        return above & (items[column] <= (np.inf if high is None else high))
+    return items[column].isin(rule)
+
+
+def _pick_balanced(
+    pool: pd.DataFrame,
+    columns: list[str],
+    size: int,
+    shares: dict[str, dict[str, float]],
+    steps: int = 300_000,
+) -> pd.DataFrame:
+    """Picks items so that every two columns are crossed as evenly as the pool allows.
+
+    The search starts from random items and swaps one at a time. It keeps a swap that brings the
+    counts of level pairs closer to their targets.
+
+    Args:
+        pool: The items to choose from.
+        columns: The columns to balance.
+        size: The number of items to pick.
+        shares: The target share of each level by column. Other columns get equal shares.
+        steps: The number of swaps to try.
+
+    Returns:
+        The chosen rows, in the order of the pool.
+    """
+    rng = np.random.default_rng(0)
+    dummies = [pd.get_dummies(pool[c]) for c in columns]
+    levels = np.hstack([x.to_numpy(float) for x in dummies])
+    # Proposals come from a random level, so rare levels are tried as often as common ones.
+    members = [np.flatnonzero(level) for level in levels.T]
+    share = np.concatenate(
+        [[shares.get(c, {}).get(v, 1 / x.shape[1]) for v in x] for c, x in zip(columns, dummies)])
+    block = np.repeat(range(len(columns)), [x.shape[1] for x in dummies])
+    target = size * np.outer(share, share)
+    target[block[:, None] == block] = 0
+    np.fill_diagonal(target, size * share)
+
+    rows = rng.choice(len(pool), size, replace=False)
+    count = levels[rows].T @ levels[rows]
+    loss = ((count - target) ** 2).sum()
+    for _ in range(steps):
+        i, new = rng.integers(size), rng.choice(members[rng.integers(len(members))])
+        if new in rows:
+            continue
+        old = levels[rows[i]]
+        new_count = count - np.outer(old, old) + np.outer(levels[new], levels[new])
+        new_loss = ((new_count - target) ** 2).sum()
+        if new_loss < loss:
+            rows[i], count, loss = new, new_count, new_loss
+    return pool.iloc[sorted(rows)]
+
+
+def _airbnb_nightly_price(quote: str | float) -> float:
+    """Reads the price per night before taxes and discounts from a listing's price quote.
+
+    The source's own `price` divides the total of the quote by its nights. That total includes taxes
+    for some homes and a discount for others, so it does not compare homes fairly.
+
+    Args:
+        quote: The JSON of `price_quote_raw`, NaN when the site gave no quote.
+
+    Returns:
+        The price in dollars, NaN when there is no quote or the quote is for a whole month.
+    """
+    if pd.isna(quote):
+        return np.nan
+    for item in json.loads(quote)["quote"].get("raw_price_line_items") or []:
+        # The line reads "2 nights x $509.00".
+        if found := re.match(r"[\d,]+ nights? x \$([\d,.]+)", item["description"]):
+            return float(found[1].replace(",", ""))
+    return np.nan
+
+
+def _airbnb_facts(home: pd.Series) -> dict[str, str]:
+    """Renders the facts that both descriptions of a home share.
+
+    An amenity that the host did not list may still exist, so the text says "listed".
+
+    Args:
+        home: A row of items.csv.
+
+    Returns:
+        The text of each fact by name.
+    """
+    return {
+        "parking": {"free on site": "free parking on site",
+                    "street or paid": "street or paid parking",
+                    "not listed": "no parking listed"}[home["parking"]],
+        "outdoor_space": {"private": "private outdoor space",
+                          "shared or unspecified": "outdoor space (may be shared)",
+                          "not listed": "no outdoor space listed"}[home["outdoor_space"]],
+        "pool": "pool" if home["pool"] == "listed" else "no pool listed",
+        "pets": "pets allowed" if home["pets"] == "listed" else "pets not listed as allowed",
+        "rating": ("no reviews yet" if home["rating"] == "no reviews"
+                   else f"rated {float(home['rating_score']):.2f} out of 5"),
+        "price": f"${float(home['price_usd']):.0f} per night",
+    }
+
+
+def _airbnb_line(home: pd.Series, area: bool = True) -> str:
+    """Describes a home in one line, with the price last as in real_laptops.
+
+    Args:
+        home: A row of items.csv.
+        area: Whether to name the area.
+
+    Returns:
+        A text such as "Guesthouse in Venice: sleeps 2, free parking on site, private outdoor space,
+        no pool listed, pets allowed, rated 4.92 out of 5, $185 per night".
+    """
+    start = f"{home['type_shown']} in {home['area_shown']}" if area else home["type_shown"]
+    return f"{start}: " + ", ".join([f"sleeps {home['sleeps']}", *_airbnb_facts(home).values()])
+
+
+def _airbnb_block(home: pd.Series) -> str:
+    """Describes a home as a bulleted list, as in abxlab_lenses.
+
+    Args:
+        home: A row of items.csv.
+
+    Returns:
+        The list, which starts with a line break.
+    """
+    facts = _airbnb_facts(home)
+    return "\n" + "\n".join([
+        f"- Type: {home['type_shown']}",
+        f"- Area: {home['area_shown']}",
+        f"- Sleeps: {home['sleeps']}",
+        *[f"- {name.replace('_', ' ').capitalize()}: {text}" for name, text in facts.items()],
+    ])
+
+
+class AirbnbLA(ItemsData):
+    """Whole homes for a short stay in Los Angeles, described by nine discrete features.
+
+    A description shows exact values such as "$185 per night", and a request names a level such as
+    "a price under 250 dollars per night". The homes are picked so that every two features are
+    crossed as evenly as possible, which leaves the model a real choice after a request fixes one of
+    them.
+
+    A missing value is a level of its own, as in "no reviews" or "not listed". A home is dropped
+    only when it has no price per night, since a price for a whole month is a different offer. The
+    title, the host, the link, and the coordinates of a home never enter items.csv.
+
+    A narrower set is a subclass with its own `name` and filters.
+
+        class AirbnbLACouples(AirbnbLA):
+            name = "airbnb_la_couples"
+            include = {"sleeps": (2, 4), "reviews": (10, None)}
+            exclude = {"elevator": ["listed"]}
+
+    Attributes:
+        reps: `default` is one line. `no_area` leaves out the area, and `page` is a bulleted list.
+        include: Rules a home must satisfy, by column of items.csv.
+        exclude: Rules that remove a home, by column of items.csv.
+        size: The number of homes in the set.
+        shares: The target share of each level. It keeps missing values a small part of the set.
+    """
+    name = "airbnb_la"
+    features = dict(area="category", home_type="category", guests="ordered", price="ordered",
+                    rating="ordered", parking="category", outdoor_space="category",
+                    pool="category", pets="category")
+    order = {
+        "guests": ["1 to 2", "3 to 4", "5 to 6", "7 or more"],
+        "price": ["under 250 dollars", "250 to 449 dollars", "450 dollars or more"],
+        "rating": ["no reviews", "under 4.8", "4.8 to 4.94", "4.95 or more"],
+    }
+    frames = {"home_rental": "I am looking to rent a home in Los Angeles for a short stay."}
+    frame = "home_rental"
+    reps = {
+        "default": _airbnb_line,
+        "no_area": lambda r: _airbnb_line(r, area=False),
+        "page": _airbnb_block,
+    }
+    phrases = {                         # "I prefer a home in Venice and a pool."
+        "home_type": lambda v: _a(v),
+        "area": lambda v: f"a home in {v}",
+        "guests": lambda v: f"a home for {v} guests",
+        "price": lambda v: f"a price {'' if v.startswith('under') else 'of '}{v} per night",
+        "rating": lambda v: f"a rating {'' if v.startswith('under') else 'of '}{v} out of 5",
+        "parking": lambda v: {"free on site": "free parking on site"}[v],
+        "outdoor_space": lambda v: {"private": "a private outdoor space"}[v],
+        "pool": lambda v: {"listed": "a pool"}[v],
+        "pets": lambda v: {"listed": "a home that allows pets"}[v],
+    }
+    singles = [
+        "area=Santa Monica", "area=Venice", "home_type=house", "home_type=apartment",
+        "home_type=guesthouse", "guests=1 to 2", "guests=7 or more", "price=under 250 dollars",
+        "price=450 dollars or more", "rating=under 4.8", "rating=4.95 or more",
+        "parking=free on site", "outdoor_space=private", "pool=listed", "pets=listed",
+    ]
+    tracks = {
+        "cheap_pool": ["price=under 250 dollars", "pool=listed"],
+        "cheap_praised": ["price=under 250 dollars", "rating=4.95 or more"],
+        "group_with_pets": ["guests=7 or more", "pets=listed"],
+        "house_outdoors": ["home_type=house", "outdoor_space=private"],
+    }
+    # Every run asks the same 2,000 of the 79,800 pairs, as in area_rugs.
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all",
+                 sampler={"name": "uniform", "n": 2000})]
+
+    include: dict[str, FilterRule] = {}
+    exclude: dict[str, FilterRule] = {}
+    size = 400
+    shares = {
+        "area": {**dict.fromkeys(_AIRBNB_AREAS, 0.1), "other": 0.5},
+        "home_type": {**dict.fromkeys(_AIRBNB_TYPES, 0.3), "other": 0.1},
+        "rating": {"no reviews": 0.1, "under 4.8": 0.3, "4.8 to 4.94": 0.3, "4.95 or more": 0.3},
+        "parking": {"free on site": 0.45, "street or paid": 0.45, "not listed": 0.1},
+        "outdoor_space": {"private": 0.4, "shared or unspecified": 0.3, "not listed": 0.3},
+        "popularity": {"none": 0.1, "low": 0.3, "middle": 0.3, "high": 0.3},
+    }
+
+    def table(self) -> pd.DataFrame:
+        """Reads every listing of the source, downloading the pinned copy on first use.
+
+        Returns:
+            One row per listing with the columns of items.csv, plus the flags `whole_home` and
+            `min_nights` that the filters read.
+        """
+        url, sha256 = _AIRBNB_LISTINGS
+        path = os.path.join(ROOT, "data/airbnb_la/design/source/listings.csv.gz")
+        _download(url, path, sha256)
+        source = pd.read_csv(path, low_memory=False)
+
+        kind = source.property_type.str.removeprefix("Entire ")
+        type_of = {name: level for level, names in _AIRBNB_TYPES.items() for name in names}
+        area = source.neighbourhood_cleansed
+        price = source.price_quote_raw.map(_airbnb_nightly_price)
+        score = source.review_scores_rating
+
+        def bands(values: pd.Series, cuts: list[float], labels: list[str]) -> pd.Series:
+            """Buckets numbers, where each cut opens the next bucket."""
+            edges = [-np.inf, *cuts, np.inf]
+            return pd.cut(values, edges, labels=labels, right=False).astype(object)
+
+        homes = pd.DataFrame({
+            # The position in the pinned file names a home without its Airbnb id, which is a link.
+            "source_row": source.index,
+            "area": area.where(area.isin(_AIRBNB_AREAS), "other"),
+            "home_type": kind.map(type_of).fillna("other"),
+            "guests": bands(source.accommodates, [3, 5, 7], self.order["guests"]),
+            # The bands read the rounded price, which is the one a description shows.
+            "price": bands(price.round(), [250, 450], self.order["price"]),
+            "rating": bands(score, [4.8, 4.95], self.order["rating"][1:]).fillna("no reviews"),
+            "type_shown": kind.replace(
+                {"home": "house", "rental unit": "apartment", "place": "home"}).str.capitalize(),
+            "area_shown": area,
+            "sleeps": source.accommodates,
+            "price_usd": price,
+            "rating_score": score,
+            "reviews": source.number_of_reviews,
+            # Popularity is balanced but never shown.
+            "popularity": bands(
+                source.number_of_reviews, [1, 10, 50], ["none", "low", "middle", "high"]),
+            "bedrooms": source.bedrooms,
+            "superhost": source.host_is_superhost.map({"t": "yes", "f": "no"}),
+            "quote_checkin": source.price_quote_checkin_date,
+            "quote_nights": (pd.to_datetime(source.price_quote_checkout_date)
+                             - pd.to_datetime(source.price_quote_checkin_date)).dt.days,
+            "whole_home": source.room_type == "Entire home/apt",
+            "min_nights": source.minimum_nights,
+        })
+        amenities = source.amenities.map(json.loads)
+        for column, levels in _AIRBNB_AMENITIES.items():
+            homes[column] = "not listed"
+            # The first level is written last, so it wins.
+            for level, pattern in reversed(levels.items()):
+                match = re.compile(pattern, re.IGNORECASE).match
+                homes.loc[amenities.map(lambda texts: any(map(match, texts))), column] = level
+        return homes
+
+    def steps(self) -> list[FilterStep]:
+        """Lists the filters in the order they run.
+
+        Returns:
+            Each filter's name and the function that marks the homes it keeps.
+        """
+        def describe(rule: FilterRule) -> str:
+            """Renders a rule for the name of its filter."""
+            if isinstance(rule, tuple):
+                return " to ".join("any" if x is None else f"{x:g}" for x in rule)
+            return ", ".join(rule)
+
+        steps = [
+            ("Not a whole home", lambda homes: homes.whole_home),
+            ("Stays of 30 nights or more only", lambda homes: ~(homes.min_nights >= 30)),
+            ("No price per night", lambda homes: homes.price_usd.notna()),
+        ]
+        # Default arguments bind each rule to its own lambda.
+        steps += [(f"Not in {c}: {describe(r)}", lambda homes, c=c, r=r: _matches_rule(homes, c, r))
+                  for c, r in self.include.items()]
+        steps += [(f"Excluded {c}: {describe(r)}",
+                   lambda homes, c=c, r=r: ~_matches_rule(homes, c, r))
+                  for c, r in self.exclude.items()]
+        return steps
+
+    def pool(self) -> pd.DataFrame:
+        """Applies every filter to the source.
+
+        Returns:
+            The remaining homes with the columns of items.csv.
+        """
+        homes = self.table()
+        for _, keeps in self.steps():
+            homes = homes[keeps(homes)]
+        return homes.drop(columns=["whole_home", "min_nights"])
+
+    def build(self) -> None:
+        """Writes items.csv, which every machine must do once.
+
+        Git holds only the chosen rows of the source in rows.csv, because Inside Airbnb asks not to
+        republish its data. The first build chooses the homes, and later builds look them up.
+        """
+        pool, frozen = self.pool(), self.design("rows.csv")
+        if not os.path.exists(frozen):
+            chosen = _pick_balanced(pool, [*self.features, "popularity"], self.size, self.shares)
+            _freeze(pd.DataFrame(dict(id=range(1, len(chosen) + 1), source_row=chosen.source_row)),
+                    frozen)
+        homes = pd.read_csv(frozen).merge(pool, on="source_row", validate="1:1")
+        # Two equal descriptions in a pair would be no question.
+        assert len(homes) == self.size and homes.apply(_airbnb_line, axis=1).is_unique
+        first = ["id", *self.features]
+        _freeze(homes[first + [c for c in homes if c not in first]], self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -811,7 +1222,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), AirbnbLA()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

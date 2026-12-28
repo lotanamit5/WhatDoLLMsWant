@@ -8,6 +8,26 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 — A new domain, `airbnb_la` (Zach): 400 homes in Los Angeles. Built, not run
+
+Why: a service and not a product, with real prices and well-known places, where many homes are left after a request. Zach chose it (12-28); the code was drafted with Claude.
+Class `AirbnbLA` in `src/domains.py`; the choice of homes is frozen in `data/airbnb_la/design/rows.csv`.
+
+- **Source:** Inside Airbnb, Los Angeles, collected 14 to 16 September 2026, 43,781 listings. `build()` takes the file from the site and checks it. The site keeps a snapshot for 12 months only; after that the same file, byte for byte, is on Hugging Face (`BrianLeung/AirBnbListings`, compared 12-28).
+- **14,998 homes are in the pool.** Dropped: 11,478 rooms (not a whole home), 15,279 that take only stays of 30 nights or more, 2,026 with no price per night. Number of guests and of reviews are not filters: a subclass or `scripts/filter_flow.py` can add them.
+- **The price is not the `price` column.** That column is the total of one quote divided by its nights: in 6% of the homes with a nightly price it includes taxes (about 14% more) and in others a discount. We take the price per night before both, from the lines of the quote (`_airbnb_nightly_price`).
+  Still open: every home was quoted for its own dates (mostly September 2026) and length (mostly 1 to 3 nights), and the source does not say whether a cleaning fee is inside. `quote_checkin` and `quote_nights` are in `items.csv`.
+- **Nine discrete features:** area (5 names + other), home type (3 + other), guests (4), price (3), rating (3 + no reviews), parking (free on site / street or paid / not listed), outdoor space (private / shared or unspecified / not listed), pool (2), pets (2). The line shows the exact number, a requirement names the level.
+- **A missing value is a level.** An amenity that the host did not list is "not listed", and the line says "no pool listed", because the home may still have one. No requirement names such a level.
+- **Amenities** are free text (8,979 different ones in the whole homes). A pattern per level, at the start of the text, so a Whirlpool oven, a pool table and a pool view are not a pool.
+- **Interesting under a condition (Nir's point).** After one requirement 38 to 200 homes are left (Santa Monica and Venice the fewest), after the four contracts with two requirements 40 to 60. In the whole pool every contract of the plan leaves 354 or more.
+  **But only 2,000 of the 79,800 pairs are asked:** both homes meet `area=Venice` in 17 of them and `area=Santa Monica` in 20, the same limit as in the other large domains.
+- **The number of reviews** is balanced (none / under 10 / under 50 / more: 38 / 119 / 121 / 122) and is not shown. Still tied: rating with it (Cramer's V 0.58, both have the level "no reviews"), area with price (0.19). Guests with price is 0.12 (0.42 in the pool).
+- **Privacy and terms:** `items.csv` has no title, host, link, Airbnb id or coordinates; the area is as fine as the place gets. The licence is CC BY 4.0, but the site asks not to republish the data, so git holds only row numbers of the pinned file. A paper has to cite Inside Airbnb with the place and the dates.
+- **An interrupted download is safe:** it goes to `listings.csv.gz.part` and gets its name only after the checksum is right.
+- **Checked without a model:** the 20 contracts with answers made up from known weights pass the gate, `FeatureBT` gives the weights back (r = 1.00, largest error 0.004), and the report is made. The run check of `area_rugs` still passes 104 of 104.
+- **Open:** how pairs are chosen (question to Nir and Lotan); a look at the prompts by Lotan before a pilot. Nothing was launched.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

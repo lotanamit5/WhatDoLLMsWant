@@ -235,3 +235,9 @@ data/abxlab_lenses/design/source/
 
 # area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
 data/area_rugs/design/source/
+
+# Airbnb homes: Inside Airbnb asks not to republish its data, so the listings (27 MB) and the table made from them stay
+# out of git. build() of AirbnbLA downloads the pinned copy and makes the table from rows.csv.
+data/airbnb_la*/design/source/
+data/airbnb_la*/design/items.csv
+data/airbnb_la*/design/filter_flow.png
