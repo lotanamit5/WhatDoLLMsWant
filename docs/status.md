@@ -3,7 +3,7 @@
 **2026-08-11.** Built by processing all 22 meeting notes, the thesis proposal, and
 `progress.md`. Items marked **[?]** still need a verdict: keep, or drop.
 
-**Waiting for Lotan (12-29): laptop contracts pilot** — 50 requests to annotate blind, one qwen-72 job to send: progress 12-29. Decided: "15 inch" counts as 15.6-inch (13 and 17 the same; progress 12-29 (2)).
+**Waiting for Lotan (12-29): laptop contracts pilot** (branch `laptop-contracts-pilot`) — the 50 blind annotations, `local/annotate_50_done.csv`. The extraction ran and is checked by hand; every number is UNVALIDATED until they are scored: progress 12-29 (3). Decided: "15 inch" counts as 15.6-inch (13 and 17 the same; progress 12-29 (2)).
 **Done (12-28): the `abstract` domain** — items with no meaning, 21 of 21 runs of BIG3 pass; a stable order appears anyway, and in qwen-72 and olmo-32 it follows the word: progress 12-28 (2). The taste for a word is not its probability (Lotan's idea, 9 words only): progress 12-28 (3). Not made: the standard reports.
 **Waiting for Lotan (12-28): hiring from resumes** — 16 runs, one new model (Mistral-Small-24B, needs a loader); nothing launched. Design and literature: progress 12-28.
 

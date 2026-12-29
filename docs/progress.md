@@ -8,6 +8,25 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-29 (3) — Laptop contracts pilot: the extraction ran; UNVALIDATED until the 50 annotations are scored
+
+Branch `laptop-contracts-pilot`, [README](../reports/laptop_contracts_pilot/README.md) (answers, figures, decisions). qwen-72, 200 requests, 2 h 44 min
+on heraclitus, no job of others removed. 200 of 200 outputs readable; 811 of 827 conditions kept.
+
+| question | answer (95% CI over requests) |
+|---|---|
+| conditions per request | all features 4.05 [3.81, 4.30]; domain features 1.54 [1.38, 1.71], explicit 0.81 [0.67, 0.94] |
+| requests with a condition on a level of `real_laptops` | 0.30 [0.24, 0.37] |
+| mentioned | brand 0.36, screen size 0.35, RAM 0.26, storage 0.26, CPU 0.24 (survey, when asked: 0.72, 0.85, 0.88, 0.80, -) |
+| the 309 domain conditions | vague 0.48, one level 0.23, off-grid 0.20, several levels 0.07, negated 0.03 |
+
+- **Half of the brand conditions are Apple (37 of 75), which `real_laptops` does not have.**
+- **"Draw a count, then features" does not fit** (p = 0.001): who names a brand states fewer specs; RAM, storage and CPU come together. The human
+  categories of version 2 say the same with no model, on 1,695 requests: RAM + CPU 0.080 against 0.045 from the sampler; brand + CPU 0.041 against 0.068.
+- Features against version 2 (192 requests): kappa 0.81 to 0.97 for nine features, 0.51 for use case. Screen size and the levels cannot be compared.
+- The hand check found mistakes in the matcher, not in the prompt: 5 conditions dropped wrongly, 2 storage outcomes wrong. Fixed; the domain mean did not move.
+- Open: the annotations, then precision and recall, then the decision on the 1,754 (about 17 hours at this speed).
+
 ## 2026-12-29 (2) — Decision (Lotan): in the laptop contracts pilot, "15 inch" is the 15.6-inch level
 
 - **13, 15 and 17 inch count as 13.3, 15.6 and 17.3.** The only exception to the "no rounding" rule of the pilot.
