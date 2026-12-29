@@ -777,6 +777,47 @@ class AreaRugs(ItemsData):
         _freeze(d[["id", *self.features] + [c for c in d if c not in ("id", *self.features)]], self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- abstract (nothing has a meaning)
+# Nine invented words in three sets, and three invented feature names (2026-12-28). Each is consonant-vowel-consonant-
+# vowel-consonant, 2 tokens in the qwen, gemma, olmo and mistral tokenizers, and more than one letter away from any
+# English word of 4-6 letters.
+_ABSTRACT_FEATURES = ["nerut", "fovan", "bekug"]
+_ABSTRACT_SETS = [["temof", "gebaf", "mibur"], ["zaruf", "pakob", "rivom"], ["kopum", "vedif", "dupab"]]
+
+
+def _abstract_word(naming, feature, level):
+    """The word shown for a level ("w1") of a feature under a naming (1, 2, 3): naming k + 1 gives feature i the set i + k."""
+    i = _ABSTRACT_FEATURES.index(feature)
+    return _ABSTRACT_SETS[(i + naming - 1) % 3][int(level[1]) - 1]
+
+
+class Abstract(ItemsData):
+    """27 items with no meaning: the full grid of 3 invented features x 3 invented words (2026-12-28, approved by
+    Lotan). Is there a taste when there is nothing to like? The floor of every metric of the report.
+    Three namings = three reps of the same items: the sets of words move to another feature, the words of a set stay
+    together. A taste for a word follows the word; a taste for a place in the line stays with the feature.
+    THE LEVELS ARE w1, w2, w3, NOT THE WORDS, because the word of a level depends on the rep: _abstract_word(naming,
+    feature, level), or the columns text_1, text_2, text_3 of the item table.
+    The contracts are written in the words of names_1 ("I prefer a temof nerut."): run them with names_1 only."""
+    name = "abstract"
+    features = {f: "category" for f in _ABSTRACT_FEATURES}
+    reps = {f"names_{k}": (lambda r, k=k: r[f"text_{k}"]) for k in (1, 2, 3)}
+    phrases = {f: (lambda v, f=f: f"a {_abstract_word(1, f, v)} {f}") for f in _ABSTRACT_FEATURES}
+    singles = ["nerut=w1", "fovan=w1", "bekug=w1"]
+    tracks = {"two": ["nerut=w1", "fovan=w1"]}
+    plan = [dict(models=BIG3, reps=["names_1"], contracts="all"),
+            dict(models=BIG3, reps=["names_2", "names_3"], contracts=["none"])]
+
+    def build(self):
+        import itertools
+        d = pd.DataFrame(list(itertools.product(["w1", "w2", "w3"], repeat=3)), columns=_ABSTRACT_FEATURES)
+        for k in (1, 2, 3):
+            d[f"text_{k}"] = [", ".join(f"{f}: {_abstract_word(k, f, r[f])}" for f in _ABSTRACT_FEATURES)
+                              for r in d.to_dict("records")]
+        d.insert(0, "id", range(1, len(d) + 1))
+        _freeze(d, self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -811,7 +852,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), Abstract()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

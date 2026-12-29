@@ -3,6 +3,9 @@
 **2026-08-11.** Built by processing all 22 meeting notes, the thesis proposal, and
 `progress.md`. Items marked **[?]** still need a verdict: keep, or drop.
 
+**Done (12-28): the `abstract` domain** — items with no meaning, 21 of 21 runs of BIG3 pass; a stable order appears anyway, and in qwen-72 and olmo-32 it follows the word: progress 12-28 (2). The taste for a word is not its probability (Lotan's idea, 9 words only): progress 12-28 (3). Not made: the standard reports.
+**Waiting for Lotan (12-28): hiring from resumes** — 16 runs, one new model (Mistral-Small-24B, needs a loader); nothing launched. Design and literature: progress 12-28.
+
 **Working mode since 2026-12-01 (Lotan): the pipeline, in two parts.**
 - **Part 1 — a domain → data** (eliciting the answers and saving them): **built on 2026-12-01; the pilot launch
   passed the same day** (4 jobs on plotinus2, one shared download of the model, 5 of 5 runs pass the check,

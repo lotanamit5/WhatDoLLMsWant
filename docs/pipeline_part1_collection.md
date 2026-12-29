@@ -186,6 +186,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `books` | 48 | 5 | 20 | 20 |
 | `office_chairs` (Wayfair WANDS, 6 categorical features; added 12-08, its runs are new ones (12-09); 2,000 of 12,246 pairs, `uniform`) | 157 | 19 | 76 | 76 |
 | `area_rugs` (Wayfair WANDS, 5 categorical features; added 12-12; 2,000 of 65,703 pairs, `uniform`; `_wands()` reads WANDS for both) | 363 | 19 | 104 | 104 |
+| `abstract` (invented words, 3 features x 3 levels; added 12-28; reps `names_1..3` = the same items, the sets of words move to another feature, so the levels in `scores.csv` are `w1..w3` and the words are in `text_1..3`; contracts with `names_1` only) | 27 | 5 | 21 | 21 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |
 
 A run of the new script writes:

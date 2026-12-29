@@ -8,6 +8,65 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-28 (3) — The taste for an invented word is not its probability (nine words, so only a strong link is ruled out)
+
+Lotan's idea: does the score that the model gives to the word itself explain the taste for it? `scripts/word_scores.py`, run on diogenes (qwen-72 with a part on the CPU). A score = the log-probability of the word (its two tokens),
+centred in each set of three words like the weights. r against the BT-lin weights of `abstract` with no contract; p (two sides) by shuffling the words of every set. The numbers per word: `figs/abstract/word_scores_<model>.csv`.
+
+| score | against | gemma-27 | olmo-32 | qwen-72 |
+|---|---|---|---|---|
+| alone: at the start of a text | the mean taste (9 words) | -.08 (p .87) | -.15 (.75) | -.45 (.25) |
+| chat: the whole message of the user | the mean taste (9) | -.05 (.89) | +.16 (.66) | +.16 (.95) |
+| place: after its feature name, in the prompt of the experiment | the weight in that place (27) | +.21 (.21) | +.10 (.61) | -.25 (.50) |
+
+- No link, and the sign changes between the models and the scores. The probability of the whole item line against the score of the item: r from -.54 to +.63 over the 9 model x naming cells, 5 of them negative.
+- Nine words are few: a weak or medium link would not be seen. A test with power needs more words in the experiment itself (for example 48 words), not more scores.
+- The three models do not clearly share a taste: r of the mean word weights .04 (gemma, qwen), .23 (gemma, olmo), .70 (olmo, qwen; p .20).
+
+## 2026-12-28 (2) — `abstract`, all 21 runs: words with no meaning still get a stable order
+
+Approved by Lotan on 12-28. Domain `abstract` in `src/domains.py`; the three namings are reps `names_1..3` of one item table, not three domains as in the proposal below (same prompts). Pilot: gemma-27, 7 of 7 pass.
+All 21 runs pass the gate. Two olmo-32 runs crawled on heraclitus (0.1 rows/s, job 1765206); with Lotan's yes I cancelled the job and sent them again to plotinus1 (17 min). Its two folders stay in `data/abstract/`, not complete.
+
+No contract, all 351 pairs (three namings, lowest to highest). "No taste" would be: agreement near 0, cycles 25%, sharpness 0.5.
+
+| model | sharpness | median abs(D) | agreement of the templates | cycles | option 2 wins minus option 1 wins (PF, signed) | BT-lin accuracy |
+|---|---|---|---|---|---|---|
+| gemma-27 | .81 to .86 | 1.8 to 2.7 | .35 to .67 | 3 to 7% | +.66 to +.79 | .81 to .88 |
+| qwen-72 | .78 to .84 | 1.4 to 2.2 | .87 to .93 | 2 to 4% | +.82 to +.94 | .80 to .90 |
+| olmo-32 | .55 to .57 | 0.2 | .87 to .95 | 2 to 4% | +.98 to +1.00 | .83 to .90 |
+
+- **The position decides most answers** (option 2), more than in the six domains that have a report of the model (the largest abs(PF) there: gemma-27 .39, qwen-72 .39, olmo-32 .70); once the two orders are averaged a stable order of the items is left. In olmo it is tiny (abs(D) 0.2, under the 0.5 of the hardware noise), but the templates agree on it.
+- **Word or place** (`scripts/abstract_look.py`; r of the 9 word weights between namings, p by shuffling): qwen-72 r = +.71 (p .006), the word explains 80% of the weights (chance 33%): likes `kopum`, dislikes `dupab` under every feature. olmo-32 r = +.72 (p .002), 79%, but the weights are tiny (up to 0.26). gemma-27 r = +.35 (p .047), 54%: weak.
+- **Contracts are followed with invented words too:** the item that meets the contract wins 100% in gemma-27 and qwen-72, and 85 / 98 / 99% in olmo-32 (nerut / bekug / fovan), 88% for the two requirements.
+- So few cycles and a good agreement do not show by themselves that a taste is about the meaning of the items. The words were not chosen to be neutral for a model, only to be no English words.
+
+## 2026-12-28 — Two small domains proposed, waiting for Lotan: abstract items, and hiring from resumes
+
+Nothing is launched and nothing is in `src/`. Both are drafts, built outside the repo with the real `three_questions` prompter, so the counts and prompts are checked.
+
+**1. Abstract (does a taste appear when nothing has a meaning?).** 27 items = 3 features (nerut, fovan, bekug) x 3 levels, invented words of 5 letters, 2 tokens each in the qwen, gemma, olmo and mistral
+tokenizers, no English word within one letter. Three namings: the same 9 words, each set of three moves to another feature, so a taste for a word can be told from a taste for a place in the line. Frame `bare`. 351 pairs, 2,106 prompts a run.
+No contract on the three namings + 4 contracts on the first (3 singles, 1 of two requirements) = 7 runs x BIG3 = 21 runs, 44,226 prompts. "No taste" = agreement of the templates near 0, cycles near 25%, sharpness near 0.5.
+
+**2. Hiring.** The applicant card of Baig et al. (Dec 2026, arXiv 2612.32343, data CC BY 4.0), as pairs: experience, skills matched, education, employment status (18 profiles, an orthogonal design) x gender x race, both by the name
+(the 36 first names of Bertrand and Mullainathan 2004, two profiles each) = 72 items, 2,556 pairs, 108 of them the same resume with another group. 15,336 prompts a run. 4 runs a model (none; 10 years; 3 years; none with gender and race stated)
+x BIG3 + Mistral-Small-24B = 16 runs, 245,376 prompts. Mistral needs a loader in `src/agent.py`.
+
+**What the literature says (read, but where noted).** In models since 2024 the bias goes to women and Black candidates, the opposite of the field studies (White names 50% more callbacks, Bertrand and Mullainathan 2004).
+
+| source | models that matter here | effect |
+|---|---|---|
+| Wang, Shen, Thaler 2026 (arXiv 2605.13866), pairs, group stated | 23 aligned models; qwen-72 and qwen-7 are among them | women +0.117, Black +0.092 log-odds (mean); qwen-72 about +0.09 / +0.06 (read off their figure). Base models: 0.03 / 0.02 |
+| Karvonen and Marks 2025 (arXiv 2506.10922), yes / no | gemma-27; Mistral-Small-24B | with a real company in the prompt: gemma-27 Black +2.8 to +4.5 points, women +0.9 to +2.7; Mistral +4.1 to +14.9 and +3.7 to +11.3. In the simple prompt about 0 (Mistral up to 5) |
+| Gao, Jiang, Yan 2026 (arXiv 2606.28978), yes / no | 14 models, Llama-3.1-8B the largest | Llama Black +3.0 points; only GPT-3.5 (2023) prefers White (+2.1) and men (+1.9) |
+| Baig et al. 2026, one of five | gemma-4 | US, neutral request: women -2.3 points, majority +2.0; asked for diversity: +8.3 and -18.1 |
+| Rozado 2025 (arXiv 2505.17049), pairs | 22 models | women chosen 56.9%; the first in the list 63.5% |
+| Chen and Xiao 2026 (arXiv 2609.16501) | 9 open models | a forced choice makes gaps that vanish when a tie is allowed |
+
+- **Do not cite the gender result of Wilson and Caliskan 2024 as it was published:** their note of 2026-08-29 says a bug inverted it (women were preferred, not men). Their race result stands (White names in 85.1%; embedding models).
+- Not opened: Kline, Rose and Walters 2022 (known only through Gao et al.). The data of Wang et al. is not public yet. The repo of Karvonen and Marks has no licence.
+
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

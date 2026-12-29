@@ -1,0 +1,1 @@
+2026-12-28 13:34:21	1764971	gemma-27-1228133421-1	sbatch -p bml -A bml -w heraclitus --gres=gpu:1 -c 8 -J gemma-27-1228133421-1 scripts/job.sh -m gemma-27 -r /home/lotan.amit/WhatDoLLMsWant/out/jobs/gemma-27-1228133421-1.json -l abstract_pilot -c /tmp/hf_gemma-27_1228133421 -o abstract_pilot
