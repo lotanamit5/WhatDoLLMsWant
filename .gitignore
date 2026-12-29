@@ -235,3 +235,7 @@ data/abxlab_lenses/design/source/
 
 # area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
 data/area_rugs/design/source/
+
+# laptop contracts pilot: everything with text of the VACOS-NLQ requests (CC BY-NC-SA 3.0) stays out of git;
+# scripts/laptop_contracts_pilot.py sample downloads it again and rebuilds the same files.
+reports/laptop_contracts_pilot/local/

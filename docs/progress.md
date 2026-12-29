@@ -8,6 +8,17 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-29 — Laptop contracts pilot: what real users ask for (VACOS-NLQ), the setup
+
+Branch `laptop-contracts-pilot`, [README](../reports/laptop_contracts_pilot/README.md). No model output yet.
+
+- 200 of the 1,754 laptop requests drawn (seed 20261229), 50 of them in a blind annotation file. Text stays out of git.
+- The extraction (qwen-72, one job), the report and the scoring are written; tested with qwen-0.5 and invented requests only.
+- **Screen sizes are written in whole inches:** 40 of 236 mentions (17%) are a level of `real_laptops`; "15 inch" is 87.
+- **v2 of the dataset has the features labelled by hand** for 1,695 of the requests: brand or model 0.40, display 0.34,
+  storage 0.24, RAM 0.21, CPU 0.17 of the requests. It can serve as a second reference for the features (not the levels).
+- Open: the annotations; the job; does "15 inch" count as 15.6-inch.
+
 ## 2026-12-28 (3) — The taste for an invented word is not its probability (nine words, so only a strong link is ruled out)
 
 Lotan's idea: does the score that the model gives to the word itself explain the taste for it? `scripts/word_scores.py`, run on diogenes (qwen-72 with a part on the CPU). A score = the log-probability of the word (its two tokens),
