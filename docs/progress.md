@@ -8,6 +8,14 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-29 (2) — Decision (Lotan): in the laptop contracts pilot, "15 inch" is the 15.6-inch level
+
+- **13, 15 and 17 inch count as 13.3, 15.6 and 17.3.** The only exception to the "no rounding" rule of the pilot.
+- **Why:** users write whole inches, as shops do; `real_laptops_54` already calls 15.6 "15-inch".
+- **Effect:** of the 236 screen sizes written in the 1,754 requests, 199 (84%) are now on a level; before, 40 (17%).
+- Not covered by the decision, still off-grid: 16 (15 times), 12 (8), 19 (5), 10, 18, 15.5, 11.
+- Every condition that uses it is marked (`trade_name` = 1 in `conditions.csv`), so it can be counted or undone.
+
 ## 2026-12-29 — Laptop contracts pilot: what real users ask for (VACOS-NLQ), the setup
 
 Branch `laptop-contracts-pilot`, [README](../reports/laptop_contracts_pilot/README.md). No model output yet.

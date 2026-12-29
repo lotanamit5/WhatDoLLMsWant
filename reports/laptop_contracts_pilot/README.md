@@ -24,11 +24,19 @@ VACOS-NLQ v1, the 1,754 laptop requests (Papenmeier et al., CHIIR 2021, https://
 CC BY-NC-SA 3.0). The text of the requests is only in `local/`, which is not in git. `conditions.csv` gives the
 evidence as character positions; the version with the words is `local/conditions_with_text.csv`.
 
+## Decisions
+
+| Date | Decision | By | Where it shows |
+|---|---|---|---|
+| 2026-12-29 | **13, 15 and 17 inch count as the levels 13.3, 15.6 and 17.3.** They are trade names, and `real_laptops_54` already names its sizes so. The only exception to "no rounding": 12, 16 or 15.5 inch stay off-grid | Lotan | `TRADE_INCH` in `scripts/laptop_contracts_pilot.py`; column `trade_name` = 1 in `conditions.csv`; `trade_name` in `distributions.json`; a line under "Levels" in `tables.md` |
+
+To undo it: set `TRADE_INCH = {}` and run `report` again. The model output does not change.
+
 ## Choices to check
 
 | Choice | Why |
 |---|---|
-| The model gives the value, code gives the level | the model cannot round; "15 inch" is off-grid |
+| The model gives the value, code gives the level | the model cannot round |
 | A condition is also dropped when its number, brand, CPU family or drive type is not in its evidence | stops "lots of memory" from becoming 16GB; counted apart |
 | CPU levels are families (Core i5), not the 23 full names | nobody asks for "i5 7200U 2.5GHz" |
 | "SSD" or "i5 or i7" stays one outcome that fits several levels | splitting it would invent a size preference |
@@ -37,8 +45,8 @@ evidence as character positions; the version with the words is `local/conditions
 
 ## Two facts about the data (no model used)
 
-**Whole inches.** In the 1,754 texts a screen size is written 236 times; 40 of them (17%) are a level of
-`real_laptops` (mostly 14). "15 inch" alone is 87. With no rounding, most screen sizes will be off-grid.
+**Whole inches.** In the 1,754 texts a screen size is written 236 times. With no rounding 40 of them (17%) are a level of
+`real_laptops`; with the decision above 199 (84%). Still off-grid: 16 inch (15), 12 (8), 19 (5), 10, 18, 15.5, 11.
 
 **The key_facts of v2 are mapped to features, by hand.** v1 has only marked words. v2 of the dataset has 1,695 of the
 same requests, each key fact with a human category. Share of these requests with at least one key fact on:

@@ -122,9 +122,14 @@ def drives(s):
     return out
 
 
-def match(feature, op, value):
+# Decision (Lotan, 2026-12-29): these whole inches are the trade names of three levels, not other sizes. The only exception
+# to "no rounding"; every other size must be equal. conditions.csv marks the rows that use it (trade_name = 1).
+TRADE_INCH = {13.0: 13.3, 15.0: 15.6, 17.0: 17.3}
+
+
+def match(feature, op, value, trade=TRADE_INCH):
     """The levels of real_laptops the stated value names. Equal or nothing: no rounding, and "at least 16GB" is 16GB
-    only. A range names the levels inside it. A partly stated value ("SSD", "Intel") names every level it fits."""
+    only. Screen sizes: TRADE_INCH first (trade={} is the strict rule). A range names the levels inside it. A partly stated value ("SSD", "Intel") names every level it fits."""
     v = digits(value)
     if feature == "brand":
         return [b for b in LEVELS["brand"] if b in brands(v)]
@@ -132,7 +137,7 @@ def match(feature, op, value):
         fam = [k for k in LEVELS["cpu"] if re.search(_CPU[k], v, re.I)]
         return fam or (LEVELS["cpu"] if re.search("intel", v, re.I) and not nums(v) else [])
     if feature in ("ram", "screen_size"):
-        n = nums(v)
+        n = [trade.get(x, x) if feature == "screen_size" else x for x in nums(v)]
         inside = (lambda x: min(n) <= x <= max(n)) if op == "range" and len(n) > 1 else (lambda x: x in n)
         return [l for l in LEVELS[feature] if inside(nums(l)[0])]
     fits = lambda want, have: (want[0] in (None, have[0])) and (want[1] in (None, have[1]))
@@ -207,6 +212,7 @@ def conditions(outputs, queries):
                          "value not in the evidence" if r["type"] == "explicit" and not supported(r["feature"], r["value"], ev) else "")
             lev = match(r["feature"], r["operator"], r["value"]) if r["feature"] in DOMAIN and r["type"] == "explicit" else []
             r["level"] = (" | ".join(lev) or "off-grid") if r["feature"] in DOMAIN and r["type"] == "explicit" else ""
+            r["trade_name"] = int(r["feature"] == "screen_size" and lev != match("screen_size", r["operator"], r["value"], {})) if lev else 0
             r["outcome"] = ("" if r["feature"] not in DOMAIN else "vague" if r["type"] == "vague" else
                             "negated" if r["operator"] == "not" else label(r["feature"], r["operator"], r["value"], lev))
             rows.append(r)
@@ -281,7 +287,7 @@ def report(validated=False, model="qwen-72"):
     c["q"] = c.query_id.map(at)
     c.drop(columns="q").to_csv(f"{LOCAL}/conditions_with_text.csv", index=False)
     dropped.to_csv(f"{LOCAL}/dropped.csv", index=False)
-    c[["query_id", "cond", "feature", "operator", "value", "level", "strength", "type", "start", "end"]].rename(
+    c[["query_id", "cond", "feature", "operator", "value", "level", "trade_name", "strength", "type", "start", "end"]].rename(
         columns={"start": "evidence_start", "end": "evidence_end"}).to_csv(f"{OUT}/conditions.csv", index=False)
 
     per = lambda d: np.bincount(d.q.astype(int), minlength=n)                    # conditions per query
@@ -316,6 +322,9 @@ def report(validated=False, model="qwen-72"):
                               negated_values=d[(d.operator == "not") & (d.type == "explicit")].value.str.lower().value_counts().to_dict(),
                               operator=d[d.type == "explicit"].operator.value_counts(normalize=True).to_dict(),
                               must=boot.ratio(per(d[d.strength == "must"]), per(d)))
+    t = per(c[(c.trade_name == 1) & (c.outcome != "negated")])
+    R["trade_name"] = dict(rule={f"{k:g}": f"{v:g}-inch" for k, v in TRADE_INCH.items()}, conditions=int(t.sum()),
+                           share_of_screen=boot.ratio(t, per(c[c.feature == "screen_size"])))
     # 4. together or independent, over the 32 subsets of the domain features
     sub = (has[:, None, :] == MASKS[None]).all(2).astype(float)                  # which subset each query is
     p = boot.W @ sub / n
@@ -476,6 +485,9 @@ def tables(R):
         L += ["", "Off-grid values: " + (", ".join(f"{k} ({v})" for k, v in d["off_grid_values"].items()) or "none") + ". Negated: "
               + (", ".join(f"{k} ({v})" for k, v in d["negated_values"].items()) or "none") + ". Operators of the explicit ones: "
               + (", ".join(f"{k} {v:.0%}" for k, v in d["operator"].items()) or "none") + ".", ""]
+    t = R["trade_name"]
+    L += [f"Screen size, decision of 2026-12-29: 13, 15 and 17 inch count as 13.3, 15.6 and 17.3. This places {t['conditions']} conditions, "
+          f"{f3(t['share_of_screen'])} of the screen conditions, that the strict rule would match otherwise or call off-grid.", ""]
     L += ["## 4. Together or independent", "", "| pair | observed | independent | count, then features | observed - independent | observed - count model |", "|---|---|---|---|---|---|"]
     L += [f"| {nm(t['pair'][0])} + {nm(t['pair'][1])} | {f3(t['observed'])} | {t['independent']:.2f} | {t['count_then_features']:.2f} | "
           f"{f3(t['minus_independent'])} | {f3(t['minus_count_model'])} |" for t in R["together"]]
@@ -496,6 +508,9 @@ def score(path=None):
     a["feature"] = a.feature.str.lower().str.replace(" ", "_")
     full = lambda f, v: [v] if v.lower() in ("", "off-grid") or v in LEVELS.get(f, []) else match(f, "=", v) or [v]     # "SSD" -> every SSD
     a["level"] = [" | ".join(x for v in r.level.split("|") for x in full(r.feature, v.strip())) for r in a.itertuples()]
+    # the level of a screen size comes from the stated value, so the TRADE_INCH decision holds for both sides alike
+    a["level"] = [" | ".join(match("screen_size", r.operator, r.value)) or "off-grid" if r.feature == "screen_size" and r.type == "explicit"
+                  and nums(r.value) else r.level for r in a.itertuples()]
     bad = a[~a.feature.isin(FEATURES) | ~a.operator.isin(OPERATORS) | ~a.type.isin(["explicit", "vague"])]
     assert bad.empty, f"values outside the guide:\n{bad}"
     norm = lambda f, s: "|".join(sorted(x.strip().lower() for x in re.split(r"\|", s) if x.strip()))
