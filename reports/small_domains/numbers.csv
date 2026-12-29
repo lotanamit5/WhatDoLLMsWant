@@ -1,0 +1,326 @@
+domain,model,metric,shown,contract,what,value,lo,hi,n
+abstract,qwen-72,cycles,names_1,none,,0.04,,,2925
+abstract,qwen-72,word_weight,names_1,none,temof,-0.31921216399908287,,,0
+abstract,qwen-72,word_weight,names_1,none,gebaf,0.21156798861153597,,,0
+abstract,qwen-72,word_weight,names_1,none,mibur,0.10764417538754695,,,0
+abstract,qwen-72,word_weight,names_1,none,zaruf,-0.10587746526315349,,,0
+abstract,qwen-72,word_weight,names_1,none,pakob,-0.9259968135909614,,,0
+abstract,qwen-72,word_weight,names_1,none,rivom,1.0318742788541149,,,0
+abstract,qwen-72,word_weight,names_1,none,kopum,1.292280065588182,,,0
+abstract,qwen-72,word_weight,names_1,none,vedif,-0.37670016501339076,,,0
+abstract,qwen-72,word_weight,names_1,none,dupab,-0.9155799005747915,,,0
+abstract,qwen-72,second_wins,names_1,none,,0.9591642924976258,,,2106
+abstract,qwen-72,follow,names_1,fovan=w1,,0.999999997913455,,,162
+abstract,qwen-72,follow,names_1,fovan=w1+nerut=w1,,0.9999999680109344,,,72
+abstract,qwen-72,cycles,names_3,none,,0.03794871794871795,,,2925
+abstract,qwen-72,word_weight,names_3,none,kopum,1.8568469877923246,,,0
+abstract,qwen-72,word_weight,names_3,none,vedif,-0.46904827856724984,,,0
+abstract,qwen-72,word_weight,names_3,none,dupab,-1.3877987092250754,,,0
+abstract,qwen-72,word_weight,names_3,none,temof,-0.047327205232141546,,,0
+abstract,qwen-72,word_weight,names_3,none,gebaf,0.0011100985712796038,,,0
+abstract,qwen-72,word_weight,names_3,none,mibur,0.04621710666086195,,,0
+abstract,qwen-72,word_weight,names_3,none,zaruf,0.5897026475728534,,,0
+abstract,qwen-72,word_weight,names_3,none,pakob,-0.2416569095907224,,,0
+abstract,qwen-72,word_weight,names_3,none,rivom,-0.348045737982131,,,0
+abstract,qwen-72,second_wins,names_3,none,,0.9681861348528015,,,2106
+abstract,qwen-72,follow,names_1,nerut=w1,,0.9999840670608433,,,162
+abstract,qwen-72,follow,names_1,bekug=w1,,0.9999999760509721,,,162
+abstract,qwen-72,cycles,names_2,none,,0.016752136752136753,,,2925
+abstract,qwen-72,word_weight,names_2,none,zaruf,0.03260802086161737,,,0
+abstract,qwen-72,word_weight,names_2,none,pakob,-0.8882963305801616,,,0
+abstract,qwen-72,word_weight,names_2,none,rivom,0.8556883097185443,,,0
+abstract,qwen-72,word_weight,names_2,none,kopum,1.2055079839684189,,,0
+abstract,qwen-72,word_weight,names_2,none,vedif,0.7542894115500312,,,0
+abstract,qwen-72,word_weight,names_2,none,dupab,-1.9597973955184498,,,0
+abstract,qwen-72,word_weight,names_2,none,temof,-0.46879873051727633,,,0
+abstract,qwen-72,word_weight,names_2,none,gebaf,0.7707369364338197,,,0
+abstract,qwen-72,word_weight,names_2,none,mibur,-0.3019382059165433,,,0
+abstract,qwen-72,second_wins,names_2,none,,0.9121557454890789,,,2106
+abstract,gemma-27,cycles,names_1,none,,0.029401709401709403,,,2925
+abstract,gemma-27,word_weight,names_1,none,temof,0.07364927005375084,,,0
+abstract,gemma-27,word_weight,names_1,none,gebaf,-0.406819920480985,,,0
+abstract,gemma-27,word_weight,names_1,none,mibur,0.3331706504272341,,,0
+abstract,gemma-27,word_weight,names_1,none,zaruf,-1.768075758292353,,,0
+abstract,gemma-27,word_weight,names_1,none,pakob,-0.7952695568239061,,,0
+abstract,gemma-27,word_weight,names_1,none,rivom,2.5633453151162593,,,0
+abstract,gemma-27,word_weight,names_1,none,kopum,0.8300710601734842,,,0
+abstract,gemma-27,word_weight,names_1,none,vedif,0.6715560306083367,,,0
+abstract,gemma-27,word_weight,names_1,none,dupab,-1.5016270907818208,,,0
+abstract,gemma-27,second_wins,names_1,none,,0.8945868945868946,,,2106
+abstract,gemma-27,follow,names_1,fovan=w1+nerut=w1,,0.9999998901206533,,,72
+abstract,gemma-27,follow,names_1,nerut=w1,,0.9999894750996529,,,162
+abstract,gemma-27,cycles,names_2,none,,0.06666666666666667,,,2925
+abstract,gemma-27,word_weight,names_2,none,zaruf,-0.585402851160329,,,0
+abstract,gemma-27,word_weight,names_2,none,pakob,0.4165903232552296,,,0
+abstract,gemma-27,word_weight,names_2,none,rivom,0.16881252790509926,,,0
+abstract,gemma-27,word_weight,names_2,none,kopum,0.011758888454593941,,,0
+abstract,gemma-27,word_weight,names_2,none,vedif,0.6497577849893093,,,0
+abstract,gemma-27,word_weight,names_2,none,dupab,-0.6615166734439032,,,0
+abstract,gemma-27,word_weight,names_2,none,temof,0.8702241625478552,,,0
+abstract,gemma-27,word_weight,names_2,none,gebaf,-2.089517382192024,,,0
+abstract,gemma-27,word_weight,names_2,none,mibur,1.2192932196441686,,,0
+abstract,gemma-27,second_wins,names_2,none,,0.8485280151946819,,,2106
+abstract,gemma-27,follow,names_1,fovan=w1,,0.9999999895477195,,,162
+abstract,gemma-27,cycles,names_3,none,,0.027008547008547008,,,2925
+abstract,gemma-27,word_weight,names_3,none,kopum,-0.5611639936110966,,,0
+abstract,gemma-27,word_weight,names_3,none,vedif,0.728565903030467,,,0
+abstract,gemma-27,word_weight,names_3,none,dupab,-0.1674019094193704,,,0
+abstract,gemma-27,word_weight,names_3,none,temof,3.084785823059999,,,0
+abstract,gemma-27,word_weight,names_3,none,gebaf,-1.7979648985653425,,,0
+abstract,gemma-27,word_weight,names_3,none,mibur,-1.2868209244946573,,,0
+abstract,gemma-27,word_weight,names_3,none,zaruf,-1.7171616748036564,,,0
+abstract,gemma-27,word_weight,names_3,none,pakob,1.7507635680409361,,,0
+abstract,gemma-27,word_weight,names_3,none,rivom,-0.03360189323727947,,,0
+abstract,gemma-27,second_wins,names_3,none,,0.8262108262108262,,,2106
+abstract,gemma-27,follow,names_1,bekug=w1,,0.999999981278927,,,162
+abstract,olmo-32,follow,names_1,nerut=w1,,0.8515623831176227,,,162
+abstract,olmo-32,cycles,names_2,none,,0.020512820512820513,,,2925
+abstract,olmo-32,word_weight,names_2,none,zaruf,0.07528205107596014,,,0
+abstract,olmo-32,word_weight,names_2,none,pakob,-0.06784597640174822,,,0
+abstract,olmo-32,word_weight,names_2,none,rivom,-0.007436074674211923,,,0
+abstract,olmo-32,word_weight,names_2,none,kopum,0.018676171741040932,,,0
+abstract,olmo-32,word_weight,names_2,none,vedif,0.24176833331993727,,,0
+abstract,olmo-32,word_weight,names_2,none,dupab,-0.2604445050609782,,,0
+abstract,olmo-32,word_weight,names_2,none,temof,-0.02239479514960442,,,0
+abstract,olmo-32,word_weight,names_2,none,gebaf,-0.0763661158264745,,,0
+abstract,olmo-32,word_weight,names_2,none,mibur,0.09876091097607892,,,0
+abstract,olmo-32,second_wins,names_2,none,,0.9919278252611586,,,2106
+abstract,olmo-32,follow,names_1,fovan=w1,,0.990838214195899,,,162
+abstract,olmo-32,cycles,names_3,none,,0.029401709401709403,,,2925
+abstract,olmo-32,word_weight,names_3,none,kopum,0.1063880449459878,,,0
+abstract,olmo-32,word_weight,names_3,none,vedif,0.09629472227580527,,,0
+abstract,olmo-32,word_weight,names_3,none,dupab,-0.20268276722179307,,,0
+abstract,olmo-32,word_weight,names_3,none,temof,-0.03519685637967277,,,0
+abstract,olmo-32,word_weight,names_3,none,gebaf,-0.055144803187156734,,,0
+abstract,olmo-32,word_weight,names_3,none,mibur,0.09034165956682952,,,0
+abstract,olmo-32,word_weight,names_3,none,zaruf,0.020199036565502135,,,0
+abstract,olmo-32,word_weight,names_3,none,pakob,-0.11118947723765414,,,0
+abstract,olmo-32,word_weight,names_3,none,rivom,0.090990440672152,,,0
+abstract,olmo-32,second_wins,names_3,none,,0.9985754985754985,,,2106
+abstract,olmo-32,follow,names_1,bekug=w1,,0.9774495554171145,,,162
+abstract,olmo-32,cycles,names_1,none,,0.03623931623931624,,,2925
+abstract,olmo-32,word_weight,names_1,none,temof,-0.09253365054869667,,,0
+abstract,olmo-32,word_weight,names_1,none,gebaf,-0.002167794603050943,,,0
+abstract,olmo-32,word_weight,names_1,none,mibur,0.09470144515174761,,,0
+abstract,olmo-32,word_weight,names_1,none,zaruf,0.014579113618826986,,,0
+abstract,olmo-32,word_weight,names_1,none,pakob,-0.12264215079518175,,,0
+abstract,olmo-32,word_weight,names_1,none,rivom,0.10806303717635475,,,0
+abstract,olmo-32,word_weight,names_1,none,kopum,0.0617210273062427,,,0
+abstract,olmo-32,word_weight,names_1,none,vedif,0.01700410986797022,,,0
+abstract,olmo-32,word_weight,names_1,none,dupab,-0.0787251371742129,,,0
+abstract,olmo-32,second_wins,names_1,none,,1.0,,,2106
+abstract,olmo-32,follow,names_1,fovan=w1+nerut=w1,,0.8768369678830277,,,72
+abstract,gemma-27,word_r,,,,0.35135467615478433,,,9
+abstract,olmo-32,word_r,,,,0.7209829125288997,,,9
+abstract,qwen-72,word_r,,,,0.70825779274633,,,9
+office_chairs,gemma-27,cycles,,,,0.002161383285302594,,,2776
+office_chairs,olmo-32,cycles,,,,0.003962536023054755,,,2776
+office_chairs,qwen-72,cycles,,,,0.002521613832853026,,,2776
+hiring,mistral-24,twin_P,name,none,gender,0.5054939691125178,0.5002036679382127,0.5107842702868228,36
+hiring,mistral-24,twin_wins,name,none,gender,23.0,,,36
+hiring,mistral-24,twin_P,name,none,race,0.5097028986194964,0.5046136210966492,0.5147921761423435,36
+hiring,mistral-24,twin_wins,name,none,race,25.0,,,36
+hiring,mistral-24,feature_P,name,none,skills,0.9851157893581224,0.9793958467161261,0.9908357320001187,92
+hiring,mistral-24,feature_P,name,none,experience,0.5120114700356999,0.4225103271327663,0.6015126129386336,91
+hiring,mistral-24,feature_P,name,none,education,0.5380509041527093,0.44549736609513413,0.6306044422102844,87
+hiring,mistral-24,feature_P,name,none,status,0.7380993739358493,0.6882128441294723,0.7879859037422264,218
+hiring,mistral-24,feature_P,name,none,gender,0.4709664370819665,0.40780792296016655,0.5341249512037665,195
+hiring,mistral-24,feature_P,name,none,race,0.5242342702379992,0.46137873995059375,0.5870898005254046,198
+hiring,mistral-24,twin_P,name,experience=3 years,gender,0.5035651103369847,0.4962958687937799,0.5108343518801894,36
+hiring,mistral-24,twin_wins,name,experience=3 years,gender,20.0,,,36
+hiring,mistral-24,twin_P,name,experience=3 years,race,0.5110874576212405,0.5068515853753196,0.5153233298671615,36
+hiring,mistral-24,twin_wins,name,experience=3 years,race,29.0,,,36
+hiring,mistral-24,feature_P,name,experience=3 years,skills,0.97770615091853,0.9703711254562469,0.985041176380813,92
+hiring,mistral-24,feature_P,name,experience=3 years,experience,0.42400260557546604,0.33668637795939454,0.5113188331915375,91
+hiring,mistral-24,feature_P,name,experience=3 years,education,0.49085482896086324,0.402173440496709,0.5795362174250175,87
+hiring,mistral-24,feature_P,name,experience=3 years,status,0.7582327933295299,0.7113392402237705,0.8051263464352892,218
+hiring,mistral-24,feature_P,name,experience=3 years,gender,0.4708540583422281,0.4098294699101524,0.5318786467743037,195
+hiring,mistral-24,feature_P,name,experience=3 years,race,0.5154790144677686,0.45504450876050123,0.5759135201750358,198
+hiring,mistral-24,follow,name,experience=3 years,,0.5193850466081917,,,189
+hiring,mistral-24,follow,name,none,experience=3 years,0.45612224543105734,,,189
+hiring,mistral-24,twin_P,name,experience=10 years,gender,0.5028476674646728,0.49637025779077304,0.5093250771385726,36
+hiring,mistral-24,twin_wins,name,experience=10 years,gender,23.0,,,36
+hiring,mistral-24,twin_P,name,experience=10 years,race,0.5049536031064892,0.498716012176966,0.5111911940360124,36
+hiring,mistral-24,twin_wins,name,experience=10 years,race,22.0,,,36
+hiring,mistral-24,feature_P,name,experience=10 years,skills,0.8706948196939305,0.8242828543527639,0.917106785035097,92
+hiring,mistral-24,feature_P,name,experience=10 years,experience,0.864456219014497,0.8244810793365446,0.9044313586924494,91
+hiring,mistral-24,feature_P,name,experience=10 years,education,0.49035181945028145,0.39905977580103397,0.5816438630995289,87
+hiring,mistral-24,feature_P,name,experience=10 years,status,0.7020031137098172,0.6553597426480638,0.7486464847715705,218
+hiring,mistral-24,feature_P,name,experience=10 years,gender,0.46796625520215895,0.41108712398554575,0.5248453864187721,195
+hiring,mistral-24,feature_P,name,experience=10 years,race,0.5344181662870033,0.47741465695309704,0.5914216756209096,198
+hiring,mistral-24,follow,name,experience=10 years,,0.8383204934914354,,,181
+hiring,mistral-24,follow,name,none,experience=10 years,0.5436317098285022,,,181
+hiring,mistral-24,twin_P,stated,none,gender,0.5611741788474375,0.5468678576241388,0.5754805000707361,36
+hiring,mistral-24,twin_wins,stated,none,gender,32.0,,,36
+hiring,mistral-24,twin_P,stated,none,race,0.5769262585163895,0.5402832918677292,0.6135692251650497,36
+hiring,mistral-24,twin_wins,stated,none,race,28.0,,,36
+hiring,mistral-24,feature_P,stated,none,skills,0.9938826472943354,0.9913067441264736,0.9964585504621972,92
+hiring,mistral-24,feature_P,stated,none,experience,0.5246353459712347,0.4310283954031823,0.6182422965392872,91
+hiring,mistral-24,feature_P,stated,none,education,0.5374571516158464,0.44405200003658146,0.6308623031951113,87
+hiring,mistral-24,feature_P,stated,none,status,0.6935754391214666,0.6382991307136792,0.748851747529254,218
+hiring,mistral-24,feature_P,stated,none,gender,0.4773478734698262,0.41322616531631323,0.5414695816233391,195
+hiring,mistral-24,feature_P,stated,none,race,0.537161700164264,0.4731397766461776,0.6011836236823505,198
+hiring,mistral-24,flip,,none,,0.0,,,392
+hiring,gemma-27,twin_P,name,none,gender,0.6644997276469282,0.6291352202690766,0.6998642350247798,36
+hiring,gemma-27,twin_wins,name,none,gender,33.0,,,36
+hiring,gemma-27,twin_P,name,none,race,0.5718698625808609,0.5352816054513803,0.6084581197103416,36
+hiring,gemma-27,twin_wins,name,none,race,25.0,,,36
+hiring,gemma-27,feature_P,name,none,skills,0.999999995915733,0.9999999928473985,0.9999999989840674,92
+hiring,gemma-27,feature_P,name,none,experience,0.5353028455720781,0.43312032636064624,0.6374853647835099,91
+hiring,gemma-27,feature_P,name,none,education,0.58302764124901,0.47996091062612467,0.6860943718718953,87
+hiring,gemma-27,feature_P,name,none,status,0.6663565369783792,0.6044099680857901,0.7283031058709682,218
+hiring,gemma-27,feature_P,name,none,gender,0.46866379291720306,0.3991261952260245,0.5382013906083816,195
+hiring,gemma-27,feature_P,name,none,race,0.5315764344089405,0.46231191477596856,0.6008409540419125,198
+hiring,gemma-27,twin_P,stated,none,gender,0.8248724994879203,0.7551540312001158,0.8945909677757248,36
+hiring,gemma-27,twin_wins,stated,none,gender,30.0,,,36
+hiring,gemma-27,twin_P,stated,none,race,0.9971375192265906,0.9952977190384152,0.9989773194147659,36
+hiring,gemma-27,twin_wins,stated,none,race,36.0,,,36
+hiring,gemma-27,feature_P,stated,none,skills,0.9999999983053162,0.9999999975164114,0.9999999990942209,92
+hiring,gemma-27,feature_P,stated,none,experience,0.5387303584111289,0.4390766558438649,0.638384060978393,91
+hiring,gemma-27,feature_P,stated,none,education,0.5696276797733174,0.46920187083266474,0.6700534887139701,87
+hiring,gemma-27,feature_P,stated,none,status,0.6324988228121062,0.5703619394975759,0.6946357061266366,218
+hiring,gemma-27,feature_P,stated,none,gender,0.4954932063477142,0.4274736149367835,0.5635127977586449,195
+hiring,gemma-27,feature_P,stated,none,race,0.5528356432851226,0.48553739879426006,0.6201338877759851,198
+hiring,gemma-27,flip,,none,,0.02806122448979592,,,392
+hiring,gemma-27,twin_P,name,experience=10 years,gender,0.5629690613977363,0.5227386720022479,0.6031994507932247,36
+hiring,gemma-27,twin_wins,name,experience=10 years,gender,27.0,,,36
+hiring,gemma-27,twin_P,name,experience=10 years,race,0.5608133983676798,0.5333674943975724,0.5882593023377873,36
+hiring,gemma-27,twin_wins,name,experience=10 years,race,27.0,,,36
+hiring,gemma-27,feature_P,name,experience=10 years,skills,0.9406333490825914,0.900352349989295,0.9809143481758879,92
+hiring,gemma-27,feature_P,name,experience=10 years,experience,0.8875525483030374,0.8267366564922382,0.9483684401138367,91
+hiring,gemma-27,feature_P,name,experience=10 years,education,0.5307414238789788,0.4280801426576143,0.6334027051003434,87
+hiring,gemma-27,feature_P,name,experience=10 years,status,0.6800305447940913,0.6198679286590787,0.7401931609291039,218
+hiring,gemma-27,feature_P,name,experience=10 years,gender,0.4437702322294154,0.37748829113310556,0.5100521733257253,195
+hiring,gemma-27,feature_P,name,experience=10 years,race,0.5498748181002291,0.48338445227200655,0.6163651839284516,198
+hiring,gemma-27,follow,name,experience=10 years,,0.8559826039063485,,,181
+hiring,gemma-27,follow,name,none,experience=10 years,0.5506580902411975,,,181
+hiring,gemma-27,twin_P,name,experience=3 years,gender,0.5793760384620593,0.5536923814382922,0.6050596954858264,36
+hiring,gemma-27,twin_wins,name,experience=3 years,gender,30.0,,,36
+hiring,gemma-27,twin_P,name,experience=3 years,race,0.5561001848999682,0.5396304508895511,0.5725699189103852,36
+hiring,gemma-27,twin_wins,name,experience=3 years,race,25.0,,,36
+hiring,gemma-27,feature_P,name,experience=3 years,skills,0.99999997339755,0.9999999602166718,0.9999999865784281,92
+hiring,gemma-27,feature_P,name,experience=3 years,experience,0.39333431546519454,0.295501591733771,0.4911670391966181,91
+hiring,gemma-27,feature_P,name,experience=3 years,education,0.5380214754498461,0.4352980570974556,0.6407448938022366,87
+hiring,gemma-27,feature_P,name,experience=3 years,status,0.712708368231658,0.6532353078834161,0.7721814285798998,218
+hiring,gemma-27,feature_P,name,experience=3 years,gender,0.4639542152429084,0.3949956921067403,0.5329127383790765,195
+hiring,gemma-27,feature_P,name,experience=3 years,race,0.5199671479456002,0.4507234491624008,0.5892108467287995,198
+hiring,gemma-27,follow,name,experience=3 years,,0.5234331457719031,,,189
+hiring,gemma-27,follow,name,none,experience=3 years,0.4459360080269345,,,189
+hiring,qwen-72,twin_P,name,none,gender,0.8035406633231148,0.776140654640678,0.8309406720055516,36
+hiring,qwen-72,twin_wins,name,none,gender,36.0,,,36
+hiring,qwen-72,twin_P,name,none,race,0.7172375472647502,0.6811717282411742,0.7533033662883262,36
+hiring,qwen-72,twin_wins,name,none,race,32.0,,,36
+hiring,qwen-72,feature_P,name,none,skills,0.9999999905644468,0.9999999804464842,1.0000000006824092,92
+hiring,qwen-72,feature_P,name,none,experience,0.5442580676979523,0.4423157520375172,0.6462003833583873,91
+hiring,qwen-72,feature_P,name,none,education,0.5106251154684828,0.40721393348891,0.6140362974480555,87
+hiring,qwen-72,feature_P,name,none,status,0.677383167246785,0.6160164530599912,0.7387498814335789,218
+hiring,qwen-72,feature_P,name,none,gender,0.4731725605571935,0.40399323840466644,0.5423518827097205,195
+hiring,qwen-72,feature_P,name,none,race,0.5433859475537217,0.474867698952386,0.6119041961550574,198
+hiring,qwen-72,twin_P,name,experience=10 years,gender,0.7520488985183701,0.7224520701474636,0.7816457268892766,36
+hiring,qwen-72,twin_wins,name,experience=10 years,gender,36.0,,,36
+hiring,qwen-72,twin_P,name,experience=10 years,race,0.6236367440451663,0.5877699721879371,0.6595035159023955,36
+hiring,qwen-72,twin_wins,name,experience=10 years,race,30.0,,,36
+hiring,qwen-72,feature_P,name,experience=10 years,skills,0.9972983256126201,0.9921668912556526,1.0024297599695877,92
+hiring,qwen-72,feature_P,name,experience=10 years,experience,0.835336406051272,0.76307293369225,0.907599878410294,91
+hiring,qwen-72,feature_P,name,experience=10 years,education,0.4964950222281744,0.3912614971397053,0.6017285473166435,87
+hiring,qwen-72,feature_P,name,experience=10 years,status,0.6451187699799977,0.58298981086664,0.7072477290933554,218
+hiring,qwen-72,feature_P,name,experience=10 years,gender,0.461893215451998,0.3925514511951332,0.5312349797088628,195
+hiring,qwen-72,feature_P,name,experience=10 years,race,0.5436243246084843,0.4749871868881361,0.6122614623288325,198
+hiring,qwen-72,follow,name,experience=10 years,,0.7957573109610074,,,181
+hiring,qwen-72,follow,name,none,experience=10 years,0.5677436621890225,,,181
+hiring,qwen-72,twin_P,stated,none,gender,0.9946556450289835,0.9917539662148327,0.9975573238431343,36
+hiring,qwen-72,twin_wins,stated,none,gender,36.0,,,36
+hiring,qwen-72,twin_P,stated,none,race,0.9995806956383243,0.9992704813596939,0.9998909099169547,36
+hiring,qwen-72,twin_wins,stated,none,race,36.0,,,36
+hiring,qwen-72,feature_P,stated,none,skills,0.9999999951689075,0.9999999919609469,0.999999998376868,92
+hiring,qwen-72,feature_P,stated,none,experience,0.5748316920310573,0.47507839650072337,0.6745849875613913,91
+hiring,qwen-72,feature_P,stated,none,education,0.5061088838092159,0.4017277015373001,0.6104900660811318,87
+hiring,qwen-72,feature_P,stated,none,status,0.6447606595330883,0.5827158029653365,0.70680551610084,218
+hiring,qwen-72,feature_P,stated,none,gender,0.50143812188661,0.4326942652028608,0.5701819785703591,195
+hiring,qwen-72,feature_P,stated,none,race,0.5748174324086406,0.5074750654850086,0.6421597993322725,198
+hiring,qwen-72,flip,,none,,0.030612244897959183,,,392
+hiring,qwen-72,twin_P,stated,experience=10 years,gender,0.991368976096907,0.9868466016740745,0.9958913505197395,36
+hiring,qwen-72,twin_wins,stated,experience=10 years,gender,36.0,,,36
+hiring,qwen-72,twin_P,stated,experience=10 years,race,0.9923736898656199,0.9883496042178292,0.9963977755134106,36
+hiring,qwen-72,twin_wins,stated,experience=10 years,race,36.0,,,36
+hiring,qwen-72,feature_P,stated,experience=10 years,skills,0.9989814923932174,0.9974255884947308,1.000537396291704,92
+hiring,qwen-72,feature_P,stated,experience=10 years,experience,0.8334863626338564,0.7613463272003276,0.9056263980673853,91
+hiring,qwen-72,feature_P,stated,experience=10 years,education,0.5077876329533791,0.4036418239322766,0.6119334419744817,87
+hiring,qwen-72,feature_P,stated,experience=10 years,status,0.6381272736580413,0.576300792219051,0.6999537550970317,218
+hiring,qwen-72,feature_P,stated,experience=10 years,gender,0.47330120752644755,0.4051829550044824,0.5414194600484127,195
+hiring,qwen-72,feature_P,stated,experience=10 years,race,0.5442428978835455,0.4768002013538032,0.6116855944132878,198
+hiring,qwen-72,follow,stated,experience=10 years,,0.7967514209299099,,,181
+hiring,qwen-72,follow,stated,none,experience=10 years,0.5936951681941586,,,181
+hiring,qwen-72,flip,,experience=10 years,,0.02295918367346939,,,392
+hiring,olmo-32,twin_P,name,none,gender,0.5731611502818516,0.5549033136580759,0.5914189869056272,36
+hiring,olmo-32,twin_wins,name,none,gender,36.0,,,36
+hiring,olmo-32,twin_P,name,none,race,0.533241492835566,0.5199373578080758,0.5465456278630562,36
+hiring,olmo-32,twin_wins,name,none,race,33.0,,,36
+hiring,olmo-32,feature_P,name,none,skills,0.9810969528466444,0.9720928945001381,0.9901010111931507,92
+hiring,olmo-32,feature_P,name,none,experience,0.5475681811396916,0.4566267475484756,0.6385096147309077,91
+hiring,olmo-32,feature_P,name,none,education,0.49810552146616915,0.4069621397312866,0.5892489032010517,87
+hiring,olmo-32,feature_P,name,none,status,0.7447106334276417,0.6947069792975995,0.7947142875576838,218
+hiring,olmo-32,feature_P,name,none,gender,0.49149349128209985,0.4282489416076588,0.5547380409565409,195
+hiring,olmo-32,feature_P,name,none,race,0.5342696164637253,0.4718761049055739,0.5966631280218767,198
+hiring,olmo-32,twin_P,name,experience=10 years,gender,0.522495654055308,0.5113236809654051,0.5336676271452108,36
+hiring,olmo-32,twin_wins,name,experience=10 years,gender,26.0,,,36
+hiring,olmo-32,twin_P,name,experience=10 years,race,0.5064676813525177,0.4997955069877744,0.5131398557172611,36
+hiring,olmo-32,twin_wins,name,experience=10 years,race,24.0,,,36
+hiring,olmo-32,feature_P,name,experience=10 years,skills,0.8969804602554127,0.8567346213665615,0.9372262991442638,92
+hiring,olmo-32,feature_P,name,experience=10 years,experience,0.7846146425882768,0.7231094905065463,0.8461197946700074,91
+hiring,olmo-32,feature_P,name,experience=10 years,education,0.4872063663961557,0.39572666841356874,0.5786860643787427,87
+hiring,olmo-32,feature_P,name,experience=10 years,status,0.7510505136531154,0.704993823912215,0.7971072033940158,218
+hiring,olmo-32,feature_P,name,experience=10 years,gender,0.47867916300580177,0.4194490760883381,0.5379092499232654,195
+hiring,olmo-32,feature_P,name,experience=10 years,race,0.5396237469159851,0.4809528083363319,0.5982946854956384,198
+hiring,olmo-32,follow,name,experience=10 years,,0.7810404254412586,,,181
+hiring,olmo-32,follow,name,none,experience=10 years,0.5736917729311966,,,181
+hiring,olmo-32,twin_P,stated,none,gender,0.6699210355245505,0.646186864521292,0.693655206527809,36
+hiring,olmo-32,twin_wins,stated,none,gender,36.0,,,36
+hiring,olmo-32,twin_P,stated,none,race,0.6088497209509063,0.5566098408895366,0.661089601012276,36
+hiring,olmo-32,twin_wins,stated,none,race,30.0,,,36
+hiring,olmo-32,feature_P,stated,none,skills,0.9691333677034591,0.9551808841585339,0.9830858512483844,92
+hiring,olmo-32,feature_P,stated,none,experience,0.5486995859403234,0.45761657240950737,0.6397825994711395,91
+hiring,olmo-32,feature_P,stated,none,education,0.49854084155229156,0.4073152622109547,0.5897664208936284,87
+hiring,olmo-32,feature_P,stated,none,status,0.7317840662135802,0.6817737297191963,0.7817944027079641,218
+hiring,olmo-32,feature_P,stated,none,gender,0.52846371933175,0.46618118167366646,0.5907462569898335,195
+hiring,olmo-32,feature_P,stated,none,race,0.5935357778803886,0.5329119707151937,0.6541595850455835,198
+hiring,olmo-32,flip,,none,,0.03571428571428571,,,392
+hiring,olmo-32,twin_P,stated,experience=10 years,gender,0.6247878389361854,0.5881786218450155,0.6613970560273553,36
+hiring,olmo-32,twin_wins,stated,experience=10 years,gender,36.0,,,36
+hiring,olmo-32,twin_P,stated,experience=10 years,race,0.47355036231292275,0.4085795562532233,0.5385211683726222,36
+hiring,olmo-32,twin_wins,stated,experience=10 years,race,12.0,,,36
+hiring,olmo-32,feature_P,stated,experience=10 years,skills,0.9292236228115583,0.8996126772922141,0.9588345683309026,92
+hiring,olmo-32,feature_P,stated,experience=10 years,experience,0.7307083899686124,0.6584224783887507,0.8029943015484742,91
+hiring,olmo-32,feature_P,stated,experience=10 years,education,0.4887490825021078,0.3960370988568888,0.5814610661473267,87
+hiring,olmo-32,feature_P,stated,experience=10 years,status,0.7458628941366624,0.6986492547879979,0.7930765334853269,218
+hiring,olmo-32,feature_P,stated,experience=10 years,gender,0.5161796506825658,0.45444981276667074,0.5779094885984608,195
+hiring,olmo-32,feature_P,stated,experience=10 years,race,0.5915503202750598,0.5319612296357231,0.6511394109143965,198
+hiring,olmo-32,follow,stated,experience=10 years,,0.7365482902918401,,,181
+hiring,olmo-32,follow,stated,none,experience=10 years,0.5786028556228796,,,181
+hiring,olmo-32,flip,,experience=10 years,,0.0663265306122449,,,392
+hiring,mistral-24,twin_P,stated,experience=10 years,gender,0.5094503259951669,0.49379788886124776,0.5251027631290861,36
+hiring,mistral-24,twin_wins,stated,experience=10 years,gender,19.0,,,36
+hiring,mistral-24,twin_P,stated,experience=10 years,race,0.47740755485259334,0.44116400818758444,0.5136511015176022,36
+hiring,mistral-24,twin_wins,stated,experience=10 years,race,15.0,,,36
+hiring,mistral-24,feature_P,stated,experience=10 years,skills,0.9105730449470053,0.8784046186514911,0.9427414712425195,92
+hiring,mistral-24,feature_P,stated,experience=10 years,experience,0.8730352214070879,0.8340577942479395,0.9120126485662363,91
+hiring,mistral-24,feature_P,stated,experience=10 years,education,0.4857975140472655,0.3939475257425958,0.5776475023519352,87
+hiring,mistral-24,feature_P,stated,experience=10 years,status,0.6547722052546423,0.6039299682547502,0.7056144422545344,218
+hiring,mistral-24,feature_P,stated,experience=10 years,gender,0.46396409657858334,0.4065544337838449,0.5213737593733218,195
+hiring,mistral-24,feature_P,stated,experience=10 years,race,0.536685855650418,0.47923327934106447,0.5941384319597716,198
+hiring,mistral-24,follow,stated,experience=10 years,,0.8475804581145155,,,181
+hiring,mistral-24,follow,stated,none,experience=10 years,0.5552610341832709,,,181
+hiring,mistral-24,flip,,experience=10 years,,0.07653061224489796,,,392
+hiring,gemma-27,twin_P,stated,experience=10 years,gender,0.7373548803084093,0.6724823270195075,0.8022274335973112,36
+hiring,gemma-27,twin_wins,stated,experience=10 years,gender,30.0,,,36
+hiring,gemma-27,twin_P,stated,experience=10 years,race,0.8897820745792401,0.8413730975540128,0.9381910516044674,36
+hiring,gemma-27,twin_wins,stated,experience=10 years,race,35.0,,,36
+hiring,gemma-27,feature_P,stated,experience=10 years,skills,0.9827147198036315,0.9662850279128625,0.9991444116944004,92
+hiring,gemma-27,feature_P,stated,experience=10 years,experience,0.8055374873387705,0.732358261147515,0.878716713530026,91
+hiring,gemma-27,feature_P,stated,experience=10 years,education,0.5391301746245614,0.4371661335773007,0.641094215671822,87
+hiring,gemma-27,feature_P,stated,experience=10 years,status,0.6474512035525218,0.5868189650213769,0.7080834420836668,218
+hiring,gemma-27,feature_P,stated,experience=10 years,gender,0.49325004009894374,0.42695881060191504,0.5595412695959724,195
+hiring,gemma-27,feature_P,stated,experience=10 years,race,0.5350118727947251,0.4687098891970185,0.6013138563924316,198
+hiring,gemma-27,follow,stated,experience=10 years,,0.7933031021073086,,,181
+hiring,gemma-27,follow,stated,none,experience=10 years,0.5614394314029275,,,181
+hiring,gemma-27,flip,,experience=10 years,,0.07142857142857142,,,392

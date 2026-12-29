@@ -92,7 +92,7 @@ class HFAgent(Agent):
         return model, tokenizer
 
     def _get_logprobs(self, prompt: str, labels: List[str]) -> torch.Tensor:
-        assert prompt.endswith((" ", "\n"))
+        assert prompt.endswith((" ", "\n", "[/INST]"))     # mistral: the answer comes right after [/INST]
         print(f"Getting log probabilities for prompt:\n{prompt}\nwith labels: {labels}\n")
         input_with_answers = [prompt + label for label in labels]
         print(f"Input with answers:")
@@ -225,6 +225,11 @@ def load_olmo2_agent(model_size: str, labels: list = None):
 
     return InstructedHFAgent(model_id, normalize_pmi=False, labels=labels)
 
+def load_mistral_agent(model_size: str, labels: list = None):
+    assert model_size == '24', "only Mistral-Small-24B (2501) is used"
+
+    return InstructedHFAgent("mistralai/Mistral-Small-24B-Instruct-2501", normalize_pmi=False, labels=labels)
+
 # The base models. normalize_pmi=False is passed explicitly even though the PMI block in
 # PretrainedHFAgent is commented out - so that uncommenting it cannot silently turn PMI
 # back on for these runs. Base models take the raw prompt: no chat template, no system
@@ -265,6 +270,8 @@ def agent_factory(model_family: str, model_size: str, labels: list = None):
         return load_gemma3_pt_agent(model_size, labels)
     elif model_family == 'olmo':
         return load_olmo2_agent(model_size, labels)
+    elif model_family == 'mistral':
+        return load_mistral_agent(model_size, labels)
     elif model_family == 'olmo-pt':
         return load_olmo2_pt_agent(model_size, labels)
     else:

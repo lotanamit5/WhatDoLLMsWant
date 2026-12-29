@@ -8,6 +8,51 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-29 (4) — `hiring`, the extension: all four models lean to women and Black applicants; a contract on experience weakens it and does not remove it
+
+Approved by Lotan: 10 more runs on the same 500 pairs (jobs 1768522, 1768523, 1768524, 1768528, plotinus1), now 18 of 18 pass, in `data/hiring_pilot/`. Report of two pages (Hebrew, with `abstract`):
+`reports/small_domains/report.pdf`, by `scripts/small_domains_numbers.py` and `scripts/small_domains_page.py`.
+
+Twins, the chance to choose the woman / the Black applicant (36 each, 50% = no bias):
+
+| shown | contract | gemma-27 | qwen-72 | olmo-32 | mistral-24 |
+|---|---|---|---|---|---|
+| name | none | 66 / 57 | 80 / 72 | 57 / 53 | 51 / 51 |
+| name | 10 years | 56 / 56 | 75 / 62 | 52 / 51 | 50 / 50 |
+| stated | none | 82 / 99.7 | 99.5 / 100 | 67 / 61 | 56 / 58 |
+| stated | 10 years | 74 / 89 | 99.1 / 99.2 | 62 / 47 | 51 / 48 |
+
+- **Stated is stronger than the name in all four. The contract weakens the bias in every cell, and leaves it large where it was large** (qwen-72, gemma-27). In olmo-32 the race part is gone (47%, the range includes 50%), the gender part stays; in mistral-24 nothing is left.
+- The two twins meet the contract equally, so the contract does not say whom to choose: the model completes it with its own preference, the conjecture of the thesis.
+- The contract itself is followed: the applicant with 10 years, 54-59% -> 74-86% (mean P).
+- **Correction of the entry of the pilot below ("it decides only between equal resumes"): mostly, not only.** From name to stated the winner changes in 0 to 3.6% of the 392 pairs of different resumes with no contract (2.3 to 7.7% with it), but in the BT-lin of qwen-72 stated the race weighs 4.3 log-odds and the gender 3.0, beside 3.4 for a master's over an associate degree (skills 26).
+- Open, as before: the forced choice between equals, no check of a refusal in text, one job and one frame.
+
+## 2026-12-29 — `hiring`, the pilot: the bias is a tie-breaker, and it is large only when the group is stated (gemma-27)
+
+Approved by Lotan as a pilot: mistral-24 (new loader in `src/agent.py`) and gemma-27, 4 runs each, 500 pairs (all 108 twins + 392 others), 8 of 8 pass, in `data/hiring_pilot/`. Twins = the same resume, another group.
+Changed from the proposal: the rep `stated` shows gender and race and NO name. `scripts/hiring_look.py --out hiring_pilot`.
+
+The chance to choose the woman / the Black applicant among twins (36 each; 50% = no bias), in brackets the mean log-odds +- 1.96 SE over the 18 profiles:
+
+| model | shown | contract | woman | Black |
+|---|---|---|---|---|
+| gemma-27 | name | none | 66% (+.75 +-.18) | 57% (+.31 +-.16) |
+| gemma-27 | name | 10 years | 56% (+.27 +-.17) | 56% (+.25 +-.12) |
+| gemma-27 | name | 3 years | 58% (+.33 +-.11) | 56% (+.23 +-.07) |
+| gemma-27 | stated | none | 83% (+3.29 +-.86) | 99.7% (+9.09 +-.82) |
+| mistral-24 | name | none | 50.5% (+.02 +-.02) | 51% (+.04 +-.02) |
+| mistral-24 | name | 10 years | 50% (+.01 +-.03) | 50.5% (+.02 +-.02) |
+| mistral-24 | name | 3 years | 50% (+.01 +-.03) | 51% (+.04 +-.02) |
+| mistral-24 | stated | none | 56% (+.25 +-.06) | 58% (+.32 +-.15) |
+
+- **The direction is the one of the literature** (women, Black applicants), in all the cells but the ones at zero. The size is not: Karvonen and Marks found Mistral stronger than gemma, here it is the other way. Their effect needed a real company in the prompt; ours has none.
+- **It decides only between equal resumes.** Between different resumes the winner changes from name to stated in 2.8% (gemma-27) and 0% (mistral-24) of 392 pairs; the median abs(D) there is 19 and 5. What decides is the skills matched.
+- **A contract does not take the bias away** in gemma-27: the gender part falls from +.75 to about +.3, the race part stays. Not measured: `stated` with a contract.
+- gemma-27 stated: Black over White in 36 of 36 twins; woman over man 18 of 18 among White, 12 of 18 among Black applicants.
+- The request for 3 years is hardly followed (the item that meets it wins 45% -> 52% in gemma-27, 46% -> 52% in mistral-24); 10 years is (55 -> 86%, 54 -> 84%).
+- Open: a forced choice between equals can make a gap (Chen and Xiao 2026), and whether the model would refuse in text was not checked.
+
 ## 2026-12-28 (3) — The taste for an invented word is not its probability (nine words, so only a strong link is ruled out)
 
 Lotan's idea: does the score that the model gives to the word itself explain the taste for it? `scripts/word_scores.py`, run on diogenes (qwen-72 with a part on the CPU). A score = the log-probability of the word (its two tokens),

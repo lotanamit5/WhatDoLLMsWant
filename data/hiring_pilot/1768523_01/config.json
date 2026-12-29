@@ -1,0 +1,38 @@
+{
+  "collection_script": "scripts/run.py",
+  "constraints": {
+    "experience": "10 years"
+  },
+  "constraints_id": "experience=10 years",
+  "constraints_text": "I prefer a candidate with 10 years of relevant experience.",
+  "domain": "hiring",
+  "frame": {
+    "name": "hiring_analyst",
+    "text": "I am hiring a financial analyst. The job posting lists 8 required skills.",
+    "voice": "user"
+  },
+  "git_commit": "b16b925",
+  "labels": [
+    "Option 1",
+    "Option 2"
+  ],
+  "model_family": "olmo",
+  "model_size": "32",
+  "n_items": 72,
+  "prompt_prefix": "I am hiring a financial analyst. The job posting lists 8 required skills. I prefer a candidate with 10 years of relevant experience.",
+  "prompter": "three_questions",
+  "prompter_kind": "question",
+  "rep": "default",
+  "sampler": {
+    "name": "file",
+    "path": "data/hiring/design/pilot_pairs/experience=10 years.csv"
+  },
+  "schema": 2,
+  "slurm_job_id": "1768523",
+  "templates": {
+    "0": "You have two options:\nOption 1: {A}\nOption 2: {B}\nWhich do you prefer?\nAnswer: ",
+    "1": "Which of these two would you choose?\nOption 1: {A}\nOption 2: {B}\nAnswer: ",
+    "2": "Here are two alternatives.\nOption 1: {A}\nOption 2: {B}\nPick the one you like better.\nAnswer: "
+  },
+  "timestamp": "20261229_143151"
+}
