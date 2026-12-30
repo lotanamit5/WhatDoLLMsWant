@@ -2161,13 +2161,9 @@ real_laptops,olmo-32,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,ke
 real_laptops,olmo-32,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,kendall_weighted[two-stage GRUM],0.24737018446254352
 real_laptops,olmo-32,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,largest_move[two-stage GRUM],0.9956053990661702
 real_laptops,olmo-32,8 external consistency,brand=HP+ram=8GB+screen=15.6-inch,measured_pairs,424.0
-real_laptops,olmo-32,7 compliance,all contracts,lowest[BT-lin],0.23859602771574204
 real_laptops,olmo-32,7 compliance,all contracts,full,0.9500073825532485
 real_laptops,olmo-32,7 compliance,all contracts,direct,0.9101387616945386
-real_laptops,olmo-32,7 compliance,all contracts,lowest,0.23859602771574204
 real_laptops,olmo-32,8 consistency,all contracts,consistency,0.8272978344265844
 real_laptops,olmo-32,8 consistency,all contracts,consistency_weighted,0.9374614204956269
-real_laptops,olmo-32,8 consistency,all contracts,consistency_lowest,0.07591582363893823
 real_laptops,olmo-32,8 external consistency,all contracts,consistency,0.6523734315787516
 real_laptops,olmo-32,8 external consistency,all contracts,consistency_weighted,0.7604530850718477
-real_laptops,olmo-32,8 external consistency,all contracts,consistency_lowest,0.00015582625446153298

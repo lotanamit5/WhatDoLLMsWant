@@ -2576,13 +2576,9 @@ office_chairs,gemma-27,8 external consistency,armrests=fixed+frame=plastic+uphol
 office_chairs,gemma-27,8 external consistency,armrests=fixed+frame=plastic+upholstery=fabric,kendall_weighted[two-stage GRUM],0.557210881896034
 office_chairs,gemma-27,8 external consistency,armrests=fixed+frame=plastic+upholstery=fabric,largest_move[two-stage GRUM],1.0
 office_chairs,gemma-27,8 external consistency,armrests=fixed+frame=plastic+upholstery=fabric,measured_pairs,1822.0
-office_chairs,gemma-27,7 compliance,all contracts,lowest[BT-lin],0.9993815627333873
 office_chairs,gemma-27,7 compliance,all contracts,full,0.9993022156940573
 office_chairs,gemma-27,7 compliance,all contracts,direct,0.9999897286463431
-office_chairs,gemma-27,7 compliance,all contracts,lowest,0.9999999505357557
 office_chairs,gemma-27,8 consistency,all contracts,consistency,0.7260145405165882
 office_chairs,gemma-27,8 consistency,all contracts,consistency_weighted,0.8156012760065791
-office_chairs,gemma-27,8 consistency,all contracts,consistency_lowest,4.35707927626261e-07
 office_chairs,gemma-27,8 external consistency,all contracts,consistency,0.6534307240762681
 office_chairs,gemma-27,8 external consistency,all contracts,consistency_weighted,0.7052434129348
-office_chairs,gemma-27,8 external consistency,all contracts,consistency_lowest,1.155742168634788e-13

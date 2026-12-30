@@ -1589,13 +1589,9 @@ synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-i
 synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.34907709047106483
 synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999998489161
 synthetic_laptops,qwen-32,8 external consistency,brand=Apple+ram=8GB+screen=14-inch,measured_pairs,946.0
-synthetic_laptops,qwen-32,7 compliance,all contracts,lowest[BT-lin],0.006775565170349981
 synthetic_laptops,qwen-32,7 compliance,all contracts,full,0.9302357677450657
 synthetic_laptops,qwen-32,7 compliance,all contracts,direct,0.9010459275251846
-synthetic_laptops,qwen-32,7 compliance,all contracts,lowest,2.6013254820872556e-12
 synthetic_laptops,qwen-32,8 consistency,all contracts,consistency,0.8089682539682539
 synthetic_laptops,qwen-32,8 consistency,all contracts,consistency_weighted,0.8650519668645307
-synthetic_laptops,qwen-32,8 consistency,all contracts,consistency_lowest,0.017477304763122148
 synthetic_laptops,qwen-32,8 external consistency,all contracts,consistency,0.7072309842734471
 synthetic_laptops,qwen-32,8 external consistency,all contracts,consistency_weighted,0.7550032409056278
-synthetic_laptops,qwen-32,8 external consistency,all contracts,consistency_lowest,1.5355383631288078e-11

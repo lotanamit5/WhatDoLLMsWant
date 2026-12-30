@@ -2027,13 +2027,9 @@ real_stocks,qwen-32,8 external consistency,controversy=high+market_cap=low+overa
 real_stocks,qwen-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,kendall_weighted[two-stage GRUM],0.8012668868943793
 real_stocks,qwen-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,largest_move[two-stage GRUM],0.9999999999997774
 real_stocks,qwen-32,8 external consistency,controversy=high+market_cap=low+overall_risk=high+pe=high,measured_pairs,946.0
-real_stocks,qwen-32,7 compliance,all contracts,lowest[BT-lin],0.9430795259953194
 real_stocks,qwen-32,7 compliance,all contracts,full,0.9568418187230139
 real_stocks,qwen-32,7 compliance,all contracts,direct,0.996579535664149
-real_stocks,qwen-32,7 compliance,all contracts,lowest,0.9430795259953194
 real_stocks,qwen-32,8 consistency,all contracts,consistency,0.4768964279085737
 real_stocks,qwen-32,8 consistency,all contracts,consistency_weighted,0.5359157026680821
-real_stocks,qwen-32,8 consistency,all contracts,consistency_lowest,4.722318758254573e-09
 real_stocks,qwen-32,8 external consistency,all contracts,consistency,0.5396730941162995
 real_stocks,qwen-32,8 external consistency,all contracts,consistency_weighted,0.592640225134199
-real_stocks,qwen-32,8 external consistency,all contracts,consistency_lowest,7.460032591666277e-12

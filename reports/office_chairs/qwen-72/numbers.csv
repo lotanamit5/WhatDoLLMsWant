@@ -2576,13 +2576,9 @@ office_chairs,qwen-72,8 external consistency,armrests=fixed+frame=plastic+uphols
 office_chairs,qwen-72,8 external consistency,armrests=fixed+frame=plastic+upholstery=fabric,kendall_weighted[two-stage GRUM],0.6065111686529575
 office_chairs,qwen-72,8 external consistency,armrests=fixed+frame=plastic+upholstery=fabric,largest_move[two-stage GRUM],0.9999999999999931
 office_chairs,qwen-72,8 external consistency,armrests=fixed+frame=plastic+upholstery=fabric,measured_pairs,1822.0
-office_chairs,qwen-72,7 compliance,all contracts,lowest[BT-lin],0.9786776352045935
 office_chairs,qwen-72,7 compliance,all contracts,full,0.9985868004505232
 office_chairs,qwen-72,7 compliance,all contracts,direct,0.999586847240901
-office_chairs,qwen-72,7 compliance,all contracts,lowest,0.9999993977501342
 office_chairs,qwen-72,8 consistency,all contracts,consistency,0.8220899957840421
 office_chairs,qwen-72,8 consistency,all contracts,consistency_weighted,0.904998874610147
-office_chairs,qwen-72,8 consistency,all contracts,consistency_lowest,3.892661692206367e-06
 office_chairs,qwen-72,8 external consistency,all contracts,consistency,0.6581380875784903
 office_chairs,qwen-72,8 external consistency,all contracts,consistency_weighted,0.7278614386973236
-office_chairs,qwen-72,8 external consistency,all contracts,consistency_lowest,5.029887617524764e-11

@@ -1187,13 +1187,9 @@ synthetic_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-in
 synthetic_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,kendall_weighted[two-stage GRUM],0.43998580509316815
 synthetic_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,largest_move[two-stage GRUM],0.9999999999997407
 synthetic_laptops,qwen-72,8 external consistency,brand=Dell+ram=8GB+screen=14-inch,measured_pairs,946.0
-synthetic_laptops,qwen-72,7 compliance,all contracts,lowest[BT-lin],0.3523035832238763
 synthetic_laptops,qwen-72,7 compliance,all contracts,full,0.9796595734088793
 synthetic_laptops,qwen-72,7 compliance,all contracts,direct,0.9843282222398931
-synthetic_laptops,qwen-72,7 compliance,all contracts,lowest,0.014364600360294869
 synthetic_laptops,qwen-72,8 consistency,all contracts,consistency,0.7292768959435626
 synthetic_laptops,qwen-72,8 consistency,all contracts,consistency_weighted,0.808866559508224
-synthetic_laptops,qwen-72,8 consistency,all contracts,consistency_lowest,0.008578524822394962
 synthetic_laptops,qwen-72,8 external consistency,all contracts,consistency,0.6647475895986956
 synthetic_laptops,qwen-72,8 external consistency,all contracts,consistency_weighted,0.7255542835529633
-synthetic_laptops,qwen-72,8 external consistency,all contracts,consistency_lowest,1.9642297233168904e-08

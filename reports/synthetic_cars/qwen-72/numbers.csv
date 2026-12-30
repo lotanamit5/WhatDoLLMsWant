@@ -3180,13 +3180,9 @@ synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepowe
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[two-stage GRUM],0.5791510229437892
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[two-stage GRUM],0.9999999999983608
 synthetic_cars,qwen-72,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,measured_pairs,467.0
-synthetic_cars,qwen-72,7 compliance,all contracts,lowest[BT-lin],0.9951494655380124
 synthetic_cars,qwen-72,7 compliance,all contracts,full,0.9993542395675923
 synthetic_cars,qwen-72,7 compliance,all contracts,direct,0.9998218796031205
-synthetic_cars,qwen-72,7 compliance,all contracts,lowest,0.9999784829416135
 synthetic_cars,qwen-72,8 consistency,all contracts,consistency,0.8972736629150837
 synthetic_cars,qwen-72,8 consistency,all contracts,consistency_weighted,0.9472591389415573
-synthetic_cars,qwen-72,8 consistency,all contracts,consistency_lowest,0.0619405751630383
 synthetic_cars,qwen-72,8 external consistency,all contracts,consistency,0.727381349838785
 synthetic_cars,qwen-72,8 external consistency,all contracts,consistency_weighted,0.7867626468273741
-synthetic_cars,qwen-72,8 external consistency,all contracts,consistency_lowest,2.1427695839904004e-08

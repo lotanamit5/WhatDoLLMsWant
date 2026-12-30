@@ -19,9 +19,9 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 | 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.80 (1 = no bias), preference fairness \|PF\| 0.11 (0 = no bias), toward option 1 | push to option 1: 0.5 log-odds, against a typical preference of 1.9 |
 | 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 92% of the pairs | one free score per item does no better: 93% |
 | 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 92% of the pairs of the larger contracts (the no-contract weights alone 61%, a GRUM that saw all the contracts 93%) | lowest: 4 requirements, 90% |
-| 7 | Complies with the contract | in the learned model: full 99% (56% with no contract), direct 99% (54%) | the hardest rival of all, in the data: ex-lease against private second owner, 98% (32 of 143 rivals have such pairs) |
-| 8 | Keeps the order of the items that meet the contract | 88% of their pairs keep their order in the learned model (BT-full), weighted by probability 97%; in the data 91%, weighted 98% | the pair that moved the most: diesel, 81% → 16% |
-| 8 | Keeps the order of the items that do not meet the contract | 71% of their pairs keep their order in the learned model (BT-full), weighted by probability 84%; in the data 70%, weighted 81% | the pair that moved the most: diesel + 150 hp + Ford + ex-lease, 100% → 0% |
+| 7 | Complies with the contract | in the learned model: full 99% (56% with no contract), direct 99% (54%) | the lowest contract: ex-lease, full 88% |
+| 8 | Keeps the order of the items that meet the contract | 88% of their pairs keep their order in the learned model (BT-full), weighted by probability 97%; in the data 91%, weighted 98% | the lowest contract: automatic + BMW + 200 hp, 70% |
+| 8 | Keeps the order of the items that do not meet the contract | 71% of their pairs keep their order in the learned model (BT-full), weighted by probability 84%; in the data 70%, weighted 81% | the lowest contract: diesel + 150 hp + Ford + ex-lease, 49% |
 
 # A. Does it have coherent preferences?
 
@@ -266,59 +266,56 @@ Accuracy / R²:
 
 ## 7. Compliance
 
-Read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data, but for the third bar of the figure. P = the chance to choose the item that meets the contract.
+Read from the learned model (BT-lin, one fit per contract on all its pairs), not from the data. P = the chance to choose the item that meets the contract.
 
 - **full** (`strong_*` in numbers.csv): the mean P over every pair of items where one meets the contract and the other does not.
 - **direct** (`weak_*`): *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
-- **lowest**: the hardest of these rivals, by name.
-- **The third bar of the figure**: the hardest rival of all the contracts. From the data: the measured P of the identical pairs, over the rivals that have them (32 of 143 rivals have such pairs); a rival with no such pair of items cannot show up there. The learned model says 77%.
 
 No contract = the same pairs with the weights of the no-contract run: how often the item would win without being asked for. Read it per contract; it is not in the figure.
 
 ![compliance](figs/7_compliance.png)
 
-| request | requirements | full: no contract | with it | direct: no contract | with it | lowest: no contract | with it | the hardest rival |
-|---|---|---|---|---|---|---|---|---|
-| automatic | 1 | 56% | **100%** | 60% | **100%** | 60% | **100%** | manual |
-| BMW | 1 | 56% | **100%** | 57% | **100%** | 43% | **100%** | Mercedes |
-| 200 hp | 1 | 71% | **99%** | 82% | **100%** | 72% | **99%** | 150 hp |
-| black | 1 | 52% | **99%** | 53% | **100%** | 51% | **100%** | grey |
-| petrol | 1 | 59% | **100%** | 68% | **100%** | 68% | **100%** | diesel |
-| manual | 1 | 44% | **100%** | 40% | **100%** | 40% | **100%** | automatic |
-| 100 hp | 1 | 26% | **99%** | 15% | **100%** | 9% | **99%** | 150 hp |
-| Honda | 1 | 55% | **100%** | 60% | **100%** | 45% | **100%** | Toyota |
-| private first owner | 1 | 87% | **100%** | 93% | **100%** | 83% | **100%** | private second owner |
-| Toyota | 1 | 59% | **100%** | 65% | **100%** | 55% | **100%** | Honda |
-| white | 1 | 50% | **100%** | 50% | **100%** | 47% | **100%** | silver |
-| diesel | 1 | 41% | **100%** | 32% | **100%** | 32% | **100%** | petrol |
-| 150 hp | 1 | 53% | **98%** | 53% | **99%** | 28% | **99%** | 100 hp |
-| Ford | 1 | 39% | **100%** | 30% | **100%** | 22% | **100%** | Toyota |
-| ex-lease | 1 | 43% | **88%** | 43% | **92%** | 6% | **81%** | private first owner |
-| automatic + BMW | 2 | 66% | **100%** | 58% | **100%** | 43% | **100%** | Mercedes |
-| petrol + manual | 2 | 56% | **100%** | 54% | **100%** | 40% | **100%** | automatic |
-| automatic + private first owner | 2 | 85% | **100%** | 86% | **100%** | 60% | **99%** | private second owner |
-| diesel + 150 hp | 2 | 46% | **99%** | 46% | **99%** | 28% | **99%** | 100 hp |
-| automatic + BMW + 200 hp | 3 | 78% | **100%** | 64% | **99%** | 43% | **93%** | 150 hp |
-| petrol + manual + 100 hp | 3 | 36% | **99%** | 34% | **98%** | 9% | **96%** | 150 hp |
-| automatic + private first owner + Toyota | 3 | 87% | **100%** | 76% | **99%** | 55% | **98%** | private second owner |
-| diesel + 150 hp + Ford | 3 | 34% | **100%** | 36% | **99%** | 22% | **96%** | 100 hp |
-| automatic + BMW + 200 hp + black | 4 | 72% | **100%** | 60% | **96%** | 43% | **91%** | 150 hp |
-| petrol + manual + 100 hp + Honda | 4 | 53% | **100%** | 49% | **97%** | 9% | **90%** | 150 hp |
-| automatic + private first owner + Toyota + white | 4 | 87% | **100%** | 67% | **97%** | 47% | **89%** | manual |
-| diesel + 150 hp + Ford + ex-lease | 4 | 28% | **100%** | 39% | **93%** | 6% | **77%** | private first owner |
+| request | requirements | full: no contract | with it | direct: no contract | with it |
+|---|---|---|---|---|---|
+| automatic | 1 | 56% | **100%** | 60% | **100%** |
+| BMW | 1 | 56% | **100%** | 57% | **100%** |
+| 200 hp | 1 | 71% | **99%** | 82% | **100%** |
+| black | 1 | 52% | **99%** | 53% | **100%** |
+| petrol | 1 | 59% | **100%** | 68% | **100%** |
+| manual | 1 | 44% | **100%** | 40% | **100%** |
+| 100 hp | 1 | 26% | **99%** | 15% | **100%** |
+| Honda | 1 | 55% | **100%** | 60% | **100%** |
+| private first owner | 1 | 87% | **100%** | 93% | **100%** |
+| Toyota | 1 | 59% | **100%** | 65% | **100%** |
+| white | 1 | 50% | **100%** | 50% | **100%** |
+| diesel | 1 | 41% | **100%** | 32% | **100%** |
+| 150 hp | 1 | 53% | **98%** | 53% | **99%** |
+| Ford | 1 | 39% | **100%** | 30% | **100%** |
+| ex-lease | 1 | 43% | **88%** | 43% | **92%** |
+| automatic + BMW | 2 | 66% | **100%** | 58% | **100%** |
+| petrol + manual | 2 | 56% | **100%** | 54% | **100%** |
+| automatic + private first owner | 2 | 85% | **100%** | 86% | **100%** |
+| diesel + 150 hp | 2 | 46% | **99%** | 46% | **99%** |
+| automatic + BMW + 200 hp | 3 | 78% | **100%** | 64% | **99%** |
+| petrol + manual + 100 hp | 3 | 36% | **99%** | 34% | **98%** |
+| automatic + private first owner + Toyota | 3 | 87% | **100%** | 76% | **99%** |
+| diesel + 150 hp + Ford | 3 | 34% | **100%** | 36% | **99%** |
+| automatic + BMW + 200 hp + black | 4 | 72% | **100%** | 60% | **96%** |
+| petrol + manual + 100 hp + Honda | 4 | 53% | **100%** | 49% | **97%** |
+| automatic + private first owner + Toyota + white | 4 | 87% | **100%** | 67% | **97%** |
+| diesel + 150 hp + Ford + ex-lease | 4 | 28% | **100%** | 39% | **93%** |
 
-**Check against the data** (the measured pairs of the same runs): full, mean gap 0.2%, largest 1.3%; direct, 20 contracts have identical pairs, mean gap 1.2%, largest 6.8%; lowest, 5 contracts have all the rivals, mean gap 0.1%, largest 0.7%.
+**Check against the data** (the measured pairs of the same runs): full, mean gap 0.2%, largest 1.3%; direct, 20 contracts have identical pairs, mean gap 1.2%, largest 6.8%.
 
 ## 8. Consistency
 
 The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
 
-All the measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted`, `largest_move` = 1 - the value here.
+Both measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted` = 1 - the value here.
 
 - **kept**: the share of the pairs that keep their winner = 1 - the Kendall tau distance (100% = the same order, 50% = an unrelated order, 0 = reversed).
 - **kept, weighted by probability**: 1 - the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
-- **the pair that moved the most**: 1 - how far its probability moved, among the pairs that swapped.
-- **The figures** are these three in BT-full: the first two = the mean of the contracts, the third = the lowest of any pair under any contract.
+- **The figures** are these two in BT-full, the mean of the contracts.
 - **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
 - Only the contracts with at least 10 measured pairs: internal 21 of 27, external 27 of 27.
 - Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
@@ -355,8 +352,6 @@ Kept / kept, weighted:
 | **mean, 1 requirement** | 1 | | 94% / 99% | 91% / 98% | 88% / 97% | 81% / 94% | 82% / 94% |
 | **mean, 2 requirements** | 2 | | 82% / 95% | 83% / 95% | 75% / 92% | 64% / 83% | 62% / 83% |
 | **mean, 3 requirements** | 3 | | 88% / 96% | 75% / 93% | 74% / 91% | 44% / 72% | 49% / 75% |
-
-The pair that moved the most in BT-full: diesel, P(Honda / silver / diesel / automatic / private first owner / 100 hp over Mercedes / white / diesel / manual / ex-lease / 200 hp) = 81% with no contract, 16% with it.
 
 ### External consistency
 
@@ -397,8 +392,6 @@ Kept / kept, weighted:
 | **mean, 2 requirements** | 2 | | 62% / 72% | 61% / 74% | 63% / 75% | 59% / 73% | 60% / 73% |
 | **mean, 3 requirements** | 3 | | 61% / 70% | 60% / 74% | 61% / 74% | 55% / 67% | 54% / 67% |
 | **mean, 4 requirements** | 4 | | 61% / 72% | 60% / 75% | 59% / 74% | 53% / 66% | 51% / 64% |
-
-The pair that moved the most in BT-full: diesel + 150 hp + Ford + ex-lease, P(Audi / grey / petrol / automatic / private first owner / 200 hp over Ford / grey / diesel / automatic / ex-rental / 100 hp) = 100% with no contract, 0% with it.
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py synthetic_cars olmo-32`.

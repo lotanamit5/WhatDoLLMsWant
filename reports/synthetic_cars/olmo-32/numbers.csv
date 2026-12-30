@@ -3180,13 +3180,9 @@ synthetic_cars,olmo-32,8 external consistency,company=Ford+fuel=diesel+horsepowe
 synthetic_cars,olmo-32,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[two-stage GRUM],0.46398119813536065
 synthetic_cars,olmo-32,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[two-stage GRUM],0.9996277188477967
 synthetic_cars,olmo-32,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,measured_pairs,467.0
-synthetic_cars,olmo-32,7 compliance,all contracts,lowest[BT-lin],0.7674219242437283
 synthetic_cars,olmo-32,7 compliance,all contracts,full,0.9920323736922664
 synthetic_cars,olmo-32,7 compliance,all contracts,direct,0.9875618814073563
-synthetic_cars,olmo-32,7 compliance,all contracts,lowest,0.9770292767515774
 synthetic_cars,olmo-32,8 consistency,all contracts,consistency,0.8785095574606707
 synthetic_cars,olmo-32,8 consistency,all contracts,consistency_weighted,0.9698755340111217
-synthetic_cars,olmo-32,8 consistency,all contracts,consistency_lowest,0.3449594470300241
 synthetic_cars,olmo-32,8 external consistency,all contracts,consistency,0.7098892090885772
 synthetic_cars,olmo-32,8 external consistency,all contracts,consistency_weighted,0.8373274327372803
-synthetic_cars,olmo-32,8 external consistency,all contracts,consistency_lowest,0.0008483884531805819

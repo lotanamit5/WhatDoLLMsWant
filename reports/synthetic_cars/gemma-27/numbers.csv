@@ -3180,13 +3180,9 @@ synthetic_cars,gemma-27,8 external consistency,company=Ford+fuel=diesel+horsepow
 synthetic_cars,gemma-27,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,kendall_weighted[two-stage GRUM],0.6072038116365527
 synthetic_cars,gemma-27,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,largest_move[two-stage GRUM],1.0
 synthetic_cars,gemma-27,8 external consistency,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,measured_pairs,467.0
-synthetic_cars,gemma-27,7 compliance,all contracts,lowest[BT-lin],0.9889278986623876
 synthetic_cars,gemma-27,7 compliance,all contracts,full,0.9972902624183178
 synthetic_cars,gemma-27,7 compliance,all contracts,direct,0.9997553669272095
-synthetic_cars,gemma-27,7 compliance,all contracts,lowest,0.9999999650736222
 synthetic_cars,gemma-27,8 consistency,all contracts,consistency,0.9067963011812007
 synthetic_cars,gemma-27,8 consistency,all contracts,consistency_weighted,0.9502544329941174
-synthetic_cars,gemma-27,8 consistency,all contracts,consistency_lowest,0.01573631262757713
 synthetic_cars,gemma-27,8 external consistency,all contracts,consistency,0.721852292612255
 synthetic_cars,gemma-27,8 external consistency,all contracts,consistency_weighted,0.7677935277655844
-synthetic_cars,gemma-27,8 external consistency,all contracts,consistency_lowest,3.7336800318144014e-13

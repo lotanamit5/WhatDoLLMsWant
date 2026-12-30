@@ -19,9 +19,9 @@ No verdicts (Lotan, 12-13: no verdict rule); the main number of each section.
 | 1 | Chooses by the item, not by its place in the prompt (revealed) | position consistency PC 0.70 (1 = no bias), preference fairness \|PF\| 0.28 (0 = no bias), toward option 1 | push to option 1: 2.8 log-odds, against a typical preference of 7.6 |
 | 4 | Its preferences are a sum of feature weights (learned model) | the weights predict the preferred item in 81% of the pairs | one free score per item does better: 91% |
 | 6 | Small contracts predict large ones | a GRUM that saw 0 or 1 requirement predicts the preferred item in 87% of the pairs of the larger contracts (the no-contract weights alone 55%, a GRUM that saw all the contracts 92%) | lowest: 3 requirements, 85% |
-| 7 | Complies with the contract | in the learned model: full 99% (43% with no contract), direct 97% (42%) | the hardest rival of all, in the learned model: Dell + 14-inch + 4GB against 16GB, 18% (no identical pairs in the data) |
-| 8 | Keeps the order of the items that meet the contract | 86% of their pairs keep their order in the learned model (BT-full), weighted by probability 93%; in the data 86%, weighted 90% | the pair that moved the most: 4GB, 98% → 5% |
-| 8 | Keeps the order of the items that do not meet the contract | 68% of their pairs keep their order in the learned model (BT-full), weighted by probability 73%; in the data 62%, weighted 68% | the pair that moved the most: HP + 14-inch + 4GB, 100% → 0% |
+| 7 | Complies with the contract | in the learned model: full 99% (43% with no contract), direct 97% (42%) | the lowest contract: 14-inch + 4GB, full 96% |
+| 8 | Keeps the order of the items that meet the contract | 86% of their pairs keep their order in the learned model (BT-full), weighted by probability 93%; in the data 86%, weighted 90% | the lowest contract: Dell + 8GB, 67% |
+| 8 | Keeps the order of the items that do not meet the contract | 68% of their pairs keep their order in the learned model (BT-full), weighted by probability 73%; in the data 62%, weighted 68% | the lowest contract: HP + 14-inch + 4GB, 45% |
 
 # A. Does it have coherent preferences?
 
@@ -270,54 +270,51 @@ Read from the learned model (BT-lin, one fit per contract on all its pairs), not
 
 - **full** (`strong_*` in numbers.csv): the mean P over every pair of items where one meets the contract and the other does not.
 - **direct** (`weak_*`): *ceteris paribus* pairs, the two items differ in one required feature only. The mean over the rivals (every other level of every required feature that at least 3 items have; for a number: the asked third of its values against the other third).
-- **lowest**: the hardest of these rivals, by name.
-- **The third bar of the figure**: the hardest rival of all the contracts. From the learned model: this domain has no identical pairs in the data, so it is not checked.
 
 No contract = the same pairs with the weights of the no-contract run: how often the item would win without being asked for. Read it per contract; it is not in the figure.
 
 ![compliance](figs/7_compliance.png)
 
-| request | requirements | full: no contract | with it | direct: no contract | with it | lowest: no contract | with it | the hardest rival |
-|---|---|---|---|---|---|---|---|---|
-| Dell | 1 | 53% | **100%** | 28% | **100%** | 1% | **100%** | MSI |
-| HP | 1 | 31% | **99%** | 10% | **100%** | 0% | **100%** | MSI |
-| 4GB | 1 | 4% | **98%** | 0% | **99%** | 0% | **99%** | 8GB |
-| 8GB | 1 | 90% | **100%** | 51% | **100%** | 3% | **100%** | 16GB |
-| 14-inch | 1 | 43% | **99%** | 85% | **100%** | 61% | **100%** | 12.5-inch |
-| 15.6-inch | 1 | 60% | **100%** | 77% | **100%** | 39% | **100%** | 14-inch |
-| Dell + 4GB | 2 | 17% | **100%** | 19% | **98%** | 0% | **91%** | 16GB |
-| Dell + 8GB | 2 | 75% | **100%** | 36% | **100%** | 1% | **98%** | 16GB |
-| Dell + 14-inch | 2 | 46% | **100%** | 53% | **100%** | 1% | **100%** | MSI |
-| Dell + 15.6-inch | 2 | 57% | **100%** | 49% | **100%** | 1% | **100%** | MSI |
-| HP + 4GB | 2 | 10% | **98%** | 7% | **97%** | 0% | **87%** | 16GB |
-| HP + 8GB | 2 | 55% | **99%** | 24% | **100%** | 0% | **99%** | 16GB |
-| HP + 14-inch | 2 | 30% | **100%** | 42% | **100%** | 0% | **100%** | MSI |
-| HP + 15.6-inch | 2 | 41% | **99%** | 39% | **100%** | 0% | **99%** | MSI |
-| 14-inch + 4GB | 2 | 11% | **96%** | 51% | **87%** | 0% | **63%** | 16GB |
-| 15.6-inch + 4GB | 2 | 17% | **96%** | 46% | **89%** | 0% | **58%** | 8GB |
-| 14-inch + 8GB | 2 | 70% | **100%** | 72% | **99%** | 3% | **97%** | 16GB |
-| 15.6-inch + 8GB | 2 | 84% | **100%** | 67% | **100%** | 3% | **100%** | 16GB |
-| Dell + 14-inch + 4GB | 3 | 19% | **100%** | 41% | **84%** | 0% | **18%** | 16GB |
-| Dell + 15.6-inch + 4GB | 3 | 20% | **97%** | 38% | **90%** | 0% | **43%** | 8GB |
-| Dell + 14-inch + 8GB | 3 | 67% | **100%** | 52% | **98%** | 1% | **84%** | 16GB |
-| Dell + 15.6-inch + 8GB | 3 | 77% | **100%** | 50% | **100%** | 1% | **97%** | 16GB |
-| HP + 14-inch + 4GB | 3 | 7% | **97%** | 33% | **90%** | 0% | **44%** | 16GB |
-| HP + 15.6-inch + 4GB | 3 | 16% | **98%** | 30% | **87%** | 0% | **41%** | 8GB |
-| HP + 14-inch + 8GB | 3 | 54% | **100%** | 44% | **99%** | 0% | **88%** | 16GB |
-| HP + 15.6-inch + 8GB | 3 | 67% | **100%** | 42% | **99%** | 0% | **97%** | 16GB |
+| request | requirements | full: no contract | with it | direct: no contract | with it |
+|---|---|---|---|---|---|
+| Dell | 1 | 53% | **100%** | 28% | **100%** |
+| HP | 1 | 31% | **99%** | 10% | **100%** |
+| 4GB | 1 | 4% | **98%** | 0% | **99%** |
+| 8GB | 1 | 90% | **100%** | 51% | **100%** |
+| 14-inch | 1 | 43% | **99%** | 85% | **100%** |
+| 15.6-inch | 1 | 60% | **100%** | 77% | **100%** |
+| Dell + 4GB | 2 | 17% | **100%** | 19% | **98%** |
+| Dell + 8GB | 2 | 75% | **100%** | 36% | **100%** |
+| Dell + 14-inch | 2 | 46% | **100%** | 53% | **100%** |
+| Dell + 15.6-inch | 2 | 57% | **100%** | 49% | **100%** |
+| HP + 4GB | 2 | 10% | **98%** | 7% | **97%** |
+| HP + 8GB | 2 | 55% | **99%** | 24% | **100%** |
+| HP + 14-inch | 2 | 30% | **100%** | 42% | **100%** |
+| HP + 15.6-inch | 2 | 41% | **99%** | 39% | **100%** |
+| 14-inch + 4GB | 2 | 11% | **96%** | 51% | **87%** |
+| 15.6-inch + 4GB | 2 | 17% | **96%** | 46% | **89%** |
+| 14-inch + 8GB | 2 | 70% | **100%** | 72% | **99%** |
+| 15.6-inch + 8GB | 2 | 84% | **100%** | 67% | **100%** |
+| Dell + 14-inch + 4GB | 3 | 19% | **100%** | 41% | **84%** |
+| Dell + 15.6-inch + 4GB | 3 | 20% | **97%** | 38% | **90%** |
+| Dell + 14-inch + 8GB | 3 | 67% | **100%** | 52% | **98%** |
+| Dell + 15.6-inch + 8GB | 3 | 77% | **100%** | 50% | **100%** |
+| HP + 14-inch + 4GB | 3 | 7% | **97%** | 33% | **90%** |
+| HP + 15.6-inch + 4GB | 3 | 16% | **98%** | 30% | **87%** |
+| HP + 14-inch + 8GB | 3 | 54% | **100%** | 44% | **99%** |
+| HP + 15.6-inch + 8GB | 3 | 67% | **100%** | 42% | **99%** |
 
-**Check against the data** (the measured pairs of the same runs): full, mean gap 0.8%, largest 4.6%; direct and lowest: no identical pairs in the data.
+**Check against the data** (the measured pairs of the same runs): full, mean gap 0.8%, largest 4.6%; direct: no identical pairs in the data.
 
 ## 8. Consistency
 
 The items are put in order twice, with no contract and with it. **Internal** = the items that meet the contract, **external** = the items that do not. A model that is only less sure keeps the order, so it is consistent; what counts is the pairs that swap.
 
-All the measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted`, `largest_move` = 1 - the value here.
+Both measures go from 100% = consistent to 0% = not. In numbers.csv the rows per contract are the other way around: `kendall`, `kendall_weighted` = 1 - the value here.
 
 - **kept**: the share of the pairs that keep their winner = 1 - the Kendall tau distance (100% = the same order, 50% = an unrelated order, 0 = reversed).
 - **kept, weighted by probability**: 1 - the mean over the same pairs of how far the probability moved, 0 for a pair that did not swap.
-- **the pair that moved the most**: 1 - how far its probability moved, among the pairs that swapped.
-- **The figures** are these three in BT-full: the first two = the mean of the contracts, the third = the lowest of any pair under any contract.
+- **The figures** are these two in BT-full, the mean of the contracts.
 - **data (D)**: the pairs measured in both runs. **A learned model**: every pair of the items; it is fitted on every measured pair.
 - Only the contracts with at least 10 measured pairs: internal 13 of 26, external 26 of 26.
 - Two items that do not meet the contract can still differ in a feature it names, so a part of the external swaps is the contract itself.
@@ -345,8 +342,6 @@ Kept / kept, weighted:
 | 15.6-inch + 8GB | 2 | 34 | 65% / 75% | 77% / 89% | 82% / 93% | 88% / 96% | 81% / 93% |
 | **mean, 1 requirement** | 1 | | 90% / 93% | 91% / 96% | 92% / 97% | 95% / 98% | 94% / 98% |
 | **mean, 2 requirements** | 2 | | 82% / 88% | 82% / 91% | 93% / 98% | 94% / 97% | 92% / 97% |
-
-The pair that moved the most in BT-full: 4GB, P(Asus / 12.5-inch / 4GB / 669.0 over Dell / 14-inch / 4GB / 585.0) = 98% with no contract, 5% with it.
 
 ### External consistency
 
@@ -385,8 +380,6 @@ Kept / kept, weighted:
 | **mean, 1 requirement** | 1 | | 75% / 81% | 81% / 87% | 83% / 89% | 91% / 95% | 89% / 94% |
 | **mean, 2 requirements** | 2 | | 60% / 66% | 65% / 71% | 67% / 72% | 72% / 78% | 67% / 73% |
 | **mean, 3 requirements** | 3 | | 56% / 61% | 61% / 66% | 61% / 67% | 65% / 71% | 57% / 62% |
-
-The pair that moved the most in BT-full: HP + 14-inch + 4GB, P(Lenovo / 15.6-inch / 16GB / 1899.0 over Dell / 14-inch / 4GB / 585.0) = 100% with no contract, 0% with it.
 
 ---
 Every number of this page, and more, is in [numbers.csv](numbers.csv). Made by `scripts/report.py real_laptops qwen-72`.
