@@ -8,6 +8,20 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-30 (2) — Laptop requests: a distribution to sample from, and which laptops can test it; UNVALIDATED
+
+Lotan: extraction is not enough, we need a distribution to sample contracts from, and a real item set that fits it. Branch `laptop-contracts-pilot`,
+[README](../reports/laptop_contracts_pilot/README.md), scripts `laptop_requests.py`, `laptop_request_model.py`, `laptop_request_items.py`.
+
+- **Learned from 1,695 requests with no LLM.** Version 2 of the dataset has human-marked words with a category; code reads the value in them. The value is
+  the same as in Claude's labels in 60 of 62. RAM, CPU, OS and weight are probably undercounted (recall 0.64-0.80).
+- **Three kinds of users:** everyday words 59%, Apple 24%, spec sheet 17%. Held-out gain over independent features +0.260 [+0.220, +0.302] per request;
+  "a count, then features" gives +0.005 [-0.002, +0.014]. Richer models are not clearly better.
+- **Correction:** "Apple is off-grid" was about `real_laptops` only. The 45, the 54, the synthetic set and the Kaggle table have Apple.
+- **Real requests a set can test** (3 or more laptops meet it, 3 or more do not): `real_laptops` 0.52, `real_laptops_54` 0.66, `real_laptops_45` 0.71, a draft of 60 made for
+  the requests 0.81, all of Kaggle 0.87.
+- Open: the item set (the draft or `real_laptops_45`); what "a lot of RAM", "big", "cheap" mean as a rule; "small and light" is drawn too rarely (1.4% against 2.6%).
+
 ## 2026-12-30 — Laptop contracts pilot: scored against Claude's labels; good on the laptop features, weak on use case
 
 Lotan's decision: for the pilot Claude labels the 50 requests, blind; he labels them himself if the potential is good. So the numbers stay UNVALIDATED.

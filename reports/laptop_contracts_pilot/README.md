@@ -64,7 +64,7 @@ Shares of the conditions on the feature; a row adds up to 1.
 | CPU | 52 | 0.13 | 0.02 | 0.15 | 0 | 0.69 |
 | all five | 309 | 0.23 | 0.07 | 0.20 | 0.03 | 0.48 |
 
-- **Apple is half of the brand conditions (37 of 75), and `real_laptops` has no Apple.** Other brands off-grid: Microsoft 4, Samsung 2, Google 1, Panasonic 1.
+- **Apple is half of the brand conditions (37 of 75), and `real_laptops` has no Apple** (our other laptop sets do, see below). Other brands off-grid: Microsoft 4, Samsung 2, Google 1, Panasonic 1.
 - The levels that are used: 15.6-inch (12), 14-inch and 17.3-inch (6 each), 16GB (8), 8GB (5), Core i7 (7), Dell (7). "SSD" with no size is 10 of 56 storage conditions.
 - Nobody of the 200 asked for MSI, 10.1, 12.5 or 18.4 inch, 2 or 12GB, or Core i3, M, Celeron, Pentium or Atom.
 - These counts are small: the interval of a single level is about 0.05 to 0.10 to each side.
@@ -113,6 +113,56 @@ to go on, not a validation. The table is in the next section. The other check, a
 | use case | 0.71 [0.58, 0.83] | 0.62 [0.49, 0.74] | weak (kappa 0.51); partly another definition: version 2 keeps travel apart |
 
 At the speed of this job all 1,754 would take about 17 hours.
+
+## The distribution, and a sampler (2026-12-30)
+
+**We can draw contracts now: `sample(n)` in `scripts/laptop_request_model.py`.** It is learned from 1,695 requests, not from the 200, and without an LLM:
+version 2 of the dataset has the words of every condition marked by a human, with a category. Code reads the value in the marked words
+(`scripts/laptop_requests.py`). Ten features, all of them columns of the Kaggle laptop table. Status: UNVALIDATED (the reader is checked against Claude's labels and qwen-72 only).
+
+**The reader.** Against Claude's labels (49 of the 50 are in version 2): precision 1.00 on nine features and 0.93 on storage; the value is the same in 60 of 62.
+Recall 0.88 to 1.00 for brand, screen, storage, price, GPU, touch; lower for RAM (0.79), weight (0.80), CPU (0.69), OS (0.64): mostly words that the human
+annotators did not mark, so **the shares of these four are probably too low**. Table: `requests_check.csv`.
+
+**The model: three kinds of users.** A kind is drawn first, then each feature on its own. Held-out fit, 10 folds, gain per request over independent features:
+
+| model | gain [95% CI] |
+|---|---|
+| draw a count, then features (the pilot's first idea) | +0.005 [-0.002, +0.014] |
+| **three kinds of users** | **+0.260 [+0.220, +0.302]** |
+| six kinds | +0.270 [+0.226, +0.313] |
+| all pairs of features (log-linear, the best of four) | +0.274 [+0.234, +0.316] |
+
+The richer models are not clearly better than three kinds (+0.015 [-0.006, +0.035] for the best), so the simple one is used.
+
+| kind of user | share | asks for |
+|---|---|---|
+| everyday words | 59% | light (30%), "a lot of" RAM / storage, "fast" (12 to 15% each), cheap (13%) |
+| Apple | 24% | Apple (71%), little else |
+| spec sheet | 17% | named storage (55%), RAM in GB (47%), a named CPU (37%), inches (36%), GPU (28%) |
+
+**The fit.** Conditions per request 1.91 in both; the largest gap over the 45 pairs of features is 0.015. Weak spot: "small and light" is 2.6% of the real
+requests and 1.4% of the drawn ones. Values inside a kind are drawn apart; only RAM + CPU hints at a link (0.34, p = 0.014, one of six tests, 55 requests).
+37% of the drawn contracts are in no real request, which is what a model gives over drawing real requests. 10% ask nothing (none of the ten features).
+
+## Which laptops can test these requests
+
+A set can test a request when at least 3 of its laptops meet all of it and at least 3 do not. Scored on the real requests; 87% of them have a condition that can be checked.
+
+| set | can test | requests for Apple only | Apple laptops |
+|---|---|---|---|
+| `real_laptops` (60) | 0.52 | 0.00 | 0 |
+| `real_laptops_54` | 0.66 | 0.62 | 6 |
+| `real_laptops_45` | 0.71 | 0.72 | 9 |
+| **draft made for the requests (60)** | **0.81** | 0.79 | 7 |
+| all 1,303 laptops of the Kaggle table | 0.87 | 0.81 | 21 |
+
+- **"Apple is off-grid" above is a fact about `real_laptops` only.** `synthetic_laptops`, `real_laptops_45`, `real_laptops_54` and the Kaggle table have Apple.
+- The draft (`draft_items_60.csv`) is chosen on drawn contracts; every brand, screen size and RAM size is on 3 laptops or more. Not frozen, not in `data/`.
+- Every set is judged on the full Kaggle row. A set that shows fewer columns (45, 54) can test less than the table says.
+- **First rules, not decisions** (`meets` in `scripts/laptop_request_items.py`): big = 15 inch or more, small = under 14, a lot of RAM = 16GB or more, a lot of storage =
+  500GB or more, fast = i7, light = 1.5 kg or less, cheap or any budget = 700 euro or less. "Decent" and "enough" ask nothing that can be checked.
+- The table is from 2017-2018: no 16-inch, no i9, no cheap Apple.
 
 ## Scored against Claude's labels of the 50 requests
 
