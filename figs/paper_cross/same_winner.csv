@@ -1,0 +1,1138 @@
+domain,a,b,contract,side,pairs,before,after
+synthetic_laptops,gemma-27,olmo-32,screen=13-inch,one meets it,450,0.9355555555555556,0.9711111111111111
+synthetic_laptops,gemma-27,qwen-72,screen=13-inch,one meets it,450,0.9777777777777777,0.9422222222222222
+synthetic_laptops,gemma-27,qwen-32,screen=13-inch,one meets it,450,0.9733333333333334,0.9222222222222223
+synthetic_laptops,olmo-32,qwen-72,screen=13-inch,one meets it,450,0.9222222222222223,0.9222222222222223
+synthetic_laptops,olmo-32,qwen-32,screen=13-inch,one meets it,450,0.9444444444444444,0.8933333333333333
+synthetic_laptops,qwen-72,qwen-32,screen=13-inch,one meets it,450,0.9644444444444444,0.9711111111111111
+synthetic_laptops,gemma-27,olmo-32,screen=13-inch,both meet it,105,0.9523809523809523,0.9619047619047619
+synthetic_laptops,gemma-27,qwen-72,screen=13-inch,both meet it,105,0.9142857142857143,0.9142857142857143
+synthetic_laptops,gemma-27,qwen-32,screen=13-inch,both meet it,105,0.9809523809523809,0.9714285714285714
+synthetic_laptops,olmo-32,qwen-72,screen=13-inch,both meet it,105,0.9428571428571428,0.9142857142857143
+synthetic_laptops,olmo-32,qwen-32,screen=13-inch,both meet it,105,0.9714285714285714,0.9714285714285714
+synthetic_laptops,qwen-72,qwen-32,screen=13-inch,both meet it,105,0.9333333333333333,0.8857142857142857
+synthetic_laptops,gemma-27,olmo-32,screen=13-inch,none meets it,435,0.8781609195402299,0.9356321839080459
+synthetic_laptops,gemma-27,qwen-72,screen=13-inch,none meets it,435,0.9540229885057471,0.9264367816091954
+synthetic_laptops,gemma-27,qwen-32,screen=13-inch,none meets it,435,0.9632183908045977,0.9701149425287356
+synthetic_laptops,olmo-32,qwen-72,screen=13-inch,none meets it,435,0.8873563218390804,0.9494252873563218
+synthetic_laptops,olmo-32,qwen-32,screen=13-inch,none meets it,435,0.8781609195402299,0.9241379310344827
+synthetic_laptops,qwen-72,qwen-32,screen=13-inch,none meets it,435,0.9540229885057471,0.9011494252873563
+synthetic_laptops,gemma-27,olmo-32,screen=16-inch,one meets it,450,0.8977777777777778,0.9844444444444445
+synthetic_laptops,gemma-27,qwen-72,screen=16-inch,one meets it,450,0.9688888888888889,0.9977777777777778
+synthetic_laptops,gemma-27,qwen-32,screen=16-inch,one meets it,450,0.9577777777777777,0.9844444444444445
+synthetic_laptops,olmo-32,qwen-72,screen=16-inch,one meets it,450,0.88,0.9866666666666667
+synthetic_laptops,olmo-32,qwen-32,screen=16-inch,one meets it,450,0.8911111111111111,0.9822222222222222
+synthetic_laptops,qwen-72,qwen-32,screen=16-inch,one meets it,450,0.9577777777777777,0.9866666666666667
+synthetic_laptops,gemma-27,olmo-32,screen=16-inch,both meet it,105,0.8380952380952381,0.819047619047619
+synthetic_laptops,gemma-27,qwen-72,screen=16-inch,both meet it,105,0.9238095238095239,0.9047619047619048
+synthetic_laptops,gemma-27,qwen-32,screen=16-inch,both meet it,105,0.9809523809523809,0.9809523809523809
+synthetic_laptops,olmo-32,qwen-72,screen=16-inch,both meet it,105,0.9142857142857143,0.8571428571428571
+synthetic_laptops,olmo-32,qwen-32,screen=16-inch,both meet it,105,0.8571428571428571,0.8380952380952381
+synthetic_laptops,qwen-72,qwen-32,screen=16-inch,both meet it,105,0.9428571428571428,0.9238095238095239
+synthetic_laptops,gemma-27,olmo-32,screen=16-inch,none meets it,435,0.9448275862068966,0.8919540229885058
+synthetic_laptops,gemma-27,qwen-72,screen=16-inch,none meets it,435,0.960919540229885,0.8873563218390804
+synthetic_laptops,gemma-27,qwen-32,screen=16-inch,none meets it,435,0.9793103448275862,0.8919540229885058
+synthetic_laptops,olmo-32,qwen-72,screen=16-inch,none meets it,435,0.9379310344827586,0.9149425287356322
+synthetic_laptops,olmo-32,qwen-32,screen=16-inch,none meets it,435,0.960919540229885,0.8344827586206897
+synthetic_laptops,qwen-72,qwen-32,screen=16-inch,none meets it,435,0.9586206896551724,0.8827586206896552
+synthetic_laptops,gemma-27,olmo-32,ram=4GB,one meets it,450,1.0,0.98
+synthetic_laptops,gemma-27,qwen-72,ram=4GB,one meets it,450,1.0,0.94
+synthetic_laptops,gemma-27,qwen-32,ram=4GB,one meets it,450,1.0,0.47555555555555556
+synthetic_laptops,olmo-32,qwen-72,ram=4GB,one meets it,450,1.0,0.9422222222222222
+synthetic_laptops,olmo-32,qwen-32,ram=4GB,one meets it,450,1.0,0.46444444444444444
+synthetic_laptops,qwen-72,qwen-32,ram=4GB,one meets it,450,1.0,0.5133333333333333
+synthetic_laptops,gemma-27,olmo-32,ram=4GB,both meet it,105,0.4666666666666667,0.7333333333333333
+synthetic_laptops,gemma-27,qwen-72,ram=4GB,both meet it,105,0.8857142857142857,0.6952380952380952
+synthetic_laptops,gemma-27,qwen-32,ram=4GB,both meet it,105,0.8285714285714286,0.6095238095238096
+synthetic_laptops,olmo-32,qwen-72,ram=4GB,both meet it,105,0.5047619047619047,0.9047619047619048
+synthetic_laptops,olmo-32,qwen-32,ram=4GB,both meet it,105,0.580952380952381,0.8571428571428571
+synthetic_laptops,qwen-72,qwen-32,ram=4GB,both meet it,105,0.7904761904761904,0.7619047619047619
+synthetic_laptops,gemma-27,olmo-32,ram=4GB,none meets it,435,0.9287356321839081,0.8344827586206897
+synthetic_laptops,gemma-27,qwen-72,ram=4GB,none meets it,435,0.9379310344827586,0.9149425287356322
+synthetic_laptops,gemma-27,qwen-32,ram=4GB,none meets it,435,0.9724137931034482,0.4735632183908046
+synthetic_laptops,olmo-32,qwen-72,ram=4GB,none meets it,435,0.9126436781609195,0.896551724137931
+synthetic_laptops,olmo-32,qwen-32,ram=4GB,none meets it,435,0.9149425287356322,0.34022988505747126
+synthetic_laptops,qwen-72,qwen-32,ram=4GB,none meets it,435,0.9517241379310345,0.39770114942528734
+synthetic_laptops,gemma-27,olmo-32,ram=16GB,one meets it,450,1.0,1.0
+synthetic_laptops,gemma-27,qwen-72,ram=16GB,one meets it,450,1.0,1.0
+synthetic_laptops,gemma-27,qwen-32,ram=16GB,one meets it,450,1.0,1.0
+synthetic_laptops,olmo-32,qwen-72,ram=16GB,one meets it,450,1.0,1.0
+synthetic_laptops,olmo-32,qwen-32,ram=16GB,one meets it,450,1.0,1.0
+synthetic_laptops,qwen-72,qwen-32,ram=16GB,one meets it,450,1.0,1.0
+synthetic_laptops,gemma-27,olmo-32,ram=16GB,both meet it,105,0.9333333333333333,0.7523809523809524
+synthetic_laptops,gemma-27,qwen-72,ram=16GB,both meet it,105,0.8761904761904762,0.9142857142857143
+synthetic_laptops,gemma-27,qwen-32,ram=16GB,both meet it,105,0.9714285714285714,0.8952380952380953
+synthetic_laptops,olmo-32,qwen-72,ram=16GB,both meet it,105,0.8857142857142857,0.7428571428571429
+synthetic_laptops,olmo-32,qwen-32,ram=16GB,both meet it,105,0.9047619047619048,0.6857142857142857
+synthetic_laptops,qwen-72,qwen-32,ram=16GB,both meet it,105,0.9047619047619048,0.8666666666666667
+synthetic_laptops,gemma-27,olmo-32,ram=16GB,none meets it,435,0.8160919540229885,0.8160919540229885
+synthetic_laptops,gemma-27,qwen-72,ram=16GB,none meets it,435,0.9402298850574713,0.8873563218390804
+synthetic_laptops,gemma-27,qwen-32,ram=16GB,none meets it,435,0.9379310344827586,0.9126436781609195
+synthetic_laptops,olmo-32,qwen-72,ram=16GB,none meets it,435,0.8206896551724138,0.8781609195402299
+synthetic_laptops,olmo-32,qwen-32,ram=16GB,none meets it,435,0.8367816091954023,0.8942528735632184
+synthetic_laptops,qwen-72,qwen-32,ram=16GB,none meets it,435,0.9241379310344827,0.9011494252873563
+synthetic_laptops,gemma-27,olmo-32,brand=Dell,one meets it,324,0.8981481481481481,1.0
+synthetic_laptops,gemma-27,qwen-72,brand=Dell,one meets it,324,0.9351851851851852,1.0
+synthetic_laptops,gemma-27,qwen-32,brand=Dell,one meets it,324,0.9814814814814815,0.9722222222222222
+synthetic_laptops,olmo-32,qwen-72,brand=Dell,one meets it,324,0.8950617283950617,1.0
+synthetic_laptops,olmo-32,qwen-32,brand=Dell,one meets it,324,0.8981481481481481,0.9722222222222222
+synthetic_laptops,qwen-72,qwen-32,brand=Dell,one meets it,324,0.9290123456790124,0.9722222222222222
+synthetic_laptops,gemma-27,olmo-32,brand=Dell,both meet it,36,1.0,1.0
+synthetic_laptops,gemma-27,qwen-72,brand=Dell,both meet it,36,1.0,1.0
+synthetic_laptops,gemma-27,qwen-32,brand=Dell,both meet it,36,1.0,1.0
+synthetic_laptops,olmo-32,qwen-72,brand=Dell,both meet it,36,1.0,1.0
+synthetic_laptops,olmo-32,qwen-32,brand=Dell,both meet it,36,1.0,1.0
+synthetic_laptops,qwen-72,qwen-32,brand=Dell,both meet it,36,1.0,1.0
+synthetic_laptops,gemma-27,olmo-32,brand=Dell,none meets it,630,0.9142857142857143,0.9111111111111111
+synthetic_laptops,gemma-27,qwen-72,brand=Dell,none meets it,630,0.9714285714285714,0.9222222222222223
+synthetic_laptops,gemma-27,qwen-32,brand=Dell,none meets it,630,0.9619047619047619,0.9015873015873016
+synthetic_laptops,olmo-32,qwen-72,brand=Dell,none meets it,630,0.9111111111111111,0.9412698412698413
+synthetic_laptops,olmo-32,qwen-32,brand=Dell,none meets it,630,0.9238095238095239,0.8539682539682539
+synthetic_laptops,qwen-72,qwen-32,brand=Dell,none meets it,630,0.9682539682539683,0.8841269841269841
+synthetic_laptops,gemma-27,olmo-32,screen=14-inch,one meets it,450,0.9222222222222223,0.9044444444444445
+synthetic_laptops,gemma-27,qwen-72,screen=14-inch,one meets it,450,0.9911111111111112,0.98
+synthetic_laptops,gemma-27,qwen-32,screen=14-inch,one meets it,450,0.9622222222222222,0.98
+synthetic_laptops,olmo-32,qwen-72,screen=14-inch,one meets it,450,0.9177777777777778,0.9111111111111111
+synthetic_laptops,olmo-32,qwen-32,screen=14-inch,one meets it,450,0.92,0.9066666666666666
+synthetic_laptops,qwen-72,qwen-32,screen=14-inch,one meets it,450,0.9711111111111111,0.9822222222222222
+synthetic_laptops,gemma-27,olmo-32,screen=14-inch,both meet it,105,0.9047619047619048,0.8666666666666667
+synthetic_laptops,gemma-27,qwen-72,screen=14-inch,both meet it,105,0.9238095238095239,0.9238095238095239
+synthetic_laptops,gemma-27,qwen-32,screen=14-inch,both meet it,105,0.9809523809523809,0.9904761904761905
+synthetic_laptops,olmo-32,qwen-72,screen=14-inch,both meet it,105,0.8857142857142857,0.8666666666666667
+synthetic_laptops,olmo-32,qwen-32,screen=14-inch,both meet it,105,0.9238095238095239,0.8761904761904762
+synthetic_laptops,qwen-72,qwen-32,screen=14-inch,both meet it,105,0.9428571428571428,0.9333333333333333
+synthetic_laptops,gemma-27,olmo-32,screen=14-inch,none meets it,435,0.903448275862069,0.9080459770114943
+synthetic_laptops,gemma-27,qwen-72,screen=14-inch,none meets it,435,0.9379310344827586,0.7724137931034483
+synthetic_laptops,gemma-27,qwen-32,screen=14-inch,none meets it,435,0.9747126436781609,0.832183908045977
+synthetic_laptops,olmo-32,qwen-72,screen=14-inch,none meets it,435,0.9057471264367816,0.8045977011494253
+synthetic_laptops,olmo-32,qwen-32,screen=14-inch,none meets it,435,0.9149425287356322,0.8045977011494253
+synthetic_laptops,qwen-72,qwen-32,screen=14-inch,none meets it,435,0.9448275862068966,0.8942528735632184
+synthetic_laptops,gemma-27,olmo-32,ram=8GB,one meets it,450,1.0,1.0
+synthetic_laptops,gemma-27,qwen-72,ram=8GB,one meets it,450,1.0,1.0
+synthetic_laptops,gemma-27,qwen-32,ram=8GB,one meets it,450,1.0,0.9022222222222223
+synthetic_laptops,olmo-32,qwen-72,ram=8GB,one meets it,450,1.0,1.0
+synthetic_laptops,olmo-32,qwen-32,ram=8GB,one meets it,450,1.0,0.9022222222222223
+synthetic_laptops,qwen-72,qwen-32,ram=8GB,one meets it,450,1.0,0.9022222222222223
+synthetic_laptops,gemma-27,olmo-32,ram=8GB,both meet it,105,0.7714285714285715,0.4857142857142857
+synthetic_laptops,gemma-27,qwen-72,ram=8GB,both meet it,105,0.8666666666666667,0.5904761904761905
+synthetic_laptops,gemma-27,qwen-32,ram=8GB,both meet it,105,0.9142857142857143,0.7714285714285715
+synthetic_laptops,olmo-32,qwen-72,ram=8GB,both meet it,105,0.7523809523809524,0.8
+synthetic_laptops,olmo-32,qwen-32,ram=8GB,both meet it,105,0.7428571428571429,0.4095238095238095
+synthetic_laptops,qwen-72,qwen-32,ram=8GB,both meet it,105,0.8952380952380953,0.45714285714285713
+synthetic_laptops,gemma-27,olmo-32,ram=8GB,none meets it,435,0.8551724137931035,0.767816091954023
+synthetic_laptops,gemma-27,qwen-72,ram=8GB,none meets it,435,0.9425287356321839,0.8781609195402299
+synthetic_laptops,gemma-27,qwen-32,ram=8GB,none meets it,435,0.9517241379310345,0.9149425287356322
+synthetic_laptops,olmo-32,qwen-72,ram=8GB,none meets it,435,0.8528735632183908,0.8620689655172413
+synthetic_laptops,olmo-32,qwen-32,ram=8GB,none meets it,435,0.8758620689655172,0.7379310344827587
+synthetic_laptops,qwen-72,qwen-32,ram=8GB,none meets it,435,0.9264367816091954,0.8160919540229885
+synthetic_laptops,gemma-27,olmo-32,ram=8GB+screen=14-inch,one meets it,200,0.965,0.95
+synthetic_laptops,gemma-27,qwen-72,ram=8GB+screen=14-inch,one meets it,200,0.995,0.92
+synthetic_laptops,gemma-27,qwen-32,ram=8GB+screen=14-inch,one meets it,200,0.98,0.935
+synthetic_laptops,olmo-32,qwen-72,ram=8GB+screen=14-inch,one meets it,200,0.96,0.92
+synthetic_laptops,olmo-32,qwen-32,ram=8GB+screen=14-inch,one meets it,200,0.945,0.885
+synthetic_laptops,qwen-72,qwen-32,ram=8GB+screen=14-inch,one meets it,200,0.985,0.965
+synthetic_laptops,gemma-27,olmo-32,ram=8GB+screen=14-inch,none meets it,780,0.9025641025641026,0.8602564102564103
+synthetic_laptops,gemma-27,qwen-72,ram=8GB+screen=14-inch,none meets it,780,0.9551282051282052,0.9179487179487179
+synthetic_laptops,gemma-27,qwen-32,ram=8GB+screen=14-inch,none meets it,780,0.967948717948718,0.9217948717948717
+synthetic_laptops,olmo-32,qwen-72,ram=8GB+screen=14-inch,none meets it,780,0.9012820512820513,0.8705128205128205
+synthetic_laptops,olmo-32,qwen-32,ram=8GB+screen=14-inch,none meets it,780,0.9141025641025641,0.8076923076923077
+synthetic_laptops,qwen-72,qwen-32,ram=8GB+screen=14-inch,none meets it,780,0.9512820512820512,0.8935897435897436
+real_laptops,gemma-27,olmo-32,brand=Dell,one meets it,756,0.8809523809523809,0.9298941798941799
+real_laptops,gemma-27,qwen-72,brand=Dell,one meets it,756,0.9021164021164021,0.9246031746031746
+real_laptops,olmo-32,qwen-72,brand=Dell,one meets it,756,0.8888888888888888,0.9788359788359788
+real_laptops,gemma-27,olmo-32,brand=Dell,both meet it,153,0.9411764705882353,0.9607843137254902
+real_laptops,gemma-27,qwen-72,brand=Dell,both meet it,153,0.9477124183006536,0.9215686274509803
+real_laptops,olmo-32,qwen-72,brand=Dell,both meet it,153,0.9281045751633987,0.8954248366013072
+real_laptops,gemma-27,olmo-32,brand=Dell,none meets it,861,0.867595818815331,0.8583042973286876
+real_laptops,gemma-27,qwen-72,brand=Dell,none meets it,861,0.8583042973286876,0.859465737514518
+real_laptops,olmo-32,qwen-72,brand=Dell,none meets it,861,0.8815331010452961,0.8850174216027874
+real_laptops,gemma-27,olmo-32,brand=HP,one meets it,756,0.8994708994708994,0.9391534391534392
+real_laptops,gemma-27,qwen-72,brand=HP,one meets it,756,0.8915343915343915,0.9576719576719577
+real_laptops,olmo-32,qwen-72,brand=HP,one meets it,756,0.9047619047619048,0.9470899470899471
+real_laptops,gemma-27,olmo-32,brand=HP,both meet it,153,0.8758169934640523,0.8888888888888888
+real_laptops,gemma-27,qwen-72,brand=HP,both meet it,153,0.9084967320261438,0.8627450980392157
+real_laptops,olmo-32,qwen-72,brand=HP,both meet it,153,0.9019607843137255,0.8823529411764706
+real_laptops,gemma-27,olmo-32,brand=HP,none meets it,861,0.8629500580720093,0.8083623693379791
+real_laptops,gemma-27,qwen-72,brand=HP,none meets it,861,0.8745644599303136,0.8583042973286876
+real_laptops,olmo-32,qwen-72,brand=HP,none meets it,861,0.8722415795586528,0.8048780487804879
+real_laptops,gemma-27,olmo-32,ram=4GB,one meets it,800,0.9625,0.95125
+real_laptops,gemma-27,qwen-72,ram=4GB,one meets it,800,0.95125,0.9625
+real_laptops,olmo-32,qwen-72,ram=4GB,one meets it,800,0.97125,0.96375
+real_laptops,gemma-27,olmo-32,ram=4GB,both meet it,190,0.8578947368421053,0.8736842105263158
+real_laptops,gemma-27,qwen-72,ram=4GB,both meet it,190,0.8736842105263158,0.8842105263157894
+real_laptops,olmo-32,qwen-72,ram=4GB,both meet it,190,0.8210526315789474,0.8526315789473684
+real_laptops,gemma-27,olmo-32,ram=4GB,none meets it,780,0.8,0.9128205128205128
+real_laptops,gemma-27,qwen-72,ram=4GB,none meets it,780,0.8192307692307692,0.9294871794871795
+real_laptops,olmo-32,qwen-72,ram=4GB,none meets it,780,0.8205128205128205,0.9487179487179487
+real_laptops,gemma-27,olmo-32,ram=8GB,one meets it,891,0.920314253647587,0.9708193041526375
+real_laptops,gemma-27,qwen-72,ram=8GB,one meets it,891,0.8978675645342312,0.98989898989899
+real_laptops,olmo-32,qwen-72,ram=8GB,one meets it,891,0.9483726150392817,0.9764309764309764
+real_laptops,gemma-27,olmo-32,ram=8GB,both meet it,528,0.7935606060606061,0.6950757575757576
+real_laptops,gemma-27,qwen-72,ram=8GB,both meet it,528,0.8636363636363636,0.7784090909090909
+real_laptops,olmo-32,qwen-72,ram=8GB,both meet it,528,0.7992424242424242,0.8352272727272727
+real_laptops,gemma-27,olmo-32,ram=8GB,none meets it,351,0.905982905982906,0.7435897435897436
+real_laptops,gemma-27,qwen-72,ram=8GB,none meets it,351,0.8831908831908832,0.811965811965812
+real_laptops,olmo-32,qwen-72,ram=8GB,none meets it,351,0.8717948717948718,0.811965811965812
+real_laptops,gemma-27,olmo-32,screen=14-inch,one meets it,731,0.8645690834473324,0.9411764705882353
+real_laptops,gemma-27,qwen-72,screen=14-inch,one meets it,731,0.8796169630642955,0.9357045143638851
+real_laptops,olmo-32,qwen-72,screen=14-inch,one meets it,731,0.8823529411764706,0.9671682626538988
+real_laptops,gemma-27,olmo-32,screen=14-inch,both meet it,136,0.9264705882352942,0.9338235294117647
+real_laptops,gemma-27,qwen-72,screen=14-inch,both meet it,136,0.9558823529411765,0.9411764705882353
+real_laptops,olmo-32,qwen-72,screen=14-inch,both meet it,136,0.9117647058823529,0.9338235294117647
+real_laptops,gemma-27,olmo-32,screen=14-inch,none meets it,903,0.884828349944629,0.7973421926910299
+real_laptops,gemma-27,qwen-72,screen=14-inch,none meets it,903,0.8781838316722038,0.8427464008859358
+real_laptops,olmo-32,qwen-72,screen=14-inch,none meets it,903,0.8903654485049833,0.8626799557032115
+real_laptops,gemma-27,olmo-32,screen=15.6-inch,one meets it,900,0.8677777777777778,0.9433333333333334
+real_laptops,gemma-27,qwen-72,screen=15.6-inch,one meets it,900,0.8633333333333333,0.8866666666666667
+real_laptops,olmo-32,qwen-72,screen=15.6-inch,one meets it,900,0.8788888888888889,0.93
+real_laptops,gemma-27,olmo-32,screen=15.6-inch,both meet it,435,0.9425287356321839,0.9218390804597701
+real_laptops,gemma-27,qwen-72,screen=15.6-inch,both meet it,435,0.9563218390804598,0.9471264367816092
+real_laptops,olmo-32,qwen-72,screen=15.6-inch,both meet it,435,0.9425287356321839,0.9310344827586207
+real_laptops,gemma-27,olmo-32,screen=15.6-inch,none meets it,435,0.8413793103448276,0.8620689655172413
+real_laptops,gemma-27,qwen-72,screen=15.6-inch,none meets it,435,0.8574712643678161,0.8367816091954023
+real_laptops,olmo-32,qwen-72,screen=15.6-inch,none meets it,435,0.8551724137931035,0.7632183908045977
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=4GB,one meets it,111,0.954954954954955,0.990990990990991
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=4GB,one meets it,111,0.9369369369369369,1.0
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=4GB,one meets it,111,0.9369369369369369,0.990990990990991
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=4GB,none meets it,383,0.8772845953002611,0.8877284595300261
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=4GB,none meets it,383,0.856396866840731,0.9060052219321149
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=4GB,none meets it,383,0.8798955613577023,0.8772845953002611
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=4GB+screen=14-inch,one meets it,47,0.9574468085106383,1.0
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=4GB+screen=14-inch,one meets it,47,0.9361702127659575,1.0
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=4GB+screen=14-inch,one meets it,47,0.9148936170212766,1.0
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=4GB+screen=14-inch,none meets it,452,0.8893805309734514,0.8960176991150443
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=4GB+screen=14-inch,none meets it,452,0.8672566371681416,0.8915929203539823
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=4GB+screen=14-inch,none meets it,452,0.8893805309734514,0.9026548672566371
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,one meets it,68,0.9558823529411765,0.9558823529411765
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,one meets it,68,0.9117647058823529,1.0
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,one meets it,68,0.9264705882352942,0.9558823529411765
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,none meets it,429,0.8857808857808858,0.9184149184149184
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,none meets it,429,0.8671328671328671,0.9207459207459208
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,none meets it,429,0.8857808857808858,0.9184149184149184
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=8GB,one meets it,143,0.916083916083916,0.9790209790209791
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=8GB,one meets it,143,0.9020979020979021,1.0
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=8GB,one meets it,143,0.916083916083916,0.9790209790209791
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=8GB,none meets it,346,0.884393063583815,0.8323699421965318
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=8GB,none meets it,346,0.8583815028901735,0.8988439306358381
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=8GB,none meets it,346,0.8786127167630058,0.8815028901734104
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=8GB+screen=14-inch,one meets it,66,0.9393939393939394,0.9696969696969697
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=8GB+screen=14-inch,one meets it,66,0.9393939393939394,1.0
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=8GB+screen=14-inch,one meets it,66,0.9393939393939394,0.9696969696969697
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=8GB+screen=14-inch,none meets it,433,0.8891454965357968,0.8775981524249422
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=8GB+screen=14-inch,none meets it,433,0.8637413394919169,0.8891454965357968
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=8GB+screen=14-inch,none meets it,433,0.8845265588914549,0.9122401847575058
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,one meets it,91,0.9120879120879121,0.989010989010989
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,one meets it,91,0.8901098901098901,1.0
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,one meets it,91,0.9120879120879121,0.989010989010989
+real_laptops,gemma-27,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,none meets it,406,0.8916256157635468,0.8842364532019704
+real_laptops,gemma-27,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,none meets it,406,0.8694581280788177,0.9211822660098522
+real_laptops,olmo-32,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,none meets it,406,0.8866995073891626,0.9137931034482759
+real_laptops,gemma-27,olmo-32,brand=Dell+screen=14-inch,one meets it,107,0.9439252336448598,0.9906542056074766
+real_laptops,gemma-27,qwen-72,brand=Dell+screen=14-inch,one meets it,107,0.9345794392523364,0.9439252336448598
+real_laptops,olmo-32,qwen-72,brand=Dell+screen=14-inch,one meets it,107,0.9252336448598131,0.9345794392523364
+real_laptops,gemma-27,olmo-32,brand=Dell+screen=14-inch,none meets it,388,0.8814432989690721,0.8582474226804123
+real_laptops,gemma-27,qwen-72,brand=Dell+screen=14-inch,none meets it,388,0.8556701030927835,0.8788659793814433
+real_laptops,olmo-32,qwen-72,brand=Dell+screen=14-inch,none meets it,388,0.8814432989690721,0.9329896907216495
+real_laptops,gemma-27,olmo-32,brand=Dell+screen=15.6-inch,one meets it,154,0.922077922077922,0.9675324675324676
+real_laptops,gemma-27,qwen-72,brand=Dell+screen=15.6-inch,one meets it,154,0.8961038961038961,0.961038961038961
+real_laptops,olmo-32,qwen-72,brand=Dell+screen=15.6-inch,one meets it,154,0.922077922077922,0.9805194805194806
+real_laptops,gemma-27,olmo-32,brand=Dell+screen=15.6-inch,none meets it,329,0.878419452887538,0.8693009118541033
+real_laptops,gemma-27,qwen-72,brand=Dell+screen=15.6-inch,none meets it,329,0.8601823708206687,0.8936170212765957
+real_laptops,olmo-32,qwen-72,brand=Dell+screen=15.6-inch,none meets it,329,0.8753799392097265,0.8844984802431611
+real_laptops,gemma-27,olmo-32,brand=HP+ram=4GB,one meets it,123,0.959349593495935,0.959349593495935
+real_laptops,gemma-27,qwen-72,brand=HP+ram=4GB,one meets it,123,0.9349593495934959,0.975609756097561
+real_laptops,olmo-32,qwen-72,brand=HP+ram=4GB,one meets it,123,0.943089430894309,0.9349593495934959
+real_laptops,gemma-27,olmo-32,brand=HP+ram=4GB,none meets it,375,0.8746666666666667,0.8586666666666667
+real_laptops,gemma-27,qwen-72,brand=HP+ram=4GB,none meets it,375,0.856,0.9253333333333333
+real_laptops,olmo-32,qwen-72,brand=HP+ram=4GB,none meets it,375,0.8773333333333333,0.8266666666666667
+real_laptops,gemma-27,olmo-32,brand=HP+ram=4GB+screen=14-inch,one meets it,44,0.9090909090909091,0.9090909090909091
+real_laptops,gemma-27,qwen-72,brand=HP+ram=4GB+screen=14-inch,one meets it,44,0.8636363636363636,1.0
+real_laptops,olmo-32,qwen-72,brand=HP+ram=4GB+screen=14-inch,one meets it,44,0.9090909090909091,0.9090909090909091
+real_laptops,gemma-27,olmo-32,brand=HP+ram=4GB+screen=14-inch,none meets it,456,0.8947368421052632,0.8859649122807017
+real_laptops,gemma-27,qwen-72,brand=HP+ram=4GB+screen=14-inch,none meets it,456,0.875,0.8947368421052632
+real_laptops,olmo-32,qwen-72,brand=HP+ram=4GB+screen=14-inch,none meets it,456,0.8903508771929824,0.8991228070175439
+real_laptops,gemma-27,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,one meets it,83,0.9879518072289156,0.9397590361445783
+real_laptops,gemma-27,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,one meets it,83,0.9518072289156626,0.9879518072289156
+real_laptops,olmo-32,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,one meets it,83,0.9397590361445783,0.927710843373494
+real_laptops,gemma-27,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,none meets it,417,0.8776978417266187,0.894484412470024
+real_laptops,gemma-27,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,none meets it,417,0.8585131894484412,0.9160671462829736
+real_laptops,olmo-32,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,none meets it,417,0.882494004796163,0.8872901678657075
+real_laptops,gemma-27,olmo-32,brand=HP+ram=8GB,one meets it,149,0.8791946308724832,0.8791946308724832
+real_laptops,gemma-27,qwen-72,brand=HP+ram=8GB,one meets it,149,0.87248322147651,0.9463087248322147
+real_laptops,olmo-32,qwen-72,brand=HP+ram=8GB,one meets it,149,0.8859060402684564,0.8456375838926175
+real_laptops,gemma-27,olmo-32,brand=HP+ram=8GB,none meets it,337,0.9109792284866469,0.827893175074184
+real_laptops,gemma-27,qwen-72,brand=HP+ram=8GB,none meets it,337,0.8783382789317508,0.8783382789317508
+real_laptops,olmo-32,qwen-72,brand=HP+ram=8GB,none meets it,337,0.8991097922848664,0.827893175074184
+real_laptops,gemma-27,olmo-32,brand=HP+ram=8GB+screen=14-inch,one meets it,57,0.8421052631578947,0.9824561403508771
+real_laptops,gemma-27,qwen-72,brand=HP+ram=8GB+screen=14-inch,one meets it,57,0.8245614035087719,1.0
+real_laptops,olmo-32,qwen-72,brand=HP+ram=8GB+screen=14-inch,one meets it,57,0.8771929824561403,0.9824561403508771
+real_laptops,gemma-27,olmo-32,brand=HP+ram=8GB+screen=14-inch,none meets it,443,0.9029345372460497,0.8306997742663657
+real_laptops,gemma-27,qwen-72,brand=HP+ram=8GB+screen=14-inch,none meets it,443,0.8803611738148984,0.8803611738148984
+real_laptops,olmo-32,qwen-72,brand=HP+ram=8GB+screen=14-inch,none meets it,443,0.8939051918735892,0.8645598194130926
+real_laptops,gemma-27,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,one meets it,71,0.8591549295774648,0.971830985915493
+real_laptops,gemma-27,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,one meets it,71,0.9014084507042254,1.0
+real_laptops,olmo-32,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,one meets it,71,0.8732394366197183,0.971830985915493
+real_laptops,gemma-27,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,none meets it,424,0.9009433962264151,0.875
+real_laptops,gemma-27,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,none meets it,424,0.8702830188679245,0.8915094339622641
+real_laptops,olmo-32,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,none meets it,424,0.8962264150943396,0.8608490566037735
+real_laptops,gemma-27,olmo-32,brand=HP+screen=14-inch,one meets it,93,0.8602150537634409,0.946236559139785
+real_laptops,gemma-27,qwen-72,brand=HP+screen=14-inch,one meets it,93,0.8279569892473119,0.978494623655914
+real_laptops,olmo-32,qwen-72,brand=HP+screen=14-inch,one meets it,93,0.8817204301075269,0.946236559139785
+real_laptops,gemma-27,olmo-32,brand=HP+screen=14-inch,none meets it,403,0.9032258064516129,0.8312655086848635
+real_laptops,gemma-27,qwen-72,brand=HP+screen=14-inch,none meets it,403,0.8833746898263027,0.8362282878411911
+real_laptops,olmo-32,qwen-72,brand=HP+screen=14-inch,none meets it,403,0.8933002481389578,0.8535980148883374
+real_laptops,gemma-27,olmo-32,brand=HP+screen=15.6-inch,one meets it,140,0.9214285714285714,0.9214285714285714
+real_laptops,gemma-27,qwen-72,brand=HP+screen=15.6-inch,one meets it,140,0.9214285714285714,0.9357142857142857
+real_laptops,olmo-32,qwen-72,brand=HP+screen=15.6-inch,one meets it,140,0.9,0.9
+real_laptops,gemma-27,olmo-32,brand=HP+screen=15.6-inch,none meets it,348,0.882183908045977,0.8620689655172413
+real_laptops,gemma-27,qwen-72,brand=HP+screen=15.6-inch,none meets it,348,0.853448275862069,0.9080459770114943
+real_laptops,olmo-32,qwen-72,brand=HP+screen=15.6-inch,none meets it,348,0.8879310344827587,0.8304597701149425
+real_laptops,gemma-27,olmo-32,ram=4GB+screen=14-inch,one meets it,89,0.9325842696629213,0.9325842696629213
+real_laptops,gemma-27,qwen-72,ram=4GB+screen=14-inch,one meets it,89,0.898876404494382,0.9438202247191011
+real_laptops,olmo-32,qwen-72,ram=4GB+screen=14-inch,one meets it,89,0.9101123595505618,0.9662921348314607
+real_laptops,gemma-27,olmo-32,ram=4GB+screen=14-inch,none meets it,409,0.8875305623471883,0.8997555012224939
+real_laptops,gemma-27,qwen-72,ram=4GB+screen=14-inch,none meets it,409,0.8679706601466992,0.9242053789731052
+real_laptops,olmo-32,qwen-72,ram=4GB+screen=14-inch,none meets it,409,0.8875305623471883,0.902200488997555
+real_laptops,gemma-27,olmo-32,ram=4GB+screen=15.6-inch,one meets it,164,0.975609756097561,0.8963414634146342
+real_laptops,gemma-27,qwen-72,ram=4GB+screen=15.6-inch,one meets it,164,0.9207317073170732,0.8719512195121951
+real_laptops,olmo-32,qwen-72,ram=4GB+screen=15.6-inch,one meets it,164,0.9390243902439024,0.9573170731707317
+real_laptops,gemma-27,olmo-32,ram=4GB+screen=15.6-inch,none meets it,317,0.8517350157728707,0.8738170347003155
+real_laptops,gemma-27,qwen-72,ram=4GB+screen=15.6-inch,none meets it,317,0.8454258675078864,0.9337539432176656
+real_laptops,olmo-32,qwen-72,ram=4GB+screen=15.6-inch,none meets it,317,0.8675078864353313,0.886435331230284
+real_laptops,gemma-27,olmo-32,ram=8GB+screen=14-inch,one meets it,162,0.8765432098765432,0.9691358024691358
+real_laptops,gemma-27,qwen-72,ram=8GB+screen=14-inch,one meets it,162,0.8703703703703703,0.9876543209876543
+real_laptops,olmo-32,qwen-72,ram=8GB+screen=14-inch,one meets it,162,0.8950617283950617,0.9567901234567902
+real_laptops,gemma-27,olmo-32,ram=8GB+screen=14-inch,none meets it,327,0.9051987767584098,0.8073394495412844
+real_laptops,gemma-27,qwen-72,ram=8GB+screen=14-inch,none meets it,327,0.8776758409785933,0.8746177370030581
+real_laptops,olmo-32,qwen-72,ram=8GB+screen=14-inch,none meets it,327,0.8960244648318043,0.8746177370030581
+real_laptops,gemma-27,olmo-32,ram=8GB+screen=15.6-inch,one meets it,204,0.8774509803921569,0.9950980392156863
+real_laptops,gemma-27,qwen-72,ram=8GB+screen=15.6-inch,one meets it,204,0.8578431372549019,1.0
+real_laptops,olmo-32,qwen-72,ram=8GB+screen=15.6-inch,one meets it,204,0.9019607843137255,0.9950980392156863
+real_laptops,gemma-27,olmo-32,ram=8GB+screen=15.6-inch,both meet it,34,0.8823529411764706,0.6470588235294118
+real_laptops,gemma-27,qwen-72,ram=8GB+screen=15.6-inch,both meet it,34,0.9411764705882353,0.7058823529411765
+real_laptops,olmo-32,qwen-72,ram=8GB+screen=15.6-inch,both meet it,34,0.8823529411764706,0.6470588235294118
+real_laptops,gemma-27,olmo-32,ram=8GB+screen=15.6-inch,none meets it,262,0.9122137404580153,0.8282442748091603
+real_laptops,gemma-27,qwen-72,ram=8GB+screen=15.6-inch,none meets it,262,0.8778625954198473,0.8282442748091603
+real_laptops,olmo-32,qwen-72,ram=8GB+screen=15.6-inch,none meets it,262,0.8854961832061069,0.8778625954198473
+synthetic_cars,gemma-27,olmo-32,company=BMW,one meets it,2000,0.8875,0.9975
+synthetic_cars,gemma-27,qwen-72,company=BMW,one meets it,2000,0.9415,0.9975
+synthetic_cars,olmo-32,qwen-72,company=BMW,one meets it,2000,0.8855,1.0
+synthetic_cars,gemma-27,olmo-32,company=BMW,both meet it,190,0.9052631578947369,0.9105263157894737
+synthetic_cars,gemma-27,qwen-72,company=BMW,both meet it,190,0.9526315789473684,0.9473684210526315
+synthetic_cars,olmo-32,qwen-72,company=BMW,both meet it,190,0.9157894736842105,0.9421052631578948
+synthetic_cars,gemma-27,olmo-32,company=BMW,none meets it,4950,0.8452525252525253,0.8480808080808081
+synthetic_cars,gemma-27,qwen-72,company=BMW,none meets it,4950,0.9228282828282828,0.902020202020202
+synthetic_cars,olmo-32,qwen-72,company=BMW,none meets it,4950,0.8446464646464646,0.8765656565656565
+synthetic_cars,gemma-27,olmo-32,horsepower=200 hp,one meets it,3200,0.855,1.0
+synthetic_cars,gemma-27,qwen-72,horsepower=200 hp,one meets it,3200,0.94875,1.0
+synthetic_cars,olmo-32,qwen-72,horsepower=200 hp,one meets it,3200,0.85,1.0
+synthetic_cars,gemma-27,olmo-32,horsepower=200 hp,both meet it,780,0.9038461538461539,0.9
+synthetic_cars,gemma-27,qwen-72,horsepower=200 hp,both meet it,780,0.8487179487179487,0.8282051282051283
+synthetic_cars,olmo-32,qwen-72,horsepower=200 hp,both meet it,780,0.8743589743589744,0.8858974358974359
+synthetic_cars,gemma-27,olmo-32,horsepower=200 hp,none meets it,3160,0.8512658227848101,0.8873417721518987
+synthetic_cars,gemma-27,qwen-72,horsepower=200 hp,none meets it,3160,0.9284810126582278,0.8598101265822785
+synthetic_cars,olmo-32,qwen-72,horsepower=200 hp,none meets it,3160,0.8620253164556962,0.9237341772151899
+synthetic_cars,gemma-27,olmo-32,transmission=automatic,one meets it,3600,0.8547222222222223,1.0
+synthetic_cars,gemma-27,qwen-72,transmission=automatic,one meets it,3600,0.9177777777777778,1.0
+synthetic_cars,olmo-32,qwen-72,transmission=automatic,one meets it,3600,0.8580555555555556,1.0
+synthetic_cars,gemma-27,olmo-32,transmission=automatic,both meet it,1770,0.8598870056497175,0.8180790960451978
+synthetic_cars,gemma-27,qwen-72,transmission=automatic,both meet it,1770,0.9305084745762712,0.9225988700564972
+synthetic_cars,olmo-32,qwen-72,transmission=automatic,both meet it,1770,0.8593220338983051,0.8180790960451978
+synthetic_cars,gemma-27,olmo-32,transmission=automatic,none meets it,1770,0.8655367231638418,0.7423728813559322
+synthetic_cars,gemma-27,qwen-72,transmission=automatic,none meets it,1770,0.9497175141242938,0.8717514124293785
+synthetic_cars,olmo-32,qwen-72,transmission=automatic,none meets it,1770,0.8564971751412429,0.7587570621468926
+synthetic_cars,gemma-27,olmo-32,color=black,one meets it,2000,0.8625,0.998
+synthetic_cars,gemma-27,qwen-72,color=black,one meets it,2000,0.925,0.998
+synthetic_cars,olmo-32,qwen-72,color=black,one meets it,2000,0.847,1.0
+synthetic_cars,gemma-27,olmo-32,color=black,both meet it,190,0.8736842105263158,0.9
+synthetic_cars,gemma-27,qwen-72,color=black,both meet it,190,0.9157894736842105,0.8894736842105263
+synthetic_cars,olmo-32,qwen-72,color=black,both meet it,190,0.868421052631579,0.8947368421052632
+synthetic_cars,gemma-27,olmo-32,color=black,none meets it,4950,0.8565656565656565,0.7725252525252525
+synthetic_cars,gemma-27,qwen-72,color=black,none meets it,4950,0.9309090909090909,0.8826262626262626
+synthetic_cars,olmo-32,qwen-72,color=black,none meets it,4950,0.862020202020202,0.8252525252525252
+synthetic_cars,gemma-27,olmo-32,fuel=petrol,one meets it,3600,0.8461111111111111,1.0
+synthetic_cars,gemma-27,qwen-72,fuel=petrol,one meets it,3600,0.9188888888888889,1.0
+synthetic_cars,olmo-32,qwen-72,fuel=petrol,one meets it,3600,0.855,1.0
+synthetic_cars,gemma-27,olmo-32,fuel=petrol,both meet it,1770,0.8864406779661017,0.9
+synthetic_cars,gemma-27,qwen-72,fuel=petrol,both meet it,1770,0.9367231638418079,0.9361581920903955
+synthetic_cars,olmo-32,qwen-72,fuel=petrol,both meet it,1770,0.868361581920904,0.8768361581920904
+synthetic_cars,gemma-27,olmo-32,fuel=petrol,none meets it,1770,0.8564971751412429,0.8073446327683615
+synthetic_cars,gemma-27,qwen-72,fuel=petrol,none meets it,1770,0.9412429378531073,0.8423728813559322
+synthetic_cars,olmo-32,qwen-72,fuel=petrol,none meets it,1770,0.8536723163841808,0.7790960451977401
+synthetic_cars,gemma-27,olmo-32,horsepower=100 hp,one meets it,3200,0.85125,0.9990625
+synthetic_cars,gemma-27,qwen-72,horsepower=100 hp,one meets it,3200,0.9790625,0.9990625
+synthetic_cars,olmo-32,qwen-72,horsepower=100 hp,one meets it,3200,0.84875,1.0
+synthetic_cars,gemma-27,olmo-32,horsepower=100 hp,both meet it,780,0.8769230769230769,0.8923076923076924
+synthetic_cars,gemma-27,qwen-72,horsepower=100 hp,both meet it,780,0.8884615384615384,0.8692307692307693
+synthetic_cars,olmo-32,qwen-72,horsepower=100 hp,both meet it,780,0.8628205128205129,0.8666666666666667
+synthetic_cars,gemma-27,olmo-32,horsepower=100 hp,none meets it,3160,0.8617088607594937,0.8534810126582278
+synthetic_cars,gemma-27,qwen-72,horsepower=100 hp,none meets it,3160,0.8879746835443038,0.8753164556962025
+synthetic_cars,olmo-32,qwen-72,horsepower=100 hp,none meets it,3160,0.8661392405063291,0.8822784810126583
+synthetic_cars,gemma-27,olmo-32,transmission=manual,one meets it,3600,0.8547222222222223,1.0
+synthetic_cars,gemma-27,qwen-72,transmission=manual,one meets it,3600,0.9177777777777778,1.0
+synthetic_cars,olmo-32,qwen-72,transmission=manual,one meets it,3600,0.8580555555555556,1.0
+synthetic_cars,gemma-27,olmo-32,transmission=manual,both meet it,1770,0.8655367231638418,0.8333333333333334
+synthetic_cars,gemma-27,qwen-72,transmission=manual,both meet it,1770,0.9497175141242938,0.9322033898305084
+synthetic_cars,olmo-32,qwen-72,transmission=manual,both meet it,1770,0.8564971751412429,0.847457627118644
+synthetic_cars,gemma-27,olmo-32,transmission=manual,none meets it,1770,0.8598870056497175,0.7774011299435029
+synthetic_cars,gemma-27,qwen-72,transmission=manual,none meets it,1770,0.9305084745762712,0.796045197740113
+synthetic_cars,olmo-32,qwen-72,transmission=manual,none meets it,1770,0.8593220338983051,0.7858757062146893
+synthetic_cars,gemma-27,olmo-32,color=white,one meets it,2000,0.86,0.9995
+synthetic_cars,gemma-27,qwen-72,color=white,one meets it,2000,0.932,0.9995
+synthetic_cars,olmo-32,qwen-72,color=white,one meets it,2000,0.86,1.0
+synthetic_cars,gemma-27,olmo-32,color=white,both meet it,190,0.8578947368421053,0.8526315789473684
+synthetic_cars,gemma-27,qwen-72,color=white,both meet it,190,0.9157894736842105,0.9315789473684211
+synthetic_cars,olmo-32,qwen-72,color=white,both meet it,190,0.868421052631579,0.8421052631578947
+synthetic_cars,gemma-27,olmo-32,color=white,none meets it,4950,0.8581818181818182,0.7977777777777778
+synthetic_cars,gemma-27,qwen-72,color=white,none meets it,4950,0.9280808080808081,0.8537373737373737
+synthetic_cars,olmo-32,qwen-72,color=white,none meets it,4950,0.8567676767676767,0.8058585858585858
+synthetic_cars,gemma-27,olmo-32,company=Honda,one meets it,2000,0.8215,1.0
+synthetic_cars,gemma-27,qwen-72,company=Honda,one meets it,2000,0.9165,1.0
+synthetic_cars,olmo-32,qwen-72,company=Honda,one meets it,2000,0.8195,1.0
+synthetic_cars,gemma-27,olmo-32,company=Honda,both meet it,190,0.7421052631578947,0.7263157894736842
+synthetic_cars,gemma-27,qwen-72,company=Honda,both meet it,190,0.8842105263157894,0.8263157894736842
+synthetic_cars,olmo-32,qwen-72,company=Honda,both meet it,190,0.7526315789473684,0.7315789473684211
+synthetic_cars,gemma-27,olmo-32,company=Honda,none meets it,4950,0.8781818181818182,0.7591919191919192
+synthetic_cars,gemma-27,qwen-72,company=Honda,none meets it,4950,0.9355555555555556,0.7878787878787878
+synthetic_cars,olmo-32,qwen-72,company=Honda,none meets it,4950,0.8775757575757576,0.7834343434343435
+synthetic_cars,gemma-27,olmo-32,company=Toyota,one meets it,2000,0.873,1.0
+synthetic_cars,gemma-27,qwen-72,company=Toyota,one meets it,2000,0.9325,1.0
+synthetic_cars,olmo-32,qwen-72,company=Toyota,one meets it,2000,0.875,1.0
+synthetic_cars,gemma-27,olmo-32,company=Toyota,both meet it,190,0.8789473684210526,0.868421052631579
+synthetic_cars,gemma-27,qwen-72,company=Toyota,both meet it,190,0.9473684210526315,0.9315789473684211
+synthetic_cars,olmo-32,qwen-72,company=Toyota,both meet it,190,0.9210526315789473,0.9210526315789473
+synthetic_cars,gemma-27,olmo-32,company=Toyota,none meets it,4950,0.8521212121212122,0.7290909090909091
+synthetic_cars,gemma-27,qwen-72,company=Toyota,none meets it,4950,0.9266666666666666,0.7854545454545454
+synthetic_cars,olmo-32,qwen-72,company=Toyota,none meets it,4950,0.8486868686868687,0.7698989898989899
+synthetic_cars,gemma-27,olmo-32,ownership=private first owner,one meets it,2304,0.8546006944444444,1.0
+synthetic_cars,gemma-27,qwen-72,ownership=private first owner,one meets it,2304,0.95703125,1.0
+synthetic_cars,olmo-32,qwen-72,ownership=private first owner,one meets it,2304,0.8480902777777778,1.0
+synthetic_cars,gemma-27,olmo-32,ownership=private first owner,both meet it,276,0.9166666666666666,0.9021739130434783
+synthetic_cars,gemma-27,qwen-72,ownership=private first owner,both meet it,276,0.9384057971014492,0.8840579710144928
+synthetic_cars,olmo-32,qwen-72,ownership=private first owner,both meet it,276,0.9166666666666666,0.894927536231884
+synthetic_cars,gemma-27,olmo-32,ownership=private first owner,none meets it,4560,0.8572368421052632,0.837280701754386
+synthetic_cars,gemma-27,qwen-72,ownership=private first owner,none meets it,4560,0.9140350877192982,0.8131578947368421
+synthetic_cars,olmo-32,qwen-72,ownership=private first owner,none meets it,4560,0.8594298245614035,0.7131578947368421
+synthetic_cars,gemma-27,olmo-32,company=Ford,one meets it,2000,0.8645,1.0
+synthetic_cars,gemma-27,qwen-72,company=Ford,one meets it,2000,0.9085,1.0
+synthetic_cars,olmo-32,qwen-72,company=Ford,one meets it,2000,0.85,1.0
+synthetic_cars,gemma-27,olmo-32,company=Ford,both meet it,190,0.8736842105263158,0.8631578947368421
+synthetic_cars,gemma-27,qwen-72,company=Ford,both meet it,190,0.968421052631579,0.9315789473684211
+synthetic_cars,olmo-32,qwen-72,company=Ford,both meet it,190,0.8736842105263158,0.868421052631579
+synthetic_cars,gemma-27,olmo-32,company=Ford,none meets it,4950,0.8557575757575757,0.6892929292929293
+synthetic_cars,gemma-27,qwen-72,company=Ford,none meets it,4950,0.9355555555555556,0.7660606060606061
+synthetic_cars,olmo-32,qwen-72,company=Ford,none meets it,4950,0.8606060606060606,0.796969696969697
+synthetic_cars,gemma-27,olmo-32,fuel=diesel,one meets it,3600,0.8461111111111111,1.0
+synthetic_cars,gemma-27,qwen-72,fuel=diesel,one meets it,3600,0.9188888888888889,1.0
+synthetic_cars,olmo-32,qwen-72,fuel=diesel,one meets it,3600,0.855,1.0
+synthetic_cars,gemma-27,olmo-32,fuel=diesel,both meet it,1770,0.8564971751412429,0.8621468926553673
+synthetic_cars,gemma-27,qwen-72,fuel=diesel,both meet it,1770,0.9412429378531073,0.927683615819209
+synthetic_cars,olmo-32,qwen-72,fuel=diesel,both meet it,1770,0.8536723163841808,0.884180790960452
+synthetic_cars,gemma-27,olmo-32,fuel=diesel,none meets it,1770,0.8864406779661017,0.7310734463276836
+synthetic_cars,gemma-27,qwen-72,fuel=diesel,none meets it,1770,0.9367231638418079,0.7903954802259887
+synthetic_cars,olmo-32,qwen-72,fuel=diesel,none meets it,1770,0.868361581920904,0.8282485875706215
+synthetic_cars,gemma-27,olmo-32,horsepower=150 hp,one meets it,3200,0.850625,0.993125
+synthetic_cars,gemma-27,qwen-72,horsepower=150 hp,one meets it,3200,0.9471875,0.993125
+synthetic_cars,olmo-32,qwen-72,horsepower=150 hp,one meets it,3200,0.849375,1.0
+synthetic_cars,gemma-27,olmo-32,horsepower=150 hp,both meet it,780,0.8346153846153846,0.8884615384615384
+synthetic_cars,gemma-27,qwen-72,horsepower=150 hp,both meet it,780,0.867948717948718,0.8371794871794872
+synthetic_cars,olmo-32,qwen-72,horsepower=150 hp,both meet it,780,0.8897435897435897,0.9025641025641026
+synthetic_cars,gemma-27,olmo-32,horsepower=150 hp,none meets it,3160,0.8727848101265823,0.4506329113924051
+synthetic_cars,gemma-27,qwen-72,horsepower=150 hp,none meets it,3160,0.9253164556962026,0.8775316455696203
+synthetic_cars,olmo-32,qwen-72,horsepower=150 hp,none meets it,3160,0.8588607594936709,0.47753164556962024
+synthetic_cars,gemma-27,olmo-32,ownership=ex-lease,one meets it,2304,0.8159722222222222,0.9453125
+synthetic_cars,gemma-27,qwen-72,ownership=ex-lease,one meets it,2304,0.8862847222222222,1.0
+synthetic_cars,olmo-32,qwen-72,ownership=ex-lease,one meets it,2304,0.8259548611111112,0.9453125
+synthetic_cars,gemma-27,olmo-32,ownership=ex-lease,both meet it,276,0.9057971014492754,0.8405797101449275
+synthetic_cars,gemma-27,qwen-72,ownership=ex-lease,both meet it,276,0.9456521739130435,0.8768115942028986
+synthetic_cars,olmo-32,qwen-72,ownership=ex-lease,both meet it,276,0.9057971014492754,0.8442028985507246
+synthetic_cars,gemma-27,olmo-32,ownership=ex-lease,none meets it,4560,0.8774122807017544,0.8192982456140351
+synthetic_cars,gemma-27,qwen-72,ownership=ex-lease,none meets it,4560,0.9493421052631579,0.8017543859649123
+synthetic_cars,olmo-32,qwen-72,ownership=ex-lease,none meets it,4560,0.8712719298245614,0.7168859649122807
+synthetic_cars,gemma-27,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,one meets it,351,0.8945868945868946,1.0
+synthetic_cars,gemma-27,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,one meets it,351,0.9344729344729344,1.0
+synthetic_cars,olmo-32,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,one meets it,351,0.9088319088319088,1.0
+synthetic_cars,gemma-27,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,none meets it,471,0.8789808917197452,0.881104033970276
+synthetic_cars,gemma-27,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,none meets it,471,0.9363057324840764,0.9171974522292994
+synthetic_cars,olmo-32,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,none meets it,471,0.8747346072186837,0.9065817409766455
+synthetic_cars,gemma-27,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,one meets it,364,0.8956043956043956,1.0
+synthetic_cars,gemma-27,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,one meets it,364,0.9395604395604396,1.0
+synthetic_cars,olmo-32,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,one meets it,364,0.9065934065934066,1.0
+synthetic_cars,gemma-27,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,none meets it,451,0.8780487804878049,0.835920177383592
+synthetic_cars,gemma-27,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,none meets it,451,0.9334811529933481,0.9068736141906873
+synthetic_cars,olmo-32,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,none meets it,451,0.8736141906873615,0.88470066518847
+synthetic_cars,gemma-27,olmo-32,company=BMW+transmission=automatic,one meets it,380,0.8947368421052632,1.0
+synthetic_cars,gemma-27,qwen-72,company=BMW+transmission=automatic,one meets it,380,0.9421052631578948,1.0
+synthetic_cars,olmo-32,qwen-72,company=BMW+transmission=automatic,one meets it,380,0.9052631578947369,1.0
+synthetic_cars,gemma-27,olmo-32,company=BMW+transmission=automatic,none meets it,420,0.8761904761904762,0.8976190476190476
+synthetic_cars,gemma-27,qwen-72,company=BMW+transmission=automatic,none meets it,420,0.9285714285714286,0.9452380952380952
+synthetic_cars,olmo-32,qwen-72,company=BMW+transmission=automatic,none meets it,420,0.8714285714285714,0.9119047619047619
+synthetic_cars,gemma-27,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,one meets it,351,0.6837606837606838,1.0
+synthetic_cars,gemma-27,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,one meets it,351,0.9259259259259259,1.0
+synthetic_cars,olmo-32,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,one meets it,351,0.6752136752136753,1.0
+synthetic_cars,gemma-27,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,none meets it,474,0.879746835443038,0.9219409282700421
+synthetic_cars,gemma-27,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,none meets it,474,0.930379746835443,0.919831223628692
+synthetic_cars,olmo-32,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,none meets it,474,0.8776371308016878,0.9177215189873418
+synthetic_cars,gemma-27,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,one meets it,391,0.7135549872122762,0.9974424552429667
+synthetic_cars,gemma-27,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,one meets it,391,0.9386189258312021,0.9974424552429667
+synthetic_cars,olmo-32,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,one meets it,391,0.7084398976982097,1.0
+synthetic_cars,gemma-27,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,none meets it,408,0.8725490196078431,0.928921568627451
+synthetic_cars,gemma-27,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,none meets it,408,0.9264705882352942,0.8970588235294118
+synthetic_cars,olmo-32,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,none meets it,408,0.8774509803921569,0.928921568627451
+synthetic_cars,gemma-27,olmo-32,fuel=petrol+transmission=manual,one meets it,438,0.7557077625570776,1.0
+synthetic_cars,gemma-27,qwen-72,fuel=petrol+transmission=manual,one meets it,438,0.9292237442922374,1.0
+synthetic_cars,olmo-32,qwen-72,fuel=petrol+transmission=manual,one meets it,438,0.7579908675799086,1.0
+synthetic_cars,gemma-27,olmo-32,fuel=petrol+transmission=manual,both meet it,110,0.8181818181818182,0.8090909090909091
+synthetic_cars,gemma-27,qwen-72,fuel=petrol+transmission=manual,both meet it,110,0.9272727272727272,0.9363636363636364
+synthetic_cars,olmo-32,qwen-72,fuel=petrol+transmission=manual,both meet it,110,0.7545454545454545,0.7818181818181819
+synthetic_cars,gemma-27,olmo-32,fuel=petrol+transmission=manual,none meets it,280,0.8535714285714285,0.7607142857142857
+synthetic_cars,gemma-27,qwen-72,fuel=petrol+transmission=manual,none meets it,280,0.9285714285714286,0.7535714285714286
+synthetic_cars,olmo-32,qwen-72,fuel=petrol+transmission=manual,none meets it,280,0.8607142857142858,0.9357142857142857
+synthetic_cars,gemma-27,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,one meets it,351,0.8433048433048433,1.0
+synthetic_cars,gemma-27,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,one meets it,351,0.9458689458689459,1.0
+synthetic_cars,olmo-32,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,one meets it,351,0.8660968660968661,1.0
+synthetic_cars,gemma-27,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,none meets it,474,0.8776371308016878,0.8333333333333334
+synthetic_cars,gemma-27,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,none meets it,474,0.9324894514767933,0.869198312236287
+synthetic_cars,olmo-32,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,none meets it,474,0.8734177215189873,0.8270042194092827
+synthetic_cars,gemma-27,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,one meets it,351,0.8433048433048433,1.0
+synthetic_cars,gemma-27,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,one meets it,351,0.9458689458689459,1.0
+synthetic_cars,olmo-32,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,one meets it,351,0.8660968660968661,1.0
+synthetic_cars,gemma-27,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,none meets it,474,0.8776371308016878,0.890295358649789
+synthetic_cars,gemma-27,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,none meets it,474,0.9324894514767933,0.9029535864978903
+synthetic_cars,olmo-32,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,none meets it,474,0.8734177215189873,0.8734177215189873
+synthetic_cars,gemma-27,olmo-32,ownership=private first owner+transmission=automatic,one meets it,378,0.8412698412698413,1.0
+synthetic_cars,gemma-27,qwen-72,ownership=private first owner+transmission=automatic,one meets it,378,0.9470899470899471,1.0
+synthetic_cars,olmo-32,qwen-72,ownership=private first owner+transmission=automatic,one meets it,378,0.8597883597883598,1.0
+synthetic_cars,gemma-27,olmo-32,ownership=private first owner+transmission=automatic,both meet it,32,0.96875,0.71875
+synthetic_cars,gemma-27,qwen-72,ownership=private first owner+transmission=automatic,both meet it,32,0.96875,0.96875
+synthetic_cars,olmo-32,qwen-72,ownership=private first owner+transmission=automatic,both meet it,32,1.0,0.75
+synthetic_cars,gemma-27,olmo-32,ownership=private first owner+transmission=automatic,none meets it,418,0.8755980861244019,0.8971291866028708
+synthetic_cars,gemma-27,qwen-72,ownership=private first owner+transmission=automatic,none meets it,418,0.9282296650717703,0.9186602870813397
+synthetic_cars,olmo-32,qwen-72,ownership=private first owner+transmission=automatic,none meets it,418,0.8708133971291866,0.9043062200956937
+synthetic_cars,gemma-27,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,one meets it,355,0.7690140845070422,1.0
+synthetic_cars,gemma-27,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,one meets it,355,0.8845070422535212,1.0
+synthetic_cars,olmo-32,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,one meets it,355,0.8732394366197183,1.0
+synthetic_cars,gemma-27,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,none meets it,460,0.8760869565217392,0.8065217391304348
+synthetic_cars,gemma-27,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,none meets it,460,0.9326086956521739,0.9043478260869565
+synthetic_cars,olmo-32,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,none meets it,460,0.8695652173913043,0.8195652173913044
+synthetic_cars,gemma-27,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,one meets it,351,0.7663817663817664,1.0
+synthetic_cars,gemma-27,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,one meets it,351,0.8831908831908832,1.0
+synthetic_cars,olmo-32,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,one meets it,351,0.8717948717948718,1.0
+synthetic_cars,gemma-27,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,none meets it,467,0.8779443254817987,0.7922912205567452
+synthetic_cars,gemma-27,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,none meets it,467,0.9336188436830836,0.9271948608137045
+synthetic_cars,olmo-32,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,none meets it,467,0.8715203426124197,0.8115631691648822
+synthetic_cars,gemma-27,olmo-32,fuel=diesel+horsepower=150 hp,one meets it,414,0.8091787439613527,0.9855072463768116
+synthetic_cars,gemma-27,qwen-72,fuel=diesel+horsepower=150 hp,one meets it,414,0.9154589371980676,0.9830917874396136
+synthetic_cars,olmo-32,qwen-72,fuel=diesel+horsepower=150 hp,one meets it,414,0.8816425120772947,0.9975845410628019
+synthetic_cars,gemma-27,olmo-32,fuel=diesel+horsepower=150 hp,both meet it,64,0.734375,0.734375
+synthetic_cars,gemma-27,qwen-72,fuel=diesel+horsepower=150 hp,both meet it,64,0.78125,0.734375
+synthetic_cars,olmo-32,qwen-72,fuel=diesel+horsepower=150 hp,both meet it,64,0.84375,0.8125
+synthetic_cars,gemma-27,olmo-32,fuel=diesel+horsepower=150 hp,none meets it,343,0.8746355685131195,0.7638483965014577
+synthetic_cars,gemma-27,qwen-72,fuel=diesel+horsepower=150 hp,none meets it,343,0.9329446064139941,0.8483965014577259
+synthetic_cars,olmo-32,qwen-72,fuel=diesel+horsepower=150 hp,none meets it,343,0.8658892128279884,0.8629737609329446
+office_chairs,gemma-27,olmo-32,armrests=none,one meets it,587,0.948892674616695,1.0
+office_chairs,gemma-27,qwen-72,armrests=none,one meets it,587,0.9608177172061328,1.0
+office_chairs,gemma-27,qwen-32,armrests=none,one meets it,587,0.7887563884156729,1.0
+office_chairs,olmo-32,qwen-72,armrests=none,one meets it,587,0.9471890971039182,1.0
+office_chairs,olmo-32,qwen-32,armrests=none,one meets it,587,0.8091993185689949,1.0
+office_chairs,qwen-72,qwen-32,armrests=none,one meets it,587,0.8245315161839863,1.0
+office_chairs,gemma-27,olmo-32,armrests=none,both meet it,49,0.7959183673469388,0.6938775510204082
+office_chairs,gemma-27,qwen-72,armrests=none,both meet it,49,0.7142857142857143,0.6326530612244898
+office_chairs,gemma-27,qwen-32,armrests=none,both meet it,49,0.7142857142857143,0.6530612244897959
+office_chairs,olmo-32,qwen-72,armrests=none,both meet it,49,0.8367346938775511,0.8979591836734694
+office_chairs,olmo-32,qwen-32,armrests=none,both meet it,49,0.8367346938775511,0.7959183673469388
+office_chairs,qwen-72,qwen-32,armrests=none,both meet it,49,0.8775510204081632,0.8163265306122449
+office_chairs,gemma-27,olmo-32,armrests=none,none meets it,1364,0.843108504398827,0.908357771260997
+office_chairs,gemma-27,qwen-72,armrests=none,none meets it,1364,0.8834310850439883,0.8460410557184751
+office_chairs,gemma-27,qwen-32,armrests=none,none meets it,1364,0.8812316715542522,0.8115835777126099
+office_chairs,olmo-32,qwen-72,armrests=none,none meets it,1364,0.8563049853372434,0.8321114369501467
+office_chairs,olmo-32,qwen-32,armrests=none,none meets it,1364,0.8665689149560117,0.7976539589442815
+office_chairs,qwen-72,qwen-32,armrests=none,none meets it,1364,0.9112903225806451,0.8497067448680352
+office_chairs,gemma-27,olmo-32,frame=wood,one meets it,436,0.8509174311926605,1.0
+office_chairs,gemma-27,qwen-72,frame=wood,one meets it,436,0.9220183486238532,1.0
+office_chairs,gemma-27,qwen-32,frame=wood,one meets it,436,0.8577981651376146,1.0
+office_chairs,olmo-32,qwen-72,frame=wood,one meets it,436,0.8738532110091743,1.0
+office_chairs,olmo-32,qwen-32,frame=wood,one meets it,436,0.841743119266055,1.0
+office_chairs,qwen-72,qwen-32,frame=wood,one meets it,436,0.8807339449541285,1.0
+office_chairs,gemma-27,olmo-32,frame=wood,none meets it,1538,0.8777633289986996,0.7535760728218466
+office_chairs,gemma-27,qwen-72,frame=wood,none meets it,1538,0.8979193758127438,0.7535760728218466
+office_chairs,gemma-27,qwen-32,frame=wood,none meets it,1538,0.8472041612483745,0.7152145643693107
+office_chairs,olmo-32,qwen-72,frame=wood,none meets it,1538,0.8855656697009102,0.7503250975292588
+office_chairs,olmo-32,qwen-32,frame=wood,none meets it,1538,0.8498049414824448,0.7457737321196359
+office_chairs,qwen-72,qwen-32,frame=wood,none meets it,1538,0.8855656697009102,0.7808842652795839
+office_chairs,gemma-27,olmo-32,seat_color=pink,one meets it,307,0.8697068403908795,1.0
+office_chairs,gemma-27,qwen-72,seat_color=pink,one meets it,307,0.8925081433224755,1.0
+office_chairs,gemma-27,qwen-32,seat_color=pink,one meets it,307,0.8631921824104235,1.0
+office_chairs,olmo-32,qwen-72,seat_color=pink,one meets it,307,0.8859934853420195,1.0
+office_chairs,olmo-32,qwen-32,seat_color=pink,one meets it,307,0.8892508143322475,1.0
+office_chairs,qwen-72,qwen-32,seat_color=pink,one meets it,307,0.9381107491856677,1.0
+office_chairs,gemma-27,olmo-32,seat_color=pink,none meets it,1680,0.8738095238095238,0.7505952380952381
+office_chairs,gemma-27,qwen-72,seat_color=pink,none meets it,1680,0.9029761904761905,0.7875
+office_chairs,gemma-27,qwen-32,seat_color=pink,none meets it,1680,0.8476190476190476,0.7351190476190477
+office_chairs,olmo-32,qwen-72,seat_color=pink,none meets it,1680,0.8821428571428571,0.8357142857142857
+office_chairs,olmo-32,qwen-32,seat_color=pink,none meets it,1680,0.8416666666666667,0.7726190476190476
+office_chairs,qwen-72,qwen-32,seat_color=pink,none meets it,1680,0.8755952380952381,0.8476190476190476
+office_chairs,gemma-27,olmo-32,armrests=adjustable+frame=metal,one meets it,405,0.9728395061728395,1.0
+office_chairs,gemma-27,qwen-72,armrests=adjustable+frame=metal,one meets it,405,0.9679012345679012,0.9950617283950617
+office_chairs,gemma-27,qwen-32,armrests=adjustable+frame=metal,one meets it,405,0.980246913580247,1.0
+office_chairs,olmo-32,qwen-72,armrests=adjustable+frame=metal,one meets it,405,0.9654320987654321,0.9950617283950617
+office_chairs,olmo-32,qwen-32,armrests=adjustable+frame=metal,one meets it,405,0.9580246913580247,1.0
+office_chairs,qwen-72,qwen-32,armrests=adjustable+frame=metal,one meets it,405,0.9827160493827161,0.9950617283950617
+office_chairs,gemma-27,olmo-32,armrests=adjustable+frame=metal,both meet it,33,0.5757575757575758,0.7878787878787878
+office_chairs,gemma-27,qwen-72,armrests=adjustable+frame=metal,both meet it,33,0.6363636363636364,0.696969696969697
+office_chairs,gemma-27,qwen-32,armrests=adjustable+frame=metal,both meet it,33,0.6666666666666666,0.8484848484848485
+office_chairs,olmo-32,qwen-72,armrests=adjustable+frame=metal,both meet it,33,0.7878787878787878,0.8484848484848485
+office_chairs,olmo-32,qwen-32,armrests=adjustable+frame=metal,both meet it,33,0.8484848484848485,0.8787878787878788
+office_chairs,qwen-72,qwen-32,armrests=adjustable+frame=metal,both meet it,33,0.8484848484848485,0.8484848484848485
+office_chairs,gemma-27,olmo-32,armrests=adjustable+frame=metal,none meets it,1562,0.853393085787452,0.9276568501920615
+office_chairs,gemma-27,qwen-72,armrests=adjustable+frame=metal,none meets it,1562,0.8905249679897568,0.9225352112676056
+office_chairs,gemma-27,qwen-32,armrests=adjustable+frame=metal,none meets it,1562,0.8201024327784892,0.854673495518566
+office_chairs,olmo-32,qwen-72,armrests=adjustable+frame=metal,none meets it,1562,0.8629961587708067,0.9244558258642765
+office_chairs,olmo-32,qwen-32,armrests=adjustable+frame=metal,none meets it,1562,0.8207426376440461,0.8642765685019206
+office_chairs,qwen-72,qwen-32,armrests=adjustable+frame=metal,none meets it,1562,0.8604353393085787,0.8924455825864277
+office_chairs,gemma-27,olmo-32,armrests=fixed+frame=plastic+upholstery=fabric,one meets it,176,0.9034090909090909,1.0
+office_chairs,gemma-27,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,one meets it,176,0.8977272727272727,1.0
+office_chairs,gemma-27,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,one meets it,176,0.8181818181818182,1.0
+office_chairs,olmo-32,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,one meets it,176,0.9147727272727273,1.0
+office_chairs,olmo-32,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,one meets it,176,0.8465909090909091,1.0
+office_chairs,qwen-72,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,one meets it,176,0.8863636363636364,1.0
+office_chairs,gemma-27,olmo-32,armrests=fixed+frame=plastic+upholstery=fabric,none meets it,1822,0.8704720087815587,0.8287596048298573
+office_chairs,gemma-27,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,none meets it,1822,0.9023051591657519,0.8507135016465422
+office_chairs,gemma-27,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,none meets it,1822,0.8529088913282108,0.7991218441273326
+office_chairs,olmo-32,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,none meets it,1822,0.8798024149286499,0.8814489571899012
+office_chairs,olmo-32,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,none meets it,1822,0.849615806805708,0.8551042810098792
+office_chairs,qwen-72,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,none meets it,1822,0.884742041712404,0.8759604829857299
+office_chairs,gemma-27,olmo-32,armrests=fixed,one meets it,1003,0.9391824526420738,1.0
+office_chairs,gemma-27,qwen-72,armrests=fixed,one meets it,1003,0.9431704885343968,1.0
+office_chairs,gemma-27,qwen-32,armrests=fixed,one meets it,1003,0.8554336989032901,1.0
+office_chairs,olmo-32,qwen-72,armrests=fixed,one meets it,1003,0.9441674975074775,1.0
+office_chairs,olmo-32,qwen-32,armrests=fixed,one meets it,1003,0.8703888334995015,1.0
+office_chairs,qwen-72,qwen-32,armrests=fixed,one meets it,1003,0.8863409770687937,1.0
+office_chairs,gemma-27,olmo-32,armrests=fixed,both meet it,610,0.7655737704918033,0.7786885245901639
+office_chairs,gemma-27,qwen-72,armrests=fixed,both meet it,610,0.8540983606557377,0.860655737704918
+office_chairs,gemma-27,qwen-32,armrests=fixed,both meet it,610,0.8229508196721311,0.7885245901639344
+office_chairs,olmo-32,qwen-72,armrests=fixed,both meet it,610,0.780327868852459,0.780327868852459
+office_chairs,olmo-32,qwen-32,armrests=fixed,both meet it,610,0.8016393442622951,0.8
+office_chairs,qwen-72,qwen-32,armrests=fixed,both meet it,610,0.8704918032786885,0.8524590163934426
+office_chairs,gemma-27,olmo-32,armrests=fixed,none meets it,387,0.8708010335917312,0.42377260981912146
+office_chairs,gemma-27,qwen-72,armrests=fixed,none meets it,387,0.8708010335917312,0.834625322997416
+office_chairs,gemma-27,qwen-32,armrests=fixed,none meets it,387,0.8785529715762274,0.7829457364341085
+office_chairs,olmo-32,qwen-72,armrests=fixed,none meets it,387,0.8837209302325582,0.35142118863049093
+office_chairs,olmo-32,qwen-32,armrests=fixed,none meets it,387,0.8682170542635659,0.268733850129199
+office_chairs,qwen-72,qwen-32,armrests=fixed,none meets it,387,0.9043927648578811,0.8294573643410853
+office_chairs,gemma-27,olmo-32,upholstery=velvet,one meets it,576,0.8576388888888888,1.0
+office_chairs,gemma-27,qwen-72,upholstery=velvet,one meets it,576,0.9131944444444444,1.0
+office_chairs,gemma-27,qwen-32,upholstery=velvet,one meets it,576,0.8576388888888888,1.0
+office_chairs,olmo-32,qwen-72,upholstery=velvet,one meets it,576,0.8472222222222222,1.0
+office_chairs,olmo-32,qwen-32,upholstery=velvet,one meets it,576,0.8263888888888888,1.0
+office_chairs,qwen-72,qwen-32,upholstery=velvet,one meets it,576,0.8993055555555556,1.0
+office_chairs,gemma-27,olmo-32,upholstery=velvet,both meet it,48,0.8125,0.7083333333333334
+office_chairs,gemma-27,qwen-72,upholstery=velvet,both meet it,48,0.8541666666666666,0.8125
+office_chairs,gemma-27,qwen-32,upholstery=velvet,both meet it,48,0.6875,0.625
+office_chairs,olmo-32,qwen-72,upholstery=velvet,both meet it,48,0.8333333333333334,0.6041666666666666
+office_chairs,olmo-32,qwen-32,upholstery=velvet,both meet it,48,0.8333333333333334,0.625
+office_chairs,qwen-72,qwen-32,upholstery=velvet,both meet it,48,0.75,0.6041666666666666
+office_chairs,gemma-27,olmo-32,upholstery=velvet,none meets it,1376,0.8815406976744186,0.7543604651162791
+office_chairs,gemma-27,qwen-72,upholstery=velvet,none meets it,1376,0.8989825581395349,0.6816860465116279
+office_chairs,gemma-27,qwen-32,upholstery=velvet,none meets it,1376,0.8524709302325582,0.7049418604651163
+office_chairs,olmo-32,qwen-72,upholstery=velvet,none meets it,1376,0.8989825581395349,0.6715116279069767
+office_chairs,olmo-32,qwen-32,upholstery=velvet,none meets it,1376,0.8590116279069767,0.6976744186046512
+office_chairs,qwen-72,qwen-32,upholstery=velvet,none meets it,1376,0.8837209302325582,0.8502906976744186
+office_chairs,gemma-27,olmo-32,chair_type=conference,one meets it,312,0.8365384615384616,0.9711538461538461
+office_chairs,gemma-27,qwen-72,chair_type=conference,one meets it,312,0.8333333333333334,0.9935897435897436
+office_chairs,gemma-27,qwen-32,chair_type=conference,one meets it,312,0.7980769230769231,1.0
+office_chairs,olmo-32,qwen-72,chair_type=conference,one meets it,312,0.8108974358974359,0.9775641025641025
+office_chairs,olmo-32,qwen-32,chair_type=conference,one meets it,312,0.8012820512820513,0.9711538461538461
+office_chairs,qwen-72,qwen-32,chair_type=conference,one meets it,312,0.7852564102564102,0.9935897435897436
+office_chairs,gemma-27,olmo-32,chair_type=conference,none meets it,1679,0.8802858844550328,0.7879690291840381
+office_chairs,gemma-27,qwen-72,chair_type=conference,none meets it,1679,0.9148302561048243,0.8904109589041096
+office_chairs,gemma-27,qwen-32,chair_type=conference,none meets it,1679,0.8594401429422275,0.703394877903514
+office_chairs,olmo-32,qwen-72,chair_type=conference,none meets it,1679,0.8957712924359738,0.840381179273377
+office_chairs,olmo-32,qwen-32,chair_type=conference,none meets it,1679,0.8576533650982728,0.7778439547349613
+office_chairs,qwen-72,qwen-32,chair_type=conference,none meets it,1679,0.9029184038117928,0.726027397260274
+office_chairs,gemma-27,olmo-32,armrests=adjustable+frame=metal+seat_color=black,one meets it,263,0.9505703422053232,0.9885931558935361
+office_chairs,gemma-27,qwen-72,armrests=adjustable+frame=metal+seat_color=black,one meets it,263,0.9543726235741445,0.9923954372623575
+office_chairs,gemma-27,qwen-32,armrests=adjustable+frame=metal+seat_color=black,one meets it,263,0.9619771863117871,0.9961977186311787
+office_chairs,olmo-32,qwen-72,armrests=adjustable+frame=metal+seat_color=black,one meets it,263,0.9657794676806084,0.9961977186311787
+office_chairs,olmo-32,qwen-32,armrests=adjustable+frame=metal+seat_color=black,one meets it,263,0.9657794676806084,0.9923954372623575
+office_chairs,qwen-72,qwen-32,armrests=adjustable+frame=metal+seat_color=black,one meets it,263,0.9771863117870723,0.9961977186311787
+office_chairs,gemma-27,olmo-32,armrests=adjustable+frame=metal+seat_color=black,none meets it,1723,0.8624492164828786,0.8961114335461404
+office_chairs,gemma-27,qwen-72,armrests=adjustable+frame=metal+seat_color=black,none meets it,1723,0.8961114335461404,0.9077190946024376
+office_chairs,gemma-27,qwen-32,armrests=adjustable+frame=metal+seat_color=black,none meets it,1723,0.8334300638421358,0.8589669181659896
+office_chairs,olmo-32,qwen-72,armrests=adjustable+frame=metal+seat_color=black,none meets it,1723,0.8699941961694718,0.922228670922809
+office_chairs,olmo-32,qwen-32,armrests=adjustable+frame=metal+seat_color=black,none meets it,1723,0.8305281485780616,0.8966918165989554
+office_chairs,qwen-72,qwen-32,armrests=adjustable+frame=metal+seat_color=black,none meets it,1723,0.8711549622751016,0.9106210098665118
+office_chairs,gemma-27,olmo-32,armrests=none+upholstery=velvet,one meets it,180,0.9111111111111111,1.0
+office_chairs,gemma-27,qwen-72,armrests=none+upholstery=velvet,one meets it,180,0.9222222222222223,1.0
+office_chairs,gemma-27,qwen-32,armrests=none+upholstery=velvet,one meets it,180,0.8277777777777777,1.0
+office_chairs,olmo-32,qwen-72,armrests=none+upholstery=velvet,one meets it,180,0.9111111111111111,1.0
+office_chairs,olmo-32,qwen-32,armrests=none+upholstery=velvet,one meets it,180,0.8611111111111112,1.0
+office_chairs,qwen-72,qwen-32,armrests=none+upholstery=velvet,one meets it,180,0.8722222222222222,1.0
+office_chairs,gemma-27,olmo-32,armrests=none+upholstery=velvet,none meets it,1818,0.8696369636963697,0.8531353135313532
+office_chairs,gemma-27,qwen-72,armrests=none+upholstery=velvet,none meets it,1818,0.9004400440044005,0.8591859185918592
+office_chairs,gemma-27,qwen-32,armrests=none+upholstery=velvet,none meets it,1818,0.8525852585258525,0.8228822882288229
+office_chairs,olmo-32,qwen-72,armrests=none+upholstery=velvet,none meets it,1818,0.8795379537953796,0.8080308030803081
+office_chairs,olmo-32,qwen-32,armrests=none+upholstery=velvet,none meets it,1818,0.8476347634763476,0.8025302530253026
+office_chairs,qwen-72,qwen-32,armrests=none+upholstery=velvet,none meets it,1818,0.8861386138613861,0.8712871287128713
+office_chairs,gemma-27,olmo-32,frame=plastic,one meets it,649,0.9075500770416025,1.0
+office_chairs,gemma-27,qwen-72,frame=plastic,one meets it,649,0.9121725731895224,1.0
+office_chairs,gemma-27,qwen-32,frame=plastic,one meets it,649,0.8351309707241911,1.0
+office_chairs,olmo-32,qwen-72,frame=plastic,one meets it,649,0.9060092449922958,1.0
+office_chairs,olmo-32,qwen-32,frame=plastic,one meets it,649,0.8351309707241911,1.0
+office_chairs,qwen-72,qwen-32,frame=plastic,one meets it,649,0.8736517719568567,1.0
+office_chairs,gemma-27,olmo-32,frame=plastic,both meet it,82,0.8658536585365854,0.8902439024390244
+office_chairs,gemma-27,qwen-72,frame=plastic,both meet it,82,0.9146341463414634,0.8902439024390244
+office_chairs,gemma-27,qwen-32,frame=plastic,both meet it,82,0.9024390243902439,0.7439024390243902
+office_chairs,olmo-32,qwen-72,frame=plastic,both meet it,82,0.9024390243902439,0.926829268292683
+office_chairs,olmo-32,qwen-32,frame=plastic,both meet it,82,0.9146341463414634,0.7804878048780488
+office_chairs,qwen-72,qwen-32,frame=plastic,both meet it,82,0.9390243902439024,0.8292682926829268
+office_chairs,gemma-27,olmo-32,frame=plastic,none meets it,1269,0.8557919621749409,0.8416075650118203
+office_chairs,gemma-27,qwen-72,frame=plastic,none meets it,1269,0.8959810874704491,0.7943262411347518
+office_chairs,gemma-27,qwen-32,frame=plastic,none meets it,1269,0.8542159180457053,0.7762017336485422
+office_chairs,olmo-32,qwen-72,frame=plastic,none meets it,1269,0.8691883372734437,0.8250591016548463
+office_chairs,olmo-32,qwen-32,frame=plastic,none meets it,1269,0.8518518518518519,0.7911741528762806
+office_chairs,qwen-72,qwen-32,frame=plastic,none meets it,1269,0.8873128447596532,0.7565011820330969
+office_chairs,gemma-27,olmo-32,upholstery=mesh,one meets it,314,0.9012738853503185,1.0
+office_chairs,gemma-27,qwen-72,upholstery=mesh,one meets it,314,0.8949044585987261,1.0
+office_chairs,gemma-27,qwen-32,upholstery=mesh,one meets it,314,0.8980891719745223,1.0
+office_chairs,olmo-32,qwen-72,upholstery=mesh,one meets it,314,0.9331210191082803,1.0
+office_chairs,olmo-32,qwen-32,upholstery=mesh,one meets it,314,0.9267515923566879,1.0
+office_chairs,qwen-72,qwen-32,upholstery=mesh,one meets it,314,0.9394904458598726,1.0
+office_chairs,gemma-27,olmo-32,upholstery=mesh,none meets it,1671,0.8671454219030521,0.8737283064033513
+office_chairs,gemma-27,qwen-72,upholstery=mesh,none meets it,1671,0.9024536205864752,0.9078396169958108
+office_chairs,gemma-27,qwen-32,upholstery=mesh,none meets it,1671,0.8396169958108917,0.8402154398563735
+office_chairs,olmo-32,qwen-72,upholstery=mesh,none meets it,1671,0.8725314183123878,0.83901855176541
+office_chairs,olmo-32,qwen-32,upholstery=mesh,none meets it,1671,0.8336325553560742,0.8635547576301615
+office_chairs,qwen-72,qwen-32,upholstery=mesh,none meets it,1671,0.8737283064033513,0.812687013764213
+office_chairs,gemma-27,olmo-32,frame_color=gold,one meets it,399,0.8596491228070176,1.0
+office_chairs,gemma-27,qwen-72,frame_color=gold,one meets it,399,0.9172932330827067,1.0
+office_chairs,gemma-27,qwen-32,frame_color=gold,one meets it,399,0.8421052631578947,1.0
+office_chairs,olmo-32,qwen-72,frame_color=gold,one meets it,399,0.8822055137844611,1.0
+office_chairs,olmo-32,qwen-32,frame_color=gold,one meets it,399,0.8220551378446115,1.0
+office_chairs,qwen-72,qwen-32,frame_color=gold,one meets it,399,0.87468671679198,1.0
+office_chairs,gemma-27,olmo-32,frame_color=gold,none meets it,1575,0.8774603174603175,0.7022222222222222
+office_chairs,gemma-27,qwen-72,frame_color=gold,none meets it,1575,0.8996825396825396,0.8368253968253968
+office_chairs,gemma-27,qwen-32,frame_color=gold,none meets it,1575,0.8539682539682539,0.7720634920634921
+office_chairs,olmo-32,qwen-72,frame_color=gold,none meets it,1575,0.8844444444444445,0.7942857142857143
+office_chairs,olmo-32,qwen-32,frame_color=gold,none meets it,1575,0.8584126984126984,0.7625396825396825
+office_chairs,qwen-72,qwen-32,frame_color=gold,none meets it,1575,0.8882539682539683,0.8171428571428572
+office_chairs,gemma-27,olmo-32,armrests=fixed+upholstery=fabric,one meets it,495,0.8545454545454545,1.0
+office_chairs,gemma-27,qwen-72,armrests=fixed+upholstery=fabric,one meets it,495,0.8686868686868687,1.0
+office_chairs,gemma-27,qwen-32,armrests=fixed+upholstery=fabric,one meets it,495,0.8141414141414142,1.0
+office_chairs,olmo-32,qwen-72,armrests=fixed+upholstery=fabric,one meets it,495,0.8848484848484849,1.0
+office_chairs,olmo-32,qwen-32,armrests=fixed+upholstery=fabric,one meets it,495,0.8424242424242424,1.0
+office_chairs,qwen-72,qwen-32,armrests=fixed+upholstery=fabric,one meets it,495,0.8848484848484849,1.0
+office_chairs,gemma-27,olmo-32,armrests=fixed+upholstery=fabric,both meet it,42,0.8571428571428571,0.7857142857142857
+office_chairs,gemma-27,qwen-72,armrests=fixed+upholstery=fabric,both meet it,42,0.9047619047619048,0.8809523809523809
+office_chairs,gemma-27,qwen-32,armrests=fixed+upholstery=fabric,both meet it,42,0.8333333333333334,0.8333333333333334
+office_chairs,olmo-32,qwen-72,armrests=fixed+upholstery=fabric,both meet it,42,0.8571428571428571,0.7619047619047619
+office_chairs,olmo-32,qwen-32,armrests=fixed+upholstery=fabric,both meet it,42,0.8333333333333334,0.8095238095238095
+office_chairs,qwen-72,qwen-32,armrests=fixed+upholstery=fabric,both meet it,42,0.8809523809523809,0.8095238095238095
+office_chairs,gemma-27,olmo-32,armrests=fixed+upholstery=fabric,none meets it,1463,0.8796992481203008,0.7935748462064252
+office_chairs,gemma-27,qwen-72,armrests=fixed+upholstery=fabric,none meets it,1463,0.9131920710868079,0.8673957621326043
+office_chairs,gemma-27,qwen-32,armrests=fixed+upholstery=fabric,none meets it,1463,0.8626110731373889,0.7464114832535885
+office_chairs,olmo-32,qwen-72,armrests=fixed+upholstery=fabric,none meets it,1463,0.8824333561175667,0.8585099111414901
+office_chairs,olmo-32,qwen-32,armrests=fixed+upholstery=fabric,none meets it,1463,0.8516746411483254,0.8086124401913876
+office_chairs,qwen-72,qwen-32,armrests=fixed+upholstery=fabric,none meets it,1463,0.8851674641148325,0.784688995215311
+office_chairs,gemma-27,olmo-32,armrests=adjustable,one meets it,657,0.9771689497716894,1.0
+office_chairs,gemma-27,qwen-72,armrests=adjustable,one meets it,657,0.9802130898021308,1.0
+office_chairs,gemma-27,qwen-32,armrests=adjustable,one meets it,657,0.9923896499238964,1.0
+office_chairs,olmo-32,qwen-72,armrests=adjustable,one meets it,657,0.9756468797564688,1.0
+office_chairs,olmo-32,qwen-32,armrests=adjustable,one meets it,657,0.9726027397260274,1.0
+office_chairs,qwen-72,qwen-32,armrests=adjustable,one meets it,657,0.9817351598173516,1.0
+office_chairs,gemma-27,olmo-32,armrests=adjustable,both meet it,94,0.7659574468085106,0.7659574468085106
+office_chairs,gemma-27,qwen-72,armrests=adjustable,both meet it,94,0.7553191489361702,0.7446808510638298
+office_chairs,gemma-27,qwen-32,armrests=adjustable,both meet it,94,0.776595744680851,0.776595744680851
+office_chairs,olmo-32,qwen-72,armrests=adjustable,both meet it,94,0.8085106382978723,0.8297872340425532
+office_chairs,olmo-32,qwen-32,armrests=adjustable,both meet it,94,0.8191489361702128,0.7978723404255319
+office_chairs,qwen-72,qwen-32,armrests=adjustable,both meet it,94,0.8723404255319149,0.776595744680851
+office_chairs,gemma-27,olmo-32,armrests=adjustable,none meets it,1249,0.8262610088070457,0.8646917534027222
+office_chairs,gemma-27,qwen-72,armrests=adjustable,none meets it,1249,0.8718975180144115,0.9031224979983987
+office_chairs,gemma-27,qwen-32,armrests=adjustable,none meets it,1249,0.7806244995996797,0.8630904723779024
+office_chairs,olmo-32,qwen-72,armrests=adjustable,none meets it,1249,0.8390712570056045,0.8398718975180144
+office_chairs,olmo-32,qwen-32,armrests=adjustable,none meets it,1249,0.7862289831865492,0.7822257806244995
+office_chairs,qwen-72,qwen-32,armrests=adjustable,none meets it,1249,0.8350680544435548,0.8895116092874299
+office_chairs,gemma-27,olmo-32,frame=metal,one meets it,865,0.8855491329479769,1.0
+office_chairs,gemma-27,qwen-72,frame=metal,one meets it,865,0.915606936416185,1.0
+office_chairs,gemma-27,qwen-32,frame=metal,one meets it,865,0.8393063583815029,1.0
+office_chairs,olmo-32,qwen-72,frame=metal,one meets it,865,0.8797687861271676,1.0
+office_chairs,olmo-32,qwen-32,frame=metal,one meets it,865,0.8242774566473988,1.0
+office_chairs,qwen-72,qwen-32,frame=metal,one meets it,865,0.8682080924855491,1.0
+office_chairs,gemma-27,olmo-32,frame=metal,both meet it,917,0.8582333696837514,0.836423118865867
+office_chairs,gemma-27,qwen-72,frame=metal,both meet it,917,0.8887677208287895,0.8898582333696837
+office_chairs,gemma-27,qwen-32,frame=metal,both meet it,917,0.8527808069792803,0.8604143947655398
+office_chairs,olmo-32,qwen-72,frame=metal,both meet it,917,0.8767720828789531,0.8375136314067612
+office_chairs,olmo-32,qwen-32,frame=metal,both meet it,917,0.8593238822246456,0.8320610687022901
+office_chairs,qwen-72,qwen-32,frame=metal,both meet it,917,0.8920392584514721,0.8964013086150491
+office_chairs,gemma-27,olmo-32,frame=metal,none meets it,218,0.8853211009174312,0.8302752293577982
+office_chairs,gemma-27,qwen-72,frame=metal,none meets it,218,0.9036697247706422,0.8623853211009175
+office_chairs,gemma-27,qwen-32,frame=metal,none meets it,218,0.8807339449541285,0.7110091743119266
+office_chairs,olmo-32,qwen-72,frame=metal,none meets it,218,0.9174311926605505,0.8211009174311926
+office_chairs,olmo-32,qwen-32,frame=metal,none meets it,218,0.9036697247706422,0.6697247706422018
+office_chairs,qwen-72,qwen-32,frame=metal,none meets it,218,0.9220183486238532,0.7752293577981652
+office_chairs,gemma-27,olmo-32,seat_color=black,one meets it,950,0.8821052631578947,1.0
+office_chairs,gemma-27,qwen-72,seat_color=black,one meets it,950,0.92,1.0
+office_chairs,gemma-27,qwen-32,seat_color=black,one meets it,950,0.8673684210526316,1.0
+office_chairs,olmo-32,qwen-72,seat_color=black,one meets it,950,0.8947368421052632,1.0
+office_chairs,olmo-32,qwen-32,seat_color=black,one meets it,950,0.8589473684210527,1.0
+office_chairs,qwen-72,qwen-32,seat_color=black,one meets it,950,0.9031578947368422,1.0
+office_chairs,gemma-27,olmo-32,seat_color=black,both meet it,259,0.888030888030888,0.7413127413127413
+office_chairs,gemma-27,qwen-72,seat_color=black,both meet it,259,0.888030888030888,0.8378378378378378
+office_chairs,gemma-27,qwen-32,seat_color=black,both meet it,259,0.8648648648648649,0.7683397683397684
+office_chairs,olmo-32,qwen-72,seat_color=black,both meet it,259,0.888030888030888,0.8571428571428571
+office_chairs,olmo-32,qwen-32,seat_color=black,both meet it,259,0.8764478764478765,0.8648648648648649
+office_chairs,qwen-72,qwen-32,seat_color=black,both meet it,259,0.9073359073359073,0.8841698841698842
+office_chairs,gemma-27,olmo-32,seat_color=black,none meets it,791,0.8571428571428571,0.8255372945638433
+office_chairs,gemma-27,qwen-72,seat_color=black,none meets it,791,0.8849557522123894,0.8950695322376738
+office_chairs,gemma-27,qwen-32,seat_color=black,none meets it,791,0.8242730720606827,0.8002528445006322
+office_chairs,olmo-32,qwen-72,seat_color=black,none meets it,791,0.865992414664981,0.8495575221238938
+office_chairs,olmo-32,qwen-32,seat_color=black,none meets it,791,0.8280657395701644,0.8407079646017699
+office_chairs,qwen-72,qwen-32,seat_color=black,none meets it,791,0.8558786346396966,0.8495575221238938
+office_chairs,gemma-27,olmo-32,upholstery=fabric,one meets it,815,0.8711656441717791,1.0
+office_chairs,gemma-27,qwen-72,upholstery=fabric,one meets it,815,0.8822085889570552,0.9950920245398773
+office_chairs,gemma-27,qwen-32,upholstery=fabric,one meets it,815,0.8368098159509203,1.0
+office_chairs,olmo-32,qwen-72,upholstery=fabric,one meets it,815,0.894478527607362,0.9950920245398773
+office_chairs,olmo-32,qwen-32,upholstery=fabric,one meets it,815,0.852760736196319,1.0
+office_chairs,qwen-72,qwen-32,upholstery=fabric,one meets it,815,0.8858895705521472,0.9950920245398773
+office_chairs,gemma-27,olmo-32,upholstery=fabric,both meet it,168,0.9226190476190477,0.9285714285714286
+office_chairs,gemma-27,qwen-72,upholstery=fabric,both meet it,168,0.9523809523809523,0.9464285714285714
+office_chairs,gemma-27,qwen-32,upholstery=fabric,both meet it,168,0.8988095238095238,0.8154761904761905
+office_chairs,olmo-32,qwen-72,upholstery=fabric,both meet it,168,0.9345238095238095,0.9583333333333334
+office_chairs,olmo-32,qwen-32,upholstery=fabric,both meet it,168,0.8928571428571429,0.8154761904761905
+office_chairs,qwen-72,qwen-32,upholstery=fabric,both meet it,168,0.9226190476190477,0.8095238095238095
+office_chairs,gemma-27,olmo-32,upholstery=fabric,none meets it,1017,0.8662733529990168,0.8279252704031466
+office_chairs,gemma-27,qwen-72,upholstery=fabric,none meets it,1017,0.9095378564405113,0.8829891838741396
+office_chairs,gemma-27,qwen-32,upholstery=fabric,none meets it,1017,0.8525073746312685,0.7876106194690266
+office_chairs,olmo-32,qwen-72,upholstery=fabric,none meets it,1017,0.8643067846607669,0.8092428711897739
+office_chairs,olmo-32,qwen-32,upholstery=fabric,none meets it,1017,0.8387413962635202,0.7453294001966568
+office_chairs,qwen-72,qwen-32,upholstery=fabric,none meets it,1017,0.8780727630285152,0.8357915437561455
+area_rugs,gemma-27,olmo-32,pattern=animal print,one meets it,129,0.7829457364341085,1.0
+area_rugs,gemma-27,qwen-72,pattern=animal print,one meets it,129,0.8294573643410853,1.0
+area_rugs,gemma-27,qwen-32,pattern=animal print,one meets it,129,0.8372093023255814,1.0
+area_rugs,olmo-32,qwen-72,pattern=animal print,one meets it,129,0.875968992248062,1.0
+area_rugs,olmo-32,qwen-32,pattern=animal print,one meets it,129,0.8062015503875969,1.0
+area_rugs,qwen-72,qwen-32,pattern=animal print,one meets it,129,0.8527131782945736,1.0
+area_rugs,gemma-27,olmo-32,pattern=animal print,none meets it,1869,0.8228999464954521,0.7421080791867308
+area_rugs,gemma-27,qwen-72,pattern=animal print,none meets it,1869,0.8828250401284109,0.7158908507223114
+area_rugs,gemma-27,qwen-32,pattern=animal print,none meets it,1869,0.8405564472980204,0.7201712145532371
+area_rugs,olmo-32,qwen-72,pattern=animal print,none meets it,1869,0.8287854467629748,0.7469234884965222
+area_rugs,olmo-32,qwen-32,pattern=animal print,none meets it,1869,0.8453718566078117,0.6998394863563403
+area_rugs,qwen-72,qwen-32,pattern=animal print,none meets it,1869,0.8485821294810059,0.7378277153558053
+area_rugs,gemma-27,olmo-32,color=yellow,one meets it,104,0.8557692307692307,1.0
+area_rugs,gemma-27,qwen-72,color=yellow,one meets it,104,0.9230769230769231,1.0
+area_rugs,gemma-27,qwen-32,color=yellow,one meets it,104,0.8269230769230769,1.0
+area_rugs,olmo-32,qwen-72,color=yellow,one meets it,104,0.875,1.0
+area_rugs,olmo-32,qwen-32,color=yellow,one meets it,104,0.875,1.0
+area_rugs,qwen-72,qwen-32,color=yellow,one meets it,104,0.8076923076923077,1.0
+area_rugs,gemma-27,olmo-32,color=yellow,none meets it,1893,0.8182778658214475,0.7311146328578975
+area_rugs,gemma-27,qwen-72,color=yellow,none meets it,1893,0.8769149498151083,0.8040147913365029
+area_rugs,gemma-27,qwen-32,color=yellow,none meets it,1893,0.8415213946117274,0.7490755414685684
+area_rugs,olmo-32,qwen-72,color=yellow,none meets it,1893,0.8293713681986266,0.7606973058637084
+area_rugs,olmo-32,qwen-32,color=yellow,none meets it,1893,0.8404648705758055,0.7353407290015848
+area_rugs,qwen-72,qwen-32,color=yellow,none meets it,1893,0.8515583729529846,0.8024300052826202
+area_rugs,gemma-27,olmo-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,none meets it,1983,0.8184568835098336,0.8512355017650025
+area_rugs,gemma-27,qwen-72,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,none meets it,1983,0.8784669692385275,0.8683812405446294
+area_rugs,gemma-27,qwen-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,none meets it,1983,0.8391326273323247,0.8623298033282905
+area_rugs,olmo-32,qwen-72,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,none meets it,1983,0.8300554715078164,0.7972768532526475
+area_rugs,olmo-32,qwen-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,none meets it,1983,0.8411497730711044,0.8093797276853253
+area_rugs,qwen-72,qwen-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,none meets it,1983,0.8477054967221381,0.9172970247100353
+area_rugs,gemma-27,olmo-32,color=pink,one meets it,156,0.8269230769230769,1.0
+area_rugs,gemma-27,qwen-72,color=pink,one meets it,156,0.8269230769230769,1.0
+area_rugs,gemma-27,qwen-32,color=pink,one meets it,156,0.8141025641025641,1.0
+area_rugs,olmo-32,qwen-72,color=pink,one meets it,156,0.9102564102564102,1.0
+area_rugs,olmo-32,qwen-32,color=pink,one meets it,156,0.9358974358974359,1.0
+area_rugs,qwen-72,qwen-32,color=pink,one meets it,156,0.8974358974358975,1.0
+area_rugs,gemma-27,olmo-32,color=pink,none meets it,1842,0.8192182410423453,0.758957654723127
+area_rugs,gemma-27,qwen-72,color=pink,none meets it,1842,0.8838219326818675,0.8425624321389794
+area_rugs,gemma-27,qwen-32,color=pink,none meets it,1842,0.8425624321389794,0.8165038002171553
+area_rugs,olmo-32,qwen-72,color=pink,none meets it,1842,0.8246471226927253,0.758957654723127
+area_rugs,olmo-32,qwen-32,color=pink,none meets it,1842,0.8344191096634094,0.7785016286644951
+area_rugs,qwen-72,qwen-32,color=pink,none meets it,1842,0.8447339847991314,0.8284473398479913
+area_rugs,gemma-27,olmo-32,material=polyester+style=traditional,one meets it,174,0.8908045977011494,1.0
+area_rugs,gemma-27,qwen-72,material=polyester+style=traditional,one meets it,174,0.9482758620689655,1.0
+area_rugs,gemma-27,qwen-32,material=polyester+style=traditional,one meets it,174,0.9425287356321839,1.0
+area_rugs,olmo-32,qwen-72,material=polyester+style=traditional,one meets it,174,0.896551724137931,1.0
+area_rugs,olmo-32,qwen-32,material=polyester+style=traditional,one meets it,174,0.9022988505747126,1.0
+area_rugs,qwen-72,qwen-32,material=polyester+style=traditional,one meets it,174,0.9482758620689655,1.0
+area_rugs,gemma-27,olmo-32,material=polyester+style=traditional,none meets it,1824,0.8135964912280702,0.8689692982456141
+area_rugs,gemma-27,qwen-72,material=polyester+style=traditional,none meets it,1824,0.8733552631578947,0.9024122807017544
+area_rugs,gemma-27,qwen-32,material=polyester+style=traditional,none meets it,1824,0.831140350877193,0.8689692982456141
+area_rugs,olmo-32,qwen-72,material=polyester+style=traditional,none meets it,1824,0.825109649122807,0.8569078947368421
+area_rugs,olmo-32,qwen-32,material=polyester+style=traditional,none meets it,1824,0.8366228070175439,0.8333333333333334
+area_rugs,qwen-72,qwen-32,material=polyester+style=traditional,none meets it,1824,0.8393640350877193,0.9270833333333334
+area_rugs,gemma-27,olmo-32,pattern=animal print+style=traditional,one meets it,46,0.8478260869565217,1.0
+area_rugs,gemma-27,qwen-72,pattern=animal print+style=traditional,one meets it,46,0.8695652173913043,1.0
+area_rugs,gemma-27,qwen-32,pattern=animal print+style=traditional,one meets it,46,0.9130434782608695,1.0
+area_rugs,olmo-32,qwen-72,pattern=animal print+style=traditional,one meets it,46,0.8913043478260869,1.0
+area_rugs,olmo-32,qwen-32,pattern=animal print+style=traditional,one meets it,46,0.8913043478260869,1.0
+area_rugs,qwen-72,qwen-32,pattern=animal print+style=traditional,one meets it,46,0.9130434782608695,1.0
+area_rugs,gemma-27,olmo-32,pattern=animal print+style=traditional,none meets it,1954,0.8193449334698055,0.8986693961105425
+area_rugs,gemma-27,qwen-72,pattern=animal print+style=traditional,none meets it,1954,0.8797338792221086,0.9114636642784033
+area_rugs,gemma-27,qwen-32,pattern=animal print+style=traditional,none meets it,1954,0.838792221084954,0.906345957011259
+area_rugs,olmo-32,qwen-72,pattern=animal print+style=traditional,none meets it,1954,0.8300921187308086,0.8776867963152508
+area_rugs,olmo-32,qwen-32,pattern=animal print+style=traditional,none meets it,1954,0.8413510747185261,0.8572159672466735
+area_rugs,qwen-72,qwen-32,pattern=animal print+style=traditional,none meets it,1954,0.8474923234390993,0.9263050153531218
+area_rugs,gemma-27,olmo-32,style=industrial,one meets it,274,0.7043795620437956,1.0
+area_rugs,gemma-27,qwen-72,style=industrial,one meets it,274,0.8211678832116789,1.0
+area_rugs,gemma-27,qwen-32,style=industrial,one meets it,274,0.7846715328467153,1.0
+area_rugs,olmo-32,qwen-72,style=industrial,one meets it,274,0.7591240875912408,1.0
+area_rugs,olmo-32,qwen-32,style=industrial,one meets it,274,0.8467153284671532,1.0
+area_rugs,qwen-72,qwen-32,style=industrial,one meets it,274,0.8321167883211679,1.0
+area_rugs,gemma-27,olmo-32,style=industrial,none meets it,1716,0.8385780885780886,0.8962703962703963
+area_rugs,gemma-27,qwen-72,style=industrial,none meets it,1716,0.8898601398601399,0.9020979020979021
+area_rugs,gemma-27,qwen-32,style=industrial,none meets it,1716,0.8496503496503497,0.9026806526806527
+area_rugs,olmo-32,qwen-72,style=industrial,none meets it,1716,0.8426573426573427,0.8811188811188811
+area_rugs,olmo-32,qwen-32,style=industrial,none meets it,1716,0.8409090909090909,0.918997668997669
+area_rugs,qwen-72,qwen-32,style=industrial,none meets it,1716,0.8513986013986014,0.9061771561771562
+area_rugs,gemma-27,olmo-32,material=polyester+style=traditional+technique=machine-woven,one meets it,146,0.8904109589041096,1.0
+area_rugs,gemma-27,qwen-72,material=polyester+style=traditional+technique=machine-woven,one meets it,146,0.9383561643835616,1.0
+area_rugs,gemma-27,qwen-32,material=polyester+style=traditional+technique=machine-woven,one meets it,146,0.9383561643835616,1.0
+area_rugs,olmo-32,qwen-72,material=polyester+style=traditional+technique=machine-woven,one meets it,146,0.8972602739726028,1.0
+area_rugs,olmo-32,qwen-32,material=polyester+style=traditional+technique=machine-woven,one meets it,146,0.8972602739726028,1.0
+area_rugs,qwen-72,qwen-32,material=polyester+style=traditional+technique=machine-woven,one meets it,146,0.9452054794520548,1.0
+area_rugs,gemma-27,olmo-32,material=polyester+style=traditional+technique=machine-woven,none meets it,1852,0.8147948164146869,0.9017278617710583
+area_rugs,gemma-27,qwen-72,material=polyester+style=traditional+technique=machine-woven,none meets it,1852,0.8752699784017278,0.9114470842332614
+area_rugs,gemma-27,qwen-32,material=polyester+style=traditional+technique=machine-woven,none meets it,1852,0.8331533477321814,0.8876889848812095
+area_rugs,olmo-32,qwen-72,material=polyester+style=traditional+technique=machine-woven,none meets it,1852,0.826133909287257,0.8714902807775378
+area_rugs,olmo-32,qwen-32,material=polyester+style=traditional+technique=machine-woven,none meets it,1852,0.838012958963283,0.8596112311015118
+area_rugs,qwen-72,qwen-32,material=polyester+style=traditional+technique=machine-woven,none meets it,1852,0.8412526997840173,0.9298056155507559
+area_rugs,gemma-27,olmo-32,material=polyester,one meets it,594,0.835016835016835,1.0
+area_rugs,gemma-27,qwen-72,material=polyester,one meets it,594,0.8518518518518519,1.0
+area_rugs,gemma-27,qwen-32,material=polyester,one meets it,594,0.8636363636363636,1.0
+area_rugs,olmo-32,qwen-72,material=polyester,one meets it,594,0.8215488215488216,1.0
+area_rugs,olmo-32,qwen-32,material=polyester,one meets it,594,0.8636363636363636,1.0
+area_rugs,qwen-72,qwen-32,material=polyester,one meets it,594,0.8569023569023569,1.0
+area_rugs,gemma-27,olmo-32,material=polyester,both meet it,50,0.8,0.86
+area_rugs,gemma-27,qwen-72,material=polyester,both meet it,50,0.8,0.8
+area_rugs,gemma-27,qwen-32,material=polyester,both meet it,50,0.74,0.68
+area_rugs,olmo-32,qwen-72,material=polyester,both meet it,50,0.84,0.74
+area_rugs,olmo-32,qwen-32,material=polyester,both meet it,50,0.86,0.78
+area_rugs,qwen-72,qwen-32,material=polyester,both meet it,50,0.86,0.84
+area_rugs,gemma-27,olmo-32,material=polyester,none meets it,1356,0.8141592920353983,0.8222713864306784
+area_rugs,gemma-27,qwen-72,material=polyester,none meets it,1356,0.894542772861357,0.9218289085545722
+area_rugs,gemma-27,qwen-32,material=polyester,none meets it,1356,0.834070796460177,0.9004424778761062
+area_rugs,olmo-32,qwen-72,material=polyester,none meets it,1356,0.8355457227138643,0.8392330383480826
+area_rugs,olmo-32,qwen-32,material=polyester,none meets it,1356,0.8325958702064897,0.8495575221238938
+area_rugs,qwen-72,qwen-32,material=polyester,none meets it,1356,0.8451327433628318,0.9328908554572272
+area_rugs,gemma-27,olmo-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,one meets it,34,0.9705882352941176,1.0
+area_rugs,gemma-27,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,one meets it,34,1.0,1.0
+area_rugs,gemma-27,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,one meets it,34,1.0,1.0
+area_rugs,olmo-32,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,one meets it,34,0.9705882352941176,1.0
+area_rugs,olmo-32,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,one meets it,34,0.9705882352941176,1.0
+area_rugs,qwen-72,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,one meets it,34,1.0,1.0
+area_rugs,gemma-27,olmo-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1966,0.8173957273652085,0.8921668362156663
+area_rugs,gemma-27,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1966,0.8774160732451679,0.897761953204476
+area_rugs,gemma-27,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1966,0.8377416073245167,0.8896236012207528
+area_rugs,olmo-32,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1966,0.8290946083418108,0.8413021363173957
+area_rugs,olmo-32,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1966,0.8402848423194303,0.8331637843336724
+area_rugs,qwen-72,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1966,0.8463886063072228,0.9389623601220752
+area_rugs,gemma-27,olmo-32,style=traditional,one meets it,816,0.8468137254901961,1.0
+area_rugs,gemma-27,qwen-72,style=traditional,one meets it,816,0.8897058823529411,1.0
+area_rugs,gemma-27,qwen-32,style=traditional,one meets it,816,0.8590686274509803,1.0
+area_rugs,olmo-32,qwen-72,style=traditional,one meets it,816,0.8615196078431373,1.0
+area_rugs,olmo-32,qwen-32,style=traditional,one meets it,816,0.8504901960784313,1.0
+area_rugs,qwen-72,qwen-32,style=traditional,one meets it,816,0.8737745098039216,1.0
+area_rugs,gemma-27,olmo-32,style=traditional,both meet it,165,0.8242424242424242,0.9333333333333333
+area_rugs,gemma-27,qwen-72,style=traditional,both meet it,165,0.8848484848484849,0.8787878787878788
+area_rugs,gemma-27,qwen-32,style=traditional,both meet it,165,0.793939393939394,0.8181818181818182
+area_rugs,olmo-32,qwen-72,style=traditional,both meet it,165,0.8666666666666667,0.8606060606060606
+area_rugs,olmo-32,qwen-32,style=traditional,both meet it,165,0.8,0.8121212121212121
+area_rugs,qwen-72,qwen-32,style=traditional,both meet it,165,0.8121212121212121,0.8545454545454545
+area_rugs,gemma-27,olmo-32,style=traditional,none meets it,1019,0.7978410206084396,0.7988223748773308
+area_rugs,gemma-27,qwen-72,style=traditional,none meets it,1019,0.8704612365063789,0.8773307163886163
+area_rugs,gemma-27,qwen-32,style=traditional,none meets it,1019,0.8331697742885181,0.8370951913640824
+area_rugs,olmo-32,qwen-72,style=traditional,none meets it,1019,0.8017664376840039,0.8469087340529932
+area_rugs,olmo-32,qwen-32,style=traditional,none meets it,1019,0.8429833169774289,0.8321884200196271
+area_rugs,qwen-72,qwen-32,style=traditional,none meets it,1019,0.8351324828263003,0.900883218842002
+area_rugs,gemma-27,olmo-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1986,0.8187311178247734,0.8464249748237663
+area_rugs,gemma-27,qwen-72,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1986,0.87865055387714,0.8811681772406847
+area_rugs,gemma-27,qwen-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1986,0.8393756294058409,0.879154078549849
+area_rugs,olmo-32,qwen-72,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1986,0.8303121852970795,0.7799597180261832
+area_rugs,olmo-32,qwen-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1986,0.8413897280966768,0.783987915407855
+area_rugs,qwen-72,qwen-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,none meets it,1986,0.8479355488418933,0.9415911379657603
+area_rugs,gemma-27,olmo-32,technique=machine-woven,one meets it,972,0.8425925925925926,0.9434156378600823
+area_rugs,gemma-27,qwen-72,technique=machine-woven,one meets it,972,0.8796296296296297,0.977366255144033
+area_rugs,gemma-27,qwen-32,technique=machine-woven,one meets it,972,0.8518518518518519,0.9866255144032922
+area_rugs,olmo-32,qwen-72,technique=machine-woven,one meets it,972,0.8559670781893004,0.9393004115226338
+area_rugs,olmo-32,qwen-32,technique=machine-woven,one meets it,972,0.852880658436214,0.9423868312757202
+area_rugs,qwen-72,qwen-32,technique=machine-woven,one meets it,972,0.8446502057613169,0.9886831275720165
+area_rugs,gemma-27,olmo-32,technique=machine-woven,both meet it,677,0.7843426883308715,0.6587887740029542
+area_rugs,gemma-27,qwen-72,technique=machine-woven,both meet it,677,0.8670605612998523,0.7740029542097489
+area_rugs,gemma-27,qwen-32,technique=machine-woven,both meet it,677,0.8168389955686853,0.8138847858197932
+area_rugs,olmo-32,qwen-72,technique=machine-woven,both meet it,677,0.793205317577548,0.7163958641063516
+area_rugs,olmo-32,qwen-32,technique=machine-woven,both meet it,677,0.8168389955686853,0.7060561299852289
+area_rugs,qwen-72,qwen-32,technique=machine-woven,both meet it,677,0.8463810930576071,0.8626292466765141
+area_rugs,gemma-27,olmo-32,technique=machine-woven,none meets it,351,0.8262108262108262,0.7065527065527065
+area_rugs,gemma-27,qwen-72,technique=machine-woven,none meets it,351,0.9031339031339032,0.8347578347578347
+area_rugs,gemma-27,qwen-32,technique=machine-woven,none meets it,351,0.8547008547008547,0.8689458689458689
+area_rugs,olmo-32,qwen-72,technique=machine-woven,none meets it,351,0.8376068376068376,0.7464387464387464
+area_rugs,olmo-32,qwen-32,technique=machine-woven,none meets it,351,0.8632478632478633,0.7350427350427351
+area_rugs,qwen-72,qwen-32,technique=machine-woven,none meets it,351,0.8660968660968661,0.9031339031339032
+area_rugs,gemma-27,olmo-32,color=pink+material=polyester,one meets it,71,0.9014084507042254,1.0
+area_rugs,gemma-27,qwen-72,color=pink+material=polyester,one meets it,71,0.8169014084507042,1.0
+area_rugs,gemma-27,qwen-32,color=pink+material=polyester,one meets it,71,0.8591549295774648,1.0
+area_rugs,olmo-32,qwen-72,color=pink+material=polyester,one meets it,71,0.9154929577464789,1.0
+area_rugs,olmo-32,qwen-32,color=pink+material=polyester,one meets it,71,0.9577464788732394,1.0
+area_rugs,qwen-72,qwen-32,color=pink+material=polyester,one meets it,71,0.9014084507042254,1.0
+area_rugs,gemma-27,olmo-32,color=pink+material=polyester,none meets it,1929,0.8170036288232244,0.769310523587351
+area_rugs,gemma-27,qwen-72,color=pink+material=polyester,none meets it,1929,0.8818040435458787,0.8755832037325039
+area_rugs,gemma-27,qwen-32,color=pink+material=polyester,none meets it,1929,0.8398133748055988,0.8532918610679109
+area_rugs,olmo-32,qwen-72,color=pink+material=polyester,none meets it,1929,0.8284085018144116,0.7838258164852255
+area_rugs,olmo-32,qwen-32,color=pink+material=polyester,none meets it,1929,0.838258164852255,0.8175220321410057
+area_rugs,qwen-72,qwen-32,color=pink+material=polyester,none meets it,1929,0.847071021254536,0.909279419388284
+area_rugs,gemma-27,olmo-32,technique=shag,one meets it,217,0.8433179723502304,1.0
+area_rugs,gemma-27,qwen-72,technique=shag,one meets it,217,0.815668202764977,1.0
+area_rugs,gemma-27,qwen-32,technique=shag,one meets it,217,0.8571428571428571,1.0
+area_rugs,olmo-32,qwen-72,technique=shag,one meets it,217,0.8617511520737328,1.0
+area_rugs,olmo-32,qwen-32,technique=shag,one meets it,217,0.9032258064516129,1.0
+area_rugs,qwen-72,qwen-32,technique=shag,one meets it,217,0.8571428571428571,1.0
+area_rugs,gemma-27,olmo-32,technique=shag,none meets it,1780,0.8174157303370787,0.7876404494382022
+area_rugs,gemma-27,qwen-72,technique=shag,none meets it,1780,0.8876404494382022,0.8168539325842696
+area_rugs,gemma-27,qwen-32,technique=shag,none meets it,1780,0.8387640449438202,0.7893258426966292
+area_rugs,olmo-32,qwen-72,technique=shag,none meets it,1780,0.8275280898876405,0.7808988764044944
+area_rugs,olmo-32,qwen-32,technique=shag,none meets it,1780,0.8348314606741573,0.7365168539325843
+area_rugs,qwen-72,qwen-32,technique=shag,none meets it,1780,0.847752808988764,0.803932584269663
+area_rugs,gemma-27,olmo-32,color=pink+material=polyester+technique=shag,one meets it,44,0.8863636363636364,1.0
+area_rugs,gemma-27,qwen-72,color=pink+material=polyester+technique=shag,one meets it,44,0.8409090909090909,1.0
+area_rugs,gemma-27,qwen-32,color=pink+material=polyester+technique=shag,one meets it,44,0.8863636363636364,1.0
+area_rugs,olmo-32,qwen-72,color=pink+material=polyester+technique=shag,one meets it,44,0.9545454545454546,1.0
+area_rugs,olmo-32,qwen-32,color=pink+material=polyester+technique=shag,one meets it,44,1.0,1.0
+area_rugs,qwen-72,qwen-32,color=pink+material=polyester+technique=shag,one meets it,44,0.9545454545454546,1.0
+area_rugs,gemma-27,olmo-32,color=pink+material=polyester+technique=shag,none meets it,1956,0.8185071574642127,0.7704498977505112
+area_rugs,gemma-27,qwen-72,color=pink+material=polyester+technique=shag,none meets it,1956,0.8803680981595092,0.815439672801636
+area_rugs,gemma-27,qwen-32,color=pink+material=polyester+technique=shag,none meets it,1956,0.8394683026584867,0.8026584867075665
+area_rugs,olmo-32,qwen-72,color=pink+material=polyester+technique=shag,none meets it,1956,0.8287321063394683,0.75920245398773
+area_rugs,olmo-32,qwen-32,color=pink+material=polyester+technique=shag,none meets it,1956,0.838957055214724,0.7888548057259713
+area_rugs,qwen-72,qwen-32,color=pink+material=polyester+technique=shag,none meets it,1956,0.8466257668711656,0.9100204498977505
+area_rugs,gemma-27,olmo-32,pattern=floral,one meets it,488,0.8545081967213115,1.0
+area_rugs,gemma-27,qwen-72,pattern=floral,one meets it,488,0.8995901639344263,1.0
+area_rugs,gemma-27,qwen-32,pattern=floral,one meets it,488,0.8340163934426229,1.0
+area_rugs,olmo-32,qwen-72,pattern=floral,one meets it,488,0.860655737704918,1.0
+area_rugs,olmo-32,qwen-32,pattern=floral,one meets it,488,0.860655737704918,1.0
+area_rugs,qwen-72,qwen-32,pattern=floral,one meets it,488,0.8565573770491803,1.0
+area_rugs,gemma-27,olmo-32,pattern=floral,both meet it,33,0.8484848484848485,0.7272727272727273
+area_rugs,gemma-27,qwen-72,pattern=floral,both meet it,33,0.8484848484848485,0.8484848484848485
+area_rugs,gemma-27,qwen-32,pattern=floral,both meet it,33,0.8787878787878788,0.8787878787878788
+area_rugs,olmo-32,qwen-72,pattern=floral,both meet it,33,0.8181818181818182,0.696969696969697
+area_rugs,olmo-32,qwen-32,pattern=floral,both meet it,33,0.8484848484848485,0.7272727272727273
+area_rugs,qwen-72,qwen-32,pattern=floral,both meet it,33,0.8484848484848485,0.9090909090909091
+area_rugs,gemma-27,olmo-32,pattern=floral,none meets it,1479,0.8079783637592968,0.8424611223799865
+area_rugs,gemma-27,qwen-72,pattern=floral,none meets it,1479,0.8735632183908046,0.8728870858688302
+area_rugs,gemma-27,qwen-32,pattern=floral,none meets it,1479,0.8417849898580122,0.8782961460446247
+area_rugs,olmo-32,qwen-72,pattern=floral,none meets it,1479,0.8221771467207573,0.8343475321162948
+area_rugs,olmo-32,qwen-32,pattern=floral,none meets it,1479,0.8363759296822177,0.8640973630831643
+area_rugs,qwen-72,qwen-32,pattern=floral,none meets it,1479,0.8465179175118324,0.8904665314401623
+area_rugs,gemma-27,olmo-32,color=pink+material=polyester+pattern=floral+technique=shag,none meets it,1983,0.8184568835098336,0.7972768532526475
+area_rugs,gemma-27,qwen-72,color=pink+material=polyester+pattern=floral+technique=shag,none meets it,1983,0.8784669692385275,0.8658598083711548
+area_rugs,gemma-27,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,none meets it,1983,0.8391326273323247,0.8502269288956127
+area_rugs,olmo-32,qwen-72,color=pink+material=polyester+pattern=floral+technique=shag,none meets it,1983,0.8300554715078164,0.7710539586485123
+area_rugs,olmo-32,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,none meets it,1983,0.8411497730711044,0.7846696923852748
+area_rugs,qwen-72,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,none meets it,1983,0.8477054967221381,0.9218356026222895
+area_rugs,gemma-27,olmo-32,material=wool,one meets it,675,0.88,1.0
+area_rugs,gemma-27,qwen-72,material=wool,one meets it,675,0.9362962962962963,1.0
+area_rugs,gemma-27,qwen-32,material=wool,one meets it,675,0.8577777777777778,1.0
+area_rugs,olmo-32,qwen-72,material=wool,one meets it,675,0.8814814814814815,1.0
+area_rugs,olmo-32,qwen-32,material=wool,one meets it,675,0.8681481481481481,1.0
+area_rugs,qwen-72,qwen-32,material=wool,one meets it,675,0.8296296296296296,1.0
+area_rugs,gemma-27,olmo-32,material=wool,both meet it,101,0.7326732673267327,0.7326732673267327
+area_rugs,gemma-27,qwen-72,material=wool,both meet it,101,0.8910891089108911,0.900990099009901
+area_rugs,gemma-27,qwen-32,material=wool,both meet it,101,0.8118811881188119,0.8316831683168316
+area_rugs,olmo-32,qwen-72,material=wool,both meet it,101,0.7821782178217822,0.7524752475247525
+area_rugs,olmo-32,qwen-32,material=wool,both meet it,101,0.801980198019802,0.7425742574257426
+area_rugs,qwen-72,qwen-32,material=wool,both meet it,101,0.900990099009901,0.8910891089108911
+area_rugs,gemma-27,olmo-32,material=wool,none meets it,1224,0.7941176470588235,0.696078431372549
+area_rugs,gemma-27,qwen-72,material=wool,none meets it,1224,0.8472222222222222,0.7794117647058824
+area_rugs,gemma-27,qwen-32,material=wool,none meets it,1224,0.8333333333333334,0.7736928104575164
+area_rugs,olmo-32,qwen-72,material=wool,none meets it,1224,0.8080065359477124,0.7352941176470589
+area_rugs,olmo-32,qwen-32,material=wool,none meets it,1224,0.8316993464052288,0.6993464052287581
+area_rugs,qwen-72,qwen-32,material=wool,none meets it,1224,0.8553921568627451,0.7401960784313726
+area_rugs,gemma-27,olmo-32,color=gray,one meets it,520,0.8134615384615385,1.0
+area_rugs,gemma-27,qwen-72,color=gray,one meets it,520,0.8711538461538462,1.0
+area_rugs,gemma-27,qwen-32,color=gray,one meets it,520,0.8442307692307692,1.0
+area_rugs,olmo-32,qwen-72,color=gray,one meets it,520,0.7961538461538461,1.0
+area_rugs,olmo-32,qwen-32,color=gray,one meets it,520,0.8423076923076923,1.0
+area_rugs,qwen-72,qwen-32,color=gray,one meets it,520,0.8423076923076923,1.0
+area_rugs,gemma-27,olmo-32,color=gray,both meet it,48,0.7916666666666666,0.7916666666666666
+area_rugs,gemma-27,qwen-72,color=gray,both meet it,48,0.8125,0.8333333333333334
+area_rugs,gemma-27,qwen-32,color=gray,both meet it,48,0.875,0.8958333333333334
+area_rugs,olmo-32,qwen-72,color=gray,both meet it,48,0.8958333333333334,0.7916666666666666
+area_rugs,olmo-32,qwen-32,color=gray,both meet it,48,0.8333333333333334,0.8125
+area_rugs,qwen-72,qwen-32,color=gray,both meet it,48,0.8125,0.8541666666666666
+area_rugs,gemma-27,olmo-32,color=gray,none meets it,1432,0.8233240223463687,0.7192737430167597
+area_rugs,gemma-27,qwen-72,color=gray,none meets it,1432,0.8847765363128491,0.7465083798882681
+area_rugs,gemma-27,qwen-32,color=gray,none meets it,1432,0.8379888268156425,0.7472067039106145
+area_rugs,olmo-32,qwen-72,color=gray,none meets it,1432,0.8421787709497207,0.8191340782122905
+area_rugs,olmo-32,qwen-32,color=gray,none meets it,1432,0.8428770949720671,0.8058659217877095
+area_rugs,qwen-72,qwen-32,color=gray,none meets it,1432,0.8526536312849162,0.8680167597765364
+area_rugs,gemma-27,olmo-32,color=gray+material=wool+pattern=geometric+style=modern,one meets it,34,1.0,1.0
+area_rugs,gemma-27,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,one meets it,34,1.0,1.0
+area_rugs,gemma-27,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,one meets it,34,0.9705882352941176,1.0
+area_rugs,olmo-32,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,one meets it,34,1.0,1.0
+area_rugs,olmo-32,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,one meets it,34,0.9705882352941176,1.0
+area_rugs,qwen-72,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,one meets it,34,0.9705882352941176,1.0
+area_rugs,gemma-27,olmo-32,color=gray+material=wool+pattern=geometric+style=modern,none meets it,1966,0.8168870803662258,0.8575788402848423
+area_rugs,gemma-27,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,none meets it,1966,0.8774160732451679,0.9114954221770092
+area_rugs,gemma-27,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,none meets it,1966,0.8382502543234995,0.8901322482197355
+area_rugs,olmo-32,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,none meets it,1966,0.828585961342828,0.8911495422177009
+area_rugs,olmo-32,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,none meets it,1966,0.8402848423194303,0.8728382502543235
+area_rugs,qwen-72,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,none meets it,1966,0.8468972533062055,0.9338758901322483
+area_rugs,gemma-27,olmo-32,style=modern,one meets it,640,0.8734375,0.9984375
+area_rugs,gemma-27,qwen-72,style=modern,one meets it,640,0.890625,1.0
+area_rugs,gemma-27,qwen-32,style=modern,one meets it,640,0.8671875,1.0
+area_rugs,olmo-32,qwen-72,style=modern,one meets it,640,0.8578125,0.9984375
+area_rugs,olmo-32,qwen-32,style=modern,one meets it,640,0.890625,0.9984375
+area_rugs,qwen-72,qwen-32,style=modern,one meets it,640,0.8515625,1.0
+area_rugs,gemma-27,olmo-32,style=modern,both meet it,85,0.8235294117647058,0.8235294117647058
+area_rugs,gemma-27,qwen-72,style=modern,both meet it,85,0.8823529411764706,0.8117647058823529
+area_rugs,gemma-27,qwen-32,style=modern,both meet it,85,0.8352941176470589,0.8470588235294118
+area_rugs,olmo-32,qwen-72,style=modern,both meet it,85,0.8470588235294118,0.8470588235294118
+area_rugs,olmo-32,qwen-32,style=modern,both meet it,85,0.8705882352941177,0.8588235294117647
+area_rugs,qwen-72,qwen-32,style=modern,both meet it,85,0.8352941176470589,0.8941176470588236
+area_rugs,gemma-27,olmo-32,style=modern,none meets it,1275,0.7929411764705883,0.8980392156862745
+area_rugs,gemma-27,qwen-72,style=modern,none meets it,1275,0.8737254901960785,0.9043137254901961
+area_rugs,gemma-27,qwen-32,style=modern,none meets it,1275,0.8274509803921568,0.8964705882352941
+area_rugs,olmo-32,qwen-72,style=modern,none meets it,1275,0.8172549019607843,0.8917647058823529
+area_rugs,olmo-32,qwen-32,style=modern,none meets it,1275,0.8164705882352942,0.8603921568627451
+area_rugs,qwen-72,qwen-32,style=modern,none meets it,1275,0.8486274509803922,0.9011764705882352
+area_rugs,gemma-27,olmo-32,material=wool+style=modern,one meets it,174,0.9252873563218391,1.0
+area_rugs,gemma-27,qwen-72,material=wool+style=modern,one meets it,174,0.9942528735632183,1.0
+area_rugs,gemma-27,qwen-32,material=wool+style=modern,one meets it,174,0.9022988505747126,1.0
+area_rugs,olmo-32,qwen-72,material=wool+style=modern,one meets it,174,0.9310344827586207,1.0
+area_rugs,olmo-32,qwen-32,material=wool+style=modern,one meets it,174,0.9195402298850575,1.0
+area_rugs,qwen-72,qwen-32,material=wool+style=modern,one meets it,174,0.9080459770114943,1.0
+area_rugs,gemma-27,olmo-32,material=wool+style=modern,none meets it,1820,0.810989010989011,0.9153846153846154
+area_rugs,gemma-27,qwen-72,material=wool+style=modern,none meets it,1820,0.8686813186813187,0.9285714285714286
+area_rugs,gemma-27,qwen-32,material=wool+style=modern,none meets it,1820,0.8346153846153846,0.9098901098901099
+area_rugs,olmo-32,qwen-72,material=wool+style=modern,none meets it,1820,0.8225274725274725,0.9131868131868132
+area_rugs,olmo-32,qwen-32,material=wool+style=modern,none meets it,1820,0.8357142857142857,0.8813186813186813
+area_rugs,qwen-72,qwen-32,material=wool+style=modern,none meets it,1820,0.8428571428571429,0.9087912087912088
+area_rugs,gemma-27,olmo-32,pattern=geometric,one meets it,762,0.8083989501312336,0.9986876640419947
+area_rugs,gemma-27,qwen-72,pattern=geometric,one meets it,762,0.8976377952755905,0.9986876640419947
+area_rugs,gemma-27,qwen-32,pattern=geometric,one meets it,762,0.8503937007874016,1.0
+area_rugs,olmo-32,qwen-72,pattern=geometric,one meets it,762,0.821522309711286,0.9973753280839895
+area_rugs,olmo-32,qwen-32,pattern=geometric,one meets it,762,0.8320209973753281,0.9986876640419947
+area_rugs,qwen-72,qwen-32,pattern=geometric,one meets it,762,0.8398950131233596,0.9986876640419947
+area_rugs,gemma-27,olmo-32,pattern=geometric,both meet it,133,0.8571428571428571,0.8796992481203008
+area_rugs,gemma-27,qwen-72,pattern=geometric,both meet it,133,0.8646616541353384,0.8646616541353384
+area_rugs,gemma-27,qwen-32,pattern=geometric,both meet it,133,0.9172932330827067,0.8796992481203008
+area_rugs,olmo-32,qwen-72,pattern=geometric,both meet it,133,0.8721804511278195,0.7443609022556391
+area_rugs,olmo-32,qwen-32,pattern=geometric,both meet it,133,0.8796992481203008,0.8045112781954887
+area_rugs,qwen-72,qwen-32,pattern=geometric,both meet it,133,0.8721804511278195,0.8947368421052632
+area_rugs,gemma-27,olmo-32,pattern=geometric,none meets it,1105,0.8235294117647058,0.8895927601809954
+area_rugs,gemma-27,qwen-72,pattern=geometric,none meets it,1105,0.8687782805429864,0.8950226244343892
+area_rugs,gemma-27,qwen-32,pattern=geometric,none meets it,1105,0.8244343891402715,0.8986425339366516
+area_rugs,olmo-32,qwen-72,pattern=geometric,none meets it,1105,0.8334841628959276,0.8624434389140272
+area_rugs,olmo-32,qwen-32,pattern=geometric,none meets it,1105,0.8452488687782805,0.8497737556561086
+area_rugs,qwen-72,qwen-32,pattern=geometric,none meets it,1105,0.8524886877828054,0.8986425339366516
+area_rugs,gemma-27,olmo-32,material=wool+pattern=geometric+style=modern,one meets it,111,0.954954954954955,1.0
+area_rugs,gemma-27,qwen-72,material=wool+pattern=geometric+style=modern,one meets it,111,0.990990990990991,1.0
+area_rugs,gemma-27,qwen-32,material=wool+pattern=geometric+style=modern,one meets it,111,0.9459459459459459,1.0
+area_rugs,olmo-32,qwen-72,material=wool+pattern=geometric+style=modern,one meets it,111,0.963963963963964,1.0
+area_rugs,olmo-32,qwen-32,material=wool+pattern=geometric+style=modern,one meets it,111,0.972972972972973,1.0
+area_rugs,qwen-72,qwen-32,material=wool+pattern=geometric+style=modern,one meets it,111,0.954954954954955,1.0
+area_rugs,gemma-27,olmo-32,material=wool+pattern=geometric+style=modern,none meets it,1889,0.8120698782424564,0.8909475913181577
+area_rugs,gemma-27,qwen-72,material=wool+pattern=geometric+style=modern,none meets it,1889,0.8729486500794071,0.9332980412916887
+area_rugs,gemma-27,qwen-32,material=wool+pattern=geometric+style=modern,none meets it,1889,0.8343038644785601,0.9052408681842244
+area_rugs,olmo-32,qwen-72,material=wool+pattern=geometric+style=modern,none meets it,1889,0.8237162519851774,0.8898888300688195
+area_rugs,olmo-32,qwen-32,material=wool+pattern=geometric+style=modern,none meets it,1889,0.8348332451032292,0.841715193223928
+area_rugs,qwen-72,qwen-32,material=wool+pattern=geometric+style=modern,none meets it,1889,0.8427739544732663,0.9168872419269455
