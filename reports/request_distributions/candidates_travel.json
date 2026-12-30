@@ -1,0 +1,133 @@
+{
+ "requests": 591,
+ "conditions_mean": 1.459,
+ "conditions_share": [
+  0.151,
+  0.413,
+  0.301,
+  0.102,
+  0.03,
+  0.003,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "conditions_sd": 0.989,
+ "features": {
+  "scenery": 0.443,
+  "experience": 0.428,
+  "place": 0.203,
+  "weather": 0.095,
+  "price": 0.073,
+  "company": 0.069,
+  "quiet": 0.064,
+  "safe": 0.056,
+  "easy to move": 0.027
+ },
+ "people": 197,
+ "items": 630,
+ "words_per_request": 18.215,
+ "requests_that_3_items_meet": 0.751,
+ "candidates_joined": 1.0,
+ "levels": {
+  "scenery": {
+   "sea": 0.183,
+   "mountain": 0.066,
+   "lake": 0.017,
+   "city": 0.112,
+   "nature": 0.156,
+   "tropical": 0.03
+  },
+  "experience": {
+   "culture": 0.164,
+   "history": 0.103,
+   "food": 0.179,
+   "nightlife": 0.03,
+   "shopping": 0.025,
+   "adventure": 0.049,
+   "theme park": 0.017
+  },
+  "weather": {
+   "warm": 0.063,
+   "cool": 0.034
+  },
+  "price": {
+   "cheap": 0.073
+  },
+  "quiet": {
+   "quiet": 0.064
+  },
+  "company": {
+   "family": 0.052,
+   "romantic": 0.017
+  },
+  "safe": {
+   "safe": 0.056
+  },
+  "easy to move": {
+   "walkable": 0.027
+  }
+ },
+ "picks_per_12": 2.988,
+ "choice": [
+  0.551,
+  0.536,
+  0.567
+ ],
+ "choice_by_feature": {
+  "experience": {
+   "requests": 253,
+   "meets_if_picked": 0.482,
+   "meets_if_left": 0.419
+  },
+  "price": {
+   "requests": 43,
+   "meets_if_picked": 0.0,
+   "meets_if_left": 0.011
+  },
+  "quiet": {
+   "requests": 38,
+   "meets_if_picked": 0.339,
+   "meets_if_left": 0.234
+  },
+  "easy to move": {
+   "requests": 16,
+   "meets_if_picked": 0.0,
+   "meets_if_left": 0.0
+  },
+  "safe": {
+   "requests": 33,
+   "meets_if_picked": 0.0,
+   "meets_if_left": 0.0
+  },
+  "scenery": {
+   "requests": 262,
+   "meets_if_picked": 0.405,
+   "meets_if_left": 0.282
+  },
+  "weather": {
+   "requests": 56,
+   "meets_if_picked": 0.022,
+   "meets_if_left": 0.022
+  },
+  "company": {
+   "requests": 41,
+   "meets_if_picked": 0.019,
+   "meets_if_left": 0.029
+  }
+ },
+ "choice_by_shared_words": [
+  0.522,
+  0.505,
+  0.54
+ ],
+ "distribution": {
+  "best": "types_2",
+  "gain_over_independent": "+0.013 [-0.007, +0.035]",
+  "auc": {
+   "real vs real": 0.476,
+   "independent": 0.499,
+   "types_2": 0.504
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "requests": 1786,
+ "conditions_mean": 3.165,
+ "conditions_share": [
+  0.04,
+  0.111,
+  0.214,
+  0.241,
+  0.189,
+  0.118,
+  0.057,
+  0.024,
+  0.006
+ ],
+ "conditions_sd": 1.643,
+ "features": {
+  "color": 0.649,
+  "warm": 0.464,
+  "hood": 0.267,
+  "pockets": 0.267,
+  "length": 0.258,
+  "light": 0.245,
+  "waterproof": 0.239,
+  "closure": 0.235,
+  "material": 0.213,
+  "fit": 0.108,
+  "price": 0.097,
+  "style": 0.084,
+  "brand": 0.04
+ },
+ "words_per_request": 32.291,
+ "jackets_in_the_webshop_catalog": 6673,
+ "distribution": {
+  "best": "pairs_10",
+  "gain_over_independent": "+0.198 [+0.169, +0.227]",
+  "auc": {
+   "real vs real": 0.494,
+   "independent": 0.64,
+   "pairs_10": 0.533
+  }
+ }
+}

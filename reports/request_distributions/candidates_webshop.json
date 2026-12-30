@@ -1,0 +1,39 @@
+{
+ "requests": 12251,
+ "conditions_mean": 2.443,
+ "conditions_share": [
+  0.01,
+  0.125,
+  0.435,
+  0.31,
+  0.092,
+  0.021,
+  0.006,
+  0.001,
+  0.0
+ ],
+ "conditions_sd": 0.993,
+ "features": {
+  "attribute (easy clean, gluten free ...)": 0.987,
+  "color": 0.459,
+  "size": 0.409,
+  "flavour / scent": 0.122,
+  "style": 0.076,
+  "other option": 0.007
+ },
+ "products": 10136,
+ "product_types": 1334,
+ "largest_types": {
+  "T-Shirts": 209,
+  "": 163,
+  "Cupcake Toppers": 161,
+  "Jeans": 158,
+  "Bags & Cases": 143,
+  "Beds": 139
+ },
+ "writers": 227,
+ "requests_by_the_10_busiest_writers": 0.577,
+ "asked_attribute_is_one_of_the_product_shown": 1.0,
+ "laptop_requests": 12,
+ "names_a_number_or_size": 0.378
+}

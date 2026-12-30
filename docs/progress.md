@@ -8,6 +8,33 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-30 (3) — Requests we can draw: laptops over the full Kaggle table; five suggested sources checked; UNVALIDATED
+
+Lotan: the full Kaggle table is the reference for the features; test the sources an AI suggested. Branch `laptop-contracts-pilot`, three short reports in
+[reports/request_distributions/](../reports/request_distributions/README.md). **This replaces the sampler of entry (2)**: its scripts, outputs and the draft of 60 laptops are deleted (they are in commit `0a5bf64`).
+
+**Laptops** (1,695 requests, 12 features, 1,303 laptops):
+
+- 2.17 conditions per request; brand 34% (Apple 20%), screen 30%, weight 27%, storage 22%, RAM 20%. 48% of the conditions are words ("fast", "cheap"), not numbers.
+- The sampler has a weight per condition and per pair. Held-out gain over independent features +0.339 [+0.296, +0.386]; three kinds of users +0.261. A classifier
+  tells drawn from real with AUC 0.55 (independent features 0.64, no difference 0.50). Every feature share is within 0.005 of the real one, every pair within 0.009.
+- 15% of the real and 19% of the drawn requests are met by no laptop. Only 27% of the requests stay inside the features of `real_laptops`, 38% inside `real_laptops_54`.
+- Weak points: OS and RAM are undercounted (recall 0.55 and 0.79 against Claude's labels); 22% of the marked wishes are not in the table (design, battery ...).
+
+**The other sources.** All the numbers of the AI are right in the raw files, but only one source has people's own wishes in their own words with a set of items:
+
+| source | requests | conditions | verdict |
+|---|---|---|---|
+| RecoReact meals | 597 (199 people) | 1.5 | **next**: people picked about 3 of 12 recipes. The picked one fits the request better 0.555 [0.540, 0.571] of the time |
+| jackets (VACOS-NLQ, not on the list) | 1,786 | 3.2 | second: collected like the laptops; no item table yet |
+| RecoReact travel | 591 (197 people) | 1.5 | only with the meals; 0.551 [0.536, 0.567]; the places have little text |
+| Stravl | 80,301 | 7.0 ticks | a form, not requests: a wish is ticked about 5 times more often than it is written. Good for choices (822,875 yes / no): popularity 0.75, with the form 0.77 |
+| Taskmaster-2 hotels | 2,357 | 4.2 | the wishes follow the instruction sheet (a view: 60-69% on two sheets, 14% or less on the others); no hotel table |
+| WANDS | 480 | 0.9 | 188 kinds of product, at most 20 queries for one |
+| WebShop | 12,251 | 2.4 | the writer described a product they were shown; useful as a catalog |
+
+- Open, for Lotan: the meaning of the words (`MEANS`), a laptop set that shows all 12 features, and whether to take the meals.
+
 ## 2026-12-30 (2) — Laptop requests: a distribution to sample from, and which laptops can test it; UNVALIDATED
 
 Lotan: extraction is not enough, we need a distribution to sample contracts from, and a real item set that fits it. Branch `laptop-contracts-pilot`,

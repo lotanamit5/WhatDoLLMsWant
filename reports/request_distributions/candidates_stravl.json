@@ -1,0 +1,71 @@
+{
+ "requests": 80301,
+ "conditions_mean": 7.05,
+ "conditions_share": [
+  0.003,
+  0.003,
+  0.057,
+  0.067,
+  0.067,
+  0.097,
+  0.13,
+  0.142,
+  0.13
+ ],
+ "conditions_sd": 2.874,
+ "features": {
+  "cuisine": 0.62,
+  "culture": 0.572,
+  "lake": 0.572,
+  "sea": 0.572,
+  "urban": 0.568,
+  "nature": 0.553,
+  "mountain": 0.48,
+  "history": 0.467,
+  "rural": 0.463,
+  "adventure": 0.447,
+  "beach": 0.439,
+  "jungle": 0.343,
+  "relaxed": 0.239,
+  "nightlife": 0.172,
+  "shopping": 0.159,
+  "desert": 0.147,
+  "plains": 0.135,
+  "active": 0.103
+ },
+ "rows_with_everything_ticked": 0.219,
+ "ratings_up": 1343,
+ "ratings_down_in_2023_form": 1421,
+ "destinations": 1486,
+ "distribution": {
+  "best": "pairs_3",
+  "gain_over_independent": "+1.033 [+0.993, +1.074]",
+  "auc": {
+   "real vs real": 0.492,
+   "independent": 0.824,
+   "pairs_3": 0.557
+  }
+ },
+ "swipes": {
+  "total": 822875,
+  "people": 60892,
+  "yes_share": 0.37
+ },
+ "choice": {
+  "form only": [
+   0.611,
+   0.606,
+   0.616
+  ],
+  "popularity only": [
+   0.753,
+   0.748,
+   0.758
+  ],
+  "popularity + form": [
+   0.768,
+   0.764,
+   0.773
+  ]
+ }
+}

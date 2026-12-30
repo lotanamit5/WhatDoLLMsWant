@@ -1,0 +1,173 @@
+{
+ "requests": 1695,
+ "words_per_request": 34.489,
+ "laptops": 1303,
+ "conditions": 3673,
+ "conditions_mean": 2.167,
+ "conditions_mean_drawn": 2.17,
+ "largest_gap": {
+  "count": 0.022,
+  "feature": 0.005,
+  "pair": 0.009,
+  "value": 0.004
+ },
+ "combinations": 552960,
+ "seen": 704,
+ "parts": {
+  "brand": {
+   "word": {},
+   "exact": {
+    "Apple": 0.2019,
+    "another brand": 0.142
+   }
+  },
+  "type": {
+   "word": {
+    "thin": 0.0549
+   },
+   "exact": {
+    "gaming": 0.0572,
+    "2 in 1": 0.0325
+   }
+  },
+  "screen": {
+   "word": {
+    "big": 0.0708,
+    "small": 0.0525,
+    "ok size": 0.0454
+   },
+   "exact": {
+    "in inches": 0.1337
+   }
+  },
+  "resolution": {
+   "word": {
+    "high": 0.0466,
+    "decent": 0.0006
+   },
+   "exact": {
+    "Full HD ...": 0.0212
+   }
+  },
+  "touch": {
+   "word": {},
+   "exact": {
+    "touch": 0.0791
+   }
+  },
+  "cpu": {
+   "word": {
+    "fast": 0.0985,
+    "decent": 0.0142
+   },
+   "exact": {
+    "i5, i7 ...": 0.0425,
+    "other": 0.0265
+   }
+  },
+  "ram": {
+   "word": {
+    "a lot": 0.0867,
+    "decent": 0.0248
+   },
+   "exact": {
+    "in GB": 0.0846
+   }
+  },
+  "storage": {
+   "word": {
+    "a lot": 0.0855,
+    "decent": 0.0142
+   },
+   "exact": {
+    "SSD": 0.0507,
+    "GB / TB": 0.0665
+   }
+  },
+  "gpu": {
+   "word": {
+    "good": 0.0472,
+    "decent": 0.0065
+   },
+   "exact": {
+    "Nvidia ...": 0.0219
+   }
+  },
+  "os": {
+   "word": {},
+   "exact": {
+    "Windows": 0.1038,
+    "Chrome OS, other": 0.0284
+   }
+  },
+  "weight": {
+   "word": {
+    "light, portable": 0.2667
+   },
+   "exact": {}
+  },
+  "price": {
+   "word": {
+    "cheap": 0.0926,
+    "middle": 0.0248
+   },
+   "exact": {
+    "an amount": 0.044
+   }
+  }
+ },
+ "conditions_in_words": 0.476,
+ "conditions_no_laptop_has": 27,
+ "laptops_that_meet_real": {
+  "something_to_check": 0.908,
+  "quartiles": [
+   6,
+   48,
+   215
+  ],
+  "none": 0.149,
+  "none_with_1_condition": 0.002,
+  "none_with_4_or_more": 0.419,
+  "under_3": 0.178,
+  "usable": 0.746
+ },
+ "laptops_that_meet_drawn": {
+  "something_to_check": 0.898,
+  "quartiles": [
+   4,
+   42,
+   205
+  ],
+  "none": 0.186,
+  "none_with_1_condition": 0.0,
+  "none_with_4_or_more": 0.471,
+  "under_3": 0.219,
+  "usable": 0.701
+ },
+ "drawn_that_no_real_request_has": 0.481,
+ "by_knowledge_1_to_7": {
+  "conditions": {
+   "1": 1.84,
+   "2": 1.89,
+   "3": 1.96,
+   "4": 2.12,
+   "5": 2.15,
+   "6": 2.41,
+   "7": 2.57
+  },
+  "exact_ram_cpu_or_storage": {
+   "1": 0.02,
+   "2": 0.03,
+   "3": 0.06,
+   "4": 0.08,
+   "5": 0.14,
+   "6": 0.24,
+   "7": 0.28
+  }
+ },
+ "marked_key_facts_in_these_categories": 0.78,
+ "requests_only_about": {
+  "real_laptops: brand, screen, ram, price": 0.269,
+  "real_laptops_54: brand, screen, ram, resolution, cpu, storage, gpu": 0.382
+ }
+}

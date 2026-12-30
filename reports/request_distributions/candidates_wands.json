@@ -1,0 +1,51 @@
+{
+ "requests": 480,
+ "conditions_mean": 0.867,
+ "conditions_share": [
+  0.352,
+  0.45,
+  0.177,
+  0.021,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "conditions_sd": 0.772,
+ "features": {
+  "use": 0.192,
+  "function": 0.181,
+  "size": 0.175,
+  "color": 0.121,
+  "material": 0.102,
+  "style": 0.071,
+  "shape": 0.025
+ },
+ "products": 42994,
+ "product_types": 188,
+ "largest_types": {
+  "Wall Art": 20,
+  "Accent Chairs": 16,
+  "Beds": 15,
+  "Area Rugs": 15,
+  "Coffee & Cocktail Tables": 10,
+  "Dressers & Chests": 10
+ },
+ "looks_up_a_product_by_name": 0.152,
+ "rugs": 15,
+ "office_chairs": 7,
+ "words_per_request": 3.381,
+ "queries_with_3_exact_products": 0.648,
+ "judged_pairs": 233448,
+ "exact_pairs": 25614,
+ "distribution": {
+  "best": "pairs_3",
+  "gain_over_independent": "+0.006 [-0.006, +0.019]",
+  "auc": {
+   "real vs real": 0.498,
+   "independent": 0.517,
+   "pairs_3": 0.508
+  }
+ }
+}

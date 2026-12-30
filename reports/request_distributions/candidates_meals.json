@@ -1,0 +1,137 @@
+{
+ "requests": 597,
+ "conditions_mean": 1.501,
+ "conditions_share": [
+  0.141,
+  0.402,
+  0.315,
+  0.107,
+  0.032,
+  0.0,
+  0.003,
+  0.0,
+  0.0
+ ],
+ "conditions_sd": 1.003,
+ "features": {
+  "protein": 0.523,
+  "dish": 0.213,
+  "cuisine": 0.184,
+  "vegetables": 0.176,
+  "easy": 0.154,
+  "healthy": 0.139,
+  "diet": 0.06,
+  "flavour": 0.052
+ },
+ "people": 199,
+ "items": 3904,
+ "words_per_request": 16.315,
+ "requests_that_3_items_meet": 0.984,
+ "candidates_joined": 1.0,
+ "levels": {
+  "protein": {
+   "chicken": 0.173,
+   "beef": 0.157,
+   "pork": 0.045,
+   "fish": 0.111,
+   "shellfish": 0.07,
+   "tofu": 0.035,
+   "eggs": 0.084,
+   "beans": 0.074
+  },
+  "cuisine": {
+   "Asian": 0.075,
+   "Mexican": 0.052,
+   "Italian": 0.037,
+   "Mediterranean": 0.015,
+   "Indian": 0.01,
+   "American": 0.012,
+   "European": 0.007
+  },
+  "diet": {
+   "vegetarian": 0.06
+  },
+  "healthy": {
+   "healthy": 0.139
+  },
+  "easy": {
+   "easy": 0.154
+  },
+  "dish": {
+   "pasta": 0.074,
+   "rice": 0.074,
+   "salad": 0.035,
+   "soup": 0.023,
+   "sandwich": 0.037
+  },
+  "vegetables": {
+   "vegetables": 0.176
+  },
+  "flavour": {
+   "spicy": 0.04,
+   "sweet": 0.022
+  }
+ },
+ "picks_per_12": 3.275,
+ "choice": [
+  0.555,
+  0.54,
+  0.571
+ ],
+ "choice_by_feature": {
+  "diet": {
+   "requests": 36,
+   "meets_if_picked": 0.83,
+   "meets_if_left": 0.844
+  },
+  "healthy": {
+   "requests": 83,
+   "meets_if_picked": 0.068,
+   "meets_if_left": 0.071
+  },
+  "cuisine": {
+   "requests": 110,
+   "meets_if_picked": 0.289,
+   "meets_if_left": 0.134
+  },
+  "protein": {
+   "requests": 312,
+   "meets_if_picked": 0.761,
+   "meets_if_left": 0.695
+  },
+  "flavour": {
+   "requests": 31,
+   "meets_if_picked": 0.552,
+   "meets_if_left": 0.431
+  },
+  "dish": {
+   "requests": 127,
+   "meets_if_picked": 0.314,
+   "meets_if_left": 0.175
+  },
+  "vegetables": {
+   "requests": 105,
+   "meets_if_picked": 0.631,
+   "meets_if_left": 0.614
+  },
+  "easy": {
+   "requests": 92,
+   "meets_if_picked": 0.179,
+   "meets_if_left": 0.191
+  }
+ },
+ "choice_by_shared_words": [
+  0.549,
+  0.533,
+  0.565
+ ],
+ "distribution": {
+  "best": "pairs_3",
+  "gain_over_independent": "+0.040 [+0.014, +0.065]",
+  "auc": {
+   "real vs real": 0.488,
+   "independent": 0.523,
+   "pairs_3": 0.506
+  }
+ }
+}
