@@ -27,10 +27,17 @@ def one(a):
     te = grum.test_mask(n_it); T = np.zeros((n_it, n_it), bool); T[i, j] = te; T |= T.T; tr = np.flatnonzero(~T[ia, ib]); y = D_of(ia, ib, L, n_it); use = te & np.isfinite(y); y = y[use]
     X = np.c_[np.ones(len(d)), Z[ia] - Z[ib]]; Zc = Z - Z.mean(0); Sp = np.zeros((X.shape[1],) * 2); Sp[1:, 1:] = Zc.T @ Zc; G = np.c_[np.zeros(len(i)), Z[i] - Z[j]]; Gt = G[use]
     base = dict(set=DOMS[name], model=model, contract=cid, Q=len(tr), pairs=len(y), items=n_it, templates=d.template_idx.nunique() if "template_idx" in d else 0); out, stop = [], []
-    def test(b): r2, acc = grum.metrics(Gt @ b, y); return dict(r2=r2, acc=acc)
+    P2 = 1 / (1 + np.exp(-y)); Pm = .5 + D_of(ia, ib, 1 / (1 + np.exp(-L)) - .5, n_it)[use]; near = np.maximum(P2, 1 - P2) < .75
+    r2p = lambda T, p: 1 - ((T - p) ** 2).sum() / ((T - .5) ** 2).sum()
+    def test(b):
+        u = Gt @ b; r2, acc = grum.metrics(u, y); p = 1 / (1 + np.exp(-np.clip(u, -700, 700))); ok = np.where(u == 0, .5, np.sign(u) == np.sign(y))
+        return dict(r2=r2, acc=acc, r2p=r2p(P2, p), r2pm=r2p(Pm, p), acc_near=ok[near].mean() if near.any() else np.nan, near=near.mean(), rmse=np.sqrt(((P2 - p) ** 2).mean()))
     ls = lambda rows, m: np.linalg.lstsq(X[rows], m, rcond=None)[0]
     classic = lambda rows, c: fit_counts(X[rows], c[:, 0].astype(float), c[:, 1].astype(float), Sp); logit = lambda c: np.log((c[:, 0] + .5) / (c[:, 1] + .5))
     P = 1 / (1 + np.exp(-L[tr])); out.append(dict(base, M=0, rep=0, how="logits", **test(ls(tr, L[tr])))); out.append(dict(base, M=0, rep=0, how="logits, classic", **test(fit_counts(X[tr], P, 1 - P, Sp))))
+    yp = D_of(ia, ib, L, n_it); q = np.flatnonzero(~te & np.isfinite(yp)); Pq = 1 / (1 + np.exp(-yp[q]))
+    out.append(dict(base, M=0, rep=0, how="logits, CE per question", **test(fit_counts(X[tr], 1000 * P, 1000 * (1 - P), Sp)))); out.append(dict(base, M=0, rep=0, how="logits, CE per pair", **test(fit_counts(G[q], 1000 * Pq, 1000 * (1 - Pq), Sp + 1e-9 * np.eye(len(Sp))))))
+    out.append(dict(base, M=0, rep=0, how="logits, OLS per pair", **test(np.linalg.lstsq(G[q], yp[q], rcond=None)[0])))
     out.append(dict(base, M=1000 * len(tr), rep=0, how="all, classic", **test(classic(tr, C[tr])))); out.append(dict(base, M=1000 * len(tr), rep=0, how="all, logit", **test(ls(tr, logit(C[tr])))))
     for M in GRID:
         for rep in range(REPS):

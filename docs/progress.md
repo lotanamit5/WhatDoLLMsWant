@@ -8,6 +8,34 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-30 — Text sampling measured on the probabilities: the conclusions hold and get clearer; the baseline was the part that had to change (branch `text-sampling`)
+
+Lotan's question after main's 12-29 (12) (cross entropy predicts the choices better than OLS on the log-odds). 48 runs, the same stored answers and the same draws as the report; the metrics of `scripts/loss_look.py`: P = sigmoid(D) of a held-out pair, R² in probability = 1 - sum (P - p)^2 / sum (P - 1/2)^2.
+
+- **What had to change:** not the classic fit of text answers, which is already a cross entropy fit. The baseline (exact logits) was OLS, so the report compared two losses as well as two kinds of data. Added: cross entropy on the exact probabilities, and R² in probability. The accuracies of the text methods are the same numbers as before.
+
+| mean of 48 runs | accuracy | R² prob. | R² log-odds |
+|---|---|---|---|
+| exact logits, OLS | .885 | .725 | .811 |
+| exact logits, cross entropy (per pair) | .893 | .795 | .663 |
+| 1,000 answers, one per question, classic | .866 | .726 | .54 |
+| 1,000 answers, one per question, logit + OLS | .864 | .452 | .14 |
+| 1,000 answers, 10 per question, classic | .824 | .581 | .54 |
+| 1,000 answers, 10 per question, logit + OLS | .822 | .591 | .31 |
+| 1,000 answers, stop per question, classic | .789 | .458 | .36 |
+| 10,000 answers, one per question, classic | .881 | .759 | .60 |
+
+- **One answer per question, classic, stays the best**, and now in R² too: better than every other method in R² prob. in 48 of 48 runs at 1,000 answers. In R² of the log-odds it only tied with 10 per question.
+- **The old "text loses a third of the R²" was mostly the loss and the metric.** 1,000 text answers reach the R² prob. of OLS on the exact logits (.726, .725; higher in 19 of 48 runs). Against cross entropy on the exact logits .07 is missing, and .04 with 10,000 answers.
+- **The accuracy gap is a little larger:** 2.7 points under the new baseline at 1,000 answers, 1.9 under the old one.
+- **Logit from one answer stays bad** (.45, .49 with 10,000 answers): more questions do not repair it.
+- **Near 50-50 (P of the winner < .75) is not where cross entropy wins here:** .622 OLS, .608 cross entropy per pair, .630 per question; higher in 21 of 48 runs. Main found .610 -> .647 for BT-lin on the 22 reports. Different runs, and 13 of the 48 have under 5% such pairs.
+- **New pairs or more wordings** (32 runs, 600 answers), R² prob.: new pairs .703, random questions .698, few pairs in all versions .632, the same questions again .538; new pairs better in 32 of 32.
+- **The theorem does not change:** it is about the cross entropy fit.
+- With the mean P of the versions as the truth in place of sigmoid(mean log-odds), the order is the same (.732 one answer, .565 ten).
+
+Code: `calc.py` (new columns `r2p`, `acc_near`, new baselines), `pairs_or_wordings.py`. The PDF report still shows the old baseline and R² of the log-odds.
+
 ## 2026-12-28 (7) — A theorem for the paper: one answer per question; new pairs or more wordings (branch `text-sampling`)
 
 Lotan asked for a formal claim and proof. `Notebooks/text_sampling_report/one_answer_theorem.tex` (6 pages, English, compiles; checks in `theorem_check.py`).
