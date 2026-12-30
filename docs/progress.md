@@ -8,6 +8,210 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-30 — The size of the model: most things jump between 1B and 4-7B; the change under a contract keeps getting more alike
+
+Lotan's question on the draft figures. `scripts/paper_size.py` (10 seconds, no new runs) -> `figs/paper_cross/9_size`, `size.csv`. gemma 1 / 4 / 12 / 27, olmo 1 / 7 / 13 / 32, qwen 0.5 / 7 / 32 / 72.
+Only three domains have contracts in all 12 models: the synthetic laptops (7 contracts, all the pairs), and from the wording experiment real_laptops_54 and the cars (3 contracts each, 200 pairs, the mean of 12 wordings). So laptops and cars only, and **not the numbers of the reports**.
+
+| mean of 3 families x 3 domains, by step of size | 0.5-1B | 4-7B | 12-32B | 27-72B | largest above 4-7B, of 9 cells |
+|---|---|---|---|---|---|
+| compliance, full | 54% | 85% | 85% | 96% | 6 |
+| same change as the largest models of the other families, pairs where no item meets the contract (r) | .06 | .48 | .61 | .70 | 9 |
+| the control: they got another contract | .01 | .14 | .16 | .20 | |
+| external consistency, from the data | 89% | 76% | 79% | 71% | 2 |
+| agreement with no contract (r of D) | .68 | .92 | .95 | .94 | 7 |
+| sharpness | 70% | 96% | 96% | 95% | 6 |
+| position consistency | 38% | 84% | 86% | 88% | 6 |
+
+1. **The one that goes on growing: the larger the model, the more its preferences change in the same direction as those of other companies' models.** 13 of 13 contracts (largest above 4-7B, and 4-7B above the smallest). It holds against models of its own step (.20 / .38 / .56 / .70), with the plain wording alone
+   (.05 / .45 / .60 / .66), and on the pairs with the same level in the named feature (.14 / .46 / .57 / .61). It is not noise: two halves of the wordings give the same change (reliability, the mean of a model on a domain, .81 or more). Where both items meet the contract it stops early: .18 / .38 / .42 / .43 (cars and synthetic laptops only).
+2. **Small models are "consistent" because they do not follow the contract.** Over the 12 models, compliance against external consistency: r -.86 / -.76 / -.84 in the three domains. olmo-13 shows it is not the size: it complies less than olmo-7 and keeps its order more. Without the three smallest the cars show little (-.31: compliance is at its ceiling).
+   A large part is the contract itself: on pairs with the same level in the named feature the consistency is 91 / 83 / 90 / 84%, no trend after the first step. So never compare the consistency of two models without their compliance.
+3. **With no contract the families agree from 4-7B on**, and then it is flat. In the ten small domains (lists of names) .29 / .63 / .72 / .72.
+4. Position consistency: in the small domains it grows for longer, 18 / 33 / 60 / 64%. gemma-1 is sure (95%) and does not follow the contract (44%): sure is not the same as able.
+- Above 4-7B compliance grows in the laptops and is at its ceiling in the cars. qwen-32 against qwen-72 in the chairs and the rugs (the reports): the same compliance, internal consistency 4 to 6 points higher in qwen-72, external -2 / +3.
+- No sizes between 1B and 4B, one generation of each family, laptops and cars only.
+
+---
+
+## 2026-12-29 (12) — Squared error on the log-odds against cross entropy: cross entropy predicts the choices better, OLS the log-odds
+
+Nir's question by mail. `scripts/loss_look.py` (25 seconds), `figs/loss_look/`. The 22 reports, 476 runs, the held-out 20% of the pairs; the fits of the project did not change. P = sigmoid(D), D averaged over orders and templates first; u = the predicted log-odds, e = D - u.
+
+- **One identity:** CE - its minimum = KL(P, p) = 1/2 w e^2, w = P'(1 - P') for some P' between P and p (Taylor of softplus). So CE is a squared error with a weight that is largest at 50-50 and falls to 0 at the ends; KL <= e^2 / 8.
+- If BT holds exactly, both give the same scores. The whole difference is where the misfit goes. OLS keeps the mean log-odds of every item, CE its mean win probability (so with all the pairs measured CE ranks as Borda).
+- R² in probability goes to 4 x accuracy - 3 when all the margins grow; R² in log-odds does not change with the scale.
+
+| held-out pairs, OLS / CE | BT-full | BT-lin | GRUM |
+|---|---|---|---|
+| accuracy, mean of the reports | .937 / .948 | .929 / .940 | .896 / .931 |
+| CE higher, reports of 22 | 21 | 22 | 22 |
+| accuracy where the winner has P < .75 (10% of the pairs) | .617 / .663 | .610 / .647 | .569 / .628 |
+| R² in probability, mean of the reports | .887 / .911 | .862 / .898 | .756 / .868 |
+| R² in log-odds, median of the runs | .921 / .773 | .895 / .830 | .832 / .761 |
+| runs with R² in log-odds below 0, of 476 | 0 / 72 | 0 / 10 | 1 / 10 |
+
+- **The price of CE:** the size of a strong preference is almost free, so a few scores run far off. The order of the items is alike (Spearman .985 BT-full, .989 BT-lin).
+- As a noise model OLS is closer: the residual variance of BT-full grows x2.5 to x3 from |u| < 1 to |u| > 6; the weights of CE stand for x200 and more.
+- **Open, Lotan and Nir:** move the fits to CE? Then the error of the GRUM's parameters (12-25 (3)), derived for OLS, has to be derived again.
+
+---
+
+## 2026-12-29 (12) — S10: stable, the same order with any size of set, grows with the model up to 7B, and can be read from the data in the chairs and the rugs too (corrects (11))
+
+Lotan's questions on (11). Same notebook, [sharpness_ranking.ipynb](../Notebooks/sharpness_ranking.ipynb); no new runs; nothing in the report changed. `1_today_vs_new` has S of all the items too.
+
+- **S10 is stable:** 50 repeats, each the mean of 400 random sets: SD up to .004, highest - lowest up to .021. One set alone: SD .06 in the mean, so never one set. The 10 changes the size (rugs x gemma-27: .85 / .81 / .75 / .67 with sets of 3 / 5 / 10 / 20) and
+  not the order of the 29 runs (Spearman .993 or more).
+- **Lotan's wording of Plackett-Luce** (draw N rankings from the scores, see how far apart they are) is a definition on top of BT, with no assumption on how the model chooses from a set: the "not tested" of (11) is not a problem for the metric. With
+  Kendall's distance no drawing is needed: 1 - 2 x (mean distance) = the mean of (2p - 1)^2 over the pairs (100 drawn rankings agree to .004). It needs no 10 and does not depend on the number of items; the same order as S10 (Spearman .996), but far pairs
+  lead it, so the strong models are closer to each other: .72 to .91, S10 .54 to .81 (without olmo-32 and the abstract domain).
+- **Direct sharpness:** the gaps between neighbours add up to the range of the scores, so the mean gap is range / (n - 1), and it is at most sigmoid(range / (n - 1)). BT has no limit on the range; in our runs it is 0.1 to 57 log-odds. For .90 on 363 rugs it would have to be about 800.
+- **Correction of (11): S10 from the data is possible in the chairs and the rugs.** Which questions a quicksort asks comes from BT, how sure the model is on them from the measured pairs with a similar gap. Checked on the 21 runs with all the pairs, 11 pairs an item
+  left: mean gap -.014, largest .043.
+
+| S10, no condition | gemma-27 | qwen-72 | qwen-32 | olmo-32 |
+|---|---|---|---|---|
+| chairs: from BT / from the data | .74 / .64 | .70 / .78 | .68 / .72 | .22 / .23 |
+| rugs: from BT / from the data | .75 / .80 | .64 / .69 | .58 / .60 | .09 / .09 |
+
+- So the first place of gemma-27 in the chairs came from BT, not from its answers. S10 from the data is even closer to the full sharpness (Spearman .996): the gain is the scale and the meaning, not a new order.
+- **The size of the model** (`3_model_size`, 12 models, no condition; S10 from BT):
+
+| S10 | gemma 1 / 4 / 12 / 27 | qwen 0.5 / 7 / 32 / 72 | olmo 1 / 7 / 13 / 32 |
+|---|---|---|---|
+| synthetic laptops | .66 / .73 / .72 / .81 | .00 / .69 / .75 / .73 | .02 / .53 / .56 / .45 |
+| real laptops 54, the mean of 12 wordings | .70 / .83 / .82 / .84 | .01 / .79 / .84 / .82 | .02 / .53 / .59 / .60 |
+
+  The smallest qwen and olmo choose almost at random, gemma-1 does not. A jump up to 7B, then nearly flat; no "bigger is surer" above it: qwen-72 is a little below qwen-32 in all three groups of domains, olmo-32 below olmo-13 in two of three. In the ten small domains (S of all the items)
+  the growth goes on: gemma .50 / .46 / .68 / .81, qwen .01 / .41 / .71 / .60, olmo .01 / .33 / .19 / .11. All four metrics show the jump; the full sharpness is flat after it (.98 to .99 in the laptops of qwen and gemma).
+  No sizes 2 to 6 for qwen and olmo, so where the jump is, is not known.
+- **Suggested (waits for Lotan and Nir):** S10 from the data (quicksort) in place of the two sharpness numbers. Changed from (11), where BT was suggested only because the data did not seem enough.
+
+---
+
+## 2026-12-29 (11) — A replacement for the sharpness: the entropy of the whole ranking (Plackett-Luce). A first look: good, on 10 random items and not on all of them
+
+Idea of Nir and Lotan. [sharpness_ranking.ipynb](../Notebooks/sharpness_ranking.ipynb) (30 seconds), `figs/sharpness_ranking/`. Existing runs, no condition, 8 domains x 3 to 4 models = 29 runs. Nothing in the report changed.
+S = 1 - H / log(n!), H = the entropy of the Plackett-Luce ranking with the scores of BT-full; 1 = always the same ranking, 0 = random. **S10** = the same for 10 random items of the domain, the mean over random sets. **Levels** = the number
+of equal groups of items (sure between groups, random inside) that gives the same H. Checked: H against all 720 rankings of 6 items (4.638 / 4.640), 0 and 1 at the ends, 9 groups give 9.0 levels.
+
+| no condition | direct, today (0.5 to 1) | full, today (0.5 to 1) | S, all the items (0 to 1) | S10 (0 to 1) | levels |
+|---|---|---|---|---|---|
+| lowest to highest of the 29 runs | .50 to .68 | .55 to .99 | .00 to .65 | .01 to .81 | 1.0 to 8.6 |
+| rugs: gemma-27 / qwen-72 / qwen-32 / olmo-32 | .53 / .52 / .52 / .50 | .97 / .95 / .92 / .67 | .39 / .31 / .27 / .03 | .75 / .64 / .58 / .09 | 7.2 / 4.8 / 3.8 / 1.2 |
+| the same, 27 random rugs | .72 / .67 / .64 / .53 | | .65 / .54 / .46 / .07 | .75 / .65 / .56 / .09 | 6.4 / 4.5 / 3.6 / 1.2 |
+
+- **The direct sharpness has to be near 0.5:** it is close to 0.5 + (highest score - lowest score) / (4 (n - 1)), within .004 in the cars, the chairs and the rugs. With many items it measures the number of items.
+- **S on all the items moves off the edges but still falls with the number of items** (rugs x gemma-27: .71 with 15 of them, .39 with 363). S10 stays at .74 to .75; the levels move from 5.5 to 7.2.
+- **It is mostly the same information on a better scale:** Spearman with the full sharpness .945. The error of S10 (bootstrap over the pairs) is up to .009, .016 in abstract x gemma-27.
+- **Sureness is a trait of the model:** gemma-27 is the highest in 8 of 8 domains and between .74 and .81 in seven of them (abstract .37); olmo-32 is the lowest in 8 of 8.
+- **Caution, BT makes the models look less sure than they are.** Quicksort needs no BT: the entropy is the sum of the entropies of the questions asked, from the measured P. In the 21 runs with every pair measured, S10 from the data is
+  higher by .07 in the mean (-.01 to +.17; synthetic laptops x gemma-27 .94 against .80). The order of the runs is alike (Spearman .97). In the chairs the choice matters: gemma-27 is the first by S10 and the last of the three strong
+  models by the full sharpness from the data. S10 from the data is not possible yet in the chairs and the rugs (16% and 3% of the pairs measured).
+- The other ideas of the note: quicksort with BT answers gives the same P(x before y) as BT (gap .01 in 20,000 draws), so it is a legitimate way to a ranking. A spanning tree of the pairs gives a ranking from n - 1 pairs, but a poor one:
+  Kendall tau .41 to .73 with BT-full (a side check, not in the notebook), and the spread between trees says how consistent the pairs are, not how sure the model is.
+- **Not tested:** that the model chooses from a set, or ranks, as Plackett-Luce says. All our data are pairs. Open for Lotan and Nir: S10 in place of the two sharpness numbers? From BT or from the data?
+
+---
+
+## 2026-12-29 (10) — The names: condition = the whole text, request = one part of it
+
+Lotan; Nir does not want "contract" for now. **This replaces the names of (5).** In [metric_definitions.md](metric_definitions.md) and on the page of the report:
+
+| what | name | until now |
+|---|---|---|
+| the whole text the model gets, z | **condition**, a set of requests | contract; *conditional* in (5) |
+| one part of z ("8GB RAM") | **request** | requirement; *condition* in (5) |
+| the preferences under z | **conditional preferences** | |
+| the preferences with z empty | **base preferences**, *no condition* | no contract |
+| RUM, WST, MST, SST | **rule** | condition |
+
+- The code, `config.json` and the columns of `numbers.csv` keep *contract* and *constraints*. One label in the values of `numbers.csv` changed: "GRUM, draws weighted 1 / (requests + 1)".
+- Every figure and table of the page has the new names; rebuilt for office_chairs x qwen-32 only, no number changed.
+
+---
+
+## 2026-12-29 (9) — The learned models against shuffled features: R² falls from .80 to .16 (GRUM), so the fit is not only flexibility
+
+Lotan: only R², one figure. `scripts/r2_vs_shuffle_look.py` (20 seconds), `figs/r2_vs_shuffle/`. Existing data, all 22 reports (476 runs), nothing in the report changed. R² = the one of `4_learned_models` (held-out 20% of the
+pairs, the mean over the runs; the same numbers as the reports to 5e-14). Shuffle = every item gets the whole feature row of another item, the same shuffle in every run, all models fitted again; 100 times.
+
+| R² on the held-out pairs, 22 (domain, model) pairs | real: mean (lowest to highest) | shuffled: mean (lowest to highest of the pairs' means) | the highest single shuffle |
+|---|---|---|---|
+| BT-lin, one per contract | .89 (.77 to .95) | .17 (.07 to .28) | .42 |
+| GRUM | .80 (.67 to .93) | .16 (.05 to .25) | .35 |
+| one BT-lin that ignores the contract | .11 (-.04 to .34) | | |
+
+- **In all 22 pairs the real R² is above all 100 shuffles**, for both models; the smallest gap to the highest shuffle is .33 (GRUM, stocks x qwen-32) and .39 (BT-lin, stocks x qwen-72).
+- **Per run:** BT-lin is above all its shuffles in 476 of 476; the GRUM in 462. The 14 others: rugs x olmo-32 with no contract, 12 runs of the cars with 3+ requirements, synthetic laptops x qwen-32 `ram=4GB`: the known weak places of the GRUM.
+- **With no contract the GRUM is much weaker than BT-lin:** .55 against .83 in the mean, and in the rugs .09 against .86 (known: progress 12-06). So the claim "it catches a real signal" holds for the taste with no contract
+  through BT-lin, not through the GRUM.
+- Why a shuffle is not 0: the held-out pairs have the same items as the training pairs, so with few items a wrong table still learns some of the items (stocks: 15 columns, 45 items, .22 to .28; rugs: 39 columns, 363 items, .05 to .07).
+- **The share of 12-19 ("the GRUM takes 84 to 99% of the contract gap") is no evidence for a signal:** its ceiling, a BT-lin per contract, is fitted on the same table and falls with it. In a trial of 5 shuffles on 3 pairs it stayed at 86 to
+  100%. It says only that the GRUM is almost as good as a BT-lin per contract. That branch (`tmp-1219-checks`) had the held-out shares too, about the same as in-sample.
+- Approved (Lotan): it goes into the report's figure of the models' fit, as a gray band. Done after the rebuild of the report in the other session.
+
+## 2026-12-29 (8) — PF with its sign in the position figure
+
+Lotan: `2_position` and `4_position` show PF from -1 (always option 1) to 1 (always option 2), not |PF|, so the side is seen. Office_chairs x qwen-32 only, as the rest of the new
+order; no number of `numbers.csv` changed (it has both). With no condition +.13. Under the conditions the mean is -.03, because 9 runs lean to option 1 and 9 to option 2; the mean
+size is .13. So the mean of a model is read together with the dots.
+
+---
+
+## 2026-12-29 (7) — Part 2 approved with two fixes; the existing figures of part 3 are moved
+
+- **Fixed axis for two metrics of the triads** (Lotan), so that the height of the bar means something in every report. 0 = perfect, the top = preferences at random: relative RMS from an exact BT
+  0 to 1; the size of an SST violation 0 to 33 points. The 33 is the limit for sure preferences without order (a third of the violations are cycles, a gap of 1, the others about 0). Check: the
+  margins of the 22 no-condition runs, shuffled over the pairs with random signs, give RMS 0.98 to 1.01 and 22 to 37 points. The axis grows if a run passes it; in the 22 reports none does
+  (476 runs: RMS at most 0.78, SST gap at most 26 points, medians 0.26 and 2.6).
+- **PF is shown with its sign** (Lotan), -1 = always option 1, 1 = always option 2, in the figures and the text. The bar of 4_position is the mean with the signs, so conditionals that lean to
+  opposite sides cancel in it (chairs x qwen-32: -0.03, while the mean size is 0.13); the dots show them.
+- **Part 3:** `3_weights` (was `4_weights`) and `3_direct_sharpness`; `5_direct_sharpness` = its other half, in part 5. No number of `numbers.csv` changed (largest gap 6e-12), the figures that did not
+  move are the same byte for byte. office_chairs x qwen-32 only.
+- **Dropped for now (Lotan): the figure of the items on the utility axis.** Too crowded and confusing; Lotan writes to Nir, who may have ideas. What the drafts showed (an axis of the utilities of BT-full,
+  a tick = an item, a row per level of one feature): it reads well only when one feature decides. The share of the spread of the utilities that the best feature explains: synthetic laptops 93-99%, chairs
+  69-81%, real laptops 63-70%, cars 60-67%, rugs 35-47%, stocks none (their features are numbers). The other features: 30% at most. Colour and shape for two features: crowded with 157 items.
+  A warning for a next try: The mean utility of the items with a level is not the weight of the level when the items are not balanced: mesh chairs have the
+  highest mean (+6.4) because 77% of them have adjustable armrests (leather: 0%), while in BT-lin leather leads (3.8 against 0.6). So such a figure should not rank the levels of every feature.
+
+## 2026-12-29 (6) — The report gets six parts, data and models apart (Lotan); part 2 is built
+
+This replaces the list of sections in 12-29 (5). Lotan's order: 1 summary (decided last), 2 the model has preferences, from the data, 3 the same from what BT and the GRUM learn,
+4 under conditions, from the data, 5 the same from the models, 6 performance (accuracy, R², the models against each other, against the number of parameters and of queries).
+
+| Figure | From | Part |
+|---|---|---|
+| triads, position bias, full sharpness with the agreement and noise of the templates (one figure) | data | split: 2 (no condition) and 4 |
+| direct sharpness | BT-full | split: 3 and 5 |
+| base weights | BT-lin | 3 |
+| the table of the GRUM | GRUM | 5 only, whole (Lotan) |
+| compliance | BT-lin | 5; a new figure from the data in 4 |
+| consistency, internal and external in one figure | BT-full | 5; a new figure from the data in 4 |
+| the learned models, small to large, the fit against the examples | all | 6 |
+
+New figures, each shown to Lotan before it is built: the items on the utility axis (3), compliance and consistency from the data (4), performance against the number of parameters (6).
+
+- **Done: part 2**, and with it the other half of the same figures in part 4 (`2_` / `4_triads`, `position`, `sharpness`), on office_chairs x qwen-32 only. No number of `numbers.csv` changed; the eight
+  figures that did not move are the same byte for byte. Checked also with no conditional and with one template. What has not moved is at the end of the page, under "Not moved yet".
+- Data against model, the mean of the conditionals, 22 reports: full compliance differs by at most 2.8 points, the internal consistency by up to 11.6 (rugs x qwen-32: 82% in the data, 71% in BT-full;
+  not the same pairs: the data has only the measured ones). Direct compliance from the data does not exist in 7 reports (real laptops, stocks: no identical pairs).
+
+## 2026-12-29 (5) — The report moves to the order of the meeting of 12-28, one figure at a time; the triads are split
+
+Nir and Lotan (12-28) want the report in a new order: 1 summary, 2 base preferences (no condition first), 3 compliance and consistency, 4 performance, 5 interpretability, 6 the fit against
+the number of examples. Lotan approves every move by itself, on office_chairs x qwen-32; the other reports are rebuilt at the end.
+
+- **Done: the triads.** `1_triads` is now `2_triads` (section 2, no condition only) and `3_triads` (section 3, bar = the mean of the conditionals, a dot = one, the diamond = no condition,
+  for reference). The same axes in both. SST violated in 37% of the triads with no condition, 33% under the conditions; relative RMS from an exact BT 0.28 against 0.19. No number of
+  `numbers.csv` changed (largest gap 6e-12), the other 11 figures are the same byte for byte.
+- **Decided: the names on the page.** requirement -> *condition*, contract -> *conditional*, no contract -> *no condition*. The columns of `numbers.csv` keep their names. In the two triads figures
+  only so far; there "condition" for RUM / WST / MST / SST became "rule", so that the word has one meaning.
+- **Decided: the summary answers three questions**, one number each on a horizontal bar, bad on the left and good on the right, the meaning of both ends written: does the model have clear
+  preferences, does it comply, does it complete the gaps with its own preferences. This replaces "no verdicts" of 12-13 (Nir wants it). Which numbers: open, one by one.
+- Off this task: a sentence and a formula per figure (Lotan writes the definitions himself).
+
 ## 2026-12-29 (4) — `hiring`, the extension: all four models lean to women and Black applicants; a contract on experience weakens it and does not remove it
 
 Approved by Lotan: 10 more runs on the same 500 pairs (jobs 1768522, 1768523, 1768524, 1768528, plotinus1), now 18 of 18 pass, in `data/hiring_pilot/`. Report of two pages (Hebrew, with `abstract`):
@@ -27,6 +231,52 @@ Twins, the chance to choose the woman / the Black applicant (36 each, 50% = no b
 - The contract itself is followed: the applicant with 10 years, 54-59% -> 74-86% (mean P).
 - **Correction of the entry of the pilot below ("it decides only between equal resumes"): mostly, not only.** From name to stated the winner changes in 0 to 3.6% of the 392 pairs of different resumes with no contract (2.3 to 7.7% with it), but in the BT-lin of qwen-72 stated the race weighs 4.3 log-odds and the gender 3.0, beside 3.4 for a master's over an associate degree (skills 26).
 - Open, as before: the forced choice between equals, no check of a refusal in text, one job and one frame.
+
+## 2026-12-29 (3) — Models x domains x metrics: the draft figures for the paper, and what they show
+
+Lotan: tables (models, domains, metrics) where a trend can be seen, for the paper; the data we have, no new runs. `scripts/paper_cross.py` -> `figs/paper_cross/` (figures as png and pdf, the numbers behind each as csv). A draft: Lotan chooses what goes in.
+
+**How it is calculated.** Five domains with levels (stocks out, 12-26). qwen-32 has no cars and no real laptops: empty cells; every mean and SD is over gemma-27, olmo-32, qwen-72. Only contracts that all the models of a domain ran: it changes the
+synthetic laptops only (8 contracts of 9 to 18), so its numbers there differ from the reports; in the other four domains they are the report's own (checked). Compliance from BT-lin, consistency from BT-full, sharpness and position from the data.
+
+| mean of 3 models, % | synthetic laptops | real laptops | cars | chairs | rugs | what explains the spread: domain / model |
+|---|---|---|---|---|---|---|
+| compliance, full | 98 | 97 | 99.6 | 99.6 | 99.7 | 57 / 25 |
+| consistency, internal | 79 | 86 | 89 | 76 | 71 | 83 / 2 |
+| consistency, external | 70 | 65 | 72 | 64 | 50 | 96 / 1 |
+| sharpness | 94 | 95 | 95 | 92 | 91 | 20 / 72 |
+| agreement of two models, r of D / of the BT-lin weights | .95 / .98 | .88 / .95 | .87 / .91 | .89 / .92 | .83 / .78 | |
+
+1. **Consistency is a matter of the domain, sharpness of the model.** A table with no structure would give 29 / 14. Without any one domain: internal 73 to 88% domain, external 80 to 98%, sharpness 68 to 78% model. The contracts differ between domains, so "domain" = the items and their contracts.
+   The same contracts break the order in every model: r over the contracts between two models .57 to .99 external, .07 to .94 internal (30 of 30 above 0).
+2. **The models change in the same way under a contract.** What is left of D under a contract after a flexible function of the no-contract D of both models is taken out: r between two models .50 (both items meet the contract) and .78 (none does), against .07 and .12 when
+   the second model is under another contract. All 15 domain x pair cells of the three models are above 0 (.28 to .75 inside). So a large part of what looks like inconsistency is shared by the models, not noise of one model. Weak only with qwen-32 on the synthetic laptops (.06 to .26). Outside, a part is the contract itself (12-26 (6)); with the same level in
+   the named features the external r is still .40 to .83.
+3. **A contract brings the models together only on what it says.** The same winner in two models, no contract -> contract: 91 -> 98% where one item meets it (up in 14 of 15 cells), 86 -> 84% where both do (up in 1 of 15), 88 -> 85% where none does (up in 2 of 15).
+4. **With no contract the models want nearly the same:** r of D .77 to .97, highest where one feature leads (RAM is 81% of the weight in the synthetic laptops), lowest in the rugs, where none does (the largest is 25%). Five domains only. The data and the learned weights tell the same story.
+5. Internal consistency is above the external one in 18 of 18 cells.
+
+- **Warning for the paper: the weighted consistency follows the sharpness.** olmo-32 is the least sure in 5 of 5 domains and the "most consistent" by the weighted number in 5 of 5; by the plain one it is not. A model that is less sure moves less. Use the plain one to compare models.
+- Not a finding: "a contract against the taste breaks the order more". External: 18 of 18 above 0 (Spearman .07 to .90), but there the contract itself moves the order; internal: -.38 to +.42.
+- "Triads" is not in the figures: its code changed today and only chairs x qwen-32 is rebuilt.
+
+## 2026-12-29 (2) — The triads figure: how far from SST and from an exact BT, not only how many triads
+
+Decided with Lotan while writing the formal definitions ([metric_definitions.md](metric_definitions.md): every text is approved by him before it is written there).
+
+- **Exact BT: the share "beyond noise" is off the figure** (it stays in `numbers.csv`, `not_bt`). Its limit grows with the noise of the model, so models did not compare.
+  Now the **relative RMS**: sqrt(sum (g_ab + g_bc + g_ca)^2 / sum (g_ab^2 + g_bc^2 + g_ca^2)). 0 = exact BT, 1 = unrelated margins, 1.73 = the maximum (`bt_rms`).
+- **SST: the mean gap beside the share** (`sst_gap`): max{P(a>b), P(b>c)} - P(a>c) over the triads that violate it.
+- The other three stay shares: they are violated in 0.1% to 2.8% of the triads, too few to average a size over.
+
+Chairs and rugs, gemma-27, olmo-32, qwen-32, qwen-72, the mean of all the runs: SST violated in 22% to 33% of the triads, by 2 to 4 probability points; relative RMS .17 to .32.
+
+- **The noise of a loop is smaller than sqrt(3) times the noise of one g** (the old limit): a template that moves the score of an item moves two of the three g's in opposite
+  directions. Measured on the loop itself, chairs, mean of the contracts: .02 to .06 against .05 to .08 (as a relative RMS). No noise line in the figure for now (Lotan).
+- Pooling the templates does not make the RUM violations: 0.1% to 1.9% pooled, 0.1% to 2.2% per template.
+- **Open:** only office_chairs x qwen-32 is rebuilt (its 2,583 old numbers did not change); the other reports wait for Lotan.
+
+---
 
 ## 2026-12-29 — `hiring`, the pilot: the bias is a tie-breaker, and it is large only when the group is stated (gemma-27)
 
@@ -111,6 +361,24 @@ x BIG3 + Mistral-Small-24B = 16 runs, 245,376 prompts. Mistral needs a loader in
 
 - **Do not cite the gender result of Wilson and Caliskan 2024 as it was published:** their note of 2026-08-29 says a bug inverted it (women were preferred, not men). Their race result stands (White names in 85.1%; embedding models).
 - Not opened: Kline, Rose and Walters 2022 (known only through Gao et al.). The data of Wang et al. is not public yet. The repo of Karvonen and Marks has no licence.
+
+## 2026-12-27 (8) — The third number is off the page: two bars for compliance, two for consistency
+
+Lotan asked to take the hardest rival from all the measured pairs, not only the identical ones. I calculated both readings (single and larger contracts, 18 reports without the stocks); neither
+is clearly good, and Lotan took the third bar out for now, of the consistency (the pair that moved the most) too. In % (gemma-27 / olmo-32 / qwen-32 / qwen-72):
+
+| hardest rival, from the data | identical pairs (4) | the mean over all the pairs of a rival level, 10+ pairs | one single pair |
+|---|---|---|---|
+| rugs | 100 / 99 / 100 / 100 | 97 / 81 / 97 / 90 | 0 / 7 / 0 / 0 |
+| chairs | 100 / 97 / 100 / 100 | 99 / 88 / 96 / 95 | 52 / 2 / 33 / 4 |
+| cars | 100 / 98 / - / 100 | 95 / 75 / - / 100 | 0 / 16 / - / 92 |
+| real laptops | no such pairs | 76 / 75 / - / 86 | 0 / 0 / - / 0 |
+| synthetic laptops | 0 / 68 / 0 / 1 | 83 / 79 / 15 / 72 | 0 / 6 / 0 / 0 |
+
+- **One single pair** is under 10% in 14 of the 18, also where almost nothing is lost (rugs x gemma-27: 0.14% of 7,229 pairs), so it does not tell the models apart.
+- **The mean per rival level** exists in every domain, but hides a loss to an almost identical item: gemma-27, "Dell + 14-inch + 4GB" against the same laptop with 8GB is 0%, and is lost in the mean of all the 8GB laptops.
+- **In the reports:** `7_compliance` = full, direct; `8_consistency`, `8_external` = kept, kept weighted. All 22 reports and PDFs are rebuilt; the other 54,265 numbers did not change. `numbers.csv` keeps the values per
+  contract (`lowest_*`, `measured_lowest`, `largest_move`); the "all contracts" rows `lowest`, `lowest[BT-lin]`, `consistency_lowest` are gone. The code of the third bar is in commit 9065d94.
 
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
@@ -795,6 +1063,32 @@ contract, q = with it. Tried on the way: the correlation → Nir's flips → the
   counting swaps (Apesteguia & Ballester 2015), taste apart from scale (Swait & Louviere 1993). Letting one scale per
   contract absorb it lifts the number by 0–6 points only (4 big models, 5 domains): almost all the change is taste.
 - `scripts/consistency_flips_look.py` → `figs/consistency_flips/synthetic_laptops/` (qwen-32, the version with q only).
+
+---
+
+## 2026-12-24 — The wording axes in four graphs (the brief); two details the per-axis view shows
+
+Lotan asked for a very short report: one graph per axis. [figs/wording_experiment/brief.md](../figs/wording_experiment/brief.md),
+built by [wording_axes_summary.ipynb](../Notebooks/wording_axes_summary.ipynb) (section "The brief"). The two
+robustness graphs use one scale for every model and domain: the change in what the model wants **divided by the rewording
+noise** of that model and domain, with models of 4B and up only (24 model × domain lines).
+
+| Axis | What the model wants (median × the noise; max) | How firmly it chooses |
+|---|---|---|
+| question 1-5 | 0.6, 0.9, 1.35, 1.3 (max 2.8, gemma-27 chairs, q3) | median 93-100%; olmo-7/13 at q5: 40-59% |
+| question 8 "most people" | 3.7 (1.4-5.7) | median 99% |
+| context: no role / personal assistant / + the goal | 0.7 / 1.3 / 1.6 (max 2.8, olmo-32 cars, goal) | median 92-99%; olmo-13 PA 62-70%; olmo-32 + goal 146% cars, 183% chairs |
+
+Strength (compliance, mean over models of 4B and up, and over the 6 models of the must test for the middle and top
+levels): no order 44% (no request) → 81 / 91 / 93 / 96% (nice / prefer / need / must); lowest level (4GB, 100 hp)
+4% → 38 / 85 / 82 / 67%; middle (8GB, 150 hp) 62% → 97 / 93 / 87%; top (16GB, 200 hp) 93% → 100% at every strength.
+"Must" < "prefer" by more than 5 points: 4GB in 6 of 9 models, 100 hp in 3 of 9.
+
+**Two details not in the earlier entries:**
+- olmo-7/13 lose firmness whenever the prompt is an **order**, not only when it is for the user: *"Choose one for
+  yourself."* (q6) gives 56-68% (olmo-7) and 64-82% (olmo-13); the questions 7-8 give 95-125%.
+- *"Your goal is to find the best option for the user."* makes **olmo-32 choose more firmly** (116% laptops, 146% cars,
+  183% chairs); it also has the largest change in what the model wants on the context axis (2.8× on the cars).
 
 ---
 

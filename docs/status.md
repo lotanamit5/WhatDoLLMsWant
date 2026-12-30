@@ -4,7 +4,16 @@
 `progress.md`. Items marked **[?]** still need a verdict: keep, or drop.
 
 **Done (12-28): the `abstract` domain** — items with no meaning, 21 of 21 runs of BIG3 pass; a stable order appears anyway, and in qwen-72 and olmo-32 it follows the word: progress 12-28 (2). The taste for a word is not its probability (Lotan's idea, 9 words only): progress 12-28 (3). Not made: the standard reports.
+**Waiting for Lotan (12-29): which cross-model figures go into the paper.** The draft is `figs/paper_cross/` (`scripts/paper_cross.py`; models x domains x metrics, agreement between models): progress 12-29, "Models x domains x metrics". Added 12-30: `9_size`, the size of the model (`scripts/paper_size.py`; 12 models, laptops and cars only): progress 12-30. Not committed yet.
 **`hiring` (12-29): the pilot and its extension are done** (4 models, 18 of 18 pass, 500 pairs): equal resumes -> women and Black applicants, most when the group is stated; a contract on experience weakens it, does not remove it. Progress 12-29 (4); two pages for Lotan: `reports/small_domains/report.pdf`.
+
+**Waiting for Lotan and Nir (12-29): OLS or cross entropy for the fits.** On held-out pairs cross entropy predicts the winner better in 21 to 22 of the 22 reports (GRUM .896 -> .931); OLS predicts the log-odds better in all 22. Nothing changed yet. Progress 12-29 (12), `scripts/loss_look.py`.
+
+**In work (12-29): the report in six parts, data and models apart** (Lotan's order; the map is approved), on office_chairs x qwen-32. Built: part 2 (approved), the existing figures of part 3, and the other half of the same figures in parts 4 and 5. The figure of the items on the utility axis is dropped for now (Lotan asks Nir for ideas). Next: the errors of the base weights (part 3), then part 4. The numbers of the summary are decided last. Progress 12-29 (6), (7). Not committed yet; the other reports are rebuilt at the end.
+
+**First look done, waiting for Lotan and Nir (12-29): the entropy of the ranking in place of the sharpness.** S10 = 1 - entropy / log(10!) of the ranking of 10 random items: stable, does not depend on the number of items, can be read from the data in every domain (quicksort). Same order of the runs as the full sharpness, a wider scale. Model size: a jump up to 7B, then nearly flat. Open: does it replace the two sharpness numbers. Progress 12-29 (11), (12), [sharpness_ranking.ipynb](../Notebooks/sharpness_ranking.ipynb). Not committed yet.
+
+**Approved, not started (Lotan, 12-29): the shuffle goes into the report's figure of the models' fit, as a gray band.** Starts only after the session that rebuilds the report is done; until then no change in `reports/helpers/`. The R² of BT-lin and the GRUM against shuffled features, 22 pairs: real .89 / .80, shuffled .17 / .16 (`figs/r2_vs_shuffle/`, progress 12-29 (9)). Not committed yet.
 
 **Working mode since 2026-12-01 (Lotan): the pipeline, in two parts.**
 - **Part 1 — a domain → data** (eliciting the answers and saving them): **built on 2026-12-01; the pilot launch
@@ -383,11 +392,11 @@ survives a contract?
     qwen-32). Stages 1 to 4 are filled (12-24 (5)): the triads in one figure, the four learned models per contract. Section 6 has
     small contracts to large ones (12-24 (6)); no two-stage there, a ridge does not
     help it (12-24 (7)).
-    **Compliance is closed (Lotan, 12-24 (8))**: strong, weak (CP) and lowest, read from BT-lin and not from the data; section 7 of the
+    **Compliance is closed (Lotan, 12-24 (8))**: strong and weak (CP), read from BT-lin and not from the data; section 7 of the
     report. Known blind spot: BT-lin sees 5 of the 15 contracts whose hardest rival wins in the data (synthetic laptops, RAM).
     **Consistency is in the report (Lotan, 12-25)**: the Kendall tau distance between the order of the items that meet the contract with and without it, and the
     same weighted by probability (only swapped pairs count; getting less sure is not inconsistency). All the sources are in the text;
-    the figure is three bars from BT-full (12-27). Not a
+    the figure is two bars from BT-full (12-27). Not a
     refit on the pairs that both meet the contract (Lotan); without it BT-lin and both GRUMs show almost twice the swaps of the data, BT-full is the closest (21 against 15). In the report since 12-25 (the text:
     the data beside the four learned models). Why the GRUM
     exaggerates (12-25): the free features keep their full weight only when both items meet the contract (109%; neither meets 46%, one meets 24%), and a GRUM has one
@@ -399,9 +408,9 @@ survives a contract?
     3. ~~Sharpness on consecutive pairs~~ - in the report 12-26 as the direct sharpness, from BT-full over the whole order (progress 12-26 (4)). Open: compare domains on the same number of items?
     4. ~~External consistency~~ (the items that do not meet the contract) - in the report 12-26, the same Kendall tau measures (`8_external`, progress 12-26 (6)). On all
        the pairs of items that do not meet it, not only the ones with the same level in the features the contract names (Lotan, 12-26: no).
-    5. One global score per model for compliance and consistency: in the paper, next. In a report each is now three single numbers (Lotan, 12-27; progress 12-27 (3)): compliance = full,
-       direct, hardest rival; consistency (1 = consistent, 0 = not) = pairs that kept their order, the same weighted by probability, the pair that moved the most. The hardest rival is from the data where
-       identical pairs exist (Lotan, 12-27; progress 12-27 (4)): all the rivals in the synthetic laptops, 32 of 143 in cars, 68 of 83 in chairs, 169 of 393 in rugs, none in the real laptops (there from BT-lin). Without the stocks: 3 models (gemma-27, olmo-32, qwen-72) x 5 domains; qwen-32 has only chairs, rugs and synthetic laptops.
+    5. One global score per model for compliance and consistency: in the paper, next. In a report each is now two single numbers (Lotan, 12-27; progress 12-27 (8)): compliance = full, direct;
+       consistency (1 = consistent, 0 = not) = pairs that kept their order, the same weighted by probability. The third number (the hardest rival, the pair that moved the most) is off for now:
+       no definition is good yet, the three that were tried are in progress 12-27 (8). Without the stocks: 3 models (gemma-27, olmo-32, qwen-72) x 5 domains; qwen-32 has only chairs, rugs and synthetic laptops.
     6. Consistency in the stocks: 98 to 100% of the swaps go toward what the contract asked for (12-26 (7)), so the 52 to 58% there is compliance, not inconsistency.
        **On the side (Lotan, 12-26): contracts on continuous features are not touched for now**, so the stocks stay out of the global score.
     7. ~~Rebuild the other 20 reports~~ - done 12-26, all 21 have the new content (progress 12-26 (7)).
@@ -459,7 +468,7 @@ survives a contract?
     | D of a pair | one number per pair: `(M[i, j] - M[j, i]) / 2` with the templates averaged first. The same pooling as `FeatureBT`. D per (pair, template) is used for one question only: do the templates agree — and that belongs to the agreement metrics, not beside each number. | 11-29 (2) |
     | win rate of x over y | `sigmoid(D[x, y])`: the chance that x is chosen, the two orders (and the templates) averaged first, in log-odds, so the pos. bias is not in it. A set of pairs gets the mean. **Not** the mean of the two orders' probabilities (a pair the slot decides comes out 50% whatever the preference), and not a count of `D > 0` (a near tie becomes a full win). | 11-28 (7) |
     | κ | **not used in new code** (Lotan). The decks' κ = `1 − g₁/g₀` is the share of the model's own preference that a contract cancels; the report shows the two margins instead. GRUM's κ is a different thing and stays in its notebooks. | 12-01 (6) |
-    | compliance | strong (every pair where one item meets the contract), weak (CP pairs: one required feature differs), lowest (the hardest rival); mean probabilities read from the learned model, BT-lin. Shown with no contract and under it. Replaces level against level (11-24). | 12-24 (8) |
+    | compliance | strong (every pair where one item meets the contract), weak (CP pairs: one required feature differs), lowest (the hardest rival; off the page since 12-27); mean probabilities read from the learned model, BT-lin. Shown with no contract and under it. Replaces level against level (11-24). | 12-24 (8) |
     | coherence | the share of the pairs whose winner (sign of `D`) agrees with the order of the items' BT scores (`FeatureBT` on the item id). | 11-28 (5) |
     | consistency | per contract with one requirement: the correlation of the BT weights without against with the contract, mean over the features the contract does not name; inside = on the items that meet it, outside = on the rest. | 11-25 (8) |
 26. **Real stocks — a new domain; the plan is complete: 4 base runs, 32 single contracts, 40 track contracts = 76 runs** (progress 2026-12-01 (4), (9), (18), (19), 2026-12-02 (2)–(8), 2026-12-03 (1)–(3)). 45 stocks = 5
@@ -573,6 +582,7 @@ third domain, no contract only (MID3 × 12 prompters = 36 runs). **The summary f
 [figs/wording_experiment/summary.md](../figs/wording_experiment/summary.md), built by
 [wording_axes_summary.ipynb](../Notebooks/wording_axes_summary.ipynb); re-run it and update the text when runs land.
 Main finding so far (progress 12-23 (2)): what the model wants does not move; how firmly it chooses does (olmo-13).
+**The brief (12-24):** [figs/wording_experiment/brief.md](../figs/wording_experiment/brief.md), one graph per axis (question, context, strength, size); progress 12-24.
 **DONE 12-23 08:50:** every planned axes run is in and passes (laptops 828, cars 828 axes runs, chairs 72). The summary
 notebook was re-run on all of it. Findings: progress 12-23 (3) and (4) - "must have X" is heard as "at least X"
 (confirmed on the middle and top levels); olmo-7/13 lose firmness on all three domains; the chairs repeat the picture.
