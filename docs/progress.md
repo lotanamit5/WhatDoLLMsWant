@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-30 — Laptop contracts pilot: scored against Claude's labels; good on the laptop features, weak on use case
+
+Lotan's decision: for the pilot Claude labels the 50 requests, blind; he labels them himself if the potential is good. So the numbers stay UNVALIDATED.
+[README](../reports/laptop_contracts_pilot/README.md), `validation_claude.csv`.
+
+| features | precision | recall |
+|---|---|---|
+| the five laptop features (74 labels) | 0.92 [0.87, 0.97] | 0.92 [0.84, 0.98] |
+| use case (29) | 0.85 [0.63, 1.00] | 0.59 [0.39, 0.78] |
+| other (92) | 0.93 [0.87, 0.98] | 0.71 [0.62, 0.80] |
+
+- **Levels: 36 of 36 right.** Mean of the five features per request: 1.48 in both.
+- **All features together are undercounted:** 4.70 per request in the labels, 4.00 from the model. It joins two wishes into one.
+- **5 of the 6 misses on the laptop features are our evidence check, not the model.** A softer check gives recall 0.99 with the same precision. Tried on a copy, not applied.
+- Weak point: the labels come from a language model too, one that had seen the answers on the other 150 requests.
+- Open: Lotan's own labels; the softer check; five small questions on the guide (in the README).
+
 ## 2026-12-29 (3) — Laptop contracts pilot: the extraction ran; UNVALIDATED until the 50 annotations are scored
 
 Branch `laptop-contracts-pilot`, [README](../reports/laptop_contracts_pilot/README.md) (answers, figures, decisions). qwen-72, 200 requests, 2 h 44 min

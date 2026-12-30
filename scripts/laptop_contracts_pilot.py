@@ -540,7 +540,9 @@ def tables(R):
 
 # ---------------------------------------------------------------------- the annotations against the model
 def score(path=None):
-    """Conditions are paired inside a query and a feature, the most alike first (level, operator, type). Paired = found."""
+    """Conditions are paired inside a query and a feature, the most alike first (level, operator, type). Paired = found.
+    Another label file (annotate_50_claude.csv) gets its own outputs: validation_claude.csv."""
+    who = os.path.basename(path)[len("annotate_50"):-len(".csv")] if path else ""
     a = pd.read_csv(path or f"{LOCAL}/annotate_50_done.csv", dtype=str, encoding="utf-8-sig", keep_default_na=False).apply(lambda s: s.str.strip())
     a["query_id"] = a.query_id.replace("", np.nan).ffill()                       # an inserted row belongs to the query above
     for col, empty in [("operator", "="), ("strength", "must"), ("type", "explicit")]:       # what an empty cell means
@@ -559,6 +561,10 @@ def score(path=None):
     m = pd.read_csv(f"{LOCAL}/conditions_with_text.csv", dtype=str, keep_default_na=False)
     m = m[m.query_id.isin(ids)]
     pairs, X = [], {f: np.zeros((len(ids), 3)) for f in FEATURES}                # paired, model, human
+    apart = []                                                                   # the disagreements, for reading
+    side = lambda x: dict(value=x.value, operator=x.operator, type=x.type, level=x.level, evidence=x.evidence)
+    row = lambda what, i, f, x, y: dict(what=what, query_id=i, feature=f, **{f"label_{c}": v for c, v in (side(x) if x is not None else {}).items()},
+                                        **{f"model_{c}": v for c, v in (side(y) if y is not None else {}).items()})
     for qi, i in enumerate(ids):
         for f in FEATURES:
             h, k = a[(a.query_id == i) & (a.feature == f)], m[(m.query_id == i) & (m.feature == f)]
@@ -573,6 +579,10 @@ def score(path=None):
                 x, y = h.loc[ix], k.loc[iy]
                 pairs.append(dict(q=qi, feature=f, operator=x.operator == y.operator, type=x.type == y.type,
                                   level=norm(f, x.level) == norm(f, y.level) if f in DOMAIN and "explicit" in (x.type, y.type) else None))
+                what = [c for c in ("level", "operator", "type") if pairs[-1][c] == False]
+                apart += [row("+".join(what), i, f, x, y)] if what else []
+            apart += [row("model missed", i, f, x, None) for ix, x in h.iterrows() if ("h", ix) not in used]
+            apart += [row("model added", i, f, None, y) for iy, y in k.iterrows() if ("m", iy) not in used]
     P, boot = pd.DataFrame(pairs), Boot(len(ids))
     f3 = lambda x: "-" if np.isnan(x[0]) else f"{x[0]:.2f} [{x[1]:.2f}, {x[2]:.2f}]"
     rows = []
@@ -584,7 +594,8 @@ def score(path=None):
                          recall=f3(boot.ratio(x[:, 0], x[:, 2])), level=f3(acc("level")) if set(fs) & set(DOMAIN) else "-",
                          operator=f3(acc("operator")), type=f3(acc("type"))))
     t = pd.DataFrame(rows)
-    t.to_csv(f"{OUT}/validation.csv", index=False)
+    t.to_csv(f"{OUT}/validation{who}.csv", index=False)
+    pd.DataFrame(apart).to_csv(f"{LOCAL}/disagreements{who}.csv", index=False)
     print(t.to_string(index=False))
 
 

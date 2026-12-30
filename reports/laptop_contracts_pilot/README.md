@@ -1,13 +1,14 @@
 # Laptop contracts pilot: what do real users ask for?
 
-**Status 2026-12-29: extracted and checked by hand. Every number here is UNVALIDATED until the 50 annotations are scored.**
+**Status 2026-12-30: extracted, checked by hand, and scored against labels that Claude wrote. No human has labelled the 50 requests,
+so every number here stays UNVALIDATED.**
 
 | Step | State |
 |---|---|
 | 1. sample 200 queries (seed 20261229), blind file of 50 | done: `sample_ids.csv`, `local/annotate_50.csv` |
 | 2. extraction, qwen-72, greedy, JSON | done: job 1769130 on heraclitus, 2 h 44 min, 200 of 200 outputs readable, none cut |
 | 3. figures, `conditions.csv`, `distributions.json`, `tables.md` | done, matcher fixed after a hand check (below) |
-| 4. precision, recall, level, operator | **waits for `local/annotate_50_done.csv`** |
+| 4. precision, recall, level, operator | done with Claude's labels: `validation_claude.csv`. **Lotan's own labels: later, if the pilot is worth it** |
 | 5. second check of the features, against version 2 of the dataset | done: `check_v2.csv`, `check_v2_together.csv` |
 
 ## Answers, in short (UNVALIDATED)
@@ -96,7 +97,8 @@ Share of requests that mention both, minus what the sampler gives:
 
 ### Is the extraction reliable enough for all 1,754?
 
-**Not answered yet: it needs the 50 annotations.** What the other checks say until then (levels are in none of the human labels):
+**It looks so for the five laptop features and their levels; not for use case and "other".** This rests on Claude's labels, so it is a reason
+to go on, not a validation. The table is in the next section. The other check, against the human labels of version 2 (which have no levels):
 
 | feature | against version 2: recall | precision | reading |
 |---|---|---|---|
@@ -112,9 +114,66 @@ Share of requests that mention both, minus what the sampler gives:
 
 At the speed of this job all 1,754 would take about 17 hours.
 
-## Validation against the 50 annotations
+## Scored against Claude's labels of the 50 requests
 
-Not done. `python scripts/laptop_contracts_pilot.py score` writes `validation.csv`.
+Lotan asked Claude to label them for the pilot (2026-12-30). The labels were written from the text and `annotation_guide.md` only, and the file was
+closed before any model answer on these requests was opened. They are not changed after the scoring.
+
+| feature | labels | model | precision | recall |
+|---|---|---|---|---|
+| brand | 16 | 16 | 0.94 [0.79, 1.00] | 0.94 [0.80, 1.00] |
+| screen size | 15 | 18 | 0.83 [0.68, 1.00] | 1.00 |
+| RAM | 14 | 13 | 1.00 | 0.93 [0.77, 1.00] |
+| storage | 16 | 14 | 0.93 [0.80, 1.00] | 0.81 [0.62, 1.00] |
+| CPU | 13 | 13 | 0.92 [0.78, 1.00] | 0.92 [0.75, 1.00] |
+| **the five together** | 74 | 74 | **0.92 [0.87, 0.97]** | **0.92 [0.84, 0.98]** |
+| OS, battery, GPU | 20 | 20 | 1.00 | 1.00 |
+| weight | 15 | 13 | 1.00 | 0.87 [0.69, 1.00] |
+| price | 5 | 3 | 1.00 | 0.60 (5 only) |
+| use case | 29 | 20 | 0.85 [0.63, 1.00] | 0.59 [0.39, 0.78] |
+| other | 92 | 70 | 0.93 [0.87, 0.98] | 0.71 [0.62, 0.80] |
+
+- **Levels: 36 of 36 right** (true rate at least 0.90, with 95% confidence). Operator 0.97 and type 1.00 on the five features.
+- **Counts:** the five features have the same mean in both, 1.48 per request; the same set of features in 44 of 50 requests. Over all features the
+  labels have 4.70 per request and the model 4.00, so **the 4.05 above is probably too low**: the model often joins two wishes into one.
+- An interval that is only "1.00" means no mistake was seen, not that there is none. With 3 to 16 conditions per feature a rate of 0.80 can hide there.
+- For use case and "other" a pair is any two conditions of the same request, so their real agreement is lower than the table.
+
+Where the 73 disagreements come from (list with the text: `local/disagreements_claude.csv`):
+
+| cause | five features | price, OS, weight | use case | other |
+|---|---|---|---|---|
+| the evidence check of the code dropped a right answer | 5 | 0 | 0 | 0 |
+| the model | 4 | 2 | 15 | 18 |
+| the guide does not decide | 5 | 4 | 2 | 17 |
+| the label | 0 | 0 | 0 | 1 |
+
+**5 of the 6 misses on the five features are ours, not the model's:** the model found them, but copied the words not exactly (it skipped words between, or
+fixed a typo). A softer check (the words of the evidence are in the request, in order, with gaps allowed), tried on a copy and **not applied**:
+
+| | now | softer check |
+|---|---|---|
+| recall, five features | 0.92 [0.84, 0.98] | 0.99 [0.96, 1.00] |
+| precision, five features | 0.92 [0.87, 0.97] | 0.92 [0.88, 0.97] |
+| conditions kept, 200 requests | 811 | 820 |
+| mean of the five features, 200 requests | 1.54 | 1.58 |
+
+One of the 9 that come back is wrong (a user who has not decided yet). The check was designed after seeing these 50, so its gain is optimistic.
+
+**How far to trust this.** Before labelling, Claude had read the model's answers on the other 150 requests and fixed the matcher, and knew one rule question
+(RAM in MB) from the count-only check of the 50. One language model may also share the blind spots of another. The level of a screen size, and of "SSD" alone, is computed by the same code on both sides.
+
+**Coverage.** 0.91 [0.89, 0.94] of the 903 key_facts segments of version 1 are inside a condition. Of 20 missed ones, 12 are outside the 50 and were read:
+1 is an empty segment, 1 is about a laptop feature (CPU, vague), 10 are soft wishes or reasons. The other 8 are not shown, to keep the 50 blind for Lotan.
+
+### Questions for the guide, before a human labels
+
+1. Is the softer evidence check allowed?
+2. One feature said both vaguely and exactly in the same phrase: one condition or two?
+3. RAM typed in MB where only GB makes sense: read it as GB? Claude's labels did.
+4. "Portable": weight or other? Size of the laptop with no word on the screen: screen size or other?
+5. A brand named only to say why another one was chosen: a negated brand or nothing?
+6. Two wishes joined by "and" under "other": one condition or two?
 
 ## The hand check
 
@@ -139,6 +198,7 @@ sbatch scripts/laptop_contracts_extract.sh           # one job, 2 GPUs of heracl
 python scripts/laptop_contracts_pilot.py report      # -> conditions.csv, distributions.json, tables.md, figs/
 python scripts/laptop_contracts_pilot.py compare_v2  # -> check_v2.csv, check_v2_together.csv
 python scripts/laptop_contracts_pilot.py score       # reads local/annotate_50_done.csv -> validation.csv
+python scripts/laptop_contracts_pilot.py score reports/laptop_contracts_pilot/local/annotate_50_claude.csv   # -> validation_claude.csv
 ```
 
 In a new worktree first: `mkdir -p out err` and a link to `.env`, or the job cannot start.
@@ -160,6 +220,7 @@ outcome, and the evidence as character positions; the version with the words is 
 | 2026-12-29 | Evidence is compared without capitals, doubled quotes and double spaces | Claude, to check | `locate`; the last two are traits of the source file. 4 conditions back |
 | 2026-12-29 | The same condition twice in a request counts once | Claude, to check | rule 8 of the prompt, now also in code; 2 conditions out |
 | 2026-12-29 | "Hard drive" named beside an SSD is an HDD; the 4 of DDR4 is no RAM size; all number words up to twenty | Claude, to check | `name_hdd`, `match`, `_WORDS`; 2 outcomes changed, 1 condition back |
+| 2026-12-30 | For the pilot Claude labels the 50; Lotan labels them himself if there is good potential | Lotan | `local/annotate_50_claude.csv`, `validation_claude.csv`; the marks UNVALIDATED stay, and the 50 stay out of `conditions.csv` |
 
 To undo the screen size decision: set `TRADE_INCH = {}` and run `report` again. The model output does not change.
 
