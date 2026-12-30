@@ -12,7 +12,7 @@ from reports.helpers.common import MIN_LEVEL_ITEMS, num, sig
 
 CURVE_DRAWS = 10
 LINES = [("BT-full", "uniform", "BT-full (baseline)"), ("BT-lin", "uniform", "BT-lin (baseline)"),
-         ("GRUM", "uniform", "GRUM, uniform draws"), ("GRUM", "weighted", "GRUM, draws weighted 1 / (requirements + 1)")]
+         ("GRUM", "uniform", "GRUM, uniform draws"), ("GRUM", "weighted", "GRUM, draws weighted 1 / (requests + 1)")]
 
 
 def two_stage(Z, tr):

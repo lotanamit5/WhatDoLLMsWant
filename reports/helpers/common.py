@@ -5,7 +5,7 @@
     TU, TJ, TEST_PAIRS          every pair of items, and which of them are held out
     SH                          one row per run: sharpness, templates, triads (preferences.how_sure)
     Z, REQS, PAIRS, FIT, GP     the learned models: the coding of the items, the requirements, the measured pairs, the fit, the GRUM's parameters
-    COMP, KT, SIDES, THREE      compliance, consistency, and the three numbers of their figures
+    COMP, KT, SIDES, BARS       compliance, consistency, and the numbers of their figures
     NUM, FIGS, OUT              the rows of numbers.csv, the figures made so far, the folder of the report"""
 import numpy as np
 import pandas as pd

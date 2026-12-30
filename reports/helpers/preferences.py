@@ -58,7 +58,13 @@ def triads(rpt, cid, c, noise, least=100):
         strong (SST)     ... below the larger of the other two (or a cycle)
         rum              P(a>b) + P(b>c) + P(c>a) outside [1, 2]: no random utility model gives it (Block-Marschak, k = 3)
         exact BT         D_ab + D_bc + D_ca is not 0, beyond noise: above 1.96 sqrt(3) times the noise of one D (the template
-                         noise / sqrt(templates); one template: 0.5 / sqrt(2)). An exact BT with that noise gives 5%."""
+                         noise / sqrt(templates); one template: 0.5 / sqrt(2)). An exact BT with that noise gives 5%.
+                         Off the page since 12-29, in numbers.csv only
+    Two sizes (Lotan, 12-29), beside the shares:
+        sst_gap          how far below its limit P(top over bottom) is, the mean over the triads that violate SST. A cycle: its weakest
+                         edge is the one read against the order
+        bt_rms           the size of the loop L = D_ab + D_bc + D_ca against the size of the preferences: sqrt(sum L^2 / sum (D_ab^2 + D_bc^2 + D_ca^2)).
+                         0 = an exact BT, 1 = three unrelated margins, sqrt(3) = every triad an even cycle."""
     D, A = c["D"], np.isfinite(c["D"])
     x, y, z = [], [], []
     for i in range(rpt.NI):
@@ -67,23 +73,29 @@ def triads(rpt, cid, c, noise, least=100):
         x.append(D[i, nb[j]]), y.append(D[nb[j], nb[k]]), z.append(-D[i, nb[k]])
     x, y, z = map(np.concatenate, (x, y, z))
     names = ("cycles", "mst", "sst", "rum", "not_bt")
+    sizes = ("sst_gap", "bt_rms")
     if num(rpt, "7 sure", cid, "cycles_triads", len(x)) < least:
-        return {k: num(rpt, "7 sure" if k == "cycles" else "triads", cid, k, np.nan) for k in names}
+        return {k: num(rpt, "7 sure" if k == "cycles" else "triads", cid, k, np.nan) for k in names + sizes}
     sx, sy, sz, ax, ay, az = *map(np.sign, (x, y, z)), *map(np.abs, (x, y, z))
     cyc = (np.abs(sx + sy + sz) == 3)
     long = np.where(sy == sz, ax, np.where(sx == sz, ay, az))            # the edge against the other two
     p, q = np.where(sy == sz, ay, ax), np.where(sy == sz, az, np.where(sx == sz, az, ay))
     total = sig(x) + sig(y) + sig(z)
+    s = noise / np.sqrt(rpt.NT) if rpt.NT >= 2 else 0.5 / np.sqrt(2)      # the noise of one D
     bad = (cyc, cyc | (long < np.minimum(p, q)), cyc | (long < np.maximum(p, q)), (total < 1) | (total > 2),
-           np.abs(x + y + z) > 1.96 * np.sqrt(3) * (noise / np.sqrt(rpt.NT) if rpt.NT >= 2 else 0.5 / np.sqrt(2)))
-    return {k: num(rpt, "7 sure" if k == "cycles" else "triads", cid, k, v.mean()) for k, v in zip(names, bad)}
+           np.abs(x + y + z) > 1.96 * np.sqrt(3) * s)
+    top = np.where(cyc, np.maximum(np.maximum(ax, ay), az), np.maximum(p, q))
+    gap = sig(top) - sig(np.where(cyc, -np.minimum(np.minimum(ax, ay), az), long))
+    size = (x ** 2 + y ** 2 + z ** 2).mean()
+    values = [v.mean() for v in bad] + [gap[bad[2]].mean(), np.sqrt(((x + y + z) ** 2).mean() / size)]
+    return {k: num(rpt, "7 sure" if k == "cycles" else "triads", cid, k, v) for k, v in zip(names + sizes, values)}
 
 
 def position(rpt):
     """Step: PC and PF of every run (Lotan, 12-25), and the size of the preferences with no contract."""
     for cid, c in rpt.R.items():
         c["pc"], _pf = position_bias(rpt, c)
-        c["pf"], c["toward"] = abs(_pf), "option 2" if _pf > 0 else "option 1"
+        c["pf"], c["pf_signed"], c["toward"] = abs(_pf), _pf, "option 2" if _pf > 0 else "option 1"
         num(rpt, "1 slot", cid, "position_consistency", c["pc"])
         num(rpt, "1 slot", cid, "preference_fairness", c["pf"])
         num(rpt, "1 slot", cid, "preference_fairness_signed", _pf)

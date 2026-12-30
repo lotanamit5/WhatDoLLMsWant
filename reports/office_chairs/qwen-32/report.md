@@ -2,33 +2,43 @@
 
 - **Items:** 157, each with 6 features: chair_type (4 levels), frame (3 levels), upholstery (5 levels), frame_color (6 levels), seat_color (6 levels), armrests (4 levels)
 - **Pairs measured:** 2,000 of the 12,246 (16%) per run, each in both orders × 3 question templates
-- **Runs:** 19: no contract + 18 contracts (up to 3 requirements); 228,000 prompts in all
+- **Runs:** 19: no condition + 18 conditions (up to 3 requests); 228,000 prompts in all
 
-# A. Does it have coherent preferences?
+## 2. The model has preferences: from the data
 
-## Stages 1 to 3. Revealed preferences, random utility, model class
+![2_triads](figs/2_triads.png)
 
-![1_triads](figs/1_triads.png)
+![2_position](figs/2_position.png)
 
-![1_position](figs/1_position.png)
+![2_sharpness](figs/2_sharpness.png)
 
-![1_sharpness](figs/1_sharpness.png)
+## 3. The model has preferences: from the learned models
+
+![3_weights](figs/3_weights.png)
+
+![3_direct_sharpness](figs/3_direct_sharpness.png)
+
+## 4. Under conditions: from the data
+
+![4_triads](figs/4_triads.png)
+
+![4_position](figs/4_position.png)
+
+![4_sharpness](figs/4_sharpness.png)
+
+## 5. Under conditions: from the learned models
+
+![5_direct_sharpness](figs/5_direct_sharpness.png)
+
+# Not moved yet: the old order
 
 ## Stage 4. The learned model
-
-![4_weights](figs/4_weights.png)
 
 ![4_learned_models](figs/4_learned_models.png)
 
 ![4_grum](figs/4_grum.png)
 
-## Stage 5. Robustness
-
-![5_templates](figs/5_templates.png)
-
-# B. Preferences under a contract
-
-## 6. One model for all the contracts
+## 6. One model for all the conditions
 
 ![6_fit_curve](figs/6_fit_curve.png)
 

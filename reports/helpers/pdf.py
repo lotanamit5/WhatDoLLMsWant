@@ -11,8 +11,8 @@ from reports.helpers.figures import MUTED
 
 
 # The figures of every page; "l" = a landscape page, for the wide figures
-PDF_PAGES = [("p", ["1_triads", "1_position"]), ("p", ["1_sharpness", "4_weights"]), ("l", ["4_learned_models", "4_grum"]),
-             ("p", ["5_templates", "6_fit_curve", "6_small_to_large"]), ("p", ["7_compliance", "8_consistency", "8_external"])]
+PDF_PAGES = [("p", ["2_triads", "2_position", "2_sharpness"]), ("p", ["3_weights", "3_direct_sharpness"]), ("p", ["4_triads", "4_position", "4_sharpness"]),
+             ("p", ["5_direct_sharpness", "4_learned_models"]), ("l", ["4_grum"]), ("p", ["6_fit_curve", "6_small_to_large"]), ("p", ["7_compliance", "8_consistency", "8_external"])]
 
 
 def text_width(t, size, weight="normal"):

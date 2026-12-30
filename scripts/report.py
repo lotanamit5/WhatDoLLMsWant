@@ -12,7 +12,9 @@ A report is made for ONE setting = (rep, frame, prompter): how an item is shown,
 question is asked. Default: the setting in which the model has the most runs. Another one: --rep / --frame /
 --prompter (it is written to reports/<domain>/<model>__<rep>__<frame>__<prompter>/).
 
-The page follows the paper (Lotan, 2026-12-24). Part A, coherent preferences: stages 1 to 3 (the triads:
+The page is moving, part by part, to a new order (Lotan, 12-29; PAGE in helpers/text.py): 1 summary, 2 the model has preferences (from the data), 3 the same from the
+learned models, 4 under conditions (from the data), 5 the same from the learned models, 6 performance. Moved so far: parts 2 and 3, and the same figures in parts 4 and 5.
+The rest still follows the paper (Lotan, 2026-12-24). Part A, coherent preferences: stages 1 to 3 (the triads:
 transitivity, random utility, exact BT; the sharpness and the position bias), stage 4 (the learned models: the weights with no
 contract, the fit of BT-full, BT-lin, the GRUM and the two-stage GRUM per contract, the parameters of the GRUM), stage 5 (robustness: the templates).
 It is made for every domain, also one with no contract run yet. Part B, preferences under a contract: 6 (the GRUM
@@ -25,7 +27,7 @@ two numbers can be compared. The weights figure shows that weight itself, one ba
 
 A contract that names a DIRECTION on a number ("pe=low": "I prefer a low Price/Earnings ratio.") has sections 6 to 8
 of its own (2026-12-03), with the readings used so far for a direction - what following one means is not decided:
-7 = the same as for a level (weak and lowest: the asked third of the values against the other third); 6 and 8 = the same as for the other
+7 = the same as for a level (weak: the asked third of the values against the other third); 6 and 8 = the same as for the other
 domains (8: two items that meet "pe=low" still differ in their P/E, so a part of the swaps is the contract itself).
 
 Conventions (the same as scripts/synthetic_cars_analysis.py, whose numbers this reproduces):
@@ -39,10 +41,10 @@ Conventions (the same as scripts/synthetic_cars_analysis.py, whose numbers this 
 Stored scores are log-probabilities (never above 0). The runs collected before 2026-08-12 had a PMI constant in
 them; it was taken out of the files on 2026-11-28 (scripts/remove_pmi.py). A run that still has it stops the report.
 Compliance (section 7; Lotan, 2026-12-24: from the learned model, not from the data): strong = every pair where one item
-meets the contract and the other does not, weak = ceteris paribus pairs (one required feature differs), lowest = the
-hardest rival level among these. On the page they are called full, direct and hardest rival; the figures of sections 7 and 8
-are exactly three bars, so compliance and consistency are three single numbers each (THREE; Lotan, 12-27). The definitions are in helpers/compliance.py;
-the measured values are kept beside them as a check. The hardest rival on the page is the measured one where the domain has identical pairs (Lotan, 12-27).
+meets the contract and the other does not, weak = ceteris paribus pairs (one required feature differs). On the page they are
+called full and direct. The figures of sections 7 and 8 are two bars each, the mean of the contracts (BARS; Lotan, 12-27: the third bar, the hardest
+rival and the pair that moved the most, is off the page for now; the values per contract stay in numbers.csv). The definitions are in
+helpers/compliance.py; the measured values are kept beside them as a check.
 The fit (section 6, 2026-12-09; src/grum.py): how well four models predict D of the held-out pairs (20% of the
 pairs, the same in every run) when fitted on n examples only. An example = one training pair of one run; the same
 draw of n examples feeds all four. BT-full and BT-lin: one fit per run, on uniform draws. GRUM: one fit for all the
@@ -73,7 +75,7 @@ from reports.helpers.load import load_report
 from reports.helpers.preferences import how_sure, position, wants
 from reports.helpers.models import learned_models, learning_curve, parameters
 from reports.helpers.compliance import compliance
-from reports.helpers.consistency import consistency, three_numbers
+from reports.helpers.consistency import bar_numbers, consistency
 from reports.helpers.common import save_numbers
 from reports.helpers.figures import all_figures
 from reports.helpers.text import write_figures_page, write_text
@@ -98,7 +100,7 @@ learned_models(rpt)
 parameters(rpt)
 compliance(rpt)
 consistency(rpt)
-three_numbers(rpt)
+bar_numbers(rpt)
 save_numbers(rpt)
 
 # the page

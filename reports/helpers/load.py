@@ -55,7 +55,7 @@ def load_report(domain, model, rep="", frame="", prompter=""):
     # the contracts: the domain's list, and after it whatever was run and is not in the list
     _cons = {contract_id(c): c for c in rpt.data.contracts()}
     _cons.update({cid: c["con"] for cid, c in rpt.R.items() if cid not in _cons})
-    rpt.CON = pd.DataFrame([dict(constraints_id=k, con=c, depth=len(c), label=" + ".join(c.values()) or "no contract")
+    rpt.CON = pd.DataFrame([dict(constraints_id=k, con=c, depth=len(c), label=" + ".join(c.values()) or "no condition")
                             for k, c in _cons.items()]).set_index("constraints_id")
     _sh = rpt.data.design("compound_pairs.csv")      # the pairs every request with 2+ requirements was scored on
     if os.path.isfile(_sh):

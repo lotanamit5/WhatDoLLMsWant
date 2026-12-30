@@ -14,7 +14,7 @@ from reports.helpers.common import MIN_LEVEL_ITEMS, meets, num, sig
 #             of its feature that at least MIN_LEVEL_ITEMS items have: the weight of a level that one item has is the taste for
 #             that item). A number has one rival, its other side: the values in the asked third of the items against those in
 #             the other third (Lotan, 12-06; the middle third is not used), the mean. "Meets", in strong, is by the median
-#   lowest    the hardest rival: the lowest of these P
+#   lowest    the hardest rival: the lowest of these P. In numbers.csv only (Lotan, 12-27: off the page for now)
 # before = the same three with the weights of the no-contract run. measured_* = the check against the data: the same on the
 # measured pairs of the run; the CP ones only where the run has identical items but for one required feature.
 
@@ -64,16 +64,14 @@ def compliance(rpt):
             row = dict(contract=cid, depth=rpt.CON.depth[cid], label=rpt.SH.set_index("contract").label[cid])
             for part, w in (("before", _w["none"]), ("after", _w[cid])):
                 u, riv = rpt.Z @ w, pd.Series(cp_rivals(rpt, con, w))
-                low = riv.idxmin()
                 row.update({f"strong_{part}": sig(u[ok][:, None] - u[~ok][None, :]).mean() if ok.any() else np.nan, f"weak_{part}": riv.mean(),
-                            f"lowest_{part}": riv.min(), f"rival_{part}": low[1] if len(con) == 1 or low[1] != "the other third" else low[0]})
+                            f"lowest_{part}": riv.min()})
             D = rpt.R[cid]["D"]
             m = pd.Series(measured_cp(rpt, np.where(np.isfinite(D), D, rpt.IDENTICAL[cid]) if cid in rpt.IDENTICAL else D, con), dtype=float)
             use = ok[:, None] & ~ok[None, :] & np.isfinite(D)
-            row.update(measured_strong=sig(D[use]).mean() if use.any() else np.nan, measured_weak=m.mean(), measured_lowest=m.min(), measured_rivals=len(m), rivals=len(riv),
-                       rival_measured=m.idxmin()[1] if len(m) else None)
+            row.update(measured_strong=sig(D[use]).mean() if use.any() else np.nan, measured_weak=m.mean(), measured_lowest=m.min(), measured_rivals=len(m), rivals=len(riv))
             for k, v in row.items():
-                if k not in ("contract", "depth", "label") and not k.startswith("rival_"):
+                if k not in ("contract", "depth", "label"):
                     num(rpt, "7 compliance", cid, k, v)
             rpt.COMP.append(row)
     rpt.COMP = pd.DataFrame(rpt.COMP)
