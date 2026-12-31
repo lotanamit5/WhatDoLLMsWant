@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (3) — The wording checks in the results notebook, each against a baseline of its own setup
+
+`scripts/wording_tables.py` -> `wording_checks.csv` (3,406 rows). Each wording against `axes_q1_b_b` on the same pairs, within one setup (stored, Newton, AIRCC). `paraphrase_25` against its own templates 0, 1, 11, which are that baseline word for word.
+
+| same winner as the baseline, mean over the large models | no request | one request |
+|---|---|---|
+| yardstick: the baseline with another opening line | 96-99% | 97-98% |
+| answers named Option A / B | 96-99% | 98% |
+| three other layouts | 91-99% | 87% laptops, 95% cars |
+| "do most people prefer" | 88-98% | 78% laptops, 91% cars, 86% chairs |
+| everyday chat messages (laptops, four large models) | 99% | 79% |
+
+In the chat messages the match rate on the laptops falls from 84% to 55%. OLMo 2 7B never picks the same laptop in both orders there without a request (0%, 70% in the baseline).
+Open: everyday chat messages for the four new models.
+
+---
+
 ## 2026-12-31 (2) — The four new models in the results notebook
 
 `scripts/results_tables.py --runs` now adds a folder of runs to the dataset's own. 1,160 new runs, plus 40 Airbnb rows made from saved pair margins. The rows of the earlier 2,361 runs did not change.
