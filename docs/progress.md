@@ -19,12 +19,13 @@ Why: 384 US people chose between three cars in 15 questions each, prices include
 | features | origin, engine, fast charging, price, running cost, acceleration |
 | plan | `RECENT4`; no request and 10 one-requirement requests, all on the same 1,000 pairs, every car in exactly five: 44 runs, 66,000 prompts per model |
 
-- The survey named the country of the brand, not the brand. The wording of the cars is ours: we have not seen the survey's own screen.
-- People first picked a class and a picture of a car, and every car in their questions had that look. Our prompts leave this out. The survey also showed, next to the running cost, the miles per gallon of a gasoline car with the same cost. We leave that out too.
+- The car line follows the survey's own screen (Fig. 4 of the paper, seen 12-31): brand by country, range on one tank or a full charge, cents per mile with the MPG equivalent, 0 to 60 mph. Two values are not in the figure: the 300 miles of a hybrid without a plug, and 40 MPG for 9 cents (from the paper's $3.60 a gallon).
+- What we leave out: the words next to the acceleration (7 seconds is "Medium-Fast") and the note that the US average is 7.4 seconds. The survey asked "Suppose these 3 vehicles below were the only vehicles available for purchase, which would you choose?"; we show two cars and keep the usual three questions.
+- People first picked a class and a picture of a car, and every car in their questions had that look. Our prompts leave this out.
 - People: online in September 2012 and at the Pittsburgh auto show in February 2013; car buyers of the past year or the next two. The utilities use no population weights, so they describe these 384 people and not US car buyers.
 - Plain random pairs do not work at this size: 500 left out 33 of the 400 cars, and `scripts/report.py` stopped.
 - The prompts say "can charge in under 15 minutes", which is how the survey defined fast charging, and only for cars with a plug, as in the survey. For the others the table says "no".
-- The paper gives $24,000 as the middle price, the data gives $23,000. We use the data.
+- The middle price is $24,000, which is what people saw (Table 2 and Fig. 4). The data file says 23, so the utilities must be fitted with 24 too.
 - `synthetic_cars` is not touched. This branch starts from `new-models`, which has the four models.
 - Checked with made-up scores: 11 of 11 runs pass the gate and the report completes. No real model has run.
 - Open: the pilot (50 pairs per model), then the 44 runs.

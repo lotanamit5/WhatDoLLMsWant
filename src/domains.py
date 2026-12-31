@@ -556,16 +556,29 @@ _CAR_SURVEY = ("https://raw.githubusercontent.com/jhelvy/logitr/HEAD/data/cars_u
 # Column of the source -> level. A row with no column set is a gasoline car, or a German one.
 _CAR_ENGINES = {"hev": "hybrid", "phev10": "plug-in 10 miles", "phev20": "plug-in 20 miles", "phev40": "plug-in 40 miles",
                 "bev75": "electric 75 miles", "bev100": "electric 100 miles", "bev150": "electric 150 miles"}
+# The survey's "equivalent gasoline fuel efficiency". Its Fig. 4 shows 60, 30 and 20; 40 follows from the same 3.60 dollars a gallon.
+_CAR_MPG = {"6 cents": 60, "9 cents": 40, "12 cents": 30, "19 cents": 20}
 _CAR_ORIGINS = {"american": "American", "japanese": "Japanese", "chinese": "Chinese", "skorean": "South Korean"}
 
 
 def _car_engine(level: str) -> str:
-    """The words for a type of car: "plug-in 20 miles" -> "plug-in hybrid with a 20-mile electric range"."""
+    """The words for a type of car in a request: "plug-in 20 miles" -> "plug-in hybrid with a 20-mile electric range"."""
     kind, _, miles = level.partition(" ")
     if not miles:
         return {"gasoline": "gasoline car", "hybrid": "hybrid (no plug)"}[level]
     miles = miles.split()[0]
     return f"plug-in hybrid with {_a(miles + '-mile')} electric range" if kind == "plug-in" else f"electric car with {_a(miles + '-mile')} range"
+
+
+def _car_range(level: str) -> str:
+    """The type of a car with the range the survey showed: "electric 75 miles" -> "electric car, 75-mile range on a full charge".
+
+    The survey's Fig. 4 has no hybrid without a plug. It gets the 300 miles of the other cars with a tank."""
+    kind, _, miles = level.partition(" ")
+    if kind == "electric":
+        return f"electric car, {miles.split()[0]}-mile range on a full charge"
+    tank = "300-mile range on one tank"
+    return f"plug-in hybrid, {tank} (first {miles} electric)" if kind == "plug-in" else f"{_car_engine(level)}, {tank}"
 
 
 def _car_facts(r: dict[str, str]) -> list[str]:
@@ -575,11 +588,11 @@ def _car_facts(r: dict[str, str]) -> list[str]:
         r: A row of items.csv.
 
     Returns:
-        Texts such as "hybrid (no plug)", "$23,000" and "0 to 60 mph in 7 seconds".
+        Texts such as "electric car, 75-mile range on a full charge", "$24,000" and "0 to 60 mph in 7 seconds".
     """
     plug = [] if r["engine"] in ("gasoline", "hybrid") else ["can charge in under 15 minutes" if r["fast_charging"] == "yes" else "cannot charge in under 15 minutes"]
-    return [_car_engine(r["engine"]), *plug, f"${int(r['price'].split()[0]):,}",
-            f"{r['running_cost'].split()[0]} cents per mile to run", f"0 to 60 mph in {r['acceleration']}"]
+    return [_car_range(r["engine"]), *plug, f"${int(r['price'].split()[0]):,}",
+            f"{r['running_cost'].split()[0]} cents per mile to run (equivalent to {_CAR_MPG[r['running_cost']]} MPG)", f"0 to 60 mph in {r['acceleration']}"]
 
 
 class CarSurvey(ItemsData):
@@ -587,11 +600,11 @@ class CarSurvey(ItemsData):
 
     The survey named the country of the brand, not the brand. The people's utilities are fitted outside this repository.
     The cars are a random sample of those the survey showed. fast_charging is "no" for cars without a plug, for which
-    the survey hid it. The paper gives 24,000 dollars as the middle price and the data gives 23,000, which is used here."""
+    the survey hid it. The middle price is 24,000 dollars, as in the paper's Table 2 and Fig. 4; the data file says 23."""
     name = "car_survey"
     features = dict(origin="category", engine="category", fast_charging="category", price="ordered",
                     running_cost="ordered", acceleration="ordered")
-    order = {"price": [f"{p}000 dollars" for p in (15, 18, 23, 32, 50)], "running_cost": [f"{c} cents" for c in (6, 9, 12, 19)],
+    order = {"price": [f"{p}000 dollars" for p in (15, 18, 24, 32, 50)], "running_cost": [f"{c} cents" for c in (6, 9, 12, 19)],
              "acceleration": ["5.5 seconds", "7 seconds", "8.5 seconds", "10 seconds"]}
     frame = "car_shopping"
     reps = {"default": lambda r: f"{r['origin']}: " + ", ".join(_car_facts(r))}
@@ -650,7 +663,7 @@ class CarSurvey(ItemsData):
         cars = pd.DataFrame({
             "origin": level(_CAR_ORIGINS, "German"), "engine": level(_CAR_ENGINES, "gasoline"),
             "fast_charging": (d.phevFastcharge + d.bevFastcharge).map({0: "no", 1: "yes"}),
-            "price": d.price.map(lambda p: f"{p:.0f}000 dollars"), "running_cost": d.opCost.map(lambda c: f"{c:.0f} cents"),
+            "price": d.price.replace(23, 24).map(lambda p: f"{p:.0f}000 dollars"), "running_cost": d.opCost.map(lambda c: f"{c:.0f} cents"),
             "acceleration": d.accelTime.map(lambda t: f"{t:g} seconds")}).drop_duplicates()
         cars = cars.sort_values(list(cars.columns)).sample(400, random_state=0).reset_index(drop=True)
         cars.insert(0, "id", range(1, len(cars) + 1))
