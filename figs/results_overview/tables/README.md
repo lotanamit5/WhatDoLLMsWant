@@ -15,3 +15,7 @@ A run is one dataset, model, request and setting (`frame`, `rep`, `prompter`). `
 | `skipped.csv` | run left out | Why it failed the check of `load_runs`. |
 
 For a request on a number, such as `pe=low`, an item meets it when it is on that side of the median.
+
+The four new models have the main setting on seven of the ten datasets, Airbnb included. On books and synthetic laptops they only have wording checks so far, so they are in `runs.csv` with `main` 0. On the laptops with prices they have only template checks, which are in `skipped.csv`.
+
+The `airbnb_la` rows were computed once from the average margin of each pair, because the run files are still on the cluster. Their `position_consistency` and `position_fairness` are empty, and `r2` is the one saved with the fits.

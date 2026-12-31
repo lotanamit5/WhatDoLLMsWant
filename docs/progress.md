@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (2) — The four new models in the results notebook
+
+`scripts/results_tables.py --runs` now adds a folder of runs to the dataset's own. 1,160 new runs, plus 40 Airbnb rows made from saved pair margins. The rows of the earlier 2,361 runs did not change.
+
+| four new models, no request or one request | Qwen4 35B | Muse 30B | Gemma 4 31B | Olmo 3.1 32B |
+|---|---|---|---|---|
+| hotels, match rate | 99% | 98% | 100% | 87% |
+| hotels, same winner in both orders | 75% | 87% | 93% | 76% |
+| rugs, same winner in both orders | 56% | 36% | 79% | 72% |
+| laptops, "I prefer" 4GB, match rate | 30% | 44% | 96% | 75% |
+| laptops, "I must have" 4GB, match rate | 0% | 1% | 0% | 9% |
+
+Possible reason for the last row, not tested: "I must have 4GB" is read as "at least 4GB".
+Open: the main setting of books, synthetic laptops and laptops with prices for the new models, and the Airbnb run files.
+
+---
+
 ## 2026-12-31 — One notebook over all the finished runs
 
 `scripts/results_tables.py` (half a minute, no new runs) puts the main numbers of every run through the gate into small tables in `figs/results_overview/tables/` (README there): position bias, feature weights, match rate, taste kept, agreement between models, other wordings. `Notebooks/results_overview.ipynb` draws them. 2,361 runs of 8 domains. The 22 `numbers.csv` in `reports/` that share a run with it have the same values (largest difference under 1e-5).

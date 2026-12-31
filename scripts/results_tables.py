@@ -5,10 +5,11 @@ item tables cannot. Runs are read through the gate (src.auxiliary.load_runs) and
 FeatureBT, so the numbers equal those of scripts/report.py on the same run::
 
     python scripts/results_tables.py office_chairs area_rugs --out figs/results_overview/tables
-    python scripts/results_tables.py airbnb_la --runs /path/to/runs/airbnb_la --code /path/to/checkout
+    python scripts/results_tables.py office_chairs --runs /path/to/runs --code /path/to/checkout
 
-Each call replaces the rows of the datasets it names and keeps the others. A dataset whose
-ItemsData is on another branch is processed with `--code`, a checkout of that branch.
+Each call replaces the rows of the datasets it names and keeps the others. `--runs` adds the runs of
+`<runs>/<dataset>/` to the dataset's own. A dataset or a prompter that is on another branch needs
+`--code`, a checkout of that branch.
 """
 import argparse
 import multiprocessing as mp
@@ -118,7 +119,7 @@ def tables_of(task: tuple[str, str, str | None]) -> tuple[pd.DataFrame, pd.DataF
     """Computes the rows of every complete run of one dataset and model.
 
     Args:
-        task: The dataset, the model, and the folder of the runs (None for the domain's own).
+        task: The dataset, the model, and a folder of runs to add to the domain's own, or None.
 
     Returns:
         The rows of runs.csv, of weights.csv, and of skipped.csv, which says why a run is left out.
@@ -128,7 +129,13 @@ def tables_of(task: tuple[str, str, str | None]) -> tuple[pd.DataFrame, pd.DataF
 
     dataset, model, folder = task
     data = DOMAINS[dataset]
-    runs, found = load_runs(data, model, folder=folder, quiet=True)
+    runs, found = load_runs(data, model, quiet=True)
+    if folder:
+        added, found_added = load_runs(data, model, folder=folder, quiet=True)
+        both = found_added.key.isin(runs.keys()) & (found_added.fails == "")
+        found_added.loc[both, "fails"] = "the dataset's own folder has a run with this key"
+        found = pd.concat([found, found_added], ignore_index=True)
+        runs = {**added, **runs}
     skipped = found[found.fails != ""]
     skipped = pd.DataFrame(dict(dataset=dataset, model=model, folder=skipped.folder,
                                 request=[k[4] for k in skipped.key], reason=skipped.fails))
@@ -223,7 +230,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("datasets", nargs="+")
     ap.add_argument("--out", default="figs/results_overview/tables")
-    ap.add_argument("--runs", help="folder of the runs of one dataset (default: the domain's own)")
+    ap.add_argument("--runs", help="folder with one folder of runs per dataset, added to its own")
     ap.add_argument("--code", default=os.path.join(os.path.dirname(__file__), ".."),
                     help="checkout whose src/domains.py knows the datasets (default: this one)")
     args = ap.parse_args()
@@ -231,9 +238,11 @@ def main() -> None:
     from src.auxiliary import find_runs
     from src.domains import DOMAINS
 
-    folder = os.path.abspath(args.runs) if args.runs else None
-    tasks = [(d, m, folder) for d in args.datasets
-             for m in sorted({k[0] for k in find_runs(DOMAINS[d], folder).key})]
+    tasks = []
+    for d in args.datasets:
+        folder = os.path.join(os.path.abspath(args.runs), d) if args.runs else None
+        keys = [k for f in {None, folder} for k in find_runs(DOMAINS[d], f).key]
+        tasks += [(d, m, folder) for m in sorted({k[0] for k in keys})]
     with mp.get_context("fork").Pool() as pool:
         parts = pool.map(tables_of, tasks, chunksize=1)
     runs, weights, skipped = (pd.concat(p, ignore_index=True) for p in zip(*parts))

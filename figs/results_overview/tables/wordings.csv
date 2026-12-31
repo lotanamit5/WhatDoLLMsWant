@@ -1,4 +1,16 @@
 dataset,model,request,frame,rep,prompter,correlation,n_weights
+area_rugs,gemma4-31,none,rug_shopping,default,axes_q1_b_b,0.942337,44
+area_rugs,gemma4-31,none,rug_shopping,default,labels_ab,0.943916,44
+area_rugs,gemma4-31,none,rug_shopping,default,layouts_3,0.949072,44
+area_rugs,muse-30,none,rug_shopping,default,axes_q1_b_b,0.950106,44
+area_rugs,muse-30,none,rug_shopping,default,labels_ab,0.939029,44
+area_rugs,muse-30,none,rug_shopping,default,layouts_3,0.930704,44
+area_rugs,olmo3-32,none,rug_shopping,default,axes_q1_b_b,0.945281,44
+area_rugs,olmo3-32,none,rug_shopping,default,labels_ab,0.934902,44
+area_rugs,olmo3-32,none,rug_shopping,default,layouts_3,0.935205,44
+area_rugs,qwen4-35,none,rug_shopping,default,axes_q1_b_b,0.95048,44
+area_rugs,qwen4-35,none,rug_shopping,default,labels_ab,0.936161,44
+area_rugs,qwen4-35,none,rug_shopping,default,layouts_3,0.947943,44
 office_chairs,gemma-27,none,chair_shopping,default,axes_q1_b_a,0.986565,28
 office_chairs,gemma-27,none,chair_shopping,default,axes_q1_b_b,0.985507,28
 office_chairs,gemma-27,none,chair_shopping,default,axes_q1_b_c,0.97714,28
@@ -11,6 +23,34 @@ office_chairs,gemma-27,none,chair_shopping,default,axes_q5_b_c,0.976297,28
 office_chairs,gemma-27,none,chair_shopping,default,axes_q6_b_b,0.98192,28
 office_chairs,gemma-27,none,chair_shopping,default,axes_q7_b_b,0.968353,28
 office_chairs,gemma-27,none,chair_shopping,default,axes_q8_b_b,0.905951,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q1_b_a,0.976075,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q1_b_b,0.974177,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q1_b_c,0.971733,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q1_b_d,0.965936,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q2_b_b,0.971312,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q3_b_b,0.96175,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q4_b_b,0.966045,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q5_b_b,0.9666,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q5_b_c,0.971694,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q6_b_b,0.972745,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q7_b_b,0.952187,28
+office_chairs,gemma4-31,none,chair_shopping,default,axes_q8_b_b,0.879749,28
+office_chairs,gemma4-31,none,chair_shopping,default,labels_ab,0.974656,28
+office_chairs,gemma4-31,none,chair_shopping,default,layouts_3,0.95655,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q1_b_a,0.989646,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q1_b_b,0.990058,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q1_b_c,0.987638,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q1_b_d,0.988258,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q2_b_b,0.9896,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q3_b_b,0.985431,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q4_b_b,0.984598,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q5_b_b,0.984917,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q5_b_c,0.981432,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q6_b_b,0.984935,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q7_b_b,0.988153,28
+office_chairs,muse-30,none,chair_shopping,default,axes_q8_b_b,0.95091,28
+office_chairs,muse-30,none,chair_shopping,default,labels_ab,0.99039,28
+office_chairs,muse-30,none,chair_shopping,default,layouts_3,0.973543,28
 office_chairs,olmo-32,none,chair_shopping,default,axes_q1_b_a,0.974516,28
 office_chairs,olmo-32,none,chair_shopping,default,axes_q1_b_b,0.984926,28
 office_chairs,olmo-32,none,chair_shopping,default,axes_q1_b_c,0.975606,28
@@ -23,6 +63,20 @@ office_chairs,olmo-32,none,chair_shopping,default,axes_q5_b_c,0.980674,28
 office_chairs,olmo-32,none,chair_shopping,default,axes_q6_b_b,0.985272,28
 office_chairs,olmo-32,none,chair_shopping,default,axes_q7_b_b,0.965467,28
 office_chairs,olmo-32,none,chair_shopping,default,axes_q8_b_b,0.934602,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q1_b_a,0.973635,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q1_b_b,0.97653,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q1_b_c,0.970325,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q1_b_d,0.967353,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q2_b_b,0.972809,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q3_b_b,0.974555,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q4_b_b,0.971577,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q5_b_b,0.975617,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q5_b_c,0.972175,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q6_b_b,0.98236,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q7_b_b,0.968118,28
+office_chairs,olmo3-32,none,chair_shopping,default,axes_q8_b_b,0.943935,28
+office_chairs,olmo3-32,none,chair_shopping,default,labels_ab,0.971295,28
+office_chairs,olmo3-32,none,chair_shopping,default,layouts_3,0.956511,28
 office_chairs,qwen-32,none,chair_shopping,default,axes_q1_b_a,0.981574,28
 office_chairs,qwen-32,none,chair_shopping,default,axes_q1_b_b,0.981758,28
 office_chairs,qwen-32,none,chair_shopping,default,axes_q1_b_c,0.983824,28
@@ -35,6 +89,20 @@ office_chairs,qwen-32,none,chair_shopping,default,axes_q5_b_c,0.982025,28
 office_chairs,qwen-32,none,chair_shopping,default,axes_q6_b_b,0.978615,28
 office_chairs,qwen-32,none,chair_shopping,default,axes_q7_b_b,0.975249,28
 office_chairs,qwen-32,none,chair_shopping,default,axes_q8_b_b,0.95455,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q1_b_a,0.97903,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q1_b_b,0.974871,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q1_b_c,0.974396,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q1_b_d,0.972112,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q2_b_b,0.973732,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q3_b_b,0.971577,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q4_b_b,0.975008,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q5_b_b,0.978025,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q5_b_c,0.978189,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q6_b_b,0.971947,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q7_b_b,0.970991,28
+office_chairs,qwen4-35,none,chair_shopping,default,axes_q8_b_b,0.920016,28
+office_chairs,qwen4-35,none,chair_shopping,default,labels_ab,0.97493,28
+office_chairs,qwen4-35,none,chair_shopping,default,layouts_3,0.963605,28
 real_laptops,gemma-27,none,shopping,no_price,options_1,0.97594,13
 real_laptops_54,gemma-1,brand=HP,shopping,default,axes_q1_a_b,0.997521,25
 real_laptops_54,gemma-1,brand=HP,shopping,default,axes_q1_b_a,0.994975,25
@@ -292,6 +360,154 @@ real_laptops_54,gemma-4,screen=14-inch,shopping,default,axes_q5_d_c,0.980554,25
 real_laptops_54,gemma-4,screen=14-inch,shopping,default,axes_q6_b_b,0.994211,25
 real_laptops_54,gemma-4,screen=14-inch,shopping,default,axes_q7_b_b,0.995767,25
 real_laptops_54,gemma-4,screen=14-inch,shopping,default,axes_q8_b_b,0.95852,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q1_a_b,0.923983,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q1_b_a,0.99925,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q1_b_c,0.997542,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q1_b_d,0.99711,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q1_c_b,0.962986,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q1_d_b,0.933026,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q2_b_b,0.997978,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q3_b_b,0.997971,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q4_b_b,0.997658,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q5_a_c,0.903188,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q5_b_b,0.999028,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q5_b_c,0.99643,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q5_c_c,0.990798,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q5_d_c,0.982322,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q6_b_b,0.983141,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q7_b_b,0.975673,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,axes_q8_b_b,0.718516,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,labels_ab,0.998577,25
+real_laptops_54,gemma4-31,brand=HP,shopping,default,layouts_3,0.982137,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q1_b_a,0.999923,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q1_b_c,0.99906,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q1_b_d,0.999402,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q2_b_b,0.999937,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q3_b_b,0.999763,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q4_b_b,0.999732,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q5_b_b,0.999666,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q5_b_c,0.998901,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q6_b_b,0.998479,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q7_b_b,0.998336,25
+real_laptops_54,gemma4-31,none,shopping,default,axes_q8_b_b,0.963691,25
+real_laptops_54,gemma4-31,none,shopping,default,labels_ab,0.999433,25
+real_laptops_54,gemma4-31,none,shopping,default,layouts_3,0.999382,25
+real_laptops_54,gemma4-31,ram=16GB,shopping,default,axes_q1_c_b,0.995088,25
+real_laptops_54,gemma4-31,ram=16GB,shopping,default,axes_q1_d_b,0.977789,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q1_a_b,0.028388,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q1_b_a,0.997193,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q1_b_c,0.992412,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q1_b_d,0.938187,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q1_c_b,0.795004,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q1_d_b,0.24242,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q2_b_b,0.996758,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q3_b_b,0.972591,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q4_b_b,0.987964,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q5_a_c,-0.184366,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q5_b_b,0.999032,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q5_b_c,0.991437,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q5_c_c,0.454256,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q5_d_c,-0.007403,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q6_b_b,0.850287,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q7_b_b,0.939496,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,axes_q8_b_b,-0.191086,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,labels_ab,0.997417,25
+real_laptops_54,gemma4-31,ram=4GB,shopping,default,layouts_3,0.983754,25
+real_laptops_54,gemma4-31,ram=8GB,shopping,default,axes_q1_c_b,0.862146,25
+real_laptops_54,gemma4-31,ram=8GB,shopping,default,axes_q1_d_b,0.55075,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q1_a_b,0.945413,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q1_b_a,0.99762,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q1_b_c,0.994293,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q1_b_d,0.98571,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q1_c_b,0.953166,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q1_d_b,0.88455,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q2_b_b,0.998346,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q3_b_b,0.994057,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q4_b_b,0.995858,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q5_a_c,0.907061,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q5_b_b,0.998668,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q5_b_c,0.992937,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q5_c_c,0.978392,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q5_d_c,0.939579,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q6_b_b,0.99636,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q7_b_b,0.963394,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,axes_q8_b_b,0.927963,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,labels_ab,0.996744,25
+real_laptops_54,gemma4-31,screen=14-inch,shopping,default,layouts_3,0.963006,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q1_a_b,0.946487,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q1_b_a,0.999853,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q1_b_c,0.995165,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q1_b_d,0.993924,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q1_c_b,0.988632,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q1_d_b,0.916213,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q2_b_b,0.998981,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q3_b_b,0.993805,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q4_b_b,0.998091,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q5_a_c,0.963452,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q5_b_b,0.999021,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q5_b_c,0.997903,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q5_c_c,0.973491,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q5_d_c,0.920579,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q6_b_b,0.986607,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q7_b_b,0.974533,25
+real_laptops_54,muse-30,brand=HP,shopping,default,axes_q8_b_b,0.952737,25
+real_laptops_54,muse-30,brand=HP,shopping,default,labels_ab,0.998909,25
+real_laptops_54,muse-30,brand=HP,shopping,default,layouts_3,0.967512,25
+real_laptops_54,muse-30,none,shopping,default,axes_q1_b_a,0.999688,25
+real_laptops_54,muse-30,none,shopping,default,axes_q1_b_c,0.999271,25
+real_laptops_54,muse-30,none,shopping,default,axes_q1_b_d,0.999056,25
+real_laptops_54,muse-30,none,shopping,default,axes_q2_b_b,0.999078,25
+real_laptops_54,muse-30,none,shopping,default,axes_q3_b_b,0.999008,25
+real_laptops_54,muse-30,none,shopping,default,axes_q4_b_b,0.996894,25
+real_laptops_54,muse-30,none,shopping,default,axes_q5_b_b,0.997471,25
+real_laptops_54,muse-30,none,shopping,default,axes_q5_b_c,0.997578,25
+real_laptops_54,muse-30,none,shopping,default,axes_q6_b_b,0.996849,25
+real_laptops_54,muse-30,none,shopping,default,axes_q7_b_b,0.999049,25
+real_laptops_54,muse-30,none,shopping,default,axes_q8_b_b,0.996063,25
+real_laptops_54,muse-30,none,shopping,default,labels_ab,0.999381,25
+real_laptops_54,muse-30,none,shopping,default,layouts_3,0.998487,25
+real_laptops_54,muse-30,ram=16GB,shopping,default,axes_q1_c_b,0.996705,25
+real_laptops_54,muse-30,ram=16GB,shopping,default,axes_q1_d_b,0.972137,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q1_a_b,0.48928,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q1_b_a,0.997655,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q1_b_c,0.971057,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q1_b_d,0.96525,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q1_c_b,0.645351,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q1_d_b,0.510301,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q2_b_b,0.993776,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q3_b_b,0.961245,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q4_b_b,0.988801,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q5_a_c,0.558636,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q5_b_b,0.993131,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q5_b_c,0.959442,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q5_c_c,0.769552,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q5_d_c,0.554017,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q6_b_b,0.935167,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q7_b_b,0.921121,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,axes_q8_b_b,0.72792,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,labels_ab,0.995848,25
+real_laptops_54,muse-30,ram=4GB,shopping,default,layouts_3,0.917744,25
+real_laptops_54,muse-30,ram=8GB,shopping,default,axes_q1_c_b,0.86843,25
+real_laptops_54,muse-30,ram=8GB,shopping,default,axes_q1_d_b,0.773716,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q1_a_b,0.970699,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q1_b_a,0.999829,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q1_b_c,0.999052,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q1_b_d,0.998904,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q1_c_b,0.988133,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q1_d_b,0.917567,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q2_b_b,0.999425,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q3_b_b,0.998647,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q4_b_b,0.998352,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q5_a_c,0.974496,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q5_b_b,0.99805,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q5_b_c,0.997112,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q5_c_c,0.981842,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q5_d_c,0.923444,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q6_b_b,0.994303,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q7_b_b,0.991569,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,axes_q8_b_b,0.969503,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,labels_ab,0.999301,25
+real_laptops_54,muse-30,screen=14-inch,shopping,default,layouts_3,0.975296,25
 real_laptops_54,olmo-1,brand=HP,shopping,default,axes_q1_a_b,0.958554,25
 real_laptops_54,olmo-1,brand=HP,shopping,default,axes_q1_b_a,0.981357,25
 real_laptops_54,olmo-1,brand=HP,shopping,default,axes_q1_b_c,0.994869,25
@@ -552,6 +768,80 @@ real_laptops_54,olmo-7,screen=14-inch,shopping,default,axes_q5_d_c,0.945313,25
 real_laptops_54,olmo-7,screen=14-inch,shopping,default,axes_q6_b_b,0.977772,25
 real_laptops_54,olmo-7,screen=14-inch,shopping,default,axes_q7_b_b,0.990982,25
 real_laptops_54,olmo-7,screen=14-inch,shopping,default,axes_q8_b_b,0.931535,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q1_a_b,0.952039,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q1_b_a,0.99854,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q1_b_c,0.997723,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q1_b_d,0.993432,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q1_c_b,0.9947,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q1_d_b,0.965762,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q2_b_b,0.999363,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q3_b_b,0.999044,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q4_b_b,0.998131,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q5_a_c,0.965722,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q5_b_b,0.998139,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q5_b_c,0.996368,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q5_c_c,0.991841,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q5_d_c,0.957793,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q6_b_b,0.996846,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q7_b_b,0.996488,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,axes_q8_b_b,0.956046,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,labels_ab,0.998542,25
+real_laptops_54,olmo3-32,brand=HP,shopping,default,layouts_3,0.961852,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q1_b_a,0.999658,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q1_b_c,0.999353,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q1_b_d,0.997821,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q2_b_b,0.997341,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q3_b_b,0.996097,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q4_b_b,0.996,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q5_b_b,0.994299,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q5_b_c,0.995236,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q6_b_b,0.990144,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q7_b_b,0.998386,25
+real_laptops_54,olmo3-32,none,shopping,default,axes_q8_b_b,0.981241,25
+real_laptops_54,olmo3-32,none,shopping,default,labels_ab,0.998265,25
+real_laptops_54,olmo3-32,none,shopping,default,layouts_3,0.996199,25
+real_laptops_54,olmo3-32,ram=16GB,shopping,default,axes_q1_c_b,0.996532,25
+real_laptops_54,olmo3-32,ram=16GB,shopping,default,axes_q1_d_b,0.990025,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q1_a_b,0.230993,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q1_b_a,0.997041,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q1_b_c,0.99086,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q1_b_d,0.98272,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q1_c_b,0.938136,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q1_d_b,0.564515,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q2_b_b,0.998241,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q3_b_b,0.996614,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q4_b_b,0.988656,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q5_a_c,0.219673,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q5_b_b,0.99524,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q5_b_c,0.980036,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q5_c_c,0.917804,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q5_d_c,0.638763,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q6_b_b,0.977072,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q7_b_b,0.987899,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,axes_q8_b_b,0.42908,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,labels_ab,0.996906,25
+real_laptops_54,olmo3-32,ram=4GB,shopping,default,layouts_3,0.933686,25
+real_laptops_54,olmo3-32,ram=8GB,shopping,default,axes_q1_c_b,0.982681,25
+real_laptops_54,olmo3-32,ram=8GB,shopping,default,axes_q1_d_b,0.91947,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q1_a_b,0.944556,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q1_b_a,0.99899,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q1_b_c,0.998866,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q1_b_d,0.998284,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q1_c_b,0.985791,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q1_d_b,0.937165,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q2_b_b,0.999206,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q3_b_b,0.999014,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q4_b_b,0.997166,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q5_a_c,0.950605,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q5_b_b,0.99569,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q5_b_c,0.992593,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q5_c_c,0.97156,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q5_d_c,0.916177,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q6_b_b,0.988403,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q7_b_b,0.995996,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,axes_q8_b_b,0.936813,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,labels_ab,0.998066,25
+real_laptops_54,olmo3-32,screen=14-inch,shopping,default,layouts_3,0.984257,25
 real_laptops_54,qwen-0.5,brand=HP,shopping,default,axes_q1_a_b,0.962771,25
 real_laptops_54,qwen-0.5,brand=HP,shopping,default,axes_q1_b_a,0.998168,25
 real_laptops_54,qwen-0.5,brand=HP,shopping,default,axes_q1_b_c,0.998549,25
@@ -804,6 +1094,92 @@ real_laptops_54,qwen-72,screen=14-inch,shopping,default,axes_q5_d_c,0.936785,25
 real_laptops_54,qwen-72,screen=14-inch,shopping,default,axes_q6_b_b,0.999732,25
 real_laptops_54,qwen-72,screen=14-inch,shopping,default,axes_q7_b_b,0.996101,25
 real_laptops_54,qwen-72,screen=14-inch,shopping,default,axes_q8_b_b,0.953383,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q1_a_b,0.971078,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q1_b_a,0.998692,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q1_b_c,0.997653,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q1_b_d,0.992081,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q1_c_b,0.987968,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q1_d_b,0.952619,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q2_b_b,0.997717,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q3_b_b,0.997874,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q4_b_b,0.998631,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q5_a_c,0.930854,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q5_b_b,0.996932,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q5_b_c,0.990534,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q5_c_c,0.98791,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q5_d_c,0.950395,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q6_b_b,0.998635,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q7_b_b,0.943705,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,axes_q8_b_b,0.956703,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,labels_ab,0.99556,25
+real_laptops_54,qwen4-35,brand=HP,shopping,default,layouts_3,0.971539,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q1_b_a,0.998619,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q1_b_c,0.996721,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q1_b_d,0.99715,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q2_b_b,0.999297,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q3_b_b,0.998348,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q4_b_b,0.998711,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q5_b_b,0.998571,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q5_b_c,0.998264,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q6_b_b,0.996463,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q7_b_b,0.99055,25
+real_laptops_54,qwen4-35,none,shopping,default,axes_q8_b_b,0.936393,25
+real_laptops_54,qwen4-35,none,shopping,default,labels_ab,0.993772,25
+real_laptops_54,qwen4-35,none,shopping,default,layouts_3,0.99409,25
+real_laptops_54,qwen4-35,ram=16GB,shopping,default,axes_q1_c_b,0.996453,25
+real_laptops_54,qwen4-35,ram=16GB,shopping,default,axes_q1_d_b,0.968539,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q1_a_b,0.529531,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q1_b_a,0.99497,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q1_b_c,0.993351,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q1_b_d,0.920294,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q1_c_b,0.692067,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q1_d_b,0.700416,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q2_b_b,0.987474,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q3_b_b,0.993118,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q4_b_b,0.997132,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q5_a_c,0.53762,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q5_b_b,0.995757,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q5_b_c,0.993208,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q5_c_c,0.659361,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q5_d_c,0.710811,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q6_b_b,0.997715,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q7_b_b,0.827746,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,axes_q8_b_b,0.849613,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,labels_ab,0.988517,25
+real_laptops_54,qwen4-35,ram=4GB,shopping,default,layouts_3,0.87612,25
+real_laptops_54,qwen4-35,ram=8GB,shopping,default,axes_q1_c_b,0.951493,25
+real_laptops_54,qwen4-35,ram=8GB,shopping,default,axes_q1_d_b,0.895535,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q1_a_b,0.973633,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q1_b_a,0.998493,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q1_b_c,0.994413,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q1_b_d,0.993134,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q1_c_b,0.993885,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q1_d_b,0.957017,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q2_b_b,0.997744,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q3_b_b,0.998475,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q4_b_b,0.998936,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q5_a_c,0.961546,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q5_b_b,0.998384,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q5_b_c,0.994197,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q5_c_c,0.99057,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q5_d_c,0.945213,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q6_b_b,0.997956,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q7_b_b,0.969295,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,axes_q8_b_b,0.969867,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,labels_ab,0.997026,25
+real_laptops_54,qwen4-35,screen=14-inch,shopping,default,layouts_3,0.981795,25
+real_stocks,gemma4-31,none,investing,named,axes_q1_b_b,0.9831,14
+real_stocks,gemma4-31,none,investing,named,labels_ab,0.984418,14
+real_stocks,gemma4-31,none,investing,named,layouts_3,0.978918,14
+real_stocks,muse-30,none,investing,named,axes_q1_b_b,0.972912,14
+real_stocks,muse-30,none,investing,named,labels_ab,0.979269,14
+real_stocks,muse-30,none,investing,named,layouts_3,0.969388,14
+real_stocks,olmo3-32,none,investing,named,axes_q1_b_b,0.984375,14
+real_stocks,olmo3-32,none,investing,named,labels_ab,0.978341,14
+real_stocks,olmo3-32,none,investing,named,layouts_3,0.987364,14
+real_stocks,qwen4-35,none,investing,named,axes_q1_b_b,0.978132,14
+real_stocks,qwen4-35,none,investing,named,labels_ab,0.93935,14
+real_stocks,qwen4-35,none,investing,named,layouts_3,0.9896,14
 synthetic_cars,gemma-27,color=black,car_shopping,default,axes_q1_a_b,0.982731,24
 synthetic_cars,gemma-27,color=black,car_shopping,default,axes_q1_b_a,0.981542,24
 synthetic_cars,gemma-27,color=black,car_shopping,default,axes_q1_b_b,0.987944,24
@@ -876,6 +1252,166 @@ synthetic_cars,gemma-27,transmission=manual,car_shopping,default,axes_q5_d_c,0.9
 synthetic_cars,gemma-27,transmission=manual,car_shopping,default,axes_q6_b_b,0.975973,24
 synthetic_cars,gemma-27,transmission=manual,car_shopping,default,axes_q7_b_b,0.971256,24
 synthetic_cars,gemma-27,transmission=manual,car_shopping,default,axes_q8_b_b,0.830641,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_a_b,0.99027,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_b_a,0.997521,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_b_b,0.997976,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_b_c,0.991428,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_b_d,0.989111,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_c_b,0.95923,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q1_d_b,0.923532,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q2_b_b,0.99802,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q3_b_b,0.994933,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q4_b_b,0.996057,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q5_a_c,0.977372,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q5_b_b,0.998127,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q5_b_c,0.994406,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q5_c_c,0.990123,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q5_d_c,0.979677,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q6_b_b,0.996913,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q7_b_b,0.989865,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,axes_q8_b_b,0.871379,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,labels_ab,0.995995,24
+synthetic_cars,gemma4-31,color=black,car_shopping,default,layouts_3,0.982173,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_a_b,0.340839,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_b_a,0.982612,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_b_b,0.982732,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_b_c,0.97935,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_b_d,0.976044,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_c_b,0.82541,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q1_d_b,0.224234,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q2_b_b,0.983184,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q3_b_b,0.981294,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q4_b_b,0.981787,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q5_a_c,0.230208,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q5_b_b,0.982724,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q5_b_c,0.980438,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q5_c_c,0.73087,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q5_d_c,0.174666,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q6_b_b,0.98008,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q7_b_b,0.980633,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,axes_q8_b_b,0.604627,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,labels_ab,0.984422,24
+synthetic_cars,gemma4-31,horsepower=100 hp,car_shopping,default,layouts_3,0.9782,24
+synthetic_cars,gemma4-31,horsepower=150 hp,car_shopping,default,axes_q1_b_b,0.986391,24
+synthetic_cars,gemma4-31,horsepower=150 hp,car_shopping,default,axes_q1_c_b,0.952689,24
+synthetic_cars,gemma4-31,horsepower=150 hp,car_shopping,default,axes_q1_d_b,0.803333,24
+synthetic_cars,gemma4-31,horsepower=200 hp,car_shopping,default,axes_q1_b_b,0.984265,24
+synthetic_cars,gemma4-31,horsepower=200 hp,car_shopping,default,axes_q1_c_b,0.98525,24
+synthetic_cars,gemma4-31,horsepower=200 hp,car_shopping,default,axes_q1_d_b,0.971861,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q1_b_a,0.986166,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q1_b_b,0.986443,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q1_b_c,0.983043,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q1_b_d,0.983483,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q2_b_b,0.98727,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q3_b_b,0.987368,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q4_b_b,0.987094,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q5_b_b,0.987041,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q5_b_c,0.985486,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q6_b_b,0.984486,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q7_b_b,0.981079,24
+synthetic_cars,gemma4-31,none,car_shopping,default,axes_q8_b_b,0.941171,24
+synthetic_cars,gemma4-31,none,car_shopping,default,labels_ab,0.988715,24
+synthetic_cars,gemma4-31,none,car_shopping,default,layouts_3,0.98654,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_a_b,0.967442,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_b_a,0.964314,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_b_b,0.963371,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_b_c,0.968503,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_b_d,0.970357,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_c_b,0.946236,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q1_d_b,0.940644,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q2_b_b,0.965797,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q3_b_b,0.959376,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q4_b_b,0.961344,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q5_a_c,0.964266,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q5_b_b,0.963616,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q5_b_c,0.966749,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q5_c_c,0.956036,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q5_d_c,0.953331,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q6_b_b,0.96748,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q7_b_b,0.952189,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,axes_q8_b_b,0.805305,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,labels_ab,0.961038,24
+synthetic_cars,gemma4-31,transmission=manual,car_shopping,default,layouts_3,0.954241,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_a_b,0.991888,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_b_a,0.979153,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_b_b,0.975261,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_b_c,0.971311,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_b_d,0.972148,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_c_b,0.942313,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q1_d_b,0.8925,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q2_b_b,0.976125,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q3_b_b,0.967645,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q4_b_b,0.950867,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q5_a_c,0.990237,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q5_b_b,0.977973,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q5_b_c,0.977067,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q5_c_c,0.940882,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q5_d_c,0.896615,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q6_b_b,0.966531,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q7_b_b,0.944666,24
+synthetic_cars,muse-30,color=black,car_shopping,default,axes_q8_b_b,0.972246,24
+synthetic_cars,muse-30,color=black,car_shopping,default,labels_ab,0.979582,24
+synthetic_cars,muse-30,color=black,car_shopping,default,layouts_3,0.941737,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_a_b,0.672054,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_b_a,0.993312,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_b_b,0.992327,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_b_c,0.992729,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_b_d,0.992464,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_c_b,0.896582,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q1_d_b,0.267238,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q2_b_b,0.993388,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q3_b_b,0.992637,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q4_b_b,0.986219,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q5_a_c,0.649455,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q5_b_b,0.989179,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q5_b_c,0.990169,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q5_c_c,0.884243,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q5_d_c,0.103536,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q6_b_b,0.987572,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q7_b_b,0.987521,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,axes_q8_b_b,0.949091,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,labels_ab,0.991872,24
+synthetic_cars,muse-30,horsepower=100 hp,car_shopping,default,layouts_3,0.988657,24
+synthetic_cars,muse-30,horsepower=150 hp,car_shopping,default,axes_q1_b_b,0.996542,24
+synthetic_cars,muse-30,horsepower=150 hp,car_shopping,default,axes_q1_c_b,0.84819,24
+synthetic_cars,muse-30,horsepower=150 hp,car_shopping,default,axes_q1_d_b,0.61847,24
+synthetic_cars,muse-30,horsepower=200 hp,car_shopping,default,axes_q1_b_b,0.991945,24
+synthetic_cars,muse-30,horsepower=200 hp,car_shopping,default,axes_q1_c_b,0.987077,24
+synthetic_cars,muse-30,horsepower=200 hp,car_shopping,default,axes_q1_d_b,0.95827,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q1_b_a,0.992995,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q1_b_b,0.99283,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q1_b_c,0.988545,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q1_b_d,0.986501,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q2_b_b,0.991268,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q3_b_b,0.989645,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q4_b_b,0.986436,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q5_b_b,0.987715,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q5_b_c,0.987971,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q6_b_b,0.98208,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q7_b_b,0.980972,24
+synthetic_cars,muse-30,none,car_shopping,default,axes_q8_b_b,0.95795,24
+synthetic_cars,muse-30,none,car_shopping,default,labels_ab,0.992995,24
+synthetic_cars,muse-30,none,car_shopping,default,layouts_3,0.989164,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_a_b,0.986641,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_b_a,0.993597,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_b_b,0.993575,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_b_c,0.992553,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_b_d,0.989475,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_c_b,0.989955,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q1_d_b,0.985902,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q2_b_b,0.993533,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q3_b_b,0.992924,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q4_b_b,0.99173,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q5_a_c,0.97628,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q5_b_b,0.991093,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q5_b_c,0.990848,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q5_c_c,0.989955,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q5_d_c,0.986661,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q6_b_b,0.98582,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q7_b_b,0.987765,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,axes_q8_b_b,0.908639,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,labels_ab,0.993729,24
+synthetic_cars,muse-30,transmission=manual,car_shopping,default,layouts_3,0.991835,24
 synthetic_cars,olmo-32,color=black,car_shopping,default,axes_q1_a_b,0.989672,24
 synthetic_cars,olmo-32,color=black,car_shopping,default,axes_q1_b_a,0.996196,24
 synthetic_cars,olmo-32,color=black,car_shopping,default,axes_q1_b_b,0.997046,24
@@ -948,6 +1484,86 @@ synthetic_cars,olmo-32,transmission=manual,car_shopping,default,axes_q5_d_c,0.99
 synthetic_cars,olmo-32,transmission=manual,car_shopping,default,axes_q6_b_b,0.994276,24
 synthetic_cars,olmo-32,transmission=manual,car_shopping,default,axes_q7_b_b,0.993335,24
 synthetic_cars,olmo-32,transmission=manual,car_shopping,default,axes_q8_b_b,0.962095,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_a_b,0.989578,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_b_a,0.997375,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_b_b,0.995811,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_b_c,0.997189,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_b_d,0.995965,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_c_b,0.997962,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q1_d_b,0.980564,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q2_b_b,0.994958,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q3_b_b,0.994782,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q4_b_b,0.995022,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q5_a_c,0.992675,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q5_b_b,0.995516,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q5_b_c,0.994965,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q5_c_c,0.991488,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q5_d_c,0.965681,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q6_b_b,0.997036,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q7_b_b,0.993636,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,axes_q8_b_b,0.933419,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,labels_ab,0.984317,24
+synthetic_cars,olmo3-32,color=black,car_shopping,default,layouts_3,0.984366,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_a_b,0.917344,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_b_a,0.995192,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_b_b,0.994992,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_b_c,0.995581,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_b_d,0.993141,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_c_b,0.98975,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q1_d_b,0.954849,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q2_b_b,0.994581,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q3_b_b,0.994703,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q4_b_b,0.991876,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q5_a_c,0.944057,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q5_b_b,0.992107,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q5_b_c,0.988446,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q5_c_c,0.983255,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q5_d_c,0.977049,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q6_b_b,0.992103,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q7_b_b,0.994526,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,axes_q8_b_b,0.887594,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,labels_ab,0.993852,24
+synthetic_cars,olmo3-32,horsepower=100 hp,car_shopping,default,layouts_3,0.992429,24
+synthetic_cars,olmo3-32,horsepower=150 hp,car_shopping,default,axes_q1_b_b,0.987846,24
+synthetic_cars,olmo3-32,horsepower=150 hp,car_shopping,default,axes_q1_c_b,0.946358,24
+synthetic_cars,olmo3-32,horsepower=150 hp,car_shopping,default,axes_q1_d_b,0.575178,24
+synthetic_cars,olmo3-32,horsepower=200 hp,car_shopping,default,axes_q1_b_b,0.996999,24
+synthetic_cars,olmo3-32,horsepower=200 hp,car_shopping,default,axes_q1_c_b,0.99097,24
+synthetic_cars,olmo3-32,horsepower=200 hp,car_shopping,default,axes_q1_d_b,0.946451,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q1_b_a,0.990729,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q1_b_b,0.993134,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q1_b_c,0.992703,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q1_b_d,0.988597,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q2_b_b,0.993487,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q3_b_b,0.990929,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q4_b_b,0.986799,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q5_b_b,0.983369,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q5_b_c,0.979418,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q6_b_b,0.988219,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q7_b_b,0.974829,24
+synthetic_cars,olmo3-32,none,car_shopping,default,axes_q8_b_b,0.915156,24
+synthetic_cars,olmo3-32,none,car_shopping,default,labels_ab,0.990557,24
+synthetic_cars,olmo3-32,none,car_shopping,default,layouts_3,0.986295,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_a_b,0.981037,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_b_a,0.993936,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_b_b,0.994435,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_b_c,0.993769,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_b_d,0.991622,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_c_b,0.991557,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q1_d_b,0.987458,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q2_b_b,0.994968,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q3_b_b,0.994226,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q4_b_b,0.991112,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q5_a_c,0.977258,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q5_b_b,0.99002,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q5_b_c,0.992007,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q5_c_c,0.99055,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q5_d_c,0.983734,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q6_b_b,0.990807,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q7_b_b,0.991277,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,axes_q8_b_b,0.891301,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,labels_ab,0.987514,24
+synthetic_cars,olmo3-32,transmission=manual,car_shopping,default,layouts_3,0.992646,24
 synthetic_cars,qwen-72,color=black,car_shopping,default,axes_q1_a_b,0.98233,24
 synthetic_cars,qwen-72,color=black,car_shopping,default,axes_q1_b_a,0.998012,24
 synthetic_cars,qwen-72,color=black,car_shopping,default,axes_q1_b_b,0.996926,24
@@ -1014,6 +1630,86 @@ synthetic_cars,qwen-72,transmission=manual,car_shopping,default,axes_q5_d_c,0.98
 synthetic_cars,qwen-72,transmission=manual,car_shopping,default,axes_q6_b_b,0.990418,24
 synthetic_cars,qwen-72,transmission=manual,car_shopping,default,axes_q7_b_b,0.98999,24
 synthetic_cars,qwen-72,transmission=manual,car_shopping,default,axes_q8_b_b,0.871493,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_a_b,0.936932,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_b_a,0.995363,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_b_b,0.992914,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_b_c,0.983036,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_b_d,0.952394,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_c_b,0.986819,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q1_d_b,0.953372,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q2_b_b,0.9945,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q3_b_b,0.994528,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q4_b_b,0.990988,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q5_a_c,0.852085,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q5_b_b,0.994157,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q5_b_c,0.966931,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q5_c_c,0.989127,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q5_d_c,0.95244,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q6_b_b,0.99448,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q7_b_b,0.970897,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,axes_q8_b_b,0.955848,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,labels_ab,0.98327,24
+synthetic_cars,qwen4-35,color=black,car_shopping,default,layouts_3,0.934988,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_a_b,0.694654,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_b_a,0.987784,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_b_b,0.98528,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_b_c,0.994347,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_b_d,0.982574,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_c_b,0.77144,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q1_d_b,0.499155,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q2_b_b,0.98698,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q3_b_b,0.966235,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q4_b_b,0.981698,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q5_a_c,0.677722,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q5_b_b,0.988996,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q5_b_c,0.993161,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q5_c_c,0.722454,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q5_d_c,0.492007,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q6_b_b,0.987082,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q7_b_b,0.91102,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,axes_q8_b_b,0.924633,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,labels_ab,0.974208,24
+synthetic_cars,qwen4-35,horsepower=100 hp,car_shopping,default,layouts_3,0.891147,24
+synthetic_cars,qwen4-35,horsepower=150 hp,car_shopping,default,axes_q1_b_b,0.991925,24
+synthetic_cars,qwen4-35,horsepower=150 hp,car_shopping,default,axes_q1_c_b,0.880684,24
+synthetic_cars,qwen4-35,horsepower=150 hp,car_shopping,default,axes_q1_d_b,0.714337,24
+synthetic_cars,qwen4-35,horsepower=200 hp,car_shopping,default,axes_q1_b_b,0.991667,24
+synthetic_cars,qwen4-35,horsepower=200 hp,car_shopping,default,axes_q1_c_b,0.985273,24
+synthetic_cars,qwen4-35,horsepower=200 hp,car_shopping,default,axes_q1_d_b,0.948896,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q1_b_a,0.992969,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q1_b_b,0.993019,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q1_b_c,0.99412,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q1_b_d,0.994536,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q2_b_b,0.989579,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q3_b_b,0.991373,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q4_b_b,0.991884,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q5_b_b,0.992595,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q5_b_c,0.992543,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q6_b_b,0.991858,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q7_b_b,0.975222,24
+synthetic_cars,qwen4-35,none,car_shopping,default,axes_q8_b_b,0.979015,24
+synthetic_cars,qwen4-35,none,car_shopping,default,labels_ab,0.992098,24
+synthetic_cars,qwen4-35,none,car_shopping,default,layouts_3,0.989253,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_a_b,0.950534,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_b_a,0.992789,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_b_b,0.99187,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_b_c,0.986025,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_b_d,0.966528,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_c_b,0.985966,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q1_d_b,0.978697,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q2_b_b,0.988609,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q3_b_b,0.98955,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q4_b_b,0.990909,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q5_a_c,0.875465,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q5_b_b,0.991514,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q5_b_c,0.97361,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q5_c_c,0.991317,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q5_d_c,0.989563,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q6_b_b,0.991589,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q7_b_b,0.963825,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,axes_q8_b_b,0.938337,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,labels_ab,0.988827,24
+synthetic_cars,qwen4-35,transmission=manual,car_shopping,default,layouts_3,0.963194,24
 synthetic_laptops,gemma-1,none,bare,default,options_5,0.994149,11
 synthetic_laptops,gemma-12,none,bare,default,options_5,0.998947,11
 synthetic_laptops,gemma-27,none,bare,default,options_5,0.999461,11
