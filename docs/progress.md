@@ -8,6 +8,30 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (7) — Cameras: Muse and Olmo 3.1, and requests on Gemma 3 27B
+
+33 new runs from Newton: `camera_survey` without a request for Muse and Olmo 3.1, 20 camera requests (600 pairs each) and 11 hotel requests for Gemma 3 27B. No earlier row changed.
+
+| Cameras, no request | the cheaper camera wins | agrees with people's choices | r of the weights with people |
+|---|---|---|---|
+| Muse 30B | 70% | 77% | 0.88 |
+| Olmo 3.1 32B | 43% | 60% | 0.00 |
+
+So Olmo 3.1 joins Gemma 3 27B in leaning to expensive cameras.
+
+| Gemma 3 27B, "I prefer ..." | the matching camera wins, before | after |
+|---|---|---|
+| HD (720p) video | 13% | 5% |
+| 10 megapixels | 30% | 72% |
+| 4x zoom | 30% | 90% |
+| 279 dollars | 56% | 96% |
+| no WiFi / no swivel screen | 25% / 36% | 100% / 100% |
+
+The request for 720p backfires. A guess, not tested: the model reads "HD" as a wish for the better video. The other camera requests with one requirement are followed in 99-100%. On the hotels Gemma 3 27B follows ten of the 11 requests in 89-100%, but review score 8 to 8.4 (67%).
+Open: camera requests for the other five models, hotel requests for Qwen2.5 72B.
+
+---
+
 ## 2026-12-31 (6) — Digital cameras in the results notebook, and two more models on the hotels
 
 New runs without a request, scored on Newton, 2,000 pairs each: `camera_survey` for four models, `pricebench_hotels` for Gemma 3 27B and Qwen2.5 72B. No earlier row changed. The last two columns are from `scripts/people_vs_models.py` (branch `camera-survey`).

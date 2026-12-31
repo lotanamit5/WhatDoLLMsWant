@@ -20,6 +20,6 @@ A run is one dataset, model, request and setting (`frame`, `rep`, `prompter`). `
 
 For a request on a number, such as `pe=low`, an item meets it when it is on that side of the median.
 
-The four new models have the main setting on seven of the first ten datasets, Airbnb included. On books and synthetic laptops they only have wording checks so far, so they are in `runs.csv` with `main` 0. On the laptops with prices they have only template checks, which are in `skipped.csv`. The digital cameras (`camera_survey`) have four models so far, without a request: Gemma 4 31B, Qwen4 35B-A3B, Gemma 3 27B and Qwen2.5 72B. On the PriceBench hotels, Gemma 3 27B and Qwen2.5 72B have only the run without a request, scored on Newton, while the four new models were scored on AIRCC.
+The four new models have the main setting on seven of the first ten datasets, Airbnb included. On books and synthetic laptops they only have wording checks so far, so they are in `runs.csv` with `main` 0. On the laptops with prices they have only template checks, which are in `skipped.csv`. The digital cameras (`camera_survey`) have six models without a request, and 20 requests for Gemma 3 27B only. The runs with a request ask 600 of the 2,000 pairs. On the PriceBench hotels, Qwen2.5 72B has only the run without a request. It and Gemma 3 27B were scored on Newton there, the four new models on AIRCC.
 
 Columns ending in `_low` and `_high` are 95% Wilson intervals over the pairs. Pairs share items, so the true uncertainty is somewhat larger.

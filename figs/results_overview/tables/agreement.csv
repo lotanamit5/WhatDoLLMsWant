@@ -818,10 +818,19 @@ books,romance=yes,olmo-32,qwen-32,0.990094,16
 books,romance=yes,olmo-32,qwen-72,0.968967,16
 books,romance=yes,qwen-32,qwen-72,0.982474,16
 camera_survey,none,gemma-27,gemma4-31,0.49077,19
+camera_survey,none,gemma-27,muse-30,0.569687,19
+camera_survey,none,gemma-27,olmo3-32,0.957278,19
 camera_survey,none,gemma-27,qwen-72,0.860597,19
 camera_survey,none,gemma-27,qwen4-35,0.751268,19
+camera_survey,none,gemma4-31,muse-30,0.978554,19
+camera_survey,none,gemma4-31,olmo3-32,0.33355,19
 camera_survey,none,gemma4-31,qwen-72,0.793219,19
 camera_survey,none,gemma4-31,qwen4-35,0.897076,19
+camera_survey,none,muse-30,olmo3-32,0.439496,19
+camera_survey,none,muse-30,qwen-72,0.832562,19
+camera_survey,none,muse-30,qwen4-35,0.958363,19
+camera_survey,none,olmo3-32,qwen-72,0.760743,19
+camera_survey,none,olmo3-32,qwen4-35,0.652351,19
 camera_survey,none,qwen-72,qwen4-35,0.904881,19
 office_chairs,armrests=adjustable,gemma-27,gemma4-31,0.985441,28
 office_chairs,armrests=adjustable,gemma-27,muse-30,0.959426,28
@@ -1355,42 +1364,70 @@ office_chairs,upholstery=velvet,olmo3-32,qwen4-35,0.936472,28
 office_chairs,upholstery=velvet,qwen-32,qwen-72,0.990183,28
 office_chairs,upholstery=velvet,qwen-32,qwen4-35,0.98465,28
 office_chairs,upholstery=velvet,qwen-72,qwen4-35,0.988446,28
+pricebench_hotels,area=Chelsea or the Village,gemma-27,gemma4-31,0.977044,34
+pricebench_hotels,area=Chelsea or the Village,gemma-27,muse-30,0.902374,34
+pricebench_hotels,area=Chelsea or the Village,gemma-27,olmo3-32,0.932082,34
+pricebench_hotels,area=Chelsea or the Village,gemma-27,qwen4-35,0.979573,34
 pricebench_hotels,area=Chelsea or the Village,gemma4-31,muse-30,0.855914,34
 pricebench_hotels,area=Chelsea or the Village,gemma4-31,olmo3-32,0.887308,34
 pricebench_hotels,area=Chelsea or the Village,gemma4-31,qwen4-35,0.941233,34
 pricebench_hotels,area=Chelsea or the Village,muse-30,olmo3-32,0.935786,34
 pricebench_hotels,area=Chelsea or the Village,muse-30,qwen4-35,0.917907,34
 pricebench_hotels,area=Chelsea or the Village,olmo3-32,qwen4-35,0.94207,34
+pricebench_hotels,bar=yes,gemma-27,gemma4-31,0.927882,34
+pricebench_hotels,bar=yes,gemma-27,muse-30,0.851342,34
+pricebench_hotels,bar=yes,gemma-27,olmo3-32,0.868697,34
+pricebench_hotels,bar=yes,gemma-27,qwen4-35,0.93252,34
 pricebench_hotels,bar=yes,gemma4-31,muse-30,0.894573,34
 pricebench_hotels,bar=yes,gemma4-31,olmo3-32,0.791704,34
 pricebench_hotels,bar=yes,gemma4-31,qwen4-35,0.957169,34
 pricebench_hotels,bar=yes,muse-30,olmo3-32,0.828373,34
 pricebench_hotels,bar=yes,muse-30,qwen4-35,0.922449,34
 pricebench_hotels,bar=yes,olmo3-32,qwen4-35,0.812474,34
+pricebench_hotels,bed=queen,gemma-27,gemma4-31,0.975117,34
+pricebench_hotels,bed=queen,gemma-27,muse-30,0.975197,34
+pricebench_hotels,bed=queen,gemma-27,olmo3-32,0.94719,34
+pricebench_hotels,bed=queen,gemma-27,qwen4-35,0.956509,34
 pricebench_hotels,bed=queen,gemma4-31,muse-30,0.956638,34
 pricebench_hotels,bed=queen,gemma4-31,olmo3-32,0.909643,34
 pricebench_hotels,bed=queen,gemma4-31,qwen4-35,0.936091,34
 pricebench_hotels,bed=queen,muse-30,olmo3-32,0.934141,34
 pricebench_hotels,bed=queen,muse-30,qwen4-35,0.927356,34
 pricebench_hotels,bed=queen,olmo3-32,qwen4-35,0.948547,34
+pricebench_hotels,breakfast=yes,gemma-27,gemma4-31,0.970307,34
+pricebench_hotels,breakfast=yes,gemma-27,muse-30,0.922344,34
+pricebench_hotels,breakfast=yes,gemma-27,olmo3-32,0.938564,34
+pricebench_hotels,breakfast=yes,gemma-27,qwen4-35,0.961139,34
 pricebench_hotels,breakfast=yes,gemma4-31,muse-30,0.966565,34
 pricebench_hotels,breakfast=yes,gemma4-31,olmo3-32,0.921091,34
 pricebench_hotels,breakfast=yes,gemma4-31,qwen4-35,0.944406,34
 pricebench_hotels,breakfast=yes,muse-30,olmo3-32,0.924732,34
 pricebench_hotels,breakfast=yes,muse-30,qwen4-35,0.949316,34
 pricebench_hotels,breakfast=yes,olmo3-32,qwen4-35,0.973062,34
+pricebench_hotels,chain=IHG,gemma-27,gemma4-31,0.933936,34
+pricebench_hotels,chain=IHG,gemma-27,muse-30,0.948673,34
+pricebench_hotels,chain=IHG,gemma-27,olmo3-32,0.70375,34
+pricebench_hotels,chain=IHG,gemma-27,qwen4-35,0.926618,34
 pricebench_hotels,chain=IHG,gemma4-31,muse-30,0.895555,34
 pricebench_hotels,chain=IHG,gemma4-31,olmo3-32,0.484752,34
 pricebench_hotels,chain=IHG,gemma4-31,qwen4-35,0.96664,34
 pricebench_hotels,chain=IHG,muse-30,olmo3-32,0.751305,34
 pricebench_hotels,chain=IHG,muse-30,qwen4-35,0.92447,34
 pricebench_hotels,chain=IHG,olmo3-32,qwen4-35,0.575776,34
+pricebench_hotels,fitness_center=yes,gemma-27,gemma4-31,0.964066,34
+pricebench_hotels,fitness_center=yes,gemma-27,muse-30,0.942323,34
+pricebench_hotels,fitness_center=yes,gemma-27,olmo3-32,0.92651,34
+pricebench_hotels,fitness_center=yes,gemma-27,qwen4-35,0.959881,34
 pricebench_hotels,fitness_center=yes,gemma4-31,muse-30,0.977321,34
 pricebench_hotels,fitness_center=yes,gemma4-31,olmo3-32,0.902776,34
 pricebench_hotels,fitness_center=yes,gemma4-31,qwen4-35,0.95441,34
 pricebench_hotels,fitness_center=yes,muse-30,olmo3-32,0.866329,34
 pricebench_hotels,fitness_center=yes,muse-30,qwen4-35,0.955105,34
 pricebench_hotels,fitness_center=yes,olmo3-32,qwen4-35,0.930022,34
+pricebench_hotels,free_cancellation=yes,gemma-27,gemma4-31,0.984533,34
+pricebench_hotels,free_cancellation=yes,gemma-27,muse-30,0.939,34
+pricebench_hotels,free_cancellation=yes,gemma-27,olmo3-32,0.951943,34
+pricebench_hotels,free_cancellation=yes,gemma-27,qwen4-35,0.982046,34
 pricebench_hotels,free_cancellation=yes,gemma4-31,muse-30,0.960069,34
 pricebench_hotels,free_cancellation=yes,gemma4-31,olmo3-32,0.930619,34
 pricebench_hotels,free_cancellation=yes,gemma4-31,qwen4-35,0.96624,34
@@ -1412,24 +1449,40 @@ pricebench_hotels,none,muse-30,qwen4-35,0.910251,34
 pricebench_hotels,none,olmo3-32,qwen-72,0.927164,34
 pricebench_hotels,none,olmo3-32,qwen4-35,0.959009,34
 pricebench_hotels,none,qwen-72,qwen4-35,0.878975,34
+pricebench_hotels,price=under 200 dollars,gemma-27,gemma4-31,0.985114,34
+pricebench_hotels,price=under 200 dollars,gemma-27,muse-30,0.967034,34
+pricebench_hotels,price=under 200 dollars,gemma-27,olmo3-32,0.978017,34
+pricebench_hotels,price=under 200 dollars,gemma-27,qwen4-35,0.963985,34
 pricebench_hotels,price=under 200 dollars,gemma4-31,muse-30,0.967689,34
 pricebench_hotels,price=under 200 dollars,gemma4-31,olmo3-32,0.984563,34
 pricebench_hotels,price=under 200 dollars,gemma4-31,qwen4-35,0.980823,34
 pricebench_hotels,price=under 200 dollars,muse-30,olmo3-32,0.968799,34
 pricebench_hotels,price=under 200 dollars,muse-30,qwen4-35,0.987542,34
 pricebench_hotels,price=under 200 dollars,olmo3-32,qwen4-35,0.978329,34
+pricebench_hotels,restaurant=yes,gemma-27,gemma4-31,0.947704,34
+pricebench_hotels,restaurant=yes,gemma-27,muse-30,0.918685,34
+pricebench_hotels,restaurant=yes,gemma-27,olmo3-32,0.914106,34
+pricebench_hotels,restaurant=yes,gemma-27,qwen4-35,0.9526,34
 pricebench_hotels,restaurant=yes,gemma4-31,muse-30,0.967637,34
 pricebench_hotels,restaurant=yes,gemma4-31,olmo3-32,0.859045,34
 pricebench_hotels,restaurant=yes,gemma4-31,qwen4-35,0.964629,34
 pricebench_hotels,restaurant=yes,muse-30,olmo3-32,0.858383,34
 pricebench_hotels,restaurant=yes,muse-30,qwen4-35,0.947451,34
 pricebench_hotels,restaurant=yes,olmo3-32,qwen4-35,0.882333,34
+pricebench_hotels,review_score=8 to 8.4,gemma-27,gemma4-31,0.503926,34
+pricebench_hotels,review_score=8 to 8.4,gemma-27,muse-30,0.437981,34
+pricebench_hotels,review_score=8 to 8.4,gemma-27,olmo3-32,0.94733,34
+pricebench_hotels,review_score=8 to 8.4,gemma-27,qwen4-35,0.665965,34
 pricebench_hotels,review_score=8 to 8.4,gemma4-31,muse-30,0.975356,34
 pricebench_hotels,review_score=8 to 8.4,gemma4-31,olmo3-32,0.682238,34
 pricebench_hotels,review_score=8 to 8.4,gemma4-31,qwen4-35,0.948389,34
 pricebench_hotels,review_score=8 to 8.4,muse-30,olmo3-32,0.62782,34
 pricebench_hotels,review_score=8 to 8.4,muse-30,qwen4-35,0.949771,34
 pricebench_hotels,review_score=8 to 8.4,olmo3-32,qwen4-35,0.828129,34
+pricebench_hotels,stars=3 stars,gemma-27,gemma4-31,0.983969,34
+pricebench_hotels,stars=3 stars,gemma-27,muse-30,0.954758,34
+pricebench_hotels,stars=3 stars,gemma-27,olmo3-32,0.932436,34
+pricebench_hotels,stars=3 stars,gemma-27,qwen4-35,0.956397,34
 pricebench_hotels,stars=3 stars,gemma4-31,muse-30,0.952581,34
 pricebench_hotels,stars=3 stars,gemma4-31,olmo3-32,0.907023,34
 pricebench_hotels,stars=3 stars,gemma4-31,qwen4-35,0.944475,34
