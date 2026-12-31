@@ -19,7 +19,8 @@ Why: 384 US people chose between three cars in 15 questions each, prices include
 | features | origin, engine, fast charging, price, running cost, acceleration |
 | plan | `RECENT4`; no request on 2,000 pairs, 10 one-requirement requests on 500 pairs each: 44 runs, 42,000 prompts per model |
 
-- The survey named the country of the brand, not the brand. It showed the car type as a picture and in words of its own, so our wording is not the survey's.
+- The survey named the country of the brand, not the brand. The wording of the cars is ours: we have not seen the survey's own screen.
+- People first picked a class and a picture of a car, and every car in their questions had that look. Our prompts leave this out.
 - Fast charging is written only for cars with a plug, as in the survey. For the others the table says "no".
 - The paper gives $24,000 as the middle price, the data gives $23,000. We use the data.
 - `synthetic_cars` is not touched. This branch starts from `new-models`, which has the four models.
