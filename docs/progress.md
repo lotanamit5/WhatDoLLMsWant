@@ -8,6 +8,17 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (4) — Airbnb from its full runs
+
+The 40 Airbnb rows now come from the run files. The weights are the same as the ones from the saved pair margins, and no match rate moved by more than 0.2 points. New: the same winner in both orders.
+
+| Airbnb, same winner in both orders | Qwen4 35B | Muse 30B | Gemma 4 31B | Olmo 3.1 32B |
+|---|---|---|---|---|
+| no request | 76% | 87% | 91% | 74% |
+| lowest of the nine requests | 64% (Venice) | 81% (price 250 to 449) | 75% (Venice) | 51% (pool) |
+
+---
+
 ## 2026-12-31 (3) — The wording checks in the results notebook, each against a baseline of its own setup
 
 `scripts/wording_tables.py` -> `wording_checks.csv` (3,406 rows). Each wording against `axes_q1_b_b` on the same pairs, within one setup (stored, Newton, AIRCC). `paraphrase_25` against its own templates 0, 1, 11, which are that baseline word for word.
