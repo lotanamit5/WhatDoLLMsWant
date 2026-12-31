@@ -621,11 +621,11 @@ class CarSurvey(ItemsData):
                "acceleration=5.5 seconds"]
     plan = [dict(models=RECENT4, contracts=["none"] + singles)]
 
-    def __init__(self, rounds: int = 5, seed: int = 0) -> None:
+    def __init__(self, rounds: int = 3, seed: int = 0) -> None:
         """Sets how many pairs a run asks.
 
         Args:
-            rounds: The number of pairs that show each car. Five give 1,000 of the 79,800 pairs.
+            rounds: The number of pairs that show each car. Three give 600 of the 79,800 pairs.
             seed: The seed of the random pairs.
         """
         self.rounds, self.seed = rounds, seed

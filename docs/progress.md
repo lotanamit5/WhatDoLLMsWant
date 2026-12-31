@@ -17,12 +17,13 @@ Why: 384 US people chose between three cars in 15 questions each, prices include
 | source | `cars_us` of the R package logitr (MIT), Helveston et al. 2015; `build()` checks the md5 |
 | items | 400 of the cars shown in the survey, random, seed 0 |
 | features | origin, engine, fast charging, price, running cost, acceleration |
-| plan | `RECENT4`; no request and 10 one-requirement requests, all on the same 1,000 pairs, every car in exactly five: 44 runs, 66,000 prompts per model |
+| plan | `RECENT4`; no request and 10 one-requirement requests, all on the same 600 pairs, every car in exactly three: 44 runs, 39,600 prompts per model |
 
 - The car line follows the survey's own screen (Fig. 4 of the paper, seen 12-31): brand by country, range on one tank or a full charge, cents per mile with the MPG equivalent, 0 to 60 mph. Two values are not in the figure: the 300 miles of a hybrid without a plug, and 40 MPG for 9 cents (from the paper's $3.60 a gallon).
 - What we leave out: the words next to the acceleration (7 seconds is "Medium-Fast") and the note that the US average is 7.4 seconds. The survey asked "Suppose these 3 vehicles below were the only vehicles available for purchase, which would you choose?"; we show two cars and keep the usual three questions.
 - People first picked a class and a picture of a car, and every car in their questions had that look. Our prompts leave this out.
 - People: online in September 2012 and at the Pittsburgh auto show in February 2013; car buyers of the past year or the next two. The utilities use no population weights, so they describe these 384 people and not US car buyers.
+- Why 600 pairs: with made-up models, weights from 600 pairs move the median dollars lost by $150 to $350 (typical error, when the weights explain 90% to 70% of the answers), against $110 to $250 with 1,000 pairs. The losses are $2,500 to $9,000. If the weights explain only half, the error is $500 to $650, and more pairs are needed.
 - Plain random pairs do not work at this size: 500 left out 33 of the 400 cars, and `scripts/report.py` stopped.
 - The prompts say "can charge in under 15 minutes", which is how the survey defined fast charging, and only for cars with a plug, as in the survey. For the others the table says "no".
 - The middle price is $24,000, which is what people saw (Table 2 and Fig. 4). The data file says 23, so the utilities must be fitted with 24 too.
