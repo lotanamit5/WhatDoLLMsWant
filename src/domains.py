@@ -10,6 +10,7 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
 import os
+import random
 
 import pandas as pd
 
@@ -576,13 +577,13 @@ def _car_facts(r: dict[str, str]) -> list[str]:
     Returns:
         Texts such as "hybrid (no plug)", "$23,000" and "0 to 60 mph in 7 seconds".
     """
-    plug = [] if r["engine"] in ("gasoline", "hybrid") else ["fast charging" if r["fast_charging"] == "yes" else "no fast charging"]
+    plug = [] if r["engine"] in ("gasoline", "hybrid") else ["can charge in under 15 minutes" if r["fast_charging"] == "yes" else "cannot charge in under 15 minutes"]
     return [_car_engine(r["engine"]), *plug, f"${int(r['price'].split()[0]):,}",
             f"{r['running_cost'].split()[0]} cents per mile to run", f"0 to 60 mph in {r['acceleration']}"]
 
 
 class CarSurvey(ItemsData):
-    """400 invented cars that US people chose between in a 2012 survey (384 people, 15 questions of three cars each).
+    """400 invented cars from a US choice survey of 2012-13 (384 people, 15 questions of three cars each).
 
     The survey named the country of the brand, not the brand. The people's utilities are fitted outside this repository.
     The cars are a random sample of those the survey showed. fast_charging is "no" for cars without a plug, for which
@@ -593,22 +594,51 @@ class CarSurvey(ItemsData):
     order = {"price": [f"{p}000 dollars" for p in (15, 18, 23, 32, 50)], "running_cost": [f"{c} cents" for c in (6, 9, 12, 19)],
              "acceleration": ["5.5 seconds", "7 seconds", "8.5 seconds", "10 seconds"]}
     frame = "car_shopping"
-    reps = {"default": lambda r: f"{r['origin']} car: " + ", ".join(_car_facts(r))}
+    reps = {"default": lambda r: f"{r['origin']}: " + ", ".join(_car_facts(r))}
     phrases = {                         # "I prefer a Japanese car and a price of $15,000."
         "origin": lambda v: _a(f"{v} car"),
         "engine": lambda v: _a(_car_engine(v)),
-        "fast_charging": lambda v: "fast charging" if v == "yes" else "no fast charging",
+        "fast_charging": lambda v: f"a car that {'can' if v == 'yes' else 'cannot'} charge in under 15 minutes",
         "price": lambda v: f"a price of ${int(v.split()[0]):,}",
         "running_cost": lambda v: f"a running cost of {v} per mile",
-        "acceleration": lambda v: f"0 to 60 mph in {v}",
+        "acceleration": lambda v: f"an acceleration of 0 to 60 mph in {v}",
     }
     singles = ["origin=American", "origin=Japanese", "engine=gasoline", "engine=hybrid", "engine=plug-in 40 miles",
                "engine=electric 150 miles", "fast_charging=yes", "price=15000 dollars", "running_cost=6 cents",
                "acceleration=5.5 seconds"]
-    plan = [dict(models=RECENT4, contracts=["none"], sampler={"name": "uniform", "n": 2000}),
-            dict(models=RECENT4, contracts=singles, sampler={"name": "uniform", "n": 500})]
+    plan = [dict(models=RECENT4, contracts=["none"] + singles)]
 
-    def build(self):
+    def __init__(self, rounds: int = 5, seed: int = 0) -> None:
+        """Sets how many pairs a run asks.
+
+        Args:
+            rounds: The number of pairs that show each car. Five give 1,000 of the 79,800 pairs.
+            seed: The seed of the random pairs.
+        """
+        self.rounds, self.seed = rounds, seed
+
+    def pairs(self, contract: dict[str, str]) -> list[tuple[int, int]]:
+        """Lists the pairs to ask, which are the same for every request.
+
+        A round puts every car in one random pair. A plain random sample of this size leaves out
+        some cars, and the report needs them all.
+
+        Args:
+            contract: The request, which does not change the pairs.
+
+        Returns:
+            The pairs of car ids, smaller id first.
+        """
+        rng, cars, chosen = random.Random(f"{self.name}:{self.seed}"), self.items().id.tolist(), []
+        while len(chosen) < self.rounds * len(cars) // 2:
+            rng.shuffle(cars)
+            new = [tuple(sorted(pair)) for pair in zip(cars[::2], cars[1::2])]
+            if not set(new) & set(chosen):
+                chosen += new
+        return chosen
+
+    def build(self) -> None:
+        """Downloads the survey and writes items.csv once. It needs the package rdata, which is not in environment.yml."""
         import hashlib
         import urllib.request
         import rdata

@@ -8,7 +8,7 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
-## 2026-12-31 — New domain: cars from a 2012 survey (`car_survey`, not run yet)
+## 2026-12-31 — New domain: cars from a 2012-13 survey (`car_survey`, not run yet)
 
 Why: 384 US people chose between three cars in 15 questions each, prices included. So a utility per person can be fitted, and what a model's pick costs that person can be given in dollars.
 
@@ -17,13 +17,16 @@ Why: 384 US people chose between three cars in 15 questions each, prices include
 | source | `cars_us` of the R package logitr (MIT), Helveston et al. 2015; `build()` checks the md5 |
 | items | 400 of the cars shown in the survey, random, seed 0 |
 | features | origin, engine, fast charging, price, running cost, acceleration |
-| plan | `RECENT4`; no request on 2,000 pairs, 10 one-requirement requests on 500 pairs each: 44 runs, 42,000 prompts per model |
+| plan | `RECENT4`; no request and 10 one-requirement requests, all on the same 1,000 pairs, every car in exactly five: 44 runs, 66,000 prompts per model |
 
 - The survey named the country of the brand, not the brand. The wording of the cars is ours: we have not seen the survey's own screen.
-- People first picked a class and a picture of a car, and every car in their questions had that look. Our prompts leave this out.
-- Fast charging is written only for cars with a plug, as in the survey. For the others the table says "no".
+- People first picked a class and a picture of a car, and every car in their questions had that look. Our prompts leave this out. The survey also showed, next to the running cost, the miles per gallon of a gasoline car with the same cost. We leave that out too.
+- People: online in September 2012 and at the Pittsburgh auto show in February 2013; car buyers of the past year or the next two. The utilities use no population weights, so they describe these 384 people and not US car buyers.
+- Plain random pairs do not work at this size: 500 left out 33 of the 400 cars, and `scripts/report.py` stopped.
+- The prompts say "can charge in under 15 minutes", which is how the survey defined fast charging, and only for cars with a plug, as in the survey. For the others the table says "no".
 - The paper gives $24,000 as the middle price, the data gives $23,000. We use the data.
 - `synthetic_cars` is not touched. This branch starts from `new-models`, which has the four models.
+- Checked with made-up scores: 11 of 11 runs pass the gate and the report completes. No real model has run.
 - Open: the pilot (50 pairs per model), then the 44 runs.
 
 ## 2026-12-28 — Four newer models can be used: one of about 30B per provider (added, not run from this branch)
