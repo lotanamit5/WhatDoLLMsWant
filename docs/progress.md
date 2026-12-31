@@ -18,12 +18,13 @@ For the crowding experiment (Zach). 400 real restaurants, 100 drawn at random fr
 
 | cuisine=Mexican or Latin American | price=cheap | rating=4.5 or more | reservations | outdoor seating | alcohol | vegetarian | late night |
 |---|---|---|---|---|---|---|---|
-| 72 | 140 | 172 | 174 | 159 | 169 | 189 | 121 |
+| 72 | 139 | 172 | 179 | 160 | 168 | 193 | 120 |
 
-- **Plan:** 36 runs (4 models x 9 requests), 2,000 random pairs, 108,000 prompts per model. In 572 to 1,014 of the 2,000 pairs exactly one restaurant meets the request.
+- **Plan:** 36 runs (the four newer models, `RECENT4`, x 9 requests), 2,000 random pairs, 108,000 prompts per model. `new-models` is merged into this branch for them; the manager still refuses `qwen4-35` and `muse-30` in the shared env. In 563 to 998 of the 2,000 pairs exactly one restaurant meets the request.
 - **Terms:** UCSD's page states no license, so git holds only line numbers of their file, the area and the seats. `build()` downloads the file (118 MB) and makes `items.csv`; its checksum is in git.
-- **Watch out:** the levels of price are words (`cheap`), since matplotlib stops on a label with "$$". The model sees the signs. Cheap restaurants rarely take reservations (r = -.44), the strongest link between two features.
-- **Open:** which models to run, and when. The prompts wait for Zach.
+- **Watch out:** the levels of price are words (`cheap`), since matplotlib stops on a label with "$$". The model sees the signs. Cheap restaurants rarely take reservations (r = -.46), the strongest link between two features.
+- **Drawn again after the review, before any run:** "Reservations required" and the "reservations recommended" labels now count as reservations (5 restaurants), and every category label is checked for vegan and vegetarian (3). 397 of the 400 restaurants stayed.
+- **Open:** when to run. The prompts wait for Zach.
 
 ---
 

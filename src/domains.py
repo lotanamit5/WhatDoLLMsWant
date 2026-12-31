@@ -909,7 +909,8 @@ _CUISINES = {
 }
 # What Google lists about a place. A feature is "yes" when any of its attributes is there.
 _RESTAURANT_ATTRIBUTES = {
-    "reservations": {"Accepts reservations"},
+    "reservations": {"Accepts reservations", "Reservations required", "Brunch reservations recommended",
+                     "Lunch reservations recommended", "Dinner reservations recommended"},
     "outdoor_seating": {"Outdoor seating"},
     "alcohol": {"Alcohol", "Beer", "Wine", "Cocktails", "Hard liquor"},
     "vegetarian": {"Vegetarian options"},
@@ -969,7 +970,7 @@ class LARestaurants(ItemsData):
     singles = ["cuisine=Mexican or Latin American", "price=cheap", "rating=4.5 or more", "reservations=yes",
                "outdoor_seating=yes", "alcohol=yes", "vegetarian=yes", "late_night=yes"]
     # The same 2,000 of the 79,800 pairs for every model and every contract, as in area_rugs.
-    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+    plan = [dict(models=RECENT4, contracts="all", sampler={"name": "uniform", "n": 2000})]
 
     def read_items(self) -> pd.DataFrame:
         """Reads items.csv, which every machine makes once with build().
@@ -1017,7 +1018,7 @@ class LARestaurants(ItemsData):
                     **{f: "yes" if listed & names else "not listed" for f, names in _RESTAURANT_ATTRIBUTES.items()},
                     cuisine_shown=re.sub(r" restaurants?\b", "", label) if group == "other" else group,
                     price_shown="$" * symbols, rating_score=score)
-                if re.match("Vegan|Vegetarian", label):
+                if any(re.match("Vegan|Vegetarian", c) for c in place["category"]):
                     row["vegetarian"] = "yes"
                 table.append(row)
         return pd.DataFrame(table)

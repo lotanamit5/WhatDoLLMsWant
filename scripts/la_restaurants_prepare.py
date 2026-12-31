@@ -23,6 +23,7 @@ import pandas as pd
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from src.domains import DOMAINS, _restaurant_line
 
+MATCHED_SHA256 = "47628f8747ef92ffd94225460e9be07f665e5051d205fa524b178cce27f42e56"    # the table the draw was made from
 SEED = 0
 PER_AREA = 100
 RADIUS_KM = 5
@@ -77,6 +78,7 @@ def main(path: str) -> None:
     """
     data = DOMAINS["la_restaurants"]
     assert not os.path.exists(data.design("rows.csv")), "rows.csv exists - a frozen design is written once"
+    assert hashlib.sha256(open(path, "rb").read()).hexdigest() == MATCHED_SHA256, f"{path} is not the table of the draw"
     pool, filters = usable(pd.read_csv(path))
     data.listings([])                                   # downloads the pinned file on first use
     wanted, line_of = set(pool.gmap_id), {}
