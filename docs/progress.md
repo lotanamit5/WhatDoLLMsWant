@@ -20,7 +20,7 @@ Each entry: what changed, what we learned, what is still open.
 | "do most people prefer" | 88-98% | 78% laptops, 91% cars, 86% chairs |
 | everyday chat messages (laptops, four large models) | 99% | 79% |
 
-In the chat messages the match rate on the laptops falls from 84% to 55%. OLMo 2 7B never picks the same laptop in both orders there without a request (0%, 70% in the baseline).
+In the chat messages the match rate on the laptops falls from 84% to 55%. OLMo 2 7B picks the same laptop in both orders there in only 11% of the cases without a request (70% in the baseline).
 Open: everyday chat messages for the four new models.
 
 ---

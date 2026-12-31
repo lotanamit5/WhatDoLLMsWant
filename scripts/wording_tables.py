@@ -45,15 +45,16 @@ def preference(margins: np.ndarray) -> np.ndarray:
 
 
 def order_consistency(margins: np.ndarray, i: np.ndarray, j: np.ndarray) -> float:
-    """Returns the share of pairs whose winner is the same in both orders.
+    """Returns the share of pairs and templates whose winner is the same in both orders.
+
+    This is the position consistency of reports/helpers/preferences.py, over the given pairs.
 
     Args:
         margins: Mt of src.auxiliary.load_run, or some of its templates.
         i: The first item of each pair.
         j: The second item of each pair.
     """
-    mean = margins.mean(0)
-    return (mean[i, j] * mean[j, i] < 0).mean()
+    return (np.sign(margins[:, i, j]) == -np.sign(margins[:, j, i])).mean()
 
 
 def compare(data: "ItemsData", contract: dict, wording: np.ndarray, base: np.ndarray) -> dict | None:
