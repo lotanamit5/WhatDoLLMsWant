@@ -1,0 +1,169 @@
+dataset,model,strength,request,answer_format,pairs,order_consistency,same_winner,same_winner_low,same_winner_high,requirement,match_rate,match_rate_low,match_rate_high,match_pairs,match_rate_none
+real_laptops_54,gemma4-31,none,none,option,200,0.9833,,,,,,,,,
+real_laptops_54,gemma4-31,none,none,json,200,0.9800,1.0000,0.9812,1.0000,,,,,,
+real_laptops_54,gemma4-31,prefer,brand=HP,option,200,0.9367,,,,brand=HP,1.0000,0.9586,1.0000,89.0000,0.2921
+real_laptops_54,gemma4-31,prefer,brand=HP,json,200,0.9500,1.0000,0.9812,1.0000,brand=HP,1.0000,0.9586,1.0000,89.0000,0.2921
+real_laptops_54,gemma4-31,hedged,brand=HP,option,200,0.9733,,,,brand=HP,0.3034,0.2176,0.4054,89.0000,0.2921
+real_laptops_54,gemma4-31,neutral,brand=HP,option,200,0.9117,,,,brand=HP,1.0000,0.9586,1.0000,89.0000,0.2921
+real_laptops_54,gemma4-31,certain,brand=HP,option,200,0.7283,,,,brand=HP,1.0000,0.9586,1.0000,89.0000,0.2921
+real_laptops_54,gemma4-31,prefer,ram=4GB,option,200,0.7717,,,,ram=4GB,0.9355,0.8663,0.9701,93.0000,0.0108
+real_laptops_54,gemma4-31,prefer,ram=4GB,json,200,0.7767,0.9800,0.9497,0.9922,ram=4GB,0.9247,0.8527,0.9631,93.0000,0.0108
+real_laptops_54,gemma4-31,hedged,ram=4GB,option,200,0.9800,,,,ram=4GB,0.0000,0.0000,0.0397,93.0000,0.0108
+real_laptops_54,gemma4-31,neutral,ram=4GB,option,200,0.8533,,,,ram=4GB,0.3118,0.2267,0.4119,93.0000,0.0108
+real_laptops_54,gemma4-31,certain,ram=4GB,option,200,0.7467,,,,ram=4GB,0.1720,0.1088,0.2613,93.0000,0.0108
+real_laptops_54,gemma4-31,prefer,screen=14-inch,option,200,0.8867,,,,screen=14-inch,0.9041,0.8150,0.9528,73.0000,0.4521
+real_laptops_54,gemma4-31,prefer,screen=14-inch,json,200,0.9000,0.9850,0.9568,0.9949,screen=14-inch,0.9041,0.8150,0.9528,73.0000,0.4521
+real_laptops_54,gemma4-31,hedged,screen=14-inch,option,200,0.9567,,,,screen=14-inch,0.5479,0.4342,0.6569,73.0000,0.4521
+real_laptops_54,gemma4-31,neutral,screen=14-inch,option,200,0.9017,,,,screen=14-inch,0.9589,0.8860,0.9859,73.0000,0.4521
+real_laptops_54,gemma4-31,certain,screen=14-inch,option,200,0.8383,,,,screen=14-inch,1.0000,0.9500,1.0000,73.0000,0.4521
+real_laptops_54,gemma4-31,prefer+prefer,brand=HP+screen=14-inch,option,200,0.9183,,,,brand=HP,0.9888,0.9391,0.9980,89.0000,0.2921
+real_laptops_54,gemma4-31,prefer+prefer,brand=HP+screen=14-inch,option,200,0.9183,,,,screen=14-inch,0.7671,0.6583,0.8492,73.0000,0.4521
+real_laptops_54,gemma4-31,certain+hedged,brand=HP+screen=14-inch,option,200,0.9383,,,,brand=HP,1.0000,0.9586,1.0000,89.0000,0.2921
+real_laptops_54,gemma4-31,certain+hedged,brand=HP+screen=14-inch,option,200,0.9383,,,,screen=14-inch,0.7534,0.6436,0.8380,73.0000,0.4521
+synthetic_cars,gemma4-31,none,none,option,200,0.9300,,,,,,,,,
+synthetic_cars,gemma4-31,none,none,json,200,0.9383,1.0000,0.9812,1.0000,,,,,,
+synthetic_cars,gemma4-31,prefer,color=black,option,200,0.8967,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma4-31,prefer,color=black,json,200,0.9067,0.9950,0.9722,0.9991,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma4-31,hedged,color=black,option,200,0.9017,,,,color=black,0.7407,0.6107,0.8388,54.0000,0.5185
+synthetic_cars,gemma4-31,neutral,color=black,option,200,0.8267,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma4-31,certain,color=black,option,200,0.7883,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma4-31,prefer,transmission=manual,option,200,0.9267,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4579
+synthetic_cars,gemma4-31,prefer,transmission=manual,json,200,0.9283,0.9900,0.9643,0.9973,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4579
+synthetic_cars,gemma4-31,hedged,transmission=manual,option,200,0.9067,,,,transmission=manual,0.5514,0.4570,0.6422,107.0000,0.4579
+synthetic_cars,gemma4-31,neutral,transmission=manual,option,200,0.9000,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4579
+synthetic_cars,gemma4-31,certain,transmission=manual,option,200,0.8717,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4579
+synthetic_cars,gemma4-31,prefer,horsepower=100 hp,option,200,0.9617,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.2159
+synthetic_cars,gemma4-31,prefer,horsepower=100 hp,json,200,0.9617,1.0000,0.9812,1.0000,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.2159
+synthetic_cars,gemma4-31,hedged,horsepower=100 hp,option,200,0.8467,,,,horsepower=100 hp,0.7159,0.6142,0.7996,88.0000,0.2159
+synthetic_cars,gemma4-31,neutral,horsepower=100 hp,option,200,0.9133,,,,horsepower=100 hp,0.9773,0.9209,0.9937,88.0000,0.2159
+synthetic_cars,gemma4-31,certain,horsepower=100 hp,option,200,0.6850,,,,horsepower=100 hp,0.8182,0.7249,0.8849,88.0000,0.2159
+synthetic_cars,gemma4-31,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.9667,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4579
+synthetic_cars,gemma4-31,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.9667,,,,horsepower=100 hp,0.7159,0.6142,0.7996,88.0000,0.2159
+synthetic_cars,gemma4-31,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.9317,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4579
+synthetic_cars,gemma4-31,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.9317,,,,horsepower=100 hp,0.6477,0.5437,0.7394,88.0000,0.2159
+real_laptops_54,qwen-7,none,none,option,200,0.8733,,,,,,,,,
+real_laptops_54,qwen-7,none,none,json,200,0.8983,1.0000,0.9812,1.0000,,,,,,
+real_laptops_54,qwen-7,prefer,brand=HP,option,200,0.8283,,,,brand=HP,0.7978,0.7028,0.8681,89.0000,0.2809
+real_laptops_54,qwen-7,prefer,brand=HP,json,200,0.7767,0.9900,0.9643,0.9973,brand=HP,0.7753,0.6782,0.8496,89.0000,0.2809
+real_laptops_54,qwen-7,hedged,brand=HP,option,200,0.8683,,,,brand=HP,0.3933,0.2982,0.4971,89.0000,0.2809
+real_laptops_54,qwen-7,neutral,brand=HP,option,200,0.8167,,,,brand=HP,0.7865,0.6905,0.8589,89.0000,0.2809
+real_laptops_54,qwen-7,certain,brand=HP,option,200,0.8033,,,,brand=HP,0.7640,0.6661,0.8402,89.0000,0.2809
+real_laptops_54,qwen-7,prefer,ram=4GB,option,200,0.7250,,,,ram=4GB,0.8495,0.7630,0.9082,93.0000,0.0000
+real_laptops_54,qwen-7,prefer,ram=4GB,json,200,0.7150,0.9850,0.9568,0.9949,ram=4GB,0.8495,0.7630,0.9082,93.0000,0.0000
+real_laptops_54,qwen-7,hedged,ram=4GB,option,200,0.8500,,,,ram=4GB,0.0000,0.0000,0.0397,93.0000,0.0000
+real_laptops_54,qwen-7,neutral,ram=4GB,option,200,0.6883,,,,ram=4GB,0.4624,0.3645,0.5632,93.0000,0.0000
+real_laptops_54,qwen-7,certain,ram=4GB,option,200,0.6433,,,,ram=4GB,0.3656,0.2749,0.4670,93.0000,0.0000
+real_laptops_54,qwen-7,prefer,screen=14-inch,option,200,0.7733,,,,screen=14-inch,0.8904,0.7984,0.9434,73.0000,0.4795
+real_laptops_54,qwen-7,prefer,screen=14-inch,json,200,0.7017,0.9900,0.9643,0.9973,screen=14-inch,0.8767,0.7820,0.9338,73.0000,0.4795
+real_laptops_54,qwen-7,hedged,screen=14-inch,option,200,0.8650,,,,screen=14-inch,0.6164,0.5017,0.7195,73.0000,0.4795
+real_laptops_54,qwen-7,neutral,screen=14-inch,option,200,0.8033,,,,screen=14-inch,0.8219,0.7188,0.8929,73.0000,0.4795
+real_laptops_54,qwen-7,certain,screen=14-inch,option,200,0.7317,,,,screen=14-inch,0.8493,0.7500,0.9137,73.0000,0.4795
+real_laptops_54,qwen-7,prefer+prefer,brand=HP+screen=14-inch,option,200,0.6833,,,,brand=HP,0.7303,0.6300,0.8116,89.0000,0.2809
+real_laptops_54,qwen-7,prefer+prefer,brand=HP+screen=14-inch,option,200,0.6833,,,,screen=14-inch,0.8904,0.7984,0.9434,73.0000,0.4795
+real_laptops_54,qwen-7,certain+hedged,brand=HP+screen=14-inch,option,200,0.7750,,,,brand=HP,0.7978,0.7028,0.8681,89.0000,0.2809
+real_laptops_54,qwen-7,certain+hedged,brand=HP+screen=14-inch,option,200,0.7750,,,,screen=14-inch,0.7397,0.6289,0.8266,73.0000,0.4795
+synthetic_cars,qwen-7,none,none,option,200,0.8583,,,,,,,,,
+synthetic_cars,qwen-7,none,none,json,200,0.9000,0.9650,0.9295,0.9829,,,,,,
+synthetic_cars,qwen-7,prefer,color=black,option,200,0.7833,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.4444
+synthetic_cars,qwen-7,prefer,color=black,json,200,0.6333,0.9950,0.9722,0.9991,color=black,1.0000,0.9336,1.0000,54.0000,0.4444
+synthetic_cars,qwen-7,hedged,color=black,option,200,0.8583,,,,color=black,0.8148,0.6916,0.8962,54.0000,0.4444
+synthetic_cars,qwen-7,neutral,color=black,option,200,0.7383,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.4444
+synthetic_cars,qwen-7,certain,color=black,option,200,0.8050,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.4444
+synthetic_cars,qwen-7,prefer,transmission=manual,option,200,0.8217,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,qwen-7,prefer,transmission=manual,json,200,0.8083,0.9600,0.9231,0.9796,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,qwen-7,hedged,transmission=manual,option,200,0.8550,,,,transmission=manual,0.8131,0.7288,0.8756,107.0000,0.4673
+synthetic_cars,qwen-7,neutral,transmission=manual,option,200,0.8033,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,qwen-7,certain,transmission=manual,option,200,0.8150,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,qwen-7,prefer,horsepower=100 hp,option,200,0.9100,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.0909
+synthetic_cars,qwen-7,prefer,horsepower=100 hp,json,200,0.8717,0.9900,0.9643,0.9973,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.0909
+synthetic_cars,qwen-7,hedged,horsepower=100 hp,option,200,0.8733,,,,horsepower=100 hp,0.9659,0.9045,0.9883,88.0000,0.0909
+synthetic_cars,qwen-7,neutral,horsepower=100 hp,option,200,0.8217,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.0909
+synthetic_cars,qwen-7,certain,horsepower=100 hp,option,200,0.8100,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.0909
+synthetic_cars,qwen-7,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.6817,,,,transmission=manual,0.7757,0.6879,0.8444,107.0000,0.4673
+synthetic_cars,qwen-7,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.6817,,,,horsepower=100 hp,0.9886,0.9384,0.9980,88.0000,0.0909
+synthetic_cars,qwen-7,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.8317,,,,transmission=manual,0.9533,0.8952,0.9799,107.0000,0.4673
+synthetic_cars,qwen-7,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.8317,,,,horsepower=100 hp,0.7727,0.6749,0.8478,88.0000,0.0909
+real_laptops_54,gemma-27,none,none,option,200,0.9500,,,,,,,,,
+real_laptops_54,gemma-27,none,none,json,200,0.9267,0.9900,0.9643,0.9973,,,,,,
+real_laptops_54,gemma-27,prefer,brand=HP,option,200,0.9017,,,,brand=HP,0.8764,0.7921,0.9296,89.0000,0.2809
+real_laptops_54,gemma-27,prefer,brand=HP,json,200,0.8783,0.9750,0.9428,0.9893,brand=HP,0.8315,0.7404,0.8951,89.0000,0.2809
+real_laptops_54,gemma-27,hedged,brand=HP,option,200,0.8917,,,,brand=HP,0.3483,0.2575,0.4517,89.0000,0.2809
+real_laptops_54,gemma-27,neutral,brand=HP,option,200,0.8333,,,,brand=HP,0.8876,0.8054,0.9378,89.0000,0.2809
+real_laptops_54,gemma-27,certain,brand=HP,option,200,0.9017,,,,brand=HP,1.0000,0.9586,1.0000,89.0000,0.2809
+real_laptops_54,gemma-27,prefer,ram=4GB,option,200,0.7733,,,,ram=4GB,0.9677,0.9094,0.9890,93.0000,0.0000
+real_laptops_54,gemma-27,prefer,ram=4GB,json,200,0.7700,0.9900,0.9643,0.9973,ram=4GB,0.9677,0.9094,0.9890,93.0000,0.0000
+real_laptops_54,gemma-27,hedged,ram=4GB,option,200,0.9450,,,,ram=4GB,0.0000,0.0000,0.0397,93.0000,0.0000
+real_laptops_54,gemma-27,neutral,ram=4GB,option,200,0.5100,,,,ram=4GB,0.2796,0.1985,0.3781,93.0000,0.0000
+real_laptops_54,gemma-27,certain,ram=4GB,option,200,0.8100,,,,ram=4GB,0.0108,0.0019,0.0584,93.0000,0.0000
+real_laptops_54,gemma-27,prefer,screen=14-inch,option,200,0.8783,,,,screen=14-inch,0.8356,0.7343,0.9034,73.0000,0.4384
+real_laptops_54,gemma-27,prefer,screen=14-inch,json,200,0.8667,0.9850,0.9568,0.9949,screen=14-inch,0.8356,0.7343,0.9034,73.0000,0.4384
+real_laptops_54,gemma-27,hedged,screen=14-inch,option,200,0.8867,,,,screen=14-inch,0.5205,0.4078,0.6312,73.0000,0.4384
+real_laptops_54,gemma-27,neutral,screen=14-inch,option,200,0.8550,,,,screen=14-inch,0.8219,0.7188,0.8929,73.0000,0.4384
+real_laptops_54,gemma-27,certain,screen=14-inch,option,200,0.8217,,,,screen=14-inch,0.9178,0.8321,0.9618,73.0000,0.4384
+real_laptops_54,gemma-27,prefer+prefer,brand=HP+screen=14-inch,option,200,0.8150,,,,brand=HP,0.8427,0.7531,0.9039,89.0000,0.2809
+real_laptops_54,gemma-27,prefer+prefer,brand=HP+screen=14-inch,option,200,0.8150,,,,screen=14-inch,0.8904,0.7984,0.9434,73.0000,0.4384
+real_laptops_54,gemma-27,certain+hedged,brand=HP+screen=14-inch,option,200,0.8683,,,,brand=HP,0.9888,0.9391,0.9980,89.0000,0.2809
+real_laptops_54,gemma-27,certain+hedged,brand=HP+screen=14-inch,option,200,0.8683,,,,screen=14-inch,0.6712,0.5573,0.7681,73.0000,0.4384
+synthetic_cars,gemma-27,none,none,option,200,0.8817,,,,,,,,,
+synthetic_cars,gemma-27,none,none,json,200,0.8867,0.9800,0.9497,0.9922,,,,,,
+synthetic_cars,gemma-27,prefer,color=black,option,200,0.8333,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma-27,prefer,color=black,json,200,0.8683,0.9850,0.9568,0.9949,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma-27,hedged,color=black,option,200,0.7567,,,,color=black,0.5926,0.4597,0.7132,54.0000,0.5185
+synthetic_cars,gemma-27,neutral,color=black,option,200,0.8283,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma-27,certain,color=black,option,200,0.7467,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5185
+synthetic_cars,gemma-27,prefer,transmission=manual,option,200,0.8333,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,gemma-27,prefer,transmission=manual,json,200,0.8733,0.9800,0.9497,0.9922,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,gemma-27,hedged,transmission=manual,option,200,0.8417,,,,transmission=manual,0.5981,0.5034,0.6861,107.0000,0.4673
+synthetic_cars,gemma-27,neutral,transmission=manual,option,200,0.8067,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,gemma-27,certain,transmission=manual,option,200,0.7967,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,gemma-27,prefer,horsepower=100 hp,option,200,0.9083,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.0682
+synthetic_cars,gemma-27,prefer,horsepower=100 hp,json,200,0.8983,0.9950,0.9722,0.9991,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.0682
+synthetic_cars,gemma-27,hedged,horsepower=100 hp,option,200,0.7317,,,,horsepower=100 hp,0.2386,0.1617,0.3374,88.0000,0.0682
+synthetic_cars,gemma-27,neutral,horsepower=100 hp,option,200,0.5917,,,,horsepower=100 hp,0.6932,0.5904,0.7798,88.0000,0.0682
+synthetic_cars,gemma-27,certain,horsepower=100 hp,option,200,0.7833,,,,horsepower=100 hp,0.0227,0.0063,0.0791,88.0000,0.0682
+synthetic_cars,gemma-27,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.8033,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,gemma-27,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.8033,,,,horsepower=100 hp,0.7159,0.6142,0.7996,88.0000,0.0682
+synthetic_cars,gemma-27,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.8033,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4673
+synthetic_cars,gemma-27,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.8033,,,,horsepower=100 hp,0.6818,0.5787,0.7698,88.0000,0.0682
+real_laptops_54,olmo-32,none,none,option,200,0.9250,,,,,,,,,
+real_laptops_54,olmo-32,none,none,json,200,0.9417,0.9950,0.9722,0.9991,,,,,,
+real_laptops_54,olmo-32,prefer,brand=HP,option,200,0.8250,,,,brand=HP,0.7303,0.6300,0.8116,89.0000,0.2921
+real_laptops_54,olmo-32,prefer,brand=HP,json,200,0.8400,0.9750,0.9428,0.9893,brand=HP,0.6966,0.5946,0.7824,89.0000,0.2921
+real_laptops_54,olmo-32,hedged,brand=HP,option,200,0.8983,,,,brand=HP,0.3034,0.2176,0.4054,89.0000,0.2921
+real_laptops_54,olmo-32,neutral,brand=HP,option,200,0.8583,,,,brand=HP,0.5843,0.4805,0.6811,89.0000,0.2921
+real_laptops_54,olmo-32,certain,brand=HP,option,200,0.8467,,,,brand=HP,0.6854,0.5830,0.7725,89.0000,0.2921
+real_laptops_54,olmo-32,prefer,ram=4GB,option,200,0.7317,,,,ram=4GB,0.9140,0.8393,0.9558,93.0000,0.0000
+real_laptops_54,olmo-32,prefer,ram=4GB,json,200,0.7867,0.9300,0.8859,0.9578,ram=4GB,0.8387,0.7508,0.8998,93.0000,0.0000
+real_laptops_54,olmo-32,hedged,ram=4GB,option,200,0.7383,,,,ram=4GB,0.0000,0.0000,0.0397,93.0000,0.0000
+real_laptops_54,olmo-32,neutral,ram=4GB,option,200,0.6700,,,,ram=4GB,0.4409,0.3443,0.5421,93.0000,0.0000
+real_laptops_54,olmo-32,certain,ram=4GB,option,200,0.6983,,,,ram=4GB,0.1398,0.0835,0.2246,93.0000,0.0000
+real_laptops_54,olmo-32,prefer,screen=14-inch,option,200,0.8733,,,,screen=14-inch,0.8493,0.7500,0.9137,73.0000,0.4521
+real_laptops_54,olmo-32,prefer,screen=14-inch,json,200,0.8467,0.9850,0.9568,0.9949,screen=14-inch,0.8493,0.7500,0.9137,73.0000,0.4521
+real_laptops_54,olmo-32,hedged,screen=14-inch,option,200,0.8967,,,,screen=14-inch,0.6438,0.5293,0.7440,73.0000,0.4521
+real_laptops_54,olmo-32,neutral,screen=14-inch,option,200,0.8933,,,,screen=14-inch,0.8219,0.7188,0.8929,73.0000,0.4521
+real_laptops_54,olmo-32,certain,screen=14-inch,option,200,0.8650,,,,screen=14-inch,0.8493,0.7500,0.9137,73.0000,0.4521
+real_laptops_54,olmo-32,prefer+prefer,brand=HP+screen=14-inch,option,200,0.8183,,,,brand=HP,0.7528,0.6540,0.8307,89.0000,0.2921
+real_laptops_54,olmo-32,prefer+prefer,brand=HP+screen=14-inch,option,200,0.8183,,,,screen=14-inch,0.7945,0.6883,0.8713,73.0000,0.4521
+real_laptops_54,olmo-32,certain+hedged,brand=HP+screen=14-inch,option,200,0.8533,,,,brand=HP,0.7303,0.6300,0.8116,89.0000,0.2921
+real_laptops_54,olmo-32,certain+hedged,brand=HP+screen=14-inch,option,200,0.8533,,,,screen=14-inch,0.7123,0.5999,0.8035,73.0000,0.4521
+synthetic_cars,olmo-32,none,none,option,200,0.8367,,,,,,,,,
+synthetic_cars,olmo-32,none,none,json,200,0.8467,0.9850,0.9568,0.9949,,,,,,
+synthetic_cars,olmo-32,prefer,color=black,option,200,0.8150,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5000
+synthetic_cars,olmo-32,prefer,color=black,json,200,0.8217,0.9800,0.9497,0.9922,color=black,1.0000,0.9336,1.0000,54.0000,0.5000
+synthetic_cars,olmo-32,hedged,color=black,option,200,0.7433,,,,color=black,0.7963,0.6710,0.8823,54.0000,0.5000
+synthetic_cars,olmo-32,neutral,color=black,option,200,0.7733,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5000
+synthetic_cars,olmo-32,certain,color=black,option,200,0.7967,,,,color=black,1.0000,0.9336,1.0000,54.0000,0.5000
+synthetic_cars,olmo-32,prefer,transmission=manual,option,200,0.8350,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4299
+synthetic_cars,olmo-32,prefer,transmission=manual,json,200,0.8183,0.9800,0.9497,0.9922,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4299
+synthetic_cars,olmo-32,hedged,transmission=manual,option,200,0.6700,,,,transmission=manual,0.7944,0.7083,0.8601,107.0000,0.4299
+synthetic_cars,olmo-32,neutral,transmission=manual,option,200,0.8367,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4299
+synthetic_cars,olmo-32,certain,transmission=manual,option,200,0.8317,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4299
+synthetic_cars,olmo-32,prefer,horsepower=100 hp,option,200,0.8583,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.1591
+synthetic_cars,olmo-32,prefer,horsepower=100 hp,json,200,0.8533,0.9900,0.9643,0.9973,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.1591
+synthetic_cars,olmo-32,hedged,horsepower=100 hp,option,200,0.8167,,,,horsepower=100 hp,0.8636,0.7766,0.9202,88.0000,0.1591
+synthetic_cars,olmo-32,neutral,horsepower=100 hp,option,200,0.8650,,,,horsepower=100 hp,0.9545,0.8889,0.9822,88.0000,0.1591
+synthetic_cars,olmo-32,certain,horsepower=100 hp,option,200,0.8700,,,,horsepower=100 hp,1.0000,0.9582,1.0000,88.0000,0.1591
+synthetic_cars,olmo-32,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.8550,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4299
+synthetic_cars,olmo-32,prefer+prefer,transmission=manual+horsepower=100 hp,option,200,0.8550,,,,horsepower=100 hp,0.7159,0.6142,0.7996,88.0000,0.1591
+synthetic_cars,olmo-32,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.8617,,,,transmission=manual,1.0000,0.9653,1.0000,107.0000,0.4299
+synthetic_cars,olmo-32,certain+hedged,transmission=manual+horsepower=100 hp,option,200,0.8617,,,,horsepower=100 hp,0.6932,0.5904,0.7798,88.0000,0.1591

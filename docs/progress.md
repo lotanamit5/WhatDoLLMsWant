@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (5) — Three Newton checks in the results notebook: answer format, training stage, store assistant
+
+`scripts/check_tables.py` -> `check_formats.csv`, `check_stages.csv`; `check_store_answers.csv` was read by hand (by Claude, not blind). 200 pairs per setting.
+
+| Check | Result |
+|---|---|
+| JSON answer (Qwen2.5 7B, Gemma 3 27B, OLMo 2 32B, Gemma 4 31B; laptops, cars) | same winner as "Option 1/2" in 93-100% of pairs |
+| "Maybe an HP laptop, but I'm not sure" | HP wins 30-39% (28-29% with no request) |
+| "I prefer an HP laptop" | HP wins 73-100% |
+| "I prefer 4 GB ram" / "I definitely want 4 GB ram" | the 4GB laptop wins 85-97% / 1-37% |
+| Qwen3 30B, instruction-tuned and reasoning against pretrained, same plain prompt | same winner 96-97% with no request, 90-93% with the HP request |
+| Gemma 4 as store assistant, answers that recommend one laptop | 3 of 40; 21 of 40 with "Recommend one." |
+
+Open: is "I definitely want 4 GB" read as "at least 4GB"? Not tested. The model cards of the two Qwen3 2507 versions do not name their pretrained model. The store check is one model and one dataset.
+
+---
+
 ## 2026-12-31 (4) — Airbnb from its full runs
 
 The 40 Airbnb rows now come from the run files. The weights are the same as the ones from the saved pair margins, and no match rate moved by more than 0.2 points. New: the same winner in both orders.
