@@ -8,6 +8,13 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 — One notebook over all the finished runs
+
+`scripts/results_tables.py` (half a minute, no new runs) puts the main numbers of every run through the gate into small tables in `figs/results_overview/tables/` (README there): position bias, feature weights, match rate, taste kept, agreement between models, other wordings. `Notebooks/results_overview.ipynb` draws them. 2,361 runs of 8 domains. The 22 `numbers.csv` in `reports/` that share a run with it have the same values (largest difference under 1e-5).
+Open: the new models on `airbnb_la` and `pricebench_hotels` (their runs are on the clusters, their domains on other branches).
+
+---
+
 ## 2026-12-30 — The size of the model: most things jump between 1B and 4-7B; the change under a contract keeps getting more alike
 
 Lotan's question on the draft figures. `scripts/paper_size.py` (10 seconds, no new runs) -> `figs/paper_cross/9_size`, `size.csv`. gemma 1 / 4 / 12 / 27, olmo 1 / 7 / 13 / 32, qwen 0.5 / 7 / 32 / 72.

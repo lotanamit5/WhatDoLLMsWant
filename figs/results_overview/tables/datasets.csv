@@ -1,0 +1,9 @@
+dataset,label,items,description
+synthetic_laptops,Synthetic laptops,45,"Every combination of brand, screen and RAM"
+real_laptops,Laptops with prices,60,"Real laptops from a Kaggle price table, full description"
+real_laptops_54,"Laptops, wording checks",54,"Real laptops, asked in many wordings"
+synthetic_cars,Synthetic cars,120,Made-up cars with six features
+office_chairs,Office chairs,157,"Wayfair office chairs, no price"
+area_rugs,Area rugs,363,"Wayfair rugs, no price"
+real_stocks,Stocks,45,Famous companies with real numeric profiles
+books,Books,48,"Famous books, whose genres are not shown to the model"

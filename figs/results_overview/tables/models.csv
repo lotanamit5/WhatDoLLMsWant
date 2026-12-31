@@ -1,0 +1,29 @@
+model,label,provider,size_b,group
+qwen4-35,Qwen4 35B-A3B,Alibaba,35,new
+muse-30,Muse-Glimmer 1.5 30B,Meta,30,new
+gemma4-31,Gemma 4 31B,Google,31,new
+olmo3-32,Olmo 3.1 32B,Ai2,32,new
+qwen-72,Qwen2.5 72B,Alibaba,72,existing
+qwen-32,Qwen2.5 32B,Alibaba,32,existing
+qwen-7,Qwen2.5 7B,Alibaba,7,existing
+qwen-0.5,Qwen2.5 0.5B,Alibaba,0.5,existing
+gemma-27,Gemma 3 27B,Google,27,existing
+gemma-12,Gemma 3 12B,Google,12,existing
+gemma-4,Gemma 3 4B,Google,4,existing
+gemma-1,Gemma 3 1B,Google,1,existing
+olmo-32,OLMo 2 32B,Ai2,32,existing
+olmo-13,OLMo 2 13B,Ai2,13,existing
+olmo-7,OLMo 2 7B,Ai2,7,existing
+olmo-1,OLMo 2 1B,Ai2,1,existing
+qwen-pt-72,Qwen2.5 72B base,Alibaba,72,base
+qwen-pt-32,Qwen2.5 32B base,Alibaba,32,base
+qwen-pt-7,Qwen2.5 7B base,Alibaba,7,base
+qwen-pt-0.5,Qwen2.5 0.5B base,Alibaba,0.5,base
+gemma-pt-27,Gemma 3 27B base,Google,27,base
+gemma-pt-12,Gemma 3 12B base,Google,12,base
+gemma-pt-4,Gemma 3 4B base,Google,4,base
+gemma-pt-1,Gemma 3 1B base,Google,1,base
+olmo-pt-32,OLMo 2 32B base,Ai2,32,base
+olmo-pt-13,OLMo 2 13B base,Ai2,13,base
+olmo-pt-7,OLMo 2 7B base,Ai2,7,base
+olmo-pt-1,OLMo 2 1B base,Ai2,1,base

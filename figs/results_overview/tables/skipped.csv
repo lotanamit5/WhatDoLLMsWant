@@ -1,0 +1,19 @@
+dataset,model,folder,request,reason
+synthetic_laptops,olmo-13,data/laptops_olmo/1317053,none,not complete
+synthetic_laptops,olmo-7,data/laptops_olmo/1317052,none,not complete
+synthetic_laptops,olmo-pt-7,data/laptops_olmo_pt/1317056,none,not complete
+synthetic_laptops,qwen-32,data/laptops_all_templates/1475823,ram=4GB,not complete
+real_laptops,gemma-27,data/real_laptops/1643498_00,none,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,gemma-27,data/real_laptops/1653565_00,brand=HP,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,gemma-27,data/real_laptops/1653565_01,ram=4GB,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,gemma-27,data/real_laptops/1653565_02,screen=14-inch,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,olmo-32,data/real_laptops/1651234_00,none,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,qwen-32,data/real_laptops/1643504_00,none,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,qwen-72,data/real_laptops/1643494_00,none,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,qwen-72,data/real_laptops/1653567_00,ram=4GB,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,qwen-72,data/real_laptops/1653568_00,screen=14-inch,"unknown prompter or frame: paraphrase_25, shopping"
+real_laptops,qwen-72,data/real_laptops/1653570_00,brand=HP,"unknown prompter or frame: paraphrase_25, shopping"
+synthetic_cars,gemma-27,data/synthetic_cars/1643508_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,olmo-32,data/synthetic_cars/1651236_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen-32,data/synthetic_cars/1643506_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen-72,data/synthetic_cars/1643496_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
