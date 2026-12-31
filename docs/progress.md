@@ -8,6 +8,22 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (6) — Digital cameras in the results notebook, and two more models on the hotels
+
+New runs without a request, scored on Newton, 2,000 pairs each: `camera_survey` for four models, `pricebench_hotels` for Gemma 3 27B and Qwen2.5 72B. No earlier row changed. The last two columns are from `scripts/people_vs_models.py` (branch `camera-survey`).
+
+| Cameras, no request | the cheaper camera wins | same winner in both orders | agrees with people's choices | r of the weights with people |
+|---|---|---|---|---|
+| Gemma 4 31B | 72% | 92% | 79% | 0.93 |
+| Qwen4 35B | 58% | 85% | 70% | 0.74 |
+| Qwen2.5 72B | 55% | 76% | 68% | 0.55 |
+| Gemma 3 27B | 43% | 89% | 62% | 0.17 |
+
+The people's own weights reach 82%. Price is the largest feature for the people, who prefer cheap cameras. Gemma 3 27B leans to the expensive ones (95% interval of its 43%: 41-45%). On the hotels both new models prefer the cheap ones, as the other four do. The survey left out people who always picked the same brand, the highest price, or none.
+Open: cameras for Muse, Olmo 3.1 and with requests; hotel requests for Gemma 3 27B and Qwen2.5 72B.
+
+---
+
 ## 2026-12-31 (5) — Three Newton checks in the results notebook: answer format, training stage, store assistant
 
 `scripts/check_tables.py` -> `check_formats.csv`, `check_stages.csv`; `check_store_answers.csv` was read by hand (by Claude, not blind). 200 pairs per setting.
