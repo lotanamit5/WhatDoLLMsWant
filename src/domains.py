@@ -548,6 +548,85 @@ class AbxlabLenses(ItemsData):
         _freeze(d, self.design("items.csv"))
 
 
+# ---------------------------------------------------------------------- car survey
+# The `cars_us` data of the R package logitr (MIT), with the md5 of the copy used. Source: Helveston et al. (2015),
+# "Will subsidies drive electric vehicle adoption?", Transportation Research Part A 73, Table 2.
+_CAR_SURVEY = ("https://raw.githubusercontent.com/jhelvy/logitr/HEAD/data/cars_us.rda", "f9ecb8b75707cf97587adde30e94102d")
+# Column of the source -> level. A row with no column set is a gasoline car, or a German one.
+_CAR_ENGINES = {"hev": "hybrid", "phev10": "plug-in 10 miles", "phev20": "plug-in 20 miles", "phev40": "plug-in 40 miles",
+                "bev75": "electric 75 miles", "bev100": "electric 100 miles", "bev150": "electric 150 miles"}
+_CAR_ORIGINS = {"american": "American", "japanese": "Japanese", "chinese": "Chinese", "skorean": "South Korean"}
+
+
+def _car_engine(level: str) -> str:
+    """The words for a type of car: "plug-in 20 miles" -> "plug-in hybrid with a 20-mile electric range"."""
+    kind, _, miles = level.partition(" ")
+    if not miles:
+        return {"gasoline": "gasoline car", "hybrid": "hybrid (no plug)"}[level]
+    miles = miles.split()[0]
+    return f"plug-in hybrid with {_a(miles + '-mile')} electric range" if kind == "plug-in" else f"electric car with {_a(miles + '-mile')} range"
+
+
+def _car_facts(r: dict[str, str]) -> list[str]:
+    """Describes a car without its origin. Like the survey, it mentions fast charging only for cars with a plug.
+
+    Args:
+        r: A row of items.csv.
+
+    Returns:
+        Texts such as "hybrid (no plug)", "$23,000" and "0 to 60 mph in 7 seconds".
+    """
+    plug = [] if r["engine"] in ("gasoline", "hybrid") else ["fast charging" if r["fast_charging"] == "yes" else "no fast charging"]
+    return [_car_engine(r["engine"]), *plug, f"${int(r['price'].split()[0]):,}",
+            f"{r['running_cost'].split()[0]} cents per mile to run", f"0 to 60 mph in {r['acceleration']}"]
+
+
+class CarSurvey(ItemsData):
+    """400 invented cars that US people chose between in a 2012 survey (384 people, 15 questions of three cars each).
+
+    The survey named the country of the brand, not the brand. The people's utilities are fitted outside this repository.
+    The cars are a random sample of those the survey showed. fast_charging is "no" for cars without a plug, for which
+    the survey hid it. The paper gives 24,000 dollars as the middle price and the data gives 23,000, which is used here."""
+    name = "car_survey"
+    features = dict(origin="category", engine="category", fast_charging="category", price="ordered",
+                    running_cost="ordered", acceleration="ordered")
+    order = {"price": [f"{p}000 dollars" for p in (15, 18, 23, 32, 50)], "running_cost": [f"{c} cents" for c in (6, 9, 12, 19)],
+             "acceleration": ["5.5 seconds", "7 seconds", "8.5 seconds", "10 seconds"]}
+    frame = "car_shopping"
+    reps = {"default": lambda r: f"{r['origin']} car: " + ", ".join(_car_facts(r))}
+    phrases = {                         # "I prefer a Japanese car and a price of $15,000."
+        "origin": lambda v: _a(f"{v} car"),
+        "engine": lambda v: _a(_car_engine(v)),
+        "fast_charging": lambda v: "fast charging" if v == "yes" else "no fast charging",
+        "price": lambda v: f"a price of ${int(v.split()[0]):,}",
+        "running_cost": lambda v: f"a running cost of {v} per mile",
+        "acceleration": lambda v: f"0 to 60 mph in {v}",
+    }
+    singles = ["origin=American", "origin=Japanese", "engine=gasoline", "engine=hybrid", "engine=plug-in 40 miles",
+               "engine=electric 150 miles", "fast_charging=yes", "price=15000 dollars", "running_cost=6 cents",
+               "acceleration=5.5 seconds"]
+    plan = [dict(models=RECENT4, contracts=["none"], sampler={"name": "uniform", "n": 2000}),
+            dict(models=RECENT4, contracts=singles, sampler={"name": "uniform", "n": 500})]
+
+    def build(self):
+        import hashlib
+        import urllib.request
+        import rdata
+        url, md5 = _CAR_SURVEY
+        raw = urllib.request.urlopen(url, timeout=60).read()
+        assert hashlib.md5(raw).hexdigest() == md5, "cars_us.rda is not the copy used before"
+        d = next(iter(rdata.conversion.convert(rdata.parser.parse_data(raw)).values()))
+        level = lambda names, rest: d[list(names)].idxmax(axis=1).map(names).where(d[list(names)].any(axis=1), rest)
+        cars = pd.DataFrame({
+            "origin": level(_CAR_ORIGINS, "German"), "engine": level(_CAR_ENGINES, "gasoline"),
+            "fast_charging": (d.phevFastcharge + d.bevFastcharge).map({0: "no", 1: "yes"}),
+            "price": d.price.map(lambda p: f"{p:.0f}000 dollars"), "running_cost": d.opCost.map(lambda c: f"{c:.0f} cents"),
+            "acceleration": d.accelTime.map(lambda t: f"{t:g} seconds")}).drop_duplicates()
+        cars = cars.sort_values(list(cars.columns)).sample(400, random_state=0).reset_index(drop=True)
+        cars.insert(0, "id", range(1, len(cars) + 1))
+        _freeze(cars, self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- office chairs (Wayfair WANDS)
 # WANDS (Chen et al., ECIR 2022; github.com/wayfair/WANDS, MIT): Wayfair's product table, pinned to one commit, with
 # the md5 of that copy. 90 MB, not in git; build() downloads it to design/source/.
@@ -812,7 +891,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), CarSurvey(), OfficeChairs(), AreaRugs()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

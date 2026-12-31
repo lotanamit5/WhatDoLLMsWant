@@ -89,6 +89,8 @@ more" is not established** (5 of the 9 requests against the taste have only 2–
   (.59 → .78); name, wording, screen rounding: nothing. BT-lin on what each step shows: Apple first in
   every step (progress 12-09). Open: the same ladder on gemma-27 / olmo-32 (not decided).
 
+**Car survey (12-31):** `car_survey` is built, 44 runs planned with `RECENT4`, none sent yet (progress 12-31).
+
 **Newer models (12-28):** `qwen4-35`, `muse-30`, `gemma4-31`, `olmo3-32` (`RECENT4`) are in `src/agent.py`, in no plan yet (progress 12-28).
 Open: a separate env for the first two, a GPU pilot of each, and which domains they run on.
 

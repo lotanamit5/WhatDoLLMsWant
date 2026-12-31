@@ -1,0 +1,401 @@
+id,origin,engine,fast_charging,price,running_cost,acceleration
+1,South Korean,electric 75 miles,yes,15000 dollars,19 cents,8.5 seconds
+2,German,plug-in 40 miles,yes,50000 dollars,6 cents,7 seconds
+3,South Korean,electric 150 miles,no,32000 dollars,9 cents,10 seconds
+4,American,electric 75 miles,yes,23000 dollars,19 cents,8.5 seconds
+5,American,plug-in 40 miles,yes,18000 dollars,9 cents,8.5 seconds
+6,Japanese,plug-in 20 miles,yes,50000 dollars,12 cents,10 seconds
+7,Japanese,electric 150 miles,yes,32000 dollars,9 cents,8.5 seconds
+8,South Korean,plug-in 10 miles,yes,23000 dollars,19 cents,8.5 seconds
+9,South Korean,plug-in 20 miles,yes,23000 dollars,12 cents,8.5 seconds
+10,American,electric 75 miles,yes,15000 dollars,19 cents,8.5 seconds
+11,German,gasoline,no,32000 dollars,9 cents,5.5 seconds
+12,American,plug-in 20 miles,yes,23000 dollars,12 cents,8.5 seconds
+13,American,electric 100 miles,no,23000 dollars,9 cents,7 seconds
+14,Chinese,electric 100 miles,no,15000 dollars,19 cents,7 seconds
+15,German,hybrid,no,50000 dollars,19 cents,5.5 seconds
+16,American,gasoline,no,32000 dollars,6 cents,10 seconds
+17,American,gasoline,no,15000 dollars,12 cents,10 seconds
+18,South Korean,plug-in 40 miles,yes,32000 dollars,6 cents,5.5 seconds
+19,Japanese,plug-in 10 miles,yes,18000 dollars,19 cents,8.5 seconds
+20,Chinese,plug-in 40 miles,yes,18000 dollars,12 cents,8.5 seconds
+21,South Korean,plug-in 10 miles,no,15000 dollars,9 cents,10 seconds
+22,German,gasoline,no,23000 dollars,19 cents,10 seconds
+23,American,hybrid,no,15000 dollars,9 cents,5.5 seconds
+24,German,plug-in 10 miles,yes,15000 dollars,6 cents,8.5 seconds
+25,American,plug-in 10 miles,no,18000 dollars,6 cents,7 seconds
+26,German,plug-in 10 miles,yes,23000 dollars,19 cents,10 seconds
+27,American,plug-in 40 miles,yes,23000 dollars,19 cents,8.5 seconds
+28,American,electric 150 miles,yes,32000 dollars,12 cents,10 seconds
+29,Japanese,plug-in 40 miles,yes,23000 dollars,6 cents,5.5 seconds
+30,Japanese,plug-in 40 miles,no,18000 dollars,9 cents,10 seconds
+31,American,electric 150 miles,no,50000 dollars,6 cents,10 seconds
+32,Chinese,electric 100 miles,yes,15000 dollars,12 cents,8.5 seconds
+33,German,plug-in 20 miles,no,18000 dollars,19 cents,8.5 seconds
+34,Chinese,plug-in 40 miles,yes,18000 dollars,6 cents,5.5 seconds
+35,German,electric 100 miles,no,32000 dollars,9 cents,8.5 seconds
+36,South Korean,electric 75 miles,no,23000 dollars,6 cents,10 seconds
+37,Chinese,plug-in 40 miles,no,32000 dollars,12 cents,8.5 seconds
+38,German,electric 100 miles,yes,32000 dollars,19 cents,8.5 seconds
+39,South Korean,plug-in 10 miles,no,18000 dollars,12 cents,5.5 seconds
+40,American,electric 100 miles,no,18000 dollars,12 cents,10 seconds
+41,Chinese,electric 75 miles,yes,50000 dollars,6 cents,8.5 seconds
+42,German,plug-in 40 miles,no,23000 dollars,9 cents,10 seconds
+43,American,electric 75 miles,no,32000 dollars,9 cents,5.5 seconds
+44,American,electric 75 miles,yes,23000 dollars,19 cents,10 seconds
+45,Japanese,plug-in 10 miles,no,50000 dollars,12 cents,8.5 seconds
+46,Japanese,gasoline,no,18000 dollars,6 cents,8.5 seconds
+47,Japanese,hybrid,no,23000 dollars,6 cents,7 seconds
+48,American,electric 100 miles,yes,50000 dollars,9 cents,7 seconds
+49,German,electric 75 miles,no,50000 dollars,12 cents,10 seconds
+50,Japanese,electric 150 miles,no,50000 dollars,19 cents,8.5 seconds
+51,Japanese,plug-in 20 miles,yes,18000 dollars,19 cents,5.5 seconds
+52,South Korean,plug-in 40 miles,yes,23000 dollars,19 cents,5.5 seconds
+53,South Korean,gasoline,no,32000 dollars,19 cents,7 seconds
+54,South Korean,plug-in 10 miles,yes,32000 dollars,9 cents,5.5 seconds
+55,Chinese,electric 75 miles,yes,15000 dollars,6 cents,7 seconds
+56,American,plug-in 20 miles,yes,18000 dollars,19 cents,5.5 seconds
+57,German,plug-in 20 miles,no,23000 dollars,19 cents,8.5 seconds
+58,German,plug-in 10 miles,yes,23000 dollars,12 cents,8.5 seconds
+59,Japanese,plug-in 40 miles,yes,32000 dollars,9 cents,7 seconds
+60,German,electric 75 miles,no,18000 dollars,6 cents,5.5 seconds
+61,American,plug-in 20 miles,yes,32000 dollars,12 cents,5.5 seconds
+62,German,plug-in 10 miles,yes,32000 dollars,19 cents,8.5 seconds
+63,American,electric 100 miles,yes,50000 dollars,19 cents,10 seconds
+64,South Korean,gasoline,no,23000 dollars,19 cents,7 seconds
+65,Chinese,plug-in 40 miles,no,15000 dollars,12 cents,7 seconds
+66,German,electric 75 miles,no,23000 dollars,6 cents,7 seconds
+67,Chinese,electric 75 miles,yes,32000 dollars,19 cents,5.5 seconds
+68,German,plug-in 40 miles,yes,18000 dollars,12 cents,5.5 seconds
+69,Chinese,plug-in 40 miles,no,32000 dollars,6 cents,7 seconds
+70,American,gasoline,no,15000 dollars,19 cents,5.5 seconds
+71,Chinese,plug-in 10 miles,no,32000 dollars,12 cents,5.5 seconds
+72,Japanese,plug-in 40 miles,yes,50000 dollars,19 cents,7 seconds
+73,Chinese,plug-in 10 miles,yes,32000 dollars,6 cents,7 seconds
+74,American,plug-in 40 miles,no,32000 dollars,9 cents,5.5 seconds
+75,Japanese,gasoline,no,32000 dollars,12 cents,5.5 seconds
+76,Chinese,plug-in 10 miles,yes,32000 dollars,9 cents,7 seconds
+77,German,plug-in 10 miles,no,50000 dollars,9 cents,10 seconds
+78,German,electric 150 miles,no,32000 dollars,9 cents,5.5 seconds
+79,Japanese,electric 100 miles,no,50000 dollars,9 cents,8.5 seconds
+80,Chinese,gasoline,no,18000 dollars,6 cents,10 seconds
+81,South Korean,electric 100 miles,no,15000 dollars,19 cents,5.5 seconds
+82,Chinese,electric 75 miles,yes,18000 dollars,19 cents,8.5 seconds
+83,American,hybrid,no,23000 dollars,12 cents,5.5 seconds
+84,Japanese,electric 100 miles,no,32000 dollars,19 cents,8.5 seconds
+85,Chinese,gasoline,no,23000 dollars,6 cents,7 seconds
+86,German,plug-in 10 miles,no,50000 dollars,12 cents,7 seconds
+87,Japanese,hybrid,no,18000 dollars,12 cents,7 seconds
+88,Japanese,electric 75 miles,no,23000 dollars,9 cents,7 seconds
+89,Chinese,electric 100 miles,yes,18000 dollars,9 cents,8.5 seconds
+90,American,electric 100 miles,no,18000 dollars,9 cents,8.5 seconds
+91,Chinese,plug-in 40 miles,no,32000 dollars,6 cents,10 seconds
+92,American,electric 150 miles,no,15000 dollars,6 cents,5.5 seconds
+93,South Korean,hybrid,no,15000 dollars,12 cents,7 seconds
+94,German,electric 100 miles,no,15000 dollars,19 cents,10 seconds
+95,German,plug-in 40 miles,no,15000 dollars,19 cents,10 seconds
+96,American,electric 100 miles,no,23000 dollars,6 cents,8.5 seconds
+97,American,plug-in 10 miles,yes,32000 dollars,6 cents,8.5 seconds
+98,American,electric 75 miles,no,18000 dollars,12 cents,7 seconds
+99,American,plug-in 10 miles,no,23000 dollars,12 cents,10 seconds
+100,American,plug-in 20 miles,no,15000 dollars,19 cents,10 seconds
+101,South Korean,plug-in 10 miles,no,18000 dollars,6 cents,7 seconds
+102,Japanese,hybrid,no,32000 dollars,19 cents,5.5 seconds
+103,Chinese,plug-in 40 miles,no,23000 dollars,9 cents,10 seconds
+104,Japanese,plug-in 10 miles,yes,50000 dollars,9 cents,5.5 seconds
+105,German,electric 150 miles,yes,32000 dollars,12 cents,7 seconds
+106,Japanese,gasoline,no,23000 dollars,19 cents,5.5 seconds
+107,Chinese,gasoline,no,23000 dollars,9 cents,10 seconds
+108,German,electric 75 miles,yes,18000 dollars,12 cents,5.5 seconds
+109,German,electric 100 miles,yes,23000 dollars,6 cents,8.5 seconds
+110,German,hybrid,no,18000 dollars,19 cents,5.5 seconds
+111,South Korean,hybrid,no,50000 dollars,9 cents,10 seconds
+112,South Korean,plug-in 40 miles,no,15000 dollars,9 cents,10 seconds
+113,American,electric 75 miles,yes,18000 dollars,9 cents,10 seconds
+114,South Korean,plug-in 40 miles,yes,15000 dollars,9 cents,5.5 seconds
+115,German,gasoline,no,15000 dollars,9 cents,8.5 seconds
+116,Japanese,plug-in 10 miles,yes,18000 dollars,6 cents,10 seconds
+117,Chinese,electric 75 miles,yes,50000 dollars,12 cents,8.5 seconds
+118,South Korean,electric 75 miles,no,23000 dollars,6 cents,7 seconds
+119,Chinese,plug-in 10 miles,no,50000 dollars,6 cents,7 seconds
+120,American,electric 150 miles,yes,18000 dollars,6 cents,8.5 seconds
+121,Japanese,plug-in 20 miles,yes,32000 dollars,9 cents,10 seconds
+122,Japanese,plug-in 20 miles,no,18000 dollars,12 cents,5.5 seconds
+123,American,plug-in 40 miles,yes,23000 dollars,6 cents,7 seconds
+124,Chinese,electric 150 miles,yes,18000 dollars,6 cents,8.5 seconds
+125,Japanese,electric 75 miles,yes,15000 dollars,6 cents,5.5 seconds
+126,American,plug-in 10 miles,yes,15000 dollars,12 cents,8.5 seconds
+127,Japanese,hybrid,no,15000 dollars,12 cents,5.5 seconds
+128,Japanese,electric 100 miles,yes,32000 dollars,6 cents,10 seconds
+129,German,plug-in 10 miles,no,23000 dollars,6 cents,8.5 seconds
+130,South Korean,plug-in 40 miles,yes,15000 dollars,12 cents,7 seconds
+131,Chinese,plug-in 10 miles,yes,15000 dollars,12 cents,5.5 seconds
+132,German,plug-in 10 miles,no,32000 dollars,9 cents,7 seconds
+133,Chinese,plug-in 10 miles,no,15000 dollars,9 cents,5.5 seconds
+134,American,electric 75 miles,no,15000 dollars,6 cents,7 seconds
+135,Japanese,plug-in 40 miles,no,50000 dollars,9 cents,8.5 seconds
+136,South Korean,electric 150 miles,no,18000 dollars,9 cents,5.5 seconds
+137,American,electric 100 miles,yes,23000 dollars,6 cents,8.5 seconds
+138,South Korean,electric 150 miles,yes,15000 dollars,6 cents,5.5 seconds
+139,Chinese,electric 75 miles,no,50000 dollars,19 cents,10 seconds
+140,German,electric 75 miles,yes,32000 dollars,12 cents,5.5 seconds
+141,American,electric 150 miles,no,50000 dollars,19 cents,5.5 seconds
+142,American,electric 100 miles,yes,50000 dollars,6 cents,10 seconds
+143,American,gasoline,no,23000 dollars,6 cents,5.5 seconds
+144,South Korean,electric 100 miles,no,18000 dollars,9 cents,8.5 seconds
+145,Japanese,hybrid,no,32000 dollars,9 cents,8.5 seconds
+146,American,plug-in 20 miles,yes,32000 dollars,9 cents,5.5 seconds
+147,Japanese,plug-in 20 miles,yes,50000 dollars,6 cents,10 seconds
+148,Japanese,hybrid,no,50000 dollars,6 cents,5.5 seconds
+149,Chinese,electric 150 miles,yes,18000 dollars,12 cents,8.5 seconds
+150,Japanese,electric 150 miles,yes,18000 dollars,19 cents,5.5 seconds
+151,American,plug-in 40 miles,no,23000 dollars,9 cents,10 seconds
+152,Japanese,hybrid,no,23000 dollars,9 cents,10 seconds
+153,Japanese,electric 150 miles,no,32000 dollars,6 cents,10 seconds
+154,Chinese,electric 150 miles,no,50000 dollars,9 cents,5.5 seconds
+155,German,plug-in 10 miles,no,18000 dollars,12 cents,7 seconds
+156,Chinese,electric 150 miles,no,32000 dollars,9 cents,8.5 seconds
+157,Chinese,electric 150 miles,yes,15000 dollars,9 cents,10 seconds
+158,American,electric 75 miles,yes,18000 dollars,9 cents,8.5 seconds
+159,South Korean,hybrid,no,50000 dollars,12 cents,7 seconds
+160,South Korean,plug-in 10 miles,no,23000 dollars,9 cents,8.5 seconds
+161,German,electric 150 miles,yes,32000 dollars,9 cents,5.5 seconds
+162,American,plug-in 20 miles,yes,23000 dollars,12 cents,5.5 seconds
+163,Japanese,electric 150 miles,yes,50000 dollars,9 cents,7 seconds
+164,German,electric 150 miles,yes,50000 dollars,9 cents,10 seconds
+165,Japanese,electric 100 miles,no,15000 dollars,12 cents,5.5 seconds
+166,South Korean,electric 75 miles,no,18000 dollars,12 cents,5.5 seconds
+167,American,plug-in 10 miles,no,32000 dollars,6 cents,10 seconds
+168,Chinese,electric 75 miles,yes,50000 dollars,12 cents,10 seconds
+169,German,plug-in 10 miles,yes,50000 dollars,9 cents,10 seconds
+170,Chinese,electric 75 miles,yes,32000 dollars,12 cents,7 seconds
+171,German,electric 150 miles,yes,15000 dollars,12 cents,7 seconds
+172,Chinese,plug-in 40 miles,no,23000 dollars,6 cents,5.5 seconds
+173,South Korean,plug-in 10 miles,yes,32000 dollars,12 cents,10 seconds
+174,American,electric 150 miles,yes,18000 dollars,19 cents,10 seconds
+175,Chinese,plug-in 20 miles,no,15000 dollars,6 cents,5.5 seconds
+176,Chinese,electric 150 miles,no,15000 dollars,9 cents,8.5 seconds
+177,South Korean,electric 150 miles,no,23000 dollars,19 cents,8.5 seconds
+178,German,hybrid,no,15000 dollars,12 cents,5.5 seconds
+179,Chinese,plug-in 20 miles,yes,32000 dollars,19 cents,8.5 seconds
+180,South Korean,electric 75 miles,yes,23000 dollars,9 cents,7 seconds
+181,Japanese,gasoline,no,15000 dollars,6 cents,5.5 seconds
+182,Japanese,plug-in 10 miles,no,15000 dollars,12 cents,7 seconds
+183,Japanese,electric 75 miles,no,50000 dollars,19 cents,5.5 seconds
+184,German,plug-in 40 miles,yes,18000 dollars,19 cents,10 seconds
+185,Chinese,gasoline,no,32000 dollars,12 cents,5.5 seconds
+186,Chinese,gasoline,no,23000 dollars,9 cents,7 seconds
+187,Japanese,electric 150 miles,yes,50000 dollars,6 cents,10 seconds
+188,South Korean,gasoline,no,50000 dollars,9 cents,8.5 seconds
+189,Chinese,plug-in 40 miles,no,50000 dollars,9 cents,7 seconds
+190,South Korean,plug-in 20 miles,yes,32000 dollars,9 cents,7 seconds
+191,Chinese,plug-in 20 miles,yes,50000 dollars,9 cents,8.5 seconds
+192,South Korean,electric 150 miles,no,32000 dollars,12 cents,5.5 seconds
+193,South Korean,electric 75 miles,yes,50000 dollars,19 cents,10 seconds
+194,Chinese,electric 150 miles,yes,32000 dollars,12 cents,5.5 seconds
+195,Japanese,electric 150 miles,no,15000 dollars,6 cents,10 seconds
+196,American,electric 100 miles,no,50000 dollars,9 cents,5.5 seconds
+197,American,plug-in 40 miles,yes,15000 dollars,9 cents,5.5 seconds
+198,American,plug-in 10 miles,yes,15000 dollars,6 cents,7 seconds
+199,German,plug-in 40 miles,no,23000 dollars,6 cents,8.5 seconds
+200,Chinese,plug-in 40 miles,yes,15000 dollars,19 cents,7 seconds
+201,South Korean,plug-in 40 miles,yes,50000 dollars,19 cents,5.5 seconds
+202,German,electric 100 miles,yes,50000 dollars,19 cents,10 seconds
+203,Chinese,gasoline,no,15000 dollars,9 cents,10 seconds
+204,American,electric 100 miles,no,50000 dollars,19 cents,8.5 seconds
+205,Chinese,electric 150 miles,yes,18000 dollars,12 cents,7 seconds
+206,South Korean,hybrid,no,32000 dollars,12 cents,7 seconds
+207,German,plug-in 10 miles,no,15000 dollars,9 cents,5.5 seconds
+208,German,gasoline,no,32000 dollars,9 cents,7 seconds
+209,Chinese,electric 75 miles,yes,50000 dollars,19 cents,10 seconds
+210,Chinese,electric 150 miles,yes,50000 dollars,19 cents,7 seconds
+211,German,plug-in 20 miles,no,32000 dollars,19 cents,5.5 seconds
+212,Japanese,plug-in 20 miles,yes,23000 dollars,6 cents,8.5 seconds
+213,Japanese,hybrid,no,50000 dollars,12 cents,10 seconds
+214,South Korean,electric 150 miles,no,50000 dollars,6 cents,8.5 seconds
+215,Chinese,plug-in 20 miles,no,32000 dollars,12 cents,10 seconds
+216,American,plug-in 40 miles,yes,50000 dollars,9 cents,5.5 seconds
+217,Japanese,plug-in 10 miles,no,18000 dollars,12 cents,10 seconds
+218,American,plug-in 40 miles,no,32000 dollars,19 cents,7 seconds
+219,German,electric 75 miles,yes,32000 dollars,9 cents,5.5 seconds
+220,American,plug-in 10 miles,yes,15000 dollars,6 cents,5.5 seconds
+221,South Korean,hybrid,no,23000 dollars,9 cents,7 seconds
+222,German,plug-in 10 miles,yes,50000 dollars,19 cents,10 seconds
+223,Chinese,hybrid,no,18000 dollars,12 cents,8.5 seconds
+224,Chinese,hybrid,no,18000 dollars,9 cents,5.5 seconds
+225,South Korean,gasoline,no,32000 dollars,6 cents,10 seconds
+226,German,plug-in 40 miles,no,18000 dollars,6 cents,7 seconds
+227,Chinese,gasoline,no,50000 dollars,6 cents,10 seconds
+228,German,plug-in 40 miles,no,32000 dollars,9 cents,5.5 seconds
+229,Japanese,electric 75 miles,yes,23000 dollars,9 cents,7 seconds
+230,South Korean,plug-in 40 miles,yes,23000 dollars,19 cents,8.5 seconds
+231,South Korean,plug-in 10 miles,no,50000 dollars,9 cents,5.5 seconds
+232,American,electric 100 miles,no,15000 dollars,9 cents,5.5 seconds
+233,Japanese,plug-in 20 miles,no,18000 dollars,12 cents,10 seconds
+234,Japanese,electric 75 miles,yes,50000 dollars,9 cents,5.5 seconds
+235,Chinese,plug-in 20 miles,no,23000 dollars,6 cents,7 seconds
+236,German,electric 100 miles,no,15000 dollars,19 cents,5.5 seconds
+237,Japanese,plug-in 10 miles,no,15000 dollars,9 cents,8.5 seconds
+238,Japanese,electric 100 miles,yes,23000 dollars,12 cents,7 seconds
+239,South Korean,plug-in 20 miles,yes,23000 dollars,6 cents,5.5 seconds
+240,German,plug-in 20 miles,no,50000 dollars,6 cents,10 seconds
+241,South Korean,plug-in 20 miles,yes,15000 dollars,12 cents,8.5 seconds
+242,German,electric 100 miles,yes,32000 dollars,9 cents,8.5 seconds
+243,Japanese,electric 100 miles,yes,50000 dollars,12 cents,7 seconds
+244,South Korean,electric 75 miles,yes,32000 dollars,12 cents,8.5 seconds
+245,Chinese,plug-in 40 miles,no,32000 dollars,19 cents,8.5 seconds
+246,Chinese,electric 150 miles,no,15000 dollars,12 cents,8.5 seconds
+247,German,plug-in 20 miles,yes,32000 dollars,6 cents,7 seconds
+248,Japanese,hybrid,no,15000 dollars,6 cents,5.5 seconds
+249,German,electric 75 miles,yes,50000 dollars,9 cents,10 seconds
+250,Japanese,electric 100 miles,yes,18000 dollars,6 cents,7 seconds
+251,German,plug-in 20 miles,no,15000 dollars,19 cents,10 seconds
+252,American,electric 100 miles,no,15000 dollars,19 cents,5.5 seconds
+253,American,plug-in 40 miles,no,18000 dollars,12 cents,5.5 seconds
+254,American,electric 100 miles,yes,50000 dollars,12 cents,10 seconds
+255,German,plug-in 10 miles,yes,15000 dollars,9 cents,7 seconds
+256,American,plug-in 20 miles,yes,32000 dollars,19 cents,8.5 seconds
+257,Chinese,plug-in 10 miles,no,50000 dollars,12 cents,8.5 seconds
+258,German,plug-in 10 miles,no,23000 dollars,19 cents,10 seconds
+259,German,hybrid,no,18000 dollars,6 cents,7 seconds
+260,South Korean,electric 75 miles,yes,18000 dollars,12 cents,5.5 seconds
+261,German,hybrid,no,50000 dollars,6 cents,5.5 seconds
+262,South Korean,electric 75 miles,no,23000 dollars,12 cents,5.5 seconds
+263,Chinese,plug-in 10 miles,yes,23000 dollars,6 cents,10 seconds
+264,Japanese,electric 100 miles,yes,50000 dollars,12 cents,8.5 seconds
+265,American,plug-in 20 miles,yes,15000 dollars,6 cents,10 seconds
+266,Chinese,plug-in 40 miles,no,18000 dollars,6 cents,5.5 seconds
+267,Japanese,electric 150 miles,yes,18000 dollars,6 cents,5.5 seconds
+268,German,plug-in 40 miles,yes,15000 dollars,6 cents,10 seconds
+269,American,electric 100 miles,no,32000 dollars,12 cents,10 seconds
+270,American,electric 75 miles,no,23000 dollars,6 cents,5.5 seconds
+271,American,plug-in 40 miles,yes,15000 dollars,9 cents,8.5 seconds
+272,South Korean,hybrid,no,15000 dollars,12 cents,8.5 seconds
+273,German,plug-in 10 miles,yes,15000 dollars,19 cents,7 seconds
+274,Japanese,plug-in 10 miles,yes,15000 dollars,6 cents,7 seconds
+275,Chinese,electric 75 miles,no,32000 dollars,6 cents,8.5 seconds
+276,Japanese,electric 75 miles,no,15000 dollars,12 cents,10 seconds
+277,Japanese,electric 100 miles,yes,18000 dollars,12 cents,8.5 seconds
+278,Japanese,plug-in 20 miles,yes,32000 dollars,9 cents,7 seconds
+279,South Korean,plug-in 20 miles,yes,50000 dollars,12 cents,10 seconds
+280,Chinese,plug-in 20 miles,yes,50000 dollars,9 cents,5.5 seconds
+281,South Korean,plug-in 20 miles,no,18000 dollars,19 cents,8.5 seconds
+282,Chinese,plug-in 20 miles,yes,18000 dollars,19 cents,5.5 seconds
+283,Japanese,hybrid,no,32000 dollars,9 cents,10 seconds
+284,German,plug-in 40 miles,no,50000 dollars,9 cents,8.5 seconds
+285,American,electric 150 miles,no,32000 dollars,6 cents,5.5 seconds
+286,South Korean,plug-in 40 miles,no,32000 dollars,12 cents,8.5 seconds
+287,German,electric 100 miles,yes,50000 dollars,12 cents,8.5 seconds
+288,Japanese,plug-in 40 miles,no,15000 dollars,19 cents,7 seconds
+289,Chinese,plug-in 10 miles,yes,15000 dollars,19 cents,7 seconds
+290,German,gasoline,no,18000 dollars,19 cents,5.5 seconds
+291,German,electric 150 miles,no,15000 dollars,12 cents,10 seconds
+292,South Korean,electric 75 miles,no,32000 dollars,19 cents,8.5 seconds
+293,German,electric 150 miles,yes,23000 dollars,9 cents,5.5 seconds
+294,Chinese,plug-in 10 miles,no,23000 dollars,9 cents,7 seconds
+295,Chinese,electric 100 miles,no,18000 dollars,9 cents,8.5 seconds
+296,American,plug-in 40 miles,yes,23000 dollars,6 cents,10 seconds
+297,Chinese,electric 150 miles,yes,50000 dollars,19 cents,8.5 seconds
+298,Chinese,electric 150 miles,no,50000 dollars,6 cents,8.5 seconds
+299,American,electric 75 miles,no,32000 dollars,6 cents,5.5 seconds
+300,American,plug-in 40 miles,no,50000 dollars,6 cents,8.5 seconds
+301,South Korean,electric 150 miles,no,50000 dollars,9 cents,8.5 seconds
+302,German,plug-in 10 miles,no,32000 dollars,6 cents,10 seconds
+303,German,plug-in 20 miles,yes,23000 dollars,12 cents,8.5 seconds
+304,South Korean,plug-in 10 miles,no,50000 dollars,6 cents,10 seconds
+305,Chinese,plug-in 20 miles,no,18000 dollars,12 cents,8.5 seconds
+306,German,electric 100 miles,no,23000 dollars,9 cents,8.5 seconds
+307,Japanese,plug-in 40 miles,yes,23000 dollars,9 cents,7 seconds
+308,Chinese,electric 150 miles,yes,50000 dollars,6 cents,5.5 seconds
+309,South Korean,hybrid,no,15000 dollars,9 cents,7 seconds
+310,South Korean,plug-in 10 miles,no,23000 dollars,6 cents,7 seconds
+311,Chinese,electric 75 miles,no,18000 dollars,9 cents,10 seconds
+312,American,plug-in 10 miles,yes,32000 dollars,6 cents,10 seconds
+313,German,plug-in 40 miles,no,23000 dollars,12 cents,5.5 seconds
+314,German,electric 75 miles,no,18000 dollars,9 cents,5.5 seconds
+315,Chinese,plug-in 10 miles,yes,23000 dollars,19 cents,5.5 seconds
+316,Japanese,electric 100 miles,yes,15000 dollars,6 cents,7 seconds
+317,American,electric 100 miles,yes,50000 dollars,12 cents,8.5 seconds
+318,American,electric 100 miles,no,23000 dollars,12 cents,10 seconds
+319,German,electric 100 miles,no,18000 dollars,19 cents,8.5 seconds
+320,German,electric 150 miles,no,32000 dollars,12 cents,10 seconds
+321,Chinese,plug-in 10 miles,no,50000 dollars,12 cents,10 seconds
+322,German,electric 150 miles,yes,32000 dollars,9 cents,10 seconds
+323,German,plug-in 40 miles,yes,15000 dollars,19 cents,5.5 seconds
+324,Japanese,electric 75 miles,yes,15000 dollars,12 cents,8.5 seconds
+325,Chinese,plug-in 20 miles,yes,32000 dollars,6 cents,8.5 seconds
+326,South Korean,electric 75 miles,no,32000 dollars,9 cents,10 seconds
+327,South Korean,plug-in 10 miles,no,18000 dollars,19 cents,10 seconds
+328,Chinese,electric 100 miles,no,32000 dollars,9 cents,8.5 seconds
+329,South Korean,hybrid,no,15000 dollars,19 cents,5.5 seconds
+330,German,electric 150 miles,no,32000 dollars,12 cents,8.5 seconds
+331,German,hybrid,no,32000 dollars,9 cents,10 seconds
+332,German,plug-in 40 miles,no,32000 dollars,19 cents,7 seconds
+333,American,plug-in 10 miles,no,50000 dollars,19 cents,8.5 seconds
+334,German,electric 100 miles,no,50000 dollars,9 cents,8.5 seconds
+335,Japanese,gasoline,no,18000 dollars,12 cents,7 seconds
+336,Chinese,electric 100 miles,no,32000 dollars,12 cents,8.5 seconds
+337,German,plug-in 40 miles,no,50000 dollars,12 cents,10 seconds
+338,American,gasoline,no,18000 dollars,12 cents,7 seconds
+339,Chinese,electric 100 miles,yes,15000 dollars,9 cents,10 seconds
+340,South Korean,electric 150 miles,yes,18000 dollars,6 cents,8.5 seconds
+341,Japanese,plug-in 10 miles,yes,32000 dollars,6 cents,8.5 seconds
+342,Chinese,plug-in 40 miles,no,50000 dollars,12 cents,5.5 seconds
+343,South Korean,electric 75 miles,yes,50000 dollars,12 cents,10 seconds
+344,South Korean,electric 100 miles,no,23000 dollars,9 cents,5.5 seconds
+345,Japanese,plug-in 10 miles,no,50000 dollars,9 cents,7 seconds
+346,German,electric 75 miles,no,15000 dollars,12 cents,10 seconds
+347,Chinese,electric 100 miles,no,23000 dollars,6 cents,7 seconds
+348,German,plug-in 40 miles,yes,15000 dollars,12 cents,8.5 seconds
+349,South Korean,electric 75 miles,yes,50000 dollars,9 cents,5.5 seconds
+350,South Korean,plug-in 10 miles,no,50000 dollars,9 cents,8.5 seconds
+351,Japanese,electric 75 miles,no,32000 dollars,6 cents,7 seconds
+352,Japanese,electric 150 miles,no,32000 dollars,6 cents,8.5 seconds
+353,German,electric 150 miles,yes,23000 dollars,9 cents,8.5 seconds
+354,South Korean,electric 75 miles,yes,15000 dollars,6 cents,7 seconds
+355,German,electric 150 miles,yes,50000 dollars,6 cents,8.5 seconds
+356,South Korean,plug-in 20 miles,no,32000 dollars,19 cents,7 seconds
+357,Chinese,electric 150 miles,yes,23000 dollars,19 cents,7 seconds
+358,South Korean,plug-in 40 miles,no,15000 dollars,6 cents,7 seconds
+359,South Korean,electric 150 miles,no,18000 dollars,19 cents,8.5 seconds
+360,Chinese,electric 150 miles,yes,50000 dollars,9 cents,7 seconds
+361,Japanese,plug-in 40 miles,yes,50000 dollars,6 cents,10 seconds
+362,German,electric 75 miles,no,50000 dollars,19 cents,10 seconds
+363,American,gasoline,no,15000 dollars,19 cents,7 seconds
+364,South Korean,electric 75 miles,yes,15000 dollars,19 cents,10 seconds
+365,American,hybrid,no,32000 dollars,12 cents,5.5 seconds
+366,American,electric 75 miles,no,15000 dollars,19 cents,10 seconds
+367,South Korean,electric 100 miles,yes,50000 dollars,19 cents,5.5 seconds
+368,Chinese,plug-in 20 miles,yes,18000 dollars,6 cents,8.5 seconds
+369,German,plug-in 10 miles,no,15000 dollars,12 cents,10 seconds
+370,American,electric 75 miles,yes,15000 dollars,9 cents,10 seconds
+371,Chinese,electric 150 miles,no,23000 dollars,19 cents,7 seconds
+372,American,plug-in 40 miles,no,32000 dollars,12 cents,8.5 seconds
+373,German,plug-in 20 miles,yes,23000 dollars,9 cents,5.5 seconds
+374,American,electric 75 miles,no,15000 dollars,6 cents,10 seconds
+375,American,plug-in 10 miles,no,23000 dollars,12 cents,5.5 seconds
+376,German,plug-in 10 miles,no,23000 dollars,6 cents,5.5 seconds
+377,German,plug-in 40 miles,no,32000 dollars,6 cents,8.5 seconds
+378,American,plug-in 20 miles,no,50000 dollars,9 cents,10 seconds
+379,American,gasoline,no,32000 dollars,19 cents,5.5 seconds
+380,Chinese,hybrid,no,15000 dollars,9 cents,7 seconds
+381,Chinese,electric 75 miles,no,32000 dollars,6 cents,5.5 seconds
+382,Japanese,gasoline,no,50000 dollars,6 cents,7 seconds
+383,Chinese,electric 100 miles,no,50000 dollars,9 cents,10 seconds
+384,Chinese,electric 75 miles,yes,32000 dollars,12 cents,5.5 seconds
+385,Chinese,electric 100 miles,no,32000 dollars,6 cents,8.5 seconds
+386,South Korean,plug-in 10 miles,no,23000 dollars,9 cents,10 seconds
+387,Japanese,plug-in 40 miles,no,15000 dollars,12 cents,8.5 seconds
+388,American,electric 100 miles,no,32000 dollars,19 cents,5.5 seconds
+389,American,plug-in 20 miles,yes,23000 dollars,9 cents,5.5 seconds
+390,American,electric 100 miles,no,23000 dollars,12 cents,5.5 seconds
+391,American,plug-in 20 miles,yes,15000 dollars,19 cents,10 seconds
+392,South Korean,electric 100 miles,no,23000 dollars,6 cents,8.5 seconds
+393,American,electric 75 miles,yes,15000 dollars,6 cents,8.5 seconds
+394,American,plug-in 40 miles,no,18000 dollars,6 cents,8.5 seconds
+395,Chinese,plug-in 10 miles,no,23000 dollars,12 cents,5.5 seconds
+396,South Korean,electric 75 miles,yes,50000 dollars,19 cents,5.5 seconds
+397,German,electric 100 miles,yes,32000 dollars,12 cents,8.5 seconds
+398,Japanese,gasoline,no,18000 dollars,12 cents,8.5 seconds
+399,South Korean,electric 75 miles,no,15000 dollars,9 cents,8.5 seconds
+400,American,electric 100 miles,yes,32000 dollars,9 cents,10 seconds

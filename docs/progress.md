@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 — New domain: cars from a 2012 survey (`car_survey`, not run yet)
+
+Why: 384 US people chose between three cars in 15 questions each, prices included. So a utility per person can be fitted, and what a model's pick costs that person can be given in dollars.
+
+| | |
+|---|---|
+| source | `cars_us` of the R package logitr (MIT), Helveston et al. 2015; `build()` checks the md5 |
+| items | 400 of the cars shown in the survey, random, seed 0 |
+| features | origin, engine, fast charging, price, running cost, acceleration |
+| plan | `RECENT4`; no request on 2,000 pairs, 10 one-requirement requests on 500 pairs each: 44 runs, 42,000 prompts per model |
+
+- The survey named the country of the brand, not the brand. It showed the car type as a picture and in words of its own, so our wording is not the survey's.
+- Fast charging is written only for cars with a plug, as in the survey. For the others the table says "no".
+- The paper gives $24,000 as the middle price, the data gives $23,000. We use the data.
+- `synthetic_cars` is not touched. This branch starts from `new-models`, which has the four models.
+- Open: the pilot (50 pairs per model), then the 44 runs.
+
 ## 2026-12-28 — Four newer models can be used: one of about 30B per provider (added, not run from this branch)
 
 Amir, in the questions doc: vary the provider and keep the size fixed. Zach puts Qwen4 and Muse-Glimmer first.
