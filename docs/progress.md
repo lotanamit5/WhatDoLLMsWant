@@ -39,7 +39,8 @@ Zach chose homes by party size and budget in place of the 400 balanced homes. `a
   In the finished runs themselves, 500 random pairs of the 2,000 give weights that correlate 0.99 with those of the full run.
 - **The 600 pairs are part of the design** (`pairs()`): every home is in exactly three. A uniform sample this small leaves out about 40 homes, and then the report stops.
 - **One seed or more:** two random draws of 400 homes give weights that correlate about 0.96. A second seed mostly tests the rare levels.
-- **Limits of 600 pairs:** enough for one weight per level. The free score per home rests on three pairs, so it is noisy. Few pairs have two homes that both meet a rare request (a pool for solo: 29 homes, 83 pairs with one match, 2 with both). The simulated homes assume that the price effect is linear in log price.
+- **Limits of 600 pairs:** enough for one weight per level. The free score per home rests on three pairs, so it is noisy. Few pairs have two homes that both meet a rare request (a pool for solo: 29 homes, 83 pairs with one match, 2 with both; a guesthouse for family: 34 homes, 94 and 4). The simulated homes assume that the price effect is linear in log price.
+- **"Guest suite" counts as a guesthouse**, and the line shows its own name: 67 of the 167 solo, 59 of the 158 couple and 9 of the 34 family guesthouses. Report that request for the two names separately (`type_shown` in `items.csv`).
 - **Checked without a model:** all 33 contracts pass the gate with made-up answers, and `FeatureBT` gives the known weights back (r = 1.00, largest error 0.006). The report is made for all three sets. The prompts of `airbnb_la` are unchanged, and `area_rugs` still passes 104 of 104.
 
 ## 2026-12-28 — `airbnb_la` after the review: a price range, one contract less, the 400 homes chosen again

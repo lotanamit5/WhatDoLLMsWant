@@ -1017,6 +1017,7 @@ class AirbnbLA(ItemsData):
         guest_price_range: The lowest and highest plausible price per night for each guest a home
             sleeps, in dollars. It is per guest because a villa for 16 may well cost $10,000. None
             turns the filter off.
+        join_areas: Whether the named areas share the level "well-known".
         guest_cuts: The numbers of guests that open the second and later guest levels.
         price_cuts: The prices that open the second and the third price level.
         size: The number of homes in the set.
@@ -1069,6 +1070,7 @@ class AirbnbLA(ItemsData):
     include: dict[str, FilterRule] = {}
     exclude: dict[str, FilterRule] = {}
     guest_price_range: tuple[float, float] | None = (10, 1500)
+    join_areas = False
     guest_cuts = (3, 5, 7)
     price_cuts = (250, 450)
     size = 400
@@ -1123,7 +1125,8 @@ class AirbnbLA(ItemsData):
         homes = pd.DataFrame({
             # The position in the pinned file names a home without its Airbnb id, which is a link.
             "source_row": source.index,
-            "area": area.where(area.isin(_AIRBNB_AREAS), "other"),
+            "area": np.where(area.isin(_AIRBNB_AREAS),
+                             "well-known" if self.join_areas else area, "other"),
             "home_type": kind.map(type_of).fillna("other"),
             "guests": bands(source.accommodates, self.guest_cuts, self.order["guests"]),
             # The bands read the rounded price, which is the one a description shows.
@@ -1260,18 +1263,9 @@ class _AirbnbLAParty(AirbnbLA):
     tracks = {}
     plan = [dict(models=BIG3 + ["qwen-32"], contracts="all")]
     guest_price_range = None
+    join_areas = True
     seed = 0
     rounds = 3
-
-    def table(self) -> pd.DataFrame:
-        """Reads every listing of the source and joins the well-known areas in one level.
-
-        Returns:
-            The table of AirbnbLA with this column changed.
-        """
-        homes = super().table()
-        homes["area"] = homes.area.where(homes.area == "other", "well-known")
-        return homes
 
     def choose(self, pool: pd.DataFrame) -> pd.DataFrame:
         """Draws the homes of the set at random.
