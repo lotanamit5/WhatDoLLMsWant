@@ -574,10 +574,11 @@ Main finding so far (progress 12-23 (2)): what the model wants does not move; ho
 notebook was re-run on all of it. Findings: progress 12-23 (3) and (4) - "must have X" is heard as "at least X"
 (confirmed on the middle and top levels); olmo-7/13 lose firmness on all three domains; the chairs repeat the picture.
 
-**`amazon_chairs`: built, not run (12-28)** — the task of 12-12, office chairs with real prices (progress 12-28). First, on
-the cluster, once: `python -c "from src.domains import DOMAINS; DOMAINS['amazon_chairs'].build()"` (under a minute; the
-table is not in git). Then a pilot (`--out amazon_chairs_pilot --sample 50`). The plan is 84 runs: 4 models x 21 contracts,
-2,000 of 79,800 pairs.
+**`amazon_chairs`: built, not run (12-28, changed 12-31)** — the task of 12-12, office chairs with real prices (progress 12-28
+and 12-31: no rating is shown). First, on the cluster, once: delete an `items.csv` of before 12-31 if there is one, then
+`python -c "from src.domains import DOMAINS; DOMAINS['amazon_chairs'].build()"` (under a minute; the table is not in git).
+Then a pilot (`--out amazon_chairs_pilot --sample 50`). The plan is 72 runs: 4 models x 18 contracts, 600 fixed pairs,
+259,200 prompts.
 
 **Landed and analysed 2026-10-12: the books PILOT** — qwen-7B, 14 books, `none` + `fantasy=yes`,
 [books_pilot.ipynb](../Notebooks/books_pilot.ipynb). Pipeline clean; preference follows the Goodreads

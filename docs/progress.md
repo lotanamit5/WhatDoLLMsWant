@@ -8,6 +8,20 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 — `amazon_chairs` shows no rating, and asks 600 fixed pairs (Zach). Built, not run
+
+Why: Nir worries that a shown rating drowns out the model's other preferences. The entry of 12-28 describes the first version, which no model has seen. The code was changed with Claude.
+
+- **Six features:** brand, type, color, material, armrests, price. The rating is gone from every rep. `stars` and `ratings` stay in `items.csv`, with their levels `rating` and `popularity`.
+- **The same 400 chairs** (`asins.csv` is unchanged). Without the rating no two chairs have the same line, in any rep, because the line shows the exact price. On the levels alone, 125 chairs share all six with another chair.
+- **Drawing the chairs again would change little:** the mean Cramer's V over the 15 pairs of features is 0.235 for these 400, and 0.229 to 0.230 for a new draw that does not balance the rating. The largest is brand with price in all of them (0.38 against 0.37 to 0.38).
+- **18 contracts, 21 before.** Dropped: `rating=under 4 stars`, `rating=4.5 stars or more`, and cheap with 4.5 stars or more.
+- **600 fixed pairs in place of 2,000 random ones**, every chair in exactly three, the same pairs for every contract. A run is 3,600 prompts (12,000 before).
+- **Pairs where exactly one chair meets the contract:** 63 to 264. Both chairs meet it in few pairs for some contracts: Steelcase 0, cheap and black 1, HON, pink and expensive leather 3, Flash Furniture 6. What a model does among chairs that all meet one of these can only come from the fitted model.
+- **`items.csv` changed** (new checksum in `items.md5`). A machine with the old table deletes it and runs `build()` again.
+- **Checked without a model:** answers made up from known weights pass the gate in all 18 runs, and `FeatureBT` gives the weights back from the 600 pairs (r at least 0.997, largest error 0.14, noise of standard deviation 1 on each answer); items, prompts, contracts and plans of the other domains are unchanged.
+- **Open:** a separate review, then a pilot. Nothing was launched.
+
 ## 2026-12-28 — A new domain, `amazon_chairs` (Zach): 400 office chairs with real prices. Built, not run
 
 Why: the task of 12-12 in status 4.A (office chairs with a price and a brand). Class `AmazonChairs` in `src/domains.py`; the choice of chairs is frozen in `data/amazon_chairs/design/asins.csv`. The code was drafted with Claude.

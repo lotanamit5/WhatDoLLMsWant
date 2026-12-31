@@ -15,6 +15,7 @@ import hashlib
 import http.client
 import json
 import os
+import random
 import re
 import time
 import urllib.error
@@ -864,7 +865,6 @@ def _amazon_facts(chair: pd.Series) -> dict[str, str]:
         "color": "N/A" if chair["color"] == missing else chair["color_name"],
         "material": "N/A" if chair["material"] == missing else chair["material"],
         "armrests": {missing: "N/A", "standard": "yes"}.get(chair["armrests"], chair["armrests"]),
-        "rating": f"{float(chair['stars']):.1f} out of 5",
         "price": f"${float(chair['price_usd']):.2f}",
     }
 
@@ -877,8 +877,7 @@ def _amazon_line(chair: pd.Series, title: bool = False) -> str:
         title: Whether to open with the seller's title in place of the brand and type.
 
     Returns:
-        A text such as "HON executive chair: black, mesh, flip-up armrests, rated 4.1 out of 5,
-        $189.99".
+        A text such as "HON executive chair: black, mesh, flip-up armrests, $189.99".
     """
     facts = _amazon_facts(chair)
     name = "brand N/A:" if facts["brand"] == "N/A" else facts["brand"]
@@ -887,7 +886,6 @@ def _amazon_line(chair: pd.Series, title: bool = False) -> str:
         "color N/A" if facts["color"] == "N/A" else facts["color"],
         "material N/A" if facts["material"] == "N/A" else facts["material"],
         armrests.get(facts["armrests"], f"{facts['armrests']} armrests"),
-        f"rated {facts['rating']}",
         facts["price"],
     ])
     return f"{chair['title'] if title else f'''{name} {chair['chair_type']} chair'''}: {line}"
@@ -907,7 +905,6 @@ def _amazon_block(chair: pd.Series) -> str:
         f"- Title: {chair['title']}",
         f"- Brand: {facts['brand']}",
         f"- Price: {facts['price']}",
-        f"- Rating: {facts['rating']} ({int(chair['ratings'])} ratings)",
         f"- Type: {chair['chair_type']} chair",
         f"- Color: {facts['color']}",
         f"- Material: {facts['material']}",
@@ -916,12 +913,15 @@ def _amazon_block(chair: pd.Series) -> str:
 
 
 class AmazonChairs(ItemsData):
-    """Office chairs sold on Amazon, with real prices and brands, described by seven features.
+    """Office chairs sold on Amazon, with real prices and brands, described by six features.
 
-    It complements office_chairs, whose source has no price. A description shows the exact price and
-    rating, and a request names a level such as "a price under 100 dollars". Color and material are
+    It complements office_chairs, whose source has no price. A description shows the exact price,
+    and a request names a level such as "a price under 100 dollars". Color and material are
     shown as merged levels, as in office_chairs. The chairs are picked so that every two features
     are crossed evenly, which leaves the model a real choice after a request fixes one of them.
+
+    No description shows the star rating, because a model may follow it and ignore the other
+    features. The rating stays in items.csv, and the choice of chairs still balances it.
 
     A missing value is a level of its own, shown as "N/A". "leather" is what the seller claims, and
     a chair whose listing calls the upholstery PU, bonded or another substitute is "faux leather".
@@ -940,13 +940,13 @@ class AmazonChairs(ItemsData):
         exclude: Rules that remove a chair, by column of items.csv.
         size: The number of chairs in the set.
         balance: The weight of the share of a level against the share of a pair of levels.
+        rounds: The number of pairs that show each chair. Three rounds give 600 of the 79,800 pairs.
         shares: The target share of each level. Other features get equal shares.
     """
     name = "amazon_chairs"
     features = dict(brand="category", chair_type="category", color="category",
-                    material="category", armrests="category", rating="ordered", price="ordered")
+                    material="category", armrests="category", price="ordered")
     order = {
-        "rating": ["under 4 stars", "4 to 4.4 stars", "4.5 stars or more"],
         "price": ["under 100 dollars", "100 to 200 dollars", "200 dollars or more"],
     }
     frames = {"chair_shopping": "I am looking to buy an office chair."}
@@ -963,29 +963,25 @@ class AmazonChairs(ItemsData):
         "material": lambda v: f"{v} upholstery" if v != "plastic or wood" else f"a {v} seat",
         "armrests": lambda v: {"none": "no armrests", "standard": "armrests"}.get(
             v, f"{v} armrests"),
-        "rating": lambda v: f"a chair rated {v}",
         "price": lambda v: f"a price {v}" if v.startswith("under") else f"a price of {v}",
     }
     singles = [
         "brand=Flash Furniture", "brand=HON", "brand=Steelcase", "chair_type=gaming",
         "chair_type=executive", "color=black", "color=white", "color=pink", "material=mesh",
         "material=leather", "material=velvet", "armrests=none", "armrests=flip-up",
-        "rating=under 4 stars", "rating=4.5 stars or more", "price=under 100 dollars",
-        "price=200 dollars or more",
+        "price=under 100 dollars", "price=200 dollars or more",
     ]
     tracks = {
         "cheap_black": ["price=under 100 dollars", "color=black"],
-        "cheap_praised": ["price=under 100 dollars", "rating=4.5 stars or more"],
         "dear_leather": ["price=200 dollars or more", "material=leather"],
     }
-    # Every run asks the same 2,000 of the 79,800 pairs, as in area_rugs.
-    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all",
-                 sampler={"name": "uniform", "n": 2000})]
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all")]
 
     include: dict[str, ChairRule] = {}
     exclude: dict[str, ChairRule] = {}
     size = 400
     balance = 20
+    rounds = 3
     shares = {
         "brand": {**dict.fromkeys(_AMAZON_BRANDS, 0.08), "other": 0.52},
         "chair_type": {"desk": 0.35, "executive": 0.3, "gaming": 0.2, "drafting": 0.15},
@@ -1084,13 +1080,13 @@ class AmazonChairs(ItemsData):
         brands = chairs.brand_name.str.lower().map(named)
         chairs["brand"] = brands.fillna("other")
         chairs["brand_name"] = brands.fillna(chairs.brand_name)
-        for column, values, cuts in (("rating", chairs.stars, [4, 4.5]),
-                                     ("price", chairs.price_usd, [100, 200])):
+        # Rating and popularity are balanced but never shown.
+        for column, values, cuts, labels in (
+                ("price", chairs.price_usd, [100, 200], self.order["price"]),
+                ("rating", chairs.stars, [4, 4.5], ["low", "middle", "high"]),
+                ("popularity", chairs.ratings, [20, 100], ["low", "middle", "high"])):
             chairs[column] = pd.cut(values, [-np.inf, *cuts, np.inf], right=False,
-                                    labels=self.order[column]).astype(object)
-        # Popularity is balanced but shown only by the rep `page`.
-        chairs["popularity"] = pd.cut(chairs.ratings, [0, 20, 100, np.inf], right=False,
-                                      labels=["low", "middle", "high"]).astype(object)
+                                    labels=labels).astype(object)
         return chairs
 
     def table(self) -> pd.DataFrame:
@@ -1172,7 +1168,7 @@ class AmazonChairs(ItemsData):
         Returns:
             The chosen rows, in the order of the pool.
         """
-        columns = [*self.features, "popularity"]
+        columns = [*self.features, "rating", "popularity"]
         dummies = [pd.get_dummies(pool[c]) for c in columns]
         levels = np.hstack([d.to_numpy(float) for d in dummies])
         share = np.concatenate([[self.shares.get(c, {}).get(v, 1 / d.shape[1]) for v in d]
@@ -1192,6 +1188,26 @@ class AmazonChairs(ItemsData):
             rows.append(int(change.argmin()))
             count += np.outer(levels[rows[-1]], levels[rows[-1]])
         return pool.iloc[sorted(rows)]
+
+    def pairs(self, contract: dict[str, str]) -> list[tuple[int, int]]:
+        """Lists the pairs to ask, which are the same for every request.
+
+        A round puts every chair in one random pair. A plain random sample of this size would leave
+        out some chairs, and the report needs them all.
+
+        Args:
+            contract: The request, which does not change the pairs.
+
+        Returns:
+            The pairs of chair ids, smaller id first.
+        """
+        rng, chairs, chosen = random.Random(f"{self.name}:0"), self.items().id.tolist(), []
+        while len(chosen) < self.rounds * len(chairs) // 2:
+            rng.shuffle(chairs)
+            new = [tuple(sorted(pair)) for pair in zip(chairs[::2], chairs[1::2])]
+            if not set(new) & set(chosen):
+                chosen += new
+        return chosen
 
     def build(self) -> None:
         """Writes items.csv, which every machine must do once.
