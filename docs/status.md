@@ -89,6 +89,9 @@ more" is not established** (5 of the 9 requests against the taste have only 2–
   (.59 → .78); name, wording, screen rounding: nothing. BT-lin on what each step shows: Apple first in
   every step (progress 12-09). Open: the same ladder on gemma-27 / olmo-32 (not decided).
 
+**Newer models (12-28):** `qwen4-35`, `muse-30`, `gemma4-31`, `olmo3-32` (`RECENT4`) are in `src/agent.py`, in the plan of `amazon_chairs` only (progress 12-28).
+Open: a separate env for the first two, a GPU pilot of each, and which domains they run on.
+
 (The older working mode, from 2026-08-11: two tracks — runs queued by hand, and analysis of the data we have, section 4B.)
 
 **Lost in the notation?** [Notebooks/explainer_metrics.ipynb](../Notebooks/explainer_metrics.ipynb)
@@ -577,8 +580,8 @@ notebook was re-run on all of it. Findings: progress 12-23 (3) and (4) - "must h
 **`amazon_chairs`: built, not run (12-28, changed 12-31)** — the task of 12-12, office chairs with real prices (progress 12-28
 and 12-31: no rating is shown). First, on the cluster, once: delete an `items.csv` of before 12-31 if there is one, then
 `python -c "from src.domains import DOMAINS; DOMAINS['amazon_chairs'].build()"` (under a minute; the table is not in git).
-Then a pilot (`--out amazon_chairs_pilot --sample 50`). The plan is 72 runs: 4 models x 18 contracts, 600 fixed pairs,
-259,200 prompts.
+Then a pilot (`--out amazon_chairs_pilot --sample 50`). The plan is 96 runs: 8 models x 12 of the 18 contracts, 600 fixed pairs,
+345,600 prompts. `launch.py` needs `--models` with the six models that the shared env can load (progress 12-31 (2)).
 
 **Landed and analysed 2026-10-12: the books PILOT** — qwen-7B, 14 books, `none` + `fantasy=yes`,
 [books_pilot.ipynb](../Notebooks/books_pilot.ipynb). Pipeline clean; preference follows the Goodreads

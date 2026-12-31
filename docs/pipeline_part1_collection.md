@@ -128,6 +128,8 @@ Server facts the manager has to know (2026-11-13):
 - Never put model caches in `/dev/shm`: they are deleted when any job of the user ends on the node.
 - Measured on heraclitus: gemma-27 14.8 prompts/s (1 GPU), olmo-32 13.3 (1 GPU), qwen-72 7.0 (2 GPUs). More GPUs
   do not make a job faster. Cache sizes: qwen-72 139 GB, olmo-32 65 GB, gemma-27 55 GB.
+  The newer models (`RECENT4`, 12-28), not measured there: qwen4-35 114 GB, olmo3-32 65, gemma4-31 63, muse-30 60. The manager
+  refuses qwen4-35 and muse-30: the shared env cannot load them (progress 12-28). qwen4-35 also needs 48 GB per GPU, so heraclitus only.
 - **The speed depends on the length of the prompt.** The stock prompts (two blocks of 11 lines) on plotinus, per
   job: qwen-72 0.5 prompts/s (8 GPUs), gemma-27 1.3 (3), olmo-32 1.1 (4), qwen-32 1.2 (4) — a run of 5,940 prompts
   takes 3.3 h for qwen-72 and about 1.4 h for the others. The manager's time estimate uses the heraclitus speeds of
@@ -185,7 +187,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `synthetic_laptops` | 45 | 19 | 195 | 191 (4 are not complete). On 12-01 the nine qwen-0.5 runs with the PMI constant were collected again (`data/synthetic_laptops/`) and the old ones deleted. |
 | `books` | 48 | 5 | 20 | 20 |
 | `office_chairs` (Wayfair WANDS, 6 categorical features; added 12-08, its runs are new ones (12-09); 2,000 of 12,246 pairs, `uniform`) | 157 | 19 | 76 | 76 |
-| `amazon_chairs` (Amazon Reviews 2023, 6 discrete features with brand and price; added 12-28, changed 12-31; 600 of 79,800 pairs, fixed; `items.csv` is not in git: run `build()` once per machine) | 400 | 18 | 72 | 0 |
+| `amazon_chairs` (Amazon Reviews 2023, 6 discrete features with brand and price; added 12-28, changed 12-31; 600 of 79,800 pairs, fixed; `items.csv` is not in git: run `build()` once per machine; the plan has 12 of the 18 contracts and 8 models) | 400 | 18 | 96 | 0 |
 | `area_rugs` (Wayfair WANDS, 5 categorical features; added 12-12; 2,000 of 65,703 pairs, `uniform`; `_wands()` reads WANDS for both) | 363 | 19 | 104 | 104 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |
 

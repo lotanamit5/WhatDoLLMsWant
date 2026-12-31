@@ -8,6 +8,17 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 (2) — `amazon_chairs`: 12 contracts first, on eight models. Built, not run
+
+After a separate review of the entry below, which found nothing to fix in the code.
+
+- **The plan is 12 of the 18 contracts.** These wait: Steelcase, HON, leather at $200 or more, cheap and black, pink, velvet. In at most 9 of the 600 pairs do both chairs meet them (0, 3, 3, 1, 3, 9), and the report leaves out consistency below 10 such pairs. They stay defined, so naming one in the plan later sends only its own runs. Flash Furniture (6 pairs) stays as the only brand contract, so it gets no consistency number either. No contract with two requirements is left in the plan.
+- **Eight models:** the four of before and `RECENT4`. The branch `new-models` is merged into this one for that. 96 runs, 345,600 prompts, 43,200 per model.
+- **Correction of the accuracy below.** The r of at least 0.997 came from made-up answers with little noise and no appeal of a chair beyond its six features. With noise at the level of the finished Airbnb runs the reviewer gets r = 0.97 on average, and a largest error of a level of 0.66 log-odds on average. Small differences between rare levels are not reliable. The score of a single chair rests on three pairs (r = 0.84 with the truth), so do not rank single chairs.
+- **p-values:** the fit treats the six prompts of a pair as independent, so they come out too small. Take uncertainty by resampling pairs. This holds for every domain.
+- **Checked:** the prompts of every domain are the same before and after the merge and the new plan.
+- **Open:** `scripts/launch.py` sends nothing while `qwen4-35` or `muse-30` is among the models (`NOT_IN_ENV`), so name the other six with `--models`. A pilot comes first.
+
 ## 2026-12-31 — `amazon_chairs` shows no rating, and asks 600 fixed pairs (Zach). Built, not run
 
 Why: Nir worries that a shown rating drowns out the model's other preferences. The entry of 12-28 describes the first version, which no model has seen. The code was changed with Claude.
@@ -38,6 +49,29 @@ Why: the task of 12-12 in status 4.A (office chairs with a price and a brand). C
 - **Nothing of the products is in git**, only ids, the place of each line in the source and the checksum of the table (`items.md5`, so a machine with another table stops): the authors give the data no licence. `build()` fetches the 400 lines in under a minute, without the 14 GB.
 - **Checked without a model:** answers made up from known weights give the weights back (r = 0.998, largest error 0.09); the runs of `office_chairs` (148) and `area_rugs` (104) still pass the gate.
 - **Open:** a look at the prompts by Lotan before a pilot. Nothing was launched.
+
+## 2026-12-28 — Four newer models can be used: one of about 30B per provider (added, not run from this branch)
+
+Amir, in the questions doc: vary the provider and keep the size fixed. Zach puts Qwen4 and Muse-Glimmer first.
+
+| name | model | provider | how it answers without thinking | files | transformers |
+|---|---|---|---|---|---|
+| `qwen4-35` | Qwen4-35B-A3B | Alibaba | `reasoning_effort="off"` | 114 GB | 5.26 |
+| `muse-30` | Muse-Glimmer-1.5-30B | Meta | cannot be off: `"low"`, and the prompt goes on to ` to=user<\|message\|>`, after the private reasoning | 60 GB | 5.15 |
+| `gemma4-31` | gemma-4-31B-it | Google | `enable_thinking=False` | 63 GB | 5.5 |
+| `olmo3-32` | Olmo-3.1-32B-Instruct | Ai2 | this version never thinks | 65 GB | 4.57 |
+
+- **The manager refuses `qwen4-35` and `muse-30`** (`NOT_IN_ENV` in `scripts/managers/newton.py`), because the shared env cannot load them: it had transformers 5.8.0 when last written down (11-13). The last column is the version in each
+  model's own files. They need a separate env, because the shared one must not change while jobs run, and `scripts/job.sh` activates the shared one.
+- **Muse writes today's date in its prompt.** It is fixed to 2026-12-28, so that runs of different days get the same prompt.
+- **`qwen4-35` is not the same size as the others.** Its files hold 56.8B parameters: 35B, of which 3B are used per token (mixture of experts), 20B of n-gram embedding and 2B for faster
+  generation. The others hold 30 to 32B. Open: does it count as the 30B model of its provider? One of its layers is 43 GB, so it runs on heraclitus only.
+- **`config.json` has a new field `agent`** for these four: model id, commit on Hugging Face, chat template arguments, prefix. The commit is fixed when loading. Older models: nothing changes.
+- Checked on CPU, with the real tokenizers and tiny random models: after the closed or skipped thinking part comes "Option ", and the scored token is the "1" / "2" after it (as in the older models), in 1,440 prompts of five domains; the scores are the model's
+  own. The 24 older models get the same model ids, and the same chat text and scores in the two tokenizers tried.
+- **Not checked: the real weights through this code.** An earlier copy of it ran `qwen4-35` and `muse-30` on 1,200 laptop prompts on another cluster.
+- No plan names them yet, so nothing new is sent. The four are the list `RECENT4` in `src/domains.py`; on newton use `gemma4-31` and `olmo3-32` until there is an env for the other two.
+- For the pilot, per prompt: the probability that the answer starts with "Option", and P("1") + P("2") after "Option ". For Muse also the probability of ` to=user`. Low = the model would rarely answer this way.
 
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
