@@ -8,6 +8,25 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 — A new domain, `la_restaurants`: built and frozen, nothing run yet
+
+For the crowding experiment (Zach). 400 real restaurants, 100 drawn at random from each of four circles of 5 km (Central Los Angeles, Santa Monica, Sherman Oaks, Lawndale), so that each area is one market.
+
+- **Source:** Google Maps listings of California, collected by UCSD up to September 2021, matched by name and address with LA County's list of September 30, 2026, which gives a range of seats. 14,127 matches, 3,386 after the filters (`design/filters.csv`). The match was made outside this repo.
+- **Features (8):** cuisine, price, rating, reservations, outdoor seating, alcohol, vegetarian options, late-night food. The model sees no name, address, area or seats. An attribute that Google does not list is shown as "no ... listed", because it may only be unknown.
+- **Requests:** none, plus one per feature. Restaurants that meet each, of 400:
+
+| cuisine=Mexican or Latin American | price=cheap | rating=4.5 or more | reservations | outdoor seating | alcohol | vegetarian | late night |
+|---|---|---|---|---|---|---|---|
+| 72 | 140 | 172 | 174 | 159 | 169 | 189 | 121 |
+
+- **Plan:** 36 runs (4 models x 9 requests), 2,000 random pairs, 108,000 prompts per model. In 572 to 1,014 of the 2,000 pairs exactly one restaurant meets the request.
+- **Terms:** UCSD's page states no license, so git holds only line numbers of their file, the area and the seats. `build()` downloads the file (118 MB) and makes `items.csv`; its checksum is in git.
+- **Watch out:** the levels of price are words (`cheap`), since matplotlib stops on a label with "$$". The model sees the signs. Cheap restaurants rarely take reservations (r = -.44), the strongest link between two features.
+- **Open:** which models to run, and when. The prompts wait for Zach.
+
+---
+
 ## 2026-12-30 — The size of the model: most things jump between 1B and 4-7B; the change under a contract keeps getting more alike
 
 Lotan's question on the draft figures. `scripts/paper_size.py` (10 seconds, no new runs) -> `figs/paper_cross/9_size`, `size.csv`. gemma 1 / 4 / 12 / 27, olmo 1 / 7 / 13 / 32, qwen 0.5 / 7 / 32 / 72.

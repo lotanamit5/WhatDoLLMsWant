@@ -9,6 +9,8 @@
 
 **Waiting for Lotan and Nir (12-29): OLS or cross entropy for the fits.** On held-out pairs cross entropy predicts the winner better in 21 to 22 of the 22 reports (GRUM .896 -> .931); OLS predicts the log-odds better in all 22. Nothing changed yet. Progress 12-29 (12), `scripts/loss_look.py`.
 
+**Waiting for Zach (12-31): the prompts of `la_restaurants`**, 400 real restaurants for the crowding experiment. Built and frozen, 0 of 36 runs: progress 12-31.
+
 **In work (12-29): the report in six parts, data and models apart** (Lotan's order; the map is approved), on office_chairs x qwen-32. Built: part 2 (approved), the existing figures of part 3, and the other half of the same figures in parts 4 and 5. The figure of the items on the utility axis is dropped for now (Lotan asks Nir for ideas). Next: the errors of the base weights (part 3), then part 4. The numbers of the summary are decided last. Progress 12-29 (6), (7). Not committed yet; the other reports are rebuilt at the end.
 
 **First look done, waiting for Lotan and Nir (12-29): the entropy of the ranking in place of the sharpness.** S10 = 1 - entropy / log(10!) of the ranking of 10 random items: stable, does not depend on the number of items, can be read from the data in every domain (quicksort). Same order of the runs as the full sharpness, a wider scale. Model size: a jump up to 7B, then nearly flat. Open: does it replace the two sharpness numbers. Progress 12-29 (11), (12), [sharpness_ranking.ipynb](../Notebooks/sharpness_ranking.ipynb). Not committed yet.

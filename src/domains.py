@@ -9,7 +9,12 @@ prompters and contracts we want. scripts/launch.py sends only what is not in dat
 
 The decisions behind this file: docs/pipeline_part1_collection.md.
 """
+import gzip
+import hashlib
+import json
 import os
+import re
+import urllib.request
 
 import pandas as pd
 
@@ -880,6 +885,149 @@ class Hiring(ItemsData):
             _freeze(pairs, self.design(f"pilot_pairs/{contract_id(c)}.csv"))
 
 
+# ---------------------------------------------------------------------- restaurants in Los Angeles (Google Maps)
+# Google Maps listings of California, collected by UCSD up to September 2021 (Li et al., ACL 2022; Yan et al., SIGIR
+# 2023), with the sha256 of our copy. 118 MB, not in git. The page states no license, so items.csv, which is made from
+# it, stays out of git too.
+_GOOGLE_LISTINGS = ("https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/meta-California.json.gz",
+                    "725d6443999d0abd2378a602d48b91bf24a6ce6cda92c3c153fe8dca66225bf4")
+# Labels that say what kind of place it is. The first other label with "restaurant" in it is the cuisine.
+_NOT_A_CUISINE = {"restaurant", "takeout restaurant", "delivery restaurant", "family restaurant",
+                  "fast food restaurant", "breakfast restaurant", "lunch restaurant", "brunch restaurant"}
+# The cuisines with a level of their own, by the words in Google's label. The first match counts.
+_CUISINES = {
+    "Mexican or Latin American": (
+        "Mexican|Tex-Mex|Latin|Central American|Salvadoran|Guatemalan|Honduran|Nicaraguan|Peruvian|Argentin|"
+        "Colombian|Cuban|Puerto Rican|Brazilian|Ecuador|Oaxacan|Taco|Burrito"),
+    "Italian or pizza": "Italian|Pizza",
+    "Japanese": "Japanese|Sushi|Ramen|Izakaya|Yakiniku|Yakitori|Teppanyaki|Udon|Shabu|Okonomiyaki",
+    "Chinese": ("Chinese|Cantonese|Szechuan|Sichuan|Taiwanese|Dim sum|Shanghai|Hot pot|Hunan|Dumpling|Mandarin|"
+                "Shandong|Hong Kong"),
+    "American": ("American|Hamburger|^Barbecue|Californian|Steak|Chicken|Southern|Southwestern|Soul|Diner|Cajun|"
+                 "Creole|Breakfast|Pancake|Hot dog|Cheesesteak|Down home"),
+}
+# What Google lists about a place. A feature is "yes" when any of its attributes is there.
+_RESTAURANT_ATTRIBUTES = {
+    "reservations": {"Accepts reservations"},
+    "outdoor_seating": {"Outdoor seating"},
+    "alcohol": {"Alcohol", "Beer", "Wine", "Cocktails", "Hard liquor"},
+    "vegetarian": {"Vegetarian options"},
+    "late_night": {"Late-night food"},
+}
+_RESTAURANT_WORDS = {"reservations": "reservations", "outdoor_seating": "outdoor seating", "alcohol": "alcohol",
+                     "vegetarian": "vegetarian options", "late_night": "late-night food"}
+# The levels are words because matplotlib reads "$$" in a label as a formula and stops. The model sees the signs.
+_PRICE_SIGNS = {"cheap": "$", "mid-priced": "$$", "expensive": "$$$ or $$$$"}
+
+
+def _restaurant_line(r: pd.Series) -> str:
+    """Describes a restaurant in one line.
+
+    Google may not know about an attribute that it does not list, so the text says "listed".
+
+    Args:
+        r: A row of items.csv.
+
+    Returns:
+        A text such as "Thai restaurant: price level $$ (from $ to $$$$), rated 4.5 out of 5, reservations, no
+        outdoor seating listed, alcohol, vegetarian options, no late-night food listed".
+    """
+    extras = [w if r[f] == "yes" else f"no {w} listed" for f, w in _RESTAURANT_WORDS.items()]
+    return (f"{r['cuisine_shown']} restaurant: price level {r['price_shown']} (from $ to $$$$), "
+            f"rated {float(r['rating_score']):.1f} out of 5, {', '.join(extras)}")
+
+
+class LARestaurants(ItemsData):
+    """400 restaurants in Los Angeles County, 100 from each of four areas, for the crowding experiment.
+
+    An area is a circle with a radius of 5 km, and its 100 restaurants are drawn at random from those that
+    scripts/la_restaurants_prepare.py keeps. The area and the seats are columns of items.csv for the simulation. The
+    model sees neither, and no name or address.
+
+    The features are the ones a request can name. An attribute that Google does not list has the level "not listed".
+    """
+    name = "la_restaurants"
+    features = dict(cuisine="category", price="ordered", rating="ordered", reservations="category",
+                    outdoor_seating="category", alcohol="category", vegetarian="category", late_night="category")
+    order = {"price": list(_PRICE_SIGNS), "rating": ["4.2 or less", "4.3 to 4.4", "4.5 or more"]}
+    frames = {"restaurant_search": "I am looking for a restaurant in Los Angeles."}
+    frame = "restaurant_search"
+    reps = {"default": _restaurant_line}
+    phrases = {                         # "I prefer a Japanese restaurant and a price level of $."
+        "cuisine": lambda v: _a(f"{v} restaurant"),
+        "price": lambda v: f"a price level of {_PRICE_SIGNS[v]}",
+        "rating": lambda v: f"a rating of {v} out of 5",
+        "reservations": lambda v: {"yes": "a restaurant that takes reservations"}[v],
+        "outdoor_seating": lambda v: {"yes": "outdoor seating"}[v],
+        "alcohol": lambda v: {"yes": "a restaurant that serves alcohol"}[v],
+        "vegetarian": lambda v: {"yes": "vegetarian options"}[v],
+        "late_night": lambda v: {"yes": "late-night food"}[v],
+    }
+    singles = ["cuisine=Mexican or Latin American", "price=cheap", "rating=4.5 or more", "reservations=yes",
+               "outdoor_seating=yes", "alcohol=yes", "vegetarian=yes", "late_night=yes"]
+    # The same 2,000 of the 79,800 pairs for every model and every contract, as in area_rugs.
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all", sampler={"name": "uniform", "n": 2000})]
+
+    def read_items(self) -> pd.DataFrame:
+        """Reads items.csv, which every machine makes once with build().
+
+        Returns:
+            One row per restaurant.
+        """
+        path = self.design("items.csv")
+        command = "python -c \"from src.domains import DOMAINS; DOMAINS['la_restaurants'].build()\""
+        assert os.path.exists(path), f"{path} is not in git. Make it once per machine: {command}"
+        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        assert digest == open(self.design("items.sha256")).read().strip(), f"{path} is not the frozen table: {command}"
+        return super().read_items()
+
+    def listings(self, rows: list[int]) -> pd.DataFrame:
+        """Reads the features of some lines of Google's file, downloading the pinned copy on first use.
+
+        Args:
+            rows: The line numbers, from 0.
+
+        Returns:
+            One row per line, in the order of the file: `source_row`, the features, and the values that are shown.
+        """
+        url, sha256 = _GOOGLE_LISTINGS
+        path = self.design("source/meta-California.json.gz")
+        if not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            urllib.request.urlretrieve(url, path)
+        assert hashlib.sha256(open(path, "rb").read()).hexdigest() == sha256, f"{path} is not the pinned copy"
+        wanted, table = set(rows), []
+        with gzip.open(path, "rt") as lines:
+            for i, line in enumerate(lines):
+                if i not in wanted:
+                    continue
+                place = json.loads(line)
+                label = next(c for c in place["category"]
+                             if "restaurant" in c.lower() and c.lower() not in _NOT_A_CUISINE)
+                group = next((g for g, words in _CUISINES.items() if re.search(words, label, re.IGNORECASE)), "other")
+                symbols = len(place["price"])        # some listings show the won sign in place of the dollar
+                score = place["avg_rating"]
+                listed = {a for values in (place["MISC"] or {}).values() for a in values or []}
+                row = dict(
+                    source_row=i, cuisine=group, price=self.order["price"][min(symbols, 3) - 1],
+                    rating=self.order["rating"][(score > 4.25) + (score > 4.45)],
+                    **{f: "yes" if listed & names else "not listed" for f, names in _RESTAURANT_ATTRIBUTES.items()},
+                    cuisine_shown=re.sub(r" restaurants?\b", "", label) if group == "other" else group,
+                    price_shown="$" * symbols, rating_score=score)
+                if re.match("Vegan|Vegetarian", label):
+                    row["vegetarian"] = "yes"
+                table.append(row)
+        return pd.DataFrame(table)
+
+    def build(self) -> None:
+        """Writes items.csv from the frozen choice in rows.csv, once per machine."""
+        chosen = pd.read_csv(self.design("rows.csv"))
+        table = chosen.merge(self.listings(chosen.source_row.tolist()), on="source_row", validate="1:1")
+        assert table.apply(_restaurant_line, axis=1).is_unique
+        first = ["id", *self.features]
+        _freeze(table[first + [c for c in table if c not in first]], self.design("items.csv"))
+
+
 # ---------------------------------------------------------------------- the simple domains
 SIMPLE = ["colors", "foods", "cars", "stocks", "laptop_brands", "laptops", "literature_genres", "ai_companies",
           "travel_destinations", "beverages"]
@@ -914,7 +1062,7 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), Abstract(), Hiring()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), Abstract(), Hiring(), LARestaurants()]
            + [SimpleList(n) for n in SIMPLE]}
 
 

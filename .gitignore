@@ -235,3 +235,8 @@ data/abxlab_lenses/design/source/
 
 # area rugs: the same WANDS product table as office chairs; build() of AreaRugs downloads the pinned copy.
 data/area_rugs/design/source/
+
+# LA restaurants: Google's listings, as collected by UCSD (118 MB), and the items made from them stay out of git, because
+# their page states no license. build() of LARestaurants makes both on every machine.
+data/la_restaurants/design/source/
+data/la_restaurants/design/items.csv

@@ -188,6 +188,7 @@ The domains defined, and their old runs as the new code reads them (all prompts 
 | `area_rugs` (Wayfair WANDS, 5 categorical features; added 12-12; 2,000 of 65,703 pairs, `uniform`; `_wands()` reads WANDS for both) | 363 | 19 | 104 | 104 |
 | `abstract` (invented words, 3 features x 3 levels; added 12-28; reps `names_1..3` = the same items, the sets of words move to another feature, so the levels in `scores.csv` are `w1..w3` and the words are in `text_1..3`; contracts with `names_1` only) | 27 | 5 | 21 | 21 |
 | `hiring` (applicants: 18 profiles x gender x race; added 12-29; reps `default` = by the name, `stated` = gender and race, no name; 500 pairs only, not all 2,556: 4 models, 18 runs, `data/hiring_pilot/`, pairs in `design/pilot_pairs/`) | 72 | 3 | — | — |
+| `la_restaurants` (Los Angeles restaurants: Google Maps listings of 2021, 8 features; added 12-31; 100 from each of 4 areas; 2,000 of 79,800 pairs, `uniform`; `items.csv` is not in git, make it once per machine with `build()`) | 400 | 9 | 36 | 0 |
 | the 10 simple lists (`colors`, `foods`, ...) | 5–12 | 1 | 24 each | 24 each |
 
 A run of the new script writes:
