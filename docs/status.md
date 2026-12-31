@@ -542,7 +542,10 @@ the 10-07 audit); the old "missing" note here was stale. Doubles beyond `14-inch
 
 ### A. Runs to collect (cluster) — Track 1
 
-**`airbnb_la`: built, not run (12-28)** (progress 12-28). First, on the cluster, once:
+**`airbnb_la_solo`, `airbnb_la_couple`, `airbnb_la_family`: built, not run (12-31)** (progress 12-31). They replace `airbnb_la` for new
+runs (Zach). `build()` once per machine for each, then the plan: 44 runs each, 4 models x 11 contracts, 600 of 79,800 pairs (3,600 prompts a run).
+
+**`airbnb_la`: kept for the finished runs, no new runs (12-31).** Built 12-28 (progress 12-28). First, on the cluster, once:
 `python -c "from src.domains import DOMAINS; DOMAINS['airbnb_la'].build()"` (27 MB download; the table is not in git).
 Then a pilot (`--out airbnb_la_pilot --sample 50`). The plan is 76 runs: 4 models x 19 contracts, rep `default`, 2,000 of 79,800 pairs.
 

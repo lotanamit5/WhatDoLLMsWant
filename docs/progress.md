@@ -8,6 +8,40 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 — Airbnb by party size: three sets of 400 homes, 3,600 prompts a run
+
+Zach chose homes by party size and budget in place of the 400 balanced homes. `airbnb_la` stays as it is (same table, same prompts), because finished runs use it.
+
+| | `airbnb_la_solo` | `airbnb_la_couple` | `airbnb_la_family` |
+|---|---|---|---|
+| Home sleeps | 1 or 2 | 2 | 5 |
+| Budget per night (75th percentile) | $212 | $287 | $443 |
+| Homes in the pool, homes drawn | 1,533, 400 | 2,281, 400 | 804, 400 |
+| Features | 9 | 8 | 8 |
+| Price levels, in dollars | under 140, 140 to 179, 180 or more | under 160, 160 to 219, 220 or more | under 260, 260 to 339, 340 or more |
+
+- **Filters:** whole home, stays under 30 nights, a price per night, then party size and budget. No other price limit. The solo budget comes from the homes that sleep 1.
+- **The draw is random** with seed 0 (`seed` in `_AirbnbLAParty`), not balanced, so the set has the real mix of homes.
+- **Number of guests** is a feature only for solo. Only 17 of its 400 homes sleep 1, so its weight is rough, and no request names it. It stays in the fit because the description shows it.
+- **Area has two levels**, well-known (the five names) and other. In a random draw 5% to 12% of the homes are in the five areas together, too few for a level each, and no request names an area. The line still shows the real area.
+- **Price levels** split each pool in about thirds.
+- **11 contracts:** none and 10 with one requirement. Two requirements leave 13 to 28 homes in the smaller sets, so they are not in the plan.
+- **How many homes and pairs.** Tested on homes of each pool with the weights, home noise and pair noise measured in the no-request runs of four models (qwen4-35, muse-30, gemma4-31, olmo3-32). The number is the correlation of the fitted weights with the true ones, for levels that at least 5% of the homes have, as the mean of the three sets.
+
+| Homes | Pairs | Prompts a run | Correlation | Strongest feature is right |
+|---|---|---|---|---|
+| 200 | 600 | 3,600 | 0.966 | 98% |
+| 400 | 400 | 2,400 | 0.973 | 98% |
+| **400** | **600** | **3,600** | **0.979** | **99%** |
+| 400 | 1,000 | 6,000 | 0.983 | 99% |
+| 400 | 2,000 | 12,000 | 0.986 | 99% |
+
+  In the finished runs themselves, 500 random pairs of the 2,000 give weights that correlate 0.99 with those of the full run.
+- **The 600 pairs are part of the design** (`pairs()`): every home is in exactly three. A uniform sample this small leaves out about 40 homes, and then the report stops.
+- **One seed or more:** two random draws of 400 homes give weights that correlate about 0.96. A second seed mostly tests the rare levels.
+- **Limits of 600 pairs:** enough for one weight per level. The free score per home rests on three pairs, so it is noisy. Few pairs have two homes that both meet a rare request (a pool for solo: 29 homes, 83 pairs with one match, 2 with both). The simulated homes assume that the price effect is linear in log price.
+- **Checked without a model:** all 33 contracts pass the gate with made-up answers, and `FeatureBT` gives the known weights back (r = 1.00, largest error 0.006). The report is made for all three sets. The prompts of `airbnb_la` are unchanged, and `area_rugs` still passes 104 of 104.
+
 ## 2026-12-28 — `airbnb_la` after the review: a price range, one contract less, the 400 homes chosen again
 
 A second session reviewed the domain before any full run. This entry replaces the numbers of the entry below. The homes and the prompts changed, so runs of the first version (a pilot) do not mix with new ones.

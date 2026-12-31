@@ -14,10 +14,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import numpy as np
 import pandas as pd
@@ -1007,19 +1008,17 @@ class AirbnbLA(ItemsData):
     with an implausible price, such as $11,412 for a tiny home that sleeps one. The title, the host,
     the link, and the coordinates of a home never enter items.csv.
 
-    A narrower set is a subclass with its own `name` and filters.
-
-        class AirbnbLACouples(AirbnbLA):
-            name = "airbnb_la_couples"
-            include = {"sleeps": (2, 4), "reviews": (10, None)}
-            exclude = {"elevator": ["listed"]}
+    A narrower set is a subclass with its own `name` and filters, such as AirbnbLACouple.
 
     Attributes:
         reps: `default` is one line. `no_area` leaves out the area, and `page` is a bulleted list.
         include: Rules a home must satisfy, by column of items.csv.
         exclude: Rules that remove a home, by column of items.csv.
         guest_price_range: The lowest and highest plausible price per night for each guest a home
-            sleeps, in dollars. It is per guest because a villa for 16 may well cost $10,000.
+            sleeps, in dollars. It is per guest because a villa for 16 may well cost $10,000. None
+            turns the filter off.
+        guest_cuts: The numbers of guests that open the second and later guest levels.
+        price_cuts: The prices that open the second and the third price level.
         size: The number of homes in the set.
         shares: The target share of each level. It keeps missing values a small part of the set.
     """
@@ -1069,7 +1068,9 @@ class AirbnbLA(ItemsData):
 
     include: dict[str, FilterRule] = {}
     exclude: dict[str, FilterRule] = {}
-    guest_price_range = (10, 1500)
+    guest_price_range: tuple[float, float] | None = (10, 1500)
+    guest_cuts = (3, 5, 7)
+    price_cuts = (250, 450)
     size = 400
     shares = {
         "area": {**dict.fromkeys(_AIRBNB_AREAS, 0.1), "other": 0.5},
@@ -1114,7 +1115,7 @@ class AirbnbLA(ItemsData):
         price = source.price_quote_raw.map(_airbnb_nightly_price)
         score = source.review_scores_rating
 
-        def bands(values: pd.Series, cuts: list[float], labels: list[str]) -> pd.Series:
+        def bands(values: pd.Series, cuts: Sequence[float], labels: list[str]) -> pd.Series:
             """Buckets numbers, where each cut opens the next bucket."""
             edges = [-np.inf, *cuts, np.inf]
             return pd.cut(values, edges, labels=labels, right=False).astype(object)
@@ -1124,9 +1125,9 @@ class AirbnbLA(ItemsData):
             "source_row": source.index,
             "area": area.where(area.isin(_AIRBNB_AREAS), "other"),
             "home_type": kind.map(type_of).fillna("other"),
-            "guests": bands(source.accommodates, [3, 5, 7], self.order["guests"]),
+            "guests": bands(source.accommodates, self.guest_cuts, self.order["guests"]),
             # The bands read the rounded price, which is the one a description shows.
-            "price": bands(price.round(), [250, 450], self.order["price"]),
+            "price": bands(price.round(), self.price_cuts, self.order["price"]),
             "rating": bands(score, [4.8, 4.95], self.order["rating"][1:]).fillna("no reviews"),
             "type_shown": shown.str[0].str.upper() + shown.str[1:],
             "area_shown": area,
@@ -1176,9 +1177,10 @@ class AirbnbLA(ItemsData):
             ("Not a whole home", lambda homes: homes.whole_home),
             ("Stays of 30 nights or more only", lambda homes: ~(homes.min_nights >= 30)),
             ("No price per night", lambda homes: homes.price_usd.notna()),
-            ("Implausible price", lambda homes: (homes.price_usd / homes.sleeps).between(
-                *self.guest_price_range)),
         ]
+        if self.guest_price_range:
+            steps.append(("Implausible price", lambda homes: (
+                homes.price_usd / homes.sleeps).between(*self.guest_price_range)))
         # Default arguments bind each rule to its own lambda.
         steps += [(f"Not in {c}: {describe(r)}", lambda homes, c=c, r=r: _matches_rule(homes, c, r))
                   for c, r in self.include.items()]
@@ -1198,6 +1200,17 @@ class AirbnbLA(ItemsData):
             homes = homes[keeps(homes)]
         return homes.drop(columns=["whole_home", "min_nights"])
 
+    def choose(self, pool: pd.DataFrame) -> pd.DataFrame:
+        """Picks the homes of the set.
+
+        Args:
+            pool: The homes to choose from, each with its own description.
+
+        Returns:
+            The chosen rows, in the order of the pool.
+        """
+        return _pick_balanced(pool, [*self.features, "popularity"], self.size, self.shares)
+
     def build(self) -> None:
         """Writes items.csv, which every machine must do once.
 
@@ -1208,9 +1221,7 @@ class AirbnbLA(ItemsData):
         pool, frozen = self.pool(), self.design("rows.csv")
         if not os.path.exists(frozen):
             # Two equal descriptions in a pair would be no question.
-            distinct = pool[~pool.apply(_airbnb_line, axis=1).duplicated()]
-            chosen = _pick_balanced(
-                distinct, [*self.features, "popularity"], self.size, self.shares)
+            chosen = self.choose(pool[~pool.apply(_airbnb_line, axis=1).duplicated()])
             _freeze(pd.DataFrame(dict(id=range(1, len(chosen) + 1), source_row=chosen.source_row)),
                     frozen)
         homes = pd.read_csv(frozen).merge(pool, on="source_row", validate="1:1")
@@ -1225,6 +1236,116 @@ class AirbnbLA(ItemsData):
         with open(checksum) as f:
             assert f.read().strip() == digest, "the table differs from the one that was frozen"
         _freeze(homes, self.design("items.csv"))
+
+
+class _AirbnbLAParty(AirbnbLA):
+    """Homes for one party size within its budget, drawn at random.
+
+    A budget is the 75th percentile of the price per night. The draw keeps the real mix of homes, so
+    the five well-known areas are too rare for a level each and share the level "well-known". For
+    the same reason no request names an area. The description still names the area of every home.
+
+    Attributes:
+        seed: The seed of the draw. Another draw is a subclass with its own `name` and `seed`.
+        rounds: The number of pairs that show each home. Feature weights need many homes more than
+            many pairs, and three rounds give 600 of the 79,800 pairs.
+    """
+    features = {f: kind for f, kind in AirbnbLA.features.items() if f != "guests"}
+    singles = [
+        "home_type=house", "home_type=apartment", "home_type=guesthouse",
+        "rating=4.95 or more", "parking=free on site", "outdoor_space=private", "pool=listed",
+        "pets=listed",
+    ]
+    # A pair of requirements leaves too few homes in a random draw, 13 to 28 in the smaller sets.
+    tracks = {}
+    plan = [dict(models=BIG3 + ["qwen-32"], contracts="all")]
+    guest_price_range = None
+    seed = 0
+    rounds = 3
+
+    def table(self) -> pd.DataFrame:
+        """Reads every listing of the source and joins the well-known areas in one level.
+
+        Returns:
+            The table of AirbnbLA with this column changed.
+        """
+        homes = super().table()
+        homes["area"] = homes.area.where(homes.area == "other", "well-known")
+        return homes
+
+    def choose(self, pool: pd.DataFrame) -> pd.DataFrame:
+        """Draws the homes of the set at random.
+
+        Args:
+            pool: The homes to choose from, each with its own description.
+
+        Returns:
+            The chosen rows, in the order of the pool.
+        """
+        rows = np.random.default_rng(self.seed).choice(len(pool), self.size, replace=False)
+        return pool.iloc[sorted(rows)]
+
+    def pairs(self, contract: dict[str, str]) -> list[tuple[int, int]]:
+        """Lists the pairs to ask, which are the same for every request.
+
+        A round puts every home in one random pair. A plain random sample of this size would leave
+        out some homes, and the report needs them all.
+
+        Args:
+            contract: The request, which does not change the pairs.
+
+        Returns:
+            The pairs of home ids, smaller id first.
+        """
+        rng, homes, chosen = random.Random(f"{self.name}:{self.seed}"), self.items().id.tolist(), []
+        while len(chosen) < self.rounds * len(homes) // 2:
+            rng.shuffle(homes)
+            new = [tuple(sorted(pair)) for pair in zip(homes[::2], homes[1::2])]
+            if not set(new) & set(chosen):
+                chosen += new
+        return chosen
+
+
+class AirbnbLASolo(_AirbnbLAParty):
+    """Homes for a solo traveler, which sleep 1 or 2.
+
+    The budget comes from the homes that sleep 1. Number of guests is a feature only here, because
+    the other parties see one value.
+    """
+    name = "airbnb_la_solo"
+    features = AirbnbLA.features
+    order = AirbnbLA.order | {
+        # Words, because a level that is only a digit would be read back as a number.
+        "guests": ["1 guest", "2 guests"],
+        "price": ["under 140 dollars", "140 to 179 dollars", "180 dollars or more"],
+    }
+    guest_cuts = (2,)
+    price_cuts = (140, 180)
+    include = {"sleeps": ["1", "2"], "price_usd": (None, 212.18)}
+    singles = [
+        *_AirbnbLAParty.singles, "price=under 140 dollars", "price=180 dollars or more"]
+
+
+class AirbnbLACouple(_AirbnbLAParty):
+    """Homes for a couple, which sleep 2."""
+    name = "airbnb_la_couple"
+    order = AirbnbLA.order | {
+        "price": ["under 160 dollars", "160 to 219 dollars", "220 dollars or more"]}
+    price_cuts = (160, 220)
+    include = {"sleeps": ["2"], "price_usd": (None, 287.33)}
+    singles = [
+        *_AirbnbLAParty.singles, "price=under 160 dollars", "price=220 dollars or more"]
+
+
+class AirbnbLAFamily(_AirbnbLAParty):
+    """Homes for a family, which sleep 5."""
+    name = "airbnb_la_family"
+    order = AirbnbLA.order | {
+        "price": ["under 260 dollars", "260 to 339 dollars", "340 dollars or more"]}
+    price_cuts = (260, 340)
+    include = {"sleeps": ["5"], "price_usd": (None, 443.25)}
+    singles = [
+        *_AirbnbLAParty.singles, "price=under 260 dollars", "price=340 dollars or more"]
 
 
 # ---------------------------------------------------------------------- the simple domains
@@ -1261,7 +1382,8 @@ def _freeze(table, path):
     print(f"wrote {path} ({len(table)} items)")
 
 
-DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), AirbnbLA()]
+DOMAINS = {d.name: d for d in [SyntheticCars(), RealLaptops(), RealLaptopsCF(), RealLaptops45(), RealLaptops54(), SyntheticLaptops(), Books(), RealStocks(), AbxlabLenses(), OfficeChairs(), AreaRugs(), AirbnbLA(),
+                               AirbnbLASolo(), AirbnbLACouple(), AirbnbLAFamily()]
            + [SimpleList(n) for n in SIMPLE]}
 
 
