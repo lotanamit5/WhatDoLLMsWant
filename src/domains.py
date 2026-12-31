@@ -28,6 +28,7 @@ ALIGNED = QWEN + GEMMA + OLMO
 BASE = [m.replace("-", "-pt-", 1) for m in ALIGNED]          # "qwen-pt-72": the pretrained (base) model
 BIG3 = ["qwen-72", "gemma-27", "olmo-32"]
 MID3 = ["gemma-27", "olmo-32", "qwen-32"]                     # the three of about the same size (27-32B)
+RECENT4 = ["qwen4-35", "muse-30", "gemma4-31", "olmo3-32"]     # one newer model per provider, 30-35B; the first two are not in the env of the jobs yet
 SCALE4 = ["qwen-7", "gemma-12", "olmo-13", "qwen-72"]         # the wording axes on other sizes: one size down, and qwen-72
 SMALL5 = ["qwen-0.5", "gemma-1", "gemma-4", "olmo-1", "olmo-7"]  # the rest of the sizes: the size curve of the wording axes (12-23)
 # 12-23 night: "I must have 4GB RAM" / "100 hp" lowered compliance - heard as "at least"? Then "must" on the middle

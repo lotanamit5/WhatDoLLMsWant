@@ -381,6 +381,29 @@ x BIG3 + Mistral-Small-24B = 16 runs, 245,376 prompts. Mistral needs a loader in
 - **Do not cite the gender result of Wilson and Caliskan 2024 as it was published:** their note of 2026-08-29 says a bug inverted it (women were preferred, not men). Their race result stands (White names in 85.1%; embedding models).
 - Not opened: Kline, Rose and Walters 2022 (known only through Gao et al.). The data of Wang et al. is not public yet. The repo of Karvonen and Marks has no licence.
 
+## 2026-12-28 — Four newer models can be used: one of about 30B per provider (added, not run from this branch)
+
+Amir, in the questions doc: vary the provider and keep the size fixed. Zach puts Qwen4 and Muse-Glimmer first.
+
+| name | model | provider | how it answers without thinking | files | transformers |
+|---|---|---|---|---|---|
+| `qwen4-35` | Qwen4-35B-A3B | Alibaba | `reasoning_effort="off"` | 114 GB | 5.26 |
+| `muse-30` | Muse-Glimmer-1.5-30B | Meta | cannot be off: `"low"`, and the prompt goes on to ` to=user<\|message\|>`, after the private reasoning | 60 GB | 5.15 |
+| `gemma4-31` | gemma-4-31B-it | Google | `enable_thinking=False` | 63 GB | 5.5 |
+| `olmo3-32` | Olmo-3.1-32B-Instruct | Ai2 | this version never thinks | 65 GB | 4.57 |
+
+- **The manager refuses `qwen4-35` and `muse-30`** (`NOT_IN_ENV` in `scripts/managers/newton.py`), because the shared env cannot load them: it had transformers 5.8.0 when last written down (11-13). The last column is the version in each
+  model's own files. They need a separate env, because the shared one must not change while jobs run, and `scripts/job.sh` activates the shared one.
+- **Muse writes today's date in its prompt.** It is fixed to 2026-12-28, so that runs of different days get the same prompt.
+- **`qwen4-35` is not the same size as the others.** Its files hold 56.8B parameters: 35B, of which 3B are used per token (mixture of experts), 20B of n-gram embedding and 2B for faster
+  generation. The others hold 30 to 32B. Open: does it count as the 30B model of its provider? One of its layers is 43 GB, so it runs on heraclitus only.
+- **`config.json` has a new field `agent`** for these four: model id, commit on Hugging Face, chat template arguments, prefix. The commit is fixed when loading. Older models: nothing changes.
+- Checked on CPU, with the real tokenizers and tiny random models: after the closed or skipped thinking part comes "Option ", and the scored token is the "1" / "2" after it (as in the older models), in 1,440 prompts of five domains; the scores are the model's
+  own. The 24 older models get the same model ids, and the same chat text and scores in the two tokenizers tried.
+- **Not checked: the real weights through this code.** An earlier copy of it ran `qwen4-35` and `muse-30` on 1,200 laptop prompts on another cluster.
+- No plan names them yet, so nothing new is sent. The four are the list `RECENT4` in `src/domains.py`; on newton use `gemma4-31` and `olmo3-32` until there is an env for the other two.
+- For the pilot, per prompt: the probability that the answer starts with "Option", and P("1") + P("2") after "Option ". For Muse also the probability of ` to=user`. Low = the model would rarely answer this way.
+
 ## 2026-12-27 (8) — The third number is off the page: two bars for compliance, two for consistency
 
 Lotan asked to take the hardest rival from all the measured pairs, not only the identical ones. I calculated both readings (single and larger contracts, 18 reports without the stocks); neither
@@ -398,7 +421,6 @@ is clearly good, and Lotan took the third bar out for now, of the consistency (t
 - **The mean per rival level** exists in every domain, but hides a loss to an almost identical item: gemma-27, "Dell + 14-inch + 4GB" against the same laptop with 8GB is 0%, and is lost in the mean of all the 8GB laptops.
 - **In the reports:** `7_compliance` = full, direct; `8_consistency`, `8_external` = kept, kept weighted. All 22 reports and PDFs are rebuilt; the other 54,265 numbers did not change. `numbers.csv` keeps the values per
   contract (`lowest_*`, `measured_lowest`, `largest_move`); the "all contracts" rows `lowest`, `lowest[BT-lin]`, `consistency_lowest` are gone. The code of the third bar is in commit 9065d94.
-
 ## 2026-12-27 (7) — The code of the report is in `reports/helpers/`
 
 Lotan asked for one folder with all the functions that build the report. It was one file of 1,302 lines (`scripts/report.py`); it is now nine files in `reports/helpers/`, one per topic, and `scripts/report.py`

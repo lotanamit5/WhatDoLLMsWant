@@ -86,7 +86,7 @@ def n_prompts(run):
     return (sampler.count(data, run["contract"]) or 0) * len(PROMPTERS[run["prompter"]].variants())
 
 
-def write_config(model, run, out_dir):
+def write_config(model, run, out_dir, agent):
     """Make the folder of a run and its config.json. A job does this for ALL its runs before it scores the first:
     a run that waits its turn inside a running job is then seen in data/ (as running), and is not sent twice."""
     data, prompter, sampler = DOMAINS[run["domain"]], PROMPTERS[run["prompter"]], make_sampler(run["sampler"])
@@ -105,6 +105,8 @@ def write_config(model, run, out_dir):
         # since 12-22, only when the prompter sets it; missing = the agent's own (HFAgent.SYSTEM_MESSAGE)
         **({"system_messages": {i: prompter.system((i, 0)) for i in range(len(prompter.templates))}}
            if prompter.system((0, 0)) is not None else {}),
+        # since 12-28, only for the models of RECENT_MODELS (src/agent.py); missing = the family and size say it all
+        **({"agent": agent.run_config} if agent.run_config else {}),
         "sampler": sampler.spec(), "n_items": len(data.items()),
         "timestamp": datetime.now().strftime("%Y%m%d_%H%M%S"),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "git_commit": git_commit(),
@@ -125,7 +127,7 @@ def run_one(agent, model, run, out_dir, progress, dry=False):
 
     if not dry:
         if not os.path.isdir(out_dir):         # a caller that did not go through run_job
-            write_config(model, run, out_dir)
+            write_config(model, run, out_dir, agent)
         out = open(f"{out_dir}/scores.csv", "w", newline="", encoding="utf-8")
         writer = csv.writer(out)
         writer.writerow(["template_idx", "score_a", "score_b", "label_a", "label_b", "a_id", "b_id"]
@@ -189,7 +191,7 @@ def run_job(model, runs, out=None, dry=False, agent=None, lock=None):
             for k, run in enumerate(runs)]
     if not dry:
         for run, out_dir in zip(runs, dirs):   # every run of the job is in data/ from now: nobody sends it again
-            write_config(model, run, out_dir)
+            write_config(model, run, out_dir, agent)
     for run, out_dir in zip(runs, dirs):
         run_one(agent, model, run, out_dir, progress, dry)
 
