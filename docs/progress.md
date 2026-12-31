@@ -8,6 +8,21 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2026-12-31 — Draft figures of the paper: fit, position bias and transitivity in figure 1; the means in figure 4
+
+`scripts/paper_cross.py` -> `figs/paper_cross/1_scores`, `4_agreement`. All from the `numbers.csv` of the reports, no new computation. The means are over gemma-27, olmo-32, qwen-72.
+
+| figure 1, second row | runs | mean ± SD over the 5 domains |
+|---|---|---|
+| R² of g against BT-lin, held-out pairs | base | .84 ± .08 |
+| position bias γ, log-odds, + = toward option 1 | base | -1.2 ± 1.6 |
+| violations of WST / MST / SST | mean over the conditions | 0.4% / 2.0% / 28% |
+
+- **γ is of the base run only**: the reports have it for a part of the conditions (6 of 26 in the real laptops). It moves a lot with the condition: gemma-27 on the rugs -4.1 with none, +5.1 on average over 13 conditions. Its mean hides opposite signs (qwen-72: -0.1, cells from -3.9 to +2.8).
+- **Figure 4**, r between two models with no condition, mean of the cells: choices .88 without qwen-32, .89 all pairs; BT-lin weights .91 and .91.
+
+---
+
 ## 2026-12-30 — The size of the model: most things jump between 1B and 4-7B; the change under a contract keeps getting more alike
 
 Lotan's question on the draft figures. `scripts/paper_size.py` (10 seconds, no new runs) -> `figs/paper_cross/9_size`, `size.csv`. gemma 1 / 4 / 12 / 27, olmo 1 / 7 / 13 / 32, qwen 0.5 / 7 / 32 / 72.

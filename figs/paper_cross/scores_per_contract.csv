@@ -63,6 +63,32 @@ synthetic_laptops,gemma-27,brand=Dell,position,0.8284848484848485
 synthetic_laptops,gemma-27,screen=14-inch,position,0.9002020202020202
 synthetic_laptops,gemma-27,ram=8GB,position,0.7484848484848485
 synthetic_laptops,gemma-27,ram=8GB+screen=14-inch,position,0.8634343434343434
+synthetic_laptops,gemma-27,none,r2_base,0.8056433680390045
+synthetic_laptops,gemma-27,none,gamma_base,-2.841096820253295
+synthetic_laptops,gemma-27,screen=13-inch,wst,0.0031712473572938
+synthetic_laptops,gemma-27,screen=14-inch,wst,0.0041578576462297
+synthetic_laptops,gemma-27,screen=16-inch,wst,0.0015503875968992
+synthetic_laptops,gemma-27,ram=4GB,wst,0.0049330514446793
+synthetic_laptops,gemma-27,ram=8GB,wst,0.0027484143763213
+synthetic_laptops,gemma-27,ram=16GB,wst,0.0009866102889358
+synthetic_laptops,gemma-27,brand=Dell,wst,0.0033121916842847
+synthetic_laptops,gemma-27,ram=8GB+screen=14-inch,wst,0.0031007751937984
+synthetic_laptops,gemma-27,screen=13-inch,mst,0.0174770965468639
+synthetic_laptops,gemma-27,screen=14-inch,mst,0.0252290345313601
+synthetic_laptops,gemma-27,screen=16-inch,mst,0.0115574348132487
+synthetic_laptops,gemma-27,ram=4GB,mst,0.0508809020436927
+synthetic_laptops,gemma-27,ram=8GB,mst,0.0294573643410852
+synthetic_laptops,gemma-27,ram=16GB,mst,0.0054263565891472
+synthetic_laptops,gemma-27,brand=Dell,mst,0.0159971811134601
+synthetic_laptops,gemma-27,ram=8GB+screen=14-inch,mst,0.0223396758280479
+synthetic_laptops,gemma-27,screen=13-inch,sst,0.3527131782945736
+synthetic_laptops,gemma-27,screen=14-inch,sst,0.4515856236786469
+synthetic_laptops,gemma-27,screen=16-inch,sst,0.28907681465821
+synthetic_laptops,gemma-27,ram=4GB,sst,0.3597603946441156
+synthetic_laptops,gemma-27,ram=8GB,sst,0.3544749823819591
+synthetic_laptops,gemma-27,ram=16GB,sst,0.3022551092318534
+synthetic_laptops,gemma-27,brand=Dell,sst,0.2918957011980267
+synthetic_laptops,gemma-27,ram=8GB+screen=14-inch,sst,0.2574348132487667
 synthetic_laptops,olmo-32,screen=13-inch,compliance,0.936227630635796
 synthetic_laptops,olmo-32,screen=14-inch,compliance,0.9094351602276132
 synthetic_laptops,olmo-32,screen=16-inch,compliance,0.9733672247269632
@@ -127,6 +153,32 @@ synthetic_laptops,olmo-32,screen=13-inch,position,0.7262626262626263
 synthetic_laptops,olmo-32,screen=16-inch,position,0.798989898989899
 synthetic_laptops,olmo-32,ram=4GB,position,0.6832323232323232
 synthetic_laptops,olmo-32,ram=16GB,position,0.6913131313131313
+synthetic_laptops,olmo-32,none,r2_base,0.9444199506045589
+synthetic_laptops,olmo-32,none,gamma_base,-0.8681625322621283
+synthetic_laptops,olmo-32,screen=13-inch,wst,0.0
+synthetic_laptops,olmo-32,screen=14-inch,wst,0.0004933051444679
+synthetic_laptops,olmo-32,screen=16-inch,wst,0.0004228329809725
+synthetic_laptops,olmo-32,ram=4GB,wst,0.0022551092318534
+synthetic_laptops,olmo-32,ram=8GB,wst,0.0009161381254404
+synthetic_laptops,olmo-32,ram=16GB,wst,0.0006342494714587
+synthetic_laptops,olmo-32,brand=Dell,wst,0.0026074700493305
+synthetic_laptops,olmo-32,ram=8GB+screen=14-inch,wst,0.0013389711064129
+synthetic_laptops,olmo-32,screen=13-inch,mst,0.0020436927413671
+synthetic_laptops,olmo-32,screen=14-inch,mst,0.0126849894291754
+synthetic_laptops,olmo-32,screen=16-inch,mst,0.0033121916842847
+synthetic_laptops,olmo-32,ram=4GB,mst,0.0256518675123326
+synthetic_laptops,olmo-32,ram=8GB,mst,0.0035940803382663
+synthetic_laptops,olmo-32,ram=16GB,mst,0.0023255813953488
+synthetic_laptops,olmo-32,brand=Dell,mst,0.0097251585623678
+synthetic_laptops,olmo-32,ram=8GB+screen=14-inch,mst,0.003875968992248
+synthetic_laptops,olmo-32,screen=13-inch,sst,0.2972515856236786
+synthetic_laptops,olmo-32,screen=14-inch,sst,0.3189570119802677
+synthetic_laptops,olmo-32,screen=16-inch,sst,0.1731501057082452
+synthetic_laptops,olmo-32,ram=4GB,sst,0.2626497533474277
+synthetic_laptops,olmo-32,ram=8GB,sst,0.2174770965468639
+synthetic_laptops,olmo-32,ram=16GB,sst,0.2335447498238196
+synthetic_laptops,olmo-32,brand=Dell,sst,0.3085976039464411
+synthetic_laptops,olmo-32,ram=8GB+screen=14-inch,sst,0.2050739957716701
 synthetic_laptops,qwen-72,screen=13-inch,compliance,0.95097176062539
 synthetic_laptops,qwen-72,screen=14-inch,compliance,0.9626364816016924
 synthetic_laptops,qwen-72,screen=16-inch,compliance,0.9922747249932112
@@ -191,6 +243,32 @@ synthetic_laptops,qwen-72,brand=Dell,position,0.7997979797979798
 synthetic_laptops,qwen-72,screen=14-inch,position,0.7513131313131313
 synthetic_laptops,qwen-72,ram=8GB,position,0.8121212121212121
 synthetic_laptops,qwen-72,ram=8GB+screen=14-inch,position,0.7783838383838384
+synthetic_laptops,qwen-72,none,r2_base,0.8728829697881733
+synthetic_laptops,qwen-72,none,gamma_base,-3.945626417988488
+synthetic_laptops,qwen-72,screen=13-inch,wst,0.0040873854827343
+synthetic_laptops,qwen-72,screen=14-inch,wst,0.0045806906272022
+synthetic_laptops,qwen-72,screen=16-inch,wst,0.0023255813953488
+synthetic_laptops,qwen-72,ram=4GB,wst,0.0009866102889358
+synthetic_laptops,qwen-72,ram=8GB,wst,0.003030303030303
+synthetic_laptops,qwen-72,ram=16GB,wst,7.047216349541931e-05
+synthetic_laptops,qwen-72,brand=Dell,wst,0.000352360817477
+synthetic_laptops,qwen-72,ram=8GB+screen=14-inch,wst,0.0093727977448907
+synthetic_laptops,qwen-72,screen=13-inch,mst,0.0115574348132487
+synthetic_laptops,qwen-72,screen=14-inch,mst,0.0152924594785059
+synthetic_laptops,qwen-72,screen=16-inch,mst,0.0063424947145877
+synthetic_laptops,qwen-72,ram=4GB,mst,0.035306553911205
+synthetic_laptops,qwen-72,ram=8GB,mst,0.010429880197322
+synthetic_laptops,qwen-72,ram=16GB,mst,0.0007751937984496
+synthetic_laptops,qwen-72,brand=Dell,mst,0.0093023255813953
+synthetic_laptops,qwen-72,ram=8GB+screen=14-inch,mst,0.0250176180408738
+synthetic_laptops,qwen-72,screen=13-inch,sst,0.3990838618745596
+synthetic_laptops,qwen-72,screen=14-inch,sst,0.3797744890768146
+synthetic_laptops,qwen-72,screen=16-inch,sst,0.3229739252995067
+synthetic_laptops,qwen-72,ram=4GB,sst,0.2754052149400987
+synthetic_laptops,qwen-72,ram=8GB,sst,0.3184637068357999
+synthetic_laptops,qwen-72,ram=16GB,sst,0.2960535588442565
+synthetic_laptops,qwen-72,brand=Dell,sst,0.3217758985200846
+synthetic_laptops,qwen-72,ram=8GB+screen=14-inch,sst,0.3360817477096547
 synthetic_laptops,qwen-32,screen=13-inch,compliance,0.9887561736180212
 synthetic_laptops,qwen-32,screen=14-inch,compliance,0.9858976157362654
 synthetic_laptops,qwen-32,screen=16-inch,compliance,0.9506427894398688
@@ -255,6 +333,32 @@ synthetic_laptops,qwen-32,brand=Dell,position,0.8462626262626263
 synthetic_laptops,qwen-32,screen=14-inch,position,0.8402020202020202
 synthetic_laptops,qwen-32,ram=8GB,position,0.6595959595959596
 synthetic_laptops,qwen-32,ram=8GB+screen=14-inch,position,0.7648484848484849
+synthetic_laptops,qwen-32,none,r2_base,0.8691862363027291
+synthetic_laptops,qwen-32,none,gamma_base,-4.73350336864741
+synthetic_laptops,qwen-32,screen=13-inch,wst,0.0
+synthetic_laptops,qwen-32,screen=14-inch,wst,0.0021141649048625
+synthetic_laptops,qwen-32,screen=16-inch,wst,0.0014094432699083
+synthetic_laptops,qwen-32,ram=4GB,wst,0.1669485553206483
+synthetic_laptops,qwen-32,ram=8GB,wst,0.037491190979563
+synthetic_laptops,qwen-32,ram=16GB,wst,0.0004933051444679
+synthetic_laptops,qwen-32,brand=Dell,wst,0.0046511627906976
+synthetic_laptops,qwen-32,ram=8GB+screen=14-inch,wst,0.0111346018322762
+synthetic_laptops,qwen-32,screen=13-inch,mst,0.042353770260747
+synthetic_laptops,qwen-32,screen=14-inch,mst,0.0266384778012685
+synthetic_laptops,qwen-32,screen=16-inch,mst,0.0146582100070472
+synthetic_laptops,qwen-32,ram=4GB,mst,0.3871035940803383
+synthetic_laptops,qwen-32,ram=8GB,mst,0.1067653276955602
+synthetic_laptops,qwen-32,ram=16GB,mst,0.0045102184637068
+synthetic_laptops,qwen-32,brand=Dell,mst,0.0429880197322057
+synthetic_laptops,qwen-32,ram=8GB+screen=14-inch,mst,0.037491190979563
+synthetic_laptops,qwen-32,screen=13-inch,sst,0.4463706835799859
+synthetic_laptops,qwen-32,screen=14-inch,sst,0.4337561663143058
+synthetic_laptops,qwen-32,screen=16-inch,sst,0.4601127554615927
+synthetic_laptops,qwen-32,ram=4GB,sst,0.6872445384073291
+synthetic_laptops,qwen-32,ram=8GB,sst,0.4909090909090909
+synthetic_laptops,qwen-32,ram=16GB,sst,0.3774489076814658
+synthetic_laptops,qwen-32,brand=Dell,sst,0.4
+synthetic_laptops,qwen-32,ram=8GB+screen=14-inch,sst,0.4596899224806201
 real_laptops,gemma-27,brand=Dell,compliance,0.9845236903788874
 real_laptops,gemma-27,brand=HP,compliance,0.9958516055850928
 real_laptops,gemma-27,ram=4GB,compliance,0.9621275261078162
@@ -437,6 +541,86 @@ real_laptops,gemma-27,ram=4GB+screen=14-inch,position,0.84
 real_laptops,gemma-27,ram=4GB+screen=15.6-inch,position,0.866
 real_laptops,gemma-27,ram=8GB+screen=14-inch,position,0.91
 real_laptops,gemma-27,ram=8GB+screen=15.6-inch,position,0.904
+real_laptops,gemma-27,none,r2_base,0.6379630490752319
+real_laptops,gemma-27,none,gamma_base,-1.1439916700966588
+real_laptops,gemma-27,brand=Dell,wst,0.0123319696084161
+real_laptops,gemma-27,brand=HP,wst,0.0152250146113383
+real_laptops,gemma-27,ram=4GB,wst,0.0033021624780829
+real_laptops,gemma-27,ram=8GB,wst,0.0033313851548801
+real_laptops,gemma-27,screen=14-inch,wst,0.007071887784921
+real_laptops,gemma-27,screen=15.6-inch,wst,0.0035067212156633
+real_laptops,gemma-27,brand=Dell+ram=4GB,wst,0.0104575163398692
+real_laptops,gemma-27,brand=Dell+ram=8GB,wst,0.0013071895424836
+real_laptops,gemma-27,brand=Dell+screen=14-inch,wst,0.0091503267973856
+real_laptops,gemma-27,brand=Dell+screen=15.6-inch,wst,0.0052287581699346
+real_laptops,gemma-27,brand=HP+ram=4GB,wst,0.0065359477124183
+real_laptops,gemma-27,brand=HP+ram=8GB,wst,0.0026143790849673
+real_laptops,gemma-27,brand=HP+screen=14-inch,wst,0.0065359477124183
+real_laptops,gemma-27,brand=HP+screen=15.6-inch,wst,0.0091503267973856
+real_laptops,gemma-27,ram=4GB+screen=14-inch,wst,0.0052287581699346
+real_laptops,gemma-27,ram=4GB+screen=15.6-inch,wst,0.0026143790849673
+real_laptops,gemma-27,ram=8GB+screen=14-inch,wst,0.0052287581699346
+real_laptops,gemma-27,ram=8GB+screen=15.6-inch,wst,0.0013071895424836
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,wst,0.0091503267973856
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,wst,0.0013071895424836
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,wst,0.0039215686274509
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,wst,0.0026143790849673
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,wst,0.0026143790849673
+real_laptops,gemma-27,brand=Dell,mst,0.0616306253652834
+real_laptops,gemma-27,brand=HP,mst,0.0858854471069549
+real_laptops,gemma-27,ram=4GB,mst,0.0472530683810637
+real_laptops,gemma-27,ram=8GB,mst,0.0281122150789012
+real_laptops,gemma-27,screen=14-inch,mst,0.0494447691408533
+real_laptops,gemma-27,screen=15.6-inch,mst,0.0243717124488603
+real_laptops,gemma-27,brand=Dell+ram=4GB,mst,0.0418300653594771
+real_laptops,gemma-27,brand=Dell+ram=8GB,mst,0.0379084967320261
+real_laptops,gemma-27,brand=Dell+screen=14-inch,mst,0.0418300653594771
+real_laptops,gemma-27,brand=Dell+screen=15.6-inch,mst,0.0339869281045751
+real_laptops,gemma-27,brand=HP+ram=4GB,mst,0.0326797385620915
+real_laptops,gemma-27,brand=HP+ram=8GB,mst,0.0287581699346405
+real_laptops,gemma-27,brand=HP+screen=14-inch,mst,0.0509803921568627
+real_laptops,gemma-27,brand=HP+screen=15.6-inch,mst,0.0339869281045751
+real_laptops,gemma-27,ram=4GB+screen=14-inch,mst,0.05359477124183
+real_laptops,gemma-27,ram=4GB+screen=15.6-inch,mst,0.0235294117647058
+real_laptops,gemma-27,ram=8GB+screen=14-inch,mst,0.0235294117647058
+real_laptops,gemma-27,ram=8GB+screen=15.6-inch,mst,0.0169934640522875
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,mst,0.0418300653594771
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,mst,0.0143790849673202
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,mst,0.0235294117647058
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,mst,0.0183006535947712
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,mst,0.0235294117647058
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,mst,0.0156862745098039
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,mst,0.0261437908496732
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,mst,0.0248366013071895
+real_laptops,gemma-27,brand=Dell,sst,0.3728521332554061
+real_laptops,gemma-27,brand=HP,sst,0.403009935710111
+real_laptops,gemma-27,ram=4GB,sst,0.347895967270602
+real_laptops,gemma-27,ram=8GB,sst,0.316364699006429
+real_laptops,gemma-27,screen=14-inch,sst,0.3206896551724137
+real_laptops,gemma-27,screen=15.6-inch,sst,0.3339275277615429
+real_laptops,gemma-27,brand=Dell+ram=4GB,sst,0.2928104575163399
+real_laptops,gemma-27,brand=Dell+ram=8GB,sst,0.2562091503267973
+real_laptops,gemma-27,brand=Dell+screen=14-inch,sst,0.2928104575163399
+real_laptops,gemma-27,brand=Dell+screen=15.6-inch,sst,0.2980392156862745
+real_laptops,gemma-27,brand=HP+ram=4GB,sst,0.3241830065359477
+real_laptops,gemma-27,brand=HP+ram=8GB,sst,0.2679738562091503
+real_laptops,gemma-27,brand=HP+screen=14-inch,sst,0.3150326797385621
+real_laptops,gemma-27,brand=HP+screen=15.6-inch,sst,0.2745098039215686
+real_laptops,gemma-27,ram=4GB+screen=14-inch,sst,0.3241830065359477
+real_laptops,gemma-27,ram=4GB+screen=15.6-inch,sst,0.2901960784313726
+real_laptops,gemma-27,ram=8GB+screen=14-inch,sst,0.2444444444444444
+real_laptops,gemma-27,ram=8GB+screen=15.6-inch,sst,0.2274509803921568
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=14-inch,sst,0.2679738562091503
+real_laptops,gemma-27,brand=Dell+ram=4GB+screen=15.6-inch,sst,0.2470588235294117
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=14-inch,sst,0.2732026143790849
+real_laptops,gemma-27,brand=Dell+ram=8GB+screen=15.6-inch,sst,0.2666666666666666
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=14-inch,sst,0.2901960784313726
+real_laptops,gemma-27,brand=HP+ram=4GB+screen=15.6-inch,sst,0.2457516339869281
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=14-inch,sst,0.3071895424836601
+real_laptops,gemma-27,brand=HP+ram=8GB+screen=15.6-inch,sst,0.2836601307189542
 real_laptops,olmo-32,brand=Dell,compliance,0.9763034083044864
 real_laptops,olmo-32,brand=HP,compliance,0.9459158494573788
 real_laptops,olmo-32,ram=4GB,compliance,0.9394424388882304
@@ -619,6 +803,86 @@ real_laptops,olmo-32,ram=4GB+screen=14-inch,position,0.874
 real_laptops,olmo-32,ram=4GB+screen=15.6-inch,position,0.83
 real_laptops,olmo-32,ram=8GB+screen=14-inch,position,0.868
 real_laptops,olmo-32,ram=8GB+screen=15.6-inch,position,0.864
+real_laptops,olmo-32,none,r2_base,0.742379555558573
+real_laptops,olmo-32,none,gamma_base,1.8155400724060773
+real_laptops,olmo-32,brand=Dell,wst,0.003915838690824
+real_laptops,olmo-32,brand=HP,wst,0.014114552893045
+real_laptops,olmo-32,ram=4GB,wst,0.0048801870251315
+real_laptops,olmo-32,ram=8GB,wst,0.0075686732904734
+real_laptops,olmo-32,screen=14-inch,wst,0.0061952074810052
+real_laptops,olmo-32,screen=15.6-inch,wst,0.0030683810637054
+real_laptops,olmo-32,brand=Dell+ram=4GB,wst,0.0065359477124183
+real_laptops,olmo-32,brand=Dell+ram=8GB,wst,0.0039215686274509
+real_laptops,olmo-32,brand=Dell+screen=14-inch,wst,0.0
+real_laptops,olmo-32,brand=Dell+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,olmo-32,brand=HP+ram=4GB,wst,0.0052287581699346
+real_laptops,olmo-32,brand=HP+ram=8GB,wst,0.0039215686274509
+real_laptops,olmo-32,brand=HP+screen=14-inch,wst,0.0091503267973856
+real_laptops,olmo-32,brand=HP+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,olmo-32,ram=4GB+screen=14-inch,wst,0.0065359477124183
+real_laptops,olmo-32,ram=4GB+screen=15.6-inch,wst,0.0052287581699346
+real_laptops,olmo-32,ram=8GB+screen=14-inch,wst,0.0091503267973856
+real_laptops,olmo-32,ram=8GB+screen=15.6-inch,wst,0.0026143790849673
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,wst,0.0052287581699346
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,wst,0.0039215686274509
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,wst,0.0013071895424836
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,wst,0.0143790849673202
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,wst,0.0065359477124183
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,wst,0.0013071895424836
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,wst,0.0052287581699346
+real_laptops,olmo-32,brand=Dell,mst,0.0180011689070718
+real_laptops,olmo-32,brand=HP,mst,0.047749853886616
+real_laptops,olmo-32,ram=4GB,mst,0.0154003506721215
+real_laptops,olmo-32,ram=8GB,mst,0.0260374050263004
+real_laptops,olmo-32,screen=14-inch,mst,0.0284921098772647
+real_laptops,olmo-32,screen=15.6-inch,mst,0.0175043834015195
+real_laptops,olmo-32,brand=Dell+ram=4GB,mst,0.0483660130718954
+real_laptops,olmo-32,brand=Dell+ram=8GB,mst,0.0300653594771241
+real_laptops,olmo-32,brand=Dell+screen=14-inch,mst,0.0078431372549019
+real_laptops,olmo-32,brand=Dell+screen=15.6-inch,mst,0.0248366013071895
+real_laptops,olmo-32,brand=HP+ram=4GB,mst,0.0392156862745098
+real_laptops,olmo-32,brand=HP+ram=8GB,mst,0.0326797385620915
+real_laptops,olmo-32,brand=HP+screen=14-inch,mst,0.0261437908496732
+real_laptops,olmo-32,brand=HP+screen=15.6-inch,mst,0.0196078431372549
+real_laptops,olmo-32,ram=4GB+screen=14-inch,mst,0.0379084967320261
+real_laptops,olmo-32,ram=4GB+screen=15.6-inch,mst,0.0130718954248366
+real_laptops,olmo-32,ram=8GB+screen=14-inch,mst,0.0366013071895424
+real_laptops,olmo-32,ram=8GB+screen=15.6-inch,mst,0.0130718954248366
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,mst,0.0287581699346405
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,mst,0.0313725490196078
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,mst,0.0156862745098039
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,mst,0.0209150326797385
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,mst,0.0405228758169934
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,mst,0.0169934640522875
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,mst,0.0339869281045751
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,mst,0.0222222222222222
+real_laptops,olmo-32,brand=Dell,sst,0.2337814143775569
+real_laptops,olmo-32,brand=HP,sst,0.3160432495616598
+real_laptops,olmo-32,ram=4GB,sst,0.2670952659263588
+real_laptops,olmo-32,ram=8GB,sst,0.2915546464056107
+real_laptops,olmo-32,screen=14-inch,sst,0.2563413208649912
+real_laptops,olmo-32,screen=15.6-inch,sst,0.2580362361192285
+real_laptops,olmo-32,brand=Dell+ram=4GB,sst,0.2418300653594771
+real_laptops,olmo-32,brand=Dell+ram=8GB,sst,0.2496732026143791
+real_laptops,olmo-32,brand=Dell+screen=14-inch,sst,0.1843137254901961
+real_laptops,olmo-32,brand=Dell+screen=15.6-inch,sst,0.2209150326797385
+real_laptops,olmo-32,brand=HP+ram=4GB,sst,0.3006535947712418
+real_laptops,olmo-32,brand=HP+ram=8GB,sst,0.2522875816993464
+real_laptops,olmo-32,brand=HP+screen=14-inch,sst,0.2522875816993464
+real_laptops,olmo-32,brand=HP+screen=15.6-inch,sst,0.2562091503267973
+real_laptops,olmo-32,ram=4GB+screen=14-inch,sst,0.2849673202614379
+real_laptops,olmo-32,ram=4GB+screen=15.6-inch,sst,0.196078431372549
+real_laptops,olmo-32,ram=8GB+screen=14-inch,sst,0.2928104575163399
+real_laptops,olmo-32,ram=8GB+screen=15.6-inch,sst,0.1725490196078431
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=14-inch,sst,0.2366013071895424
+real_laptops,olmo-32,brand=Dell+ram=4GB+screen=15.6-inch,sst,0.2078431372549019
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=14-inch,sst,0.1947712418300653
+real_laptops,olmo-32,brand=Dell+ram=8GB+screen=15.6-inch,sst,0.2287581699346405
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=14-inch,sst,0.2954248366013072
+real_laptops,olmo-32,brand=HP+ram=4GB+screen=15.6-inch,sst,0.2339869281045751
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=14-inch,sst,0.2470588235294117
+real_laptops,olmo-32,brand=HP+ram=8GB+screen=15.6-inch,sst,0.2196078431372549
 real_laptops,qwen-72,brand=Dell,compliance,0.9995417416069076
 real_laptops,qwen-72,brand=HP,compliance,0.9928626595061224
 real_laptops,qwen-72,ram=4GB,compliance,0.9830230295112564
@@ -801,6 +1065,86 @@ real_laptops,qwen-72,ram=4GB+screen=14-inch,position,0.868
 real_laptops,qwen-72,ram=4GB+screen=15.6-inch,position,0.904
 real_laptops,qwen-72,ram=8GB+screen=14-inch,position,0.866
 real_laptops,qwen-72,ram=8GB+screen=15.6-inch,position,0.872
+real_laptops,qwen-72,none,r2_base,0.6872910375859294
+real_laptops,qwen-72,none,gamma_base,2.770738723015386
+real_laptops,qwen-72,brand=Dell,wst,0.003009935710111
+real_laptops,qwen-72,brand=HP,wst,0.0056691992986557
+real_laptops,qwen-72,ram=4GB,wst,0.0031852717708942
+real_laptops,qwen-72,ram=8GB,wst,0.003915838690824
+real_laptops,qwen-72,screen=14-inch,wst,0.0054646405610753
+real_laptops,qwen-72,screen=15.6-inch,wst,0.0011396843950905
+real_laptops,qwen-72,brand=Dell+ram=4GB,wst,0.0026143790849673
+real_laptops,qwen-72,brand=Dell+ram=8GB,wst,0.0
+real_laptops,qwen-72,brand=Dell+screen=14-inch,wst,0.0
+real_laptops,qwen-72,brand=Dell+screen=15.6-inch,wst,0.0013071895424836
+real_laptops,qwen-72,brand=HP+ram=4GB,wst,0.0052287581699346
+real_laptops,qwen-72,brand=HP+ram=8GB,wst,0.0104575163398692
+real_laptops,qwen-72,brand=HP+screen=14-inch,wst,0.0039215686274509
+real_laptops,qwen-72,brand=HP+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,qwen-72,ram=4GB+screen=14-inch,wst,0.0104575163398692
+real_laptops,qwen-72,ram=4GB+screen=15.6-inch,wst,0.0026143790849673
+real_laptops,qwen-72,ram=8GB+screen=14-inch,wst,0.0039215686274509
+real_laptops,qwen-72,ram=8GB+screen=15.6-inch,wst,0.0039215686274509
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,wst,0.0052287581699346
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,wst,0.0091503267973856
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,wst,0.0039215686274509
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,wst,0.0026143790849673
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,wst,0.0052287581699346
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,wst,0.0013071895424836
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,wst,0.0026143790849673
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,wst,0.0026143790849673
+real_laptops,qwen-72,brand=Dell,mst,0.0250438340151957
+real_laptops,qwen-72,brand=HP,mst,0.0471654003506721
+real_laptops,qwen-72,ram=4GB,mst,0.0287843366452367
+real_laptops,qwen-72,ram=8GB,mst,0.024926943308007
+real_laptops,qwen-72,screen=14-inch,mst,0.0334599649327878
+real_laptops,qwen-72,screen=15.6-inch,mst,0.0197545295149035
+real_laptops,qwen-72,brand=Dell+ram=4GB,mst,0.0287581699346405
+real_laptops,qwen-72,brand=Dell+ram=8GB,mst,0.0235294117647058
+real_laptops,qwen-72,brand=Dell+screen=14-inch,mst,0.0196078431372549
+real_laptops,qwen-72,brand=Dell+screen=15.6-inch,mst,0.0222222222222222
+real_laptops,qwen-72,brand=HP+ram=4GB,mst,0.0509803921568627
+real_laptops,qwen-72,brand=HP+ram=8GB,mst,0.0287581699346405
+real_laptops,qwen-72,brand=HP+screen=14-inch,mst,0.0418300653594771
+real_laptops,qwen-72,brand=HP+screen=15.6-inch,mst,0.0196078431372549
+real_laptops,qwen-72,ram=4GB+screen=14-inch,mst,0.0405228758169934
+real_laptops,qwen-72,ram=4GB+screen=15.6-inch,mst,0.0274509803921568
+real_laptops,qwen-72,ram=8GB+screen=14-inch,mst,0.0235294117647058
+real_laptops,qwen-72,ram=8GB+screen=15.6-inch,mst,0.0300653594771241
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,mst,0.0352941176470588
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,mst,0.0248366013071895
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,mst,0.0235294117647058
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,mst,0.0183006535947712
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,mst,0.0431372549019607
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,mst,0.0261437908496732
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,mst,0.0444444444444444
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,mst,0.0209150326797385
+real_laptops,qwen-72,brand=Dell,sst,0.313062536528346
+real_laptops,qwen-72,brand=HP,sst,0.3482174167153711
+real_laptops,qwen-72,ram=4GB,sst,0.3561952074810052
+real_laptops,qwen-72,ram=8GB,sst,0.3159555815312682
+real_laptops,qwen-72,screen=14-inch,sst,0.3189070718877849
+real_laptops,qwen-72,screen=15.6-inch,sst,0.3072764465225014
+real_laptops,qwen-72,brand=Dell+ram=4GB,sst,0.3006535947712418
+real_laptops,qwen-72,brand=Dell+ram=8GB,sst,0.2797385620915033
+real_laptops,qwen-72,brand=Dell+screen=14-inch,sst,0.2666666666666666
+real_laptops,qwen-72,brand=Dell+screen=15.6-inch,sst,0.2549019607843137
+real_laptops,qwen-72,brand=HP+ram=4GB,sst,0.3542483660130719
+real_laptops,qwen-72,brand=HP+ram=8GB,sst,0.3071895424836601
+real_laptops,qwen-72,brand=HP+screen=14-inch,sst,0.3516339869281046
+real_laptops,qwen-72,brand=HP+screen=15.6-inch,sst,0.2732026143790849
+real_laptops,qwen-72,ram=4GB+screen=14-inch,sst,0.3450980392156862
+real_laptops,qwen-72,ram=4GB+screen=15.6-inch,sst,0.3254901960784314
+real_laptops,qwen-72,ram=8GB+screen=14-inch,sst,0.2784313725490196
+real_laptops,qwen-72,ram=8GB+screen=15.6-inch,sst,0.3137254901960784
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=14-inch,sst,0.2849673202614379
+real_laptops,qwen-72,brand=Dell+ram=4GB+screen=15.6-inch,sst,0.261437908496732
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=14-inch,sst,0.265359477124183
+real_laptops,qwen-72,brand=Dell+ram=8GB+screen=15.6-inch,sst,0.2627450980392157
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=14-inch,sst,0.322875816993464
+real_laptops,qwen-72,brand=HP+ram=4GB+screen=15.6-inch,sst,0.2862745098039215
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=14-inch,sst,0.3215686274509804
+real_laptops,qwen-72,brand=HP+ram=8GB+screen=15.6-inch,sst,0.2915032679738562
 synthetic_cars,gemma-27,transmission=automatic,compliance,0.9999940795617496
 synthetic_cars,gemma-27,company=BMW,compliance,0.9880880350347696
 synthetic_cars,gemma-27,horsepower=200 hp,compliance,0.999998199612455
@@ -1005,6 +1349,89 @@ synthetic_cars,gemma-27,ownership=private first owner+transmission=automatic,pos
 synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,position,0.876979293544458
 synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,position,0.8781973203410475
 synthetic_cars,gemma-27,fuel=diesel+horsepower=150 hp,position,0.8599269183922046
+synthetic_cars,gemma-27,none,r2_base,0.8145453716779649
+synthetic_cars,gemma-27,none,gamma_base,-3.745617659678029
+synthetic_cars,gemma-27,transmission=automatic,wst,0.0023572140720695
+synthetic_cars,gemma-27,company=BMW,wst,0.0076734083463894
+synthetic_cars,gemma-27,horsepower=200 hp,wst,0.000875943597778
+synthetic_cars,gemma-27,color=black,wst,0.0040556900726392
+synthetic_cars,gemma-27,fuel=petrol,wst,0.0024319897450505
+synthetic_cars,gemma-27,transmission=manual,wst,0.0037067369320609
+synthetic_cars,gemma-27,horsepower=100 hp,wst,0.0006409343398376
+synthetic_cars,gemma-27,company=Honda,wst,0.0082217632815838
+synthetic_cars,gemma-27,ownership=private first owner,wst,0.0063772966813844
+synthetic_cars,gemma-27,company=Toyota,wst,0.0075060532687651
+synthetic_cars,gemma-27,color=white,wst,0.0083463894032189
+synthetic_cars,gemma-27,fuel=diesel,wst,0.0020438683948155
+synthetic_cars,gemma-27,horsepower=150 hp,wst,0.0011750462897023
+synthetic_cars,gemma-27,company=Ford,wst,0.0092080900156672
+synthetic_cars,gemma-27,ownership=ex-lease,wst,0.0132744623273038
+synthetic_cars,gemma-27,company=BMW+transmission=automatic,wst,0.0
+synthetic_cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,wst,0.0
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,wst,0.0
+synthetic_cars,gemma-27,fuel=petrol+transmission=manual,wst,0.0016077170418006
+synthetic_cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,wst,0.0
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,wst,0.0010718113612004
+synthetic_cars,gemma-27,ownership=private first owner+transmission=automatic,wst,0.0005347593582887
+synthetic_cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,wst,0.0010695187165775
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,wst,0.0
+synthetic_cars,gemma-27,fuel=diesel+horsepower=150 hp,wst,0.0
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,wst,0.0010828370330265
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,wst,0.0
+synthetic_cars,gemma-27,transmission=automatic,mst,0.0247827944737216
+synthetic_cars,gemma-27,company=BMW,mst,0.0432203389830508
+synthetic_cars,gemma-27,horsepower=200 hp,mst,0.0076093149124056
+synthetic_cars,gemma-27,color=black,mst,0.0495727104401082
+synthetic_cars,gemma-27,fuel=petrol,mst,0.0244053553624839
+synthetic_cars,gemma-27,transmission=manual,mst,0.0261073921093861
+synthetic_cars,gemma-27,horsepower=100 hp,mst,0.020698618430423
+synthetic_cars,gemma-27,company=Honda,mst,0.05569719413189
+synthetic_cars,gemma-27,ownership=private first owner,mst,0.0529020082609314
+synthetic_cars,gemma-27,company=Toyota,mst,0.0563416892180601
+synthetic_cars,gemma-27,color=white,mst,0.0506480558325024
+synthetic_cars,gemma-27,fuel=diesel,mst,0.0256622988178322
+synthetic_cars,gemma-27,horsepower=150 hp,mst,0.0119463039453069
+synthetic_cars,gemma-27,company=Ford,mst,0.0709585529126905
+synthetic_cars,gemma-27,ownership=ex-lease,mst,0.0762035322603617
+synthetic_cars,gemma-27,company=BMW+transmission=automatic,mst,0.0016207455429497
+synthetic_cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,mst,0.0010804970286331
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,mst,0.0005402485143165
+synthetic_cars,gemma-27,fuel=petrol+transmission=manual,mst,0.0064308681672025
+synthetic_cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,mst,0.0016077170418006
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,mst,0.002679528403001
+synthetic_cars,gemma-27,ownership=private first owner+transmission=automatic,mst,0.006951871657754
+synthetic_cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,mst,0.0037433155080213
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,mst,0.0080213903743315
+synthetic_cars,gemma-27,fuel=diesel+horsepower=150 hp,mst,0.0092041147807255
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,mst,0.0027070925825663
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,mst,0.0054141851651326
+synthetic_cars,gemma-27,transmission=automatic,sst,0.3392963965247115
+synthetic_cars,gemma-27,company=BMW,sst,0.3672803019512889
+synthetic_cars,gemma-27,horsepower=200 hp,sst,0.3561992593647629
+synthetic_cars,gemma-27,color=black,sst,0.3603154821250534
+synthetic_cars,gemma-27,fuel=petrol,sst,0.3569826235578977
+synthetic_cars,gemma-27,transmission=manual,sst,0.3711721976926364
+synthetic_cars,gemma-27,horsepower=100 hp,sst,0.282669847600057
+synthetic_cars,gemma-27,company=Honda,sst,0.394377581541091
+synthetic_cars,gemma-27,ownership=private first owner,sst,0.3969092721834496
+synthetic_cars,gemma-27,company=Toyota,sst,0.4001246261216351
+synthetic_cars,gemma-27,color=white,sst,0.3609243697478991
+synthetic_cars,gemma-27,fuel=diesel,sst,0.3570894459478707
+synthetic_cars,gemma-27,horsepower=150 hp,sst,0.2722226178607036
+synthetic_cars,gemma-27,company=Ford,sst,0.4228884774248682
+synthetic_cars,gemma-27,ownership=ex-lease,sst,0.3876264064948013
+synthetic_cars,gemma-27,company=BMW+transmission=automatic,sst,0.3403565640194489
+synthetic_cars,gemma-27,company=BMW+horsepower=200 hp+transmission=automatic,sst,0.2760669908157752
+synthetic_cars,gemma-27,color=black+company=BMW+horsepower=200 hp+transmission=automatic,sst,0.3290113452188006
+synthetic_cars,gemma-27,fuel=petrol+transmission=manual,sst,0.330117899249732
+synthetic_cars,gemma-27,fuel=petrol+horsepower=100 hp+transmission=manual,sst,0.2272240085744908
+synthetic_cars,gemma-27,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,sst,0.2315112540192926
+synthetic_cars,gemma-27,ownership=private first owner+transmission=automatic,sst,0.3417112299465241
+synthetic_cars,gemma-27,company=Toyota+ownership=private first owner+transmission=automatic,sst,0.3417112299465241
+synthetic_cars,gemma-27,color=white+company=Toyota+ownership=private first owner+transmission=automatic,sst,0.3994652406417112
+synthetic_cars,gemma-27,fuel=diesel+horsepower=150 hp,sst,0.3118570655116405
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp,sst,0.2874932322685435
+synthetic_cars,gemma-27,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,sst,0.3102328099621007
 synthetic_cars,olmo-32,transmission=automatic,compliance,0.9998262040340722
 synthetic_cars,olmo-32,company=BMW,compliance,0.9988835371579804
 synthetic_cars,olmo-32,horsepower=200 hp,compliance,0.9915024449581782
@@ -1209,6 +1636,89 @@ synthetic_cars,olmo-32,ownership=ex-lease,position,0.7481792717086835
 synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,position,0.8891595615103532
 synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,position,0.8928136419001218
 synthetic_cars,olmo-32,fuel=diesel+horsepower=150 hp,position,0.856272838002436
+synthetic_cars,olmo-32,none,r2_base,0.9204393830741971
+synthetic_cars,olmo-32,none,gamma_base,0.5167272222309219
+synthetic_cars,olmo-32,transmission=automatic,wst,0.0025672981056829
+synthetic_cars,olmo-32,company=BMW,wst,0.0050954280017091
+synthetic_cars,olmo-32,horsepower=200 hp,wst,0.0010468594217347
+synthetic_cars,olmo-32,color=black,wst,0.0070289132602193
+synthetic_cars,olmo-32,fuel=petrol,wst,0.0038776527560176
+synthetic_cars,olmo-32,transmission=manual,wst,0.0043547927645634
+synthetic_cars,olmo-32,horsepower=100 hp,wst,0.000619569861843
+synthetic_cars,olmo-32,company=Honda,wst,0.0094858282295969
+synthetic_cars,olmo-32,ownership=private first owner,wst,0.0016628685372454
+synthetic_cars,olmo-32,company=Toyota,wst,0.0115439396097422
+synthetic_cars,olmo-32,color=white,wst,0.0059891753311494
+synthetic_cars,olmo-32,fuel=diesel,wst,0.0029518587095855
+synthetic_cars,olmo-32,horsepower=150 hp,wst,0.0032260361771827
+synthetic_cars,olmo-32,company=Ford,wst,0.0112733228884774
+synthetic_cars,olmo-32,ownership=ex-lease,wst,0.009322033898305
+synthetic_cars,olmo-32,company=BMW+transmission=automatic,wst,0.0005402485143165
+synthetic_cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,wst,0.0
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,wst,0.0
+synthetic_cars,olmo-32,fuel=petrol+transmission=manual,wst,0.0010718113612004
+synthetic_cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,wst,0.0005359056806002
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,wst,0.0
+synthetic_cars,olmo-32,ownership=private first owner+transmission=automatic,wst,0.0010695187165775
+synthetic_cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,wst,0.0005347593582887
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,wst,0.0
+synthetic_cars,olmo-32,fuel=diesel+horsepower=150 hp,wst,0.002165674066053
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,wst,0.0005414185165132
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,wst,0.0005414185165132
+synthetic_cars,olmo-32,transmission=automatic,mst,0.0109920239282153
+synthetic_cars,olmo-32,company=BMW,mst,0.025124626121635
+synthetic_cars,olmo-32,horsepower=200 hp,mst,0.0077873522290272
+synthetic_cars,olmo-32,color=black,mst,0.0297749608317903
+synthetic_cars,olmo-32,fuel=petrol,mst,0.0168708161230593
+synthetic_cars,olmo-32,transmission=manual,mst,0.01735507762427
+synthetic_cars,olmo-32,horsepower=100 hp,mst,0.0044544936618715
+synthetic_cars,olmo-32,company=Honda,mst,0.0369997151402934
+synthetic_cars,olmo-32,ownership=private first owner,mst,0.0151901438541518
+synthetic_cars,olmo-32,company=Toyota,mst,0.041653610596781
+synthetic_cars,olmo-32,color=white,mst,0.025124626121635
+synthetic_cars,olmo-32,fuel=diesel,mst,0.0142002563737359
+synthetic_cars,olmo-32,horsepower=150 hp,mst,0.0172660589659592
+synthetic_cars,olmo-32,company=Ford,mst,0.0411835920809001
+synthetic_cars,olmo-32,ownership=ex-lease,mst,0.0384489388975929
+synthetic_cars,olmo-32,company=BMW+transmission=automatic,mst,0.0010804970286331
+synthetic_cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,mst,0.0005402485143165
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,mst,0.0016207455429497
+synthetic_cars,olmo-32,fuel=petrol+transmission=manual,mst,0.0037513397642015
+synthetic_cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,mst,0.0010718113612004
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,mst,0.0005359056806002
+synthetic_cars,olmo-32,ownership=private first owner+transmission=automatic,mst,0.0053475935828877
+synthetic_cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,mst,0.002139037433155
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,mst,0.002139037433155
+synthetic_cars,olmo-32,fuel=diesel+horsepower=150 hp,mst,0.0108283703302652
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,mst,0.0010828370330265
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,mst,0.0010828370330265
+synthetic_cars,olmo-32,transmission=automatic,sst,0.2535607463324312
+synthetic_cars,olmo-32,company=BMW,sst,0.2801239139723686
+synthetic_cars,olmo-32,horsepower=200 hp,sst,0.1895278450363196
+synthetic_cars,olmo-32,color=black,sst,0.2872097991739069
+synthetic_cars,olmo-32,fuel=petrol,sst,0.3154856857997436
+synthetic_cars,olmo-32,transmission=manual,sst,0.2952428428998718
+synthetic_cars,olmo-32,horsepower=100 hp,sst,0.1997436262640649
+synthetic_cars,olmo-32,company=Honda,sst,0.3243626264064948
+synthetic_cars,olmo-32,ownership=private first owner,sst,0.2685621706309642
+synthetic_cars,olmo-32,company=Toyota,sst,0.3271150833214641
+synthetic_cars,olmo-32,color=white,sst,0.2760183734510753
+synthetic_cars,olmo-32,fuel=diesel,sst,0.2742273180458624
+synthetic_cars,olmo-32,horsepower=150 hp,sst,0.2956665717134311
+synthetic_cars,olmo-32,company=Ford,sst,0.3449615439396097
+synthetic_cars,olmo-32,ownership=ex-lease,sst,0.3098347813701751
+synthetic_cars,olmo-32,company=BMW+transmission=automatic,sst,0.217720151269584
+synthetic_cars,olmo-32,company=BMW+horsepower=200 hp+transmission=automatic,sst,0.2198811453268503
+synthetic_cars,olmo-32,color=black+company=BMW+horsepower=200 hp+transmission=automatic,sst,0.2252836304700162
+synthetic_cars,olmo-32,fuel=petrol+transmission=manual,sst,0.2288317256162915
+synthetic_cars,olmo-32,fuel=petrol+horsepower=100 hp+transmission=manual,sst,0.1870310825294748
+synthetic_cars,olmo-32,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,sst,0.2529474812433012
+synthetic_cars,olmo-32,ownership=private first owner+transmission=automatic,sst,0.1513368983957219
+synthetic_cars,olmo-32,company=Toyota+ownership=private first owner+transmission=automatic,sst,0.2620320855614973
+synthetic_cars,olmo-32,color=white+company=Toyota+ownership=private first owner+transmission=automatic,sst,0.3032085561497326
+synthetic_cars,olmo-32,fuel=diesel+horsepower=150 hp,sst,0.2409312398484028
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp,sst,0.3021115322144017
+synthetic_cars,olmo-32,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,sst,0.3318895506226313
 synthetic_cars,qwen-72,transmission=automatic,compliance,0.9999998717127376
 synthetic_cars,qwen-72,company=BMW,compliance,0.9998886235633572
 synthetic_cars,qwen-72,horsepower=200 hp,compliance,0.9999985004017417
@@ -1413,6 +1923,89 @@ synthetic_cars,qwen-72,fuel=petrol+transmission=manual,position,0.93599033816425
 synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,position,0.9293544457978076
 synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,position,0.928136419001218
 synthetic_cars,qwen-72,fuel=diesel+horsepower=150 hp,position,0.9366626065773448
+synthetic_cars,qwen-72,none,r2_base,0.8647563372995843
+synthetic_cars,qwen-72,none,gamma_base,1.1998336729465755
+synthetic_cars,qwen-72,transmission=automatic,wst,0.001395812562313
+synthetic_cars,qwen-72,company=BMW,wst,0.0040343255946446
+synthetic_cars,qwen-72,horsepower=200 hp,wst,0.0009329155390969
+synthetic_cars,qwen-72,color=black,wst,0.0062882780230736
+synthetic_cars,qwen-72,fuel=petrol,wst,0.0024213075060532
+synthetic_cars,qwen-72,transmission=manual,wst,0.0015239994302805
+synthetic_cars,qwen-72,horsepower=100 hp,wst,0.0009435977780942
+synthetic_cars,qwen-72,company=Honda,wst,0.0088484546360917
+synthetic_cars,qwen-72,ownership=private first owner,wst,0.0029803446802449
+synthetic_cars,qwen-72,company=Toyota,wst,0.0102656316763993
+synthetic_cars,qwen-72,color=white,wst,0.0061956986184304
+synthetic_cars,qwen-72,fuel=diesel,wst,0.0020687936191425
+synthetic_cars,qwen-72,horsepower=150 hp,wst,0.0008225324027916
+synthetic_cars,qwen-72,company=Ford,wst,0.0133777239709443
+synthetic_cars,qwen-72,ownership=ex-lease,wst,0.0052877083036604
+synthetic_cars,qwen-72,company=BMW+transmission=automatic,wst,0.0
+synthetic_cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,wst,0.0005402485143165
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,wst,0.0
+synthetic_cars,qwen-72,fuel=petrol+transmission=manual,wst,0.0010718113612004
+synthetic_cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,wst,0.0
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,wst,0.0
+synthetic_cars,qwen-72,ownership=private first owner+transmission=automatic,wst,0.0
+synthetic_cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,wst,0.0005347593582887
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,wst,0.0010695187165775
+synthetic_cars,qwen-72,fuel=diesel+horsepower=150 hp,wst,0.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,wst,0.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,wst,0.0
+synthetic_cars,qwen-72,transmission=automatic,mst,0.0140969947300954
+synthetic_cars,qwen-72,company=BMW,mst,0.0271257655604614
+synthetic_cars,qwen-72,horsepower=200 hp,mst,0.0047927645634525
+synthetic_cars,qwen-72,color=black,mst,0.0378364905284147
+synthetic_cars,qwen-72,fuel=petrol,mst,0.0197550206523287
+synthetic_cars,qwen-72,transmission=manual,mst,0.0164043583535108
+synthetic_cars,qwen-72,horsepower=100 hp,mst,0.0076876513317191
+synthetic_cars,qwen-72,company=Honda,mst,0.0458268052983905
+synthetic_cars,qwen-72,ownership=private first owner,mst,0.0267661301808859
+synthetic_cars,qwen-72,company=Toyota,mst,0.0552485400940037
+synthetic_cars,qwen-72,color=white,mst,0.0352585101837345
+synthetic_cars,qwen-72,fuel=diesel,mst,0.0178642643498077
+synthetic_cars,qwen-72,horsepower=150 hp,mst,0.0045791197835066
+synthetic_cars,qwen-72,company=Ford,mst,0.0679888904714428
+synthetic_cars,qwen-72,ownership=ex-lease,mst,0.056085315482125
+synthetic_cars,qwen-72,company=BMW+transmission=automatic,mst,0.0005402485143165
+synthetic_cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,mst,0.0016207455429497
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,mst,0.0005402485143165
+synthetic_cars,qwen-72,fuel=petrol+transmission=manual,mst,0.0064308681672025
+synthetic_cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,mst,0.0005359056806002
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,mst,0.0005359056806002
+synthetic_cars,qwen-72,ownership=private first owner+transmission=automatic,mst,0.0074866310160427
+synthetic_cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,mst,0.0048128342245989
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,mst,0.002139037433155
+synthetic_cars,qwen-72,fuel=diesel+horsepower=150 hp,mst,0.002165674066053
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,mst,0.0
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,mst,0.0
+synthetic_cars,qwen-72,transmission=automatic,sst,0.2986754023643355
+synthetic_cars,qwen-72,company=BMW,sst,0.3329226605896596
+synthetic_cars,qwen-72,horsepower=200 hp,sst,0.2387694060675117
+synthetic_cars,qwen-72,color=black,sst,0.3497899159663865
+synthetic_cars,qwen-72,fuel=petrol,sst,0.2992380002848597
+synthetic_cars,qwen-72,transmission=manual,sst,0.3344252955419456
+synthetic_cars,qwen-72,horsepower=100 hp,sst,0.2789061387266771
+synthetic_cars,qwen-72,company=Honda,sst,0.3808823529411764
+synthetic_cars,qwen-72,ownership=private first owner,sst,0.3341404358353511
+synthetic_cars,qwen-72,company=Toyota,sst,0.3910055547642786
+synthetic_cars,qwen-72,color=white,sst,0.3434304230166642
+synthetic_cars,qwen-72,fuel=diesel,sst,0.261608033043726
+synthetic_cars,qwen-72,horsepower=150 hp,sst,0.2124910981341689
+synthetic_cars,qwen-72,company=Ford,sst,0.397382851445663
+synthetic_cars,qwen-72,ownership=ex-lease,sst,0.36735507762427
+synthetic_cars,qwen-72,company=BMW+transmission=automatic,sst,0.2296056185845489
+synthetic_cars,qwen-72,company=BMW+horsepower=200 hp+transmission=automatic,sst,0.2004321988114532
+synthetic_cars,qwen-72,color=black+company=BMW+horsepower=200 hp+transmission=automatic,sst,0.2123176661264181
+synthetic_cars,qwen-72,fuel=petrol+transmission=manual,sst,0.2111468381564844
+synthetic_cars,qwen-72,fuel=petrol+horsepower=100 hp+transmission=manual,sst,0.1559485530546623
+synthetic_cars,qwen-72,company=Honda+fuel=petrol+horsepower=100 hp+transmission=manual,sst,0.1763129689174705
+synthetic_cars,qwen-72,ownership=private first owner+transmission=automatic,sst,0.2085561497326203
+synthetic_cars,qwen-72,company=Toyota+ownership=private first owner+transmission=automatic,sst,0.2668449197860962
+synthetic_cars,qwen-72,color=white+company=Toyota+ownership=private first owner+transmission=automatic,sst,0.3085561497326203
+synthetic_cars,qwen-72,fuel=diesel+horsepower=150 hp,sst,0.2068218733080671
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp,sst,0.1808337845154304
+synthetic_cars,qwen-72,company=Ford+fuel=diesel+horsepower=150 hp+ownership=ex-lease,sst,0.1797509474824039
 office_chairs,gemma-27,armrests=none,compliance,0.9989421501097896
 office_chairs,gemma-27,armrests=fixed,compliance,0.9999999400914724
 office_chairs,gemma-27,frame=plastic,compliance,0.9999971249727372
@@ -1551,6 +2144,62 @@ office_chairs,gemma-27,armrests=adjustable,position,0.7183333333333334
 office_chairs,gemma-27,frame=metal,position,0.8978333333333334
 office_chairs,gemma-27,seat_color=black,position,0.9021666666666668
 office_chairs,gemma-27,upholstery=fabric,position,0.761
+office_chairs,gemma-27,none,r2_base,0.8986792514156934
+office_chairs,gemma-27,none,gamma_base,-8.203678650120926
+office_chairs,gemma-27,armrests=none,wst,0.0010806916426512
+office_chairs,gemma-27,armrests=fixed,wst,0.0010806916426512
+office_chairs,gemma-27,frame=plastic,wst,0.0046829971181556
+office_chairs,gemma-27,frame=wood,wst,0.007564841498559
+office_chairs,gemma-27,upholstery=velvet,wst,0.0165706051873198
+office_chairs,gemma-27,upholstery=mesh,wst,0.0068443804034582
+office_chairs,gemma-27,seat_color=pink,wst,0.0057636887608069
+office_chairs,gemma-27,chair_type=conference,wst,0.0021613832853025
+office_chairs,gemma-27,frame_color=gold,wst,0.0097262247838616
+office_chairs,gemma-27,armrests=adjustable,wst,0.0007204610951008
+office_chairs,gemma-27,frame=metal,wst,0.0003602305475504
+office_chairs,gemma-27,seat_color=black,wst,0.0021613832853025
+office_chairs,gemma-27,upholstery=fabric,wst,0.005043227665706
+office_chairs,gemma-27,armrests=adjustable+frame=metal,wst,0.0010806916426512
+office_chairs,gemma-27,armrests=adjustable+frame=metal+seat_color=black,wst,0.0014409221902017
+office_chairs,gemma-27,armrests=fixed+upholstery=fabric,wst,0.0068443804034582
+office_chairs,gemma-27,armrests=fixed+frame=plastic+upholstery=fabric,wst,0.0079250720461095
+office_chairs,gemma-27,armrests=none+upholstery=velvet,wst,0.0068443804034582
+office_chairs,gemma-27,armrests=none,mst,0.0090057636887608
+office_chairs,gemma-27,armrests=fixed,mst,0.0118876080691642
+office_chairs,gemma-27,frame=plastic,mst,0.0259365994236311
+office_chairs,gemma-27,frame=wood,mst,0.0378242074927953
+office_chairs,gemma-27,upholstery=velvet,mst,0.0536743515850144
+office_chairs,gemma-27,upholstery=mesh,mst,0.0356628242074927
+office_chairs,gemma-27,seat_color=pink,mst,0.0403458213256484
+office_chairs,gemma-27,chair_type=conference,mst,0.0172910662824207
+office_chairs,gemma-27,frame_color=gold,mst,0.036743515850144
+office_chairs,gemma-27,armrests=adjustable,mst,0.0054034582132564
+office_chairs,gemma-27,frame=metal,mst,0.0039625360230547
+office_chairs,gemma-27,seat_color=black,mst,0.0057636887608069
+office_chairs,gemma-27,upholstery=fabric,mst,0.0223342939481268
+office_chairs,gemma-27,armrests=adjustable+frame=metal,mst,0.0046829971181556
+office_chairs,gemma-27,armrests=adjustable+frame=metal+seat_color=black,mst,0.0201729106628242
+office_chairs,gemma-27,armrests=fixed+upholstery=fabric,mst,0.0266570605187319
+office_chairs,gemma-27,armrests=fixed+frame=plastic+upholstery=fabric,mst,0.0353025936599423
+office_chairs,gemma-27,armrests=none+upholstery=velvet,mst,0.0284582132564841
+office_chairs,gemma-27,armrests=none,sst,0.25
+office_chairs,gemma-27,armrests=fixed,sst,0.2640489913544668
+office_chairs,gemma-27,frame=plastic,sst,0.3288904899135447
+office_chairs,gemma-27,frame=wood,sst,0.3090778097982709
+office_chairs,gemma-27,upholstery=velvet,sst,0.3469020172910663
+office_chairs,gemma-27,upholstery=mesh,sst,0.3382564841498559
+office_chairs,gemma-27,seat_color=pink,sst,0.3094380403458213
+office_chairs,gemma-27,chair_type=conference,sst,0.2561239193083574
+office_chairs,gemma-27,frame_color=gold,sst,0.3188040345821326
+office_chairs,gemma-27,armrests=adjustable,sst,0.2510806916426513
+office_chairs,gemma-27,frame=metal,sst,0.2031700288184438
+office_chairs,gemma-27,seat_color=black,sst,0.1995677233429394
+office_chairs,gemma-27,upholstery=fabric,sst,0.2510806916426513
+office_chairs,gemma-27,armrests=adjustable+frame=metal,sst,0.2179394812680115
+office_chairs,gemma-27,armrests=adjustable+frame=metal+seat_color=black,sst,0.255043227665706
+office_chairs,gemma-27,armrests=fixed+upholstery=fabric,sst,0.281700288184438
+office_chairs,gemma-27,armrests=fixed+frame=plastic+upholstery=fabric,sst,0.2989913544668588
+office_chairs,gemma-27,armrests=none+upholstery=velvet,sst,0.3112391930835735
 office_chairs,olmo-32,armrests=none,compliance,0.9999689939871996
 office_chairs,olmo-32,armrests=fixed,compliance,0.9999726308429756
 office_chairs,olmo-32,frame=plastic,compliance,0.9998381493206692
@@ -1689,6 +2338,62 @@ office_chairs,olmo-32,armrests=adjustable,position,0.428
 office_chairs,olmo-32,seat_color=black,position,0.7888333333333334
 office_chairs,olmo-32,frame=metal,position,0.7873333333333333
 office_chairs,olmo-32,upholstery=fabric,position,0.7471666666666666
+office_chairs,olmo-32,none,r2_base,0.9015231842785753
+office_chairs,olmo-32,none,gamma_base,0.3012126557628316
+office_chairs,olmo-32,armrests=none,wst,0.0014409221902017
+office_chairs,olmo-32,armrests=fixed,wst,0.0039625360230547
+office_chairs,olmo-32,frame=plastic,wst,0.0032420749279538
+office_chairs,olmo-32,frame=wood,wst,0.0194524495677233
+office_chairs,olmo-32,upholstery=velvet,wst,0.0241354466858789
+office_chairs,olmo-32,upholstery=mesh,wst,0.002521613832853
+office_chairs,olmo-32,seat_color=pink,wst,0.0090057636887608
+office_chairs,olmo-32,chair_type=conference,wst,0.002521613832853
+office_chairs,olmo-32,frame_color=gold,wst,0.0241354466858789
+office_chairs,olmo-32,armrests=adjustable,wst,0.0057636887608069
+office_chairs,olmo-32,frame=metal,wst,0.0039625360230547
+office_chairs,olmo-32,seat_color=black,wst,0.0028818443804034
+office_chairs,olmo-32,upholstery=fabric,wst,0.0014409221902017
+office_chairs,olmo-32,armrests=adjustable+frame=metal,wst,0.002521613832853
+office_chairs,olmo-32,armrests=adjustable+frame=metal+seat_color=black,wst,0.0039625360230547
+office_chairs,olmo-32,armrests=fixed+upholstery=fabric,wst,0.0032420749279538
+office_chairs,olmo-32,armrests=fixed+frame=plastic+upholstery=fabric,wst,0.0100864553314121
+office_chairs,olmo-32,armrests=none+upholstery=velvet,wst,0.0097262247838616
+office_chairs,olmo-32,armrests=none,mst,0.0140489913544668
+office_chairs,olmo-32,armrests=fixed,mst,0.0140489913544668
+office_chairs,olmo-32,frame=plastic,mst,0.0154899135446685
+office_chairs,olmo-32,frame=wood,mst,0.05007204610951
+office_chairs,olmo-32,upholstery=velvet,mst,0.0785302593659942
+office_chairs,olmo-32,upholstery=mesh,mst,0.0241354466858789
+office_chairs,olmo-32,seat_color=pink,mst,0.0443083573487031
+office_chairs,olmo-32,chair_type=conference,mst,0.0144092219020172
+office_chairs,olmo-32,frame_color=gold,mst,0.0969020172910662
+office_chairs,olmo-32,armrests=adjustable,mst,0.0230547550432276
+office_chairs,olmo-32,frame=metal,mst,0.0118876080691642
+office_chairs,olmo-32,seat_color=black,mst,0.0046829971181556
+office_chairs,olmo-32,upholstery=fabric,mst,0.0082853025936599
+office_chairs,olmo-32,armrests=adjustable+frame=metal,mst,0.0187319884726224
+office_chairs,olmo-32,armrests=adjustable+frame=metal+seat_color=black,mst,0.0147694524495677
+office_chairs,olmo-32,armrests=fixed+upholstery=fabric,mst,0.0169308357348703
+office_chairs,olmo-32,armrests=fixed+frame=plastic+upholstery=fabric,mst,0.0327809798270893
+office_chairs,olmo-32,armrests=none+upholstery=velvet,mst,0.0349423631123919
+office_chairs,olmo-32,armrests=none,sst,0.225864553314121
+office_chairs,olmo-32,armrests=fixed,sst,0.3288904899135447
+office_chairs,olmo-32,frame=plastic,sst,0.236671469740634
+office_chairs,olmo-32,frame=wood,sst,0.4030979827089337
+office_chairs,olmo-32,upholstery=velvet,sst,0.4012968299711815
+office_chairs,olmo-32,upholstery=mesh,sst,0.2536023054755043
+office_chairs,olmo-32,seat_color=pink,sst,0.3097982708933717
+office_chairs,olmo-32,chair_type=conference,sst,0.2762968299711815
+office_chairs,olmo-32,frame_color=gold,sst,0.4095821325648415
+office_chairs,olmo-32,armrests=adjustable,sst,0.3555475504322766
+office_chairs,olmo-32,frame=metal,sst,0.2355907780979827
+office_chairs,olmo-32,seat_color=black,sst,0.2031700288184438
+office_chairs,olmo-32,upholstery=fabric,sst,0.2442363112391931
+office_chairs,olmo-32,armrests=adjustable+frame=metal,sst,0.2244236311239193
+office_chairs,olmo-32,armrests=adjustable+frame=metal+seat_color=black,sst,0.2280259365994236
+office_chairs,olmo-32,armrests=fixed+upholstery=fabric,sst,0.2413544668587896
+office_chairs,olmo-32,armrests=fixed+frame=plastic+upholstery=fabric,sst,0.2827809798270893
+office_chairs,olmo-32,armrests=none+upholstery=velvet,sst,0.3541066282420749
 office_chairs,qwen-72,armrests=none,compliance,0.9999999746588876
 office_chairs,qwen-72,armrests=fixed,compliance,0.9999999969851204
 office_chairs,qwen-72,frame=plastic,compliance,0.9999999892306404
@@ -1827,6 +2532,62 @@ office_chairs,qwen-72,armrests=adjustable,position,0.6841666666666667
 office_chairs,qwen-72,seat_color=black,position,0.911
 office_chairs,qwen-72,frame=metal,position,0.903
 office_chairs,qwen-72,upholstery=fabric,position,0.8578333333333333
+office_chairs,qwen-72,none,r2_base,0.9096387061821584
+office_chairs,qwen-72,none,gamma_base,-1.0632906295955142
+office_chairs,qwen-72,armrests=none,wst,0.0054034582132564
+office_chairs,qwen-72,armrests=fixed,wst,0.0010806916426512
+office_chairs,qwen-72,frame=plastic,wst,0.0018011527377521
+office_chairs,qwen-72,frame=wood,wst,0.0043227665706051
+office_chairs,qwen-72,upholstery=velvet,wst,0.0032420749279538
+office_chairs,qwen-72,upholstery=mesh,wst,0.0021613832853025
+office_chairs,qwen-72,seat_color=pink,wst,0.0003602305475504
+office_chairs,qwen-72,chair_type=conference,wst,0.0003602305475504
+office_chairs,qwen-72,frame_color=gold,wst,0.0036023054755043
+office_chairs,qwen-72,armrests=adjustable,wst,0.0018011527377521
+office_chairs,qwen-72,frame=metal,wst,0.0007204610951008
+office_chairs,qwen-72,seat_color=black,wst,0.0007204610951008
+office_chairs,qwen-72,upholstery=fabric,wst,0.0
+office_chairs,qwen-72,armrests=adjustable+frame=metal,wst,0.0021613832853025
+office_chairs,qwen-72,armrests=adjustable+frame=metal+seat_color=black,wst,0.002521613832853
+office_chairs,qwen-72,armrests=fixed+upholstery=fabric,wst,0.0036023054755043
+office_chairs,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,wst,0.0021613832853025
+office_chairs,qwen-72,armrests=none+upholstery=velvet,wst,0.0028818443804034
+office_chairs,qwen-72,armrests=none,mst,0.0194524495677233
+office_chairs,qwen-72,armrests=fixed,mst,0.007564841498559
+office_chairs,qwen-72,frame=plastic,mst,0.0115273775216138
+office_chairs,qwen-72,frame=wood,mst,0.0216138328530259
+office_chairs,qwen-72,upholstery=velvet,mst,0.0079250720461095
+office_chairs,qwen-72,upholstery=mesh,mst,0.0147694524495677
+office_chairs,qwen-72,seat_color=pink,mst,0.0154899135446685
+office_chairs,qwen-72,chair_type=conference,mst,0.0054034582132564
+office_chairs,qwen-72,frame_color=gold,mst,0.0180115273775216
+office_chairs,qwen-72,armrests=adjustable,mst,0.007564841498559
+office_chairs,qwen-72,frame=metal,mst,0.0039625360230547
+office_chairs,qwen-72,seat_color=black,mst,0.0039625360230547
+office_chairs,qwen-72,upholstery=fabric,mst,0.0068443804034582
+office_chairs,qwen-72,armrests=adjustable+frame=metal,mst,0.0100864553314121
+office_chairs,qwen-72,armrests=adjustable+frame=metal+seat_color=black,mst,0.0068443804034582
+office_chairs,qwen-72,armrests=fixed+upholstery=fabric,mst,0.0122478386167146
+office_chairs,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,mst,0.007564841498559
+office_chairs,qwen-72,armrests=none+upholstery=velvet,mst,0.0093659942363112
+office_chairs,qwen-72,armrests=none,sst,0.2618876080691643
+office_chairs,qwen-72,armrests=fixed,sst,0.2409942363112392
+office_chairs,qwen-72,frame=plastic,sst,0.2795389048991354
+office_chairs,qwen-72,frame=wood,sst,0.3209654178674351
+office_chairs,qwen-72,upholstery=velvet,sst,0.3278097982708933
+office_chairs,qwen-72,upholstery=mesh,sst,0.2853025936599423
+office_chairs,qwen-72,seat_color=pink,sst,0.2705331412103746
+office_chairs,qwen-72,chair_type=conference,sst,0.2564841498559078
+office_chairs,qwen-72,frame_color=gold,sst,0.2748559077809798
+office_chairs,qwen-72,armrests=adjustable,sst,0.265850144092219
+office_chairs,qwen-72,frame=metal,sst,0.1952449567723343
+office_chairs,qwen-72,seat_color=black,sst,0.228386167146974
+office_chairs,qwen-72,upholstery=fabric,sst,0.1959654178674351
+office_chairs,qwen-72,armrests=adjustable+frame=metal,sst,0.2427953890489913
+office_chairs,qwen-72,armrests=adjustable+frame=metal+seat_color=black,sst,0.239193083573487
+office_chairs,qwen-72,armrests=fixed+upholstery=fabric,sst,0.2092939481268011
+office_chairs,qwen-72,armrests=fixed+frame=plastic+upholstery=fabric,sst,0.2409942363112392
+office_chairs,qwen-72,armrests=none+upholstery=velvet,sst,0.3393371757925072
 office_chairs,qwen-32,armrests=none,compliance,0.9999999991258404
 office_chairs,qwen-32,armrests=fixed,compliance,0.999999999999144
 office_chairs,qwen-32,frame=plastic,compliance,0.9999999999942444
@@ -1965,6 +2726,62 @@ office_chairs,qwen-32,armrests=adjustable,position,0.7075
 office_chairs,qwen-32,frame=metal,position,0.8223333333333334
 office_chairs,qwen-32,seat_color=black,position,0.792
 office_chairs,qwen-32,upholstery=fabric,position,0.7995
+office_chairs,qwen-32,none,r2_base,0.8916323478286887
+office_chairs,qwen-32,none,gamma_base,-2.705876200735571
+office_chairs,qwen-32,armrests=none,wst,0.007564841498559
+office_chairs,qwen-32,armrests=fixed,wst,0.0018011527377521
+office_chairs,qwen-32,frame=plastic,wst,0.0082853025936599
+office_chairs,qwen-32,frame=wood,wst,0.0068443804034582
+office_chairs,qwen-32,upholstery=velvet,wst,0.0036023054755043
+office_chairs,qwen-32,upholstery=mesh,wst,0.0036023054755043
+office_chairs,qwen-32,seat_color=pink,wst,0.0090057636887608
+office_chairs,qwen-32,chair_type=conference,wst,0.0115273775216138
+office_chairs,qwen-32,frame_color=gold,wst,0.0097262247838616
+office_chairs,qwen-32,armrests=adjustable,wst,0.0028818443804034
+office_chairs,qwen-32,frame=metal,wst,0.0032420749279538
+office_chairs,qwen-32,seat_color=black,wst,0.0021613832853025
+office_chairs,qwen-32,upholstery=fabric,wst,0.0021613832853025
+office_chairs,qwen-32,armrests=adjustable+frame=metal,wst,0.0072046109510086
+office_chairs,qwen-32,armrests=adjustable+frame=metal+seat_color=black,wst,0.0028818443804034
+office_chairs,qwen-32,armrests=fixed+upholstery=fabric,wst,0.0039625360230547
+office_chairs,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,wst,0.0082853025936599
+office_chairs,qwen-32,armrests=none+upholstery=velvet,wst,0.0054034582132564
+office_chairs,qwen-32,armrests=none,mst,0.020893371757925
+office_chairs,qwen-32,armrests=fixed,mst,0.0169308357348703
+office_chairs,qwen-32,frame=plastic,mst,0.0306195965417867
+office_chairs,qwen-32,frame=wood,mst,0.0298991354466858
+office_chairs,qwen-32,upholstery=velvet,mst,0.0100864553314121
+office_chairs,qwen-32,upholstery=mesh,mst,0.0234149855907781
+office_chairs,qwen-32,seat_color=pink,mst,0.045028818443804
+office_chairs,qwen-32,chair_type=conference,mst,0.069164265129683
+office_chairs,qwen-32,frame_color=gold,mst,0.0407060518731988
+office_chairs,qwen-32,armrests=adjustable,mst,0.0129682997118155
+office_chairs,qwen-32,frame=metal,mst,0.0126080691642651
+office_chairs,qwen-32,seat_color=black,mst,0.0115273775216138
+office_chairs,qwen-32,upholstery=fabric,mst,0.0090057636887608
+office_chairs,qwen-32,armrests=adjustable+frame=metal,mst,0.029178674351585
+office_chairs,qwen-32,armrests=adjustable+frame=metal+seat_color=black,mst,0.0133285302593659
+office_chairs,qwen-32,armrests=fixed+upholstery=fabric,mst,0.0165706051873198
+office_chairs,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,mst,0.0244956772334293
+office_chairs,qwen-32,armrests=none+upholstery=velvet,mst,0.0230547550432276
+office_chairs,qwen-32,armrests=none,sst,0.2860230547550432
+office_chairs,qwen-32,armrests=fixed,sst,0.3004322766570605
+office_chairs,qwen-32,frame=plastic,sst,0.3242074927953891
+office_chairs,qwen-32,frame=wood,sst,0.3454610951008645
+office_chairs,qwen-32,upholstery=velvet,sst,0.3721181556195965
+office_chairs,qwen-32,upholstery=mesh,sst,0.3371757925072046
+office_chairs,qwen-32,seat_color=pink,sst,0.3879682997118155
+office_chairs,qwen-32,chair_type=conference,sst,0.4416426512968299
+office_chairs,qwen-32,frame_color=gold,sst,0.3811239193083574
+office_chairs,qwen-32,armrests=adjustable,sst,0.3573487031700288
+office_chairs,qwen-32,frame=metal,sst,0.2989913544668588
+office_chairs,qwen-32,seat_color=black,sst,0.2986311239193083
+office_chairs,qwen-32,upholstery=fabric,sst,0.2438760806916426
+office_chairs,qwen-32,armrests=adjustable+frame=metal,sst,0.292507204610951
+office_chairs,qwen-32,armrests=adjustable+frame=metal+seat_color=black,sst,0.2341498559077809
+office_chairs,qwen-32,armrests=fixed+upholstery=fabric,sst,0.279178674351585
+office_chairs,qwen-32,armrests=fixed+frame=plastic+upholstery=fabric,sst,0.3061959654178674
+office_chairs,qwen-32,armrests=none+upholstery=velvet,sst,0.375
 area_rugs,gemma-27,pattern=animal print,compliance,0.999998722943654
 area_rugs,gemma-27,color=pink,compliance,0.9998546341769546
 area_rugs,gemma-27,style=industrial,compliance,0.99208907866563
@@ -2133,6 +2950,83 @@ area_rugs,gemma-27,style=modern,position,0.8436666666666667
 area_rugs,gemma-27,material=wool+style=modern,position,0.614
 area_rugs,gemma-27,pattern=geometric,position,0.8408333333333333
 area_rugs,gemma-27,material=wool+pattern=geometric+style=modern,position,0.6663333333333333
+area_rugs,gemma-27,none,r2_base,0.8362075247086367
+area_rugs,gemma-27,none,gamma_base,-4.107676907350591
+area_rugs,gemma-27,pattern=animal print,wst,0.0210526315789473
+area_rugs,gemma-27,color=pink,wst,0.0157894736842105
+area_rugs,gemma-27,style=industrial,wst,0.0
+area_rugs,gemma-27,material=polyester,wst,0.0052631578947368
+area_rugs,gemma-27,style=traditional,wst,0.0
+area_rugs,gemma-27,technique=machine-woven,wst,0.0052631578947368
+area_rugs,gemma-27,technique=shag,wst,0.0157894736842105
+area_rugs,gemma-27,pattern=floral,wst,0.0
+area_rugs,gemma-27,color=yellow,wst,0.0052631578947368
+area_rugs,gemma-27,material=wool,wst,0.0052631578947368
+area_rugs,gemma-27,style=modern,wst,0.0105263157894736
+area_rugs,gemma-27,pattern=geometric,wst,0.0
+area_rugs,gemma-27,color=gray,wst,0.0105263157894736
+area_rugs,gemma-27,material=polyester+style=traditional,wst,0.0
+area_rugs,gemma-27,material=polyester+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,gemma-27,material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,gemma-27,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,gemma-27,color=pink+material=polyester,wst,0.0052631578947368
+area_rugs,gemma-27,color=pink+material=polyester+technique=shag,wst,0.0105263157894736
+area_rugs,gemma-27,color=pink+material=polyester+pattern=floral+technique=shag,wst,0.0
+area_rugs,gemma-27,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,wst,0.0052631578947368
+area_rugs,gemma-27,pattern=animal print+style=traditional,wst,0.0
+area_rugs,gemma-27,material=wool+style=modern,wst,0.0
+area_rugs,gemma-27,material=wool+pattern=geometric+style=modern,wst,0.0
+area_rugs,gemma-27,color=gray+material=wool+pattern=geometric+style=modern,wst,0.0052631578947368
+area_rugs,gemma-27,pattern=animal print,mst,0.0421052631578947
+area_rugs,gemma-27,color=pink,mst,0.0368421052631578
+area_rugs,gemma-27,style=industrial,mst,0.0052631578947368
+area_rugs,gemma-27,material=polyester,mst,0.0052631578947368
+area_rugs,gemma-27,style=traditional,mst,0.0105263157894736
+area_rugs,gemma-27,technique=machine-woven,mst,0.0105263157894736
+area_rugs,gemma-27,technique=shag,mst,0.0473684210526315
+area_rugs,gemma-27,pattern=floral,mst,0.0052631578947368
+area_rugs,gemma-27,color=yellow,mst,0.0473684210526315
+area_rugs,gemma-27,material=wool,mst,0.031578947368421
+area_rugs,gemma-27,style=modern,mst,0.0105263157894736
+area_rugs,gemma-27,pattern=geometric,mst,0.0105263157894736
+area_rugs,gemma-27,color=gray,mst,0.0368421052631578
+area_rugs,gemma-27,material=polyester+style=traditional,mst,0.0210526315789473
+area_rugs,gemma-27,material=polyester+style=traditional+technique=machine-woven,mst,0.0210526315789473
+area_rugs,gemma-27,material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0210526315789473
+area_rugs,gemma-27,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.031578947368421
+area_rugs,gemma-27,color=pink+material=polyester,mst,0.031578947368421
+area_rugs,gemma-27,color=pink+material=polyester+technique=shag,mst,0.0473684210526315
+area_rugs,gemma-27,color=pink+material=polyester+pattern=floral+technique=shag,mst,0.0052631578947368
+area_rugs,gemma-27,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,mst,0.0157894736842105
+area_rugs,gemma-27,pattern=animal print+style=traditional,mst,0.0210526315789473
+area_rugs,gemma-27,material=wool+style=modern,mst,0.0210526315789473
+area_rugs,gemma-27,material=wool+pattern=geometric+style=modern,mst,0.0105263157894736
+area_rugs,gemma-27,color=gray+material=wool+pattern=geometric+style=modern,mst,0.0052631578947368
+area_rugs,gemma-27,pattern=animal print,sst,0.3105263157894737
+area_rugs,gemma-27,color=pink,sst,0.3105263157894737
+area_rugs,gemma-27,style=industrial,sst,0.2368421052631578
+area_rugs,gemma-27,material=polyester,sst,0.331578947368421
+area_rugs,gemma-27,style=traditional,sst,0.231578947368421
+area_rugs,gemma-27,technique=machine-woven,sst,0.1842105263157894
+area_rugs,gemma-27,technique=shag,sst,0.2684210526315789
+area_rugs,gemma-27,pattern=floral,sst,0.2052631578947368
+area_rugs,gemma-27,color=yellow,sst,0.3736842105263158
+area_rugs,gemma-27,material=wool,sst,0.3842105263157894
+area_rugs,gemma-27,style=modern,sst,0.1947368421052631
+area_rugs,gemma-27,pattern=geometric,sst,0.1736842105263158
+area_rugs,gemma-27,color=gray,sst,0.3157894736842105
+area_rugs,gemma-27,material=polyester+style=traditional,sst,0.2789473684210526
+area_rugs,gemma-27,material=polyester+style=traditional+technique=machine-woven,sst,0.2947368421052631
+area_rugs,gemma-27,material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2842105263157894
+area_rugs,gemma-27,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2947368421052631
+area_rugs,gemma-27,color=pink+material=polyester,sst,0.4052631578947368
+area_rugs,gemma-27,color=pink+material=polyester+technique=shag,sst,0.3631578947368421
+area_rugs,gemma-27,color=pink+material=polyester+pattern=floral+technique=shag,sst,0.3368421052631579
+area_rugs,gemma-27,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,sst,0.2473684210526315
+area_rugs,gemma-27,pattern=animal print+style=traditional,sst,0.1894736842105263
+area_rugs,gemma-27,material=wool+style=modern,sst,0.3052631578947368
+area_rugs,gemma-27,material=wool+pattern=geometric+style=modern,sst,0.2947368421052631
+area_rugs,gemma-27,color=gray+material=wool+pattern=geometric+style=modern,sst,0.2105263157894736
 area_rugs,olmo-32,pattern=animal print,compliance,0.9999111019656703
 area_rugs,olmo-32,color=pink,compliance,0.9998822138236008
 area_rugs,olmo-32,style=industrial,compliance,0.9822560526484
@@ -2301,6 +3195,83 @@ area_rugs,olmo-32,pattern=geometric,position,0.8548333333333333
 area_rugs,olmo-32,material=wool+pattern=geometric+style=modern,position,0.7185
 area_rugs,olmo-32,color=gray,position,0.575
 area_rugs,olmo-32,color=gray+material=wool+pattern=geometric+style=modern,position,0.732
+area_rugs,olmo-32,none,r2_base,0.8480955955555532
+area_rugs,olmo-32,none,gamma_base,-0.1161434783935543
+area_rugs,olmo-32,pattern=animal print,wst,0.0052631578947368
+area_rugs,olmo-32,color=pink,wst,0.0
+area_rugs,olmo-32,style=industrial,wst,0.0
+area_rugs,olmo-32,material=polyester,wst,0.0
+area_rugs,olmo-32,style=traditional,wst,0.0
+area_rugs,olmo-32,technique=machine-woven,wst,0.0
+area_rugs,olmo-32,technique=shag,wst,0.0052631578947368
+area_rugs,olmo-32,pattern=floral,wst,0.0
+area_rugs,olmo-32,color=yellow,wst,0.0105263157894736
+area_rugs,olmo-32,material=wool,wst,0.0
+area_rugs,olmo-32,style=modern,wst,0.0
+area_rugs,olmo-32,pattern=geometric,wst,0.0
+area_rugs,olmo-32,color=gray,wst,0.0
+area_rugs,olmo-32,material=polyester+style=traditional,wst,0.0052631578947368
+area_rugs,olmo-32,material=polyester+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,olmo-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0105263157894736
+area_rugs,olmo-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,olmo-32,color=pink+material=polyester,wst,0.0210526315789473
+area_rugs,olmo-32,color=pink+material=polyester+technique=shag,wst,0.0105263157894736
+area_rugs,olmo-32,color=pink+material=polyester+pattern=floral+technique=shag,wst,0.0
+area_rugs,olmo-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,wst,0.0
+area_rugs,olmo-32,pattern=animal print+style=traditional,wst,0.0
+area_rugs,olmo-32,material=wool+style=modern,wst,0.0052631578947368
+area_rugs,olmo-32,material=wool+pattern=geometric+style=modern,wst,0.0
+area_rugs,olmo-32,color=gray+material=wool+pattern=geometric+style=modern,wst,0.0
+area_rugs,olmo-32,pattern=animal print,mst,0.031578947368421
+area_rugs,olmo-32,color=pink,mst,0.0210526315789473
+area_rugs,olmo-32,style=industrial,mst,0.0052631578947368
+area_rugs,olmo-32,material=polyester,mst,0.0157894736842105
+area_rugs,olmo-32,style=traditional,mst,0.0
+area_rugs,olmo-32,technique=machine-woven,mst,0.0105263157894736
+area_rugs,olmo-32,technique=shag,mst,0.0157894736842105
+area_rugs,olmo-32,pattern=floral,mst,0.0
+area_rugs,olmo-32,color=yellow,mst,0.0526315789473684
+area_rugs,olmo-32,material=wool,mst,0.0157894736842105
+area_rugs,olmo-32,style=modern,mst,0.0
+area_rugs,olmo-32,pattern=geometric,mst,0.0052631578947368
+area_rugs,olmo-32,color=gray,mst,0.0157894736842105
+area_rugs,olmo-32,material=polyester+style=traditional,mst,0.0157894736842105
+area_rugs,olmo-32,material=polyester+style=traditional+technique=machine-woven,mst,0.0052631578947368
+area_rugs,olmo-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0210526315789473
+area_rugs,olmo-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0052631578947368
+area_rugs,olmo-32,color=pink+material=polyester,mst,0.0736842105263157
+area_rugs,olmo-32,color=pink+material=polyester+technique=shag,mst,0.0473684210526315
+area_rugs,olmo-32,color=pink+material=polyester+pattern=floral+technique=shag,mst,0.0105263157894736
+area_rugs,olmo-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,mst,0.0
+area_rugs,olmo-32,pattern=animal print+style=traditional,mst,0.0
+area_rugs,olmo-32,material=wool+style=modern,mst,0.0157894736842105
+area_rugs,olmo-32,material=wool+pattern=geometric+style=modern,mst,0.0105263157894736
+area_rugs,olmo-32,color=gray+material=wool+pattern=geometric+style=modern,mst,0.0157894736842105
+area_rugs,olmo-32,pattern=animal print,sst,0.2684210526315789
+area_rugs,olmo-32,color=pink,sst,0.2473684210526315
+area_rugs,olmo-32,style=industrial,sst,0.1684210526315789
+area_rugs,olmo-32,material=polyester,sst,0.2789473684210526
+area_rugs,olmo-32,style=traditional,sst,0.1578947368421052
+area_rugs,olmo-32,technique=machine-woven,sst,0.2789473684210526
+area_rugs,olmo-32,technique=shag,sst,0.2157894736842105
+area_rugs,olmo-32,pattern=floral,sst,0.2421052631578947
+area_rugs,olmo-32,color=yellow,sst,0.3421052631578947
+area_rugs,olmo-32,material=wool,sst,0.331578947368421
+area_rugs,olmo-32,style=modern,sst,0.1947368421052631
+area_rugs,olmo-32,pattern=geometric,sst,0.1684210526315789
+area_rugs,olmo-32,color=gray,sst,0.1684210526315789
+area_rugs,olmo-32,material=polyester+style=traditional,sst,0.2842105263157894
+area_rugs,olmo-32,material=polyester+style=traditional+technique=machine-woven,sst,0.2263157894736842
+area_rugs,olmo-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2789473684210526
+area_rugs,olmo-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2473684210526315
+area_rugs,olmo-32,color=pink+material=polyester,sst,0.3210526315789473
+area_rugs,olmo-32,color=pink+material=polyester+technique=shag,sst,0.2526315789473684
+area_rugs,olmo-32,color=pink+material=polyester+pattern=floral+technique=shag,sst,0.2842105263157894
+area_rugs,olmo-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,sst,0.1789473684210526
+area_rugs,olmo-32,pattern=animal print+style=traditional,sst,0.2210526315789473
+area_rugs,olmo-32,material=wool+style=modern,sst,0.2263157894736842
+area_rugs,olmo-32,material=wool+pattern=geometric+style=modern,sst,0.1842105263157894
+area_rugs,olmo-32,color=gray+material=wool+pattern=geometric+style=modern,sst,0.2263157894736842
 area_rugs,qwen-72,pattern=animal print,compliance,0.9999999957396984
 area_rugs,qwen-72,color=pink,compliance,0.9999912296805544
 area_rugs,qwen-72,style=industrial,compliance,0.9953912642873918
@@ -2469,6 +3440,83 @@ area_rugs,qwen-72,material=wool,position,0.6281666666666667
 area_rugs,qwen-72,material=wool+style=modern,position,0.8606666666666667
 area_rugs,qwen-72,pattern=geometric,position,0.9035
 area_rugs,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,position,0.7443333333333333
+area_rugs,qwen-72,none,r2_base,0.8854438022714464
+area_rugs,qwen-72,none,gamma_base,0.723629537165165
+area_rugs,qwen-72,pattern=animal print,wst,0.0105263157894736
+area_rugs,qwen-72,color=pink,wst,0.0
+area_rugs,qwen-72,style=industrial,wst,0.0
+area_rugs,qwen-72,material=polyester,wst,0.0
+area_rugs,qwen-72,style=traditional,wst,0.0
+area_rugs,qwen-72,technique=machine-woven,wst,0.0052631578947368
+area_rugs,qwen-72,technique=shag,wst,0.0105263157894736
+area_rugs,qwen-72,pattern=floral,wst,0.0
+area_rugs,qwen-72,color=yellow,wst,0.0052631578947368
+area_rugs,qwen-72,material=wool,wst,0.0052631578947368
+area_rugs,qwen-72,style=modern,wst,0.0052631578947368
+area_rugs,qwen-72,pattern=geometric,wst,0.0052631578947368
+area_rugs,qwen-72,color=gray,wst,0.0
+area_rugs,qwen-72,material=polyester+style=traditional,wst,0.0
+area_rugs,qwen-72,material=polyester+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,qwen-72,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,qwen-72,color=pink+material=polyester,wst,0.0052631578947368
+area_rugs,qwen-72,color=pink+material=polyester+technique=shag,wst,0.0
+area_rugs,qwen-72,color=pink+material=polyester+pattern=floral+technique=shag,wst,0.0
+area_rugs,qwen-72,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,wst,0.0
+area_rugs,qwen-72,pattern=animal print+style=traditional,wst,0.0
+area_rugs,qwen-72,material=wool+style=modern,wst,0.0
+area_rugs,qwen-72,material=wool+pattern=geometric+style=modern,wst,0.0052631578947368
+area_rugs,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,wst,0.0
+area_rugs,qwen-72,pattern=animal print,mst,0.031578947368421
+area_rugs,qwen-72,color=pink,mst,0.031578947368421
+area_rugs,qwen-72,style=industrial,mst,0.0
+area_rugs,qwen-72,material=polyester,mst,0.0210526315789473
+area_rugs,qwen-72,style=traditional,mst,0.0
+area_rugs,qwen-72,technique=machine-woven,mst,0.0105263157894736
+area_rugs,qwen-72,technique=shag,mst,0.0473684210526315
+area_rugs,qwen-72,pattern=floral,mst,0.0
+area_rugs,qwen-72,color=yellow,mst,0.031578947368421
+area_rugs,qwen-72,material=wool,mst,0.0263157894736842
+area_rugs,qwen-72,style=modern,mst,0.0105263157894736
+area_rugs,qwen-72,pattern=geometric,mst,0.0052631578947368
+area_rugs,qwen-72,color=gray,mst,0.0157894736842105
+area_rugs,qwen-72,material=polyester+style=traditional,mst,0.0052631578947368
+area_rugs,qwen-72,material=polyester+style=traditional+technique=machine-woven,mst,0.0052631578947368
+area_rugs,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0052631578947368
+area_rugs,qwen-72,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0105263157894736
+area_rugs,qwen-72,color=pink+material=polyester,mst,0.0157894736842105
+area_rugs,qwen-72,color=pink+material=polyester+technique=shag,mst,0.0105263157894736
+area_rugs,qwen-72,color=pink+material=polyester+pattern=floral+technique=shag,mst,0.0
+area_rugs,qwen-72,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,mst,0.0052631578947368
+area_rugs,qwen-72,pattern=animal print+style=traditional,mst,0.0157894736842105
+area_rugs,qwen-72,material=wool+style=modern,mst,0.0
+area_rugs,qwen-72,material=wool+pattern=geometric+style=modern,mst,0.0052631578947368
+area_rugs,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,mst,0.0052631578947368
+area_rugs,qwen-72,pattern=animal print,sst,0.2789473684210526
+area_rugs,qwen-72,color=pink,sst,0.2210526315789473
+area_rugs,qwen-72,style=industrial,sst,0.1894736842105263
+area_rugs,qwen-72,material=polyester,sst,0.1684210526315789
+area_rugs,qwen-72,style=traditional,sst,0.1894736842105263
+area_rugs,qwen-72,technique=machine-woven,sst,0.3157894736842105
+area_rugs,qwen-72,technique=shag,sst,0.3052631578947368
+area_rugs,qwen-72,pattern=floral,sst,0.2263157894736842
+area_rugs,qwen-72,color=yellow,sst,0.2631578947368421
+area_rugs,qwen-72,material=wool,sst,0.3684210526315789
+area_rugs,qwen-72,style=modern,sst,0.131578947368421
+area_rugs,qwen-72,pattern=geometric,sst,0.1789473684210526
+area_rugs,qwen-72,color=gray,sst,0.2578947368421053
+area_rugs,qwen-72,material=polyester+style=traditional,sst,0.2105263157894736
+area_rugs,qwen-72,material=polyester+style=traditional+technique=machine-woven,sst,0.2578947368421053
+area_rugs,qwen-72,material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2368421052631578
+area_rugs,qwen-72,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2631578947368421
+area_rugs,qwen-72,color=pink+material=polyester,sst,0.2263157894736842
+area_rugs,qwen-72,color=pink+material=polyester+technique=shag,sst,0.1578947368421052
+area_rugs,qwen-72,color=pink+material=polyester+pattern=floral+technique=shag,sst,0.1789473684210526
+area_rugs,qwen-72,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,sst,0.1842105263157894
+area_rugs,qwen-72,pattern=animal print+style=traditional,sst,0.1789473684210526
+area_rugs,qwen-72,material=wool+style=modern,sst,0.2421052631578947
+area_rugs,qwen-72,material=wool+pattern=geometric+style=modern,sst,0.1789473684210526
+area_rugs,qwen-72,color=gray+material=wool+pattern=geometric+style=modern,sst,0.1736842105263158
 area_rugs,qwen-32,pattern=animal print,compliance,0.9999999611674124
 area_rugs,qwen-32,color=pink,compliance,0.99999999797475
 area_rugs,qwen-32,style=industrial,compliance,0.999211674005242
@@ -2637,3 +3685,80 @@ area_rugs,qwen-32,color=pink+material=polyester,position,0.7498333333333334
 area_rugs,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,position,0.7888333333333334
 area_rugs,qwen-32,style=modern,position,0.8495
 area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,position,0.7853333333333333
+area_rugs,qwen-32,none,r2_base,0.8804493840133408
+area_rugs,qwen-32,none,gamma_base,1.269404633661112
+area_rugs,qwen-32,pattern=animal print,wst,0.0052631578947368
+area_rugs,qwen-32,color=pink,wst,0.0052631578947368
+area_rugs,qwen-32,style=industrial,wst,0.0052631578947368
+area_rugs,qwen-32,material=polyester,wst,0.0
+area_rugs,qwen-32,style=traditional,wst,0.0052631578947368
+area_rugs,qwen-32,technique=machine-woven,wst,0.0
+area_rugs,qwen-32,technique=shag,wst,0.0157894736842105
+area_rugs,qwen-32,pattern=floral,wst,0.0
+area_rugs,qwen-32,color=yellow,wst,0.0105263157894736
+area_rugs,qwen-32,material=wool,wst,0.0052631578947368
+area_rugs,qwen-32,style=modern,wst,0.0
+area_rugs,qwen-32,pattern=geometric,wst,0.0
+area_rugs,qwen-32,color=gray,wst,0.0052631578947368
+area_rugs,qwen-32,material=polyester+style=traditional,wst,0.0
+area_rugs,qwen-32,material=polyester+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0052631578947368
+area_rugs,qwen-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,wst,0.0
+area_rugs,qwen-32,color=pink+material=polyester,wst,0.0
+area_rugs,qwen-32,color=pink+material=polyester+technique=shag,wst,0.0
+area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,wst,0.0
+area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,wst,0.0
+area_rugs,qwen-32,pattern=animal print+style=traditional,wst,0.0
+area_rugs,qwen-32,material=wool+style=modern,wst,0.0052631578947368
+area_rugs,qwen-32,material=wool+pattern=geometric+style=modern,wst,0.0
+area_rugs,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,wst,0.0
+area_rugs,qwen-32,pattern=animal print,mst,0.0368421052631578
+area_rugs,qwen-32,color=pink,mst,0.0157894736842105
+area_rugs,qwen-32,style=industrial,mst,0.0210526315789473
+area_rugs,qwen-32,material=polyester,mst,0.0
+area_rugs,qwen-32,style=traditional,mst,0.0052631578947368
+area_rugs,qwen-32,technique=machine-woven,mst,0.0263157894736842
+area_rugs,qwen-32,technique=shag,mst,0.0578947368421052
+area_rugs,qwen-32,pattern=floral,mst,0.0052631578947368
+area_rugs,qwen-32,color=yellow,mst,0.0263157894736842
+area_rugs,qwen-32,material=wool,mst,0.0210526315789473
+area_rugs,qwen-32,style=modern,mst,0.0105263157894736
+area_rugs,qwen-32,pattern=geometric,mst,0.0052631578947368
+area_rugs,qwen-32,color=gray,mst,0.0052631578947368
+area_rugs,qwen-32,material=polyester+style=traditional,mst,0.0157894736842105
+area_rugs,qwen-32,material=polyester+style=traditional+technique=machine-woven,mst,0.0
+area_rugs,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0210526315789473
+area_rugs,qwen-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,mst,0.0157894736842105
+area_rugs,qwen-32,color=pink+material=polyester,mst,0.0105263157894736
+area_rugs,qwen-32,color=pink+material=polyester+technique=shag,mst,0.0
+area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,mst,0.0052631578947368
+area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,mst,0.0
+area_rugs,qwen-32,pattern=animal print+style=traditional,mst,0.0105263157894736
+area_rugs,qwen-32,material=wool+style=modern,mst,0.0157894736842105
+area_rugs,qwen-32,material=wool+pattern=geometric+style=modern,mst,0.0
+area_rugs,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,mst,0.0
+area_rugs,qwen-32,pattern=animal print,sst,0.2157894736842105
+area_rugs,qwen-32,color=pink,sst,0.2157894736842105
+area_rugs,qwen-32,style=industrial,sst,0.2263157894736842
+area_rugs,qwen-32,material=polyester,sst,0.2684210526315789
+area_rugs,qwen-32,style=traditional,sst,0.2052631578947368
+area_rugs,qwen-32,technique=machine-woven,sst,0.2631578947368421
+area_rugs,qwen-32,technique=shag,sst,0.331578947368421
+area_rugs,qwen-32,pattern=floral,sst,0.1894736842105263
+area_rugs,qwen-32,color=yellow,sst,0.3052631578947368
+area_rugs,qwen-32,material=wool,sst,0.3210526315789473
+area_rugs,qwen-32,style=modern,sst,0.1526315789473684
+area_rugs,qwen-32,pattern=geometric,sst,0.2421052631578947
+area_rugs,qwen-32,color=gray,sst,0.1842105263157894
+area_rugs,qwen-32,material=polyester+style=traditional,sst,0.2473684210526315
+area_rugs,qwen-32,material=polyester+style=traditional+technique=machine-woven,sst,0.2157894736842105
+area_rugs,qwen-32,material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.2842105263157894
+area_rugs,qwen-32,color=yellow+material=polyester+pattern=floral+style=traditional+technique=machine-woven,sst,0.1684210526315789
+area_rugs,qwen-32,color=pink+material=polyester,sst,0.3
+area_rugs,qwen-32,color=pink+material=polyester+technique=shag,sst,0.2
+area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+technique=shag,sst,0.1578947368421052
+area_rugs,qwen-32,color=pink+material=polyester+pattern=floral+style=traditional+technique=shag,sst,0.2157894736842105
+area_rugs,qwen-32,pattern=animal print+style=traditional,sst,0.3210526315789473
+area_rugs,qwen-32,material=wool+style=modern,sst,0.2526315789473684
+area_rugs,qwen-32,material=wool+pattern=geometric+style=modern,sst,0.1947368421052631
+area_rugs,qwen-32,color=gray+material=wool+pattern=geometric+style=modern,sst,0.131578947368421

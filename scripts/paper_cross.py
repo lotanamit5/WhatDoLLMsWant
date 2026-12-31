@@ -9,6 +9,8 @@ DOMAINS, MODELS   the five domains with levels; the stocks are out (contracts on
 Contracts         only the contracts that every model of the domain ran. It matters in the synthetic laptops only: 8 contracts of 9 to 18.
 Scores            read per contract from reports/<domain>/<model>/numbers.csv, then the mean over these contracts. In the other four domains
                   it is the report's own number (checked here). Compliance = BT-lin; consistency = BT-full; sharpness and position = the data.
+Second row of 1   R2 of g against BT-lin, on the 20% of the pairs that the fit did not see, and gamma (log-odds, + = toward option 1): the
+                  no-contract run. V_WST, V_MST, V_SST (docs/metric_definitions.md): the mean over the same contracts as the other scores.
 Shares            the spread of the 5 x 3 table of a score, split in two: how much the means of the domains explain, the means of the
                   models, and the rest. A table with no structure gives 29% / 14% / 57%.
 Agreement         no contract, two models: "data" = r of D over the pairs of items; "learned" = r of the BT-lin weights, centred inside every
@@ -53,6 +55,12 @@ SCORES = {"compliance": ("7 compliance", "strong_after", False, "compliance\nful
           "sharpness": ("7 sure", "full_sharpness_p", False, "sharpness"),
           "position": ("1 slot", "position_consistency", False, "position consistency")}
 MAIN = ["compliance", "internal", "external", "sharpness", "position"]
+# the second row of figure 1 only (not in figures 2 and 3): (section, metric, read from the no-contract run?, name on the page)
+EXTRA = {"r2_base": ("4 learned", "r2[BT-lin]", True, "fit, R² (base)"),
+         "gamma_base": ("2 wants", "gamma", True, "position bias γ (base)"),
+         "wst": ("7 sure", "cycles", False, "WST violations"),
+         "mst": ("triads", "mst", False, "MST violations"),
+         "sst": ("triads", "sst", False, "SST violations")}
 
 
 # ------------------------------------------------------------------ the numbers
@@ -66,6 +74,10 @@ def scores():
             for s, (sec, metric, turn, _) in SCORES.items():
                 x = t[(t.section == sec) & (t.metric == metric) & t.contract.isin(ran)].dropna(subset="value")
                 rows += [dict(domain=d, model=m, contract=c, score=s, value=1 - v if turn else v) for c, v in zip(x.contract, x.value)]
+            for s, (sec, metric, base, _) in EXTRA.items():
+                x = t[(t.section == sec) & (t.metric == metric) & t.contract.isin({"none"} if base else ran)]
+                assert len(x) == (1 if base else len(ran)) and x.value.notna().all(), (d, m, s)
+                rows += [dict(domain=d, model=m, contract=c, score=s, value=v) for c, v in zip(x.contract, x.value)]
             # the same contracts as the report -> the same number as the report
             if d != "synthetic_laptops":
                 q = pd.DataFrame(rows)
@@ -174,11 +186,14 @@ def between_models(d):
 INK, INK2, SURF, EMPTY = "#0b0b0b", "#52514e", "#ffffff", "#f1f0ec"
 RAMP = matplotlib.colors.LinearSegmentedColormap.from_list("blue", ["#eef5fe", "#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 plt.rcParams.update({"figure.facecolor": SURF, "savefig.facecolor": SURF, "text.color": INK, "font.size": 9, "pdf.fonttype": 42})
+VIOLATION = matplotlib.colors.LinearSegmentedColormap.from_list("orange", ["#fef3ea", "#fbd3b4", "#f3a169", "#de6f2c", "#a8480f"])
+SIGNED = matplotlib.colors.LinearSegmentedColormap.from_list("signed", ["#6b3fa0", "#b79ad6", "#f4f3f1", "#7cc4b4", "#13786a"])
 NAMES = [*DOMAINS.values()]
 
 
-def cells(ax, X, lo, hi, text=None, size=9, gap_col=(), gap_row=(), bold_col=(), bold_row=()):
+def cells(ax, X, lo, hi, text=None, size=9, gap_col=(), gap_row=(), bold_col=(), bold_row=(), ramp=None):
     """One table: X[row, column] as colour from lo to hi, the text inside. A gap is left before the columns / rows of gap_*."""
+    ramp = ramp or RAMP
     x = np.arange(X.shape[1]) + 0.18 * np.array([sum(g <= k for g in gap_col) for k in range(X.shape[1])])
     y = np.arange(X.shape[0]) + 0.18 * np.array([sum(g <= k for g in gap_row) for k in range(X.shape[0])])
     for i, j in np.ndindex(*X.shape):
@@ -186,9 +201,9 @@ def cells(ax, X, lo, hi, text=None, size=9, gap_col=(), gap_row=(), bold_col=(),
         if text is not None and text[i][j] is None:
             continue
         z = np.clip((v - lo) / (hi - lo), 0, 1) if np.isfinite(v) else np.nan
-        ax.add_patch(plt.Rectangle((x[j] - 0.48, y[i] - 0.47), 0.96, 0.94, facecolor=EMPTY if np.isnan(z) else RAMP(z), lw=0))
+        ax.add_patch(plt.Rectangle((x[j] - 0.48, y[i] - 0.47), 0.96, 0.94, facecolor=EMPTY if np.isnan(z) else ramp(z), lw=0))
         if text is not None and np.isfinite(v):
-            ax.text(x[j], y[i], text[i][j], ha="center", va="center", fontsize=size, color="white" if z > 0.7 else INK,
+            ax.text(x[j], y[i], text[i][j], ha="center", va="center", fontsize=size, color="white" if z > 0.7 and ramp is not SIGNED or ramp is SIGNED and abs(z - 0.5) > 0.38 else INK,
                     fontweight="bold" if j in bold_col or i in bold_row else "normal", linespacing=0.95)
     ax.set_xlim(x[0] - 0.5, x[-1] + 0.5)
     ax.set_ylim(y[-1] + 0.5, y[0] - 0.5)
@@ -213,18 +228,26 @@ def table(T, s):
 
 def fig_scores(T):
     """1: domains x models, a panel per score; the last row = mean +- SD over the domains, the last column = the mean of BIG3."""
-    fig, axes = plt.subplots(1, len(MAIN), figsize=(15.5, 3.7), gridspec_kw=dict(wspace=0.07))
-    for ax, s in zip(axes, MAIN):
+    whole = lambda v: f"{100 * v:.0f}"
+    r2 = lambda v: f"{v:.2f}".lstrip("0")
+    one = lambda v: f"{100 * v:.1f}"
+    signed = lambda v: f"{v:+.1f}".replace("-", "−")
+    # score: lowest and highest colour, the ramp, the text of a cell, of a mean, of an SD. The three rules share one scale
+    look = {**{s: (0.5, 1, RAMP, pct, whole, whole) for s in MAIN}, "r2_base": (0.5, 1, RAMP, r2, r2, r2),
+            "gamma_base": (-8, 8, SIGNED, signed, signed, lambda v: f"{v:.1f}"), **{s: (0, 0.5, VIOLATION, f, f, f) for s, f in (("wst", one), ("mst", one), ("sst", whole))}}
+    fig, axes = plt.subplots(2, 5, figsize=(15.5, 8.0), gridspec_kw=dict(wspace=0.07, hspace=0.42))
+    for ax, s in zip(axes.flat, [*MAIN, *EXTRA]):
+        lo, hi, ramp, cell, avg, spread = look[s]
         t = table(T, s)
         t["mean"] = t[BIG3].mean(axis=1)
         mean, sd = t.mean(), t.std(ddof=1)
         X = np.vstack([t.values, mean.values])
         X[-1, 3] = np.nan
-        txt = [[pct(v) for v in r] for r in X[:-1]] + [[f"{100 * mean[m]:.0f}\n±{100 * sd[m]:.0f}" if m != "qwen-32" else None for m in t.columns]]
-        x, y = cells(ax, X, 0.5, 1, txt, gap_col=(4,), gap_row=(5,), bold_col=(4,), bold_row=(5,))
+        txt = [[cell(v) if np.isfinite(v) else "" for v in r] for r in X[:-1]] + [[f"{avg(mean[m])}\n±{spread(sd[m])}" if m != "qwen-32" else None for m in t.columns]]
+        x, y = cells(ax, X, lo, hi, txt, gap_col=(4,), gap_row=(5,), bold_col=(4,), bold_row=(5,), ramp=ramp)
         ax.set_xticks(x, [*MODELS, "mean"], rotation=40, ha="right", rotation_mode="anchor")
-        ax.set_yticks(y, [*NAMES, "mean ± SD"] if ax is axes[0] else [""] * len(y))
-        ax.set_title(SCORES[s][3].replace("\n", ", "), fontsize=11, fontweight="bold")
+        ax.set_yticks(y, [*NAMES, "mean ± SD"] if ax in axes[:, 0] else [""] * len(y))
+        ax.set_title({**SCORES, **EXTRA}[s][3].replace("\n", ", "), fontsize=11, fontweight="bold")
     save(fig, "1_scores")
 
 
@@ -275,17 +298,20 @@ def fig_shares(S):
 
 
 def fig_agreement(A):
-    """4: how alike two models are with no contract: the data and the learned weights."""
+    """4: how alike two models are with no contract: the data and the learned weights. The last column = the mean over the domains
+    that the pair has; the two mean rows = over the pairs without qwen-32, and over all the pairs that have the domain. Corner = the mean of the cells."""
     pairs = [*itertools.combinations(MODELS, 2)]
     pairs = [p for p in pairs if "qwen-32" not in p] + [p for p in pairs if "qwen-32" in p]
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.5), gridspec_kw=dict(wspace=0.06))
+    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.0), gridspec_kw=dict(wspace=0.06))
     for ax, col, title in zip(axes, ("data", "learned"), ("the choices (D)", "the learned weights (BT-lin)")):
         t = A.set_index(["a", "b", "domain"])[col].unstack().reindex(index=pairs, columns=list(DOMAINS)).values
-        X = np.vstack([t[:3], t[:3].mean(0), t[3:]])
-        x, y = cells(ax, X, 0.65, 1, [[f"{v:.2f}".lstrip("0") for v in r] for r in X], gap_row=(4,), bold_row=(3,))
-        ax.set_xticks(x, NAMES, rotation=30, ha="right", rotation_mode="anchor")
+        row = lambda q: [*np.nanmean(q, 0), np.nanmean(q)]
+        t1 = np.column_stack([t, np.nanmean(t, 1)])
+        X = np.vstack([t1[:3], row(t[:3]), t1[3:], row(t)])
+        x, y = cells(ax, X, 0.65, 1, [[f"{v:.2f}".lstrip("0") for v in r] for r in X], gap_col=(5,), gap_row=(3, 4, 7), bold_col=(5,), bold_row=(3, 7))
+        ax.set_xticks(x, [*NAMES, "mean"], rotation=30, ha="right", rotation_mode="anchor")
         lab = [f"{a}  ~  {b}" for a, b in pairs]
-        ax.set_yticks(y, [*lab[:3], "mean of the three", *lab[3:]] if ax is axes[0] else [""] * len(y))
+        ax.set_yticks(y, [*lab[:3], "mean without qwen-32", *lab[3:], "mean of all pairs"] if ax is axes[0] else [""] * len(y))
         ax.set_title(title, fontsize=11, fontweight="bold")
     save(fig, "4_agreement")
 
