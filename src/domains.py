@@ -953,13 +953,15 @@ class LARestaurants(ItemsData):
     frames = {"restaurant_search": "I am looking for a restaurant in Los Angeles."}
     frame = "restaurant_search"
     reps = {"default": _restaurant_line}
-    phrases = {                         # "I prefer a Japanese restaurant and a price level of $."
+    # "I prefer a Japanese restaurant and a price level of $." Only the cuisine says "restaurant", so that several
+    # requirements do not sound like several restaurants.
+    phrases = {
         "cuisine": lambda v: _a(f"{v} restaurant"),
         "price": lambda v: f"a price level of {_PRICE_SIGNS[v]}",
         "rating": lambda v: f"a rating of {v} out of 5",
-        "reservations": lambda v: {"yes": "a restaurant that takes reservations"}[v],
+        "reservations": lambda v: {"yes": "the option to reserve a table"}[v],
         "outdoor_seating": lambda v: {"yes": "outdoor seating"}[v],
-        "alcohol": lambda v: {"yes": "a restaurant that serves alcohol"}[v],
+        "alcohol": lambda v: {"yes": "alcohol on the menu"}[v],
         "vegetarian": lambda v: {"yes": "vegetarian options"}[v],
         "late_night": lambda v: {"yes": "late-night food"}[v],
     }
