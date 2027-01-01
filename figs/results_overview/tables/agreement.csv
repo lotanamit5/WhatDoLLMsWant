@@ -225,17 +225,77 @@ airbnb_la_couple,rating=4.95 or more,qwen-32,qwen-72,0.985212,23
 airbnb_la_couple,rating=4.95 or more,qwen-32,qwen4-35,0.969928,23
 airbnb_la_couple,rating=4.95 or more,qwen-72,qwen4-35,0.9759,23
 amazon_chairs,armrests=flip-up,gemma-27,olmo-32,0.981333,34
+amazon_chairs,armrests=flip-up,gemma-27,qwen-32,0.973368,34
+amazon_chairs,armrests=flip-up,gemma-27,qwen-72,0.97062,34
+amazon_chairs,armrests=flip-up,olmo-32,qwen-32,0.967964,34
+amazon_chairs,armrests=flip-up,olmo-32,qwen-72,0.993116,34
+amazon_chairs,armrests=flip-up,qwen-32,qwen-72,0.972229,34
 amazon_chairs,armrests=none,gemma-27,olmo-32,0.817163,34
+amazon_chairs,armrests=none,gemma-27,qwen-32,0.971286,34
+amazon_chairs,armrests=none,gemma-27,qwen-72,0.984902,34
+amazon_chairs,armrests=none,olmo-32,qwen-32,0.828456,34
+amazon_chairs,armrests=none,olmo-32,qwen-72,0.82773,34
+amazon_chairs,armrests=none,qwen-32,qwen-72,0.988847,34
 amazon_chairs,brand=Flash Furniture,gemma-27,olmo-32,0.894009,34
+amazon_chairs,brand=Flash Furniture,gemma-27,qwen-32,0.928405,34
+amazon_chairs,brand=Flash Furniture,gemma-27,qwen-72,0.943405,34
+amazon_chairs,brand=Flash Furniture,olmo-32,qwen-32,0.89088,34
+amazon_chairs,brand=Flash Furniture,olmo-32,qwen-72,0.91653,34
+amazon_chairs,brand=Flash Furniture,qwen-32,qwen-72,0.912268,34
 amazon_chairs,chair_type=executive,gemma-27,olmo-32,0.839903,34
+amazon_chairs,chair_type=executive,gemma-27,qwen-32,0.902333,34
+amazon_chairs,chair_type=executive,gemma-27,qwen-72,0.906322,34
+amazon_chairs,chair_type=executive,olmo-32,qwen-32,0.825792,34
+amazon_chairs,chair_type=executive,olmo-32,qwen-72,0.886971,34
+amazon_chairs,chair_type=executive,qwen-32,qwen-72,0.904187,34
 amazon_chairs,chair_type=gaming,gemma-27,olmo-32,0.825548,34
+amazon_chairs,chair_type=gaming,gemma-27,qwen-32,0.889529,34
+amazon_chairs,chair_type=gaming,gemma-27,qwen-72,0.931046,34
+amazon_chairs,chair_type=gaming,olmo-32,qwen-32,0.822328,34
+amazon_chairs,chair_type=gaming,olmo-32,qwen-72,0.891839,34
+amazon_chairs,chair_type=gaming,qwen-32,qwen-72,0.90868,34
 amazon_chairs,color=black,gemma-27,olmo-32,0.970084,34
+amazon_chairs,color=black,gemma-27,qwen-32,0.935739,34
+amazon_chairs,color=black,gemma-27,qwen-72,0.971879,34
+amazon_chairs,color=black,olmo-32,qwen-32,0.973198,34
+amazon_chairs,color=black,olmo-32,qwen-72,0.977665,34
+amazon_chairs,color=black,qwen-32,qwen-72,0.968317,34
 amazon_chairs,color=white,gemma-27,olmo-32,0.910258,34
+amazon_chairs,color=white,gemma-27,qwen-32,0.921923,34
+amazon_chairs,color=white,gemma-27,qwen-72,0.940497,34
+amazon_chairs,color=white,olmo-32,qwen-32,0.966094,34
+amazon_chairs,color=white,olmo-32,qwen-72,0.964059,34
+amazon_chairs,color=white,qwen-32,qwen-72,0.973758,34
 amazon_chairs,material=leather,gemma-27,olmo-32,0.951402,34
+amazon_chairs,material=leather,gemma-27,qwen-32,0.955013,34
+amazon_chairs,material=leather,gemma-27,qwen-72,0.957981,34
+amazon_chairs,material=leather,olmo-32,qwen-32,0.95087,34
+amazon_chairs,material=leather,olmo-32,qwen-72,0.939534,34
+amazon_chairs,material=leather,qwen-32,qwen-72,0.919382,34
 amazon_chairs,material=mesh,gemma-27,olmo-32,0.927951,34
+amazon_chairs,material=mesh,gemma-27,qwen-32,0.904332,34
+amazon_chairs,material=mesh,gemma-27,qwen-72,0.967326,34
+amazon_chairs,material=mesh,olmo-32,qwen-32,0.95682,34
+amazon_chairs,material=mesh,olmo-32,qwen-72,0.969295,34
+amazon_chairs,material=mesh,qwen-32,qwen-72,0.933348,34
 amazon_chairs,none,gemma-27,olmo-32,0.723131,34
+amazon_chairs,none,gemma-27,qwen-32,0.863027,34
+amazon_chairs,none,gemma-27,qwen-72,0.841716,34
+amazon_chairs,none,olmo-32,qwen-32,0.859085,34
+amazon_chairs,none,olmo-32,qwen-72,0.872976,34
+amazon_chairs,none,qwen-32,qwen-72,0.927995,34
 amazon_chairs,price=200 dollars or more,gemma-27,olmo-32,0.973716,34
+amazon_chairs,price=200 dollars or more,gemma-27,qwen-32,0.973023,34
+amazon_chairs,price=200 dollars or more,gemma-27,qwen-72,0.977461,34
+amazon_chairs,price=200 dollars or more,olmo-32,qwen-32,0.952517,34
+amazon_chairs,price=200 dollars or more,olmo-32,qwen-72,0.96639,34
+amazon_chairs,price=200 dollars or more,qwen-32,qwen-72,0.928334,34
 amazon_chairs,price=under 100 dollars,gemma-27,olmo-32,0.977949,34
+amazon_chairs,price=under 100 dollars,gemma-27,qwen-32,0.980803,34
+amazon_chairs,price=under 100 dollars,gemma-27,qwen-72,0.981026,34
+amazon_chairs,price=under 100 dollars,olmo-32,qwen-32,0.990404,34
+amazon_chairs,price=under 100 dollars,olmo-32,qwen-72,0.992015,34
+amazon_chairs,price=under 100 dollars,qwen-32,qwen-72,0.994771,34
 area_rugs,color=gray,gemma-27,gemma4-31,0.905181,44
 area_rugs,color=gray,gemma-27,muse-30,0.925272,44
 area_rugs,color=gray,gemma-27,olmo-32,0.937673,44
@@ -1106,61 +1166,85 @@ books,romance=yes,qwen-32,qwen4-35,0.993622,16
 books,romance=yes,qwen-72,qwen4-35,0.980029,16
 camera_survey,brand=Canon,gemma-27,gemma4-31,0.897205,19
 camera_survey,brand=Canon,gemma-27,olmo-32,0.992606,19
+camera_survey,brand=Canon,gemma-27,olmo3-32,0.925157,19
 camera_survey,brand=Canon,gemma-27,qwen-32,0.965207,19
 camera_survey,brand=Canon,gemma-27,qwen-72,0.968022,19
 camera_survey,brand=Canon,gemma-27,qwen4-35,0.970202,19
 camera_survey,brand=Canon,gemma4-31,olmo-32,0.898711,19
+camera_survey,brand=Canon,gemma4-31,olmo3-32,0.727723,19
 camera_survey,brand=Canon,gemma4-31,qwen-32,0.948965,19
 camera_survey,brand=Canon,gemma4-31,qwen-72,0.956365,19
 camera_survey,brand=Canon,gemma4-31,qwen4-35,0.953177,19
+camera_survey,brand=Canon,olmo-32,olmo3-32,0.919973,19
 camera_survey,brand=Canon,olmo-32,qwen-32,0.965902,19
 camera_survey,brand=Canon,olmo-32,qwen-72,0.980464,19
 camera_survey,brand=Canon,olmo-32,qwen4-35,0.971077,19
+camera_survey,brand=Canon,olmo3-32,qwen-32,0.889391,19
+camera_survey,brand=Canon,olmo3-32,qwen-72,0.862082,19
+camera_survey,brand=Canon,olmo3-32,qwen4-35,0.881823,19
 camera_survey,brand=Canon,qwen-32,qwen-72,0.978724,19
 camera_survey,brand=Canon,qwen-32,qwen4-35,0.980855,19
 camera_survey,brand=Canon,qwen-72,qwen4-35,0.990003,19
 camera_survey,brand=Nikon,gemma-27,gemma4-31,0.91566,19
 camera_survey,brand=Nikon,gemma-27,olmo-32,0.989944,19
+camera_survey,brand=Nikon,gemma-27,olmo3-32,0.917348,19
 camera_survey,brand=Nikon,gemma-27,qwen-32,0.962466,19
 camera_survey,brand=Nikon,gemma-27,qwen-72,0.971494,19
 camera_survey,brand=Nikon,gemma-27,qwen4-35,0.979803,19
 camera_survey,brand=Nikon,gemma4-31,olmo-32,0.904842,19
+camera_survey,brand=Nikon,gemma4-31,olmo3-32,0.72841,19
 camera_survey,brand=Nikon,gemma4-31,qwen-32,0.947721,19
 camera_survey,brand=Nikon,gemma4-31,qwen-72,0.960431,19
 camera_survey,brand=Nikon,gemma4-31,qwen4-35,0.959524,19
+camera_survey,brand=Nikon,olmo-32,olmo3-32,0.915205,19
 camera_survey,brand=Nikon,olmo-32,qwen-32,0.960609,19
 camera_survey,brand=Nikon,olmo-32,qwen-72,0.980553,19
 camera_survey,brand=Nikon,olmo-32,qwen4-35,0.972904,19
+camera_survey,brand=Nikon,olmo3-32,qwen-32,0.880209,19
+camera_survey,brand=Nikon,olmo3-32,qwen-72,0.852305,19
+camera_survey,brand=Nikon,olmo3-32,qwen4-35,0.871196,19
 camera_survey,brand=Nikon,qwen-32,qwen-72,0.981709,19
 camera_survey,brand=Nikon,qwen-32,qwen4-35,0.975815,19
 camera_survey,brand=Nikon,qwen-72,qwen4-35,0.98712,19
 camera_survey,brand=Panasonic,gemma-27,gemma4-31,0.937369,19
 camera_survey,brand=Panasonic,gemma-27,olmo-32,0.98883,19
+camera_survey,brand=Panasonic,gemma-27,olmo3-32,0.951228,19
 camera_survey,brand=Panasonic,gemma-27,qwen-32,0.982589,19
 camera_survey,brand=Panasonic,gemma-27,qwen-72,0.971487,19
 camera_survey,brand=Panasonic,gemma-27,qwen4-35,0.985358,19
 camera_survey,brand=Panasonic,gemma4-31,olmo-32,0.919222,19
+camera_survey,brand=Panasonic,gemma4-31,olmo3-32,0.817973,19
 camera_survey,brand=Panasonic,gemma4-31,qwen-32,0.980756,19
 camera_survey,brand=Panasonic,gemma4-31,qwen-72,0.979107,19
 camera_survey,brand=Panasonic,gemma4-31,qwen4-35,0.96492,19
+camera_survey,brand=Panasonic,olmo-32,olmo3-32,0.946761,19
 camera_survey,brand=Panasonic,olmo-32,qwen-32,0.973345,19
 camera_survey,brand=Panasonic,olmo-32,qwen-72,0.972422,19
 camera_survey,brand=Panasonic,olmo-32,qwen4-35,0.974239,19
+camera_survey,brand=Panasonic,olmo3-32,qwen-32,0.904654,19
+camera_survey,brand=Panasonic,olmo3-32,qwen-72,0.878771,19
+camera_survey,brand=Panasonic,olmo3-32,qwen4-35,0.929173,19
 camera_survey,brand=Panasonic,qwen-32,qwen-72,0.991939,19
 camera_survey,brand=Panasonic,qwen-32,qwen4-35,0.993274,19
 camera_survey,brand=Panasonic,qwen-72,qwen4-35,0.986197,19
 camera_survey,brand=Sony,gemma-27,gemma4-31,0.924093,19
 camera_survey,brand=Sony,gemma-27,olmo-32,0.990897,19
+camera_survey,brand=Sony,gemma-27,olmo3-32,0.91623,19
 camera_survey,brand=Sony,gemma-27,qwen-32,0.951531,19
 camera_survey,brand=Sony,gemma-27,qwen-72,0.968858,19
 camera_survey,brand=Sony,gemma-27,qwen4-35,0.975831,19
 camera_survey,brand=Sony,gemma4-31,olmo-32,0.900913,19
+camera_survey,brand=Sony,gemma4-31,olmo3-32,0.767275,19
 camera_survey,brand=Sony,gemma4-31,qwen-32,0.972637,19
 camera_survey,brand=Sony,gemma4-31,qwen-72,0.973199,19
 camera_survey,brand=Sony,gemma4-31,qwen4-35,0.967989,19
+camera_survey,brand=Sony,olmo-32,olmo3-32,0.91359,19
 camera_survey,brand=Sony,olmo-32,qwen-32,0.927339,19
 camera_survey,brand=Sony,olmo-32,qwen-72,0.963982,19
 camera_survey,brand=Sony,olmo-32,qwen4-35,0.962541,19
+camera_survey,brand=Sony,olmo3-32,qwen-32,0.860518,19
+camera_survey,brand=Sony,olmo3-32,qwen-72,0.844604,19
+camera_survey,brand=Sony,olmo3-32,qwen4-35,0.887002,19
 camera_survey,brand=Sony,qwen-32,qwen-72,0.97645,19
 camera_survey,brand=Sony,qwen-32,qwen4-35,0.98064,19
 camera_survey,brand=Sony,qwen-72,qwen4-35,0.987476,19
@@ -1169,6 +1253,7 @@ camera_survey,none,gemma-1,gemma-27,0.685255,19
 camera_survey,none,gemma-1,gemma-4,0.497257,19
 camera_survey,none,gemma-1,gemma4-31,-0.041672,19
 camera_survey,none,gemma-1,muse-30,0.005393,19
+camera_survey,none,gemma-1,olmo-1,0.54879,19
 camera_survey,none,gemma-1,olmo-13,0.681285,19
 camera_survey,none,gemma-1,olmo-32,0.628849,19
 camera_survey,none,gemma-1,olmo-7,0.211972,19
@@ -1182,6 +1267,7 @@ camera_survey,none,gemma-12,gemma-27,0.88545,19
 camera_survey,none,gemma-12,gemma-4,0.965178,19
 camera_survey,none,gemma-12,gemma4-31,0.770286,19
 camera_survey,none,gemma-12,muse-30,0.812766,19
+camera_survey,none,gemma-12,olmo-1,0.602821,19
 camera_survey,none,gemma-12,olmo-13,0.913862,19
 camera_survey,none,gemma-12,olmo-32,0.836135,19
 camera_survey,none,gemma-12,olmo-7,0.876178,19
@@ -1194,6 +1280,7 @@ camera_survey,none,gemma-12,qwen4-35,0.897563,19
 camera_survey,none,gemma-27,gemma-4,0.879529,19
 camera_survey,none,gemma-27,gemma4-31,0.49077,19
 camera_survey,none,gemma-27,muse-30,0.569687,19
+camera_survey,none,gemma-27,olmo-1,0.549599,19
 camera_survey,none,gemma-27,olmo-13,0.941861,19
 camera_survey,none,gemma-27,olmo-32,0.94703,19
 camera_survey,none,gemma-27,olmo-7,0.7706,19
@@ -1205,6 +1292,7 @@ camera_survey,none,gemma-27,qwen-72,0.860597,19
 camera_survey,none,gemma-27,qwen4-35,0.751268,19
 camera_survey,none,gemma-4,gemma4-31,0.785819,19
 camera_survey,none,gemma-4,muse-30,0.842143,19
+camera_survey,none,gemma-4,olmo-1,0.630511,19
 camera_survey,none,gemma-4,olmo-13,0.9235,19
 camera_survey,none,gemma-4,olmo-32,0.835133,19
 camera_survey,none,gemma-4,olmo-7,0.912058,19
@@ -1215,6 +1303,7 @@ camera_survey,none,gemma-4,qwen-7,0.940536,19
 camera_survey,none,gemma-4,qwen-72,0.960516,19
 camera_survey,none,gemma-4,qwen4-35,0.9324,19
 camera_survey,none,gemma4-31,muse-30,0.978554,19
+camera_survey,none,gemma4-31,olmo-1,0.307345,19
 camera_survey,none,gemma4-31,olmo-13,0.57466,19
 camera_survey,none,gemma4-31,olmo-32,0.523394,19
 camera_survey,none,gemma4-31,olmo-7,0.884695,19
@@ -1224,6 +1313,7 @@ camera_survey,none,gemma4-31,qwen-32,0.863992,19
 camera_survey,none,gemma4-31,qwen-7,0.780979,19
 camera_survey,none,gemma4-31,qwen-72,0.793219,19
 camera_survey,none,gemma4-31,qwen4-35,0.897076,19
+camera_survey,none,muse-30,olmo-1,0.372682,19
 camera_survey,none,muse-30,olmo-13,0.640531,19
 camera_survey,none,muse-30,olmo-32,0.564967,19
 camera_survey,none,muse-30,olmo-7,0.913814,19
@@ -1233,6 +1323,15 @@ camera_survey,none,muse-30,qwen-32,0.88484,19
 camera_survey,none,muse-30,qwen-7,0.824557,19
 camera_survey,none,muse-30,qwen-72,0.832562,19
 camera_survey,none,muse-30,qwen4-35,0.958363,19
+camera_survey,none,olmo-1,olmo-13,0.736136,19
+camera_survey,none,olmo-1,olmo-32,0.549907,19
+camera_survey,none,olmo-1,olmo-7,0.48162,19
+camera_survey,none,olmo-1,olmo3-32,0.557685,19
+camera_survey,none,olmo-1,qwen-0.5,0.622163,19
+camera_survey,none,olmo-1,qwen-32,0.527788,19
+camera_survey,none,olmo-1,qwen-7,0.743112,19
+camera_survey,none,olmo-1,qwen-72,0.666155,19
+camera_survey,none,olmo-1,qwen4-35,0.469222,19
 camera_survey,none,olmo-13,olmo-32,0.937803,19
 camera_survey,none,olmo-13,olmo-7,0.808437,19
 camera_survey,none,olmo-13,olmo3-32,0.885999,19
@@ -1271,241 +1370,337 @@ camera_survey,none,qwen-7,qwen4-35,0.869419,19
 camera_survey,none,qwen-72,qwen4-35,0.904881,19
 camera_survey,pixels=10MP,gemma-27,gemma4-31,0.725748,19
 camera_survey,pixels=10MP,gemma-27,olmo-32,0.922055,19
+camera_survey,pixels=10MP,gemma-27,olmo3-32,0.838363,19
 camera_survey,pixels=10MP,gemma-27,qwen-32,0.874669,19
 camera_survey,pixels=10MP,gemma-27,qwen-72,0.945031,19
 camera_survey,pixels=10MP,gemma-27,qwen4-35,0.969938,19
 camera_survey,pixels=10MP,gemma4-31,olmo-32,0.875011,19
+camera_survey,pixels=10MP,gemma4-31,olmo3-32,0.427582,19
 camera_survey,pixels=10MP,gemma4-31,qwen-32,0.948366,19
 camera_survey,pixels=10MP,gemma4-31,qwen-72,0.83159,19
 camera_survey,pixels=10MP,gemma4-31,qwen4-35,0.847181,19
+camera_survey,pixels=10MP,olmo-32,olmo3-32,0.693888,19
 camera_survey,pixels=10MP,olmo-32,qwen-32,0.919504,19
 camera_survey,pixels=10MP,olmo-32,qwen-72,0.959597,19
 camera_survey,pixels=10MP,olmo-32,qwen4-35,0.934913,19
+camera_survey,pixels=10MP,olmo3-32,qwen-32,0.613455,19
+camera_survey,pixels=10MP,olmo3-32,qwen-72,0.769738,19
+camera_survey,pixels=10MP,olmo3-32,qwen4-35,0.754014,19
 camera_survey,pixels=10MP,qwen-32,qwen-72,0.929954,19
 camera_survey,pixels=10MP,qwen-32,qwen4-35,0.959607,19
 camera_survey,pixels=10MP,qwen-72,qwen4-35,0.956481,19
 camera_survey,pixels=10MP+price=279 dollars,gemma-27,gemma4-31,0.373945,19
 camera_survey,pixels=10MP+price=279 dollars,gemma-27,olmo-32,0.864185,19
+camera_survey,pixels=10MP+price=279 dollars,gemma-27,olmo3-32,0.980708,19
 camera_survey,pixels=10MP+price=279 dollars,gemma-27,qwen-32,0.760162,19
 camera_survey,pixels=10MP+price=279 dollars,gemma-27,qwen-72,0.879522,19
 camera_survey,pixels=10MP+price=279 dollars,gemma-27,qwen4-35,0.626597,19
 camera_survey,pixels=10MP+price=279 dollars,gemma4-31,olmo-32,0.664021,19
+camera_survey,pixels=10MP+price=279 dollars,gemma4-31,olmo3-32,0.441714,19
 camera_survey,pixels=10MP+price=279 dollars,gemma4-31,qwen-32,0.841035,19
 camera_survey,pixels=10MP+price=279 dollars,gemma4-31,qwen-72,0.560919,19
 camera_survey,pixels=10MP+price=279 dollars,gemma4-31,qwen4-35,0.923309,19
+camera_survey,pixels=10MP+price=279 dollars,olmo-32,olmo3-32,0.914505,19
 camera_survey,pixels=10MP+price=279 dollars,olmo-32,qwen-32,0.837947,19
 camera_survey,pixels=10MP+price=279 dollars,olmo-32,qwen-72,0.912692,19
 camera_survey,pixels=10MP+price=279 dollars,olmo-32,qwen4-35,0.818058,19
+camera_survey,pixels=10MP+price=279 dollars,olmo3-32,qwen-32,0.791606,19
+camera_survey,pixels=10MP+price=279 dollars,olmo3-32,qwen-72,0.910325,19
+camera_survey,pixels=10MP+price=279 dollars,olmo3-32,qwen4-35,0.680648,19
 camera_survey,pixels=10MP+price=279 dollars,qwen-32,qwen-72,0.814069,19
 camera_survey,pixels=10MP+price=279 dollars,qwen-32,qwen4-35,0.929436,19
 camera_survey,pixels=10MP+price=279 dollars,qwen-72,qwen4-35,0.816979,19
 camera_survey,pixels=16MP,gemma-27,gemma4-31,0.821817,19
 camera_survey,pixels=16MP,gemma-27,olmo-32,0.980354,19
+camera_survey,pixels=16MP,gemma-27,olmo3-32,0.886115,19
 camera_survey,pixels=16MP,gemma-27,qwen-32,0.958568,19
 camera_survey,pixels=16MP,gemma-27,qwen-72,0.950606,19
 camera_survey,pixels=16MP,gemma-27,qwen4-35,0.932303,19
 camera_survey,pixels=16MP,gemma4-31,olmo-32,0.865012,19
+camera_survey,pixels=16MP,gemma4-31,olmo3-32,0.546266,19
 camera_survey,pixels=16MP,gemma4-31,qwen-32,0.940549,19
 camera_survey,pixels=16MP,gemma4-31,qwen-72,0.934641,19
 camera_survey,pixels=16MP,gemma4-31,qwen4-35,0.92087,19
+camera_survey,pixels=16MP,olmo-32,olmo3-32,0.84425,19
 camera_survey,pixels=16MP,olmo-32,qwen-32,0.964099,19
 camera_survey,pixels=16MP,olmo-32,qwen-72,0.974436,19
 camera_survey,pixels=16MP,olmo-32,qwen4-35,0.947786,19
+camera_survey,pixels=16MP,olmo3-32,qwen-32,0.770304,19
+camera_survey,pixels=16MP,olmo3-32,qwen-72,0.766336,19
+camera_survey,pixels=16MP,olmo3-32,qwen4-35,0.806511,19
 camera_survey,pixels=16MP,qwen-32,qwen-72,0.98885,19
 camera_survey,pixels=16MP,qwen-32,qwen4-35,0.969419,19
 camera_survey,pixels=16MP,qwen-72,qwen4-35,0.966749,19
 camera_survey,pixels=16MP+price=79 dollars,gemma-27,gemma4-31,0.995594,19
 camera_survey,pixels=16MP+price=79 dollars,gemma-27,olmo-32,0.971698,19
+camera_survey,pixels=16MP+price=79 dollars,gemma-27,olmo3-32,0.943304,19
 camera_survey,pixels=16MP+price=79 dollars,gemma-27,qwen-32,0.967074,19
 camera_survey,pixels=16MP+price=79 dollars,gemma-27,qwen-72,0.988544,19
 camera_survey,pixels=16MP+price=79 dollars,gemma-27,qwen4-35,0.993778,19
 camera_survey,pixels=16MP+price=79 dollars,gemma4-31,olmo-32,0.983788,19
+camera_survey,pixels=16MP+price=79 dollars,gemma4-31,olmo3-32,0.957009,19
 camera_survey,pixels=16MP+price=79 dollars,gemma4-31,qwen-32,0.978337,19
 camera_survey,pixels=16MP+price=79 dollars,gemma4-31,qwen-72,0.994037,19
 camera_survey,pixels=16MP+price=79 dollars,gemma4-31,qwen4-35,0.992002,19
+camera_survey,pixels=16MP+price=79 dollars,olmo-32,olmo3-32,0.979856,19
 camera_survey,pixels=16MP+price=79 dollars,olmo-32,qwen-32,0.991363,19
 camera_survey,pixels=16MP+price=79 dollars,olmo-32,qwen-72,0.989026,19
 camera_survey,pixels=16MP+price=79 dollars,olmo-32,qwen4-35,0.973506,19
+camera_survey,pixels=16MP+price=79 dollars,olmo3-32,qwen-32,0.995336,19
+camera_survey,pixels=16MP+price=79 dollars,olmo3-32,qwen-72,0.958061,19
+camera_survey,pixels=16MP+price=79 dollars,olmo3-32,qwen4-35,0.937041,19
 camera_survey,pixels=16MP+price=79 dollars,qwen-32,qwen-72,0.978629,19
 camera_survey,pixels=16MP+price=79 dollars,qwen-32,qwen4-35,0.961589,19
 camera_survey,pixels=16MP+price=79 dollars,qwen-72,qwen4-35,0.994646,19
 camera_survey,price=279 dollars,gemma-27,gemma4-31,0.490973,19
 camera_survey,price=279 dollars,gemma-27,olmo-32,0.965698,19
+camera_survey,price=279 dollars,gemma-27,olmo3-32,0.981734,19
 camera_survey,price=279 dollars,gemma-27,qwen-32,0.858342,19
 camera_survey,price=279 dollars,gemma-27,qwen-72,0.92848,19
 camera_survey,price=279 dollars,gemma-27,qwen4-35,0.51791,19
 camera_survey,price=279 dollars,gemma4-31,olmo-32,0.656946,19
+camera_survey,price=279 dollars,gemma4-31,olmo3-32,0.584461,19
 camera_survey,price=279 dollars,gemma4-31,qwen-32,0.804856,19
 camera_survey,price=279 dollars,gemma4-31,qwen-72,0.656416,19
 camera_survey,price=279 dollars,gemma4-31,qwen4-35,0.950974,19
+camera_survey,price=279 dollars,olmo-32,olmo3-32,0.980533,19
 camera_survey,price=279 dollars,olmo-32,qwen-32,0.913489,19
 camera_survey,price=279 dollars,olmo-32,qwen-72,0.97498,19
 camera_survey,price=279 dollars,olmo-32,qwen4-35,0.669057,19
+camera_survey,price=279 dollars,olmo3-32,qwen-32,0.918109,19
+camera_survey,price=279 dollars,olmo3-32,qwen-72,0.960907,19
+camera_survey,price=279 dollars,olmo3-32,qwen4-35,0.625923,19
 camera_survey,price=279 dollars,qwen-32,qwen-72,0.928974,19
 camera_survey,price=279 dollars,qwen-32,qwen4-35,0.840776,19
 camera_survey,price=279 dollars,qwen-72,qwen4-35,0.696069,19
 camera_survey,price=79 dollars,gemma-27,gemma4-31,0.990285,19
 camera_survey,price=79 dollars,gemma-27,olmo-32,0.996418,19
+camera_survey,price=79 dollars,gemma-27,olmo3-32,0.982818,19
 camera_survey,price=79 dollars,gemma-27,qwen-32,0.993337,19
 camera_survey,price=79 dollars,gemma-27,qwen-72,0.997729,19
 camera_survey,price=79 dollars,gemma-27,qwen4-35,0.986878,19
 camera_survey,price=79 dollars,gemma4-31,olmo-32,0.98586,19
+camera_survey,price=79 dollars,gemma4-31,olmo3-32,0.950329,19
 camera_survey,price=79 dollars,gemma4-31,qwen-32,0.970544,19
 camera_survey,price=79 dollars,gemma4-31,qwen-72,0.991884,19
 camera_survey,price=79 dollars,gemma4-31,qwen4-35,0.969653,19
+camera_survey,price=79 dollars,olmo-32,olmo3-32,0.983851,19
 camera_survey,price=79 dollars,olmo-32,qwen-32,0.992977,19
 camera_survey,price=79 dollars,olmo-32,qwen-72,0.994678,19
 camera_survey,price=79 dollars,olmo-32,qwen4-35,0.983635,19
+camera_survey,price=79 dollars,olmo3-32,qwen-32,0.996593,19
+camera_survey,price=79 dollars,olmo3-32,qwen-72,0.974154,19
+camera_survey,price=79 dollars,olmo3-32,qwen4-35,0.973511,19
 camera_survey,price=79 dollars,qwen-32,qwen-72,0.986189,19
 camera_survey,price=79 dollars,qwen-32,qwen4-35,0.978845,19
 camera_survey,price=79 dollars,qwen-72,qwen4-35,0.991888,19
 camera_survey,swivel=no,gemma-27,gemma4-31,0.958877,19
 camera_survey,swivel=no,gemma-27,olmo-32,0.9808,19
+camera_survey,swivel=no,gemma-27,olmo3-32,0.960741,19
 camera_survey,swivel=no,gemma-27,qwen-32,0.988658,19
 camera_survey,swivel=no,gemma-27,qwen-72,0.980917,19
 camera_survey,swivel=no,gemma-27,qwen4-35,0.958063,19
 camera_survey,swivel=no,gemma4-31,olmo-32,0.96004,19
+camera_survey,swivel=no,gemma4-31,olmo3-32,0.927479,19
 camera_survey,swivel=no,gemma4-31,qwen-32,0.982977,19
 camera_survey,swivel=no,gemma4-31,qwen-72,0.990346,19
 camera_survey,swivel=no,gemma4-31,qwen4-35,0.971406,19
+camera_survey,swivel=no,olmo-32,olmo3-32,0.971887,19
 camera_survey,swivel=no,olmo-32,qwen-32,0.977698,19
 camera_survey,swivel=no,olmo-32,qwen-72,0.980551,19
 camera_survey,swivel=no,olmo-32,qwen4-35,0.930588,19
+camera_survey,swivel=no,olmo3-32,qwen-32,0.956774,19
+camera_survey,swivel=no,olmo3-32,qwen-72,0.957978,19
+camera_survey,swivel=no,olmo3-32,qwen4-35,0.926285,19
 camera_survey,swivel=no,qwen-32,qwen-72,0.994663,19
 camera_survey,swivel=no,qwen-32,qwen4-35,0.977217,19
 camera_survey,swivel=no,qwen-72,qwen4-35,0.973852,19
 camera_survey,swivel=yes,gemma-27,gemma4-31,0.909534,19
 camera_survey,swivel=yes,gemma-27,olmo-32,0.98953,19
+camera_survey,swivel=yes,gemma-27,olmo3-32,0.976987,19
 camera_survey,swivel=yes,gemma-27,qwen-32,0.980671,19
 camera_survey,swivel=yes,gemma-27,qwen-72,0.993935,19
 camera_survey,swivel=yes,gemma-27,qwen4-35,0.965175,19
 camera_survey,swivel=yes,gemma4-31,olmo-32,0.879884,19
+camera_survey,swivel=yes,gemma4-31,olmo3-32,0.819944,19
 camera_survey,swivel=yes,gemma4-31,qwen-32,0.950371,19
 camera_survey,swivel=yes,gemma4-31,qwen-72,0.936246,19
 camera_survey,swivel=yes,gemma4-31,qwen4-35,0.978064,19
+camera_survey,swivel=yes,olmo-32,olmo3-32,0.987086,19
 camera_survey,swivel=yes,olmo-32,qwen-32,0.976248,19
 camera_survey,swivel=yes,olmo-32,qwen-72,0.986361,19
 camera_survey,swivel=yes,olmo-32,qwen4-35,0.937632,19
+camera_survey,swivel=yes,olmo3-32,qwen-32,0.942255,19
+camera_survey,swivel=yes,olmo3-32,qwen-72,0.962059,19
+camera_survey,swivel=yes,olmo3-32,qwen4-35,0.904765,19
 camera_survey,swivel=yes,qwen-32,qwen-72,0.991032,19
 camera_survey,swivel=yes,qwen-32,qwen4-35,0.974001,19
 camera_survey,swivel=yes,qwen-72,qwen4-35,0.973911,19
 camera_survey,video=1080p,gemma-27,gemma4-31,0.868057,19
 camera_survey,video=1080p,gemma-27,olmo-32,0.98375,19
+camera_survey,video=1080p,gemma-27,olmo3-32,0.968994,19
 camera_survey,video=1080p,gemma-27,qwen-32,0.972994,19
 camera_survey,video=1080p,gemma-27,qwen-72,0.980149,19
 camera_survey,video=1080p,gemma-27,qwen4-35,0.961258,19
 camera_survey,video=1080p,gemma4-31,olmo-32,0.912144,19
+camera_survey,video=1080p,gemma4-31,olmo3-32,0.768388,19
 camera_survey,video=1080p,gemma4-31,qwen-32,0.948683,19
 camera_survey,video=1080p,gemma4-31,qwen-72,0.929543,19
 camera_survey,video=1080p,gemma4-31,qwen4-35,0.965345,19
+camera_survey,video=1080p,olmo-32,olmo3-32,0.9593,19
 camera_survey,video=1080p,olmo-32,qwen-32,0.991092,19
 camera_survey,video=1080p,olmo-32,qwen-72,0.991939,19
 camera_survey,video=1080p,olmo-32,qwen4-35,0.977865,19
+camera_survey,video=1080p,olmo3-32,qwen-32,0.92696,19
+camera_survey,video=1080p,olmo3-32,qwen-72,0.940718,19
+camera_survey,video=1080p,olmo3-32,qwen4-35,0.895593,19
 camera_survey,video=1080p,qwen-32,qwen-72,0.993899,19
 camera_survey,video=1080p,qwen-32,qwen4-35,0.993053,19
 camera_survey,video=1080p,qwen-72,qwen4-35,0.988695,19
 camera_survey,video=720p,gemma-27,gemma4-31,0.277962,19
 camera_survey,video=720p,gemma-27,olmo-32,0.104032,19
+camera_survey,video=720p,gemma-27,olmo3-32,0.816505,19
 camera_survey,video=720p,gemma-27,qwen-32,0.041837,19
 camera_survey,video=720p,gemma-27,qwen-72,0.173838,19
 camera_survey,video=720p,gemma-27,qwen4-35,0.698553,19
 camera_survey,video=720p,gemma4-31,olmo-32,0.903876,19
+camera_survey,video=720p,gemma4-31,olmo3-32,-0.133864,19
 camera_survey,video=720p,gemma4-31,qwen-32,0.917825,19
 camera_survey,video=720p,gemma4-31,qwen-72,0.789917,19
 camera_survey,video=720p,gemma4-31,qwen4-35,0.861546,19
+camera_survey,video=720p,olmo-32,olmo3-32,-0.177054,19
 camera_survey,video=720p,olmo-32,qwen-32,0.965115,19
 camera_survey,video=720p,olmo-32,qwen-72,0.944104,19
 camera_survey,video=720p,olmo-32,qwen4-35,0.6862,19
+camera_survey,video=720p,olmo3-32,qwen-32,-0.236229,19
+camera_survey,video=720p,olmo3-32,qwen-72,0.004618,19
+camera_survey,video=720p,olmo3-32,qwen4-35,0.319787,19
 camera_survey,video=720p,qwen-32,qwen-72,0.912856,19
 camera_survey,video=720p,qwen-32,qwen4-35,0.676883,19
 camera_survey,video=720p,qwen-72,qwen4-35,0.640219,19
 camera_survey,wifi=no,gemma-27,gemma4-31,0.944599,19
 camera_survey,wifi=no,gemma-27,olmo-32,0.987631,19
+camera_survey,wifi=no,gemma-27,olmo3-32,0.98492,19
 camera_survey,wifi=no,gemma-27,qwen-32,0.953205,19
 camera_survey,wifi=no,gemma-27,qwen-72,0.983058,19
 camera_survey,wifi=no,gemma-27,qwen4-35,0.923102,19
 camera_survey,wifi=no,gemma4-31,olmo-32,0.953651,19
+camera_survey,wifi=no,gemma4-31,olmo3-32,0.911761,19
 camera_survey,wifi=no,gemma4-31,qwen-32,0.98632,19
 camera_survey,wifi=no,gemma4-31,qwen-72,0.968954,19
 camera_survey,wifi=no,gemma4-31,qwen4-35,0.96689,19
+camera_survey,wifi=no,olmo-32,olmo3-32,0.984706,19
 camera_survey,wifi=no,olmo-32,qwen-32,0.950522,19
 camera_survey,wifi=no,olmo-32,qwen-72,0.983771,19
 camera_survey,wifi=no,olmo-32,qwen4-35,0.910448,19
+camera_survey,wifi=no,olmo3-32,qwen-32,0.927302,19
+camera_survey,wifi=no,olmo3-32,qwen-72,0.975845,19
+camera_survey,wifi=no,olmo3-32,qwen4-35,0.892994,19
 camera_survey,wifi=no,qwen-32,qwen-72,0.98314,19
 camera_survey,wifi=no,qwen-32,qwen4-35,0.987706,19
 camera_survey,wifi=no,qwen-72,qwen4-35,0.960604,19
 camera_survey,wifi=no+zoom=4x,gemma-27,gemma4-31,0.990057,19
 camera_survey,wifi=no+zoom=4x,gemma-27,olmo-32,0.992153,19
+camera_survey,wifi=no+zoom=4x,gemma-27,olmo3-32,0.988438,19
 camera_survey,wifi=no+zoom=4x,gemma-27,qwen-32,0.875104,19
 camera_survey,wifi=no+zoom=4x,gemma-27,qwen-72,0.978456,19
 camera_survey,wifi=no+zoom=4x,gemma-27,qwen4-35,0.93843,19
 camera_survey,wifi=no+zoom=4x,gemma4-31,olmo-32,0.984373,19
+camera_survey,wifi=no+zoom=4x,gemma4-31,olmo3-32,0.97563,19
 camera_survey,wifi=no+zoom=4x,gemma4-31,qwen-32,0.912952,19
 camera_survey,wifi=no+zoom=4x,gemma4-31,qwen-72,0.982382,19
 camera_survey,wifi=no+zoom=4x,gemma4-31,qwen4-35,0.952136,19
+camera_survey,wifi=no+zoom=4x,olmo-32,olmo3-32,0.987483,19
 camera_survey,wifi=no+zoom=4x,olmo-32,qwen-32,0.863984,19
 camera_survey,wifi=no+zoom=4x,olmo-32,qwen-72,0.978235,19
 camera_survey,wifi=no+zoom=4x,olmo-32,qwen4-35,0.93444,19
+camera_survey,wifi=no+zoom=4x,olmo3-32,qwen-32,0.821318,19
+camera_survey,wifi=no+zoom=4x,olmo3-32,qwen-72,0.960404,19
+camera_survey,wifi=no+zoom=4x,olmo3-32,qwen4-35,0.899893,19
 camera_survey,wifi=no+zoom=4x,qwen-32,qwen-72,0.933553,19
 camera_survey,wifi=no+zoom=4x,qwen-32,qwen4-35,0.973332,19
 camera_survey,wifi=no+zoom=4x,qwen-72,qwen4-35,0.982699,19
 camera_survey,wifi=yes,gemma-27,gemma4-31,0.888968,19
 camera_survey,wifi=yes,gemma-27,olmo-32,0.995047,19
+camera_survey,wifi=yes,gemma-27,olmo3-32,0.952587,19
 camera_survey,wifi=yes,gemma-27,qwen-32,0.993043,19
 camera_survey,wifi=yes,gemma-27,qwen-72,0.992501,19
 camera_survey,wifi=yes,gemma-27,qwen4-35,0.960568,19
 camera_survey,wifi=yes,gemma4-31,olmo-32,0.870807,19
+camera_survey,wifi=yes,gemma4-31,olmo3-32,0.734575,19
 camera_survey,wifi=yes,gemma4-31,qwen-32,0.926003,19
 camera_survey,wifi=yes,gemma4-31,qwen-72,0.917845,19
 camera_survey,wifi=yes,gemma4-31,qwen4-35,0.947091,19
+camera_survey,wifi=yes,olmo-32,olmo3-32,0.95653,19
 camera_survey,wifi=yes,olmo-32,qwen-32,0.983904,19
 camera_survey,wifi=yes,olmo-32,qwen-72,0.987078,19
 camera_survey,wifi=yes,olmo-32,qwen4-35,0.948662,19
+camera_survey,wifi=yes,olmo3-32,qwen-32,0.918263,19
+camera_survey,wifi=yes,olmo3-32,qwen-72,0.931261,19
+camera_survey,wifi=yes,olmo3-32,qwen4-35,0.895987,19
 camera_survey,wifi=yes,qwen-32,qwen-72,0.995498,19
 camera_survey,wifi=yes,qwen-32,qwen4-35,0.969228,19
 camera_survey,wifi=yes,qwen-72,qwen4-35,0.973708,19
 camera_survey,wifi=yes+zoom=10x,gemma-27,gemma4-31,0.923713,19
 camera_survey,wifi=yes+zoom=10x,gemma-27,olmo-32,0.955704,19
+camera_survey,wifi=yes+zoom=10x,gemma-27,olmo3-32,0.932565,19
 camera_survey,wifi=yes+zoom=10x,gemma-27,qwen-32,0.951246,19
 camera_survey,wifi=yes+zoom=10x,gemma-27,qwen-72,0.967499,19
 camera_survey,wifi=yes+zoom=10x,gemma-27,qwen4-35,0.961703,19
 camera_survey,wifi=yes+zoom=10x,gemma4-31,olmo-32,0.903444,19
+camera_survey,wifi=yes+zoom=10x,gemma4-31,olmo3-32,0.778651,19
 camera_survey,wifi=yes+zoom=10x,gemma4-31,qwen-32,0.938091,19
 camera_survey,wifi=yes+zoom=10x,gemma4-31,qwen-72,0.96104,19
 camera_survey,wifi=yes+zoom=10x,gemma4-31,qwen4-35,0.978484,19
+camera_survey,wifi=yes+zoom=10x,olmo-32,olmo3-32,0.943938,19
 camera_survey,wifi=yes+zoom=10x,olmo-32,qwen-32,0.982283,19
 camera_survey,wifi=yes+zoom=10x,olmo-32,qwen-72,0.977884,19
 camera_survey,wifi=yes+zoom=10x,olmo-32,qwen4-35,0.960196,19
+camera_survey,wifi=yes+zoom=10x,olmo3-32,qwen-32,0.905416,19
+camera_survey,wifi=yes+zoom=10x,olmo3-32,qwen-72,0.907229,19
+camera_survey,wifi=yes+zoom=10x,olmo3-32,qwen4-35,0.881132,19
 camera_survey,wifi=yes+zoom=10x,qwen-32,qwen-72,0.986429,19
 camera_survey,wifi=yes+zoom=10x,qwen-32,qwen4-35,0.975353,19
 camera_survey,wifi=yes+zoom=10x,qwen-72,qwen4-35,0.989369,19
 camera_survey,zoom=10x,gemma-27,gemma4-31,0.872125,19
 camera_survey,zoom=10x,gemma-27,olmo-32,0.988992,19
+camera_survey,zoom=10x,gemma-27,olmo3-32,0.958242,19
 camera_survey,zoom=10x,gemma-27,qwen-32,0.980867,19
 camera_survey,zoom=10x,gemma-27,qwen-72,0.978354,19
 camera_survey,zoom=10x,gemma-27,qwen4-35,0.949966,19
 camera_survey,zoom=10x,gemma4-31,olmo-32,0.879557,19
+camera_survey,zoom=10x,gemma4-31,olmo3-32,0.72404,19
 camera_survey,zoom=10x,gemma4-31,qwen-32,0.934171,19
 camera_survey,zoom=10x,gemma4-31,qwen-72,0.929342,19
 camera_survey,zoom=10x,gemma4-31,qwen4-35,0.962936,19
+camera_survey,zoom=10x,olmo-32,olmo3-32,0.948164,19
 camera_survey,zoom=10x,olmo-32,qwen-32,0.977443,19
 camera_survey,zoom=10x,olmo-32,qwen-72,0.983112,19
 camera_survey,zoom=10x,olmo-32,qwen4-35,0.950626,19
+camera_survey,zoom=10x,olmo3-32,qwen-32,0.90468,19
+camera_survey,zoom=10x,olmo3-32,qwen-72,0.90718,19
+camera_survey,zoom=10x,olmo3-32,qwen4-35,0.855324,19
 camera_survey,zoom=10x,qwen-32,qwen-72,0.990764,19
 camera_survey,zoom=10x,qwen-32,qwen4-35,0.966169,19
 camera_survey,zoom=10x,qwen-72,qwen4-35,0.972574,19
 camera_survey,zoom=4x,gemma-27,gemma4-31,0.830871,19
 camera_survey,zoom=4x,gemma-27,olmo-32,0.936047,19
+camera_survey,zoom=4x,gemma-27,olmo3-32,0.883527,19
 camera_survey,zoom=4x,gemma-27,qwen-32,0.907477,19
 camera_survey,zoom=4x,gemma-27,qwen-72,0.960044,19
 camera_survey,zoom=4x,gemma-27,qwen4-35,0.828819,19
 camera_survey,zoom=4x,gemma4-31,olmo-32,0.92044,19
+camera_survey,zoom=4x,gemma4-31,olmo3-32,0.586539,19
 camera_survey,zoom=4x,gemma4-31,qwen-32,0.973197,19
 camera_survey,zoom=4x,gemma4-31,qwen-72,0.887662,19
 camera_survey,zoom=4x,gemma4-31,qwen4-35,0.815732,19
+camera_survey,zoom=4x,olmo-32,olmo3-32,0.799581,19
 camera_survey,zoom=4x,olmo-32,qwen-32,0.942357,19
 camera_survey,zoom=4x,olmo-32,qwen-72,0.966681,19
 camera_survey,zoom=4x,olmo-32,qwen4-35,0.855813,19
+camera_survey,zoom=4x,olmo3-32,qwen-32,0.716235,19
+camera_survey,zoom=4x,olmo3-32,qwen-72,0.840783,19
+camera_survey,zoom=4x,olmo3-32,qwen4-35,0.738975,19
 camera_survey,zoom=4x,qwen-32,qwen-72,0.944092,19
 camera_survey,zoom=4x,qwen-32,qwen4-35,0.809782,19
 camera_survey,zoom=4x,qwen-72,qwen4-35,0.859963,19
@@ -2242,6 +2437,7 @@ pricebench_hotels,none,gemma-1,gemma-27,0.193572,34
 pricebench_hotels,none,gemma-1,gemma-4,0.286961,34
 pricebench_hotels,none,gemma-1,gemma4-31,0.128146,34
 pricebench_hotels,none,gemma-1,muse-30,0.004134,34
+pricebench_hotels,none,gemma-1,olmo-1,0.544929,34
 pricebench_hotels,none,gemma-1,olmo-13,-0.049345,34
 pricebench_hotels,none,gemma-1,olmo-32,0.21668,34
 pricebench_hotels,none,gemma-1,olmo-7,0.421606,34
@@ -2255,6 +2451,7 @@ pricebench_hotels,none,gemma-12,gemma-27,0.943707,34
 pricebench_hotels,none,gemma-12,gemma-4,0.930199,34
 pricebench_hotels,none,gemma-12,gemma4-31,0.878131,34
 pricebench_hotels,none,gemma-12,muse-30,0.876934,34
+pricebench_hotels,none,gemma-12,olmo-1,0.371295,34
 pricebench_hotels,none,gemma-12,olmo-13,0.713955,34
 pricebench_hotels,none,gemma-12,olmo-32,0.835825,34
 pricebench_hotels,none,gemma-12,olmo-7,0.845327,34
@@ -2267,6 +2464,7 @@ pricebench_hotels,none,gemma-12,qwen4-35,0.946758,34
 pricebench_hotels,none,gemma-27,gemma-4,0.966932,34
 pricebench_hotels,none,gemma-27,gemma4-31,0.95014,34
 pricebench_hotels,none,gemma-27,muse-30,0.928553,34
+pricebench_hotels,none,gemma-27,olmo-1,0.418981,34
 pricebench_hotels,none,gemma-27,olmo-13,0.824458,34
 pricebench_hotels,none,gemma-27,olmo-32,0.921368,34
 pricebench_hotels,none,gemma-27,olmo-7,0.907677,34
@@ -2278,6 +2476,7 @@ pricebench_hotels,none,gemma-27,qwen-72,0.916428,34
 pricebench_hotels,none,gemma-27,qwen4-35,0.96248,34
 pricebench_hotels,none,gemma-4,gemma4-31,0.923934,34
 pricebench_hotels,none,gemma-4,muse-30,0.884692,34
+pricebench_hotels,none,gemma-4,olmo-1,0.446942,34
 pricebench_hotels,none,gemma-4,olmo-13,0.800939,34
 pricebench_hotels,none,gemma-4,olmo-32,0.931764,34
 pricebench_hotels,none,gemma-4,olmo-7,0.924305,34
@@ -2288,6 +2487,7 @@ pricebench_hotels,none,gemma-4,qwen-7,0.816537,34
 pricebench_hotels,none,gemma-4,qwen-72,0.913396,34
 pricebench_hotels,none,gemma-4,qwen4-35,0.960248,34
 pricebench_hotels,none,gemma4-31,muse-30,0.963211,34
+pricebench_hotels,none,gemma4-31,olmo-1,0.487496,34
 pricebench_hotels,none,gemma4-31,olmo-13,0.926804,34
 pricebench_hotels,none,gemma4-31,olmo-32,0.955716,34
 pricebench_hotels,none,gemma4-31,olmo-7,0.869039,34
@@ -2297,6 +2497,7 @@ pricebench_hotels,none,gemma4-31,qwen-32,0.926761,34
 pricebench_hotels,none,gemma4-31,qwen-7,0.914092,34
 pricebench_hotels,none,gemma4-31,qwen-72,0.906982,34
 pricebench_hotels,none,gemma4-31,qwen4-35,0.903175,34
+pricebench_hotels,none,muse-30,olmo-1,0.443529,34
 pricebench_hotels,none,muse-30,olmo-13,0.939028,34
 pricebench_hotels,none,muse-30,olmo-32,0.921243,34
 pricebench_hotels,none,muse-30,olmo-7,0.846982,34
@@ -2306,6 +2507,15 @@ pricebench_hotels,none,muse-30,qwen-32,0.905344,34
 pricebench_hotels,none,muse-30,qwen-7,0.942919,34
 pricebench_hotels,none,muse-30,qwen-72,0.832697,34
 pricebench_hotels,none,muse-30,qwen4-35,0.910251,34
+pricebench_hotels,none,olmo-1,olmo-13,0.528293,34
+pricebench_hotels,none,olmo-1,olmo-32,0.5644,34
+pricebench_hotels,none,olmo-1,olmo-7,0.574197,34
+pricebench_hotels,none,olmo-1,olmo3-32,0.442353,34
+pricebench_hotels,none,olmo-1,qwen-0.5,0.524267,34
+pricebench_hotels,none,olmo-1,qwen-32,0.451653,34
+pricebench_hotels,none,olmo-1,qwen-7,0.397027,34
+pricebench_hotels,none,olmo-1,qwen-72,0.555337,34
+pricebench_hotels,none,olmo-1,qwen4-35,0.437251,34
 pricebench_hotels,none,olmo-13,olmo-32,0.925081,34
 pricebench_hotels,none,olmo-13,olmo-7,0.790095,34
 pricebench_hotels,none,olmo-13,olmo3-32,0.7831,34

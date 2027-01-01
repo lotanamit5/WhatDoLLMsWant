@@ -24,9 +24,10 @@ For a request on a number, such as `pe=low`, an item meets it when it is on that
 Coverage differs by dataset, so count the models in `runs.csv` with `main` 1 before comparing.
 
 - Laptops with prices (`real_laptops`): three older models. The new ones have only template checks there, listed in `skipped.csv`.
-- Digital cameras (`camera_survey`) and PriceBench hotels: 15 models without a request. Requests are on eight large models for the hotels, and on six for the cameras (not Muse and Olmo 3.1). A camera run with a request asks 600 of the 2,000 pairs.
+- Digital cameras (`camera_survey`) and PriceBench hotels: 16 models without a request. Requests are on eight large models for the hotels, and on seven for the cameras (not Muse). A camera run with a request asks 600 of the 2,000 pairs.
 - `airbnb_la`: the four new models. `airbnb_la_couple`: six large models so far. It is a separate set of 400 homes that sleep two, with 600 pairs. Its homes, price levels and areas differ from `airbnb_la`, so do not compare the two row by row.
-- `amazon_chairs`: Gemma 3 27B and OLMo 2 32B so far, 600 pairs, 11 requests. It is another set than the Wayfair chairs (`office_chairs`).
+- `amazon_chairs`: Gemma 3 27B, OLMo 2 32B, Qwen2.5 32B and 72B so far, 600 pairs, 11 requests. It is another set than the Wayfair chairs (`office_chairs`).
+- OLMo 2 1B and Qwen2.5 0.5B on cameras and hotels: the order of the options decides almost every answer (`position_consistency` of 0.12 or less), so their weights there are not a taste.
 - On the hotels, the four new models were scored on AIRCC and the older models on Newton.
 
 Columns ending in `_low` and `_high` are 95% Wilson intervals over the pairs. Pairs share items, so the true uncertainty is somewhat larger.

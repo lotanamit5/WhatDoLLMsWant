@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-01 (3) — 46 more runs: Olmo 3.1 on camera requests, chairs on two Qwen2.5 models, OLMo 2 1B
+
+No earlier row changed. The four car pilots in the archive (`car_survey`) are left out.
+
+| Olmo 3.1, cameras, the asked item wins | no request | with it |
+|---|---|---|
+| 720p video (314 pairs) | 9% | 12% |
+| 10MP (276) | 40% | 73% |
+| 4x zoom (288) | 31% | 85% |
+| 279 dollars (234) | 53% | 94% |
+
+- So 720p barely works in Olmo 3.1 either. It lowers the share only in Gemma 3 27B, now out of seven models.
+- **Amazon chairs, four models:** executive chairs are the weakest request in each (78-85%); the other ten reach 93-100%. Without a request, "no armrests" has the lowest weight of all levels in three of them; in OLMo 2 32B only pink is lower.
+- **OLMo 2 1B on cameras and hotels:** the same item wins in both orders in only 3% and 1% of pairs; it nearly always says option 2. Do not read its weights there as a taste. Qwen2.5 0.5B has the same problem (1% and 12%).
+
+---
+
 ## 2027-01-01 (2) — 280 more runs from Newton: cameras, hotels, couples, books, synthetic laptops, Amazon chairs
 
 No earlier row changed. Cameras and hotels now have 15 models without a request, and requests on six and eight large models. Couples are on six models, `amazon_chairs` is new (Gemma 3 27B, OLMo 2 32B), and books and synthetic laptops have the four new models.
