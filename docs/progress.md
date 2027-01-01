@@ -8,6 +8,24 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-01 (5) — Survey cars for all four new models, couples for all eight large models, chairs for Gemma 4
+
+45 more runs; no earlier row changed. `car_survey`, 600 pairs, one run per model and request:
+
+| | Gemma 4 | Muse | Qwen4 | Olmo 3.1 |
+|---|---|---|---|---|
+| no request: the cheaper car wins (481 pairs) | 78% | 81% | 71% | 62% |
+| no request: the lower running cost wins (449) | 67% | 71% | 69% | 89% |
+| match rate, mean of the 10 requests | 99% | 88% | 90% | 86% |
+
+- **Olmo 3.1 looks at the running cost before the price.** Its weights range over 9.6 log-odds for running cost and 4.8 for price. In Gemma 4 and Muse price has the wider range, in Qwen4 engine and price.
+- Gemma 4 is the one that follows almost every car request. The other three are at 86-90%.
+- Couples, all eight: apartment is the weakest request in seven (54-65%); in Gemma 4 it reaches 90%, like house.
+- Amazon chairs, Gemma 4: executive chairs 90%, its weakest; the other ten 92-100%.
+- Open: Amazon chairs for Qwen4 and Olmo 3.1.
+
+---
+
 ## 2027-01-01 (4) — First survey cars (Muse, Gemma 4), Muse on camera requests and chairs, Olmo 3.1 on couples
 
 65 more runs; no earlier row changed. Without a request, on `car_survey` (600 pairs, one run per model):

@@ -3866,6 +3866,17 @@ airbnb_la_couple,gemma4-31,pool=listed,home_rental,default,three_questions,1,air
 airbnb_la_couple,gemma4-31,pets=listed,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.882222,0.114444,0.951992,0.793916,0.93,1.0,244,316,0.925,40,1
 airbnb_la_couple,gemma4-31,price=under 160 dollars,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.989444,0.003889,0.996063,0.675429,0.866667,0.988095,252,297,0.941176,51,1
 airbnb_la_couple,gemma4-31,price=220 dollars or more,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.988333,0.003333,0.99799,0.741453,0.893333,1.0,274,271,0.890909,55,1
+airbnb_la_couple,muse-30,none,home_rental,default,three_questions,0,airbnb_la_couple,600,3,0.862222,0.033889,0.765019,0.680325,0.828333,,0,0,,0,1
+airbnb_la_couple,muse-30,home_type=house,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.902778,-0.009444,0.803826,0.747169,0.89,0.851485,202,373,0.92,25,1
+airbnb_la_couple,muse-30,home_type=apartment,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.802778,0.136111,0.73953,0.544653,0.798333,0.638686,274,256,0.928571,70,1
+airbnb_la_couple,muse-30,home_type=guesthouse,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.890556,0.06,0.809952,0.76933,0.878333,0.885417,288,219,0.903226,93,1
+airbnb_la_couple,muse-30,rating=4.95 or more,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.897778,0.011667,0.811532,0.900758,0.9,1.0,271,277,0.846154,52,1
+airbnb_la_couple,muse-30,parking=free on site,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.921667,-0.009444,0.872711,0.824331,0.913333,1.0,280,121,0.974874,199,1
+airbnb_la_couple,muse-30,outdoor_space=private,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.926111,0.026111,0.875295,0.838348,0.918333,1.0,210,360,0.933333,30,1
+airbnb_la_couple,muse-30,pool=listed,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.828889,0.079444,0.726874,0.792891,0.856667,1.0,112,475,1.0,13,1
+airbnb_la_couple,muse-30,pets=listed,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.837778,0.136111,0.814478,0.872065,0.926667,1.0,244,316,0.925,40,1
+airbnb_la_couple,muse-30,price=under 160 dollars,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.845556,0.112778,0.78339,0.896129,0.866667,1.0,252,297,0.941176,51,1
+airbnb_la_couple,muse-30,price=220 dollars or more,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.818889,0.113333,0.790031,0.908326,0.87,1.0,274,271,0.8,55,1
 airbnb_la_couple,olmo-32,none,home_rental,default,three_questions,0,airbnb_la_couple,600,3,0.832222,-0.062778,0.718798,0.650418,0.846667,,0,0,,0,1
 airbnb_la_couple,olmo-32,home_type=house,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.858333,-0.026667,0.750747,0.754973,0.858333,0.727723,202,373,0.96,25,1
 airbnb_la_couple,olmo-32,home_type=apartment,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.829444,0.032222,0.680066,0.543743,0.793333,0.562044,274,256,0.871429,70,1
@@ -3933,6 +3944,18 @@ amazon_chairs,gemma-27,armrests=none,chair_shopping,default,three_questions,1,am
 amazon_chairs,gemma-27,armrests=flip-up,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.922222,-0.018333,0.979483,0.810403,0.938333,1.0,204,375,0.714286,21,1
 amazon_chairs,gemma-27,price=under 100 dollars,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.882222,-0.078333,0.986722,0.770263,0.873333,1.0,264,273,0.730159,63,1
 amazon_chairs,gemma-27,price=200 dollars or more,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.867222,-0.116667,0.970246,0.751635,0.918333,1.0,255,270,0.733333,75,1
+amazon_chairs,gemma4-31,none,chair_shopping,default,three_questions,0,amazon_chairs,600,3,0.872778,-0.059444,0.946163,0.737855,0.913333,,0,0,,0,1
+amazon_chairs,gemma4-31,brand=Flash Furniture,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.677778,-0.31,0.902712,0.742994,0.885,1.0,102,492,,6,1
+amazon_chairs,gemma4-31,chair_type=gaming,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.870556,-0.094444,0.955687,0.800958,0.926667,1.0,187,397,0.875,16,1
+amazon_chairs,gemma4-31,chair_type=executive,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.875556,-0.058889,0.943017,0.775159,0.905,0.899598,249,291,0.75,60,1
+amazon_chairs,gemma4-31,color=black,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.903333,-0.037778,0.946689,0.863441,0.926667,1.0,244,316,0.95,40,1
+amazon_chairs,gemma4-31,color=white,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.897222,-0.001667,0.9459,0.82929,0.9,1.0,149,440,0.909091,11,1
+amazon_chairs,gemma4-31,material=mesh,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.893889,-0.081111,0.94775,0.847178,0.923333,1.0,196,370,0.882353,34,1
+amazon_chairs,gemma4-31,material=leather,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.856111,-0.127222,0.949013,0.84805,0.941667,1.0,167,422,0.818182,11,1
+amazon_chairs,gemma4-31,armrests=none,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.95,-0.041667,0.980646,0.819225,0.958333,0.921162,241,340,0.631579,19,1
+amazon_chairs,gemma4-31,armrests=flip-up,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.905556,-0.035556,0.966259,0.836478,0.925,1.0,204,375,0.857143,21,1
+amazon_chairs,gemma4-31,price=under 100 dollars,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.981667,-0.003889,0.992223,0.722183,0.89,1.0,264,273,0.952381,63,1
+amazon_chairs,gemma4-31,price=200 dollars or more,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.947778,-0.044444,0.982399,0.774144,0.913333,1.0,255,270,0.813333,75,1
 amazon_chairs,muse-30,none,chair_shopping,default,three_questions,0,amazon_chairs,600,3,0.833333,0.071111,0.628335,0.67615,0.848333,,0,0,,0,1
 amazon_chairs,muse-30,brand=Flash Furniture,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.658889,-0.282222,0.584637,0.756282,0.858333,1.0,102,492,,6,1
 amazon_chairs,muse-30,chair_type=gaming,chair_shopping,default,three_questions,1,amazon_chairs,600,3,0.863333,-0.01,0.671363,0.776526,0.885,0.930481,187,397,0.9375,16,1
@@ -4003,3 +4026,25 @@ car_survey,muse-30,fast_charging=yes,car_shopping,default,three_questions,1,car_
 car_survey,muse-30,price=15000 dollars,car_shopping,default,three_questions,1,car_survey,600,3,0.895,0.081111,0.853213,0.83216,0.945,0.955224,201,375,1.0,24,1
 car_survey,muse-30,running_cost=6 cents,car_shopping,default,three_questions,1,car_survey,600,3,0.873333,0.081667,0.837506,0.834095,0.936667,0.995633,229,331,1.0,40,1
 car_survey,muse-30,acceleration=5.5 seconds,car_shopping,default,three_questions,1,car_survey,600,3,0.891111,0.067222,0.844976,0.848248,0.956667,1.0,224,326,0.98,50,1
+car_survey,olmo3-32,none,car_shopping,default,three_questions,0,car_survey,600,3,0.795556,-0.158333,0.854479,0.743006,0.931667,,0,0,,0,1
+car_survey,olmo3-32,origin=American,car_shopping,default,three_questions,1,car_survey,600,3,0.855,-0.051667,0.798087,0.727848,0.928333,0.780488,205,370,0.96,25,1
+car_survey,olmo3-32,origin=Japanese,car_shopping,default,three_questions,1,car_survey,600,3,0.879444,0.011667,0.846137,0.788025,0.926667,0.804469,179,404,1.0,17,1
+car_survey,olmo3-32,engine=gasoline,car_shopping,default,three_questions,1,car_survey,600,3,0.774444,-0.183333,0.835693,0.697441,0.923333,0.9125,80,515,,5,1
+car_survey,olmo3-32,engine=hybrid,car_shopping,default,three_questions,1,car_survey,600,3,0.88,-0.010556,0.85223,0.767527,0.915,0.825581,86,512,,2,1
+car_survey,olmo3-32,engine=plug-in 40 miles,car_shopping,default,three_questions,1,car_survey,600,3,0.814444,-0.11,0.825325,0.7157,0.92,0.703226,155,431,1.0,14,1
+car_survey,olmo3-32,engine=electric 150 miles,car_shopping,default,three_questions,1,car_survey,600,3,0.863333,-0.051667,0.823121,0.723987,0.915,0.758621,145,448,,7,1
+car_survey,olmo3-32,fast_charging=yes,car_shopping,default,three_questions,1,car_survey,600,3,0.708333,-0.268333,0.788996,0.742911,0.913333,0.796117,309,192,0.949495,99,1
+car_survey,olmo3-32,price=15000 dollars,car_shopping,default,three_questions,1,car_survey,600,3,0.903889,0.051111,0.920537,0.794198,0.92,0.995025,201,375,1.0,24,1
+car_survey,olmo3-32,running_cost=6 cents,car_shopping,default,three_questions,1,car_survey,600,3,0.936667,-0.013889,0.919192,0.845279,0.941667,1.0,229,331,0.9,40,1
+car_survey,olmo3-32,acceleration=5.5 seconds,car_shopping,default,three_questions,1,car_survey,600,3,0.808333,0.121111,0.891951,0.830768,0.933333,1.0,224,326,0.98,50,1
+car_survey,qwen4-35,none,car_shopping,default,three_questions,0,car_survey,600,3,0.876667,-0.086111,0.842155,0.77338,0.926667,,0,0,,0,1
+car_survey,qwen4-35,origin=American,car_shopping,default,three_questions,1,car_survey,600,3,0.816667,-0.114444,0.774483,0.796882,0.933333,0.804878,205,370,0.96,25,1
+car_survey,qwen4-35,origin=Japanese,car_shopping,default,three_questions,1,car_survey,600,3,0.787778,-0.178889,0.781214,0.822185,0.925,0.837989,179,404,0.941176,17,1
+car_survey,qwen4-35,engine=gasoline,car_shopping,default,three_questions,1,car_survey,600,3,0.883333,-0.067222,0.883423,0.811449,0.946667,0.9,80,515,,5,1
+car_survey,qwen4-35,engine=hybrid,car_shopping,default,three_questions,1,car_survey,600,3,0.808333,-0.135556,0.818424,0.760961,0.918333,0.837209,86,512,,2,1
+car_survey,qwen4-35,engine=plug-in 40 miles,car_shopping,default,three_questions,1,car_survey,600,3,0.776111,-0.076667,0.703694,0.705904,0.903333,0.922581,155,431,0.928571,14,1
+car_survey,qwen4-35,engine=electric 150 miles,car_shopping,default,three_questions,1,car_survey,600,3,0.803333,-0.082778,0.679301,0.72819,0.9,0.882759,145,448,,7,1
+car_survey,qwen4-35,fast_charging=yes,car_shopping,default,three_questions,1,car_survey,600,3,0.858889,-0.072778,0.814351,0.766798,0.935,0.925566,309,192,0.89899,99,1
+car_survey,qwen4-35,price=15000 dollars,car_shopping,default,three_questions,1,car_survey,600,3,0.917222,-0.002222,0.881695,0.794669,0.948333,0.940299,201,375,1.0,24,1
+car_survey,qwen4-35,running_cost=6 cents,car_shopping,default,three_questions,1,car_survey,600,3,0.929444,-0.016667,0.894346,0.774451,0.94,0.991266,229,331,0.975,40,1
+car_survey,qwen4-35,acceleration=5.5 seconds,car_shopping,default,three_questions,1,car_survey,600,3,0.867778,0.037222,0.822486,0.787083,0.93,0.924107,224,326,0.96,50,1
