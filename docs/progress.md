@@ -8,6 +8,38 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-01 (2) — 280 more runs from Newton: cameras, hotels, couples, books, synthetic laptops, Amazon chairs
+
+No earlier row changed. Cameras and hotels now have 15 models without a request, and requests on six and eight large models. Couples are on six models, `amazon_chairs` is new (Gemma 3 27B, OLMo 2 32B), and books and synthetic laptops have the four new models.
+
+"I prefer HD (720p) video", the 720p camera wins, 314 pairs:
+
+| | Gemma 3 27B | Gemma 4 31B | Qwen4 35B | OLMo 2 32B | Qwen2.5 32B | Qwen2.5 72B |
+|---|---|---|---|---|---|---|
+| no request | 13% | 23% | 6% | 25% | 19% | 22% |
+| with it | 5% | 55% | 22% | 82% | 81% | 81% |
+
+So the request lowers the share only in Gemma 3 27B. It is the weakest one-requirement camera request for every model but Qwen2.5 32B, where "279 dollars" is weaker (65%).
+
+| Airbnb couples, match rate | lowest to highest of the six models |
+|---|---|
+| apartment | 54% (Qwen2.5 72B) to 90% (Gemma 4) |
+| house | 73% to 91% |
+| guesthouse | 81% to 94% (shown as "Guesthouse": 81-95%, as "Guest suite": 82-92%) |
+| the other seven requests | 99-100% |
+
+| Cameras, agreement with people's choices (their own weights reach 82%) | |
+|---|---|
+| Gemma 4 / Muse | 79% / 77% |
+| Qwen2.5 32B / Qwen4 / OLMo 2 7B | 70% / 70% / 69% |
+| the other ten | 47-68% |
+
+Amazon chairs: both models follow ten of the 11 requests in 93-100% of pairs. Executive chairs reach 78% and 82%.
+Books: without a request, all eight models give romance the lowest weight (8 of the 48 books, so this rests on few titles).
+Open: cameras with requests and couples for Muse and Olmo 3.1, Amazon chairs for the other six models, cars.
+
+---
+
 ## 2027-01-01 — Airbnb couples, OLMo 2 32B on cameras and hotels, Qwen4 with thinking
 
 New runs from Newton: `airbnb_la_couple` for Gemma 3 27B (11 runs, 600 pairs each), cameras and hotels without a request for OLMo 2 32B, and Qwen4 35B after thinking (laptops, 100 pairs, `check_thinking.csv`). No earlier row changed.

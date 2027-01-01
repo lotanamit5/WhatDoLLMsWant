@@ -21,6 +21,12 @@ A run is one dataset, model, request and setting (`frame`, `rep`, `prompter`). `
 
 For a request on a number, such as `pe=low`, an item meets it when it is on that side of the median.
 
-The four new models have the main setting on seven of the first ten datasets, Airbnb included. On books and synthetic laptops they only have wording checks so far, so they are in `runs.csv` with `main` 0. On the laptops with prices they have only template checks, which are in `skipped.csv`. The digital cameras (`camera_survey`) have seven models without a request, and 20 requests for Gemma 3 27B only. The runs with a request ask 600 of the 2,000 pairs. On the PriceBench hotels, Qwen2.5 72B and OLMo 2 32B have only the run without a request. They and Gemma 3 27B were scored on Newton there, the four new models on AIRCC. `airbnb_la_couple` is a separate set of 400 homes that sleep two, with 600 pairs, so far for Gemma 3 27B only. Its homes, price levels and areas differ from `airbnb_la`, so do not compare the two row by row.
+Coverage differs by dataset, so count the models in `runs.csv` with `main` 1 before comparing.
+
+- Laptops with prices (`real_laptops`): three older models. The new ones have only template checks there, listed in `skipped.csv`.
+- Digital cameras (`camera_survey`) and PriceBench hotels: 15 models without a request. Requests are on eight large models for the hotels, and on six for the cameras (not Muse and Olmo 3.1). A camera run with a request asks 600 of the 2,000 pairs.
+- `airbnb_la`: the four new models. `airbnb_la_couple`: six large models so far. It is a separate set of 400 homes that sleep two, with 600 pairs. Its homes, price levels and areas differ from `airbnb_la`, so do not compare the two row by row.
+- `amazon_chairs`: Gemma 3 27B and OLMo 2 32B so far, 600 pairs, 11 requests. It is another set than the Wayfair chairs (`office_chairs`).
+- On the hotels, the four new models were scored on AIRCC and the older models on Newton.
 
 Columns ending in `_low` and `_high` are 95% Wilson intervals over the pairs. Pairs share items, so the true uncertainty is somewhat larger.
