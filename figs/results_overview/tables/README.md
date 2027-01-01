@@ -26,7 +26,7 @@ Coverage differs by dataset, so count the models in `runs.csv` with `main` 1 bef
 - Laptops with prices (`real_laptops`): three older models. The new ones have only template checks there, listed in `skipped.csv`.
 - Digital cameras (`camera_survey`) and PriceBench hotels: 16 models without a request. Requests are on the eight large models for both. A camera run with a request asks 600 of the 2,000 pairs.
 - `airbnb_la`: the four new models. `airbnb_la_couple`: the eight large models. It is a separate set of 400 homes that sleep two, with 600 pairs. Its homes, price levels and areas differ from `airbnb_la`, so do not compare the two row by row.
-- `amazon_chairs`: Gemma 3 27B, OLMo 2 32B, Qwen2.5 32B and 72B, Muse and Gemma 4 so far, 600 pairs, 11 requests. It is another set than the Wayfair chairs (`office_chairs`).
+- `amazon_chairs`: the eight large models, 600 pairs, 11 requests. It is another set than the Wayfair chairs (`office_chairs`).
 - OLMo 2 1B and Qwen2.5 0.5B on cameras and hotels: the order of the options decides almost every answer (`position_consistency` of 0.12 or less), so their weights there are not a taste.
 - `car_survey`: 400 invented cars from a US choice survey of 2012-13, 600 pairs, 10 requests, the four new models. It is another set than `synthetic_cars`.
 - On the hotels, the four new models were scored on AIRCC and the older models on Newton.

@@ -8,6 +8,17 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-01 (6) — Amazon chairs complete for all eight large models
+
+24 more runs (Olmo 3.1, Qwen4); no earlier row changed. 600 pairs, one run per model and request.
+
+- **Armrests come first in every model.** Without a request, the level with the highest weight is adjustable armrests (six models) or flip-up (Gemma 4, Olmo 3.1). "None" has the lowest weight in five.
+- **Executive chairs are the weakest request in all eight:** 75% (Olmo 3.1) to 91% (Qwen4). The other ten reach 92-100%.
+- The models split on Steelcase: liked by Gemma 3, Gemma 4, Qwen4 and Muse, disliked by both Olmo and both Qwen2.5 models. Only 21 of the 400 chairs are Steelcase.
+- Open: laptops with prices for the four new models.
+
+---
+
 ## 2027-01-01 (5) — Survey cars for all four new models, couples for all eight large models, chairs for Gemma 4
 
 45 more runs; no earlier row changed. `car_survey`, 600 pairs, one run per model and request:
