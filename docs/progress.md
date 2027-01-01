@@ -8,6 +8,26 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-01 (4) — First survey cars (Muse, Gemma 4), Muse on camera requests and chairs, Olmo 3.1 on couples
+
+65 more runs; no earlier row changed. Without a request, on `car_survey` (600 pairs, one run per model):
+
+| | Gemma 4 31B | Muse 30B |
+|---|---|---|
+| the cheaper car wins (481 pairs with two prices) | 78% | 81% |
+| the car with the lower running cost wins (449) | 67% | 71% |
+| match rate, mean of the 10 requests | 99% | 88% |
+| weakest request | hybrid, 93% | electric 150 miles, 66% (48% with no request) |
+
+- Price has the widest range of weights in both models, and $50,000 is the lowest level. Cars with an electric range of 75 miles come next (Gemma 4) or close to it (Muse).
+- **Muse follows requests least on cameras too:** brands 86-94% (the other seven models: 92-100%). "720p" moves it from 15% to 39%.
+- "720p" lowers the share only in Gemma 3 27B, now out of all eight large models.
+- Couples, Olmo 3.1: apartment 55%. It is the weakest request in six of seven models (54-65%); Gemma 4 reaches 90%.
+- Amazon chairs, Muse: executive chairs 86%, the other ten 93-100%.
+- Open: survey cars for Qwen4 and Olmo 3.1, couples for Muse, Amazon chairs for Qwen4, Gemma 4 and Olmo 3.1.
+
+---
+
 ## 2027-01-01 (3) — 46 more runs: Olmo 3.1 on camera requests, chairs on two Qwen2.5 models, OLMo 2 1B
 
 No earlier row changed. The four car pilots in the archive (`car_survey`) are left out.

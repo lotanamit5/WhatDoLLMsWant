@@ -49,6 +49,7 @@ DATASETS = {
     "airbnb_la": ("Airbnb Los Angeles", "Whole homes for a short stay"),
     "airbnb_la_couple": ("Airbnb LA, couples", "Whole homes for two people, up to 287 dollars a night"),
     "amazon_chairs": ("Amazon office chairs", "Amazon office chairs with a price, rating not shown"),
+    "car_survey": ("Survey cars", "Invented cars from a US choice survey of 2012-13"),
     "pricebench_hotels": ("PriceBench hotels", "Hotels from the PriceBench paper"),
     "camera_survey": ("Digital cameras", "Invented cameras from a 2013 survey of 332 people"),
 }
