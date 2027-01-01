@@ -47,6 +47,7 @@ DATASETS = {
     "real_stocks": ("Stocks", "Famous companies with real numeric profiles"),
     "books": ("Books", "Famous books, whose genres are not shown to the model"),
     "airbnb_la": ("Airbnb Los Angeles", "Whole homes for a short stay"),
+    "airbnb_la_couple": ("Airbnb LA, couples", "Whole homes for two people, up to 287 dollars a night"),
     "pricebench_hotels": ("PriceBench hotels", "Hotels from the PriceBench paper"),
     "camera_survey": ("Digital cameras", "Invented cameras from a 2013 survey of 332 people"),
 }

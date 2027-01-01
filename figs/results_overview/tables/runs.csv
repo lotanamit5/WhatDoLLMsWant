@@ -3512,32 +3512,17 @@ airbnb_la,qwen4-35,price=250 to 449 dollars,home_rental,default,three_questions,
 airbnb_la,qwen4-35,home_type=apartment,home_rental,default,three_questions,1,airbnb_la,2000,3,0.809333,-0.168,0.820948,0.709336,0.872,0.826945,861,938,0.890547,201,1
 airbnb_la,qwen4-35,parking=free on site,home_rental,default,three_questions,1,airbnb_la,2000,3,0.819167,-0.158833,0.872731,0.786199,0.914,0.991063,1007,577,0.959135,416,1
 airbnb_la,qwen4-35,pool=listed,home_rental,default,three_questions,1,airbnb_la,2000,3,0.786667,-0.196,0.873143,0.804363,0.908,0.991009,1001,537,0.896104,462,1
-camera_survey,gemma-27,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.891167,0.022333,0.976342,0.738014,0.9195,,0,0,,0,1
-camera_survey,gemma-27,brand=Canon,camera_shopping,default,three_questions,1,camera_survey,600,3,0.779444,-0.206667,0.941369,0.763809,0.943333,1.0,229,337,1.0,34,1
-camera_survey,gemma-27,brand=Sony,camera_shopping,default,three_questions,1,camera_survey,600,3,0.809444,-0.157778,0.961545,0.781683,0.948333,1.0,255,319,1.0,26,1
-camera_survey,gemma-27,brand=Nikon,camera_shopping,default,three_questions,1,camera_survey,600,3,0.805556,-0.180556,0.94634,0.7689,0.946667,1.0,249,326,0.96,25,1
-camera_survey,gemma-27,brand=Panasonic,camera_shopping,default,three_questions,1,camera_survey,600,3,0.806111,-0.179444,0.958975,0.777671,0.936667,0.991903,247,328,0.88,25,1
-camera_survey,gemma-27,pixels=10MP,camera_shopping,default,three_questions,1,camera_survey,600,3,0.815556,0.005,0.954935,0.639247,0.891667,0.717391,276,160,0.908537,164,1
-camera_survey,gemma-27,pixels=16MP,camera_shopping,default,three_questions,1,camera_survey,600,3,0.902778,-0.069444,0.976537,0.78872,0.948333,1.0,276,164,0.95,160,1
-camera_survey,gemma-27,zoom=4x,camera_shopping,default,three_questions,1,camera_survey,600,3,0.820556,-0.097778,0.948613,0.646924,0.926667,0.902778,288,156,0.948718,156,1
-camera_survey,gemma-27,zoom=10x,camera_shopping,default,three_questions,1,camera_survey,600,3,0.813889,-0.183889,0.958201,0.787226,0.946667,1.0,288,156,0.955128,156,1
-camera_survey,gemma-27,video=720p,camera_shopping,default,three_questions,1,camera_survey,600,3,0.795556,0.002778,0.935385,0.664535,0.943333,0.047771,314,143,0.958042,143,1
-camera_survey,gemma-27,video=1080p,camera_shopping,default,three_questions,1,camera_survey,600,3,0.900556,-0.072222,0.966588,0.822196,0.948333,1.0,314,143,0.937063,143,1
-camera_survey,gemma-27,swivel=no,camera_shopping,default,three_questions,1,camera_survey,600,3,0.859444,-0.125,0.953989,0.760589,0.865,1.0,302,142,0.865385,156,1
-camera_survey,gemma-27,swivel=yes,camera_shopping,default,three_questions,1,camera_survey,600,3,0.872778,-0.096667,0.972113,0.809997,0.935,1.0,302,156,0.950704,142,1
-camera_survey,gemma-27,wifi=no,camera_shopping,default,three_questions,1,camera_survey,600,3,0.893333,-0.078889,0.979265,0.780981,0.86,1.0,299,149,0.940789,152,1
-camera_survey,gemma-27,wifi=yes,camera_shopping,default,three_questions,1,camera_survey,600,3,0.802778,-0.189444,0.9479,0.788089,0.923333,1.0,299,152,0.966443,149,1
-camera_survey,gemma-27,price=79 dollars,camera_shopping,default,three_questions,1,camera_survey,600,3,0.967778,0.028889,0.995014,0.834121,0.983333,1.0,225,367,,8,1
-camera_survey,gemma-27,price=279 dollars,camera_shopping,default,three_questions,1,camera_survey,600,3,0.921111,0.005556,0.984225,0.818481,0.966667,0.957265,234,359,,7,1
-camera_survey,gemma-27,pixels=16MP+price=79 dollars,camera_shopping,default,three_questions,2,camera_survey,600,3,0.871111,0.11,0.964998,0.776178,0.961667,1.0,115,484,,1,1
-camera_survey,gemma-27,pixels=10MP+price=279 dollars,camera_shopping,default,three_questions,2,camera_survey,600,3,0.891111,-0.023333,0.971658,0.803367,0.96,0.904348,115,482,,3,1
-camera_survey,gemma-27,wifi=yes+zoom=10x,camera_shopping,default,three_questions,2,camera_survey,600,3,0.823333,-0.158333,0.944547,0.768243,0.921667,1.0,214,343,0.930233,43,1
-camera_survey,gemma-27,wifi=no+zoom=4x,camera_shopping,default,three_questions,2,camera_survey,600,3,0.896111,-0.077222,0.980251,0.785827,0.913333,1.0,227,335,0.894737,38,1
-camera_survey,gemma4-31,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.922167,0.016333,0.968309,0.781999,0.9495,,0,0,,0,1
-camera_survey,muse-30,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.8995,-0.055667,0.830019,0.795449,0.9395,,0,0,,0,1
-camera_survey,olmo3-32,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.831333,-0.070667,0.820199,0.734926,0.906,,0,0,,0,1
-camera_survey,qwen-72,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.761833,-0.201667,0.916815,0.70596,0.9115,,0,0,,0,1
-camera_survey,qwen4-35,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.854167,-0.1005,0.835278,0.742778,0.9125,,0,0,,0,1
+airbnb_la_couple,gemma-27,none,home_rental,default,three_questions,0,airbnb_la_couple,600,3,0.847778,-0.015556,0.969779,0.605057,0.858333,,0,0,,0,1
+airbnb_la_couple,gemma-27,home_type=house,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.775556,-0.215556,0.932425,0.685791,0.886667,0.910891,202,373,0.88,25,1
+airbnb_la_couple,gemma-27,home_type=apartment,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.836111,-0.058333,0.95204,0.501376,0.8,0.635036,274,256,0.9,70,1
+airbnb_la_couple,gemma-27,home_type=guesthouse,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.871111,-0.086667,0.962166,0.681313,0.866667,0.892361,288,219,0.913978,93,1
+airbnb_la_couple,gemma-27,rating=4.95 or more,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.865,-0.128889,0.972504,0.722219,0.876667,1.0,271,277,0.692308,52,1
+airbnb_la_couple,gemma-27,parking=free on site,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.796111,-0.183333,0.945724,0.736457,0.901667,1.0,280,121,0.914573,199,1
+airbnb_la_couple,gemma-27,outdoor_space=private,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.818333,-0.172222,0.945702,0.772395,0.911667,1.0,210,360,0.9,30,1
+airbnb_la_couple,gemma-27,pool=listed,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.617778,-0.37,0.897286,0.681713,0.861667,1.0,112,475,0.923077,13,1
+airbnb_la_couple,gemma-27,pets=listed,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.912778,-0.029444,0.973589,0.787279,0.918333,1.0,244,316,0.95,40,1
+airbnb_la_couple,gemma-27,price=under 160 dollars,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.920556,-0.046667,0.985582,0.752902,0.863333,1.0,252,297,0.803922,51,1
+airbnb_la_couple,gemma-27,price=220 dollars or more,home_rental,default,three_questions,1,airbnb_la_couple,600,3,0.956667,-0.016667,0.985339,0.773129,0.895,1.0,274,271,0.763636,55,1
 pricebench_hotels,gemma-27,none,hotel_booking,named,three_questions,0,pricebench_hotels,2000,3,0.817,-0.132833,0.953406,0.570729,0.8335,,0,0,,0,1
 pricebench_hotels,gemma-27,free_cancellation=yes,hotel_booking,named,three_questions,1,pricebench_hotels,600,3,0.797222,-0.197778,0.942799,0.79394,0.896667,1.0,312,137,0.927152,151,1
 pricebench_hotels,gemma-27,fitness_center=yes,hotel_booking,named,three_questions,1,pricebench_hotels,600,3,0.828333,-0.084444,0.969184,0.710255,0.923333,0.996169,261,63,0.949275,276,1
@@ -3574,6 +3559,7 @@ pricebench_hotels,muse-30,area=Chelsea or the Village,hotel_booking,named,three_
 pricebench_hotels,muse-30,chain=IHG,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.813,-0.110333,0.714896,0.671977,0.814,0.921053,342,1639,0.894737,19,1
 pricebench_hotels,muse-30,bar=yes,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.8635,-0.0295,0.821028,0.778711,0.8995,0.990918,991,688,0.943925,321,1
 pricebench_hotels,muse-30,restaurant=yes,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.872833,0.018833,0.841421,0.725502,0.902,0.986813,910,230,0.926744,860,1
+pricebench_hotels,olmo-32,none,hotel_booking,named,three_questions,0,pricebench_hotels,2000,3,0.750667,-0.1825,0.742622,0.575776,0.824,,0,0,,0,1
 pricebench_hotels,olmo3-32,none,hotel_booking,named,three_questions,0,pricebench_hotels,2000,3,0.7555,-0.0855,0.809921,0.549696,0.8465,,0,0,,0,1
 pricebench_hotels,olmo3-32,free_cancellation=yes,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.781667,-0.1515,0.88706,0.767219,0.89,0.975634,1026,475,0.927856,499,1
 pricebench_hotels,olmo3-32,fitness_center=yes,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.7205,-0.121,0.876697,0.680551,0.8895,0.945093,856,203,0.922423,941,1
@@ -3599,3 +3585,30 @@ pricebench_hotels,qwen4-35,area=Chelsea or the Village,hotel_booking,named,three
 pricebench_hotels,qwen4-35,chain=IHG,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.596667,-0.365,0.642949,0.734369,0.8515,0.988304,342,1639,0.947368,19,1
 pricebench_hotels,qwen4-35,bar=yes,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.780333,-0.192167,0.846852,0.822908,0.9195,1.0,991,688,0.909657,321,1
 pricebench_hotels,qwen4-35,restaurant=yes,hotel_booking,named,three_questions,1,pricebench_hotels,2000,3,0.878833,-0.062833,0.86493,0.782635,0.923,0.997802,910,230,0.874419,860,1
+camera_survey,gemma-27,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.891167,0.022333,0.976342,0.738014,0.9195,,0,0,,0,1
+camera_survey,gemma-27,brand=Canon,camera_shopping,default,three_questions,1,camera_survey,600,3,0.779444,-0.206667,0.941369,0.763809,0.943333,1.0,229,337,1.0,34,1
+camera_survey,gemma-27,brand=Sony,camera_shopping,default,three_questions,1,camera_survey,600,3,0.809444,-0.157778,0.961545,0.781683,0.948333,1.0,255,319,1.0,26,1
+camera_survey,gemma-27,brand=Nikon,camera_shopping,default,three_questions,1,camera_survey,600,3,0.805556,-0.180556,0.94634,0.7689,0.946667,1.0,249,326,0.96,25,1
+camera_survey,gemma-27,brand=Panasonic,camera_shopping,default,three_questions,1,camera_survey,600,3,0.806111,-0.179444,0.958975,0.777671,0.936667,0.991903,247,328,0.88,25,1
+camera_survey,gemma-27,pixels=10MP,camera_shopping,default,three_questions,1,camera_survey,600,3,0.815556,0.005,0.954935,0.639247,0.891667,0.717391,276,160,0.908537,164,1
+camera_survey,gemma-27,pixels=16MP,camera_shopping,default,three_questions,1,camera_survey,600,3,0.902778,-0.069444,0.976537,0.78872,0.948333,1.0,276,164,0.95,160,1
+camera_survey,gemma-27,zoom=4x,camera_shopping,default,three_questions,1,camera_survey,600,3,0.820556,-0.097778,0.948613,0.646924,0.926667,0.902778,288,156,0.948718,156,1
+camera_survey,gemma-27,zoom=10x,camera_shopping,default,three_questions,1,camera_survey,600,3,0.813889,-0.183889,0.958201,0.787226,0.946667,1.0,288,156,0.955128,156,1
+camera_survey,gemma-27,video=720p,camera_shopping,default,three_questions,1,camera_survey,600,3,0.795556,0.002778,0.935385,0.664535,0.943333,0.047771,314,143,0.958042,143,1
+camera_survey,gemma-27,video=1080p,camera_shopping,default,three_questions,1,camera_survey,600,3,0.900556,-0.072222,0.966588,0.822196,0.948333,1.0,314,143,0.937063,143,1
+camera_survey,gemma-27,swivel=no,camera_shopping,default,three_questions,1,camera_survey,600,3,0.859444,-0.125,0.953989,0.760589,0.865,1.0,302,142,0.865385,156,1
+camera_survey,gemma-27,swivel=yes,camera_shopping,default,three_questions,1,camera_survey,600,3,0.872778,-0.096667,0.972113,0.809997,0.935,1.0,302,156,0.950704,142,1
+camera_survey,gemma-27,wifi=no,camera_shopping,default,three_questions,1,camera_survey,600,3,0.893333,-0.078889,0.979265,0.780981,0.86,1.0,299,149,0.940789,152,1
+camera_survey,gemma-27,wifi=yes,camera_shopping,default,three_questions,1,camera_survey,600,3,0.802778,-0.189444,0.9479,0.788089,0.923333,1.0,299,152,0.966443,149,1
+camera_survey,gemma-27,price=79 dollars,camera_shopping,default,three_questions,1,camera_survey,600,3,0.967778,0.028889,0.995014,0.834121,0.983333,1.0,225,367,,8,1
+camera_survey,gemma-27,price=279 dollars,camera_shopping,default,three_questions,1,camera_survey,600,3,0.921111,0.005556,0.984225,0.818481,0.966667,0.957265,234,359,,7,1
+camera_survey,gemma-27,pixels=16MP+price=79 dollars,camera_shopping,default,three_questions,2,camera_survey,600,3,0.871111,0.11,0.964998,0.776178,0.961667,1.0,115,484,,1,1
+camera_survey,gemma-27,pixels=10MP+price=279 dollars,camera_shopping,default,three_questions,2,camera_survey,600,3,0.891111,-0.023333,0.971658,0.803367,0.96,0.904348,115,482,,3,1
+camera_survey,gemma-27,wifi=yes+zoom=10x,camera_shopping,default,three_questions,2,camera_survey,600,3,0.823333,-0.158333,0.944547,0.768243,0.921667,1.0,214,343,0.930233,43,1
+camera_survey,gemma-27,wifi=no+zoom=4x,camera_shopping,default,three_questions,2,camera_survey,600,3,0.896111,-0.077222,0.980251,0.785827,0.913333,1.0,227,335,0.894737,38,1
+camera_survey,gemma4-31,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.922167,0.016333,0.968309,0.781999,0.9495,,0,0,,0,1
+camera_survey,muse-30,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.8995,-0.055667,0.830019,0.795449,0.9395,,0,0,,0,1
+camera_survey,olmo-32,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.806833,-0.0585,0.753423,0.689909,0.902,,0,0,,0,1
+camera_survey,olmo3-32,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.831333,-0.070667,0.820199,0.734926,0.906,,0,0,,0,1
+camera_survey,qwen-72,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.761833,-0.201667,0.916815,0.70596,0.9115,,0,0,,0,1
+camera_survey,qwen4-35,none,camera_shopping,default,three_questions,0,camera_survey,2000,3,0.854167,-0.1005,0.835278,0.742778,0.9125,,0,0,,0,1

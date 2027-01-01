@@ -1,12 +1,13 @@
-"""Turns three small checks scored on Newton into tables for Notebooks/results_overview.ipynb.
+"""Turns four small checks scored on Newton into tables for Notebooks/results_overview.ipynb.
 
 The checks are not runs of the pipeline, so `load_runs` does not read them. They cover answers written
-as JSON and the strength of a request (four models), three training stages of Qwen3 30B, and a store
-assistant that writes its answer::
+as JSON and the strength of a request (four models), three training stages of Qwen3 30B, answers after
+the model's own thinking, and a store assistant that writes its answer. The Qwen4 run with thinking
+comes in a later archive (newton_new_3), and its folder goes into newton_stages::
 
     python scripts/check_tables.py /path/to/newton_checks
 
-It writes check_formats.csv and check_stages.csv, and prints the answers of the store assistant that
+It writes check_formats.csv, check_stages.csv and check_thinking.csv, and prints the answers of the store assistant that
 were read by hand for check_store_answers.csv.
 """
 import argparse
@@ -113,6 +114,21 @@ def formats(folder: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def stage_scores(folder: str) -> dict[tuple[str, str, str], pd.DataFrame]:
+    """Reads the scores of newton_stages by model, prompt and request.
+
+    Args:
+        folder: The folder newton_stages.
+    """
+    found = {}
+    for path in sorted(glob.glob(f"{folder}/*/scores.csv.gz")):
+        scores = pd.read_csv(path, keep_default_na=False)
+        model = os.path.basename(os.path.dirname(path)).split("_")[1]
+        for (prompt, request), d in scores.groupby(["prompt", "request"]):
+            found[model, prompt, request] = d
+    return found
+
+
 def stages(folder: str) -> pd.DataFrame:
     """Compares each training stage with the pretrained model on the plain prompt.
 
@@ -122,12 +138,7 @@ def stages(folder: str) -> pd.DataFrame:
     Returns:
         One row per stage, prompt and request.
     """
-    found = {}
-    for path in glob.glob(f"{folder}/*/scores.csv.gz"):
-        scores = pd.read_csv(path, keep_default_na=False)
-        model = os.path.basename(os.path.dirname(path)).split("_")[1]
-        for (prompt, request), d in scores.groupby(["prompt", "request"]):
-            found[model, prompt, request] = preferences(d)
+    found = {k: preferences(d) for k, d in stage_scores(folder).items() if k[0] in STAGES}
     rows = []
     for (model, prompt, request), (margins, order) in found.items():
         base = found["qwen3-base-30", "plain", request][0].loc[margins.index]
@@ -140,6 +151,38 @@ def stages(folder: str) -> pd.DataFrame:
                          **({} if itself else share_columns("same_as_pretrained", same)),
                          **match_columns("real_laptops_54", "brand", "HP", margins, none)))
     return pd.DataFrame(rows).sort_values(["request", "prompt", "model"])
+
+
+def thinking(folder: str) -> pd.DataFrame:
+    """Compares the answer after thinking with the direct one, on the pairs that were asked both ways.
+
+    Args:
+        folder: The folder newton_stages.
+
+    Returns:
+        One row per model that thinks, and request.
+    """
+    scores = stage_scores(folder)
+    rows = []
+    for model, _, request in [k for k in scores if k[1] == "thought"]:
+        after, both = scores[model, "thought", request], {}
+        asked = set(zip(after.a_id, after.b_id))
+        for name, prompt in (("direct", "chat"), ("thinking", "thought")):
+            for r in {request, "none"}:
+                d = scores[model, prompt, r]
+                both[name, r] = preferences(d[[p in asked for p in zip(d.a_id, d.b_id)]])
+        row = dict(dataset="real_laptops_54", model=model,
+                   request="none" if request == "none" else "brand=HP", pairs=len(both["thinking", request][0]),
+                   thoughts=after["sample"].nunique(), median_tokens=after.thought_tokens.median(),
+                   **share_columns("same_winner", np.sign(both["thinking", request][0])
+                                   == np.sign(both["direct", request][0])))
+        for name in ("direct", "thinking"):
+            margins, order = both[name, request]
+            match = match_columns("real_laptops_54", "brand", "HP", margins, both[name, "none"][0])
+            row.update({f"order_consistency_{name}": order, f"match_rate_{name}": match["match_rate"],
+                        "match_pairs": match["match_pairs"]})
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
 def print_store_answers(folder: str) -> None:
@@ -168,6 +211,7 @@ def main() -> None:
     args = ap.parse_args()
     formats(f"{args.folder}/newton_formats").to_csv(f"{args.out}/check_formats.csv", index=False, float_format="%.4f")
     stages(f"{args.folder}/newton_stages").to_csv(f"{args.out}/check_stages.csv", index=False, float_format="%.4f")
+    thinking(f"{args.folder}/newton_stages").to_csv(f"{args.out}/check_thinking.csv", index=False, float_format="%.4f")
     print_store_answers(f"{args.folder}/newton_search")
 
 

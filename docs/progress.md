@@ -8,6 +8,25 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-01 — Airbnb couples, OLMo 2 32B on cameras and hotels, Qwen4 with thinking
+
+New runs from Newton: `airbnb_la_couple` for Gemma 3 27B (11 runs, 600 pairs each), cameras and hotels without a request for OLMo 2 32B, and Qwen4 35B after thinking (laptops, 100 pairs, `check_thinking.csv`). No earlier row changed.
+
+| Check | Result |
+|---|---|
+| Couples, Gemma 3 27B, seven of the ten requests | the matching home wins in 100% of pairs |
+| Couples, house / guesthouse / apartment | 91% / 89% / 64% |
+| Guesthouse request, homes shown as "Guesthouse" / "Guest suite" | 90% (188 pairs) / 87% (100 pairs); 62% / 61% with no request |
+| Couples, same winner in both orders | 85% with no request, 62% with the pool request |
+| Cameras, OLMo 2 32B | the cheaper camera wins 45%; agrees with 62% of people's choices |
+| Hotels, OLMo 2 32B | prefers cheap, well-rated hotels; same winner in both orders 75% |
+| Qwen4 35B after thinking, against its direct answer | same winner 98% with and without the HP request |
+
+"Apartment" is the weakest request here too, as on the first Airbnb set.
+Open: couples for the other models, full office chairs runs.
+
+---
+
 ## 2026-12-31 (7) — Cameras: Muse and Olmo 3.1, and requests on Gemma 3 27B
 
 33 new runs from Newton: `camera_survey` without a request for Muse and Olmo 3.1, 20 camera requests (600 pairs each) and 11 hotel requests for Gemma 3 27B. No earlier row changed.

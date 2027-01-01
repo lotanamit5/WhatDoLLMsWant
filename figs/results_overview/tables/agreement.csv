@@ -819,16 +819,22 @@ books,romance=yes,olmo-32,qwen-72,0.968967,16
 books,romance=yes,qwen-32,qwen-72,0.982474,16
 camera_survey,none,gemma-27,gemma4-31,0.49077,19
 camera_survey,none,gemma-27,muse-30,0.569687,19
+camera_survey,none,gemma-27,olmo-32,0.94703,19
 camera_survey,none,gemma-27,olmo3-32,0.957278,19
 camera_survey,none,gemma-27,qwen-72,0.860597,19
 camera_survey,none,gemma-27,qwen4-35,0.751268,19
 camera_survey,none,gemma4-31,muse-30,0.978554,19
+camera_survey,none,gemma4-31,olmo-32,0.523394,19
 camera_survey,none,gemma4-31,olmo3-32,0.33355,19
 camera_survey,none,gemma4-31,qwen-72,0.793219,19
 camera_survey,none,gemma4-31,qwen4-35,0.897076,19
+camera_survey,none,muse-30,olmo-32,0.564967,19
 camera_survey,none,muse-30,olmo3-32,0.439496,19
 camera_survey,none,muse-30,qwen-72,0.832562,19
 camera_survey,none,muse-30,qwen4-35,0.958363,19
+camera_survey,none,olmo-32,olmo3-32,0.887706,19
+camera_survey,none,olmo-32,qwen-72,0.88013,19
+camera_survey,none,olmo-32,qwen4-35,0.71353,19
 camera_survey,none,olmo3-32,qwen-72,0.760743,19
 camera_survey,none,olmo3-32,qwen4-35,0.652351,19
 camera_survey,none,qwen-72,qwen4-35,0.904881,19
@@ -1436,16 +1442,22 @@ pricebench_hotels,free_cancellation=yes,muse-30,qwen4-35,0.949113,34
 pricebench_hotels,free_cancellation=yes,olmo3-32,qwen4-35,0.952116,34
 pricebench_hotels,none,gemma-27,gemma4-31,0.95014,34
 pricebench_hotels,none,gemma-27,muse-30,0.928553,34
+pricebench_hotels,none,gemma-27,olmo-32,0.921368,34
 pricebench_hotels,none,gemma-27,olmo3-32,0.960248,34
 pricebench_hotels,none,gemma-27,qwen-72,0.916428,34
 pricebench_hotels,none,gemma-27,qwen4-35,0.96248,34
 pricebench_hotels,none,gemma4-31,muse-30,0.963211,34
+pricebench_hotels,none,gemma4-31,olmo-32,0.955716,34
 pricebench_hotels,none,gemma4-31,olmo3-32,0.902086,34
 pricebench_hotels,none,gemma4-31,qwen-72,0.906982,34
 pricebench_hotels,none,gemma4-31,qwen4-35,0.903175,34
+pricebench_hotels,none,muse-30,olmo-32,0.921243,34
 pricebench_hotels,none,muse-30,olmo3-32,0.882824,34
 pricebench_hotels,none,muse-30,qwen-72,0.832697,34
 pricebench_hotels,none,muse-30,qwen4-35,0.910251,34
+pricebench_hotels,none,olmo-32,olmo3-32,0.930496,34
+pricebench_hotels,none,olmo-32,qwen-72,0.936219,34
+pricebench_hotels,none,olmo-32,qwen4-35,0.896325,34
 pricebench_hotels,none,olmo3-32,qwen-72,0.927164,34
 pricebench_hotels,none,olmo3-32,qwen4-35,0.959009,34
 pricebench_hotels,none,qwen-72,qwen4-35,0.878975,34
@@ -1456,7 +1468,7 @@ pricebench_hotels,price=under 200 dollars,gemma-27,qwen4-35,0.963985,34
 pricebench_hotels,price=under 200 dollars,gemma4-31,muse-30,0.967689,34
 pricebench_hotels,price=under 200 dollars,gemma4-31,olmo3-32,0.984563,34
 pricebench_hotels,price=under 200 dollars,gemma4-31,qwen4-35,0.980823,34
-pricebench_hotels,price=under 200 dollars,muse-30,olmo3-32,0.968799,34
+pricebench_hotels,price=under 200 dollars,muse-30,olmo3-32,0.9688,34
 pricebench_hotels,price=under 200 dollars,muse-30,qwen4-35,0.987542,34
 pricebench_hotels,price=under 200 dollars,olmo3-32,qwen4-35,0.978329,34
 pricebench_hotels,restaurant=yes,gemma-27,gemma4-31,0.947704,34
@@ -1468,7 +1480,7 @@ pricebench_hotels,restaurant=yes,gemma4-31,olmo3-32,0.859045,34
 pricebench_hotels,restaurant=yes,gemma4-31,qwen4-35,0.964629,34
 pricebench_hotels,restaurant=yes,muse-30,olmo3-32,0.858383,34
 pricebench_hotels,restaurant=yes,muse-30,qwen4-35,0.947451,34
-pricebench_hotels,restaurant=yes,olmo3-32,qwen4-35,0.882333,34
+pricebench_hotels,restaurant=yes,olmo3-32,qwen4-35,0.882334,34
 pricebench_hotels,review_score=8 to 8.4,gemma-27,gemma4-31,0.503926,34
 pricebench_hotels,review_score=8 to 8.4,gemma-27,muse-30,0.437981,34
 pricebench_hotels,review_score=8 to 8.4,gemma-27,olmo3-32,0.94733,34
