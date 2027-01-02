@@ -8,6 +8,35 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-02 — Laptops with prices for the four new models, and training stages of three more families
+
+**Laptops with prices** (`real_laptops`, 108 runs, no earlier row changed). Match rate, mean of the six requests with one requirement:
+
+| Gemma 4 | Qwen2.5 72B | Qwen4 | OLMo 2 32B | Gemma 3 27B | Muse | Olmo 3.1 |
+|---|---|---|---|---|---|---|
+| 99.8% | 99% | 96% | 96% | 93% | 92% | 90% |
+
+- Weakest cell: "HP" in Olmo 3.1, 73%. Without a request, 4GB of RAM is the lowest level in every model, among the levels that at least 3 laptops have.
+- Price and RAM correlate at 0.70 in these 60 laptops, so the price slope alone says little.
+
+**Training stages** (`check_stages.csv`, 200 pairs of `real_laptops_54`; HP wins over 89 pairs, so about +-10 points):
+
+| HP wins with "I prefer HP" | Qwen3 30B | Qwen2.5 32B | Olmo 3 32B | Ministral 3 14B |
+|---|---|---|---|---|
+| pretrained, plain prompt | 99% | 61% | 54% | 42% |
+| instruction-tuned, plain prompt | 91% | 57% | 66% | 45% |
+| reasoning, plain prompt | 83% | 40% | 55% | 58% |
+| instruction-tuned, chat prompt | 100% | 76% | 78% | 58% |
+| reasoning, chat prompt | 100% | 54% | 82% | 52% |
+
+- **Without a request the stages of a family agree:** 90-98% the same laptop as the pretrained model. So most of the taste on these laptops is there before the fine-tuning.
+- How well the request works depends on the family more than on the stage.
+- **Thinking first** changes few choices: 94-98% the same laptop in four models. Ministral (86-93%) also gets another system prompt there, so it mixes two changes.
+- Caveats: the pretrained Olmo is 3.0, the other two 3.1; the Qwen3 cards of the later stages do not name their pretrained model.
+- `check_tables.py` now averages the two orders equally and leaves a thought without its swapped twin out of the order check (16 Ministral thoughts did not finish). Old rows are the same.
+
+---
+
 ## 2027-01-01 (6) — Amazon chairs complete for all eight large models
 
 24 more runs (Olmo 3.1, Qwen4); no earlier row changed. 600 pairs, one run per model and request.

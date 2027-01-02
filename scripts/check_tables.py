@@ -1,9 +1,9 @@
 """Turns four small checks scored on Newton into tables for Notebooks/results_overview.ipynb.
 
 The checks are not runs of the pipeline, so `load_runs` does not read them. They cover answers written
-as JSON and the strength of a request (four models), three training stages of Qwen3 30B, answers after
-the model's own thinking, and a store assistant that writes its answer. The Qwen4 run with thinking
-comes in a later archive (newton_new_3), and its folder goes into newton_stages::
+as JSON and the strength of a request (four models), three training stages of four model families,
+answers after the model's own thinking, and a store assistant that writes its answer. Later archives
+(newton_new_3 and newton_new_10) hold more folders for newton_stages, which go beside the first ones::
 
     python scripts/check_tables.py /path/to/newton_checks
 
@@ -23,7 +23,13 @@ import pandas as pd
 sys.path.insert(0, os.getcwd())
 from src.domains import DOMAINS  # noqa: E402
 
-STAGES = {"qwen3-base-30": "pretrained", "qwen3-30": "instruction-tuned", "qwen3-think-30": "reasoning"}
+STAGES = {  # family: its pretrained, instruction-tuned and reasoning model
+    "Qwen3 30B": ("qwen3-base-30", "qwen3-30", "qwen3-think-30"),
+    "Qwen2.5 32B": ("qwen25-base-32", "qwen-32", "qwq-32"),
+    "Olmo 3 32B": ("olmo3-base-32", "olmo3-32", "olmo3-think-32"),
+    "Ministral 3 14B": ("ministral-base-14", "ministral-14", "ministral-think-14"),
+}
+STAGE_NAMES = ("pretrained", "instruction-tuned", "reasoning")
 READ_PAIRS = 40
 
 
@@ -39,7 +45,10 @@ def wilson(hits: np.ndarray) -> tuple[float, float, float]:
 
 
 def preferences(scores: pd.DataFrame) -> tuple[pd.Series, float]:
-    """Averages the margins of each pair over templates, orders and samples.
+    """Averages the margins of each pair over templates and samples, then over the two orders.
+
+    A thought that did not finish has no row. The two orders still count equally, and the order check
+    uses only what was asked in both orders.
 
     Args:
         scores: Rows with template_idx, a_id, b_id, score_a, score_b, and sample if there are several.
@@ -52,8 +61,10 @@ def preferences(scores: pd.DataFrame) -> tuple[pd.Series, float]:
     high = scores[["a_id", "b_id"]].max(axis=1).rename("high")
     margin = (scores.score_a - scores.score_b) * np.where(scores.a_id == low, 1, -1)
     group = [scores[c] for c in ("template_idx", "sample") if c in scores]
-    both = np.sign(margin).groupby([*group, low, high]).prod() > 0
-    return margin.groupby([low, high]).mean(), both.mean()
+    orders = np.sign(margin).groupby([*group, low, high]).agg(["prod", "size"])
+    same = orders["prod"][orders["size"] == 2] > 0
+    forward = (scores.a_id == low).rename("forward")
+    return margin.groupby([low, high, forward]).mean().groupby(["low", "high"]).mean(), same.mean()
 
 
 def share_columns(name: str, hits: np.ndarray) -> dict[str, float]:
@@ -130,7 +141,7 @@ def stage_scores(folder: str) -> dict[tuple[str, str, str], pd.DataFrame]:
 
 
 def stages(folder: str) -> pd.DataFrame:
-    """Compares each training stage with the pretrained model on the plain prompt.
+    """Compares each training stage with the pretrained model of its family on the plain prompt.
 
     Args:
         folder: The folder newton_stages.
@@ -138,19 +149,22 @@ def stages(folder: str) -> pd.DataFrame:
     Returns:
         One row per stage, prompt and request.
     """
-    found = {k: preferences(d) for k, d in stage_scores(folder).items() if k[0] in STAGES}
+    found = {k: preferences(d) for k, d in stage_scores(folder).items()}
+    place = {m: (f, stage) for f, models in STAGES.items() for m, stage in zip(models, STAGE_NAMES)}
     rows = []
     for (model, prompt, request), (margins, order) in found.items():
-        base = found["qwen3-base-30", "plain", request][0].loc[margins.index]
+        if model not in place:
+            continue
+        family, stage = place[model]
+        base = found[STAGES[family][0], "plain", request][0].loc[margins.index]
         none = found[model, prompt, "none"][0]
-        same = np.sign(margins) == np.sign(base)
-        itself = (model, prompt) == ("qwen3-base-30", "plain")
-        rows.append(dict(dataset="real_laptops_54", model=model, stage=STAGES[model], prompt=prompt,
+        itself = (stage, prompt) == ("pretrained", "plain")
+        rows.append(dict(dataset="real_laptops_54", family=family, model=model, stage=stage, prompt=prompt,
                          request="none" if request == "none" else "brand=HP", pairs=len(margins),
                          order_consistency=order,
-                         **({} if itself else share_columns("same_as_pretrained", same)),
+                         **({} if itself else share_columns("same_as_pretrained", np.sign(margins) == np.sign(base))),
                          **match_columns("real_laptops_54", "brand", "HP", margins, none)))
-    return pd.DataFrame(rows).sort_values(["request", "prompt", "model"])
+    return pd.DataFrame(rows).sort_values(["family", "request", "prompt", "model"])
 
 
 def thinking(folder: str) -> pd.DataFrame:

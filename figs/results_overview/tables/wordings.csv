@@ -11,7 +11,6 @@ area_rugs,olmo3-32,none,rug_shopping,default,layouts_3,0.935205,44
 area_rugs,qwen4-35,none,rug_shopping,default,axes_q1_b_b,0.95048,44
 area_rugs,qwen4-35,none,rug_shopping,default,labels_ab,0.936161,44
 area_rugs,qwen4-35,none,rug_shopping,default,layouts_3,0.947943,44
-real_laptops,gemma-27,none,shopping,no_price,options_1,0.97594,13
 real_laptops_54,gemma-1,brand=HP,shopping,default,axes_q1_a_b,0.997521,25
 real_laptops_54,gemma-1,brand=HP,shopping,default,axes_q1_b_a,0.994975,25
 real_laptops_54,gemma-1,brand=HP,shopping,default,axes_q1_b_c,0.997206,25
@@ -1760,3 +1759,4 @@ synthetic_laptops,qwen-72,none,windows,default,options_5,0.557305,11
 synthetic_laptops,qwen4-35,none,shopping,default,axes_q1_b_b,0.998824,11
 synthetic_laptops,qwen4-35,none,shopping,default,labels_ab,0.997351,11
 synthetic_laptops,qwen4-35,none,shopping,default,layouts_3,0.99716,11
+real_laptops,gemma-27,none,shopping,no_price,options_1,0.97594,13

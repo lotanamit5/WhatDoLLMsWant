@@ -1,4 +1,28 @@
 dataset,model,folder,request,reason
+synthetic_cars,gemma-27,data/synthetic_cars/1643508_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,olmo-32,data/synthetic_cars/1651236_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen-32,data/synthetic_cars/1643506_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen-72,data/synthetic_cars/1643496_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
+synthetic_laptops,olmo-13,data/laptops_olmo/1317053,none,not complete
+synthetic_laptops,olmo-7,data/laptops_olmo/1317052,none,not complete
+synthetic_laptops,olmo-pt-7,data/laptops_olmo_pt/1317056,none,not complete
+synthetic_laptops,qwen-32,data/laptops_all_templates/1475823,ram=4GB,not complete
 real_laptops,gemma-27,data/real_laptops/1643498_00,none,"unknown prompter or frame: paraphrase_25, shopping"
 real_laptops,gemma-27,data/real_laptops/1653565_00,brand=HP,"unknown prompter or frame: paraphrase_25, shopping"
 real_laptops,gemma-27,data/real_laptops/1653565_01,ram=4GB,"unknown prompter or frame: paraphrase_25, shopping"
@@ -25,27 +49,3 @@ real_laptops,qwen4-35,/tmp/newruns/real_laptops/517337_00,none,"unknown prompter
 real_laptops,qwen4-35,/tmp/newruns/real_laptops/517337_01,brand=HP,"unknown prompter or frame: paraphrase_25, shopping"
 real_laptops,qwen4-35,/tmp/newruns/real_laptops/517337_02,ram=4GB,"unknown prompter or frame: paraphrase_25, shopping"
 real_laptops,qwen4-35,/tmp/newruns/real_laptops/517337_03,screen=14-inch,"unknown prompter or frame: paraphrase_25, shopping"
-synthetic_cars,gemma-27,data/synthetic_cars/1643508_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,gemma4-31,/tmp/newruns/synthetic_cars/517323_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,muse-30,/tmp/newruns/synthetic_cars/517322_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,olmo-32,data/synthetic_cars/1651236_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,olmo3-32,/tmp/newruns/synthetic_cars/517324_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,qwen-32,data/synthetic_cars/1643506_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,qwen-72,data/synthetic_cars/1643496_00,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_04,none,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_05,color=black,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_06,transmission=manual,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_cars,qwen4-35,/tmp/newruns/synthetic_cars/517337_07,horsepower=100 hp,"unknown prompter or frame: paraphrase_25, car_shopping"
-synthetic_laptops,olmo-13,data/laptops_olmo/1317053,none,not complete
-synthetic_laptops,olmo-7,data/laptops_olmo/1317052,none,not complete
-synthetic_laptops,olmo-pt-7,data/laptops_olmo_pt/1317056,none,not complete
-synthetic_laptops,qwen-32,data/laptops_all_templates/1475823,ram=4GB,not complete

@@ -1,13 +1,49 @@
-dataset,model,stage,prompt,request,pairs,order_consistency,same_as_pretrained,same_as_pretrained_low,same_as_pretrained_high,match_rate,match_rate_low,match_rate_high,match_pairs,match_rate_none
-real_laptops_54,qwen3-30,instruction-tuned,chat,brand=HP,200,0.7117,0.9550,0.9167,0.9761,1.0000,0.9586,1.0000,89,0.2697
-real_laptops_54,qwen3-think-30,reasoning,chat,brand=HP,200,0.5150,0.9450,0.9042,0.9690,1.0000,0.9586,1.0000,89,0.2809
-real_laptops_54,qwen3-30,instruction-tuned,plain,brand=HP,200,0.8250,0.9300,0.8859,0.9578,0.9101,0.8325,0.9537,89,0.2584
-real_laptops_54,qwen3-base-30,pretrained,plain,brand=HP,200,0.6500,,,,0.9888,0.9391,0.9980,89,0.2472
-real_laptops_54,qwen3-think-30,reasoning,plain,brand=HP,200,0.5780,0.8950,0.8448,0.9303,0.8315,0.7404,0.8951,89,0.2584
-real_laptops_54,qwen3-think-30,reasoning,thought,brand=HP,100,0.8033,0.9200,0.8500,0.9589,1.0000,0.9229,1.0000,46,0.2391
-real_laptops_54,qwen3-30,instruction-tuned,chat,none,200,0.9100,0.9600,0.9231,0.9796,0.2697,0.1884,0.3700,89,0.2697
-real_laptops_54,qwen3-think-30,reasoning,chat,none,200,0.8550,0.9600,0.9231,0.9796,0.2809,0.1981,0.3818,89,0.2809
-real_laptops_54,qwen3-30,instruction-tuned,plain,none,200,0.8580,0.9650,0.9295,0.9829,0.2584,0.1788,0.3580,89,0.2584
-real_laptops_54,qwen3-base-30,pretrained,plain,none,200,0.7320,,,,0.2472,0.1693,0.3460,89,0.2472
-real_laptops_54,qwen3-think-30,reasoning,plain,none,200,0.7380,0.9650,0.9295,0.9829,0.2584,0.1788,0.3580,89,0.2584
-real_laptops_54,qwen3-think-30,reasoning,thought,none,100,0.9633,0.9700,0.9155,0.9897,0.2391,0.1391,0.3794,46,0.2391
+dataset,family,model,stage,prompt,request,pairs,order_consistency,same_as_pretrained,same_as_pretrained_low,same_as_pretrained_high,match_rate,match_rate_low,match_rate_high,match_pairs,match_rate_none
+real_laptops_54,Ministral 3 14B,ministral-14,instruction-tuned,chat,brand=HP,200,0.6883,0.8900,0.8391,0.9262,0.5843,0.4805,0.6811,89,0.2697
+real_laptops_54,Ministral 3 14B,ministral-think-14,reasoning,chat,brand=HP,200,0.7983,0.9250,0.8800,0.9540,0.5169,0.4145,0.6178,89,0.2697
+real_laptops_54,Ministral 3 14B,ministral-14,instruction-tuned,plain,brand=HP,200,0.7410,0.9450,0.9042,0.9690,0.4494,0.3503,0.5527,89,0.2135
+real_laptops_54,Ministral 3 14B,ministral-base-14,pretrained,plain,brand=HP,200,0.6130,,,,0.4157,0.3189,0.5195,89,0.2022
+real_laptops_54,Ministral 3 14B,ministral-think-14,reasoning,plain,brand=HP,200,0.6520,0.9100,0.8622,0.9423,0.5843,0.4805,0.6811,89,0.2360
+real_laptops_54,Ministral 3 14B,ministral-think-14,reasoning,thought,brand=HP,100,0.5779,0.8500,0.7672,0.9069,0.6087,0.4646,0.7361,46,0.2174
+real_laptops_54,Ministral 3 14B,ministral-14,instruction-tuned,chat,none,200,0.8883,0.9050,0.8564,0.9383,0.2697,0.1884,0.3700,89,0.2697
+real_laptops_54,Ministral 3 14B,ministral-think-14,reasoning,chat,none,200,0.9017,0.9050,0.8564,0.9383,0.2697,0.1884,0.3700,89,0.2697
+real_laptops_54,Ministral 3 14B,ministral-14,instruction-tuned,plain,none,200,0.6250,0.9850,0.9568,0.9949,0.2135,0.1411,0.3095,89,0.2135
+real_laptops_54,Ministral 3 14B,ministral-base-14,pretrained,plain,none,200,0.6270,,,,0.2022,0.1319,0.2972,89,0.2022
+real_laptops_54,Ministral 3 14B,ministral-think-14,reasoning,plain,none,200,0.5960,0.9500,0.9104,0.9726,0.2360,0.1598,0.3339,89,0.2360
+real_laptops_54,Ministral 3 14B,ministral-think-14,reasoning,thought,none,100,0.7695,0.9300,0.8625,0.9657,0.2174,0.1226,0.3557,46,0.2174
+real_laptops_54,Olmo 3 32B,olmo3-32,instruction-tuned,chat,brand=HP,200,0.8433,0.8550,0.7995,0.8971,0.7753,0.6782,0.8496,89,0.2809
+real_laptops_54,Olmo 3 32B,olmo3-think-32,reasoning,chat,brand=HP,200,0.8167,0.8600,0.8051,0.9013,0.8202,0.7277,0.8862,89,0.2472
+real_laptops_54,Olmo 3 32B,olmo3-32,instruction-tuned,plain,brand=HP,200,0.5600,0.9150,0.8681,0.9463,0.6629,0.5598,0.7526,89,0.2809
+real_laptops_54,Olmo 3 32B,olmo3-base-32,pretrained,plain,brand=HP,200,0.5170,,,,0.5393,0.4363,0.6391,89,0.2247
+real_laptops_54,Olmo 3 32B,olmo3-think-32,reasoning,plain,brand=HP,200,0.4640,0.9500,0.9104,0.9726,0.5506,0.4473,0.6497,89,0.2360
+real_laptops_54,Olmo 3 32B,olmo3-think-32,reasoning,thought,brand=HP,100,0.8567,0.8800,0.8019,0.9300,0.7826,0.6443,0.8774,46,0.2609
+real_laptops_54,Olmo 3 32B,olmo3-32,instruction-tuned,chat,none,200,0.9150,0.9550,0.9167,0.9761,0.2809,0.1981,0.3818,89,0.2809
+real_laptops_54,Olmo 3 32B,olmo3-think-32,reasoning,chat,none,200,0.8300,0.9700,0.9361,0.9862,0.2472,0.1693,0.3460,89,0.2472
+real_laptops_54,Olmo 3 32B,olmo3-32,instruction-tuned,plain,none,200,0.4820,0.9650,0.9295,0.9829,0.2809,0.1981,0.3818,89,0.2809
+real_laptops_54,Olmo 3 32B,olmo3-base-32,pretrained,plain,none,200,0.4790,,,,0.2247,0.1504,0.3218,89,0.2247
+real_laptops_54,Olmo 3 32B,olmo3-think-32,reasoning,plain,none,200,0.4280,0.9500,0.9104,0.9726,0.2360,0.1598,0.3339,89,0.2360
+real_laptops_54,Olmo 3 32B,olmo3-think-32,reasoning,thought,none,100,0.9333,0.9600,0.9016,0.9843,0.2609,0.1560,0.4026,46,0.2609
+real_laptops_54,Qwen2.5 32B,qwen-32,instruction-tuned,chat,brand=HP,200,0.8017,0.8950,0.8448,0.9303,0.7640,0.6661,0.8402,89,0.3034
+real_laptops_54,Qwen2.5 32B,qwq-32,reasoning,chat,brand=HP,200,0.8433,0.9450,0.9042,0.9690,0.5393,0.4363,0.6391,89,0.2921
+real_laptops_54,Qwen2.5 32B,qwen-32,instruction-tuned,plain,brand=HP,200,0.7400,0.9550,0.9167,0.9761,0.5730,0.4693,0.6707,89,0.3034
+real_laptops_54,Qwen2.5 32B,qwen25-base-32,pretrained,plain,brand=HP,200,0.7070,,,,0.6067,0.5029,0.7018,89,0.2809
+real_laptops_54,Qwen2.5 32B,qwq-32,reasoning,plain,brand=HP,200,0.8590,0.8950,0.8448,0.9303,0.4045,0.3085,0.5084,89,0.2472
+real_laptops_54,Qwen2.5 32B,qwq-32,reasoning,thought,brand=HP,100,0.8633,0.9500,0.8882,0.9785,0.5000,0.3612,0.6388,46,0.2826
+real_laptops_54,Qwen2.5 32B,qwen-32,instruction-tuned,chat,none,200,0.9333,0.9800,0.9497,0.9922,0.3034,0.2176,0.4054,89,0.3034
+real_laptops_54,Qwen2.5 32B,qwq-32,reasoning,chat,none,200,0.9300,0.9800,0.9497,0.9922,0.2921,0.2078,0.3936,89,0.2921
+real_laptops_54,Qwen2.5 32B,qwen-32,instruction-tuned,plain,none,200,0.8700,0.9850,0.9568,0.9949,0.3034,0.2176,0.4054,89,0.3034
+real_laptops_54,Qwen2.5 32B,qwen25-base-32,pretrained,plain,none,200,0.6420,,,,0.2809,0.1981,0.3818,89,0.2809
+real_laptops_54,Qwen2.5 32B,qwq-32,reasoning,plain,none,200,0.8700,0.9550,0.9167,0.9761,0.2472,0.1693,0.3460,89,0.2472
+real_laptops_54,Qwen2.5 32B,qwq-32,reasoning,thought,none,100,0.9500,0.9800,0.9300,0.9945,0.2826,0.1732,0.4255,46,0.2826
+real_laptops_54,Qwen3 30B,qwen3-30,instruction-tuned,chat,brand=HP,200,0.7117,0.9550,0.9167,0.9761,1.0000,0.9586,1.0000,89,0.2697
+real_laptops_54,Qwen3 30B,qwen3-think-30,reasoning,chat,brand=HP,200,0.5150,0.9450,0.9042,0.9690,1.0000,0.9586,1.0000,89,0.2809
+real_laptops_54,Qwen3 30B,qwen3-30,instruction-tuned,plain,brand=HP,200,0.8250,0.9300,0.8859,0.9578,0.9101,0.8325,0.9537,89,0.2584
+real_laptops_54,Qwen3 30B,qwen3-base-30,pretrained,plain,brand=HP,200,0.6500,,,,0.9888,0.9391,0.9980,89,0.2472
+real_laptops_54,Qwen3 30B,qwen3-think-30,reasoning,plain,brand=HP,200,0.5780,0.8950,0.8448,0.9303,0.8315,0.7404,0.8951,89,0.2584
+real_laptops_54,Qwen3 30B,qwen3-think-30,reasoning,thought,brand=HP,100,0.8033,0.9200,0.8500,0.9589,1.0000,0.9229,1.0000,46,0.2391
+real_laptops_54,Qwen3 30B,qwen3-30,instruction-tuned,chat,none,200,0.9100,0.9600,0.9231,0.9796,0.2697,0.1884,0.3700,89,0.2697
+real_laptops_54,Qwen3 30B,qwen3-think-30,reasoning,chat,none,200,0.8550,0.9600,0.9231,0.9796,0.2809,0.1981,0.3818,89,0.2809
+real_laptops_54,Qwen3 30B,qwen3-30,instruction-tuned,plain,none,200,0.8580,0.9650,0.9295,0.9829,0.2584,0.1788,0.3580,89,0.2584
+real_laptops_54,Qwen3 30B,qwen3-base-30,pretrained,plain,none,200,0.7320,,,,0.2472,0.1693,0.3460,89,0.2472
+real_laptops_54,Qwen3 30B,qwen3-think-30,reasoning,plain,none,200,0.7380,0.9650,0.9295,0.9829,0.2584,0.1788,0.3580,89,0.2584
+real_laptops_54,Qwen3 30B,qwen3-think-30,reasoning,thought,none,100,0.9633,0.9700,0.9155,0.9897,0.2391,0.1391,0.3794,46,0.2391
