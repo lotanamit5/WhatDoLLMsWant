@@ -8,6 +8,23 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-02 (2) — Wording and request strength combined, seven models
+
+160 prompts (16 wordings x 3 requests x 3 strengths, plus no request) on the same 200 laptop pairs.
+Table: `check_combinations.csv`, from `scripts/combination_tables.py`. Means over the 16 wordings:
+
+| 4GB laptop wins | Qwen4 | Muse | Gemma 4 | Olmo 3.1 | Qwen2.5 7B | Gemma 3 27B | OLMo 2 32B |
+|---|---|---|---|---|---|---|---|
+| "nice to have" | 0% | 2% | 1% | 4% | 20% | 6% | 5% |
+| "I prefer" | 23% | 68% | 51% | 85% | 87% | 69% | 90% |
+| "I must have" | 0% | 2% | 13% | 1% | 39% | 34% | 83% |
+
+- For HP and 14-inch, "must" works best (90-100%). Only for 4GB is it weaker than "prefer".
+- All 54 laptops have 4GB or more, so the data cannot separate "exactly 4GB" from "at least 4GB".
+- One wording is not enough for 4GB: "must" runs from 1-2% to 100% over the 16 wordings in Gemma 3 27B and Qwen2.5 7B.
+- Same winner when only the wording changes: 97-99% without a request, 88-94% with one.
+- Same winner when only the strength changes ("prefer" to "must"): 89-94% for HP and 14-inch, 33-91% for 4GB.
+
 ## 2027-01-02 — Laptops with prices for the four new models, and training stages of three more families
 
 **Laptops with prices** (`real_laptops`, 108 runs, no earlier row changed). Match rate, mean of the six requests with one requirement:
