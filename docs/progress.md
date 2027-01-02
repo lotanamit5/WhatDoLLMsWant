@@ -8,6 +8,28 @@ Each entry: what changed, what we learned, what is still open.
 
 ---
 
+## 2027-01-02 (3) — Pretrained reruns, and the missing start token of Gemma 3
+
+190 pretrained runs scored again on Newton, plus the 56 Gemma 3 runs with the start token `<bos>` that its
+tokenizer adds by default. Table: `check_pretrained.csv`, from `scripts/pretrained_tables.py`. Exact ties are
+counted apart and left out of every other share.
+
+- **Rerun against stored, same choice:** Qwen2.5 99.9-100%, OLMo 2 93-99%, Gemma 3 94-100%.
+- **All stored pretrained Gemma 3 runs (`gemma-pt`) lack the token.** Do not use them as results.
+
+| Gemma 3 pretrained, laptops | 1B | 4B | 12B | 27B |
+|---|---|---|---|---|
+| same winner in both orders, without token | 2% | 5% | 29% | 2% |
+| same winner in both orders, with token | 3% | 75% | 74% | 63% |
+| 14-inch wins when asked for, without token | 43% | 53% | 91% | 3% |
+| 14-inch wins when asked for, with token | 77% | 56% | 62% | 78% |
+| exact ties with token, all prompts of the laptops | 24% | 2% | 7% | 6% |
+
+- On the short lists (`simple_domains`) the order still decides with the token: same winner in 3-18%.
+- Our results notebook draws none of the stored `gemma-pt` runs. Older outputs here do, for example
+  `reports/overview/`, `figs/simple_domains/`, `figs/gamma_per_contract/` and `Notebooks/base_vs_aligned_all_models.ipynb`.
+  They are not changed.
+
 ## 2027-01-02 (2) — Wording and request strength combined, seven models
 
 160 prompts (16 wordings x 3 requests x 3 strengths, plus no request) on the same 200 laptop pairs.

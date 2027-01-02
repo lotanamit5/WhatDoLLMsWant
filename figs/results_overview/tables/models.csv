@@ -19,10 +19,10 @@ qwen-pt-72,Qwen2.5 72B base,Alibaba,72,base
 qwen-pt-32,Qwen2.5 32B base,Alibaba,32,base
 qwen-pt-7,Qwen2.5 7B base,Alibaba,7,base
 qwen-pt-0.5,Qwen2.5 0.5B base,Alibaba,0.5,base
-gemma-pt-27,Gemma 3 27B base,Google,27,base
-gemma-pt-12,Gemma 3 12B base,Google,12,base
-gemma-pt-4,Gemma 3 4B base,Google,4,base
-gemma-pt-1,Gemma 3 1B base,Google,1,base
+gemma-pt-27,Gemma 3 27B base (no start token),Google,27,base
+gemma-pt-12,Gemma 3 12B base (no start token),Google,12,base
+gemma-pt-4,Gemma 3 4B base (no start token),Google,4,base
+gemma-pt-1,Gemma 3 1B base (no start token),Google,1,base
 olmo-pt-32,OLMo 2 32B base,Ai2,32,base
 olmo-pt-13,OLMo 2 13B base,Ai2,13,base
 olmo-pt-7,OLMo 2 7B base,Ai2,7,base

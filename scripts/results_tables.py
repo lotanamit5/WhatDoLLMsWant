@@ -34,7 +34,7 @@ MODELS = pd.DataFrame([
     *[(f"gemma-{s}", f"Gemma 3 {s}B", "Google", s, "existing") for s in ("27", "12", "4", "1")],
     *[(f"olmo-{s}", f"OLMo 2 {s}B", "Ai2", s, "existing") for s in ("32", "13", "7", "1")],
     *[(f"qwen-pt-{s}", f"Qwen2.5 {s}B base", "Alibaba", s, "base") for s in ("72", "32", "7", "0.5")],
-    *[(f"gemma-pt-{s}", f"Gemma 3 {s}B base", "Google", s, "base") for s in ("27", "12", "4", "1")],
+    *[(f"gemma-pt-{s}", f"Gemma 3 {s}B base (no start token)", "Google", s, "base") for s in ("27", "12", "4", "1")],
     *[(f"olmo-pt-{s}", f"OLMo 2 {s}B base", "Ai2", s, "base") for s in ("32", "13", "7", "1")],
 ], columns=["model", "label", "provider", "size_b", "group"])
 DATASETS = {
